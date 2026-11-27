@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import AppModal from '@/components/app/AppModal'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   CreditCard,
@@ -27,6 +28,7 @@ import { Card } from '../ui/card'
 import { Badge } from '../ui/badge'
 import { Button } from '../ui/button'
 import AppTabs from '../app/AppTabs'
+import { KpiStatCard } from '../app'
 import api from '../../services/api'
 import { printCleanTable, resolveFoundationName } from '../../utils/printHelper'
 import { usePengaturanStore } from '../../stores/pengaturanStore'
@@ -45,7 +47,16 @@ const formatDate = (val) => {
   }
 }
 
-export default function ParentBillsWorkspace({ bills = [], loading = false, student, onRefresh }) {
+export default function ParentBillsWorkspace({
+  bills = [],
+  loading = false,
+  student,
+  onRefresh,
+  sipdeiStatus = 'OK',
+  sipdeiMessage = '',
+  studentContext = null,
+  sipdeiMeta = null,
+}) {
   const [filter, setFilter] = useState('all')
   const [search, setSearch] = useState('')
   const [activeReceipt, setActiveReceipt] = useState(null)
@@ -57,6 +68,7 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
   const [isPayModalOpen, setIsPayModalOpen] = useState(false)
   const [selectedBank, setSelectedBank] = useState('BSI') // 'BSI' or 'NAGARI'
   const [processingVa, setProcessingVa] = useState(false)
+  const [confirmingSimPay, setConfirmingSimPay] = useState(false)
   const [vaResult, setVaResult] = useState(null)
   const [payError, setPayError] = useState(null)
 
@@ -223,7 +235,7 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
     } catch (err) {
       setPayError(
         err.response?.data?.message ||
-          'Terjadi kesalahan saat menghubungi server SIPDEI untuk membuat pembayaran Virtual Account.'
+        'Terjadi kesalahan saat menghubungi server SIPDEI untuk membuat pembayaran Virtual Account.'
       )
     } finally {
       setProcessingVa(false)
@@ -237,11 +249,10 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
     const unitName = bill?.student?.unit?.nama_unit || bill?.student?.unit?.name || foundationName
     printCleanTable({
       title: 'BUKTI PEMBAYARAN & KUITANSI RESMI (SPP)',
-      subtitle: `No. Kuitansi: ${activePayment.invoice_number || 'INV-OFFICIAL'} | Tanggal: ${
-        activePayment.paid_at
-          ? new Date(activePayment.paid_at).toLocaleDateString('id-ID', { dateStyle: 'medium' })
-          : new Date().toLocaleDateString('id-ID', { dateStyle: 'medium' })
-      }`,
+      subtitle: `No. Kuitansi: ${activePayment.invoice_number || 'INV-OFFICIAL'} | Tanggal: ${activePayment.paid_at
+        ? new Date(activePayment.paid_at).toLocaleDateString('id-ID', { dateStyle: 'medium' })
+        : new Date().toLocaleDateString('id-ID', { dateStyle: 'medium' })
+        }`,
       headers: ['Uraian Tagihan', 'Nama Siswa', 'NIS', 'Kelas', 'Metode Pembayaran', 'Jumlah Diterima', 'Status'],
       rows: [
         [
@@ -257,76 +268,156 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
       unit: unitName,
       orientation: 'portrait',
       customFooter: `
-        <div style="display:flex; justify-content:space-between; margin-top:35px; font-size:9pt; text-align:center;">
-          <div>
-            <p style="margin:0 0 45px 0;">Penyetor / Orang Tua Siswa</p>
-            <p style="margin:0; font-weight:bold;">(${sName !== '-' ? sName : 'Orang Tua / Wali Santri'})</p>
-          </div>
-          <div>
-            <p style="margin:0 0 45px 0;">Kasir / Bagian Keuangan</p>
-            <p style="margin:0; font-weight:bold;">(${activePayment.metadata?.cashier_name || 'Petugas Keuangan'})</p>
+ <div style="display:flex; justify-content:space-between; margin-top:35px; font-size:9pt; text-align:center;">
+ <div>
+ <p style="margin:0 0 45px 0;">Penyetor / Orang Tua Siswa</p>
+ <p style="margin:0; font-weight:bold;">(${sName !== '-' ? sName : 'Orang Tua / Wali Santri'})</p>
+ </div>
+ <div>
+ <p style="margin:0 0 45px 0;">Kasir / Bagian Keuangan</p>
+ <p style="margin:0; font-weight:bold;">(${activePayment.metadata?.cashier_name || 'Petugas Keuangan'})</p>
+ </div>
+ </div>
+ `,
+    })
+  }
+
+  const normalizedSipdeiStatus = String(sipdeiStatus || (safeBills.length > 0 ? 'OK' : 'NO_BILLS')).toUpperCase()
+  const isStatusOk = normalizedSipdeiStatus === 'OK'
+  const resolvedName = studentContext?.full_name || studentName
+  const resolvedNis = studentContext?.nis || studentNis || '-'
+  const resolvedUnit = studentContext?.unit_name || student?.educationUnit?.name || student?.unit?.name || 'Unit Sekolah'
+
+  if (!loading && !isStatusOk) {
+    const isNotFound = normalizedSipdeiStatus === 'NIS_NOT_FOUND'
+    const isAmbiguous = normalizedSipdeiStatus === 'AMBIGUOUS_NIS'
+    const isUnavailable = normalizedSipdeiStatus === 'SERVICE_UNAVAILABLE'
+    const isAuthOrConfig = ['AUTHENTICATION_ERROR', 'NOT_CONFIGURED', 'INVALID_RESPONSE'].includes(normalizedSipdeiStatus)
+    const isNoBills = normalizedSipdeiStatus === 'NO_BILLS'
+
+    const badgeText = isNotFound
+      ? 'BELUM TERDAFTAR DI SIPDEI'
+      : isAmbiguous
+        ? 'PERLU VERIFIKASI NIS'
+        : isUnavailable
+          ? 'LAYANAN SIPDEI TERGANGGU'
+          : isAuthOrConfig
+            ? 'LAYANAN BELUM TERHUBUNG'
+            : 'BELUM ADA TAGIHAN'
+
+    const titleText = isNotFound
+      ? 'Data Anak Belum Terdaftar di SIPDEI'
+      : isAmbiguous
+        ? 'Data NIS Anak Perlu Diverifikasi Admin Sekolah'
+        : isUnavailable
+          ? 'Layanan SIPDEI Sedang Terganggu'
+          : isAuthOrConfig
+            ? 'Layanan Pembayaran Belum Dapat Dihubungkan'
+            : 'Belum Ada Tagihan Diterbitkan'
+
+    const bodyText = isNotFound
+      ? 'Data anak dengan NIS ini belum ditemukan pada sistem SIPDEI. Jika anak sudah terdaftar sebagai siswa, silakan hubungi Admin Sekolah untuk pemeriksaan dan pendaftaran ulang data anak di SIPDEI. Jika terdapat tagihan yang belum dibayar, silakan lakukan pembayaran melalui kanal resmi sekolah setelah tagihan tersedia.'
+      : isAmbiguous
+        ? 'Ditemukan lebih dari satu data siswa dengan NIS pembayaran yang sama di SIPDEI. Silakan hubungi Admin Sekolah untuk verifikasi data sebelum melakukan pembayaran.'
+        : isUnavailable
+          ? 'Koneksi ke sistem keuangan SIPDEI sedang terganggu atau batas waktu tercapai. Status tagihan anak belum dapat diverifikasi saat ini. Silakan muat ulang beberapa saat lagi.'
+          : isAuthOrConfig
+            ? 'Layanan pembayaran belum dapat dihubungkan dengan server SIPDEI. Silakan hubungi Admin Sekolah untuk pemeriksaan konfigurasi.'
+            : 'NIS anak sudah terhubung di SIPDEI, namun belum ada tagihan SPP yang diterbitkan untuk periode ini. Kondisi ini bukan berarti tagihan bulan berikutnya sudah lunas.'
+
+    const toneBorder = isNotFound || isAmbiguous
+      ? 'border-rose-300 dark:border-rose-800/80 bg-rose-50/40 dark:bg-rose-950/20'
+      : isUnavailable || isAuthOrConfig
+        ? 'border-amber-300 dark:border-amber-800/80 bg-amber-50/40 dark:bg-amber-950/20'
+        : 'border-sky-300 dark:border-sky-800/80 bg-sky-50/40 dark:bg-sky-950/20'
+
+    return (
+      <div className="space-y-6 pb-20">
+        <div className={`rounded-[22px] border-2 p-6 shadow-sm ${toneBorder}`}>
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xs">
+                <AlertCircle className={`h-6 w-6 ${isNotFound || isAmbiguous ? 'text-rose-600' : isUnavailable || isAuthOrConfig ? 'text-amber-600' : 'text-sky-600'}`} />
+              </div>
+              <div className="space-y-2 max-w-2xl">
+                <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-black tracking-wider uppercase bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+                  {badgeText}
+                </span>
+                <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
+                  {titleText}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                  {bodyText}
+                </p>
+                {sipdeiMessage && !isNotFound && (
+                  <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    Detail status: {sipdeiMessage}
+                  </p>
+                )}
+
+                <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/80 bg-white/90 dark:bg-slate-900/70 p-3.5 text-xs">
+                  <div><span className="text-slate-500">Nama Anak:</span> <strong className="text-slate-900 dark:text-white">{resolvedName}</strong></div>
+                  <div><span className="text-slate-500">NIS:</span> <strong className="font-mono text-slate-900 dark:text-white">{resolvedNis}</strong></div>
+                  <div><span className="text-slate-500">Unit Pendidikan:</span> <strong className="text-slate-900 dark:text-white">{resolvedUnit}</strong></div>
+                  <div><span className="text-slate-500">Status Pemeriksaan SIPDEI:</span> <strong className="text-slate-900 dark:text-white">{normalizedSipdeiStatus}{sipdeiMeta?.status_code ? ` (HTTP ${sipdeiMeta.status_code})` : ''}</strong></div>
+                </div>
+
+                <div className="pt-2 flex flex-wrap items-center gap-2.5">
+                  {typeof onRefresh === 'function' && (
+                    <button
+                      type="button"
+                      onClick={() => onRefresh()}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-extrabold shadow-xs transition cursor-pointer"
+                    >
+                      <RefreshCw className="h-3.5 w-3.5" />
+                      <span>Muat Ulang</span>
+                    </button>
+                  )}
+                  <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                    Petunjuk: Hubungi Admin Sekolah / Tata Usaha {resolvedUnit} jika memerlukan pemeriksaan data NIS.
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      `,
-    })
+      </div>
+    )
   }
 
   return (
     <div className="space-y-6 pb-20">
       {/* 1. HERO KPI STATS */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Card className="relative overflow-hidden rounded-[20px] border border-emerald-500/25 bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-transparent p-5 shadow-xs dark:border-emerald-500/30 dark:bg-emerald-950/20">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Total Kewajiban</span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-              <CreditCard className="h-5 w-5" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <h3 className="text-xl font-black text-slate-900 dark:text-white">{formatRupiah(stats.totalNominal)}</h3>
-            <p className="mt-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              {stats.totalCount} pos tagihan terdaftar
-            </p>
-          </div>
-        </Card>
-
-        <Card className="relative overflow-hidden rounded-[20px] border border-emerald-500/25 bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-transparent p-5 shadow-xs dark:border-emerald-500/30 dark:bg-emerald-950/20">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Sudah Terbayar</span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-              <CheckCircle2 className="h-5 w-5" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <h3 className="text-xl font-black text-emerald-600 dark:text-emerald-400">{formatRupiah(stats.paidNominal)}</h3>
-            <p className="mt-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              {stats.paidCount} tagihan lunas terverifikasi
-            </p>
-          </div>
-        </Card>
-
-        <Card className="relative overflow-hidden rounded-[20px] border border-amber-500/25 bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent p-5 shadow-xs dark:border-amber-500/30 dark:bg-amber-950/20">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Sisa Menunggu Bayar</span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
-              <Clock className="h-5 w-5" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <h3 className="text-xl font-black text-amber-600 dark:text-amber-400">{formatRupiah(stats.unpaidNominal)}</h3>
-            <p className="mt-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              {stats.unpaidCount} tagihan menunggu pembayaran
-            </p>
-          </div>
-        </Card>
+        <KpiStatCard
+          icon={CreditCard}
+          title="Total Kewajiban"
+          value={formatRupiah(stats.totalNominal)}
+          description={`${stats.totalCount} pos tagihan terdaftar`}
+          tone="sky"
+        />
+        <KpiStatCard
+          icon={CheckCircle2}
+          title="Sudah Terbayar"
+          value={formatRupiah(stats.paidNominal)}
+          description={`${stats.paidCount} tagihan lunas terverifikasi`}
+          tone="emerald"
+        />
+        <KpiStatCard
+          icon={Clock}
+          title="Sisa Menunggu Bayar"
+          value={formatRupiah(stats.unpaidNominal)}
+          description={`${stats.unpaidCount} tagihan menunggu pembayaran`}
+          tone="amber"
+        />
       </div>
 
       {/* 2. INFORMASI PEMBAYARAN RESMI & VIRTUAL ACCOUNT SIPDEI ANANDA */}
       <div className="grid grid-cols-1 gap-4">
-        <Card className="rounded-[22px] border-2 border-emerald-500/40 bg-gradient-to-br from-emerald-50 via-teal-50/50 to-white p-4.5 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900">
+        <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-5 shadow-md shadow-emerald-500/10">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/30">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/20 border border-emerald-500/30">
                 <CreditCard className="h-5 w-5" />
               </div>
               <div>
@@ -343,7 +434,7 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
                   Tagihan Siswa: {studentName} ({studentNis || 'NIS Siswa'})
                 </h4>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <div className="rounded-xl border border-emerald-300 bg-white px-3 py-1.5 font-mono text-sm sm:text-base font-extrabold text-emerald-800 shadow-inner dark:border-emerald-700 dark:bg-slate-900 dark:text-emerald-300">
+                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-1.5 font-mono text-sm sm:text-base font-extrabold text-emerald-800 shadow-inner dark:border-emerald-800/60 dark:bg-slate-900 dark:text-emerald-300">
                     {studentVa || 'VA Resmi Dibuat Otomatis'}
                   </div>
                   {studentVa && (
@@ -372,20 +463,20 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
                         setSelectedBillIds(unpaidBills.map((b) => b.id))
                         openPaymentModal()
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-700 hover:to-teal-700 text-white px-3.5 py-1.5 text-xs font-extrabold shadow-md shadow-emerald-600/30 transition active:scale-95 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-600 dark:text-white hover:from-emerald-700 hover:to-teal-700 px-3.5 py-1.5 text-xs font-extrabold shadow-sm transition active:scale-95 cursor-pointer"
                     >
                       <Sparkles className="h-3.5 w-3.5 text-amber-300" />
                       <span>Bayar Semua Tagihan ({formatRupiah(stats.unpaidNominal)})</span>
                     </button>
                   )}
                 </div>
-                <p className="mt-2 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                   Pilih tagihan yang ingin dibayarkan di bawah untuk mendapatkan nomor <b>Virtual Account Bank Nagari</b> atau <b>BSI</b> resmi yang langsung mengunci nominal dan terverifikasi otomatis.
                 </p>
               </div>
             </div>
           </div>
-        </Card>
+        </div>
       </div>
 
       {/* 3. TOOLBAR & FILTER */}
@@ -408,7 +499,7 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
             <button
               type="button"
               onClick={handleSelectAllUnpaid}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300/80 bg-emerald-50/70 hover:bg-emerald-100/80 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 px-3 py-1.5 text-xs font-bold transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 hover:bg-emerald-100/80 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 px-3 py-1.5 text-xs font-bold transition cursor-pointer"
             >
               {selectedBillIds.length === unpaidBills.length ? (
                 <>
@@ -426,13 +517,13 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
         </div>
 
         <div className="relative min-w-[240px]">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari jenis tagihan..."
-            className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-xs outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800"
+            className="h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white pl-9 pr-3 text-xs outline-none focus:border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800"
           />
         </div>
       </div>
@@ -449,24 +540,23 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
 
           return (
             <motion.div key={b.id} whileHover={{ y: -1 }}>
-              <Card
-                className={`rounded-[20px] border p-5 shadow-xs transition-all ${
-                  isSelected
-                    ? 'border-emerald-500 bg-emerald-100/60 shadow-md shadow-emerald-500/15 border-l-4 border-l-emerald-700 dark:border-emerald-500/80 dark:bg-emerald-950/40'
-                    : isPaid
-                    ? 'border-emerald-200/90 bg-emerald-50/70 border-l-4 border-l-emerald-600 shadow-sm shadow-emerald-500/5 dark:border-emerald-800/80 dark:bg-emerald-950/25'
+              <div
+                className={`rounded-xl border p-5 shadow-xs transition-all ${isSelected
+                  ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-100/60 shadow-sm border-l-4 border-l-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40'
+                  : isPaid
+                    ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 border-l-4 border-l-emerald-600 shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/25'
                     : isOverdue
-                    ? 'border-rose-200/90 bg-rose-50/70 border-l-4 border-l-rose-600 shadow-sm shadow-rose-500/5 dark:border-rose-800/80 dark:bg-rose-950/25'
-                    : 'border-amber-200/90 bg-amber-50/70 border-l-4 border-l-amber-500 shadow-sm shadow-amber-500/5 dark:border-amber-800/80 dark:bg-amber-950/25'
-                }`}
+                      ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/70 border-l-4 border-l-rose-600 shadow-sm dark:border-emerald-800/60 dark:bg-rose-950/25'
+                      : 'border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/70 border-l-4 border-l-amber-500 shadow-sm dark:border-emerald-800/60 dark:bg-amber-950/25'
+                  }`}
               >
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100/80 pb-4 dark:border-slate-800/80">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-emerald-200/80 dark:border-emerald-800/80 pb-4 dark:border-emerald-800/80">
                   <div className="flex items-start gap-3">
                     {!isPaid && (
                       <button
                         type="button"
                         onClick={() => toggleSelectBill(b.id)}
-                        className="mt-1 flex h-6 w-6 items-center justify-center rounded-lg border border-slate-300 hover:border-emerald-500 transition cursor-pointer dark:border-slate-700"
+                        className="mt-1 flex h-6 w-6 items-center justify-center rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700 transition cursor-pointer dark:border-emerald-700/80"
                       >
                         {isSelected ? (
                           <div className="flex h-5 w-5 items-center justify-center rounded-md bg-emerald-600 text-white">
@@ -483,12 +573,12 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
                           {categoryName}
                         </Badge>
                         {b.source === 'sipdei' && (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
                             <CheckCircle2 className="h-3 w-3 text-emerald-600" />
                             SIPDEI
                           </span>
                         )}
-                        <span className={`text-[11px] font-medium ${isPaid ? 'text-emerald-700 dark:text-emerald-400' : isOverdue ? 'text-rose-700 dark:text-rose-400' : 'text-amber-800 dark:text-amber-400'}`}>
+                        <span className={`text-xs font-medium ${isPaid ? 'text-emerald-700 dark:text-emerald-400' : isOverdue ? 'text-rose-700 dark:text-rose-400' : 'text-amber-800 dark:text-amber-400'}`}>
                           Jatuh Tempo: {formatDate(b.due_date)}
                         </span>
                       </div>
@@ -527,7 +617,7 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
                             setSelectedBillIds([b.id])
                             openPaymentModal()
                           }}
-                          className="cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] h-6 px-2.5 rounded-lg shadow-xs"
+                          className="cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-6 px-2.5 rounded-lg shadow-xs"
                         >
                           Bayar Ini
                         </Button>
@@ -539,7 +629,7 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
                 {/* RIWAYAT PELUNASAN / KUITANSI */}
                 {payments.length > 0 && (
                   <div className="mt-4 rounded-xl bg-slate-50/70 p-3.5 dark:bg-slate-800/40">
-                    <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                    <p className="text-xs font-bold text-slate-500 dark:text-slate-400">
                       Riwayat Pembayaran & Kuitansi:
                     </p>
                     <div className="mt-2 space-y-2">
@@ -554,7 +644,7 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
                               <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
                                 {p.invoice_number || 'INV-OFFICIAL'}
                               </span>
-                              <span className="ml-2 text-[11px] text-slate-400">
+                              <span className="ml-2 text-xs text-slate-400">
                                 ({p.payment_method || 'TRANSFER'}) • {formatDate(p.paid_at || p.created_at)}
                               </span>
                             </div>
@@ -568,7 +658,7 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
                               size="xs"
                               variant="ghost"
                               onClick={() => printReceipt(b, p)}
-                              className="cursor-pointer gap-1 text-[11px] text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400"
+                              className="cursor-pointer gap-1 text-xs text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400"
                             >
                               <Printer className="h-3.5 w-3.5" />
                               Kuitansi
@@ -579,16 +669,16 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
                     </div>
                   </div>
                 )}
-              </Card>
+              </div>
             </motion.div>
           )
         })}
 
         {!filteredBills.length && (
-          <Card className="rounded-[20px] border border-dashed border-slate-300 p-16 text-center text-xs text-slate-400 dark:border-slate-700">
+          <div className="rounded-[22px] border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/30 p-16 text-center text-xs text-slate-500 dark:bg-slate-900/40">
             <CreditCard className="mx-auto mb-3 h-10 w-10 text-slate-300" />
             Tidak ada data tagihan yang sesuai kriteria pencarian.
-          </Card>
+          </div>
         )}
       </div>
 
@@ -599,7 +689,7 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 50 }}
-            className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 w-[92%] max-w-2xl rounded-2xl border-2 border-emerald-500/50 bg-slate-900/95 p-3.5 sm:p-4 text-white shadow-2xl backdrop-blur-md"
+            className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 w-[92%] max-w-2xl rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-900/95 p-3.5 sm:p-4 text-white shadow-2xl backdrop-blur-md"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
@@ -607,7 +697,7 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
                   {selectedBillIds.length}
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                  <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                     Total Pembayaran Dipilih
                   </p>
                   <p className="text-base sm:text-lg font-black text-emerald-400">
@@ -627,7 +717,7 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
                 <button
                   type="button"
                   onClick={openPaymentModal}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 px-4 py-2 text-xs font-black text-white shadow-lg shadow-emerald-500/30 hover:from-emerald-600 hover:to-teal-600 transition active:scale-95 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 dark:bg-slate-100 dark:text-slate-900 dark: px-4 py-2 text-xs font-black shadow-lg shadow-sm hover:from-emerald-600 hover:to-teal-600 transition active:scale-95 cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
                 >
                   <CreditCard className="h-4 w-4" />
                   <span>Bayar via Virtual Account</span>
@@ -639,259 +729,255 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
         )}
       </AnimatePresence>
 
-      {/* 6. MODAL PEMBAYARAN VIRTUAL ACCOUNT (HEROUI HERO UI) */}
-      <AnimatePresence>
-        {isPayModalOpen && (
-          <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-[#1B2433]"
-            >
-              {/* Garis Aksen Emerald */}
-              <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600" />
+      {/* 6. MODAL PEMBAYARAN VIRTUAL ACCOUNT (HEROUI) */}
+      <AppModal
+        isOpen={isPayModalOpen}
+        onClose={() => setIsPayModalOpen(false)}
+        title={vaResult ? 'Instruksi Pembayaran VA' : 'Bayar Tagihan Siswa'}
+        badge={vaResult ? 'Virtual Account Berhasil Diterbitkan' : 'Pilihan Bank Pembayaran'}
+        icon={CreditCard}
+        maxWidth="max-w-lg"
+        zIndex="z-[70]"
+      >
+        <div>
+          {payError && (
+            <div className="mb-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/70 p-3 text-xs text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300 flex items-start gap-2">
+              <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
+              <p>{payError}</p>
+            </div>
+          )}
 
-              <div className="p-6">
-                {/* Header Modal */}
-                <div className="flex items-start justify-between gap-3 mb-5 border-b border-slate-100 pb-4 dark:border-slate-800">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-500/30">
-                      <CreditCard className="h-6 w-6" />
-                    </div>
-                    <div>
-                      <span className="inline-block rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                        {vaResult ? 'Virtual Account Berhasil Diterbitkan' : 'Pilihan Bank Pembayaran'}
-                      </span>
-                      <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white mt-0.5">
-                        {vaResult ? 'Instruksi Pembayaran VA' : 'Bayar Tagihan Siswa'}
-                      </h3>
-                    </div>
-                  </div>
+          {/* STEP 1: FORM PEMILIHAN BANK & REVIEW TAGIHAN */}
+          {!vaResult ? (
+            <div className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+                  Pilih Bank Tujuan Virtual Account:
+                </label>
+                <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
-                    onClick={() => setIsPayModalOpen(false)}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 transition cursor-pointer"
+                    onClick={() => setSelectedBank('BSI')}
+                    className={`rounded-xl border-2 p-3.5 text-left transition cursor-pointer ${selectedBank === 'BSI'
+                      ? 'border-slate-600 bg-emerald-50/70 shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/40'
+                      : 'border-emerald-200/80 bg-slate-50/40 hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-slate-900'
+                      }`}
                   >
-                    <X className="h-5 w-5" />
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span className="font-extrabold text-xs text-emerald-800 dark:text-emerald-300">
+                        Bank BSI
+                      </span>
+                      {selectedBank === 'BSI' && (
+                        <CheckCircle2 className="h-4 w-4 text-white" />
+                      )}
+                    </div>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                      Bank Syariah Indonesia (BSI Mobile, ATM, Transfer Kode 451)
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedBank('NAGARI')}
+                    className={`rounded-xl border-2 p-3.5 text-left transition cursor-pointer ${selectedBank === 'NAGARI'
+                      ? 'border-slate-600 bg-emerald-50/70 shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/40'
+                      : 'border-emerald-200/80 bg-slate-50/40 hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-slate-900'
+                      }`}
+                  >
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span className="font-extrabold text-xs text-emerald-800 dark:text-emerald-300">
+                        Bank Nagari
+                      </span>
+                      {selectedBank === 'NAGARI' && (
+                        <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                      )}
+                    </div>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                      Nagari Mobile, ATM Bank Nagari, Transfer VA Kode 118
+                    </p>
                   </button>
                 </div>
-
-                {payError && (
-                  <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50/70 p-3 text-xs text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300 flex items-start gap-2">
-                    <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
-                    <p>{payError}</p>
-                  </div>
-                )}
-
-                {/* STEP 1: FORM PEMILIHAN BANK & REVIEW TAGIHAN */}
-                {!vaResult ? (
-                  <div className="space-y-4">
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
-                        Pilih Bank Tujuan Virtual Account:
-                      </label>
-                      <div className="grid grid-cols-2 gap-3">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedBank('BSI')}
-                          className={`rounded-2xl border-2 p-3.5 text-left transition cursor-pointer ${
-                            selectedBank === 'BSI'
-                              ? 'border-emerald-600 bg-emerald-50/70 shadow-md shadow-emerald-600/10 dark:border-emerald-500 dark:bg-emerald-950/40'
-                              : 'border-slate-200 bg-slate-50/40 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between mb-1.5">
-                            <span className="font-extrabold text-xs text-emerald-800 dark:text-emerald-300">
-                              Bank BSI
-                            </span>
-                            {selectedBank === 'BSI' && (
-                              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                            )}
-                          </div>
-                          <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                            Bank Syariah Indonesia (BSI Mobile, ATM, Transfer Kode 451)
-                          </p>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => setSelectedBank('NAGARI')}
-                          className={`rounded-2xl border-2 p-3.5 text-left transition cursor-pointer ${
-                            selectedBank === 'NAGARI'
-                              ? 'border-emerald-600 bg-emerald-50/70 shadow-md shadow-emerald-600/10 dark:border-emerald-500 dark:bg-emerald-950/40'
-                              : 'border-slate-200 bg-slate-50/40 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between mb-1.5">
-                            <span className="font-extrabold text-xs text-emerald-800 dark:text-emerald-300">
-                              Bank Nagari
-                            </span>
-                            {selectedBank === 'NAGARI' && (
-                              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                            )}
-                          </div>
-                          <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                            Nagari Mobile, ATM Bank Nagari, Transfer VA Kode 118
-                          </p>
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Ringkasan Item Terpilih */}
-                    <div>
-                      <p className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                        Rincian Tagihan yang Dibayarkan ({selectedBillsData.length} item):
-                      </p>
-                      <div className="max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50/50 p-2.5 dark:border-slate-800 dark:bg-slate-900 divide-y divide-slate-100 dark:divide-slate-800">
-                        {selectedBillsData.map((b) => (
-                          <div key={b.id} className="flex items-center justify-between py-1.5 text-xs">
-                            <span className="truncate pr-2 font-medium text-slate-800 dark:text-slate-200">
-                              {b.title}
-                            </span>
-                            <span className="font-bold text-slate-900 dark:text-white shrink-0">
-                              {formatRupiah(b.remaining_amount || b.amount)}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5 dark:border-emerald-900/60 dark:bg-emerald-950/30 flex items-center justify-between">
-                      <span className="text-xs font-bold text-emerald-900 dark:text-emerald-200">
-                        Total yang Harus Ditransfer:
-                      </span>
-                      <span className="text-base font-black text-emerald-700 dark:text-emerald-300">
-                        {formatRupiah(selectedTotal)}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center justify-end gap-2 pt-2">
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        onClick={() => setIsPayModalOpen(false)}
-                        className="text-xs cursor-pointer font-bold"
-                      >
-                        Batal
-                      </Button>
-                      <Button
-                        type="button"
-                        disabled={processingVa}
-                        onClick={handleProcessVaPayment}
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-5 rounded-xl shadow-md cursor-pointer gap-2"
-                      >
-                        {processingVa ? (
-                          <>
-                            <RefreshCw className="h-4 w-4 animate-spin" />
-                            <span>Menerbitkan VA...</span>
-                          </>
-                        ) : (
-                          <>
-                            <Sparkles className="h-4 w-4" />
-                            <span>Terbitkan Nomor VA Resmi</span>
-                          </>
-                        )}
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
-                  /* STEP 2: HASIL PENERBITAN VIRTUAL ACCOUNT RESMI */
-                  <div className="space-y-4">
-                    <div className="rounded-2xl border-2 border-emerald-500/50 bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-transparent p-5 text-center">
-                      <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">
-                        Nomor Virtual Account {vaResult.bank || selectedBank}
-                      </p>
-                      <div className="my-2 rounded-xl border border-emerald-300 bg-white p-3 font-mono text-xl sm:text-2xl font-black text-emerald-900 shadow-inner dark:border-emerald-700 dark:bg-slate-900 dark:text-emerald-300 tracking-wider">
-                        {vaResult.nomor_va}
-                      </div>
-
-                      <div className="flex items-center justify-center gap-2 mt-3">
-                        <button
-                          type="button"
-                          onClick={() => handleCopyModalVa(vaResult.nomor_va)}
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 text-xs font-bold transition shadow-sm cursor-pointer"
-                        >
-                          {copiedModalVa ? (
-                            <>
-                              <Check className="h-3.5 w-3.5" />
-                              <span>Tersalin!</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="h-3.5 w-3.5" />
-                              <span>Salin Nomor VA</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs space-y-1.5 dark:border-slate-800 dark:bg-slate-900">
-                      {vaResult.kode_biller && (
-                        <div className="flex justify-between">
-                          <span className="text-slate-500">Kode Biller / Institusi:</span>
-                          <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
-                            {vaResult.kode_biller}
-                          </span>
-                        </div>
-                      )}
-                      <div className="flex justify-between">
-                        <span className="text-slate-500">Nama Akademik:</span>
-                        <span className="font-bold text-slate-800 dark:text-slate-200">
-                          {vaResult.nama_akademik || 'Yayasan Dar El Iman'}
-                        </span>
-                      </div>
-                      <div className="flex justify-between pt-1 border-t border-slate-200 dark:border-slate-800">
-                        <span className="font-bold text-slate-700 dark:text-slate-300">Total Harus Ditransfer:</span>
-                        <span className="font-black text-emerald-700 dark:text-emerald-300 text-sm">
-                          {formatRupiah(vaResult.total_bayar)}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-[11px] text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-300 flex items-start gap-2">
-                      <Info className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
-                      <p>
-                        <b>Penting:</b> Nominal transfer di m-banking/ATM harus persis sama sebesar{' '}
-                        <b>{formatRupiah(vaResult.total_bayar)}</b>. Selisih nominal dapat menyebabkan pembayaran tidak terverifikasi otomatis oleh bank.
-                      </p>
-                    </div>
-
-                    <div className="flex items-center justify-between pt-2">
-                      {vaResult.panduan_url ? (
-                        <a
-                          href={vaResult.panduan_url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5 text-slate-500" />
-                          <span>Panduan PDF ({selectedBank})</span>
-                        </a>
-                      ) : (
-                        <div />
-                      )}
-
-                      <Button
-                        type="button"
-                        onClick={() => {
-                          setIsPayModalOpen(false)
-                          setSelectedBillIds([])
-                          setVaResult(null)
-                        }}
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-5 rounded-xl cursor-pointer"
-                      >
-                        Selesai
-                      </Button>
-                    </div>
-                  </div>
-                )}
               </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+
+              {/* Ringkasan Item Terpilih */}
+              <div>
+                <p className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  Rincian Tagihan yang Dibayarkan ({selectedBillsData.length} item):
+                </p>
+                <div className="max-h-40 overflow-y-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 p-2.5 dark:border-emerald-800/60 dark:bg-slate-900 divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
+                  {selectedBillsData.map((b) => (
+                    <div key={b.id} className="flex items-center justify-between py-1.5 text-xs">
+                      <span className="truncate pr-2 font-medium text-slate-800 dark:text-slate-200">
+                        {b.title}
+                      </span>
+                      <span className="font-bold text-slate-900 dark:text-white shrink-0">
+                        {formatRupiah(b.remaining_amount || b.amount)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-center justify-between">
+                <span className="text-xs font-bold text-emerald-900 dark:text-emerald-200">
+                  Total yang Harus Ditransfer:
+                </span>
+                <span className="text-base font-black text-emerald-700 dark:text-emerald-300">
+                  {formatRupiah(selectedTotal)}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() => setIsPayModalOpen(false)}
+                  className="text-xs cursor-pointer font-bold"
+                >
+                  Batal
+                </Button>
+                <Button
+                  type="button"
+                  disabled={processingVa}
+                  onClick={handleProcessVaPayment}
+                  className="h-9 px-5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-xs border border-emerald-200/80 dark:border-emerald-800/60 inline-flex items-center gap-2 cursor-pointer"
+                >
+                  {processingVa ? (
+                    <>
+                      <RefreshCw className="h-4 w-4 animate-spin" />
+                      <span>Menerbitkan VA...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="h-4 w-4" />
+                      <span>Terbitkan Nomor VA Resmi</span>
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          ) : (
+            /* STEP 2: HASIL PENERBITAN VIRTUAL ACCOUNT RESMI */
+            <div className="space-y-4">
+              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-5 text-center">
+                <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
+                  Nomor Virtual Account {vaResult.bank || selectedBank}
+                </p>
+                <div className="my-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3 font-mono text-xl sm:text-2xl font-black text-emerald-900 shadow-inner dark:border-emerald-800/60 dark:bg-slate-900 dark:text-emerald-300 tracking-wider">
+                  {vaResult.nomor_va}
+                </div>
+
+                <div className="flex items-center justify-center gap-2 mt-3 flex-wrap">
+                  <button
+                    type="button"
+                    onClick={() => handleCopyModalVa(vaResult.nomor_va)}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 text-xs font-bold transition shadow-sm cursor-pointer"
+                  >
+                    {copiedModalVa ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Tersalin!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Salin Nomor VA</span>
+                      </>
+                    )}
+                  </button>
+                  {vaResult.simulation_mode && vaResult.can_simulate_payment && (
+                    <button
+                      type="button"
+                      disabled={confirmingSimPay}
+                      onClick={async () => {
+                        setConfirmingSimPay(true)
+                        setPayError(null)
+                        try {
+                          const headers = student?.id ? { 'X-Child-Id': student.id } : {}
+                          await api.post('/portal/bills/simulate-pay-confirm', { reference: vaResult.reference }, { headers })
+                          setIsPayModalOpen(false)
+                          setVaResult(null)
+                          setSelectedBillIds([])
+                          if (typeof onRefresh === 'function') {
+                            onRefresh()
+                          }
+                        } catch (err) {
+                          setPayError(err.response?.data?.message || 'Gagal mengonfirmasi pembayaran simulasi.')
+                        } finally {
+                          setConfirmingSimPay(false)
+                        }
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white px-3.5 py-1.5 text-xs font-bold transition shadow-sm cursor-pointer disabled:opacity-60"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      <span>{confirmingSimPay ? 'Memproses...' : 'Simulasikan Pembayaran Lunas'}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/70 p-3.5 text-xs space-y-1.5 dark:border-emerald-800/60 dark:bg-slate-900">
+                {vaResult.kode_biller && (
+                  <div className="flex justify-between">
+                    <span className="text-slate-500">Kode Biller / Institusi:</span>
+                    <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
+                      {vaResult.kode_biller}
+                    </span>
+                  </div>
+                )}
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Nama Akademik:</span>
+                  <span className="font-bold text-slate-800 dark:text-slate-200">
+                    {vaResult.nama_akademik || 'Yayasan Dar El Iman'}
+                  </span>
+                </div>
+                <div className="flex justify-between pt-1 border-t border-emerald-200/80 dark:border-emerald-800/60">
+                  <span className="font-bold text-slate-700 dark:text-slate-300">Total Harus Ditransfer:</span>
+                  <span className="font-black text-emerald-700 dark:text-emerald-300 text-sm">
+                    {formatRupiah(vaResult.total_bayar)}
+                  </span>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/70 p-3 text-xs text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-300 flex items-start gap-2">
+                <Info className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
+                <p>
+                  <b>Penting:</b> Nominal transfer di m-banking/ATM harus persis sama sebesar{' '}
+                  <b>{formatRupiah(vaResult.total_bayar)}</b>. Selisih nominal dapat menyebabkan pembayaran tidak terverifikasi otomatis oleh bank.
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between pt-2">
+                {vaResult.panduan_url ? (
+                  <a
+                    href={vaResult.panduan_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-emerald-50/40 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5 text-emerald-600" />
+                    <span>Panduan PDF ({selectedBank})</span>
+                  </a>
+                ) : (
+                  <div />
+                )}
+
+                <Button
+                  type="button"
+                  onClick={() => {
+                    setIsPayModalOpen(false)
+                    setSelectedBillIds([])
+                    setVaResult(null)
+                  }}
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-5 rounded-xl cursor-pointer"
+                >
+                  Selesai
+                </Button>
+              </div>
+            </div>
+          )}
+        </div>
+      </AppModal>
 
       {/* 7. PRINT RECEIPT TEMPLATE (HIDDEN ON SCREEN, VISIBLE ON PRINT) */}
       {activeReceipt && (
@@ -918,7 +1004,7 @@ export default function ParentBillsWorkspace({ bills = [], loading = false, stud
                 <span>Kelas:</span>
                 <span>{student?.class_name || student?.kelas?.name || '-'}</span>
               </div>
-              <div className="flex justify-between border-t border-slate-300 pt-2 font-bold">
+              <div className="flex justify-between border-t border-emerald-300 pt-2 font-bold">
                 <span>Uraian:</span>
                 <span>{activeReceipt.bill.title}</span>
               </div>

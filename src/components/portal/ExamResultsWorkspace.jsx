@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect } from 'react'
+import CustomSelect from '@/components/ui/CustomSelect'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Award,
@@ -19,6 +20,7 @@ import {
   Clock,
   UserCheck,
   Check,
+  X,
   GraduationCap,
   FileSpreadsheet,
 } from 'lucide-react'
@@ -27,6 +29,7 @@ import {
   Chip as HeroChip,
   Button as HeroButton,
 } from '@heroui/react'
+import { KpiStatCard } from '../app'
 import useDebounce from '../../hooks/useDebounce'
 import { cn } from '../../lib/utils'
 import { printWeeklyStudentEvaluation } from '../../utils/printHelper'
@@ -263,29 +266,29 @@ export default function ExamResultsWorkspace({
 
   if (loading) {
     return (
-      <HeroCard className="relative overflow-hidden rounded-[24px] border-2 border-emerald-500/20 bg-white p-12 shadow-sm dark:border-emerald-800/40 dark:bg-slate-900">
+      <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-12 shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
         <div className="flex flex-col items-center justify-center space-y-4">
           <Loader2 className="h-10 w-10 animate-spin text-emerald-600 dark:text-emerald-400" />
           <p className="text-sm font-extrabold text-slate-700 dark:text-slate-300">
             Memuat Rekapitulasi Hasil Belajar & Rapor...
           </p>
         </div>
-      </HeroCard>
+      </div>
     )
   }
 
   return (
     <div className="space-y-6">
-      {/* 1. HERO HEADER CONTAINER TERPADU (HERO UI CARD) */}
-      <HeroCard className="relative overflow-hidden rounded-[24px] border-2 border-emerald-500/30 bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-indigo-600/15 p-5 sm:p-7 shadow-lg shadow-emerald-500/10 dark:border-emerald-600/40 dark:bg-gradient-to-r dark:from-emerald-950/70 dark:via-teal-950/50 dark:to-slate-900">
+      {/* 1. HERO HEADER CONTAINER TERPADU (GOLD STANDARD) */}
+      <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-5 sm:p-7 shadow-md shadow-emerald-500/10">
         {/* Dual Multi-tone Ambient Glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-gradient-to-br from-emerald-500/35 via-teal-400/25 to-transparent blur-3xl"
+          className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-white dark:bg-[#1B2433] blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-20 -bottom-20 h-72 w-72 rounded-full bg-gradient-to-tl from-indigo-500/35 via-emerald-400/25 to-transparent blur-3xl"
+          className="pointer-events-none absolute -right-20 -bottom-20 h-72 w-72 rounded-full bg-white dark:bg-[#1B2433] blur-3xl"
         />
         <div
           aria-hidden="true"
@@ -294,59 +297,51 @@ export default function ExamResultsWorkspace({
 
         <div className="relative flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-600 to-indigo-700 text-white shadow-xl shadow-emerald-600/20">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/20 border border-emerald-500/30">
               <Award className="h-7 w-7" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <HeroChip
-                  size="sm"
-                  variant="flat"
-                  className="font-extrabold text-[10.5px] bg-emerald-500/20 border border-emerald-500/30 text-emerald-900 dark:text-emerald-300"
+                <span
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10.5px] bg-emerald-500/20 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-300"
                 >
                   <Sparkles className="h-3 w-3 text-emerald-600 mr-1 inline" />
                   Rekapitulasi Nilai & Hasil Belajar
-                </HeroChip>
+                </span>
 
-                <HeroChip
-                  size="sm"
-                  variant="flat"
+                <span
                   className={cn(
-                    'font-black text-[10px]',
+                    'inline-flex items-center rounded-full px-2.5 py-0.5 font-black text-[10px]',
                     isBoarding
-                      ? 'bg-indigo-100 text-indigo-800 border border-indigo-300 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800'
-                      : 'bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800'
+                      ? 'bg-indigo-100 text-indigo-800 border border-indigo-200/80 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800/60'
+                      : 'bg-emerald-100 text-emerald-800 border border-emerald-200/80 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
                   )}
                 >
                   {isBoarding ? 'Boarding / Pesantren' : 'Full Day'}
-                </HeroChip>
+                </span>
 
-                <HeroChip
-                  size="sm"
-                  variant="flat"
-                  className="font-bold text-[10.5px] bg-white/80 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700"
+                <span
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-[10.5px] bg-white/80 text-slate-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80"
                 >
                   <Calendar className="h-3 w-3 text-teal-600 mr-1 inline" />
                   Tahun Ajaran {currentAcademicYear}
-                </HeroChip>
+                </span>
 
                 {stats.avgScore !== '-' && (
-                  <HeroChip
-                    size="sm"
-                    variant="flat"
-                    className="font-black text-[10px] bg-white/80 text-emerald-900 border border-emerald-300 dark:bg-slate-800 dark:text-emerald-300 dark:border-slate-700"
+                  <span
+                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-black text-[10px] bg-white/80 text-emerald-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-slate-800 dark:text-emerald-300 dark:border-emerald-700/80"
                   >
                     Rata-rata Nilai: {stats.avgScore}
-                  </HeroChip>
+                  </span>
                 )}
               </div>
 
-              <h1 className="mt-1.5 text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+              <h1 className="mt-1.5 text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
                 {activeStudent?.full_name
                   ? `Hasil Belajar & Rapor — ${activeStudent.full_name}`
                   : isBoarding
-                  ? 'Hasil Belajar & Rapor Santri'
-                  : 'Hasil Belajar & Rapor Siswa'}
+                    ? 'Hasil Belajar & Rapor Santri'
+                    : 'Hasil Belajar & Rapor Siswa'}
               </h1>
               <p className="mt-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 max-w-2xl">
                 Pantau hasil penilaian ujian CBT, lembar evaluasi berkala, tugas pembelajaran, serta buku rapor resmi ananda secara transparan.
@@ -356,145 +351,63 @@ export default function ExamResultsWorkspace({
 
           {/* Action CTA: Cetak Lembar Evaluasi Perkembangan */}
           <div className="flex items-center gap-3 shrink-0">
-            <HeroButton
-              size="md"
-              onPress={handlePrintEvaluation}
-              className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 px-5 py-2.5 text-xs sm:text-sm font-black text-white shadow-lg shadow-emerald-600/30 transition-all hover:scale-[1.02] cursor-pointer"
+            <button
+              type="button"
+              onClick={handlePrintEvaluation}
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white border-2 border-emerald-500 px-5 py-2.5 text-xs sm:text-sm font-black shadow-md shadow-emerald-600/20 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
             >
               <Printer className="h-4 w-4" />
               <span>Cetak Lembar Evaluasi / PDF</span>
-            </HeroButton>
+            </button>
           </div>
         </div>
-      </HeroCard>
+      </div>
 
       {/* 2. DYNAMIC 5 KPI STATS CARDS (HERO UI CARDS) */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {/* Card 1: Rata-rata Skor */}
-        <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.18 }}>
-          <HeroCard className="relative overflow-hidden rounded-[22px] border-2 border-emerald-500/25 bg-white p-4.5 shadow-xs transition-all hover:shadow-md dark:border-emerald-700/40 dark:bg-slate-900">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-gradient-to-br from-emerald-500/15 via-teal-500/5 to-transparent blur-xl"
-            />
-            <div className="relative flex items-center justify-between gap-2">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-md shadow-emerald-500/20">
-                <Award className="h-5 w-5" />
-              </div>
-              <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                {stats.avgScore}
-              </span>
-            </div>
-            <p className="relative mt-3 text-xs font-bold text-slate-700 dark:text-slate-200">
-              Rata-rata Skor
-            </p>
-            <p className="relative mt-0.5 text-[11px] font-medium text-slate-400 dark:text-slate-500">
-              Seluruh asesmen semester ini
-            </p>
-          </HeroCard>
-        </motion.div>
-
-        {/* Card 2: Ujian CBT Selesai */}
-        <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.18 }}>
-          <HeroCard className="relative overflow-hidden rounded-[22px] border-2 border-sky-500/25 bg-white p-4.5 shadow-xs transition-all hover:shadow-md dark:border-sky-700/40 dark:bg-slate-900">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-gradient-to-br from-sky-500/15 via-blue-500/5 to-transparent blur-xl"
-            />
-            <div className="relative flex items-center justify-between gap-2">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 text-white shadow-md shadow-sky-500/20">
-                <CheckCircle2 className="h-5 w-5" />
-              </div>
-              <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                {cbtResults.length}
-              </span>
-            </div>
-            <p className="relative mt-3 text-xs font-bold text-slate-700 dark:text-slate-200">
-              Ujian CBT Selesai
-            </p>
-            <p className="relative mt-0.5 text-[11px] font-medium text-slate-400 dark:text-slate-500">
-              Sesi ujian terselesaikan
-            </p>
-          </HeroCard>
-        </motion.div>
-
-        {/* Card 3: Tugas Terkumpul */}
-        <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.18 }}>
-          <HeroCard className="relative overflow-hidden rounded-[22px] border-2 border-amber-500/25 bg-white p-4.5 shadow-xs transition-all hover:shadow-md dark:border-amber-700/40 dark:bg-slate-900">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-gradient-to-br from-amber-500/15 via-orange-500/5 to-transparent blur-xl"
-            />
-            <div className="relative flex items-center justify-between gap-2">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-md shadow-amber-500/20">
-                <FileText className="h-5 w-5" />
-              </div>
-              <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                {assignmentResults.length}
-              </span>
-            </div>
-            <p className="relative mt-3 text-xs font-bold text-slate-700 dark:text-slate-200">
-              Tugas KBM Terkumpul
-            </p>
-            <p className="relative mt-0.5 text-[11px] font-medium text-slate-400 dark:text-slate-500">
-              Dari penugasan guru
-            </p>
-          </HeroCard>
-        </motion.div>
-
-        {/* Card 4: Status Tuntas */}
-        <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.18 }}>
-          <HeroCard className="relative overflow-hidden rounded-[22px] border-2 border-indigo-500/25 bg-white p-4.5 shadow-xs transition-all hover:shadow-md dark:border-indigo-700/40 dark:bg-slate-900">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-gradient-to-br from-indigo-500/15 via-purple-500/5 to-transparent blur-xl"
-            />
-            <div className="relative flex items-center justify-between gap-2">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-purple-700 text-white shadow-md shadow-indigo-500/20">
-                <BarChart3 className="h-5 w-5" />
-              </div>
-              <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                {stats.tuntasCount}
-              </span>
-            </div>
-            <p className="relative mt-3 text-xs font-bold text-slate-700 dark:text-slate-200">
-              Status Tuntas (KKM)
-            </p>
-            <p className="relative mt-0.5 text-[11px] font-medium text-slate-400 dark:text-slate-500">
-              Mencapai standar KKM
-            </p>
-          </HeroCard>
-        </motion.div>
-
-        {/* Card 5: Buku Rapor Terbit */}
-        <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.18 }} className="col-span-2 sm:col-span-1">
-          <HeroCard className="relative overflow-hidden rounded-[22px] border-2 border-teal-500/25 bg-white p-4.5 shadow-xs transition-all hover:shadow-md dark:border-teal-700/40 dark:bg-slate-900">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-gradient-to-br from-teal-500/15 via-emerald-500/5 to-transparent blur-xl"
-            />
-            <div className="relative flex items-center justify-between gap-2">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-emerald-700 text-white shadow-md shadow-teal-500/20">
-                <FileSpreadsheet className="h-5 w-5" />
-              </div>
-              <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                {reportsList.length}
-              </span>
-            </div>
-            <p className="relative mt-3 text-xs font-bold text-slate-700 dark:text-slate-200">
-              Buku Rapor Terbit
-            </p>
-            <p className="relative mt-0.5 text-[11px] font-medium text-slate-400 dark:text-slate-500">
-              Dokumen rapor resmi
-            </p>
-          </HeroCard>
-        </motion.div>
+        <KpiStatCard
+          icon={Award}
+          title="Rata-rata Skor"
+          value={stats.avgScore}
+          description="Seluruh asesmen semester ini"
+          tone="emerald"
+        />
+        <KpiStatCard
+          icon={CheckCircle2}
+          title="Ujian CBT Selesai"
+          value={cbtResults.length}
+          description="Sesi ujian terselesaikan"
+          tone="sky"
+        />
+        <KpiStatCard
+          icon={FileText}
+          title="Tugas KBM Terkumpul"
+          value={assignmentResults.length}
+          description="Dari penugasan guru"
+          tone="amber"
+        />
+        <KpiStatCard
+          icon={BarChart3}
+          title="Status Tuntas (KKM)"
+          value={stats.tuntasCount}
+          description="Mencapai standar KKM"
+          tone="indigo"
+        />
+        <div className="col-span-2 sm:col-span-1">
+          <KpiStatCard
+            icon={FileSpreadsheet}
+            title="Buku Rapor Terbit"
+            value={reportsList.length}
+            description="Dokumen rapor resmi"
+            tone="teal"
+          />
+        </div>
       </div>
 
       {/* 3. WORKSPACE CONTAINER (HERO UI CARD) */}
-      <HeroCard className="relative overflow-hidden rounded-[22px] border-2 border-emerald-500/20 bg-white p-5 sm:p-6 shadow-xs dark:border-emerald-800/40 dark:bg-slate-900">
+      <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
         {/* Navigation / Filter Toolbar Terpadu */}
-        <div className="flex flex-col gap-4 border-b border-slate-100 pb-5 dark:border-slate-800">
+        <div className="flex flex-col gap-4 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-5 dark:border-emerald-800/60">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2.5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
@@ -511,19 +424,17 @@ export default function ExamResultsWorkspace({
             </div>
 
             <div className="flex items-center gap-2">
-              <HeroChip
-                size="sm"
-                variant="flat"
-                className="font-bold text-[11px] bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700"
+              <span
+                className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs bg-slate-100 text-slate-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80"
               >
                 <GraduationCap className="h-3 w-3 mr-1 inline text-emerald-600" />
                 {activeStudent?.kelas?.nama_kelas || activeStudent?.class_name || 'Seluruh Kelas'}
-              </HeroChip>
+              </span>
             </div>
           </div>
 
           {/* Segmented Tab Navigation Bar (Stabil, zero layout shift) */}
-          <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-700/80/60 overflow-x-auto no-scrollbar">
             {[
               { id: 'all', label: 'Semua Hasil', count: allList.length },
               { id: 'ujian', label: 'Ujian CBT', count: cbtResults.length },
@@ -543,7 +454,7 @@ export default function ExamResultsWorkspace({
                   className={cn(
                     'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 sm:flex-1 text-center select-none',
                     isActive
-                      ? 'bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 text-white shadow-xs font-extrabold ring-1 ring-emerald-500/30'
+                      ? 'bg-white dark:bg-[#1B2433] shadow-xs font-extrabold ring-1 ring-emerald-500/30'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-200/60 dark:hover:bg-slate-700/60'
                   )}
                 >
@@ -553,7 +464,7 @@ export default function ExamResultsWorkspace({
                       className={cn(
                         'rounded-full px-2 py-0.5 text-[10px] font-extrabold',
                         isActive
-                          ? 'bg-white/20 text-white'
+                          ? 'bg-white/20'
                           : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300'
                       )}
                     >
@@ -567,17 +478,17 @@ export default function ExamResultsWorkspace({
 
           {/* FILTER & SEARCH TOOLBAR (Untuk tab non-evaluasi) */}
           {activeTab !== 'evaluasi' && (
-            <div className="rounded-2xl border border-emerald-100 bg-emerald-50/30 p-3.5 sm:p-4 dark:border-emerald-900/30 dark:bg-slate-800/40 space-y-3.5">
+            <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/30 p-3.5 sm:p-4 dark:border-emerald-800/60 dark:bg-slate-800/40 space-y-3.5">
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-12 items-center">
                 {/* Search Box */}
                 <div className="relative lg:col-span-5">
-                  <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                  <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
                   <input
                     type="text"
                     placeholder="Cari judul asesmen, mapel, guru pengampu..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200/90 bg-white py-2 pl-9 pr-8 text-xs font-medium text-slate-800 placeholder-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:placeholder-slate-500"
+                    className="w-full rounded-xl border-2 border-[#b6f6d9] bg-white py-2 pl-9 pr-8 text-xs font-medium text-slate-800 placeholder-slate-400 focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200 dark:placeholder-slate-500"
                   />
                   {searchQuery && (
                     <button
@@ -593,10 +504,10 @@ export default function ExamResultsWorkspace({
                 {/* Filter Mata Pelajaran Dinamis */}
                 <div className="relative lg:col-span-4">
                   <BookOpen className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-                  <select
+                  <CustomSelect
                     value={selectedSubject}
                     onChange={(e) => setSelectedSubject(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-slate-200/90 bg-white py-2 pl-9 pr-8 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 cursor-pointer"
+                    className="w-full appearance-none rounded-xl border border-emerald-200/80 bg-white py-2 pl-9 pr-8 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200 cursor-pointer"
                   >
                     <option value="all">Semua Mata Pelajaran ({availableSubjects.length})</option>
                     {availableSubjects.map((subject) => (
@@ -604,26 +515,26 @@ export default function ExamResultsWorkspace({
                         {subject}
                       </option>
                     ))}
-                  </select>
+                  </CustomSelect>
                 </div>
 
                 {/* Filter Status Ketuntasan */}
                 <div className="relative lg:col-span-3 flex items-center gap-2">
-                  <select
+                  <CustomSelect
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200/90 bg-white py-2 px-3 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 cursor-pointer"
+                    className="w-full rounded-xl border border-emerald-200/80 bg-white py-2 px-3 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200 cursor-pointer"
                   >
                     <option value="all">Semua Ketuntasan</option>
                     <option value="tuntas">Tuntas (Mencapai KKM)</option>
                     <option value="belum_tuntas">Belum Tuntas / Remedial</option>
-                  </select>
+                  </CustomSelect>
 
                   {hasActiveFilters && (
                     <button
                       type="button"
                       onClick={handleResetFilters}
-                      className="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 p-2 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300 cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 p-2 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300 cursor-pointer shrink-0"
                       title="Reset Filter"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
@@ -633,7 +544,7 @@ export default function ExamResultsWorkspace({
               </div>
 
               {/* Indikator Jumlah Data */}
-              <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+              <div className="text-xs font-bold text-slate-500 dark:text-slate-400">
                 Menampilkan <span className="font-extrabold text-emerald-700 dark:text-emerald-300">{filteredItems.length}</span> dari {currentTabItems.length} hasil evaluasi
               </div>
             </div>
@@ -645,7 +556,7 @@ export default function ExamResultsWorkspace({
           /* TAB LEMBAR EVALUASI BERKALA (DENGAN TEMA TERSINKRONISASI) */
           <div className="mt-6 space-y-6">
             {/* Header Action Bar Lembar Evaluasi */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 rounded-2xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/80 rounded-xl">
               <div>
                 <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                   Laporan Perkembangan {isBoarding ? 'Santri' : 'Siswa'} Terpadu
@@ -663,19 +574,19 @@ export default function ExamResultsWorkspace({
                 </p>
               </div>
 
-              <HeroButton
-                size="sm"
-                onPress={handlePrintEvaluation}
-                className="bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 text-white text-xs font-black rounded-xl shadow-md hover:scale-[1.01] cursor-pointer self-start sm:self-auto gap-2"
+              <button
+                type="button"
+                onClick={handlePrintEvaluation}
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white border-2 border-emerald-500 px-4 py-2 text-xs font-black rounded-xl shadow-md shadow-emerald-600/20 hover:scale-[1.01] active:scale-95 cursor-pointer self-start sm:self-auto"
               >
                 <Printer className="w-4 h-4" />
                 <span>Cetak Lembar Evaluasi / PDF</span>
-              </HeroButton>
+              </button>
             </div>
 
             {/* Bagian Capaian Tahsin & Tahfizh */}
-            <div className="rounded-2xl overflow-hidden border border-emerald-200/90 dark:border-emerald-800/80 shadow-xs">
-              <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white px-4 py-3 font-black text-xs uppercase tracking-wide flex items-center gap-2">
+            <div className="rounded-xl overflow-hidden border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
+              <div className="bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-600 dark:text-white px-4 py-3 font-black text-xs uppercase tracking-wide flex items-center gap-2">
                 <BookOpen className="h-4 w-4" />
                 <span>Capaian Tahsin & Tahfizh Al-Qur'an</span>
               </div>
@@ -715,8 +626,8 @@ export default function ExamResultsWorkspace({
             </div>
 
             {/* Bagian Catatan & Rekomendasi Guru */}
-            <div className="rounded-2xl overflow-hidden border border-emerald-200/90 dark:border-emerald-800/80 shadow-xs">
-              <div className="bg-gradient-to-r from-teal-600 via-emerald-600 to-teal-700 text-white px-4 py-3 font-black text-xs uppercase tracking-wide flex items-center gap-2">
+            <div className="rounded-xl overflow-hidden border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
+              <div className="bg-white dark:bg-[#1B2433] px-4 py-3 font-black text-xs uppercase tracking-wide flex items-center gap-2">
                 <FileText className="h-4 w-4" />
                 <span>Catatan Perkembangan & Rekomendasi Guru</span>
               </div>
@@ -726,7 +637,7 @@ export default function ExamResultsWorkspace({
             </div>
 
             {/* Pesan Kemitraan Sinergi Sekolah & Orang Tua */}
-            <div className="p-5 rounded-2xl bg-emerald-50/50 dark:bg-slate-800/50 border border-emerald-200/70 dark:border-emerald-800/50 text-xs space-y-3">
+            <div className="p-5 rounded-xl bg-emerald-50/50 dark:bg-slate-800/50 border border-emerald-200/80 dark:border-emerald-800/60 text-xs space-y-3">
               <p className="font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
                 🤝 <strong>Kemitraan Pendidikan:</strong> Kami meyakini bahwa keberhasilan pendidikan Ananda merupakan hasil sinergi harmonis antara pihak sekolah dan keluarga. Mari bersama mendampingi, mengarahkan, serta mendoakan Ananda agar terus bertumbuh menjadi pribadi yang berilmu amaliah dan berakhlak mulia.
               </p>
@@ -748,9 +659,8 @@ export default function ExamResultsWorkspace({
                   <motion.div
                     key={report.id}
                     whileHover={{ y: -2 }}
-                    className="relative overflow-hidden rounded-[20px] border-2 border-emerald-200/90 bg-white p-5 shadow-xs hover:shadow-md dark:border-emerald-800/80 dark:bg-slate-900"
+                    className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-xs hover:shadow-md dark:border-emerald-800/60 dark:bg-slate-900"
                   >
-                    <div className="absolute left-0 right-0 top-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-400 to-indigo-600" />
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-100 px-2.5 py-0.5 text-[10px] font-black uppercase text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
@@ -763,7 +673,7 @@ export default function ExamResultsWorkspace({
                         <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">
                           Kelas: {report.kelas?.nama_kelas || activeStudent?.kelas?.nama_kelas || '-'} · Wali Kelas: {report.waliKelas?.nama_lengkap || report.wali_kelas?.nama || 'Wali Kelas'}
                         </p>
-                        <p className="text-[11px] text-slate-400 mt-1">
+                        <p className="text-xs text-slate-400 mt-1">
                           Diterbitkan: {formatDate(report.tanggal_terbit || report.created_at)}
                         </p>
                       </div>
@@ -772,7 +682,7 @@ export default function ExamResultsWorkspace({
                         href={`/api/portal/reports/${report.id}/download`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 px-4 py-2 text-xs font-bold text-white shadow-xs hover:shadow-md transition-all cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-[#1B2433] px-4 py-2 text-xs font-bold shadow-xs hover:shadow-md transition-all cursor-pointer shrink-0"
                       >
                         <Download className="h-3.5 w-3.5" />
                         <span>Unduh PDF</span>
@@ -797,10 +707,10 @@ export default function ExamResultsWorkspace({
                       whileHover={{ y: -2 }}
                       transition={{ duration: 0.15 }}
                       className={cn(
-                        'relative overflow-hidden rounded-[20px] border-2 p-5 shadow-xs transition-all hover:shadow-md bg-white dark:bg-slate-900',
+                        'relative overflow-hidden rounded-xl border-2 p-5 shadow-xs transition-all hover:shadow-md bg-white dark:bg-slate-900',
                         isTuntas
-                          ? 'border-emerald-200/90 dark:border-emerald-800/80 hover:border-emerald-400'
-                          : 'border-amber-200/90 dark:border-amber-800/80 hover:border-amber-400'
+                          ? 'border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700'
+                          : 'border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700'
                       )}
                     >
                       {/* Top Status Gradient Stripe */}
@@ -808,8 +718,8 @@ export default function ExamResultsWorkspace({
                         className={cn(
                           'absolute left-0 right-0 top-0 h-1.5',
                           isTuntas
-                            ? 'bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600'
-                            : 'bg-gradient-to-r from-amber-500 via-orange-400 to-amber-600'
+                            ? 'bg-white dark:bg-[#1B2433]'
+                            : 'bg-white dark:bg-[#1B2433]'
                         )}
                       />
 
@@ -817,27 +727,25 @@ export default function ExamResultsWorkspace({
                         <div>
                           {/* Top Tag & Status Chip */}
                           <div className="flex items-start justify-between gap-2">
-                            <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-black uppercase tracking-wide text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80 truncate max-w-[200px]">
+                            <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-black uppercase tracking-wide text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 truncate max-w-[200px]">
                               <BookOpen className="h-3 w-3 shrink-0" />
                               <span className="truncate">
                                 {item.subject || item.mata_pelajaran || 'Mata Pelajaran'}
                               </span>
                             </span>
 
-                            <HeroChip
-                              size="sm"
-                              variant="flat"
+                            <span
                               className={cn(
                                 'font-black text-[10px] border px-2 py-0.5',
                                 isUjian
-                                  ? 'bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950 dark:text-sky-300 dark:border-sky-800'
+                                  ? 'bg-sky-100 text-sky-900 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 dark:border-emerald-800/60'
                                   : isTugas
-                                  ? 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-800'
-                                  : 'bg-indigo-100 text-indigo-900 border-indigo-300 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800'
+                                    ? 'bg-amber-100 text-amber-900 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
+                                    : 'bg-indigo-100 text-indigo-900 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950 dark:text-indigo-300 dark:border-emerald-800/60'
                               )}
                             >
                               {isUjian ? 'Ujian CBT' : isTugas ? 'Tugas KBM' : 'Komponen Rapor'}
-                            </HeroChip>
+                            </span>
                           </div>
 
                           {/* Judul Asesmen */}
@@ -854,7 +762,7 @@ export default function ExamResultsWorkspace({
 
                           {/* Catatan Guru jika ada */}
                           {item.notes && (
-                            <div className="mt-3 rounded-xl border border-slate-100 bg-slate-50/80 p-2.5 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-300 italic">
+                            <div className="mt-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/80 p-2.5 text-xs text-slate-700 dark:border-emerald-800/60 dark:bg-slate-800/50 dark:text-slate-300 italic">
                               <span className="font-bold not-italic text-slate-500">Catatan Guru: </span>
                               "{item.notes}"
                             </div>
@@ -862,13 +770,13 @@ export default function ExamResultsWorkspace({
                         </div>
 
                         {/* Nilai Skor & Status Ketuntasan */}
-                        <div className="mt-2 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 flex-wrap">
+                        <div className="mt-2 pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between gap-3 flex-wrap">
                           <div className="space-y-0.5 min-w-[120px]">
                             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">
                               Standar KKM: {item.kkm ?? '-'}
                             </span>
                             {item.correct != null && (
-                              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                                 Benar: {item.correct} · Salah: {item.wrong} · Kosong: {item.empty}
                               </div>
                             )}
@@ -881,8 +789,8 @@ export default function ExamResultsWorkspace({
                                   className={cn(
                                     'inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black border shrink-0',
                                     isTuntas
-                                      ? 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800'
-                                      : 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-800'
+                                      ? 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+                                      : 'bg-amber-100 text-amber-900 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
                                   )}
                                 >
                                   {isTuntas ? (
@@ -930,7 +838,7 @@ export default function ExamResultsWorkspace({
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="mt-2 inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 cursor-pointer"
+                    className="mt-2 inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 cursor-pointer"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     Reset Filter Pencarian
@@ -940,7 +848,7 @@ export default function ExamResultsWorkspace({
             )}
           </div>
         )}
-      </HeroCard>
+      </div>
     </div>
   )
 }

@@ -10,7 +10,7 @@ import { cn } from '../../lib/utils'
 
 export const Select = React.forwardRef(({ className, children, ...props }, ref) => {
   return (
-    <HeroSelect ref={ref} className={cn('relative w-full', className)} {...props}>
+    <HeroSelect ref={ref} className={cn('relative w-full min-w-0', className)} {...props}>
       {children}
     </HeroSelect>
   )
@@ -22,14 +22,16 @@ export const SelectTrigger = React.forwardRef(({ className, children, ...props }
     <HeroSelect.Trigger
       ref={ref}
       className={cn(
-        'flex h-10 w-full items-center justify-between rounded-xl border border-slate-200/80 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 shadow-xs focus:border-[#0E5C44] focus:outline-none focus:ring-2 focus:ring-[#0E5C44]/20 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-100 dark:focus:border-[#3FBF75] dark:focus:ring-[#3FBF75]/20 cursor-pointer',
+        'flex h-10 w-full items-center justify-between rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white px-3.5 py-2 text-sm font-medium text-slate-800 shadow-xs focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50 dark:border-emerald-700/80 dark:bg-[#111827] dark:text-slate-100 dark:focus:border-emerald-500 cursor-pointer min-w-0 overflow-hidden transition-all duration-200',
         className
       )}
       {...props}
     >
-      {children}
+      <div className="flex-1 min-w-0 truncate text-left overflow-hidden">
+        {children}
+      </div>
       <HeroSelect.Indicator>
-        <ChevronDown className="size-4 opacity-50 shrink-0" />
+        <ChevronDown className="size-4 opacity-80 text-emerald-600 dark:text-emerald-400 shrink-0 ml-1.5" />
       </HeroSelect.Indicator>
     </HeroSelect.Trigger>
   )
@@ -41,7 +43,7 @@ export const SelectValue = HeroSelect.Value
 export const SelectLabel = React.forwardRef(({ className, ...props }, ref) => (
   <label
     ref={ref}
-    className={cn('block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5', className)}
+    className={cn('block text-xs font-bold text-emerald-900 dark:text-emerald-300 mb-1.5', className)}
     {...props}
   />
 ))
@@ -52,12 +54,12 @@ export const SelectContent = React.forwardRef(({ className, children, ...props }
     <HeroSelect.Popover
       ref={ref}
       className={cn(
-        'z-50 min-w-[8rem] overflow-hidden rounded-xl border border-slate-200 bg-white p-1 shadow-lg dark:border-slate-800 dark:bg-[#1B2433] animate-in fade-in zoom-in-95',
+        'z-50 w-[var(--trigger-width)] min-w-[var(--trigger-width)] max-w-[var(--trigger-width)] overflow-hidden rounded-xl border border-emerald-200/90 dark:border-emerald-800/80 bg-white dark:bg-card-dark shadow-xl shadow-emerald-950/10 animate-in fade-in zoom-in-95 !max-h-60',
         className
       )}
       {...props}
     >
-      <HeroListBox className="outline-none space-y-0.5">
+      <HeroListBox className="outline-none space-y-0.5 max-h-56 overflow-y-auto p-1.5 focus:outline-none">
         {children}
       </HeroListBox>
     </HeroSelect.Popover>
@@ -70,7 +72,7 @@ export const SelectItem = React.forwardRef(({ className, children, ...props }, r
     <HeroListBoxItem
       ref={ref}
       className={cn(
-        'relative flex w-full cursor-pointer select-none items-center rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-medium text-slate-700 outline-none hover:bg-emerald-50 hover:text-emerald-900 dark:text-slate-200 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 transition-colors',
+        'relative flex w-full cursor-pointer select-none items-center rounded-lg px-2 py-1.5 text-sm font-medium text-emerald-950 outline-none hover:bg-emerald-100/70 hover:text-emerald-950 dark:text-emerald-100 dark:hover:bg-emerald-950/70 dark:hover:text-emerald-200 transition-colors truncate',
         className
       )}
       {...props}
@@ -85,5 +87,8 @@ Select.propTypes = { className: PropTypes.string, children: PropTypes.node }
 SelectTrigger.propTypes = { className: PropTypes.string, children: PropTypes.node }
 SelectContent.propTypes = { className: PropTypes.string, children: PropTypes.node }
 SelectItem.propTypes = { className: PropTypes.string, children: PropTypes.node }
+
+export { default as CustomSelect } from './CustomSelect'
+export { default as AppSelect } from './CustomSelect'
 
 export default Select

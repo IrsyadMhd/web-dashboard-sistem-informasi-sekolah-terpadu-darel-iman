@@ -1,9 +1,9 @@
 import React from 'react'
 import {
-  RotateCcw,
-  Calendar,
-  Building2,
-  Tag,
+ RotateCcw,
+ Calendar,
+ Building2,
+ Tag,
 } from 'lucide-react'
 import ActionDropdown from '../app/ActionDropdown'
 import AppBadge from '../app/AppBadge'
@@ -17,130 +17,138 @@ export default function KurikulumTable({
   onDelete,
   onRestore,
 }) {
-  const getJenisBadgeColor = (jenis) => {
-    switch (jenis) {
-      case 'SIT':
-        return 'bg-emerald-50 text-emerald-700 border-emerald-200'
-      case 'Merdeka':
-        return 'bg-blue-50 text-blue-700 border-blue-200'
-      case 'Nasional':
-        return 'bg-indigo-50 text-indigo-700 border-indigo-200'
-      case 'Pesantren':
-        return 'bg-amber-50 text-amber-700 border-amber-200'
-      case 'Lokal':
-        return 'bg-purple-50 text-purple-700 border-purple-200'
-      default:
-        return 'bg-slate-50 text-slate-700 border-slate-200'
+  const getJenisBadgeColor = (jenis, nama = '') => {
+    const val = `${jenis || ''} ${nama || ''}`.toLowerCase()
+    if (val.includes('pesantren') || val.includes('ponpes') || val.includes('mahad')) {
+      return 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-700/80'
     }
+    if (val.includes('merdeka')) {
+      return 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80'
+    }
+    if (val.includes('nasional') || val.includes('k13')) {
+      return 'bg-cyan-100 text-cyan-800 border-cyan-300 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-700/80'
+    }
+    if (val.includes('lokal') || val.includes('tahfizh')) {
+      return 'bg-violet-100 text-violet-800 border-violet-300 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-700/80'
+    }
+    return 'bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-700/80'
+  }
+
+  const getJenjangBadgeColor = (jenjang, nama = '') => {
+    const val = `${jenjang || ''} ${nama || ''}`.toLowerCase()
+    if (val.includes('mi')) return 'bg-teal-100 text-teal-800 border-teal-300 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-700/80'
+    if (val.includes('sd')) return 'bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-700/80'
+    if (val.includes('smp') || val.includes('mts')) return 'bg-indigo-100 text-indigo-800 border-indigo-300 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-700/80'
+    if (val.includes('sma') || val.includes('ma') || val.includes('smk')) return 'bg-purple-100 text-purple-800 border-purple-300 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-700/80'
+    if (val.includes('tk') || val.includes('paud') || val.includes('ra')) return 'bg-pink-100 text-pink-800 border-pink-300 dark:bg-pink-950/60 dark:text-pink-300 dark:border-pink-700/80'
+    if (val.includes('pesantren') || val.includes('ponpes')) return 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-700/80'
+    return 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80'
   }
 
   return (
     <table className="w-full min-w-245 text-left border-collapse" aria-label="Daftar kurikulum">
-      <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90">
-        <tr className="border-b-2 border-emerald-200/90 dark:border-emerald-800/80 bg-transparent text-emerald-950 dark:text-emerald-200">
-          <th className="py-3.5 px-4 w-12 text-center font-extrabold text-[11px] uppercase tracking-wider bg-transparent">NO</th>
-          <th className="py-3.5 px-4 w-16 text-center font-extrabold text-[11px] uppercase tracking-wider bg-transparent">JENJANG</th>
-          <th className="py-3.5 px-4 font-extrabold text-[11px] uppercase tracking-wider bg-transparent">KODE & NAMA KURIKULUM</th>
-          <th className="py-3.5 px-4 font-extrabold text-[11px] uppercase tracking-wider bg-transparent">JENIS & JENJANG</th>
-          <th className="py-3.5 px-4 font-extrabold text-[11px] uppercase tracking-wider bg-transparent">UNIT & TAHUN AJARAN</th>
-          <th className="py-3.5 px-4 text-center font-extrabold text-[11px] uppercase tracking-wider bg-transparent">STATUS</th>
-          <th className="py-3.5 px-4 text-center w-24 font-extrabold text-[11px] uppercase tracking-wider bg-transparent">AKSI</th>
+      <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-emerald-950 dark:text-emerald-200 font-extrabold uppercase tracking-wider text-xs">
+        <tr className="border-b border-emerald-200/80 dark:border-emerald-800/60 bg-transparent text-emerald-950 dark:text-emerald-200">
+          <th className="py-3.5 px-4 font-extrabold text-xs uppercase tracking-wider bg-transparent">KURIKULUM &amp; JENJANG</th>
+          <th className="py-3.5 px-4 font-extrabold text-xs uppercase tracking-wider bg-transparent">JENIS KURIKULUM</th>
+          <th className="py-3.5 px-4 font-extrabold text-xs uppercase tracking-wider bg-transparent">UNIT &amp; TAHUN AJARAN</th>
+          <th className="py-3.5 px-4 text-center font-extrabold text-xs uppercase tracking-wider bg-transparent">STATUS</th>
+          <th className="py-3.5 px-4 text-right w-16 sm:w-20 select-none bg-transparent">Aksi</th>
         </tr>
       </thead>
       <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 text-xs font-medium">
-            {data.map((item, idx) => {
-              const rowNumber = (page - 1) * perPage + idx + 1
-              const isTerhapus = !!item.deleted_at
+        {data.map((item) => {
+          const isTerhapus = !!item.deleted_at
 
-              return (
-                <tr
-                  key={item.id}
-                  onClick={onDetail ? () => onDetail(item) : undefined}
-                  title={onDetail ? 'Klik baris untuk melihat detail kurikulum' : undefined}
-                  className={`hover:bg-emerald-50/40 dark:hover:bg-slate-800/50 transition-colors ${
-                    onDetail ? 'cursor-pointer' : ''
-                  } ${isTerhapus ? 'bg-rose-50/30 dark:bg-rose-950/20 opacity-75' : ''}`}
-                >
-                  {/* No */}
-                  <td className="py-3.5 px-4 text-center text-slate-500 dark:text-slate-400 font-bold">
-                    {rowNumber}
-                  </td>
+          return (
+            <tr
+              key={item.id}
+              onClick={onDetail ? () => onDetail(item) : undefined}
+              title={onDetail ? 'Klik baris untuk melihat detail kurikulum' : undefined}
+              className={`hover:bg-emerald-50/40 dark:hover:bg-slate-800/50 transition-colors ${
+                onDetail ? 'cursor-pointer' : ''
+              } ${isTerhapus ? 'bg-rose-50/30 dark:bg-rose-950/20 opacity-75' : ''}`}
+            >
+              {/* Kurikulum & Jenjang */}
+              <td className="py-3.5 px-4">
+                <div className="flex items-center gap-3">
+                  <div className="size-9 rounded-xl bg-white dark:bg-[#1B2433] font-black text-xs flex items-center justify-center shadow-sm shrink-0 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300">
+                    {(item.jenjang || 'SD').slice(0, 3)}
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="font-bold text-slate-900 dark:text-white text-xs leading-snug">
+                      {item.nama_kurikulum}
+                    </span>
+                    <span className="font-mono text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
+                      {item.kode_kurikulum}
+                    </span>
+                  </div>
+                </div>
+              </td>
 
-                  {/* Jenjang Badge */}
-                  <td className="py-3.5 px-4 text-center">
-                    <div className="size-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white font-black text-xs flex items-center justify-center shadow-sm mx-auto border border-emerald-500/30">
-                      {(item.jenjang || 'SD').slice(0, 3)}
-                    </div>
-                  </td>
+              {/* Jenis Kurikulum */}
+              <td className="py-3.5 px-4">
+                <div className="flex items-center gap-2 flex-wrap">
+                  {item.jenis_kurikulum && String(item.jenis_kurikulum).toUpperCase() !== 'SIT' && (
+                    <span
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border ${getJenisBadgeColor(
+                        item.jenis_kurikulum,
+                        item.nama_kurikulum
+                      )}`}
+                    >
+                      <Tag className="w-3 h-3" />
+                      {item.jenis_kurikulum}
+                    </span>
+                  )}
+                  <span className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase border ${getJenjangBadgeColor(item.jenjang, item.nama_kurikulum)}`}>
+                    {item.jenjang}
+                  </span>
+                </div>
+              </td>
 
-                  {/* Kode & Nama */}
-                  <td className="py-3.5 px-4">
-                    <div className="flex flex-col">
-                      <span className="font-bold text-slate-900 dark:text-white text-sm leading-snug">
-                        {item.nama_kurikulum}
-                      </span>
-                      <span className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
-                        {item.kode_kurikulum}
-                      </span>
-                    </div>
-                  </td>
+              {/* Unit & Tahun Ajaran */}
+              <td className="py-3.5 px-4">
+                <div className="flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200">
+                  <Building2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <span>{item.unit_pendidikan_nama || '-'}</span>
+                </div>
+                <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <Calendar className="w-3 h-3 text-slate-400 shrink-0" />
+                  <span>{item.tahun_ajaran_nama || '-'}</span>
+                  {item.semester_nama && <span>• {item.semester_nama}</span>}
+                </div>
+              </td>
 
-                  {/* Jenis & Jenjang */}
-                  <td className="py-3.5 px-4">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border ${getJenisBadgeColor(
-                          item.jenis_kurikulum
-                        )}`}
-                      >
-                        <Tag className="w-3 h-3" />
-                        {item.jenis_kurikulum}
-                      </span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 uppercase border border-slate-200 dark:border-slate-700">
-                        {item.jenjang}
-                      </span>
-                    </div>
-                  </td>
+              {/* Status */}
+              <td className="py-3.5 px-4 text-center">
+                <AppBadge variant={isTerhapus ? 'danger' : item.status ? 'success' : 'warning'} dot>
+                  {isTerhapus ? 'Terhapus' : item.status ? 'Aktif' : 'Non-Aktif'}
+                </AppBadge>
+              </td>
 
-                  {/* Unit & Tahun Ajaran */}
-                  <td className="py-3.5 px-4">
-                    <div className="flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200">
-                      <Building2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>{item.unit_pendidikan_nama || '-'}</span>
-                    </div>
-                    <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                      <Calendar className="w-3 h-3 text-slate-400 shrink-0" />
-                      <span>{item.tahun_ajaran_nama || '-'}</span>
-                      {item.semester_nama && <span>• {item.semester_nama}</span>}
-                    </div>
-                  </td>
-
-                  {/* Status */}
-                  <td className="py-3.5 px-4 text-center">
-                    <AppBadge variant={isTerhapus ? 'danger' : item.status ? 'success' : 'warning'} dot>
-                      {isTerhapus ? 'Terhapus' : item.status ? 'Aktif' : 'Nonaktif'}
-                    </AppBadge>
-                  </td>
-
-                  {/* Action Buttons */}
-                  <td className="py-3.5 px-4 text-center" onClick={(e) => e.stopPropagation()}>
-                    <div className="inline-flex items-center justify-center">
-                      <ActionDropdown
-                        onView={onDetail ? () => onDetail(item) : undefined}
-                        onEdit={!isTerhapus && onEdit ? () => onEdit(item) : undefined}
-                        onDelete={!isTerhapus && onDelete ? () => onDelete(item) : undefined}
-                        extraItems={isTerhapus && onRestore ? [{
-                          label: 'Pulihkan',
-                          icon: <RotateCcw className="h-4 w-4 text-emerald-600" />,
-                          onClick: () => onRestore(item),
-                        }] : []}
-                      />
-                    </div>
-                  </td>
-                </tr>
-              )
-            })}
-          </tbody>
+              {/* Aksi */}
+              <td className="py-3.5 px-4 text-right" onClick={(e) => e.stopPropagation()}>
+                {isTerhapus ? (
+                  <button
+                    type="button"
+                    onClick={() => onRestore && onRestore(item)}
+                    className="p-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 transition-colors cursor-pointer"
+                    title="Pulihkan Data"
+                  >
+                    <RotateCcw className="w-4 h-4" />
+                  </button>
+                ) : (
+                  <ActionDropdown
+                    onView={onDetail ? () => onDetail(item) : undefined}
+                    onEdit={onEdit ? () => onEdit(item) : undefined}
+                    onDelete={onDelete ? () => onDelete(item) : undefined}
+                  />
+                )}
+              </td>
+            </tr>
+          )
+        })}
+      </tbody>
     </table>
   )
 }

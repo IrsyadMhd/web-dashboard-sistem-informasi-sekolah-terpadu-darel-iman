@@ -1,8 +1,18 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { motion } from 'framer-motion'
-import { useSearchParams } from 'react-router-dom'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState
+} from 'react'
+import {
+  motion
+} from 'framer-motion'
+import {
+  useSearchParams
+} from 'react-router-dom'
 import AppBreadcrumb from '../components/app/AppBreadcrumb'
 import AppTabs from '../components/app/AppTabs'
+import PortalGateLockBanner from '../components/portal/PortalGateLockBanner'
 import {
   AlertCircle,
   Award,
@@ -35,11 +45,14 @@ import {
   TrendingUp,
   UserCheck,
   UserRound,
-  Users,
+  Users
 } from 'lucide-react'
 
-import { familyPortalService } from '../services/familyPortalService'
+import {
+  familyPortalService
+} from '../services/familyPortalService'
 import api from '../services/api'
+import { KpiStatCard } from '../components/app'
 import StudentProfileWorkspace from '../components/portal/StudentProfileWorkspace'
 import SchoolInformationWorkspace from '../components/portal/SchoolInformationWorkspace'
 import ClassScheduleWorkspace from '../components/portal/ClassScheduleWorkspace'
@@ -60,32 +73,45 @@ import ChatGuruWorkspace from '../components/portal/ChatGuruWorkspace'
 import AcademicCalendarModal from '../components/calendar/AcademicCalendarModal'
 
 // HeroUI Core Components
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  Avatar,
+  AvatarFallback
+} from '@/components/ui/avatar'
+import {
+  Badge
+} from '@/components/ui/badge'
+import {
+  Button
+} from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle
+} from '@/components/ui/card'
 
 
 const menu = [
-  ['ringkasan', 'Dashboard', Sparkles, 'bg-sky-100/90 text-sky-600 border-sky-200/90 hover:bg-sky-200'],
-  ['profile', 'Profil & Biodata', UserRound, 'bg-blue-100/90 text-blue-600 border-blue-200/90 hover:bg-blue-200'],
-  ['calendar', 'Kalender Akademik', CalendarDays, 'bg-cyan-100/90 text-cyan-600 border-cyan-200/90 hover:bg-cyan-200'],
-  ['announcements', 'Informasi Sekolah', Megaphone, 'bg-indigo-100/90 text-indigo-600 border-indigo-200/90 hover:bg-indigo-200'],
-  ['schedules', 'Jadwal', CalendarDays, 'bg-violet-100/90 text-violet-600 border-violet-200/90 hover:bg-violet-200'],
-  ['materials', 'Materi', BookOpen, 'bg-purple-100/90 text-purple-600 border-purple-200/90 hover:bg-purple-200'],
-  ['assignments', 'Tugas', ClipboardList, 'bg-fuchsia-100/90 text-fuchsia-600 border-fuchsia-200/90 hover:bg-fuchsia-200'],
+  ['ringkasan', 'Dashboard', Sparkles, 'bg-sky-100/90 text-sky-600 border-emerald-200/80 hover:bg-sky-200'],
+  ['profile', 'Profil & Biodata', UserRound, 'bg-blue-100/90 text-blue-600 border-emerald-200/80 hover:bg-blue-200'],
+  ['calendar', 'Kalender Akademik', CalendarDays, 'bg-cyan-100/90 text-cyan-600 border-emerald-200/80 hover:bg-cyan-200'],
+  ['announcements', 'Informasi Sekolah', Megaphone, 'bg-indigo-100/90 text-indigo-600 border-emerald-200/80 hover:bg-indigo-200'],
+  ['schedules', 'Jadwal', CalendarDays, 'bg-violet-100/90 text-violet-600 border-emerald-200/80 hover:bg-violet-200'],
+  ['materials', 'Materi', BookOpen, 'bg-purple-100/90 text-purple-600 border-emerald-200/80 hover:bg-purple-200'],
+  ['assignments', 'Tugas', ClipboardList, 'bg-fuchsia-100/90 text-fuchsia-600 border-emerald-200/80 hover:bg-fuchsia-200'],
   ['tahfizh', 'Tahfizh', BookOpenCheck, 'bg-emerald-100/90 text-emerald-600 border-emerald-200/90 hover:bg-emerald-200'],
-  ['bahasa', 'Pembiasaan Bahasa', Languages, 'bg-teal-100/90 text-teal-700 border-teal-200/90 hover:bg-teal-200'],
-  ['grades', 'Nilai', Award, 'bg-teal-100/90 text-teal-600 border-teal-200/90 hover:bg-teal-200'],
-  ['student-notes', 'Buku Penghubung', BookOpenCheck, 'bg-cyan-100/90 text-cyan-600 border-cyan-200/90 hover:bg-cyan-200'],
-  ['discipline', 'Tata Tertib & Poin', ShieldAlert, 'bg-rose-100/90 text-rose-600 border-rose-200/90 hover:bg-rose-200'],
+  ['bahasa', 'Pembiasaan Bahasa', Languages, 'bg-teal-100/90 text-teal-700 border-emerald-200/80 hover:bg-teal-200'],
+  ['grades', 'Nilai', Award, 'bg-teal-100/90 text-teal-600 border-emerald-200/80 hover:bg-teal-200'],
+  ['student-notes', 'Buku Penghubung', BookOpenCheck, 'bg-cyan-100/90 text-cyan-600 border-emerald-200/80 hover:bg-cyan-200'],
+  ['discipline', 'Tata Tertib & Poin', ShieldAlert, 'bg-rose-100/90 text-rose-600 border-emerald-200/80 hover:bg-rose-200'],
   ['bills', 'Tagihan & SPP', Receipt, 'bg-emerald-100/90 text-emerald-600 border-emerald-200/90 hover:bg-emerald-200'],
-  ['mutabaah', 'Mutabaah', HeartHandshake, 'bg-amber-100/90 text-amber-600 border-amber-200/90 hover:bg-amber-200'],
-  ['attendance', 'Absensi', CalendarCheck, 'bg-orange-100/90 text-orange-600 border-orange-200/90 hover:bg-orange-200'],
-  ['kisi', 'Kisi-kisi', FileText, 'bg-yellow-100/90 text-yellow-700 border-yellow-200/90 hover:bg-yellow-200'],
-  ['ujian', 'Ujian CBT', FileCheck2, 'bg-lime-100/90 text-lime-700 border-lime-200/90 hover:bg-lime-200'],
-  ['hasil', 'Hasil & Rapor', Award, 'bg-rose-100/90 text-rose-600 border-rose-200/90 hover:bg-rose-200'],
-  ['chat', 'Chat Guru / Musyrif', MessageCircle, 'bg-pink-100/90 text-pink-600 border-pink-200/90 hover:bg-pink-200'],
+  ['mutabaah', 'Mutabaah', HeartHandshake, 'bg-amber-100/90 text-amber-600 border-emerald-200/80 hover:bg-amber-200'],
+  ['attendance', 'Absensi', CalendarCheck, 'bg-orange-100/90 text-orange-600 border-emerald-200/90 hover:bg-orange-200'],
+  ['kisi', 'Kisi-kisi', FileText, 'bg-yellow-100/90 text-yellow-700 border-emerald-200/80 hover:bg-yellow-200'],
+  ['ujian', 'Ujian CBT', FileCheck2, 'bg-lime-100/90 text-lime-700 border-emerald-200/80 hover:bg-lime-200'],
+  ['hasil', 'Hasil & Rapor', Award, 'bg-rose-100/90 text-rose-600 border-emerald-200/80 hover:bg-rose-200'],
+  ['chat', 'Chat Guru / Musyrif', MessageCircle, 'bg-pink-100/90 text-pink-600 border-emerald-200/80 hover:bg-pink-200'],
 ]
 
 const unwrap = (response) => {
@@ -111,9 +137,13 @@ export default function ParentPortalPage() {
   const [childId, setChildId] = useState('')
   const [viewAllChildren, setViewAllChildren] = useState(false)
   const [dashboard, setDashboard] = useState(null)
+  const [todayTimeline, setTodayTimeline] = useState({ activities: [], loading: false, error: null })
+  const [todaySchedulesData, setTodaySchedulesData] = useState({ items: [], dateFormatted: '', loading: false, error: null })
   const [active, setActive] = useState(() => (menu.some(([id]) => id === requestedTab) ? requestedTab : 'ringkasan'))
 
   const [records, setRecords] = useState([])
+  const [billsMeta, setBillsMeta] = useState(null)
+  const [childGate, setChildGate] = useState(null)
   const [tahfizhAchievement, setTahfizhAchievement] = useState(null)
   const [permissionsRecords, setPermissionsRecords] = useState([])
   const [examGridsRecords, setExamGridsRecords] = useState([])
@@ -155,6 +185,8 @@ export default function ParentPortalPage() {
     setChildId(id)
     setRecords([])
     setDashboard(null)
+    setTodayTimeline({ activities: [], loading: true, error: null })
+    setTodaySchedulesData({ items: [], dateFormatted: '', loading: true, error: null })
     setResultsData(null)
     setCbtOverview(null)
     setExamGridsRecords([])
@@ -180,8 +212,54 @@ export default function ParentPortalPage() {
     setError('')
     try {
       if (active === 'ringkasan') {
-        const res = await familyPortalService.dashboard(childId).catch(() => ({ data: null }))
-        setDashboard(res?.data || res || null)
+        const todayStr = new Intl.DateTimeFormat('en-CA').format(new Date())
+        setTodayTimeline((prev) => ({ ...prev, loading: true, error: null }))
+        setTodaySchedulesData((prev) => ({ ...prev, loading: true, error: null }))
+        const [res, tlRes, schRes] = await Promise.allSettled([
+          familyPortalService.dashboard(childId),
+          api.get('/portal/today-live-timeline', { headers: { 'X-Child-Id': childId }, params: { date: todayStr } }),
+          api.get('/portal/schedules', { headers: { 'X-Child-Id': childId }, params: { date: todayStr } }),
+        ])
+        const dashPayload = res.status === 'fulfilled' ? (res.value?.data || res.value || null) : null
+        setDashboard(dashPayload)
+
+        if (tlRes.status === 'fulfilled') {
+          const tlData = tlRes.value?.data?.data || {}
+          setTodayTimeline({
+            activities: Array.isArray(tlData.activities) ? tlData.activities : [],
+            loading: false,
+            error: null,
+          })
+        } else {
+          const errStatus = tlRes.reason?.response?.status
+          setTodayTimeline({
+            activities: [],
+            loading: false,
+            error: errStatus === 403 ? 'Terkunci oleh status pembayaran SPP.' : 'Gagal memuat aktivitas hari ini.',
+          })
+        }
+
+        if (schRes.status === 'fulfilled') {
+          const schData = schRes.value?.data?.data || {}
+          const schList = Array.isArray(schData.today_schedules)
+            ? schData.today_schedules
+            : (Array.isArray(dashPayload?.schedules_today) ? dashPayload.schedules_today : [])
+          setTodaySchedulesData({
+            items: schList,
+            dateFormatted: schData.selected_date_formatted || new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()),
+            loading: false,
+            error: null,
+          })
+        } else {
+          const errStatus = schRes.reason?.response?.status
+          const fallbackDashSched = Array.isArray(dashPayload?.schedules_today) ? dashPayload.schedules_today : []
+          setTodaySchedulesData({
+            items: errStatus === 403 ? [] : fallbackDashSched,
+            dateFormatted: new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()),
+            loading: false,
+            error: errStatus === 403 ? 'Terkunci oleh status pembayaran SPP.' : (fallbackDashSched.length === 0 ? 'Gagal memuat jadwal hari ini.' : null),
+          })
+        }
         setRecords([])
       } else if (active === 'profile') {
         const [profileResponse, dashboardResponse] = await Promise.all([
@@ -239,14 +317,39 @@ export default function ParentPortalPage() {
         setRecords(res.data?.data || null)
       } else if (active === 'bills') {
         setRecords([])
-        const res = await api.get('/portal/bills', { headers: { 'X-Child-Id': childId } }).catch(() => ({ data: { data: [] } }))
-        const list = res.data?.data?.data ?? res.data?.data ?? []
-        setRecords(Array.isArray(list) ? list : [])
+        try {
+          const res = await api.get('/portal/bills', { headers: { 'X-Child-Id': childId } })
+          const data = res.data || {}
+          const list = data?.data?.data ?? data?.data ?? []
+          setRecords(Array.isArray(list) ? list : [])
+          setBillsMeta({
+            sipdeiStatus: data?.sipdei_status || (Array.isArray(list) && list.length > 0 ? 'OK' : 'NO_BILLS'),
+            message: data?.message || '',
+            studentContext: data?.student_context || null,
+            sipdeiMeta: data?.sipdei_meta || null,
+          })
+          if (data?.portal_gate) setChildGate(data.portal_gate)
+        } catch (err) {
+          const errData = err?.response?.data || {}
+          setRecords([])
+          setBillsMeta({
+            sipdeiStatus: errData?.sipdei_status || 'SERVICE_UNAVAILABLE',
+            message: errData?.message || 'Layanan SIPDEI sedang terganggu atau tidak dapat dijangkau.',
+            studentContext: errData?.student_context || null,
+            sipdeiMeta: errData?.sipdei_meta || null,
+          })
+          if (errData?.portal_gate) setChildGate(errData.portal_gate)
+        }
       } else if (active === 'schedules') {
         setRecords([])
-        const res = await familyPortalService.list('schedules', childId).catch(() => ({ data: [] }))
-        const payload = res?.data || res || []
-        setRecords(payload)
+        try {
+          const res = await api.get('/portal/schedules', { headers: { 'X-Child-Id': childId } })
+          setRecords(res.data?.data ?? res.data ?? [])
+          setChildGate(null)
+        } catch (err) {
+          if (err?.response?.data?.gate_blocked) setChildGate({ allowed: false, ...err.response.data })
+          setRecords([])
+        }
       } else if (active === 'calendar') {
         setRecords([])
         const res = await api.get('/portal/academic-calendar', { params: childId ? { child_id: childId } : {} }).catch(() => ({ data: { data: [] } }))
@@ -268,6 +371,21 @@ export default function ParentPortalPage() {
       setLoading(false)
     }
   }, [active, childId, viewAllChildren])
+
+  useEffect(() => {
+    if (!childId) {
+      setChildGate(null)
+      return
+    }
+    let mounted = true
+    setChildGate(null)
+    api.get('/portal/access-status', { headers: { 'X-Child-Id': childId } })
+      .then((res) => {
+        if (mounted && res.data?.data) setChildGate(res.data.data)
+      })
+      .catch(() => { })
+    return () => { mounted = false }
+  }, [childId])
 
   useEffect(() => {
     load()
@@ -324,7 +442,7 @@ export default function ParentPortalPage() {
     if (childUnitName) {
       try {
         localStorage.setItem('portal_active_child_unit', childUnitName)
-      } catch {}
+      } catch { }
     }
   }, [childUnitName])
 
@@ -391,60 +509,64 @@ export default function ParentPortalPage() {
 
       {/* MODERN HERO CARD HEADER */}
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-        <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-500/30 bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-emerald-600/15 p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:bg-gradient-to-r dark:from-emerald-950/70 dark:via-teal-950/50 dark:to-slate-900">
-          <div className="pointer-events-none absolute -top-12 -right-12 h-48 w-48 rounded-full bg-gradient-to-br from-emerald-500/30 via-teal-400/20 to-transparent blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-gradient-to-tr from-teal-500/20 via-emerald-400/20 to-transparent blur-3xl" />
+        <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
 
-          <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-4">
-              <div className="flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-xl shadow-emerald-600/40 border border-emerald-300/40 dark:from-emerald-400 dark:via-emerald-500 dark:to-teal-600">
-                <HeartHandshake className="size-6 sm:size-7 text-white" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-3.5 py-1 text-xs font-extrabold text-white shadow-md shadow-emerald-600/30">
-                    <Sparkles className="size-3 text-amber-300 animate-pulse" />
-                    Portal Wali Murid Terpadu
-                  </span>
-                  {activeChild && (
-                    <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                      Anak Aktif: {activeChild.full_name}{activeChild.unit_name ? ` (${activeChild.unit_name})` : ''}
-                    </span>
-                  )}
+          <div className="relative z-10 flex flex-col gap-3">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-4">
+                <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
+                  <HeartHandshake className="size-6 sm:size-7 text-white" />
                 </div>
-                <h1 className="mt-1.5 text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-                  Portal Orang Tua / Wali Murid
-                </h1>
-                <p className="mt-0.5 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 w-full">
-                  Pantau perkembangan nilai akademik, progres tahfizh Al-Qur'an, mutabaah harian, presensi, jadwal, serta pengumuman sekolah terpadu.
-                </p>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
+                      <Sparkles className="size-3 animate-pulse text-white" />
+                      Portal Wali Murid Terpadu
+                    </span>
+                    {activeChild && (
+                      <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
+                        Anak Aktif: {activeChild.full_name}{activeChild.unit_name ? ` (${activeChild.unit_name})` : ''}
+                      </span>
+                    )}
+                  </div>
+                  <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+                    Portal Orang Tua / Wali Murid
+                  </h1>
+                </div>
+              </div>
+
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsCalendarModalOpen(true)}
+                  className="flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white/95 px-3.5 py-2.5 text-xs font-black text-cyan-900 shadow-sm transition hover:bg-cyan-50 dark:border-emerald-800/60 dark:bg-slate-800 dark:text-cyan-200 cursor-pointer"
+                >
+                  <CalendarDays className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
+                  <span>Kalender Akademik</span>
+                  {activeChild?.unit_name ? (
+                    <span className="rounded-md bg-cyan-100 px-1.5 py-0.5 text-[10px] text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300 font-extrabold">
+                      {activeChild.unit_name}
+                    </span>
+                  ) : null}
+                </button>
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setIsCalendarModalOpen(true)}
-                className="flex items-center gap-2 rounded-xl border border-cyan-300/80 bg-white/95 px-3.5 py-2.5 text-xs font-black text-cyan-900 shadow-sm transition hover:bg-cyan-50 dark:border-cyan-800 dark:bg-slate-800 dark:text-cyan-200 cursor-pointer"
-              >
-                <CalendarDays className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
-                <span>Kalender Akademik</span>
-                {activeChild?.unit_name ? (
-                  <span className="rounded-md bg-cyan-100 px-1.5 py-0.5 text-[10px] text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300 font-extrabold">
-                    {activeChild.unit_name}
-                  </span>
-                ) : null}
-              </button>
+            {/* Row 2: Deskripsi Full Width */}
+            <div className="w-full pt-2 border-t border-emerald-500/20 dark:border-emerald-500/30">
+              <p className="w-full text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+                Pantau perkembangan nilai akademik, progres tahfizh Al-Qur'an, mutabaah harian, presensi, jadwal, serta pengumuman sekolah terpadu.
+              </p>
             </div>
           </div>
         </div>
       </motion.div>
 
       {/* ───────────────────────────────────────────────────────────────────────────── */}
-      {/* 1. CARDS PILIHAN ANAK LINTAS UNIT (DI ATAS AKSI CEPAT & UKURAN COMPACT)     */}
+      {/* 1. CARDS PILIHAN ANAK LINTAS UNIT (DI ATAS AKSI CEPAT & UKURAN COMPACT) */}
       {/* ───────────────────────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-200/80 pb-3 dark:border-emerald-800/60">
+      <section className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:bg-[#1B2433] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3 dark:border-emerald-800/60">
           <div className="flex items-center gap-2">
             <Users className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
             <h2 className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200">
@@ -453,15 +575,14 @@ export default function ParentPortalPage() {
           </div>
 
           {/* Toggle Pilih Anak vs Ringkasan Semua */}
-          <div className="flex items-center gap-1.5 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
+          <div className="flex items-center gap-1.5 rounded-xl bg-emerald-50 p-1 dark:bg-emerald-950/40">
             <button
               type="button"
               onClick={() => setViewAllChildren(false)}
-              className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${
-                !viewAllChildren
+              className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition-all ${!viewAllChildren
                   ? 'bg-emerald-700 text-white shadow-xs dark:bg-emerald-600'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-              }`}
+                }`}
             >
               <UserCheck className="h-3.5 w-3.5" />
               <span>Pilih Anak</span>
@@ -469,11 +590,10 @@ export default function ParentPortalPage() {
             <button
               type="button"
               onClick={() => setViewAllChildren(true)}
-              className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${
-                viewAllChildren
+              className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition-all ${viewAllChildren
                   ? 'bg-emerald-700 text-white shadow-xs dark:bg-emerald-600'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-              }`}
+                }`}
             >
               <Users className="h-3.5 w-3.5" />
               <span>Ringkasan Semua ({children.length})</span>
@@ -490,15 +610,14 @@ export default function ParentPortalPage() {
               <div
                 key={c.id}
                 onClick={() => selectChild(c.id)}
-                className={`group relative cursor-pointer overflow-hidden rounded-xl p-2.5 transition-all duration-200 border ${
-                  isSelected
-                    ? 'bg-emerald-50/90 text-slate-900 shadow-md border-emerald-500 ring-2 ring-emerald-500/30 dark:bg-emerald-950/40 dark:border-emerald-500 dark:text-emerald-100'
-                    : 'bg-slate-50/70 text-slate-700 border-slate-200/80 hover:bg-slate-100 hover:border-slate-300 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
-                }`}
+                className={`group relative cursor-pointer overflow-hidden rounded-xl p-2.5 transition-all duration-200 border ${isSelected
+                    ? 'bg-emerald-50/90 text-slate-900 shadow-md border-emerald-500 ring-2 ring-emerald-500/30 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-100'
+                    : 'bg-slate-50/70 text-slate-700 border-emerald-200/80 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300 dark:bg-slate-800/60 dark:border-emerald-700/80 dark:text-slate-300 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300'
+                  }`}
               >
                 <div className="flex items-center gap-2">
-                  <Avatar className={`h-8 w-8 shrink-0 border ${isSelected ? 'border-emerald-600' : 'border-slate-300 dark:border-slate-600'}`}>
-                    <AvatarFallback className={`${isSelected ? 'bg-emerald-700 text-white' : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'} font-black text-xs`}>
+                  <Avatar className={`h-8 w-8 shrink-0 border ${isSelected ? 'border-emerald-600' : 'border-emerald-300 dark:border-emerald-600'}`}>
+                    <AvatarFallback className={`${isSelected ? 'bg-emerald-700 text-white' : 'bg-slate-200 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300'} font-black text-xs`}>
                       {c.full_name?.charAt(0) || c.name?.charAt(0) || '-'}
                     </AvatarFallback>
                   </Avatar>
@@ -516,7 +635,7 @@ export default function ParentPortalPage() {
                   </div>
                 </div>
 
-                <div className="mt-2 flex items-center justify-between border-t border-slate-200/60 pt-1.5 dark:border-slate-700/60 text-[9px] font-bold">
+                <div className="mt-2 flex items-center justify-between border-t border-emerald-200/60 pt-1.5 dark:border-emerald-700/80/60 text-[9px] font-bold">
                   <span className="text-emerald-700 dark:text-emerald-400 truncate">
                     Tahfizh: {c.tahfizh_summary || (c.tahfizh_target_pct != null ? `${c.tahfizh_target_pct}%` : '-')}
                   </span>
@@ -526,7 +645,7 @@ export default function ParentPortalPage() {
                 </div>
 
                 {isPonpes && (
-                  <span className="absolute top-1 right-1 rounded-md bg-amber-100 px-1 py-0.2 text-[8px] font-black uppercase text-amber-800 border border-amber-300 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-800">
+                  <span className="absolute top-1 right-1 rounded-md bg-amber-100 px-1 py-0.2 text-[8px] font-black uppercase text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60">
                     Ponpes
                   </span>
                 )}
@@ -537,11 +656,11 @@ export default function ParentPortalPage() {
       </section>
 
       {/* ───────────────────────────────────────────────────────────────────────────── */}
-      {/* 2. CARD AKSI CEPAT: 16 MODUL (TAMPIL DI BAWAH KETIKA CARD ANAK DIKLIK/AKTIF)  */}
+      {/* 2. CARD AKSI CEPAT: 16 MODUL (TAMPIL DI BAWAH KETIKA CARD ANAK DIKLIK/AKTIF) */}
       {/* ───────────────────────────────────────────────────────────────────────────── */}
       {!viewAllChildren && activeChild && (
-        <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-5 transition-all">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 pb-4 dark:border-emerald-800/60">
+        <section className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:bg-[#1B2433] p-5 transition-all">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                 <Sparkles className="h-5 w-5" />
@@ -550,7 +669,7 @@ export default function ParentPortalPage() {
                 <h2 className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200">
                   Aksi Cepat & Navigasi Modul Orang Tua ({menu.length} Modul)
                 </h2>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   Anak Aktif: <b className="text-emerald-700 dark:text-emerald-400">{activeChild?.full_name}</b>{activeChild?.unit_name ? ` (${activeChild.unit_name})` : ''}
                 </p>
               </div>
@@ -566,11 +685,10 @@ export default function ParentPortalPage() {
                   key={id}
                   type="button"
                   onClick={() => selectTab(id)}
-                  className={`group relative flex h-11 w-11 items-center justify-center rounded-2xl border shadow-xs transition-all duration-200 cursor-pointer ${
-                    isActive
+                  className={`group relative flex h-11 w-11 items-center justify-center rounded-xl border shadow-xs transition-all duration-200 cursor-pointer ${isActive
                       ? 'ring-2 ring-emerald-500 scale-105 shadow-md ' + colorClass
                       : colorClass + ' hover:scale-105 hover:shadow-md'
-                  }`}
+                    }`}
                   title={label}
                 >
                   <Icon className="h-5 w-5 transition-transform duration-200 group-hover:rotate-6" />
@@ -586,7 +704,7 @@ export default function ParentPortalPage() {
       )}
 
       {error && (
-        <div className="flex items-center gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs font-bold text-rose-700 dark:border-rose-900 dark:bg-rose-950/30">
+        <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 p-4 text-xs font-bold text-rose-700 dark:border-emerald-800/60 dark:bg-rose-950/30">
           <AlertCircle className="h-5 w-5 shrink-0 text-rose-600" />
           <span className="flex-1">{error}</span>
           <Button
@@ -604,11 +722,11 @@ export default function ParentPortalPage() {
       )}
 
       {/* ───────────────────────────────────────────────────────────────────────────── */}
-      {/* MAIN RENDER: ALL-CHILDREN IKHTISAR OR SINGLE CHILD DETAILED DASHBOARD        */}
+      {/* MAIN RENDER: ALL-CHILDREN IKHTISAR OR SINGLE CHILD DETAILED DASHBOARD */}
       {/* ───────────────────────────────────────────────────────────────────────────── */}
       {viewAllChildren ? (
         <section className="space-y-6">
-          <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/50 p-5 dark:border-emerald-900/60 dark:bg-emerald-950/30">
+          <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 p-5 dark:border-emerald-800/60 dark:bg-emerald-950/30">
             <div className="flex items-center gap-3">
               <Users className="h-6 w-6 text-emerald-700 dark:text-emerald-400" />
               <div>
@@ -626,10 +744,10 @@ export default function ParentPortalPage() {
             {children.map((c) => {
               const isPonpes = c.is_pesantren || c.unit_name?.toLowerCase().includes('pesantren') || c.unit_code === 'PONPES'
               return (
-                <Card key={c.id} className="overflow-hidden border-slate-200/80 shadow-md hover:shadow-xl transition-all">
-                  <CardHeader className="bg-gradient-to-r from-slate-900 to-emerald-950 p-5 text-white">
+                <div key={c.id} className="overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] shadow-md shadow-emerald-500/10 hover:shadow-lg transition-all">
+                  <div className="bg-emerald-500/10 border-b border-emerald-500/20 p-5 dark:border-emerald-800/60">
                     <div className="flex items-center justify-between gap-2">
-                      <Badge color="emerald" className="bg-white/20 text-white font-extrabold">
+                      <Badge color="emerald" className="font-extrabold">
                         {c.unit_name || '-'}
                       </Badge>
                       {isPonpes && (
@@ -638,13 +756,13 @@ export default function ParentPortalPage() {
                         </span>
                       )}
                     </div>
-                    <CardTitle className="mt-3 text-lg font-black text-white">{c.full_name}</CardTitle>
-                    <CardDescription className="text-xs text-emerald-200">
+                    <h3 className="mt-3 text-lg font-black text-slate-900 dark:text-white">{c.full_name}</h3>
+                    <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
                       {c.kelas?.nama_kelas || '-'} · NISN: {c.nisn || '-'}
-                    </CardDescription>
-                  </CardHeader>
+                    </p>
+                  </div>
 
-                  <CardContent className="p-5 space-y-4 text-xs">
+                  <div className="p-5 space-y-4 text-xs">
                     {/* Nilai Rapor */}
                     <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
                       <span className="font-bold text-slate-600 dark:text-slate-400">Rata-rata Nilai Rapor</span>
@@ -667,29 +785,29 @@ export default function ParentPortalPage() {
 
                     {/* Rincian Asrama jika Pesantren */}
                     {isPonpes && (
-                      <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-3.5 space-y-2 dark:border-amber-900/60 dark:bg-amber-950/30">
-                        <div className="flex items-center gap-2 text-amber-900 dark:text-amber-300 font-extrabold text-[11px]">
+                      <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/60 p-3.5 space-y-2 dark:border-emerald-800/60 dark:bg-amber-950/30">
+                        <div className="flex items-center gap-2 text-amber-900 dark:text-amber-300 font-extrabold text-xs">
                           <Building2 className="h-4 w-4 text-amber-600" />
                           <span>Data Pesantren / Asrama</span>
                         </div>
-                        <p className="text-[11px] text-amber-800 dark:text-amber-200">
+                        <p className="text-xs text-amber-800 dark:text-amber-200">
                           {c.asrama || '-'}
                         </p>
                         <p className="text-[10px] text-amber-700 dark:text-amber-400">
                           Musyrif: {c.musyrif || '-'}
                         </p>
                         {c.pesantren_details && (
-                          <div className="mt-2 border-t border-amber-200/80 pt-2 text-[10px] space-y-1 text-slate-700 dark:text-slate-300">
+                          <div className="mt-2 border-t border-emerald-200/80 dark:border-emerald-800/80 pt-2 text-[10px] space-y-1 text-slate-700 dark:text-slate-300">
                             <p><b>Presensi Malam:</b> {c.pesantren_details.presensi_malam || '-'}</p>
                             <p><b>Kebersihan Kamar:</b> {c.pesantren_details.kebersihan_kamar || '-'}</p>
                           </div>
                         )}
                       </div>
                     )}
-                  </CardContent>
+                  </div>
 
-                  <div className="bg-slate-50 p-4 border-t border-slate-100 flex items-center justify-between dark:bg-slate-800/40 dark:border-slate-800">
-                    <span className="text-[11px] font-bold text-slate-500">Wali Kelas: {c.wali_kelas || '-'}</span>
+                  <div className="bg-slate-50 p-4 border-t border-emerald-200/80 flex items-center justify-between dark:bg-slate-800/40 dark:border-emerald-800/60">
+                    <span className="text-xs font-bold text-slate-500">Wali Kelas: {c.wali_kelas || '-'}</span>
                     <Button
                       size="sm"
                       variant="primary"
@@ -699,7 +817,7 @@ export default function ParentPortalPage() {
                       Buka Rincian Anak →
                     </Button>
                   </div>
-                </Card>
+                </div>
               )
             })}
           </div>
@@ -715,62 +833,59 @@ export default function ParentPortalPage() {
             <div className="space-y-6">
               {/* Stat Grid Anak */}
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                <div className="rounded-[20px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-br from-emerald-50/60 to-white dark:from-emerald-950/20 dark:to-[#1B2433] p-5 shadow-xs">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 shadow-sm">
-                    <UserCheck className="h-5 w-5" />
-                  </div>
-                  <p className="mt-3 text-[10px] font-black uppercase tracking-wider text-slate-400">Kehadiran Hari Ini</p>
-                  <p className="mt-1 text-lg font-black text-slate-900 dark:text-white">
-                    {dashboard?.attendance_today || activeChild?.attendance_status || '-'}
-                  </p>
-                </div>
-
-                <div className="rounded-[20px] border-2 border-blue-300 dark:border-blue-700/80 bg-gradient-to-br from-blue-50/60 to-white dark:from-blue-950/20 dark:to-[#1B2433] p-5 shadow-xs">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 shadow-sm">
-                    <Award className="h-5 w-5" />
-                  </div>
-                  <p className="mt-3 text-[10px] font-black uppercase tracking-wider text-slate-400">Rata-rata Rapor</p>
-                  <p className="mt-1 text-lg font-black text-slate-900 dark:text-white">
-                    {activeChild?.gpa || '-'}
-                  </p>
-                </div>
-
-                <div className="rounded-[20px] border-2 border-teal-300 dark:border-teal-700/80 bg-gradient-to-br from-teal-50/60 to-white dark:from-teal-950/20 dark:to-[#1B2433] p-5 shadow-xs">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300 shadow-sm">
-                    <BookOpenCheck className="h-5 w-5" />
-                  </div>
-                  <p className="mt-3 text-[10px] font-black uppercase tracking-wider text-slate-400">Capaian Tahfizh</p>
-                  <p className="mt-1 text-lg font-black text-slate-900 dark:text-white">
-                    {activeChild?.tahfizh_summary || (dashboard?.kpi?.total_tahfizh_ayat ? `${dashboard.kpi.total_tahfizh_ayat} Ayat` : '-')}
-                  </p>
-                </div>
-
-                <div className="rounded-[20px] border-2 border-purple-300 dark:border-purple-700/80 bg-gradient-to-br from-purple-50/60 to-white dark:from-purple-950/20 dark:to-[#1B2433] p-5 shadow-xs">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300 shadow-sm">
-                    <HeartHandshake className="h-5 w-5" />
-                  </div>
-                  <p className="mt-3 text-[10px] font-black uppercase tracking-wider text-slate-400">Mutabaah Yaumiyah</p>
-                  <p className="mt-1 text-lg font-black text-slate-900 dark:text-white">
-                    {activeChild?.mutabaah_score ? `${activeChild.mutabaah_score}% Tertib` : '-'}
-                  </p>
-                </div>
+                <KpiStatCard
+                  icon={UserCheck}
+                  title="Kehadiran Hari Ini"
+                  value={dashboard?.attendance_today || activeChild?.attendance_status || '-'}
+                  description="Status presensi harian ananda"
+                  tone="emerald"
+                  onClick={() => selectTab('attendance')}
+                  ctaText="Lihat Presensi"
+                />
+                <KpiStatCard
+                  icon={Award}
+                  title="Rata-rata Rapor"
+                  value={activeChild?.gpa || '-'}
+                  description="Capaian nilai akademik"
+                  tone="indigo"
+                  onClick={() => selectTab('grades')}
+                  ctaText="Lihat Nilai"
+                />
+                <KpiStatCard
+                  icon={BookOpenCheck}
+                  title="Capaian Tahfizh"
+                  value={activeChild?.tahfizh_summary || (dashboard?.kpi?.total_tahfizh_ayat ? `${dashboard.kpi.total_tahfizh_ayat} Ayat` : '-')}
+                  description="Akumulasi setoran hafalan"
+                  tone="teal"
+                  onClick={() => selectTab('tahfizh')}
+                  ctaText="Lihat Tahfizh"
+                />
+                <KpiStatCard
+                  icon={HeartHandshake}
+                  title="Mutabaah Yaumiyah"
+                  value={activeChild?.mutabaah_score ? `${activeChild.mutabaah_score}% Tertib` : '-'}
+                  description="Indeks amalan harian"
+                  tone="purple"
+                  onClick={() => selectTab('mutabaah')}
+                  ctaText="Lihat Mutabaah"
+                />
               </div>
 
               {/* ───────────────────────────────────────────────────────────────────────────── */}
-              {/* 5 MODUL MONITORING INTEGRASI: MUTABA'AH, TAHFIZH, TARGET, ORTU & NON-PONPES  */}
+              {/* 5 MODUL MONITORING INTEGRASI: MUTABA'AH, TAHFIZH, TARGET, ORTU & NON-PONPES */}
               {/* ───────────────────────────────────────────────────────────────────────────── */}
               <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-5 space-y-5">
-                <div className="space-y-3 border-b border-emerald-200/80 pb-4 dark:border-emerald-800/60">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300">
-                      <HeartHandshake className="h-5 w-5" />
+                <div className="space-y-4 -mx-5 -mt-5 px-5 pt-4 pb-4 border-b border-emerald-500/20 dark:border-emerald-800/40 bg-emerald-500/10 dark:bg-emerald-950/40">
+                  <div className="flex items-center gap-3">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
+                      <HeartHandshake className="h-4.5 w-4.5 text-white" strokeWidth={2.2} />
                     </div>
                     <div>
-                      <h3 className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200">
-                        Pemantauan Terpadu Mutaba’ah & Tahfizh — {activeChild?.full_name}
+                      <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-900 dark:text-emerald-200 leading-tight">
+                        Pemantauan Terpadu Mutaba’ah &amp; Tahfizh — {activeChild?.full_name}
                       </h3>
-                      <p className="text-[11px] text-slate-400">
-                        Monitoring amalan yaumiyah, setoran hafalan, target & evaluasi, serta log wali murid.
+                      <p className="text-xs font-semibold text-emerald-700/80 dark:text-emerald-400/80 mt-0.5">
+                        Monitoring amalan yaumiyah, setoran hafalan, target &amp; evaluasi, serta log wali murid.
                       </p>
                     </div>
                   </div>
@@ -790,7 +905,7 @@ export default function ParentPortalPage() {
 
                   {/* Filter Periode Evaluasi Terpadu: Harian, Mingguan, Bulanan, Semester */}
                   <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1.5">
-                    <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
+                    <div className="flex items-center gap-1 p-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-700/80/80">
                       {[
                         { id: 'harian', label: 'Harian', icon: Calendar, desc: 'Catatan Terakhir' },
                         { id: 'mingguan', label: 'Mingguan', icon: CalendarDays, desc: '7 Hari Terakhir' },
@@ -804,11 +919,10 @@ export default function ParentPortalPage() {
                             key={p.id}
                             type="button"
                             onClick={() => setMonitoringPeriod(p.id)}
-                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer ${
-                              isSel
-                                ? 'bg-emerald-600 text-white shadow-xs shadow-emerald-600/30 ring-2 ring-emerald-500/20'
+                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer ${isSel
+                                ? 'bg-emerald-600 text-white shadow-xs shadow-sm ring-2 ring-emerald-500/20'
                                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/80 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-700/60'
-                            }`}
+                              }`}
                           >
                             <IconComponent className="h-3.5 w-3.5" />
                             <span>{p.label}</span>
@@ -821,7 +935,7 @@ export default function ParentPortalPage() {
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 px-3 py-1 rounded-lg border border-slate-200/60 dark:border-slate-700/60 flex items-center gap-1.5">
+                      <span className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 px-3 py-1 rounded-lg border border-emerald-200/60 dark:border-emerald-700/80/60 flex items-center gap-1.5">
                         <Clock className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                         <span>Filter:</span>
                         <b className="text-emerald-600 dark:text-emerald-400 font-black">
@@ -842,9 +956,9 @@ export default function ParentPortalPage() {
                   return (
                     <div className="space-y-4 animate-[fadeIn_0.2s_ease-out]">
                       {/* Header info tanggal/rentang & kepatuhan */}
-                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50/50 p-4 border border-emerald-200/80 dark:border-emerald-800/60 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-emerald-950/30">
+                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white dark:bg-[#1B2433] p-4 border border-emerald-200/80 dark:border-emerald-800/80 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-emerald-950/30">
                         <div className="flex items-center gap-3">
-                          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm font-black text-sm shrink-0">
+                          <div className="flex h-9 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm font-black text-sm shrink-0">
                             {scoreVal != null ? `${scoreVal}%` : '-'}
                           </div>
                           <div>
@@ -853,22 +967,22 @@ export default function ParentPortalPage() {
                                 {isHarian
                                   ? 'Kepatuhan Ibadah & Amalan Harian'
                                   : monitoringPeriod === 'mingguan'
-                                  ? 'Rata-rata Kepatuhan Mingguan (7 Hari)'
-                                  : monitoringPeriod === 'bulanan'
-                                  ? 'Rata-rata Kepatuhan Bulanan (30 Hari)'
-                                  : 'Indeks Kepatuhan Kumulatif Semester'}
+                                    ? 'Rata-rata Kepatuhan Mingguan (7 Hari)'
+                                    : monitoringPeriod === 'bulanan'
+                                      ? 'Rata-rata Kepatuhan Bulanan (30 Hari)'
+                                      : 'Indeks Kepatuhan Kumulatif Semester'}
                               </span>
                               {scoreVal != null ? (
                                 <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-900/80 dark:text-emerald-200">
                                   {scoreVal >= 90 ? 'Sangat Tertib & Istiqamah' : scoreVal >= 75 ? 'Tertib Terlaksana' : 'Perlu Peningkatan'}
                                 </span>
                               ) : (
-                                <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                                <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
                                   Belum Ada Evaluasi
                                 </span>
                               )}
                             </div>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                               {isHarian ? (
                                 <>Data Terakhir Terverifikasi: <b>{activePeriod?.date_display || activePeriod?.activity_date || 'Hari Ini'}</b></>
                               ) : (
@@ -889,9 +1003,9 @@ export default function ParentPortalPage() {
 
                       {/* Tren Skor Harian Khusus Periode Mingguan */}
                       {monitoringPeriod === 'mingguan' && Array.isArray(activePeriod?.daily_trend) && activePeriod.daily_trend.length > 0 && (
-                        <div className="rounded-2xl border border-emerald-200/80 bg-white p-3.5 dark:border-emerald-900/60 dark:bg-slate-900 shadow-2xs space-y-2">
+                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3.5 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-2">
                           <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                            <span className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                               <TrendingUp className="h-3.5 w-3.5 text-emerald-600" />
                               Tren Kepatuhan Ibadah Harian Santri (Pekan Ini)
                             </span>
@@ -903,7 +1017,7 @@ export default function ParentPortalPage() {
                             {activePeriod.daily_trend.map((d, idx) => (
                               <div
                                 key={idx}
-                                className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-2 text-center dark:border-slate-800 dark:bg-slate-800/60"
+                                className="rounded-xl border border-emerald-200/80 bg-slate-50/70 p-2 text-center dark:border-emerald-800/60 dark:bg-slate-800/60"
                               >
                                 <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 block">
                                   {d.day}, {d.date}
@@ -921,8 +1035,8 @@ export default function ParentPortalPage() {
                       {isHarian ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           {/* 1. Shalat 5 Waktu (Fardhu) */}
-                          <div className="rounded-2xl border border-emerald-200 bg-white p-4 dark:border-emerald-900/60 dark:bg-slate-900 shadow-2xs space-y-3">
-                            <div className="flex items-center justify-between border-b border-emerald-100 dark:border-emerald-900/40 pb-2.5">
+                          <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
+                            <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                               <div className="flex items-center gap-2">
                                 <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-bold text-xs">
                                   1
@@ -940,7 +1054,7 @@ export default function ParentPortalPage() {
                                 activePeriod.shalat_fardhu.map((it, idx) => (
                                   <div
                                     key={it.code || idx}
-                                    className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60"
+                                    className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60"
                                   >
                                     <div className="flex items-center gap-2 min-w-0 pr-1">
                                       <span className={`h-2 w-2 rounded-full shrink-0 ${it.status_value === 'good' ? 'bg-emerald-500' : 'bg-amber-500'}`} />
@@ -962,8 +1076,8 @@ export default function ParentPortalPage() {
                           </div>
 
                           {/* 2. Shalat Sunnah & Qiyamul Lail */}
-                          <div className="rounded-2xl border border-purple-200 bg-white p-4 dark:border-purple-900/60 dark:bg-slate-900 shadow-2xs space-y-3">
-                            <div className="flex items-center justify-between border-b border-purple-100 dark:border-purple-900/40 pb-2.5">
+                          <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
+                            <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                               <div className="flex items-center gap-2">
                                 <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300 font-bold text-xs">
                                   2
@@ -981,7 +1095,7 @@ export default function ParentPortalPage() {
                                 activePeriod.shalat_sunnah.map((it, idx) => (
                                   <div
                                     key={it.code || idx}
-                                    className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60"
+                                    className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60"
                                   >
                                     <div className="flex items-center gap-2 min-w-0 pr-1">
                                       <span className={`h-2 w-2 rounded-full shrink-0 ${it.status_value === 'good' ? 'bg-purple-500' : 'bg-amber-500'}`} />
@@ -1003,8 +1117,8 @@ export default function ParentPortalPage() {
                           </div>
 
                           {/* 3. Tilawah, Zikir & Penguatan */}
-                          <div className="rounded-2xl border border-blue-200 bg-white p-4 dark:border-blue-900/60 dark:bg-slate-900 shadow-2xs space-y-3">
-                            <div className="flex items-center justify-between border-b border-blue-100 dark:border-blue-900/40 pb-2.5">
+                          <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
+                            <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                               <div className="flex items-center gap-2">
                                 <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 font-bold text-xs">
                                   3
@@ -1022,7 +1136,7 @@ export default function ParentPortalPage() {
                                 activePeriod.tilawah_dzikir.map((it, idx) => (
                                   <div
                                     key={it.code || idx}
-                                    className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60"
+                                    className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60"
                                   >
                                     <div className="flex items-center gap-2 min-w-0 pr-1">
                                       <span className={`h-2 w-2 rounded-full shrink-0 ${it.status_value === 'good' ? 'bg-blue-500' : 'bg-amber-500'}`} />
@@ -1044,8 +1158,8 @@ export default function ParentPortalPage() {
                           </div>
 
                           {/* 4. Adab & Karakter Terpuji */}
-                          <div className="rounded-2xl border border-amber-200 bg-white p-4 dark:border-amber-900/60 dark:bg-slate-900 shadow-2xs space-y-3">
-                            <div className="flex items-center justify-between border-b border-amber-100 dark:border-amber-900/40 pb-2.5">
+                          <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
+                            <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                               <div className="flex items-center gap-2">
                                 <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 font-bold text-xs">
                                   4
@@ -1063,7 +1177,7 @@ export default function ParentPortalPage() {
                                 activePeriod.adab_karakter.map((it, idx) => (
                                   <div
                                     key={it.code || idx}
-                                    className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60"
+                                    className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60"
                                   >
                                     <div className="flex items-center gap-2 min-w-0 pr-1">
                                       <span className={`h-2 w-2 rounded-full shrink-0 ${it.status_value === 'good' ? 'bg-amber-500' : 'bg-slate-400'}`} />
@@ -1071,11 +1185,10 @@ export default function ParentPortalPage() {
                                         {it.name}
                                       </span>
                                     </div>
-                                    <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-[9.5px] font-extrabold ${
-                                      it.status_value === 'good' 
-                                        ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' 
-                                        : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                                    }`}>
+                                    <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-[9.5px] font-extrabold ${it.status_value === 'good'
+                                        ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                                        : 'bg-slate-200 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                      }`}>
                                       {it.status_value === 'good' ? 'Baik' : (it.status_value === 'less' ? 'Kurang' : (it.status_value || 'Belum'))}
                                     </span>
                                   </div>
@@ -1093,112 +1206,112 @@ export default function ParentPortalPage() {
                         <div className="space-y-4">
                           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                             {/* Kartu 1: Shalat Fardhu */}
-                            <div className="rounded-2xl border border-emerald-200 bg-white p-4 dark:border-emerald-900/60 dark:bg-slate-900 shadow-2xs space-y-2.5">
+                            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-emerald-100/90 hover:!bg-emerald-200/70 p-4 dark:border-emerald-800/60 dark:!bg-emerald-950/50 shadow-sm space-y-2.5 transition-all duration-300">
                               <div className="flex items-center justify-between">
-                                <span className="text-xs font-black uppercase tracking-wider text-emerald-950 dark:text-emerald-200">
+                                <span className="text-xs font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
                                   1. Shalat Fardhu
                                 </span>
-                                <Badge color="emerald" size="sm">
+                                <span className="inline-flex items-center rounded-lg bg-emerald-200/80 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">
                                   {activePeriod?.category_stats?.fardhu?.label || '-'}
-                                </Badge>
+                                </span>
                               </div>
                               <div className="flex items-baseline justify-between">
-                                <span className="text-2xl font-black text-emerald-700 dark:text-emerald-300">
+                                <span className="text-2xl font-black text-emerald-800 dark:text-emerald-200">
                                   {activePeriod?.category_stats?.fardhu?.rate ?? 0}%
                                 </span>
                                 {activePeriod?.category_stats?.fardhu?.total ? (
-                                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                                  <span className="text-xs font-bold text-emerald-700/80 dark:text-emerald-400/80">
                                     {activePeriod.category_stats.fardhu.good}/{activePeriod.category_stats.fardhu.total} Waktu
                                   </span>
                                 ) : null}
                               </div>
-                              <div className="h-2 w-full overflow-hidden rounded-full bg-emerald-100 dark:bg-emerald-950/80">
+                              <div className="h-2 w-full overflow-hidden rounded-full bg-emerald-200/80 dark:bg-emerald-900/60">
                                 <div
-                                  className="h-full bg-emerald-500 rounded-full"
+                                  className="h-full bg-emerald-600 rounded-full transition-all duration-500"
                                   style={{ width: `${activePeriod?.category_stats?.fardhu?.rate ?? 0}%` }}
                                 />
                               </div>
                             </div>
 
                             {/* Kartu 2: Shalat Sunnah */}
-                            <div className="rounded-2xl border border-purple-200 bg-white p-4 dark:border-purple-900/60 dark:bg-slate-900 shadow-2xs space-y-2.5">
+                            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-purple-100/90 hover:!bg-purple-200/70 p-4 dark:border-emerald-800/60 dark:!bg-purple-950/50 shadow-sm space-y-2.5 transition-all duration-300">
                               <div className="flex items-center justify-between">
-                                <span className="text-xs font-black uppercase tracking-wider text-purple-950 dark:text-purple-200">
+                                <span className="text-xs font-black uppercase tracking-wider text-purple-800 dark:text-purple-300">
                                   2. Shalat Sunnah
                                 </span>
-                                <Badge color="purple" size="sm">
+                                <span className="inline-flex items-center rounded-lg bg-purple-200/80 px-2 py-0.5 text-[11px] font-bold text-purple-800 dark:bg-purple-900/60 dark:text-purple-200">
                                   {activePeriod?.category_stats?.sunnah?.label || '-'}
-                                </Badge>
+                                </span>
                               </div>
                               <div className="flex items-baseline justify-between">
-                                <span className="text-2xl font-black text-purple-700 dark:text-purple-300">
+                                <span className="text-2xl font-black text-purple-800 dark:text-purple-200">
                                   {activePeriod?.category_stats?.sunnah?.rate ?? 0}%
                                 </span>
                                 {activePeriod?.category_stats?.sunnah?.total ? (
-                                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                                  <span className="text-xs font-bold text-purple-700/80 dark:text-purple-400/80">
                                     {activePeriod.category_stats.sunnah.good}/{activePeriod.category_stats.sunnah.total} Amalan
                                   </span>
                                 ) : null}
                               </div>
-                              <div className="h-2 w-full overflow-hidden rounded-full bg-purple-100 dark:bg-purple-950/80">
+                              <div className="h-2 w-full overflow-hidden rounded-full bg-purple-200/80 dark:bg-purple-900/60">
                                 <div
-                                  className="h-full bg-purple-500 rounded-full"
+                                  className="h-full bg-purple-600 rounded-full transition-all duration-500"
                                   style={{ width: `${activePeriod?.category_stats?.sunnah?.rate ?? 0}%` }}
                                 />
                               </div>
                             </div>
 
                             {/* Kartu 3: Tilawah & Zikir */}
-                            <div className="rounded-2xl border border-blue-200 bg-white p-4 dark:border-blue-900/60 dark:bg-slate-900 shadow-2xs space-y-2.5">
+                            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-blue-100/90 hover:!bg-blue-200/70 p-4 dark:border-emerald-800/60 dark:!bg-blue-950/50 shadow-sm space-y-2.5 transition-all duration-300">
                               <div className="flex items-center justify-between">
-                                <span className="text-xs font-black uppercase tracking-wider text-blue-950 dark:text-blue-200">
+                                <span className="text-xs font-black uppercase tracking-wider text-blue-800 dark:text-blue-300">
                                   3. Tilawah & Zikir
                                 </span>
-                                <Badge color="blue" size="sm">
+                                <span className="inline-flex items-center rounded-lg bg-blue-200/80 px-2 py-0.5 text-[11px] font-bold text-blue-800 dark:bg-blue-900/60 dark:text-blue-200">
                                   {activePeriod?.category_stats?.tilawah?.label || '-'}
-                                </Badge>
+                                </span>
                               </div>
                               <div className="flex items-baseline justify-between">
-                                <span className="text-2xl font-black text-blue-700 dark:text-blue-300">
+                                <span className="text-2xl font-black text-blue-800 dark:text-blue-200">
                                   {activePeriod?.category_stats?.tilawah?.rate ?? 0}%
                                 </span>
                                 {activePeriod?.category_stats?.tilawah?.total ? (
-                                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                                  <span className="text-xs font-bold text-blue-700/80 dark:text-blue-400/80">
                                     {activePeriod.category_stats.tilawah.good}/{activePeriod.category_stats.tilawah.total} Kegiatan
                                   </span>
                                 ) : null}
                               </div>
-                              <div className="h-2 w-full overflow-hidden rounded-full bg-blue-100 dark:bg-blue-950/80">
+                              <div className="h-2 w-full overflow-hidden rounded-full bg-blue-200/80 dark:bg-blue-900/60">
                                 <div
-                                  className="h-full bg-blue-500 rounded-full"
+                                  className="h-full bg-blue-600 rounded-full transition-all duration-500"
                                   style={{ width: `${activePeriod?.category_stats?.tilawah?.rate ?? 0}%` }}
                                 />
                               </div>
                             </div>
 
                             {/* Kartu 4: Adab & Karakter */}
-                            <div className="rounded-2xl border border-amber-200 bg-white p-4 dark:border-amber-900/60 dark:bg-slate-900 shadow-2xs space-y-2.5">
+                            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-amber-100/90 hover:!bg-amber-200/70 p-4 dark:border-emerald-800/60 dark:!bg-amber-950/50 shadow-sm space-y-2.5 transition-all duration-300">
                               <div className="flex items-center justify-between">
-                                <span className="text-xs font-black uppercase tracking-wider text-amber-950 dark:text-amber-200">
+                                <span className="text-xs font-black uppercase tracking-wider text-amber-800 dark:text-amber-300">
                                   4. Adab & Karakter
                                 </span>
-                                <Badge color="amber" size="sm">
+                                <span className="inline-flex items-center rounded-lg bg-amber-200/80 px-2 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-900/60 dark:text-amber-200">
                                   {activePeriod?.category_stats?.adab?.label || '-'}
-                                </Badge>
+                                </span>
                               </div>
                               <div className="flex items-baseline justify-between">
-                                <span className="text-2xl font-black text-amber-700 dark:text-amber-300">
+                                <span className="text-2xl font-black text-amber-800 dark:text-amber-200">
                                   {activePeriod?.category_stats?.adab?.rate ?? 0}%
                                 </span>
                                 {activePeriod?.category_stats?.adab?.total ? (
-                                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                                  <span className="text-xs font-bold text-amber-700/80 dark:text-amber-400/80">
                                     {activePeriod.category_stats.adab.good}/{activePeriod.category_stats.adab.total} Pembiasaan
                                   </span>
                                 ) : null}
                               </div>
-                              <div className="h-2 w-full overflow-hidden rounded-full bg-amber-100 dark:bg-amber-950/80">
+                              <div className="h-2 w-full overflow-hidden rounded-full bg-amber-200/80 dark:bg-amber-900/60">
                                 <div
-                                  className="h-full bg-amber-500 rounded-full"
+                                  className="h-full bg-amber-600 rounded-full transition-all duration-500"
                                   style={{ width: `${activePeriod?.category_stats?.adab?.rate ?? 0}%` }}
                                 />
                               </div>
@@ -1207,7 +1320,7 @@ export default function ParentPortalPage() {
 
                           {/* Rincian Terpadu Per Amalan & Pembiasaan Khusus Periode */}
                           <div className="space-y-3 pt-2">
-                            <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-2">
+                            <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-2">
                               <div className="flex items-center gap-2">
                                 <Sparkles className="h-4 w-4 text-emerald-600" />
                                 <h4 className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-100">
@@ -1221,8 +1334,8 @@ export default function ParentPortalPage() {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                               {/* 1. Shalat 5 Waktu (Fardhu) */}
-                              <div className="rounded-2xl border border-emerald-200 bg-white p-4 dark:border-emerald-900/60 dark:bg-slate-900 shadow-2xs space-y-3">
-                                <div className="flex items-center justify-between border-b border-emerald-100 dark:border-emerald-900/40 pb-2.5">
+                              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
+                                <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                                   <div className="flex items-center gap-2">
                                     <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-bold text-xs">
                                       1
@@ -1240,7 +1353,7 @@ export default function ParentPortalPage() {
                                     activePeriod.shalat_fardhu.map((it, idx) => (
                                       <div
                                         key={it.code || idx}
-                                        className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60"
+                                        className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60"
                                       >
                                         <div className="min-w-0 pr-1">
                                           <div className="flex items-center gap-2">
@@ -1267,8 +1380,8 @@ export default function ParentPortalPage() {
                               </div>
 
                               {/* 2. Shalat Sunnah & Qiyamul Lail */}
-                              <div className="rounded-2xl border border-purple-200 bg-white p-4 dark:border-purple-900/60 dark:bg-slate-900 shadow-2xs space-y-3">
-                                <div className="flex items-center justify-between border-b border-purple-100 dark:border-purple-900/40 pb-2.5">
+                              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
+                                <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                                   <div className="flex items-center gap-2">
                                     <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300 font-bold text-xs">
                                       2
@@ -1286,7 +1399,7 @@ export default function ParentPortalPage() {
                                     activePeriod.shalat_sunnah.map((it, idx) => (
                                       <div
                                         key={it.code || idx}
-                                        className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60"
+                                        className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60"
                                       >
                                         <div className="min-w-0 pr-1">
                                           <div className="flex items-center gap-2">
@@ -1313,8 +1426,8 @@ export default function ParentPortalPage() {
                               </div>
 
                               {/* 3. Tilawah, Zikir & Penguatan */}
-                              <div className="rounded-2xl border border-blue-200 bg-white p-4 dark:border-blue-900/60 dark:bg-slate-900 shadow-2xs space-y-3">
-                                <div className="flex items-center justify-between border-b border-blue-100 dark:border-blue-900/40 pb-2.5">
+                              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
+                                <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                                   <div className="flex items-center gap-2">
                                     <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 font-bold text-xs">
                                       3
@@ -1332,7 +1445,7 @@ export default function ParentPortalPage() {
                                     activePeriod.tilawah_dzikir.map((it, idx) => (
                                       <div
                                         key={it.code || idx}
-                                        className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60"
+                                        className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60"
                                       >
                                         <div className="min-w-0 pr-1">
                                           <div className="flex items-center gap-2">
@@ -1359,8 +1472,8 @@ export default function ParentPortalPage() {
                               </div>
 
                               {/* 4. Adab & Karakter Terpuji */}
-                              <div className="rounded-2xl border border-amber-200 bg-white p-4 dark:border-amber-900/60 dark:bg-slate-900 shadow-2xs space-y-3">
-                                <div className="flex items-center justify-between border-b border-amber-100 dark:border-amber-900/40 pb-2.5">
+                              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
+                                <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                                   <div className="flex items-center gap-2">
                                     <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 font-bold text-xs">
                                       4
@@ -1378,7 +1491,7 @@ export default function ParentPortalPage() {
                                     activePeriod.adab_karakter.map((it, idx) => (
                                       <div
                                         key={it.code || idx}
-                                        className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60"
+                                        className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60"
                                       >
                                         <div className="min-w-0 pr-1">
                                           <div className="flex items-center gap-2">
@@ -1409,7 +1522,7 @@ export default function ParentPortalPage() {
                           {/* Ringkasan & Riwayat Setoran Tahfizh Periode Ini */}
                           <div className="space-y-3">
                             {activePeriod?.tahfizh_summary && (
-                              <div className="rounded-2xl border border-teal-200/80 bg-gradient-to-r from-teal-50/60 via-emerald-50/40 to-white p-4 dark:border-teal-900/60 dark:bg-slate-900 dark:from-teal-950/20 dark:to-slate-900 flex flex-wrap items-center justify-between gap-3">
+                              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-4 dark:border-emerald-800/60 dark:bg-slate-900 dark:from-teal-950/20 dark:to-slate-900 flex flex-wrap items-center justify-between gap-3">
                                 <div className="space-y-1">
                                   <span className="text-[10px] font-black uppercase tracking-wider text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
                                     <BookOpenCheck className="h-3.5 w-3.5" />
@@ -1438,8 +1551,8 @@ export default function ParentPortalPage() {
 
                             {/* Rincian Catatan Setoran Tahfizh pada Periode Ini */}
                             {Array.isArray(activePeriod?.tahfizh_logs) && activePeriod.tahfizh_logs.length > 0 && (
-                              <div className="rounded-2xl border border-teal-200/80 bg-white p-4 dark:border-teal-900/60 dark:bg-slate-900 shadow-2xs space-y-3">
-                                <div className="flex items-center justify-between border-b border-teal-100 dark:border-teal-900/40 pb-2.5">
+                              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
+                                <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                                   <div className="flex items-center gap-2">
                                     <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300 font-bold text-xs">
                                       <BookOpenCheck className="h-3.5 w-3.5" />
@@ -1456,7 +1569,7 @@ export default function ParentPortalPage() {
                                   {activePeriod.tahfizh_logs.map((log) => (
                                     <div
                                       key={log.id}
-                                      className="rounded-xl border border-teal-200/60 bg-teal-50/25 p-3 dark:border-teal-900/40 dark:bg-teal-950/20 flex items-start justify-between gap-3"
+                                      className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-50/25 p-3 dark:border-emerald-800/60 dark:bg-teal-950/20 flex items-start justify-between gap-3"
                                     >
                                       <div className="min-w-0 space-y-1">
                                         <div className="flex items-center gap-2 flex-wrap">
@@ -1467,7 +1580,7 @@ export default function ParentPortalPage() {
                                             {log.ayah_range}
                                           </span>
                                         </div>
-                                        <p className="text-[11px] text-slate-600 dark:text-slate-400 line-clamp-2">
+                                        <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
                                           {log.notes}
                                         </p>
                                         <p className="text-[10px] text-slate-400 dark:text-slate-500">
@@ -1498,7 +1611,7 @@ export default function ParentPortalPage() {
                 {ringkasanSubTab === 'setoran' && (
                   <div className="space-y-4 animate-[fadeIn_0.2s_ease-out]">
                     {dashboard?.latest_tahfizh ? (
-                      <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 dark:border-emerald-900/60 dark:bg-emerald-950/30 flex flex-wrap items-center justify-between gap-3">
+                      <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex flex-wrap items-center justify-between gap-3">
                         <div>
                           <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">Setoran Terakhir Aktif</span>
                           <h4 className="text-sm font-black text-emerald-950 dark:text-emerald-100 mt-0.5">
@@ -1506,16 +1619,16 @@ export default function ParentPortalPage() {
                             {dashboard.latest_tahfizh.ayah_start ? `: Ayat ${dashboard.latest_tahfizh.ayah_start}-${dashboard.latest_tahfizh.ayah_end}` : ''}
                             {dashboard.latest_tahfizh.quality ? ` (${dashboard.latest_tahfizh.quality})` : ''}
                           </h4>
-                          <p className="text-[11px] text-emerald-700 dark:text-emerald-400 mt-0.5">
+                          <p className="text-xs text-emerald-700 dark:text-emerald-400 mt-0.5">
                             Penguji: {dashboard.latest_tahfizh.teacher_name || 'Guru Tahfizh'} · Tanggal: {dashboard.latest_tahfizh.record_date || '-'}
                           </p>
                         </div>
-                        <Badge color="emerald" className="bg-emerald-700 text-white font-extrabold">
+                        <Badge color="emerald" className="bg-emerald-700 text-emerald-600 font-extrabold">
                           {dashboard.latest_tahfizh.score ? `Nilai ${dashboard.latest_tahfizh.score}` : (dashboard.latest_tahfizh.status || 'Tuntas')}
                         </Badge>
                       </div>
                     ) : (
-                      <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/50 p-6 text-center dark:border-slate-800 dark:bg-slate-900/50">
+                      <div className="rounded-xl border border-dashed border-emerald-200/80 bg-slate-50/50 p-6 text-center dark:border-emerald-800/60 dark:bg-slate-900/50">
                         <p className="text-xs text-slate-500 dark:text-slate-400">Belum ada riwayat setoran tahfizh terbaru untuk ananda.</p>
                       </div>
                     )}
@@ -1526,7 +1639,7 @@ export default function ParentPortalPage() {
                 {ringkasanSubTab === 'target' && (
                   <div className="space-y-4 animate-[fadeIn_0.2s_ease-out]">
                     {/* Ringkasan Progress Target Semester */}
-                    <div className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50/70 to-white p-4.5 dark:border-blue-900/60 dark:bg-slate-900 shadow-2xs space-y-3">
+                    <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-4.5 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-800 dark:text-blue-300">
@@ -1549,14 +1662,14 @@ export default function ParentPortalPage() {
                       {/* Progress Bar Dinamis */}
                       <div className="h-3 w-full overflow-hidden rounded-full bg-blue-100 dark:bg-blue-950/80 p-0.5">
                         <div
-                          className="h-full bg-gradient-to-r from-blue-500 via-teal-500 to-emerald-500 rounded-full transition-all duration-500"
+                          className="h-full bg-white dark:bg-[#1B2433] rounded-full transition-all duration-500"
                           style={{ width: `${Math.min(100, Math.max(0, dashboard?.tahfizh_evaluation_details?.persentase || 0))}%` }}
                         />
                       </div>
 
                       {/* Rincian Surah yang Tuntas Mutqin */}
                       {Array.isArray(dashboard?.tahfizh_evaluation_details?.surah_tuntas) && dashboard.tahfizh_evaluation_details.surah_tuntas.length > 0 && (
-                        <div className="pt-2 border-t border-blue-100 dark:border-blue-900/40">
+                        <div className="pt-2 border-t border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60">
                           <span className="text-[10.5px] font-bold text-slate-600 dark:text-slate-300 block mb-1.5">
                             Surah yang Telah Tuntas & Mutqin:
                           </span>
@@ -1564,7 +1677,7 @@ export default function ParentPortalPage() {
                             {dashboard.tahfizh_evaluation_details.surah_tuntas.map((s, idx) => (
                               <span
                                 key={s.number || idx}
-                                className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80 px-2.5 py-1 text-[11px] font-extrabold"
+                                className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-1 text-xs font-extrabold"
                               >
                                 <CheckCircle2 className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                                 <span>QS. {s.name} ({s.number})</span>
@@ -1575,9 +1688,9 @@ export default function ParentPortalPage() {
                       )}
 
                       {/* Catatan Riil Pembimbing Tahfizh */}
-                      <div className="rounded-xl bg-blue-50/80 p-3.5 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-800/60">
+                      <div className="rounded-xl bg-blue-50/80 p-3.5 dark:bg-blue-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
                         <div className="flex items-center justify-between mb-1">
-                          <span className="text-[11px] font-bold text-blue-900 dark:text-blue-200">
+                          <span className="text-xs font-bold text-blue-900 dark:text-blue-200">
                             Catatan & Rekomendasi Asatidz Pembimbing:
                           </span>
                           <span className="text-[10px] text-blue-700/80 dark:text-blue-300/80 font-medium">
@@ -1593,14 +1706,14 @@ export default function ParentPortalPage() {
                     {/* Riwayat Setoran Ziyadah Terkini */}
                     {Array.isArray(dashboard?.tahfizh_evaluation_details?.recent_logs) && dashboard.tahfizh_evaluation_details.recent_logs.length > 0 && (
                       <div className="space-y-2">
-                        <h5 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <h5 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                           Riwayat Setoran Ziyadah & Muroja'ah Terakhir
                         </h5>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                           {dashboard.tahfizh_evaluation_details.recent_logs.map((log, idx) => (
                             <div
                               key={log.id || idx}
-                              className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 dark:border-slate-800 dark:bg-slate-900 space-y-1.5"
+                              className="rounded-xl border border-emerald-200/80 bg-slate-50/80 p-3 dark:border-emerald-800/60 dark:bg-slate-900 space-y-1.5"
                             >
                               <div className="flex items-center justify-between">
                                 <span className="font-extrabold text-xs text-slate-800 dark:text-slate-100">
@@ -1610,10 +1723,10 @@ export default function ParentPortalPage() {
                                   Tajwid {log.quality}
                                 </span>
                               </div>
-                              <p className="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-1 italic">
+                              <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-1 italic">
                                 "{log.notes}"
                               </p>
-                              <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-200/50 dark:border-slate-800">
+                              <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-emerald-200/50 dark:border-emerald-800/60">
                                 <span>{log.teacher_name}</span>
                                 <span>{log.date}</span>
                               </div>
@@ -1628,10 +1741,10 @@ export default function ParentPortalPage() {
                 {/* CONTENT MODUL 4: MONITORING ORANG TUA */}
                 {ringkasanSubTab === 'ortu' && (
                   <div className="space-y-4 animate-[fadeIn_0.2s_ease-out]">
-                    <div className="rounded-xl border border-purple-200 bg-purple-50/60 p-4 dark:border-purple-900/60 dark:bg-purple-950/30 flex flex-wrap items-center justify-between gap-3">
+                    <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-purple-50/60 p-4 dark:border-emerald-800/60 dark:bg-purple-950/30 flex flex-wrap items-center justify-between gap-3">
                       <div>
                         <h4 className="text-xs font-black text-purple-950 dark:text-purple-200">Konfirmasi Pendampingan Wali Murid Harian</h4>
-                        <p className="text-[11px] text-purple-800/80 dark:text-purple-300/80 mt-0.5">
+                        <p className="text-xs text-purple-800/80 dark:text-purple-300/80 mt-0.5">
                           {dashboard?.mutabaah_monitoring?.supervisor_notes
                             ? `Catatan Pembimbing: "${dashboard.mutabaah_monitoring.supervisor_notes}"`
                             : (dashboard?.mutabaah_monitoring?.status === 'verified' || dashboard?.mutabaah_monitoring?.status === 'finalized'
@@ -1639,7 +1752,7 @@ export default function ParentPortalPage() {
                               : (dashboard?.mutabaah_monitoring ? 'Menunggu konfirmasi dan verifikasi catatan ibadah harian santri oleh Wali Kelas/Musyrif.' : 'Belum ada catatan mutabaah harian yang terekam.'))}
                         </p>
                       </div>
-                      <Badge color="purple" className="bg-purple-700 text-white font-bold">
+                      <Badge color="purple" className="bg-purple-700 text-emerald-600 font-bold">
                         {dashboard?.mutabaah_monitoring?.status === 'verified' || dashboard?.mutabaah_monitoring?.status === 'finalized'
                           ? 'Terverifikasi Wali Kelas'
                           : (dashboard?.mutabaah_monitoring?.status ? `Status: ${dashboard.mutabaah_monitoring.status}` : 'Belum Ada Data')}
@@ -1651,18 +1764,18 @@ export default function ParentPortalPage() {
 
               {/* DATA KHUSUS PESANTREN/ASRAMA (TAMPIL JIKA ANAK DI UNIT PESANTREN) */}
               {(activeChild?.is_pesantren || activeChild?.unit_name?.toLowerCase().includes('pesantren') || activeChild?.unit_code === 'PONPES') && (
-                <div className="overflow-hidden rounded-2xl border border-amber-300/80 bg-gradient-to-r from-amber-500/10 via-amber-100/40 to-amber-50 p-6 shadow-md dark:border-amber-900/80 dark:bg-amber-950/40">
+                <div className="overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-6 shadow-md dark:border-emerald-800/60 dark:bg-amber-950/40">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500 text-white shadow-md">
+                      <div className="flex h-9 w-12 items-center justify-center rounded-xl bg-amber-500 text-white shadow-md">
                         <Building2 className="h-6 w-6" />
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <Badge color="warning" className="bg-amber-600 text-white font-extrabold">
+                          <Badge color="warning" className="bg-amber-600 text-slate-600 font-extrabold">
                             Pondok Pesantren / Asrama Santri
                           </Badge>
-                          <span className="text-[11px] font-bold text-amber-900 dark:text-amber-300">
+                          <span className="text-xs font-bold text-amber-900 dark:text-amber-300">
                             {activeChild?.asrama || '-'}
                           </span>
                         </div>
@@ -1679,7 +1792,7 @@ export default function ParentPortalPage() {
                   </div>
 
                   <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs">
-                    <div className="rounded-xl border border-amber-200 bg-white p-3.5 shadow-2xs dark:border-amber-900 dark:bg-slate-900">
+                    <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3.5 shadow-2xs dark:border-emerald-800/60 dark:bg-slate-900">
                       <div className="flex items-center gap-2 text-slate-500 font-bold text-[10px] uppercase">
                         <Moon className="h-4 w-4 text-purple-600" />
                         <span>Presensi Qiyamul Lail</span>
@@ -1689,7 +1802,7 @@ export default function ParentPortalPage() {
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-amber-200 bg-white p-3.5 shadow-2xs dark:border-amber-900 dark:bg-slate-900">
+                    <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3.5 shadow-2xs dark:border-emerald-800/60 dark:bg-slate-900">
                       <div className="flex items-center gap-2 text-slate-500 font-bold text-[10px] uppercase">
                         <Sun className="h-4 w-4 text-amber-500" />
                         <span>Shalat Subuh Jamaah</span>
@@ -1699,7 +1812,7 @@ export default function ParentPortalPage() {
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-amber-200 bg-white p-3.5 shadow-2xs dark:border-amber-900 dark:bg-slate-900">
+                    <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3.5 shadow-2xs dark:border-emerald-800/60 dark:bg-slate-900">
                       <div className="flex items-center gap-2 text-slate-500 font-bold text-[10px] uppercase">
                         <Home className="h-4 w-4 text-emerald-600" />
                         <span>Kebersihan Kamar</span>
@@ -1709,7 +1822,7 @@ export default function ParentPortalPage() {
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-amber-200 bg-white p-3.5 shadow-2xs dark:border-amber-900 dark:bg-slate-900">
+                    <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3.5 shadow-2xs dark:border-emerald-800/60 dark:bg-slate-900">
                       <div className="flex items-center gap-2 text-slate-500 font-bold text-[10px] uppercase">
                         <Info className="h-4 w-4 text-blue-600" />
                         <span>Kesehatan Santri</span>
@@ -1722,21 +1835,199 @@ export default function ParentPortalPage() {
                 </div>
               )}
 
+              {/* JADWAL & AKTIVITAS HARI INI (TERINTEGRASI FULLDAY & BOARDING) */}
+              <section className="grid gap-6 lg:grid-cols-2 items-stretch">
+                {/* A. JADWAL HARI INI */}
+                <div className="flex flex-col rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] shadow-md shadow-emerald-500/10 overflow-hidden">
+                  <div className="border-b border-emerald-500/20 dark:border-emerald-800/40 bg-emerald-500/10 dark:bg-emerald-950/40 px-5 py-4 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
+                        <CalendarDays className="h-4 w-4 text-white" />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="text-xs font-black text-emerald-950 dark:text-emerald-200 leading-tight">
+                          Jadwal Hari Ini — {activeChild?.full_name || 'Ananda'}
+                        </h3>
+                        <p className="text-[10px] font-semibold text-emerald-700/80 dark:text-emerald-400/80 truncate">
+                          {todaySchedulesData.dateFormatted || 'Hari Ini'} • {activeChild?.unit_name || ''}
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => selectTab('schedules')}
+                      className="inline-flex items-center gap-1 shrink-0 rounded-xl bg-white/80 px-2.5 py-1 text-xs font-bold text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-emerald-100/80 transition-all dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer"
+                    >
+                      <span>Lihat Semua</span>
+                      <ChevronRight className="h-3 w-3" />
+                    </button>
+                  </div>
+
+                  <div className="flex-1 p-5 space-y-3">
+                    {/* Ringkasan Jadwal */}
+                    {!todaySchedulesData.loading && !todaySchedulesData.error && (
+                      <div className="grid grid-cols-3 gap-2 text-center">
+                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 dark:bg-emerald-950/30 p-2">
+                          <span className="text-[10px] font-bold text-slate-500 uppercase block">Terjadwal</span>
+                          <span className="text-sm font-black text-emerald-800 dark:text-emerald-300">{todaySchedulesData.items.length}</span>
+                        </div>
+                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/60 dark:bg-sky-950/30 p-2">
+                          <span className="text-[10px] font-bold text-slate-500 uppercase block">Selesai</span>
+                          <span className="text-sm font-black text-sky-800 dark:text-sky-300">{todaySchedulesData.items.filter((s) => s.status === 'selesai' || s.is_past).length}</span>
+                        </div>
+                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/60 dark:bg-amber-950/30 p-2">
+                          <span className="text-[10px] font-bold text-slate-500 uppercase block">Akan Datang</span>
+                          <span className="text-sm font-black text-amber-800 dark:text-amber-300">{todaySchedulesData.items.filter((s) => s.status !== 'selesai' && !s.is_past).length}</span>
+                        </div>
+                      </div>
+                    )}
+
+                    {todaySchedulesData.loading ? (
+                      <div className="py-8 text-center text-xs text-slate-500">Memuat jadwal hari ini...</div>
+                    ) : todaySchedulesData.error ? (
+                      <div className="py-6 text-center text-xs text-rose-600 dark:text-rose-400 border border-dashed border-rose-200 dark:border-rose-800/60 rounded-xl px-4">
+                        {todaySchedulesData.error}
+                      </div>
+                    ) : todaySchedulesData.items.length > 0 ? (
+                      <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
+                        {todaySchedulesData.items.map((sch, idx) => {
+                          const title = sch.activity_name || sch.subject?.name || 'Kegiatan Sekolah'
+                          const timeLabel = sch.time_display || (sch.time_start && sch.time_end ? `${String(sch.time_start).slice(0, 5)} - ${String(sch.time_end).slice(0, 5)}` : '-')
+                          const teacherName = sch.teacher?.name || sch.teacher_name || sch.employee?.nama_lengkap || null
+                          const roomName = sch.room?.name || sch.room_name || null
+                          const isOngoing = sch.status === 'berlangsung' || sch.is_ongoing
+                          const isDone = sch.status === 'selesai' || sch.is_past
+                          return (
+                            <div key={sch.id || idx} className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/70 dark:bg-slate-800/40 p-3 text-xs">
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center gap-2">
+                                  <span className="font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded">{timeLabel}</span>
+                                  <span className="font-bold text-slate-900 dark:text-white truncate">{title}</span>
+                                </div>
+                                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+                                  {[teacherName ? `PJ: ${teacherName}` : null, roomName ? `Ruang: ${roomName}` : null].filter(Boolean).join(' • ') || 'Sesuai jadwal unit'}
+                                </p>
+                              </div>
+                              <span className={`shrink-0 rounded-lg px-2 py-0.5 text-[10px] font-extrabold ${isOngoing
+                                  ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                                  : isDone
+                                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                                    : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
+                                }`}>
+                                {sch.status_label || (isOngoing ? 'Berlangsung' : (isDone ? 'Selesai' : 'Akan Datang'))}
+                              </span>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    ) : (
+                      <div className="py-8 text-center text-xs text-slate-400 border border-dashed border-emerald-200/80 dark:border-emerald-800/60 rounded-xl">
+                        {!activeChild?.class_name && !activeChild?.kelas_id
+                          ? 'Anak belum memiliki penempatan kelas/jadwal.'
+                          : 'Belum ada jadwal operasional untuk hari ini.'}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* B. AKTIVITAS HARI INI (LIVE TIMELINE) */}
+                <div className="flex flex-col rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] shadow-md shadow-emerald-500/10 overflow-hidden">
+                  <div className="border-b border-emerald-500/20 dark:border-emerald-800/40 bg-teal-500/10 dark:bg-teal-950/40 px-5 py-4 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
+                        <Clock className="h-4 w-4 text-white" />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="text-xs font-black text-teal-950 dark:text-teal-200 leading-tight">
+                          Aktivitas Hari Ini (Live)
+                        </h3>
+                        <p className="text-[10px] font-semibold text-teal-700/80 dark:text-teal-400/80 truncate">
+                          Interaksi Guru, Wali Kelas, Musyrif & Siswa
+                        </p>
+                      </div>
+                    </div>
+                    <Badge color="success" size="xs">Real-Time</Badge>
+                  </div>
+
+                  <div className="flex-1 p-5 space-y-3">
+                    {!todayTimeline.loading && !todayTimeline.error && (
+                      <div className="grid grid-cols-3 gap-2 text-center">
+                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-50/60 dark:bg-teal-950/30 p-2">
+                          <span className="text-[10px] font-bold text-slate-500 uppercase block">Tercatat</span>
+                          <span className="text-sm font-black text-teal-800 dark:text-teal-300">{todayTimeline.activities.length}</span>
+                        </div>
+                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 dark:bg-emerald-950/30 p-2">
+                          <span className="text-[10px] font-bold text-slate-500 uppercase block">Presensi</span>
+                          <span className="text-xs font-black text-emerald-800 dark:text-emerald-300 truncate block mt-0.5">
+                            {dashboard?.attendance_today?.status_label || 'Belum Check-in'}
+                          </span>
+                        </div>
+                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/60 dark:bg-amber-950/30 p-2">
+                          <span className="text-[10px] font-bold text-slate-500 uppercase block">Mutabaah</span>
+                          <span className="text-xs font-black text-amber-800 dark:text-amber-300 truncate block mt-0.5">
+                            {dashboard?.kpi?.mutabaah_status || 'Belum diisi'}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+
+                    {todayTimeline.loading ? (
+                      <div className="py-8 text-center text-xs text-slate-500">Memuat aktivitas hari ini...</div>
+                    ) : todayTimeline.error ? (
+                      <div className="py-6 text-center text-xs text-rose-600 dark:text-rose-400 border border-dashed border-rose-200 dark:border-rose-800/60 rounded-xl px-4">
+                        {todayTimeline.error}
+                      </div>
+                    ) : todayTimeline.activities.length > 0 ? (
+                      <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
+                        {todayTimeline.activities.map((act, idx) => (
+                          <div key={act.id || idx} className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/70 dark:bg-slate-800/40 p-3 text-xs">
+                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-bold text-slate-900 dark:text-white truncate">{act.title}</span>
+                                <span className="font-mono text-[10px] text-slate-400 shrink-0">{act.time_label || act.time || '-'}</span>
+                              </div>
+                              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{act.subtitle || act.description || '-'}</p>
+                              {(act.notes || act.keterangan) && (
+                                <p className="mt-1 rounded bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-[10px] text-amber-800 dark:text-amber-300">
+                                  Catatan: {act.notes || act.keterangan}
+                                </p>
+                              )}
+                            </div>
+                            {act.badge_label && (
+                              <span className="shrink-0 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-2 py-0.5 text-[10px] font-extrabold">
+                                {act.badge_label}
+                              </span>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="py-8 text-center text-xs text-slate-400 border border-dashed border-emerald-200/80 dark:border-emerald-800/60 rounded-xl">
+                        Belum ada aktivitas tercatat hari ini. Interaksi Guru, Wali Kelas, Musyrif, dan Siswa akan tampil di sini.
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </section>
+
               {/* Grid Nilai, Kalender Akademik & Pengumuman Terbaru */}
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 items-stretch">
                 {/* 1. KARTU NILAI RAPOR TERBARU */}
-                <Card className="flex flex-col rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] shadow-md shadow-emerald-500/5 overflow-hidden transition-all duration-200 hover:shadow-lg hover:shadow-emerald-500/10">
-                  <CardHeader className="border-b border-emerald-200/80 bg-gradient-to-r from-emerald-50/80 via-teal-50/40 to-transparent p-5 dark:border-emerald-800/60 dark:from-emerald-950/40 dark:via-teal-950/20">
+                <div className="flex flex-col rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] shadow-md shadow-emerald-500/10 overflow-hidden transition-all duration-200">
+                  <div className="border-b border-emerald-500/20 dark:border-emerald-800/40 bg-emerald-500/10 dark:bg-emerald-950/40 px-5 py-4">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80 shadow-xs">
-                          <Award className="h-4 w-4" />
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
+                          <Award className="h-4 w-4 text-white" />
                         </div>
                         <div className="min-w-0">
-                          <CardTitle className="text-xs font-black text-slate-800 dark:text-slate-100 leading-tight">
+                          <h3 className="text-xs font-black text-emerald-900 dark:text-emerald-200 leading-tight">
                             Nilai Rapor Terbaru
-                          </CardTitle>
-                          <p className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 truncate max-w-[140px]">
+                          </h3>
+                          <p className="text-[10px] font-semibold text-emerald-700/80 dark:text-emerald-400/80 truncate max-w-[140px]">
                             {activeChild?.full_name}
                           </p>
                         </div>
@@ -1744,15 +2035,15 @@ export default function ParentPortalPage() {
                       <button
                         type="button"
                         onClick={() => selectTab('grades')}
-                        className="inline-flex items-center gap-1 shrink-0 rounded-xl bg-emerald-50 px-2 py-1 text-[11px] font-bold text-emerald-700 border border-emerald-200/80 hover:bg-emerald-100/80 transition-all dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/80 dark:hover:bg-emerald-900/60 cursor-pointer"
+                        className="inline-flex items-center gap-1 shrink-0 rounded-xl bg-white/80 px-2.5 py-1 text-xs font-bold text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-emerald-100/80 transition-all dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer"
                       >
                         <span>Semua</span>
                         <ChevronRight className="h-3 w-3" />
                       </button>
                     </div>
-                  </CardHeader>
+                  </div>
 
-                  <CardContent className="flex-1 p-5 flex flex-col justify-between space-y-4">
+                  <div className="flex-1 p-5 flex flex-col justify-between space-y-4">
                     {Array.isArray(dashboard?.latest_grades) && dashboard.latest_grades.length > 0 ? (
                       <div className="space-y-2.5">
                         {dashboard.latest_grades.slice(0, 4).map((g, idx) => {
@@ -1762,10 +2053,10 @@ export default function ParentPortalPage() {
                           return (
                             <div
                               key={g.id || idx}
-                              className="group flex items-center justify-between rounded-xl bg-slate-50/90 p-3 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 hover:border-emerald-300 dark:hover:border-emerald-600 transition-all"
+                              className="group flex items-center justify-between rounded-xl bg-slate-50/90 p-3 dark:bg-slate-800/60 border border-emerald-200/80 dark:border-emerald-700/80/60 hover:border-emerald-300 dark:hover:border-emerald-700/80 transition-all"
                             >
                               <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100/90 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 font-black text-[11px] border border-emerald-200/60 dark:border-emerald-800/60">
+                                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100/90 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 font-black text-xs border border-emerald-200/80 dark:border-emerald-800/60">
                                   {idx + 1}
                                 </div>
                                 <div className="min-w-0">
@@ -1778,7 +2069,7 @@ export default function ParentPortalPage() {
                                 </div>
                               </div>
                               <div className="shrink-0 flex items-center gap-1.5">
-                                <span className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-3 py-1 text-xs font-black text-white shadow-xs">
+                                <span className="inline-flex items-center justify-center rounded-xl bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] dark:text-white px-3 py-1 text-xs font-black shadow-xs">
                                   {score !== null && score !== undefined ? score : '-'}
                                 </span>
                               </div>
@@ -1792,13 +2083,13 @@ export default function ParentPortalPage() {
                         <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                           Belum ada rekapitulasi nilai rapor terbaru untuk ananda <b>{activeChild?.full_name}</b>.
                         </p>
-                        <p className="text-[11px] text-slate-400 max-w-xs mx-auto">
+                        <p className="text-xs text-slate-400 max-w-xs mx-auto">
                           Penilaian capaian kompetensi {dashboard?.academic_context?.semester ? dashboard.academic_context.semester.toLowerCase() : 'periode ini'} {dashboard?.academic_context?.academic_year ? `TA ${dashboard.academic_context.academic_year}` : ''} sedang berlangsung oleh dewan guru/asatidz.
                         </p>
                       </div>
                     )}
 
-                    <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+                    <div className="pt-2 border-t border-emerald-200/80 dark:border-emerald-800/80 flex items-center justify-between text-xs text-slate-500 font-medium">
                       <span>Mata Pelajaran: <b>{dashboard?.latest_grades?.length || 0} Mapel</b></span>
                       <button
                         type="button"
@@ -1808,23 +2099,23 @@ export default function ParentPortalPage() {
                         Buka Rapor Lengkap →
                       </button>
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
 
                 {/* 2. KARTU KALENDER AKADEMIK UNIT SISWA */}
-                <Card className="flex flex-col rounded-[22px] border-2 border-cyan-300 dark:border-cyan-700/80 bg-white dark:bg-[#1B2433] shadow-md shadow-cyan-500/5 overflow-hidden transition-all duration-200 hover:shadow-lg hover:shadow-cyan-500/10">
-                  <CardHeader className="border-b border-cyan-200/80 bg-gradient-to-r from-cyan-50/80 via-teal-50/40 to-transparent p-5 dark:border-cyan-800/60 dark:from-cyan-950/40 dark:via-teal-950/20">
+                <div className="flex flex-col rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] shadow-md shadow-emerald-500/10 overflow-hidden transition-all duration-200">
+                  <div className="border-b border-emerald-500/20 dark:border-emerald-800/40 bg-emerald-500/10 dark:bg-emerald-950/40 px-5 py-4">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-100 text-cyan-700 dark:bg-cyan-950 dark:text-cyan-300 border border-cyan-200/80 dark:border-cyan-800/80 shadow-xs">
-                          <CalendarDays className="h-4 w-4" />
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-600 text-white shadow-xs">
+                          <CalendarDays className="h-4 w-4 text-white" />
                         </div>
                         <div className="min-w-0">
-                          <CardTitle className="text-xs font-black text-slate-800 dark:text-slate-100 leading-tight">
+                          <h3 className="text-xs font-black text-emerald-900 dark:text-emerald-200 leading-tight">
                             Kalender Akademik
-                          </CardTitle>
+                          </h3>
                           {childUnitName ? (
-                            <p className="text-[10px] font-semibold text-cyan-700 dark:text-cyan-400 truncate max-w-[140px]">
+                            <p className="text-[10px] font-semibold text-emerald-700/80 dark:text-emerald-400/80 truncate max-w-[140px]">
                               {childUnitName}
                             </p>
                           ) : null}
@@ -1833,17 +2124,17 @@ export default function ParentPortalPage() {
                       <button
                         type="button"
                         onClick={() => setIsCalendarModalOpen(true)}
-                        className="inline-flex items-center gap-1 shrink-0 rounded-xl bg-cyan-50 px-2 py-1 text-[11px] font-bold text-cyan-700 border border-cyan-200/80 hover:bg-cyan-100/80 transition-all dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-800/80 dark:hover:bg-cyan-900/60 cursor-pointer"
+                        className="inline-flex items-center gap-1 shrink-0 rounded-xl bg-white/80 px-2.5 py-1 text-xs font-bold text-cyan-700 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-cyan-100/80 transition-all dark:bg-cyan-950/60 dark:text-cyan-300 cursor-pointer"
                       >
                         <span>Lihat</span>
                         <ChevronRight className="h-3 w-3" />
                       </button>
                     </div>
-                  </CardHeader>
+                  </div>
 
-                  <CardContent className="flex-1 p-5 flex flex-col justify-between space-y-3.5 text-xs">
+                  <div className="flex-1 p-5 flex flex-col justify-between space-y-3.5 text-xs">
                     <div className="space-y-3">
-                      <div className="rounded-xl bg-cyan-50/80 p-3 text-[11px] text-cyan-900 dark:bg-cyan-950/40 dark:text-cyan-200 border border-cyan-200/70 dark:border-cyan-800/60 leading-relaxed">
+                      <div className="rounded-xl bg-cyan-50/80 p-3 text-xs text-cyan-900 dark:bg-cyan-950/40 dark:text-cyan-200 border border-emerald-200/80 dark:border-emerald-800/60 leading-relaxed">
                         <div className="flex items-center gap-1.5 font-bold mb-1">
                           <Info className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-400 shrink-0" />
                           <span>Agenda Resmi {[dashboard?.academic_context?.semester, dashboard?.academic_context?.academic_year].filter(Boolean).join(' ') || (childUnitName || '-')}</span>
@@ -1874,12 +2165,12 @@ export default function ParentPortalPage() {
                               <div
                                 key={ev.id || idx}
                                 onClick={() => setIsCalendarModalOpen(true)}
-                                className="group cursor-pointer flex items-center justify-between rounded-xl bg-slate-50/90 p-2.5 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 hover:border-cyan-300 dark:hover:border-cyan-600 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all"
+                                className="group cursor-pointer flex items-center justify-between rounded-xl bg-slate-50/90 p-2.5 dark:bg-slate-800/60 border border-emerald-200/80 dark:border-emerald-700/80/60 hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-all"
                               >
                                 <div className="flex items-center gap-2 min-w-0 pr-2">
                                   <span className={`h-2 w-2 rounded-full shrink-0 ${dotColor}`} />
                                   <div className="truncate">
-                                    <p className="font-bold text-slate-800 dark:text-slate-100 text-[11px] truncate group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">
+                                    <p className="font-bold text-slate-800 dark:text-slate-100 text-xs truncate group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">
                                       {ev.title}
                                     </p>
                                     <p className="text-[10px] text-slate-400 truncate">
@@ -1904,28 +2195,28 @@ export default function ParentPortalPage() {
                     <button
                       type="button"
                       onClick={() => setIsCalendarModalOpen(true)}
-                      className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-600 via-teal-600 to-cyan-700 hover:from-cyan-700 hover:to-teal-800 text-white font-bold text-xs py-2.5 px-4 shadow-md shadow-cyan-600/20 transition-all active:scale-98 cursor-pointer mt-2"
+                      className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-700 hover:to-teal-700 text-white border-2 border-cyan-500 font-black text-xs py-2.5 px-4 shadow-md shadow-cyan-600/20 transition-all active:scale-95 cursor-pointer mt-2"
                     >
                       <CalendarDays className="h-4 w-4" />
                       <span>Buka Kalender Akademik{childUnitName ? ` ${childUnitName}` : ''}</span>
                     </button>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
 
                 {/* 3. KARTU PENGUMUMAN TERBARU UNIT */}
-                <Card className="flex flex-col rounded-[22px] border-2 border-teal-300 dark:border-teal-700/80 bg-white dark:bg-[#1B2433] shadow-md shadow-teal-500/5 overflow-hidden transition-all duration-200 hover:shadow-lg hover:shadow-teal-500/10">
-                  <CardHeader className="border-b border-teal-200/80 bg-gradient-to-r from-teal-50/80 via-emerald-50/40 to-transparent p-5 dark:border-teal-800/60 dark:from-teal-950/40 dark:via-emerald-950/20">
+                <div className="flex flex-col rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] shadow-md shadow-emerald-500/10 overflow-hidden transition-all duration-200">
+                  <div className="border-b border-emerald-500/20 dark:border-emerald-800/40 bg-emerald-500/10 dark:bg-emerald-950/40 px-5 py-4">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/80 shadow-xs">
-                          <Megaphone className="h-4 w-4" />
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
+                          <Megaphone className="h-4 w-4 text-white" />
                         </div>
                         <div className="min-w-0">
-                          <CardTitle className="text-xs font-black text-slate-800 dark:text-slate-100 leading-tight">
+                          <h3 className="text-xs font-black text-emerald-900 dark:text-emerald-200 leading-tight">
                             Pengumuman Unit
-                          </CardTitle>
+                          </h3>
                           {childUnitName ? (
-                            <p className="text-[10px] font-semibold text-teal-700 dark:text-teal-400 truncate max-w-[140px]">
+                            <p className="text-[10px] font-semibold text-emerald-700/80 dark:text-emerald-400/80 truncate max-w-[140px]">
                               {childUnitName}
                             </p>
                           ) : null}
@@ -1934,15 +2225,15 @@ export default function ParentPortalPage() {
                       <button
                         type="button"
                         onClick={() => selectTab('announcements')}
-                        className="inline-flex items-center gap-1 shrink-0 rounded-xl bg-teal-50 px-2 py-1 text-[11px] font-bold text-teal-700 border border-teal-200/80 hover:bg-teal-100/80 transition-all dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800/80 dark:hover:bg-teal-900/60 cursor-pointer"
+                        className="inline-flex items-center gap-1 shrink-0 rounded-xl bg-white/80 px-2.5 py-1 text-xs font-bold text-teal-700 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-teal-100/80 transition-all dark:bg-teal-950/60 dark:text-teal-300 cursor-pointer"
                       >
                         <span>Semua</span>
                         <ChevronRight className="h-3 w-3" />
                       </button>
                     </div>
-                  </CardHeader>
+                  </div>
 
-                  <CardContent className="flex-1 p-5 flex flex-col justify-between space-y-3.5 text-xs">
+                  <div className="flex-1 p-5 flex flex-col justify-between space-y-3.5 text-xs">
                     <div className="space-y-2.5">
                       {activeChildAnnouncements.slice(0, 3).map((a) => {
                         const targetUnit = a.education_unit || a.unit_name || a.data_tambahan?.unit_name || (childUnitName || null)
@@ -1953,7 +2244,7 @@ export default function ParentPortalPage() {
                           <div
                             key={a.id}
                             onClick={() => selectTab('announcements')}
-                            className="group cursor-pointer rounded-xl border border-teal-100/90 bg-teal-50/40 p-3 dark:border-teal-900/60 dark:bg-slate-800/60 hover:bg-teal-50 dark:hover:bg-slate-800 hover:border-teal-300 dark:hover:border-teal-600 transition-all"
+                            className="group cursor-pointer rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-50/40 p-3 dark:border-emerald-800/60 dark:bg-slate-800/60 hover:bg-teal-50 dark:hover:bg-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700/80 transition-all"
                           >
                             <div className="flex items-center justify-between gap-2 mb-1">
                               <span className="shrink-0 rounded-md bg-teal-100 px-2 py-0.5 text-[9px] font-black text-teal-800 dark:bg-teal-950 dark:text-teal-300">
@@ -1965,7 +2256,7 @@ export default function ParentPortalPage() {
                                 </span>
                               ) : null}
                             </div>
-                            <b className="block text-slate-900 dark:text-white font-extrabold text-[11px] leading-snug group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors line-clamp-1">
+                            <b className="block text-slate-900 dark:text-white font-extrabold text-xs leading-snug group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors line-clamp-1">
                               {title}
                             </b>
                             <p className="mt-1 line-clamp-2 text-slate-500 dark:text-slate-400 text-[10.5px] leading-relaxed">
@@ -1981,7 +2272,7 @@ export default function ParentPortalPage() {
                           <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                             Belum ada pengumuman khusus{childUnitName ? ` untuk unit ${childUnitName}` : ''}.
                           </p>
-                          <p className="text-[11px] text-slate-400">
+                          <p className="text-xs text-slate-400">
                             Pengumuman resmi dari madrasah/sekolah akan tampil secara otomatis di sini.
                           </p>
                         </div>
@@ -1991,13 +2282,13 @@ export default function ParentPortalPage() {
                     <button
                       type="button"
                       onClick={() => selectTab('announcements')}
-                      className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 via-emerald-600 to-teal-700 hover:from-teal-700 hover:to-emerald-800 text-white font-bold text-xs py-2.5 px-4 shadow-md shadow-teal-600/20 transition-all active:scale-98 cursor-pointer mt-2"
+                      className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white border-2 border-emerald-500 font-black text-xs py-2.5 px-4 shadow-md shadow-emerald-600/20 transition-all active:scale-95 cursor-pointer mt-2"
                     >
                       <Megaphone className="h-4 w-4" />
                       <span>Buka Pusat Informasi{childUnitName ? ` ${childUnitName}` : ''}</span>
                     </button>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               </div>
             </div>
           )}
@@ -2015,48 +2306,49 @@ export default function ParentPortalPage() {
 
           {active === 'calendar' && (
             <div className="space-y-4">
-              <div className="rounded-2xl border border-cyan-200 bg-gradient-to-r from-cyan-50 via-teal-50/60 to-white p-5 shadow-xs dark:border-cyan-900 dark:bg-slate-900">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-100 px-3 py-1 text-xs font-black text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300">
-                      <CalendarDays className="h-3.5 w-3.5" />
-                      Kalender Akademik Terpadu
-                    </span>
-                    <h2 className="mt-2 text-lg font-black text-slate-900 dark:text-white">
-                      Kalender Akademik{childUnitName ? ` Unit: ${childUnitName}` : ''}
-                    </h2>
-                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-                      Jadwal resmi kegiatan belajar mengajar, penilaian, libur semester, dan agenda penting khusus ananda {activeChild?.full_name}.
-                    </p>
+              <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] shadow-md shadow-emerald-500/10 overflow-hidden">
+                <div className="border-b border-emerald-500/20 dark:border-emerald-800/40 bg-emerald-500/10 dark:bg-emerald-950/40 px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-cyan-600 text-white shadow-xs">
+                      <CalendarDays className="h-5 w-5 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-base font-bold text-emerald-900 dark:text-emerald-200 leading-tight">
+                        Kalender Akademik{childUnitName ? ` Unit: ${childUnitName}` : ''}
+                      </h2>
+                      <p className="mt-0.5 text-xs font-semibold text-emerald-700/80 dark:text-emerald-400/80">
+                        Jadwal resmi kegiatan belajar mengajar, penilaian, libur semester, dan agenda penting khusus ananda {activeChild?.full_name}.
+                      </p>
+                    </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => setIsCalendarModalOpen(true)}
-                    className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 px-4 py-2.5 text-xs font-black text-white shadow-md transition hover:scale-[1.02] cursor-pointer"
+                    className="flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-xs font-black shadow-xs transition hover:scale-[1.02] cursor-pointer"
                   >
                     <CalendarDays className="h-4 w-4" />
                     <span>Buka Kalender Interaktif</span>
                   </button>
                 </div>
-              </div>
 
-              {/* Kalender Embed Preview */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 text-center py-10">
-                <CalendarDays className="mx-auto h-12 w-12 text-cyan-600 dark:text-cyan-400" />
-                <h3 className="mt-3 text-base font-black text-slate-900 dark:text-white">
-                  Kalender Akademik & Agenda Kegiatan{childUnitName ? ` ${childUnitName}` : ''}
-                </h3>
-                <p className="mx-auto mt-1 max-w-md text-xs text-slate-500">
-                  Data kalender telah difilter khusus{childUnitName ? ` untuk unit ${childUnitName}` : ''}. Anda dapat melihat tampilan bulanan, mingguan, serta daftar agenda lengkap dengan membuka kalender interaktif.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setIsCalendarModalOpen(true)}
-                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-5 py-2.5 text-xs font-black text-white shadow-md transition hover:bg-cyan-700 cursor-pointer"
-                >
-                  <CalendarDays className="h-4 w-4" />
-                  Buka Kalender Akademik{childUnitName ? ` ${childUnitName}` : ''}
-                </button>
+                {/* Kalender Embed Preview */}
+                <div className="p-6 text-center py-10">
+                  <CalendarDays className="mx-auto h-9 w-12 text-cyan-600 dark:text-cyan-400" />
+                  <h3 className="mt-3 text-base font-black text-slate-900 dark:text-white">
+                    Kalender Akademik & Agenda Kegiatan{childUnitName ? ` ${childUnitName}` : ''}
+                  </h3>
+                  <p className="mx-auto mt-1 max-w-md text-xs text-slate-500">
+                    Data kalender telah difilter khusus{childUnitName ? ` untuk unit ${childUnitName}` : ''}. Anda dapat melihat tampilan bulanan, mingguan, serta daftar agenda lengkap dengan membuka kalender interaktif.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setIsCalendarModalOpen(true)}
+                    className="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-black text-white shadow-md transition hover:bg-emerald-700 cursor-pointer"
+                  >
+                    <CalendarDays className="h-4 w-4" />
+                    Buka Kalender Akademik{childUnitName ? ` ${childUnitName}` : ''}
+                  </button>
+                </div>
               </div>
             </div>
           )}
@@ -2065,100 +2357,127 @@ export default function ParentPortalPage() {
             <SchoolInformationWorkspace studentId={childId} student={activeChild} embedded />
           )}
 
-          {active === 'schedules' && (
-            <ClassScheduleWorkspace schedules={records} loading={loading} activeChild={activeChild} />
-          )}
+          {!(activeChild?.portal_gate?.allowed === false || childGate?.allowed === false || childGate?.gate_blocked) && (
+            <>
+              {active === 'schedules' && (
+                <ClassScheduleWorkspace schedules={records} loading={loading} activeChild={activeChild} />
+              )}
 
-          {active === 'materials' && (
-            <MaterialsWorkspace materials={records} loading={loading} student={activeChild} />
-          )}
+              {active === 'materials' && (
+                <MaterialsWorkspace materials={records} loading={loading} student={activeChild} />
+              )}
 
-          {active === 'assignments' && (
-            <AssignmentsWorkspace
-              assignments={records}
-              isParent={true}
-              canSubmit={Boolean(isChildSD)}
-              onSubmitAssignment={handleAssignmentSubmit}
-              loading={loading}
-              student={activeChild}
-            />
-          )}
+              {active === 'assignments' && (
+                <AssignmentsWorkspace
+                  assignments={records}
+                  isParent={true}
+                  canSubmit={Boolean(isChildSD)}
+                  onSubmitAssignment={handleAssignmentSubmit}
+                  loading={loading}
+                  student={activeChild}
+                />
+              )}
 
-          {active === 'tahfizh' && (
-            <TahfizhWorkspace
-              logs={records}
-              target={dashboard?.tahfizh_target}
-              achievement={tahfizhAchievement}
-              pendingHomeMurajaah={dashboard?.pending_home_murajaah}
-              loading={loading}
-              student={activeChild}
-              onMurajaahSubmitted={load}
-            />
-          )}
+              {active === 'tahfizh' && (
+                <TahfizhWorkspace
+                  logs={records}
+                  target={dashboard?.tahfizh_target}
+                  achievement={tahfizhAchievement}
+                  pendingHomeMurajaah={dashboard?.pending_home_murajaah}
+                  loading={loading}
+                  student={activeChild}
+                  onMurajaahSubmitted={load}
+                />
+              )}
 
-          {active === 'bahasa' && (
-            <BahasaWorkspace student={activeChild} loading={loading} />
-          )}
+              {active === 'bahasa' && (
+                <BahasaWorkspace student={activeChild} loading={loading} />
+              )}
 
-          {active === 'grades' && (
-            <GradesWorkspace grades={records} loading={loading} student={activeChild} />
-          )}
+              {active === 'grades' && (
+                <GradesWorkspace grades={records} loading={loading} student={activeChild} />
+              )}
 
-          {active === 'student-notes' && (
-            <TeacherCommentsWorkspace
-              comments={records}
-              loading={loading}
-              childId={childId}
-              isParent
-              onSigned={load}
-              student={activeChild}
-            />
-          )}
+              {active === 'student-notes' && (
+                <TeacherCommentsWorkspace
+                  comments={records}
+                  loading={loading}
+                  childId={childId}
+                  isParent
+                  onSigned={load}
+                  student={activeChild}
+                />
+              )}
 
-          {active === 'discipline' && (
-            <DisciplineSummaryWorkspace childId={childId} />
-          )}
+              {active === 'discipline' && (
+                <DisciplineSummaryWorkspace childId={childId} />
+              )}
 
-          {active === 'mutabaah' && (
-            <MutabaahWorkspace
-              studentId={childId}
-              student={activeChild}
-              mutabaah={records?.today || null}
-              recapData={records || null}
-              isParent={true}
-              loading={loading}
-              onReload={load}
-            />
-          )}
+              {active === 'mutabaah' && (
+                <MutabaahWorkspace
+                  studentId={childId}
+                  student={activeChild}
+                  mutabaah={records?.today || null}
+                  recapData={records || null}
+                  isParent={true}
+                  loading={loading}
+                  onReload={load}
+                />
+              )}
 
-          {active === 'attendance' && (
-            <AttendanceWorkspace
-              attendanceLogs={records}
-              permissionsHistory={permissionsRecords}
-              onSubmitPermission={handleSubmitPermissionFromWorkspace}
-              canSubmitPermission={true}
-              isParent={true}
-              loading={loading}
-              student={activeChild}
-              childId={childId}
-              onReload={load}
-            />
-          )}
+              {active === 'attendance' && (
+                <AttendanceWorkspace
+                  attendanceLogs={records}
+                  permissionsHistory={permissionsRecords}
+                  onSubmitPermission={handleSubmitPermissionFromWorkspace}
+                  canSubmitPermission={true}
+                  isParent={true}
+                  loading={loading}
+                  student={activeChild}
+                  childId={childId}
+                  onReload={load}
+                />
+              )}
 
-          {active === 'kisi' && (
-            <ExamGridsWorkspace grids={examGridsRecords} loading={loading} student={activeChild} isParent={true} />
-          )}
+              {active === 'kisi' && (
+                <ExamGridsWorkspace grids={examGridsRecords} loading={loading} student={activeChild} isParent={true} />
+              )}
 
-          {active === 'ujian' && (
-            <CbtExamsWorkspace lmsData={cbtOverview} isParent={true} loading={loading} student={activeChild} />
-          )}
+              {active === 'ujian' && (
+                <CbtExamsWorkspace lmsData={cbtOverview} isParent={true} loading={loading} student={activeChild} />
+              )}
 
-          {active === 'hasil' && (
-            <ExamResultsWorkspace resultsData={resultsData} reports={reportsRecords} loading={loading} student={activeChild} />
+              {active === 'hasil' && (
+                <ExamResultsWorkspace resultsData={resultsData} reports={reportsRecords} loading={loading} student={activeChild} />
+              )}
+            </>
           )}
 
           {active === 'bills' && (
-            <ParentBillsWorkspace bills={records} loading={loading} student={activeChild} />
+            <ParentBillsWorkspace
+              bills={records}
+              loading={loading}
+              student={activeChild}
+              onRefresh={load}
+              sipdeiStatus={billsMeta?.sipdeiStatus}
+              sipdeiMessage={billsMeta?.message}
+              studentContext={billsMeta?.studentContext}
+              sipdeiMeta={billsMeta?.sipdeiMeta}
+            />
+          )}
+
+          {(activeChild?.portal_gate?.allowed === false || childGate?.allowed === false || childGate?.gate_blocked) && ['schedules', 'materials', 'assignments', 'tahfizh', 'bahasa', 'grades', 'student-notes', 'discipline', 'mutabaah', 'attendance', 'kisi', 'ujian', 'hasil'].includes(active) && (
+            <PortalGateLockBanner
+              gate={childGate || activeChild?.portal_gate}
+              onOpenBills={() => selectTab('bills')}
+              onOpenChat={() => selectTab('chat')}
+              onRefresh={() => {
+                api.get('/portal/access-status', { headers: { 'X-Child-Id': childId } })
+                  .then((res) => { if (res.data?.data) setChildGate(res.data.data) })
+                  .catch(() => { })
+                load()
+              }}
+            />
           )}
 
           {/* CHAT GURU & MUSYRIF WORKSPACE (INTEGRATED FOR ACTIVE CHILD'UNIT) */}

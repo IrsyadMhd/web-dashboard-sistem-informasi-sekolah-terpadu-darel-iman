@@ -6,14 +6,20 @@ import { cn } from '../../lib/utils'
  * Canonical Table Component based on HeroUI Design System specifications.
  * Styled with Dareliman Edu Emerald Green palette and responsive container.
  */
-export const Table = React.forwardRef(({ className, fullBleed = false, ...props }, ref) => (
-  <div className="w-full overflow-x-auto rounded-[20px] border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] shadow-xs">
+export const Table = React.forwardRef(({ className, containerClassName, fullBleed = false, ...props }, ref) => (
+  <div
+    className={cn(
+      'w-full overflow-x-auto bg-white dark:bg-card-dark',
+      fullBleed ? 'rounded-none border-0 shadow-none' : 'rounded-none border-y border-emerald-200/90 dark:border-emerald-800/60',
+      containerClassName
+    )}
+  >
     <table
       ref={ref}
       data-slot="table"
       className={cn(
         'w-full min-w-full border-collapse text-left text-sm text-slate-800 dark:text-slate-100',
-        fullBleed ? 'border-y border-emerald-200/90 dark:border-emerald-800/80' : '',
+        fullBleed ? 'border-y border-emerald-500/20 dark:border-emerald-800/40' : '',
         className
       )}
       {...props}
@@ -28,7 +34,7 @@ export const TableHeader = React.forwardRef(({ className, ...props }, ref) => (
     ref={ref}
     data-slot="table-header"
     className={cn(
-      'bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-emerald-950 dark:text-emerald-200 text-xs font-bold',
+      'bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 text-xs font-bold uppercase tracking-wider',
       className
     )}
     {...props}
@@ -51,7 +57,7 @@ export const TableFooter = React.forwardRef(({ className, ...props }, ref) => (
     ref={ref}
     data-slot="table-footer"
     className={cn(
-      'border-t border-emerald-200/80 bg-slate-50/80 font-semibold text-slate-600 dark:border-emerald-800/60 dark:bg-slate-800/50 dark:text-slate-300',
+      'border-t-2 border-emerald-200/90 bg-gradient-to-r from-emerald-50/50 via-teal-50/30 to-emerald-50/50 font-bold text-emerald-950 dark:border-emerald-800/60 dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-900 dark:text-emerald-200',
       className
     )}
     {...props}
@@ -64,7 +70,7 @@ export const TableRow = React.forwardRef(({ className, ...props }, ref) => (
     ref={ref}
     data-slot="table-row"
     className={cn(
-      'transition-colors hover:bg-emerald-50/50 dark:hover:bg-emerald-950/30 border-b border-emerald-100/70 dark:border-emerald-900/30',
+      'transition-colors hover:bg-emerald-50/50 dark:hover:bg-emerald-950/30 border-b border-emerald-100/80 dark:border-emerald-900/40',
       className
     )}
     {...props}
@@ -77,7 +83,7 @@ export const TableHead = React.forwardRef(({ className, ...props }, ref) => (
     ref={ref}
     data-slot="table-head"
     className={cn(
-      'px-4 sm:px-5 py-3.5 font-extrabold uppercase tracking-wider text-[11px] text-emerald-950 dark:text-emerald-200 border-b border-emerald-200/80 dark:border-emerald-800/80',
+      'px-4 sm:px-5 py-3 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 border-b-2 border-emerald-200/90 dark:border-emerald-800/60',
       className
     )}
     {...props}
@@ -89,7 +95,7 @@ export const TableCell = React.forwardRef(({ className, ...props }, ref) => (
   <td
     ref={ref}
     data-slot="table-cell"
-    className={cn('px-4 sm:px-5 py-3.5 font-medium border-b border-emerald-100/70 dark:border-emerald-900/30', className)}
+    className={cn('px-4 sm:px-5 py-3.5 text-sm text-slate-700 dark:text-slate-200 border-b border-emerald-100/80 dark:border-emerald-900/40', className)}
     {...props}
   />
 ))
