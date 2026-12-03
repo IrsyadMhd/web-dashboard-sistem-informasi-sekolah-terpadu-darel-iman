@@ -16,8 +16,10 @@ export default function SmartScrollFab({
  downTooltip = 'Langsung ke Tabel Data',
  upTooltip = 'Kembali ke Paling Atas',
  className = 'fixed right-6 bottom-24 z-40 print:hidden group',
+ isGlobal = false,
 }) {
  const [isScrolledDown, setIsScrolledDown] = useState(false)
+ const [hasPageFab, setHasPageFab] = useState(false)
 
  useEffect(() => {
  const handleScroll = () => {
@@ -27,11 +29,26 @@ export default function SmartScrollFab({
  return () => window.removeEventListener('scroll', handleScroll)
  }, [threshold])
 
+ useEffect(() => {
+ if (!isGlobal || typeof document === 'undefined') return undefined
+ const checkPageFab = () => {
+ setHasPageFab(Boolean(document.querySelector('[data-scroll-fab="page"]')))
+ }
+ checkPageFab()
+ const observer = new MutationObserver(checkPageFab)
+ observer.observe(document.body, { childList: true, subtree: true })
+ return () => observer.disconnect()
+ }, [isGlobal])
+
+ if (isGlobal && hasPageFab) {
+ return null
+ }
+
  const handleQuickScroll = () => {
  if (isScrolledDown) {
  window.scrollTo({ top: 0, behavior: 'smooth' })
  } else {
- const el = document.getElementById(targetId)
+ const el = document.getElementById(targetId) || (isGlobal ? document.querySelector('.app-data-table, table') : null)
  if (el) {
  el.scrollIntoView({ behavior: 'smooth', block: 'start' })
  } else {
@@ -43,19 +60,19 @@ export default function SmartScrollFab({
  const currentTooltip = isScrolledDown ? upTooltip : downTooltip
 
  return (
- <div className={className}>
+ <div className={className} data-scroll-fab={isGlobal ? 'global' : 'page'}>
  {/* Floating Tooltip */}
- <div className="pointer-events-none absolute right-full top-1/2 -translate-y-1/2 mr-3 opacity-0 group-hover:opacity-100 transition-all duration-200 ease-out whitespace-nowrap rounded-xl bg-slate-900/90 dark:bg-emerald-50 backdrop-blur-md px-3 py-1.5 text-xs font-extrabold dark:text-slate-900 shadow-xl border border-slate-700/50 dark:border-emerald-300">
+ <div className="pointer-events-none absolute right-full top-1/2 -translate-y-1/2 mr-3 opacity-0 group-hover:opacity-100 transition-all duration-200 ease-out whitespace-nowrap rounded-xl bg-slate-900/90 dark:bg-emerald-50 backdrop-blur-md px-3 py-1.5 text-xs font-extrabold text-white dark:text-slate-900 shadow-xl border border-slate-700/50 dark:border-emerald-300">
  <div className="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent border-l-slate-900/90 dark:border-l-slate-100/95" />
  <span>{currentTooltip}</span>
  </div>
 
- {/* Squircle Action Button */}
+ {/* Squircle Action Button (Solid Emerald) */}
  <button
  type="button"
  onClick={handleQuickScroll}
  aria-label={currentTooltip}
- className="flex size-12 items-center justify-center rounded-full bg-[#059669] hover:bg-[#047857] text-white shadow-lg shadow-[#059669]/30 hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#059669]/30"
+ className="flex size-12 items-center justify-center rounded-xl bg-[#059669] hover:bg-[#047857] text-white border-2 border-emerald-500 shadow-lg shadow-[#059669]/30 hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4 focus:ring-emerald-500/30"
  >
  <AnimatePresence mode="wait">
  {isScrolledDown ? (

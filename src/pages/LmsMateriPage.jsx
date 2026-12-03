@@ -55,7 +55,8 @@ import {
   MessageSquare,
   Check,
   School,
-  Lock
+  Lock,
+  History
 } from 'lucide-react'
 import {
   lmsMateriService
@@ -1237,23 +1238,31 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
 
   const subjects = useMemo(() => {
     const rawSubjects = optionsRes?.data?.subjects || []
-    const uniqueMap = new Map()
+    const uniqueById = new Map()
+    const nameCounts = new Map()
 
     for (const s of rawSubjects) {
+      const id = s.id ? String(s.id) : ''
       const cleanName = (s.nama_mapel || s.name || s.kode_mapel || '').trim()
-      if (!cleanName) continue
+      if (!id || !cleanName || uniqueById.has(id)) continue
       const lowerKey = cleanName.toLowerCase()
-      if (!uniqueMap.has(lowerKey)) {
-        uniqueMap.set(lowerKey, {
-          id: cleanName,
-          nama_mapel: cleanName,
-        })
-      }
+      nameCounts.set(lowerKey, (nameCounts.get(lowerKey) || 0) + 1)
+      uniqueById.set(id, {
+        id,
+        nama_mapel: cleanName,
+        kode_mapel: (s.kode_mapel || s.code || '').trim(),
+      })
     }
 
-    return Array.from(uniqueMap.values()).sort((a, b) =>
-      a.nama_mapel.localeCompare(b.nama_mapel, 'id')
-    )
+    return Array.from(uniqueById.values())
+      .map((s) => {
+        const isDuplicateName = (nameCounts.get(s.nama_mapel.toLowerCase()) || 0) > 1
+        return {
+          id: s.id,
+          nama_mapel: isDuplicateName && s.kode_mapel ? `${s.nama_mapel} (${s.kode_mapel})` : s.nama_mapel,
+        }
+      })
+      .sort((a, b) => a.nama_mapel.localeCompare(b.nama_mapel, 'id'))
   }, [optionsRes])
 
   // 2. React Query: Daftar Materi

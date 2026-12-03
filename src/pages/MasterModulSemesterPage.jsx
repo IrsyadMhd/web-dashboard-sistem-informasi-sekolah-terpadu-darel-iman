@@ -33,7 +33,7 @@ import { codeGeneratorService } from '../services/codeGeneratorService'
 import { useToast } from '../components/app'
 import { useDebounce } from '../hooks/useDebounce'
 import { printCleanTable, downloadPdfTable } from '../utils/printHelper'
-import { ActionDropdown, AppBadge, AppDrawer, AppModal, PersonIdentityCell,
+import { ActionDropdown, AppBadge, AppDrawer, AppModal, HeroUiHeader, PersonIdentityCell,
   AppDataTable,
   MobileDataCard
 } from '../components/app'
@@ -916,7 +916,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
       },
       {
         key: 'nama_modul',
-        label: 'NAMA MODUL SEMESTER',
+        label: 'NAMA MODUL SEMESTER', sortable: true,
         className: 'py-4 px-4 min-w-[220px]',
         render: (item) => (
           <div className="flex flex-col">
@@ -937,7 +937,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
       },
       {
         key: 'unit_kelas',
-        label: 'UNIT / KELAS',
+        label: 'UNIT / KELAS', sortable: true,
         className: 'py-4 px-4 hidden lg:table-cell min-w-[160px]',
         render: (item) => (
           <div>
@@ -952,7 +952,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
       },
       {
         key: 'mapel_guru',
-        label: 'MAPEL & GURU',
+        label: 'MAPEL & GURU', sortable: true,
         className: 'py-4 px-4 hidden md:table-cell min-w-[160px]',
         render: (item) => (
           <div>
@@ -967,7 +967,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
       },
       {
         key: 'pertemuan_jp',
-        label: 'PERTEMUAN / JP',
+        label: 'PERTEMUAN / JP', sortable: true,
         className: 'py-4 px-4 text-center hidden xl:table-cell w-36',
         render: (item) => (
           <div>
@@ -982,7 +982,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
       },
       {
         key: 'status',
-        label: 'STATUS',
+        label: 'STATUS', sortable: true,
         className: 'py-4 px-4 text-center hidden sm:table-cell w-28',
         render: (item) => (
           <AppBadge variant={item.status === 'Aktif' ? 'success' : item.status === 'Arsip' ? 'warning' : 'neutral'} dot>

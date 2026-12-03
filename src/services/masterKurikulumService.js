@@ -55,4 +55,19 @@ export const masterKurikulumService = {
     const { data } = await api.get('/master/kurikulum/export', { params })
     return data?.data || []
   },
+
+  submitApproval: async (id, payload = {}) => {
+    const { data } = await api.post(`/master/kurikulum/${id}/submit-approval`, payload)
+    return data
+  },
+
+  approve: async (id, payload = { decision: 'approved' }) => {
+    const { data } = await api.post(`/master/kurikulum/${id}/approve`, payload)
+    return data
+  },
+
+  createNewVersion: async (id, payload = {}) => {
+    const { data } = await api.post(`/master/kurikulum/${id}/new-version`, payload)
+    return data
+  },
 }

@@ -69,15 +69,15 @@ import {
 } from '@/components/ui/table'
 
 const columns = [
- { key: 'siswa', label: 'Nama Siswa', render: (row) => row.student?.full_name || row.student?.nama || '-', export: (row) => row.student?.full_name || row.student?.nama },
- { key: 'nis', label: 'NIS', render: (row) => row.student?.nis || '-', export: (row) => row.student?.nis },
- { key: 'mapel', label: 'Mata Pelajaran', render: (row) => row.subject?.name || '-', export: (row) => row.subject?.name },
- { key: 'assignment_score', label: 'Tugas' },
- { key: 'midterm_score', label: 'UTS' },
- { key: 'final_exam_score', label: 'UAS' },
- { key: 'final_score', label: 'Nilai Akhir' },
- { key: 'grade_letter', label: 'Predikat' },
- { key: 'is_passed', label: 'Ketuntasan', render: (row) => (row.is_passed ? 'Tuntas' : 'Belum Tuntas'), export: (row) => (row.is_passed ? 'Tuntas' : 'Belum Tuntas') },
+ { key: 'siswa', label: 'Nama Siswa', sortable: true, render: (row) => row.student?.full_name || row.student?.nama || '-', export: (row) => row.student?.full_name || row.student?.nama },
+ { key: 'nis', label: 'NIS', sortable: true, render: (row) => row.student?.nis || '-', export: (row) => row.student?.nis },
+ { key: 'mapel', label: 'Mata Pelajaran', sortable: true, render: (row) => row.subject?.name || '-', export: (row) => row.subject?.name },
+ { key: 'assignment_score', label: 'Tugas', sortable: true },
+ { key: 'midterm_score', label: 'UTS', sortable: true },
+ { key: 'final_exam_score', label: 'UAS', sortable: true },
+ { key: 'final_score', label: 'Nilai Akhir', sortable: true },
+ { key: 'grade_letter', label: 'Predikat', sortable: true },
+ { key: 'is_passed', label: 'Ketuntasan', sortable: true, render: (row) => (row.is_passed ? 'Tuntas' : 'Belum Tuntas'), export: (row) => (row.is_passed ? 'Tuntas' : 'Belum Tuntas') },
 ]
 
 export default function LaporanAkademikPage() {

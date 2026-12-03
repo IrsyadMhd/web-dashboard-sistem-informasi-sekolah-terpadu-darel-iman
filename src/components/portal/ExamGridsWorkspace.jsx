@@ -505,7 +505,6 @@ export default function ExamGridsWorkspace({
                       <BookOpenCheck className="h-5 w-5" />
                     </span>
                     <span
-                      className={cn('font-black text-[10px] inline-flex items-center gap-1 border', theme.badge)}
                      className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-extrabold bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80">
                       {examType}
                     </span>

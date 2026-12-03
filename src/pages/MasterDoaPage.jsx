@@ -124,13 +124,13 @@ function HeroUiFilterSelect({
  setSearch('')
  }
  }}
- className={`h-9 w-full flex items-center justify-between gap-2 rounded-lg border px-3 text-xs font-semibold transition-all duration-200 cursor-pointer ${disabled
- ? 'border-emerald-200/80 bg-slate-100 text-slate-400 dark:border-emerald-800/60 dark:bg-slate-800/60 cursor-not-allowed'
+ className={`h-10 w-full flex items-center justify-between gap-2 rounded-xl border-2 px-3 text-xs font-bold transition-all duration-200 cursor-pointer ${disabled
+ ? 'border-[#b6f6d9]/60 bg-slate-100 text-slate-400 dark:border-emerald-800/60 dark:bg-slate-800/60 cursor-not-allowed'
  : isOpen
- ? 'border-[#059669] bg-white ring-2 ring-[#059669]/15 dark:border-[#10B981] dark:bg-[#111827] dark:ring-[#10B981]/20 text-slate-900 dark:text-white shadow-xs'
+ ? 'border-emerald-500 bg-white ring-2 ring-emerald-500/20 dark:border-[#10B981] dark:bg-[#111827] dark:ring-[#10B981]/20 text-slate-900 dark:text-white shadow-xs'
  : value !== '' && value !== undefined && value !== null && value !== 'all'
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200'
- : 'border-emerald-200/80 bg-white text-slate-800 hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-[#111827] dark:text-slate-100 dark:hover:border-emerald-600/80'
+ ? 'border-[#b6f6d9] bg-emerald-50/50 text-emerald-900 dark:border-emerald-700/80 dark:bg-emerald-950/40 dark:text-emerald-200'
+ : 'border-[#b6f6d9] bg-white text-slate-800 hover:border-emerald-400 dark:border-emerald-700/80 dark:bg-[#111827] dark:text-slate-100 dark:hover:border-emerald-600/80'
  }`}
  >
  <div className="flex items-center gap-1.5 truncate">
@@ -882,13 +882,13 @@ export default function MasterDoaPage() {
     () => [
       {
         key: 'id',
-        label: 'ID',
+        label: 'ID', sortable: true,
         className: 'w-16 text-center font-mono font-bold text-xs text-emerald-800 dark:text-emerald-300',
         render: (doa) => `#${doa.id}`
       },
       {
         key: 'nama',
-        label: 'Judul & Kategori',
+        label: 'Judul & Kategori', sortable: true,
         className: 'min-w-[200px]',
         render: (doa) => (
           <div>
@@ -911,7 +911,7 @@ export default function MasterDoaPage() {
       },
       {
         key: 'lafadz',
-        label: 'Lafadz, Latin & Terjemahan',
+        label: 'Lafadz, Latin & Terjemahan', sortable: true,
         className: 'max-w-md',
         render: (doa) => (
           <div>
@@ -929,7 +929,7 @@ export default function MasterDoaPage() {
       },
       {
         key: 'tag',
-        label: 'Tag Terkait',
+        label: 'Tag Terkait', sortable: true,
         className: 'hidden md:table-cell w-48',
         render: (doa) => (
           <div className="flex flex-wrap gap-1 max-w-xs">
@@ -1101,7 +1101,7 @@ export default function MasterDoaPage() {
           id="tabel-koleksi-doa"
           title="Koleksi Doa & Dzikir Yaumiyah"
           icon={BookOpen}
-          iconClassName="bg-emerald-50 border border-emerald-200/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm"
+          iconClassName="bg-emerald-50 border-2 border-emerald-300 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 shadow-sm"
           countLabel={`${Number(filteredDoas.length).toLocaleString('id-ID')} Doa`}
           description="Katalog doa lengkap dengan transliterasi Latin, arti, dan referensi sanad hadits."
           actions={doaPageActions}
@@ -1228,7 +1228,7 @@ export default function MasterDoaPage() {
  <span className="text-xs font-medium">Memuat katalog resmi…</span>
  </div>
  ) : (
- <div className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433]">
+ <div className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-[#1B2433]">
  {filteredRemoteDoas.map((doa) => {
  const id = Number(doa.id)
  const imported = importedDoaIds.has(id)
@@ -1291,17 +1291,17 @@ export default function MasterDoaPage() {
           ) : (
             <>
  {/* Teks Arab (Large Right Aligned) */}
- <div className="bg-white dark:bg-[#1C2637] p-6 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs text-right text-3xl font-serif leading-loose text-slate-900 dark:text-white tracking-wide font-medium">
+ <div className="bg-white dark:bg-[#1C2637] p-6 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-xs text-right text-3xl font-serif leading-loose text-slate-900 dark:text-white tracking-wide font-medium">
  {selectedDoa.ar}
  </div>
 
  {/* Transliterasi Latin */}
- <div className="bg-emerald-50/80 dark:bg-emerald-950/30 border-l-4 border-slate-500 p-4 rounded-r-2xl text-emerald-900 dark:text-emerald-200 text-sm font-semibold italic shadow-xs">
+ <div className="bg-emerald-50/80 dark:bg-emerald-950/30 border-l-4 border-emerald-500 p-4 rounded-r-2xl text-emerald-900 dark:text-emerald-200 text-sm font-semibold italic shadow-xs">
  "{selectedDoa.tr}"
  </div>
 
  {/* Terjemahan Indonesia */}
- <div className="bg-white dark:bg-[#1C2637] p-5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs space-y-1.5">
+ <div className="bg-white dark:bg-[#1C2637] p-5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-xs space-y-1.5">
  <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
  Terjemahan Bahasa Indonesia:
  </div>
@@ -1312,7 +1312,7 @@ export default function MasterDoaPage() {
 
  {/* Referensi Sumber Hadits */}
  {selectedDoa.tentang && (
- <div className="bg-amber-50/80 dark:bg-amber-950/30 border border-emerald-200/80 dark:border-emerald-800/60 p-4 rounded-xl text-amber-900 dark:text-amber-200 text-xs leading-relaxed space-y-1 shadow-xs">
+ <div className="bg-amber-50/80 dark:bg-amber-950/30 border-2 border-[#b6f6d9] dark:border-emerald-700/80 p-4 rounded-xl text-amber-900 dark:text-amber-200 text-xs leading-relaxed space-y-1 shadow-xs">
  <div className="font-extrabold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
  <ShieldCheck className="w-4 h-4 text-amber-600" />
  <span>Referensi Sumber Hadits / Keterangan:</span>

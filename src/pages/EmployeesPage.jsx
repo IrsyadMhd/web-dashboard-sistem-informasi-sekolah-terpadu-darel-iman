@@ -996,8 +996,22 @@ export default function EmployeesPage() {
  if (showIdCardModal) {
  const defaultAddr = getEmployeeUnitAddress(showIdCardModal, unitsList, pengaturan)
  setIdCardBackAddress(defaultAddr)
+
+ // Terbitkan token QR resmi otomatis jika ID Card pegawai belum memiliki qr_token
+ if (showIdCardModal.id && !showIdCardModal.qr_token) {
+ let cancelled = false
+ employeeService.generateQrCredential(showIdCardModal.id)
+ .then((res) => {
+ const rawToken = res?.data?.raw_token || res?.raw_token
+ if (!cancelled && rawToken) {
+ setShowIdCardModal((prev) => (prev && prev.id === showIdCardModal.id ? { ...prev, qr_token: rawToken } : prev))
  }
- }, [showIdCardModal, unitsList, pengaturan, getEmployeeUnitAddress])
+ })
+ .catch(() => {})
+ return () => { cancelled = true }
+ }
+ }
+ }, [showIdCardModal?.id, unitsList, pengaturan, getEmployeeUnitAddress])
 
  useEffect(() => {
  if (pengaturan?.card_rules_employee && !idCardBackRules) {
@@ -4738,8 +4752,8 @@ onClick={() => handleExportDataFormat('xlsx')}
  </AppModal>
 
  {/* Floating Smart Scroll Navigator (Option A) */}
- <div className="fixed right-6 bottom-24 z-40 print:hidden group">
- <div className="pointer-events-none absolute right-full top-1/2 -translate-y-1/2 mr-3 opacity-0 group-hover:opacity-100 transition-all duration-200 ease-out whitespace-nowrap rounded-xl bg-slate-900/90 dark:bg-slate-100/95 backdrop-blur-md px-3 py-1.5 text-xs font-extrabold dark:text-slate-900 shadow-xl border border-emerald-200/80 dark:border-emerald-300/50">
+ <div className="fixed right-6 bottom-24 z-40 print:hidden group" data-scroll-fab="page">
+ <div className="pointer-events-none absolute right-full top-1/2 -translate-y-1/2 mr-3 opacity-0 group-hover:opacity-100 transition-all duration-200 ease-out whitespace-nowrap rounded-xl bg-slate-900/90 dark:bg-slate-100/95 backdrop-blur-md px-3 py-1.5 text-xs font-extrabold text-white dark:text-slate-900 shadow-xl border border-emerald-200/80 dark:border-emerald-300/50">
  <div className="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent border-l-slate-900/90 dark:border-l-slate-100/95" />
  <span>{isScrolledDown ? 'Kembali ke Paling Atas' : 'Langsung ke Tabel Pegawai'}</span>
  </div>
@@ -4748,7 +4762,7 @@ onClick={() => handleExportDataFormat('xlsx')}
  type="button"
  onClick={handleQuickScroll}
  aria-label={isScrolledDown ? 'Kembali ke Paling Atas' : 'Langsung ke Tabel Pegawai'}
- className="flex size-12 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xl shadow-xs/60 dark:border-emerald-800/60 hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4 focus:ring-emerald-500/30"
+ className="flex size-12 items-center justify-center rounded-xl bg-[#059669] hover:bg-[#047857] text-white border-2 border-emerald-500 shadow-lg shadow-[#059669]/30 hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4 focus:ring-emerald-500/30"
  >
  <AnimatePresence mode="wait">
  {isScrolledDown ? (
@@ -4759,7 +4773,7 @@ onClick={() => handleExportDataFormat('xlsx')}
  exit={{ opacity: 0, y: -6, rotate: 45 }}
  transition={{ duration: 0.18 }}
  >
- <ArrowUp className="size-5 text-slate-600" strokeWidth={2.5} />
+ <ArrowUp className="size-5 text-white" strokeWidth={2.5} />
  </motion.div>
  ) : (
  <motion.div
@@ -4769,7 +4783,7 @@ onClick={() => handleExportDataFormat('xlsx')}
  exit={{ opacity: 0, y: 6, rotate: -45 }}
  transition={{ duration: 0.18 }}
  >
- <ArrowDown className="size-5 text-amber-600" strokeWidth={2.5} />
+ <ArrowDown className="size-5 text-white" strokeWidth={2.5} />
  </motion.div>
  )}
  </AnimatePresence>

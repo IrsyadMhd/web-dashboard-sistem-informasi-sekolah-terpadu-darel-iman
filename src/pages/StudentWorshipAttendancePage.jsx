@@ -2336,7 +2336,7 @@ export default function StudentWorshipAttendancePage() {
  {st.status === 'masbuk' && <Badge color="warning" size="sm">Masbuk / Terlambat</Badge>}
  {st.status === 'uzur' && <Badge color="purple" size="sm">Uzur / Sakit</Badge>}
  {(st.status === 'izin' || st.status === 'alpa') && <Badge color="error" size="sm">Izin / Alpa</Badge>}
- {st.status === 'belum_verifikasi' && <Badge color="gray" size="sm">Belum Verifikasi</Badge>}
+ {st.status === 'belum_verifikasi' && <Badge color="warning" size="sm">Belum Verifikasi</Badge>}
  </td>
  <td className="p-3 font-medium text-slate-600 dark:text-slate-400">{st.time || '-'}</td>
  <td className="p-3 font-medium text-slate-500">{st.method || 'Manual Checklist'}</td>

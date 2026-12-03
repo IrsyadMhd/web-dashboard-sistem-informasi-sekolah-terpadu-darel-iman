@@ -1,3 +1,4 @@
+import { SmartScrollFab } from '../components/common'
 import {
   useMemo,
   useState,
@@ -2642,7 +2643,8 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  { value: '', label: '-- Pilih Wali Kelas (Opsional) --' },
  ...filteredEmployeesForm.map((emp) => ({
  value: String(emp.id),
- label: emp.nama_tampil || emp.name,
+ label: emp.nama_tampil || emp.nama_lengkap || emp.name,
+ subtext: emp.niy ? `NIY: ${emp.niy}` : undefined,
  })),
  ]}
  placeholder="-- Pilih Wali Kelas (Opsional) --"
@@ -3424,6 +3426,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
           )
         })()}
 
+ <SmartScrollFab targetId="tabel-master-kelas" downTooltip="Langsung ke Tabel Kelas" />
  </PageContainer>
  )
 }

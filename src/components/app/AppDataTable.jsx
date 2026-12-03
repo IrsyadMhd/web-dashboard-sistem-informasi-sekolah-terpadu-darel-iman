@@ -144,17 +144,26 @@ export default function AppDataTable({
  }, [data, searchValue, searchableKeys, columns, serverControlled, hasCustomTable])
 
  const sortedData = useMemo(() => {
- if (serverControlled || !sortKey) return filteredData
+ if ((serverControlled && onSortChange) || !sortKey) return filteredData
  const dir = sortDir === 'asc' ? 1 : -1
+ const activeCol = columns.find((c) => c.key === sortKey)
+ const getSortVal = (row) => {
+  if (typeof activeCol?.sortValue === 'function') return activeCol.sortValue(row)
+  const raw = row?.[sortKey]
+  if (raw !== null && typeof raw === 'object') {
+   return raw.name ?? raw.nama ?? raw.nama_kelas ?? raw.title ?? raw.label ?? raw.kode ?? ''
+  }
+  return raw
+ }
  return [...filteredData].sort((a, b) => {
- const av = a?.[sortKey]
- const bv = b?.[sortKey]
+ const av = getSortVal(a)
+ const bv = getSortVal(b)
  if (av === bv) return 0
- if (av === null || av === undefined) return 1
- if (bv === null || bv === undefined) return -1
+ if (av === null || av === undefined || av === '') return 1
+ if (bv === null || bv === undefined || bv === '') return -1
  return String(av).localeCompare(String(bv), 'id', { numeric: true }) * dir
  })
- }, [filteredData, sortKey, sortDir, serverControlled])
+ }, [filteredData, sortKey, sortDir, serverControlled, onSortChange, columns])
 
  const handleSort = (key) => {
   let nextDir = 'asc'

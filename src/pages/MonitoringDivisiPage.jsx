@@ -771,7 +771,7 @@ export default function MonitoringDivisiPage() {
  const columns = [
  {
  key: 'nama_divisi',
- label: 'UNIT & NAMA DIVISI',
+ label: 'UNIT & NAMA DIVISI', sortable: true,
  className: 'w-64 sm:w-72',
  render: (row) => (
  <div className="flex min-w-0 items-center gap-3">
@@ -860,7 +860,7 @@ export default function MonitoringDivisiPage() {
  },
  {
  key: 'aspek_pemantauan',
- label: 'ASPEK & INDIKATOR PEMANTAUAN',
+ label: 'ASPEK & INDIKATOR PEMANTAUAN', sortable: true,
  className: 'w-72 sm:w-80',
  render: (row) => (
  <div className="space-y-1">
@@ -885,7 +885,7 @@ export default function MonitoringDivisiPage() {
  },
  {
  key: 'persentase_capaian',
- label: 'CAPAIAN (%)',
+ label: 'CAPAIAN (%)', sortable: true,
  className: 'w-36',
  render: (row) => {
  const val = Number(row.persentase_capaian) || 0
@@ -908,7 +908,7 @@ export default function MonitoringDivisiPage() {
  },
  {
  key: 'status_pemantauan',
- label: 'STATUS',
+ label: 'STATUS', sortable: true,
  className: 'w-32',
  render: (row) => {
  const conf = STATUS_MAP[row.status_pemantauan] || {
@@ -924,7 +924,7 @@ export default function MonitoringDivisiPage() {
  },
  {
  key: 'tanggal_pemantauan',
- label: 'TANGGAL & PENGAWAS',
+ label: 'TANGGAL & PENGAWAS', sortable: true,
  className: 'w-44',
  render: (row) => (
  <div className="space-y-0.5">

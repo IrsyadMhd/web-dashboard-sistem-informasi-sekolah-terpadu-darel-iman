@@ -59,6 +59,7 @@ import ErrorState from '../components/dashboard/ErrorState'
 import TataUsahaKpiModal from '../components/TataUsahaKpiModal'
 import HeroUiFilterSelect from '../components/ui/HeroUiFilterSelect'
 import ModalErrorBoundary from '../components/common/ModalErrorBoundary'
+import KbmLiveMonitorPanel from '../components/kbm/KbmLiveMonitorPanel'
 
 import {
   managementDashboardService
@@ -714,51 +715,51 @@ export default function TataUsahaDashboardPage() {
           {/* Ambient Glow Background Accent (Vibrant Dual Emerald-Teal Blobs) */}
 
           <div className="relative z-10 flex flex-col gap-3">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-1 items-center gap-4 min-w-0">
-              <div className="flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
-                <Building2 className="size-6 sm:size-7 text-white" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 text-white shadow-xs border border-emerald-500/40 px-3.5 py-1 text-xs font-extrabold">
-                    <Sparkles className="h-3.5 w-3.5 text-white animate-pulse" />
-                    Pusat Administrasi &amp; Tata Usaha
-                  </span>
-                  {context.unit?.nama && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700/80 px-3.5 py-1 text-xs font-black text-white shadow-sm border border-emerald-400/40">
-                      <Building2 className="h-3.5 w-3.5 text-emerald-200" /> Unit: {context.unit.nama}
-                    </span>
-                  )}
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-extrabold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                    <CalendarDays className="h-3.5 w-3.5 text-emerald-600" /> {tahunAjaranLabel}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-100 px-3 py-0.5 text-xs font-extrabold text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60">
-                    <BookOpen className="h-3.5 w-3.5 text-teal-600" /> {semesterLabel}
-                  </span>
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex flex-1 items-center gap-4 min-w-0">
+                <div className="flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
+                  <Building2 className="size-6 sm:size-7 text-white" />
                 </div>
-                <h1 className="mt-1.5 text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
-                  Dashboard Tata Usaha &amp; Administrasi Sekolah
-                </h1>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 text-white shadow-xs border border-emerald-500/40 px-3.5 py-1 text-xs font-extrabold">
+                      <Sparkles className="h-3.5 w-3.5 text-white animate-pulse" />
+                      Pusat Administrasi &amp; Tata Usaha
+                    </span>
+                    {context.unit?.nama && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700/80 px-3.5 py-1 text-xs font-black text-white shadow-sm border border-emerald-400/40">
+                        <Building2 className="h-3.5 w-3.5 text-emerald-200" /> Unit: {context.unit.nama}
+                      </span>
+                    )}
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-extrabold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                      <CalendarDays className="h-3.5 w-3.5 text-emerald-600" /> {tahunAjaranLabel}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-100 px-3 py-0.5 text-xs font-extrabold text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60">
+                      <BookOpen className="h-3.5 w-3.5 text-teal-600" /> {semesterLabel}
+                    </span>
+                  </div>
+                  <h1 className="mt-1.5 text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
+                    Dashboard Tata Usaha &amp; Administrasi Sekolah
+                  </h1>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0 z-10 self-start lg:self-center">
+                <SquircleActionButton
+                  variant="restore"
+                  icon={RefreshCw}
+                  label="Segarkan Data"
+                  onClick={fetchDashboard}
+                />
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0 z-10 self-start lg:self-center">
-              <SquircleActionButton
-                variant="restore"
-                icon={RefreshCw}
-                label="Segarkan Data"
-                onClick={fetchDashboard}
-              />
+            <div className="w-full pt-2 border-t border-emerald-500/20 dark:border-emerald-500/30">
+              <p className="w-full text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+                Pusat pengelolaan master data siswa, SDM pegawai &amp; guru, rekap presensi gerbang, dan pelaporan administrasi terpadu.
+              </p>
             </div>
           </div>
-
-          <div className="w-full pt-2 border-t border-emerald-500/20 dark:border-emerald-500/30">
-            <p className="w-full text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
-              Pusat pengelolaan master data siswa, SDM pegawai &amp; guru, rekap presensi gerbang, dan pelaporan administrasi terpadu.
-            </p>
-          </div>
-        </div>
         </motion.div>
 
         {/* QUICK ACTION CONTAINER */}
@@ -805,13 +806,7 @@ export default function TataUsahaDashboardPage() {
               <SquircleActionButton
                 variant="import"
                 icon={QrCode}
-                label="Absensi Gerbang (Scan)"
-                onClick={() => navigate('/dashboard/absensi-gerbang')}
-              />
-              <SquircleActionButton
-                variant="primary"
-                icon={CheckCircle2}
-                label="Rekap Absensi Gerbang"
+                label="Presensi & Scanner Gerbang"
                 onClick={() => navigate('/dashboard/rekap-absensi-gerbang')}
               />
               {canViewStudentReport && (
@@ -957,6 +952,17 @@ export default function TataUsahaDashboardPage() {
               onClick={() => openKpiModal('pegawai_incomplete')}
             />
           </div>
+        </section>
+
+        {/* Pantauan Live KBM Kelas Hari Ini (Aturan 15 Menit & Guru Pengganti) */}
+        <section>
+          <KbmLiveMonitorPanel
+            unitId={unitFilter !== 'all' ? unitFilter : (context.unit?.id || '')}
+            initialData={data?.kbm_live || null}
+            canManageSubstitute
+            title="Live KBM Kelas Hari Ini (Pantauan Piket & TU)"
+            subtitle="Pantau guru mapel yang belum masuk kelas >15 menit dari jadwal dan tugaskan guru pengganti/izin"
+          />
         </section>
 
         {/* Grafik per metrik */}

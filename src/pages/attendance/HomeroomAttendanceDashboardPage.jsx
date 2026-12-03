@@ -2134,9 +2134,11 @@ export default function HomeroomAttendanceDashboardPage() {
                   className="w-full rounded-xl border border-emerald-200/80 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white"
                 >
                   <option value="">{loadingScheduleOptions ? 'Memuat mata pelajaran...' : '-- Pilih Mata Pelajaran --'}</option>
-                  {(scheduleOptions.mata_pelajaran || []).map((subject) => (
-                    <option key={subject.id} value={subject.id}>{subject.nama_mapel || subject.name}</option>
-                  ))}
+                  {(scheduleOptions.mata_pelajaran || [])
+                    .filter((subject) => !selectedClass?.unit_pendidikan_id || String(subject.unit_pendidikan_id) === String(selectedClass.unit_pendidikan_id))
+                    .map((subject) => (
+                      <option key={subject.id} value={subject.id}>{subject.nama_mapel || subject.name}</option>
+                    ))}
                 </CustomSelect>
               </div>
 

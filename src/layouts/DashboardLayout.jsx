@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useMemo, Fragment } from 'react'
+import { SmartScrollFab } from '../components/common'
 import { useQuery } from '@tanstack/react-query'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -44,10 +45,12 @@ import {
   MessageCircle,
   Receipt,
   UserRound,
+  Lock,
 } from 'lucide-react'
 import Swal from '@/components/ui/compat/swal-heroui'
 import { authService } from '../services/authService'
 import { api } from '../services/api'
+import { isGateLocked, isSidebarPathLocked } from '../utils/portalGate'
 import { educationUnitService } from '../services/educationUnitService'
 import { useAuthStore } from '../stores/authStore'
 import SimulationClockBadge from '../components/app/SimulationClockBadge'
@@ -77,6 +80,78 @@ export default function DashboardLayout() {
   const touchActivity = useAuthStore((state) => state.touchActivity)
   const isSessionValid = useAuthStore((state) => state.isSessionValid)
   const loginTime = useAuthStore((state) => state.loginTime)
+
+  // Global presence heartbeat & web chat notification sound + desktop popup for all roles
+  useEffect(() => {
+    if (!user?.id) return undefined
+    const sendPresence = (status = 'online') => {
+      api.post('/chat/presence', { status }).catch(() => { })
+    }
+    sendPresence('online')
+    const presenceTimer = window.setInterval(() => sendPresence('online'), 60000)
+    const handleUnload = () => sendPresence('offline')
+    window.addEventListener('beforeunload', handleUnload)
+
+    if (typeof window !== 'undefined' && 'Notification' in window && window.Notification.permission === 'default') {
+      window.Notification.requestPermission().catch(() => { })
+    }
+
+    const playChime = () => {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext
+        if (!AudioCtx) return
+        const ctx = new AudioCtx()
+        const now = ctx.currentTime
+        const playTone = (freq, startOffset, duration) => {
+          const osc = ctx.createOscillator()
+          const gain = ctx.createGain()
+          osc.type = 'sine'
+          osc.frequency.setValueAtTime(freq, now + startOffset)
+          gain.gain.setValueAtTime(0.001, now + startOffset)
+          gain.gain.exponentialRampToValueAtTime(0.14, now + startOffset + 0.02)
+          gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + duration)
+          osc.connect(gain)
+          gain.connect(ctx.destination)
+          osc.start(now + startOffset)
+          osc.stop(now + startOffset + duration)
+        }
+        playTone(880, 0, 0.16)
+        playTone(1174.66, 0.12, 0.22)
+        window.setTimeout(() => {
+          ctx.close().catch(() => { })
+        }, 600)
+      } catch { }
+    }
+
+    let lastChatUnread = null
+    const checkIncomingWebChat = async () => {
+      try {
+        const res = await api.get('/notifications/unread-count', { skipGlobalErrorToast: true })
+        const chatCount = Number(res?.data?.unread_chat_count ?? 0)
+        if (lastChatUnread !== null && chatCount > lastChatUnread) {
+          playChime()
+          const diff = chatCount - lastChatUnread
+          if (typeof window !== 'undefined' && 'Notification' in window && window.Notification.permission === 'granted') {
+            try {
+              new window.Notification('Pesan Chat Baru', {
+                body: `Anda menerima ${diff} pesan baru. Klik untuk membuka percakapan.`,
+              })
+            } catch { }
+          }
+        }
+        lastChatUnread = chatCount
+      } catch { }
+    }
+
+    checkIncomingWebChat()
+    const chatPollTimer = window.setInterval(checkIncomingWebChat, 10000)
+
+    return () => {
+      window.clearInterval(presenceTimer)
+      window.clearInterval(chatPollTimer)
+      window.removeEventListener('beforeunload', handleUnload)
+    }
+  }, [user?.id])
   const { data: navData, isLoading: isNavLoading, isError: isNavError, refetch: refetchNav } = useNavigationModules()
   const activeUnit = useUnitStore((state) => state.activeUnit)
   const setActiveUnit = useUnitStore((state) => state.setActiveUnit)
@@ -128,6 +203,23 @@ export default function DashboardLayout() {
   const canCreateStudent = can('student.create')
   const isPortalUser = isPureStudent || isPureParent
   const defaultPortal = resolveDefaultPortal(user || {})
+
+  const currentChildQuery = isPureParent
+    ? new URLSearchParams(location.search).get('child')
+    : null
+
+  const { data: portalGate = null } = useQuery({
+    queryKey: ['portal-access-status-sidebar', user?.id, currentChildQuery || 'default'],
+    queryFn: async () => {
+      const headers = currentChildQuery ? { 'X-Child-Id': currentChildQuery } : undefined
+      const res = await api.get('/portal/access-status', { headers })
+      return res.data?.data || null
+    },
+    enabled: Boolean(isPortalUser && user?.id),
+    staleTime: 60 * 1000,
+    refetchOnWindowFocus: false,
+  })
+  const isPortalCbtVisible = portalGate?.cbt_enabled !== false
 
   const [collapsed, setCollapsed] = useState(() => {
     if (typeof window !== 'undefined' && window.innerWidth < 1024) {
@@ -812,7 +904,7 @@ export default function DashboardLayout() {
           icon: FileCheck2,
           submenus: [
             { to: pUrl('kisi'), label: 'Kisi-kisi Ujian', icon: FileText, colorClass: SUBMENU_ICON_STYLES.kisi },
-            { to: pUrl('ujian'), label: 'CBT Ujian Online', icon: FileCheck2, colorClass: SUBMENU_ICON_STYLES.ujian },
+            ...(isPortalCbtVisible ? [{ to: pUrl('ujian'), label: 'CBT Ujian Online', icon: FileCheck2, colorClass: SUBMENU_ICON_STYLES.ujian }] : []),
             { to: pUrl('hasil'), label: 'Hasil & Rapor', icon: Award, colorClass: SUBMENU_ICON_STYLES.hasil },
           ],
         },
@@ -823,6 +915,8 @@ export default function DashboardLayout() {
           submenus: [
             { to: pUrl('tahfizh'), label: 'Tahfizh Qur\'an', icon: BookOpenCheck, colorClass: SUBMENU_ICON_STYLES.tahfizh },
             { to: pUrl('mutabaah'), label: 'Mutabaah Yaumiyyah', icon: HeartHandshake, colorClass: SUBMENU_ICON_STYLES.mutabaah },
+            { to: '/dashboard/master-quran-surah', label: 'Al-Qur\'an (114 Surah)', icon: BookOpen, colorClass: SUBMENU_ICON_STYLES.quran },
+            { to: '/dashboard/master-doa', label: 'Doa & Dzikir Harian', icon: HeartHandshake, colorClass: SUBMENU_ICON_STYLES.doa },
           ],
         },
         {
@@ -869,7 +963,7 @@ export default function DashboardLayout() {
           icon: FileCheck2,
           submenus: [
             { to: '/portal-siswa/kisi-kisi', label: 'Kisi-kisi Ujian', icon: FileText, colorClass: SUBMENU_ICON_STYLES.kisi },
-            { to: '/portal-siswa/ujian-cbt', label: 'CBT Ujian Online', icon: FileCheck2, colorClass: SUBMENU_ICON_STYLES.ujian },
+            ...(isPortalCbtVisible ? [{ to: '/portal-siswa/ujian-cbt', label: 'CBT Ujian Online', icon: FileCheck2, colorClass: SUBMENU_ICON_STYLES.ujian }] : []),
             { to: '/portal-siswa/hasil', label: 'Hasil & Rapor', icon: Award, colorClass: SUBMENU_ICON_STYLES.hasil },
           ],
         },
@@ -880,8 +974,8 @@ export default function DashboardLayout() {
           submenus: [
             { to: '/portal-siswa/tahfizh', label: 'Tahfizh Siswa', icon: BookOpenCheck, colorClass: SUBMENU_ICON_STYLES.tahfizh },
             { to: '/portal-siswa/mutabaah', label: 'Mutabaah Siswa', icon: HeartHandshake, colorClass: SUBMENU_ICON_STYLES.mutabaah },
-            { to: '/dashboard/tahfizh/quran', label: 'Al-Qur\'an (114 Surah)', icon: BookOpen, colorClass: SUBMENU_ICON_STYLES.quran },
-            { to: '/dashboard/tahfizh/doa', label: 'Doa & Dzikir Harian', icon: HeartHandshake, colorClass: SUBMENU_ICON_STYLES.doa },
+            { to: '/dashboard/master-quran-surah', label: 'Al-Qur\'an (114 Surah)', icon: BookOpen, colorClass: SUBMENU_ICON_STYLES.quran },
+            { to: '/dashboard/master-doa', label: 'Doa & Dzikir Harian', icon: HeartHandshake, colorClass: SUBMENU_ICON_STYLES.doa },
           ],
         },
         {
@@ -890,6 +984,7 @@ export default function DashboardLayout() {
           icon: CalendarCheck,
           submenus: [
             { to: '/portal-siswa/absensi', label: 'Absensi Siswa', icon: CalendarCheck, colorClass: SUBMENU_ICON_STYLES.attendance },
+            { to: '/portal-siswa/tagihan', label: 'Tagihan & SPP', icon: Receipt, colorClass: SUBMENU_ICON_STYLES.bills },
           ],
         },
       ]
@@ -1257,6 +1352,26 @@ export default function DashboardLayout() {
                                   : (resolveSidebarIcon(sub.icon) || null)
                                 const active = isSubActive(sub.to, item.submenus, item.key)
                                 const badgeClass = getSubmenuIconBadgeClass(sub, sIdx)
+                                const lockedByGate = isPureStudent && isSidebarPathLocked(sub.to, portalGate)
+                                if (lockedByGate) {
+                                  return (
+                                    <div
+                                      key={`flyout-locked-${item.key}-${sub.to || sub.label}-${sIdx}`}
+                                      title="Menu terkunci sesuai status SIPDEI / tagihan SPP"
+                                      className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-400 dark:text-slate-500 opacity-65 cursor-not-allowed select-none"
+                                    >
+                                      <span className="flex items-center gap-2.5 min-w-0">
+                                        {SubIcon && (
+                                          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-500">
+                                            <SubIcon className="h-3.5 w-3.5 stroke-[2.2]" />
+                                          </div>
+                                        )}
+                                        <span className="truncate">{sub.label}</span>
+                                      </span>
+                                      <Lock className="h-3.5 w-3.5 shrink-0 text-rose-600" />
+                                    </div>
+                                  )
+                                }
                                 return (
                                   <NavLink
                                     key={`flyout-${item.key}-${sub.to || sub.label}-${sIdx}`}
@@ -1315,6 +1430,26 @@ export default function DashboardLayout() {
                                 : (resolveSidebarIcon(sub.icon) || null)
                               const active = isSubActive(sub.to, item.submenus, item.key)
                               const badgeClass = getSubmenuIconBadgeClass(sub, sIdx)
+                              const lockedByGate = isPureStudent && isSidebarPathLocked(sub.to, portalGate)
+                              if (lockedByGate) {
+                                return (
+                                  <div
+                                    key={`locked-${item.key}-${sub.to || sub.label}-${sIdx}`}
+                                    title="Menu terkunci sesuai status SIPDEI / tagihan SPP"
+                                    className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-400 dark:text-slate-500 opacity-65 cursor-not-allowed select-none"
+                                  >
+                                    <span className="flex items-center gap-2.5 min-w-0">
+                                      {SubIcon && (
+                                        <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-500">
+                                          <SubIcon className="h-3.5 w-3.5 stroke-[2.2]" />
+                                        </div>
+                                      )}
+                                      <span className="truncate">{sub.label}</span>
+                                    </span>
+                                    <Lock className="h-3.5 w-3.5 shrink-0 text-rose-600" />
+                                  </div>
+                                )
+                              }
                               return (
                                 <NavLink
                                   key={`${item.key}-${sub.to || sub.label}-${sIdx}`}
@@ -1475,8 +1610,8 @@ export default function DashboardLayout() {
                             setUnitDropdownOpen(false)
                           }}
                           className={`w-full text-left flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${activeUnit === unit.id
-                              ? 'bg-sky-100 text-sky-900 font-bold dark:bg-sky-950/80 dark:text-sky-300'
-                              : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800/60'
+                            ? 'bg-sky-100 text-sky-900 font-bold dark:bg-sky-950/80 dark:text-sky-300'
+                            : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800/60'
                             }`}
                         >
                           <span>{unit.name}</span>
@@ -1541,8 +1676,8 @@ export default function DashboardLayout() {
                     type="button"
                     onClick={() => setRoleAccessOpen(!roleAccessOpen)}
                     className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-extrabold transition-all hover:scale-[1.03] active:scale-[0.97] shadow-xs focus:outline-none cursor-pointer ${roleAccessOpen
-                        ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-purple-100 text-purple-900 dark:border-emerald-800/60 dark:bg-purple-950 dark:text-purple-200'
-                        : 'border-emerald-200/80 dark:border-emerald-800 bg-emerald-50/80 text-emerald-900 hover:bg-emerald-100/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300'
+                      ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-purple-100 text-purple-900 dark:border-emerald-800/60 dark:bg-purple-950 dark:text-purple-200'
+                      : 'border-emerald-200/80 dark:border-emerald-800 bg-emerald-50/80 text-emerald-900 hover:bg-emerald-100/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300'
                       }`}
                   >
                     <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400 stroke-[2.2]" />
@@ -1667,28 +1802,41 @@ export default function DashboardLayout() {
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.95, y: 8 }}
                       transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-                      className="absolute right-0 top-full mt-3 w-72 sm:w-80 rounded-xl bg-white dark:bg-[#1B2433] p-5 shadow-2xl border border-emerald-200/80 dark:border-emerald-800/60 z-50"
+                      className="absolute right-0 top-full mt-3 w-72 sm:w-80 rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] shadow-2xl shadow-emerald-950/20 overflow-hidden z-50"
                     >
-                      {/* Profile Header (Matching Image 3) */}
-                      <div className="flex items-center gap-3.5">
-                        <PersonAvatar
-                          src={user?.photo_url || user?.avatar_url || user?.avatar || user?.photo || user?.profile_photo_url}
-                          name={namaTampil}
-                          size="card"
-                          shape="square"
-                          alt={`Foto profil ${namaTampil}`}
-                          className="h-14 w-14 rounded-xl object-cover border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 shadow-xs"
-                        />
-                        <div className="min-w-0">
-                          <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight">{namaTampil}</h4>
-                          <p className="text-xs font-medium text-slate-400 dark:text-slate-400 truncate mt-0.5">{user?.email || ''}</p>
+                      {/* Top Gradient Accent Strip */}
+                      <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600" />
+
+                      {/* Profile Header (HeroUI Emerald Gradient Header) */}
+                      <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 px-4 py-4 text-white">
+                        <div className="flex items-center gap-3.5">
+                          <div className="relative shrink-0 rounded-2xl bg-white/20 p-0.5 backdrop-blur-md border border-white/30 shadow-md">
+                            <PersonAvatar
+                              src={user?.photo_url || user?.avatar_url || user?.avatar || user?.photo || user?.profile_photo_url}
+                              name={namaTampil}
+                              size="card"
+                              shape="square"
+                              alt={`Foto profil ${namaTampil}`}
+                              className="h-13 w-13 rounded-[14px] object-cover border-0"
+                            />
+                            <span className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-emerald-300 border-2 border-emerald-700 shadow-xs" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <h4 className="text-sm sm:text-base font-black text-white tracking-tight leading-snug line-clamp-2">{namaTampil}</h4>
+                            <p className="text-[11px] font-semibold text-emerald-100/90 truncate mt-0.5">{user?.email || ''}</p>
+                            <span className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full bg-white/20 border border-white/25 text-[10px] font-extrabold uppercase tracking-wider text-white backdrop-blur-xs">
+                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-200 animate-pulse" />
+                              {(() => {
+                                const firstRole = Array.isArray(user?.roles) ? user.roles[0] : null
+                                return (typeof firstRole === 'string' ? firstRole : firstRole?.display_name || firstRole?.name) || 'Akun Aktif'
+                              })()}
+                            </span>
+                          </div>
                         </div>
                       </div>
 
-                      <hr className="my-3.5 border-emerald-100/80 dark:border-emerald-800/60" />
-
-                      {/* Menu Items (Matching Image 3) */}
-                      <div className="space-y-1">
+                      {/* Menu Items (HeroUI Squircle Icon Badges) */}
+                      <div className="p-3 space-y-1">
                         <button
                           type="button"
                           onClick={() => {
@@ -1698,10 +1846,15 @@ export default function DashboardLayout() {
                             else if (isFoundationUser) navigate('/dashboard/yayasan/profil')
                             else navigate('/dashboard/profil-akun')
                           }}
-                          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
+                          className="group/item w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-emerald-50/90 dark:hover:bg-emerald-950/40 hover:text-emerald-800 dark:hover:text-emerald-200 transition-all cursor-pointer"
                         >
-                          <Settings className="h-5 w-5 text-slate-600 dark:text-slate-300 stroke-[1.8]" />
-                          <span>Pengaturan Akun</span>
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span className="flex size-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shrink-0 transition-transform group-hover/item:scale-105">
+                              <Settings className="h-4 w-4 stroke-[2.1]" />
+                            </span>
+                            <span className="truncate">Pengaturan Akun</span>
+                          </div>
+                          <ChevronRight className="h-3.5 w-3.5 text-slate-400 group-hover/item:text-emerald-600 group-hover/item:translate-x-0.5 transition-all shrink-0" />
                         </button>
 
                         <button
@@ -1709,10 +1862,15 @@ export default function DashboardLayout() {
                           onClick={() => {
                             setIsDarkMode(!isDarkMode)
                           }}
-                          className="w-full sm:hidden flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
+                          className="group/item w-full sm:hidden flex items-center justify-between gap-3 px-2.5 py-2 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-emerald-50/90 dark:hover:bg-emerald-950/40 hover:text-emerald-800 dark:hover:text-emerald-200 transition-all cursor-pointer"
                         >
-                          {isDarkMode ? <Sun className="h-5 w-5 text-amber-500 stroke-[1.8]" /> : <Moon className="h-5 w-5 text-fuchsia-600 dark:text-fuchsia-400 stroke-[1.8]" />}
-                          <span>Mode {isDarkMode ? 'Terang' : 'Gelap'}</span>
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span className={`flex size-8 items-center justify-center rounded-xl border shrink-0 transition-transform group-hover/item:scale-105 ${isDarkMode ? 'bg-amber-100 text-amber-700 border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/60' : 'bg-indigo-100 text-indigo-700 border-indigo-200/80 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/60'}`}>
+                              {isDarkMode ? <Sun className="h-4 w-4 stroke-[2.1]" /> : <Moon className="h-4 w-4 stroke-[2.1]" />}
+                            </span>
+                            <span className="truncate">Mode {isDarkMode ? 'Terang' : 'Gelap'}</span>
+                          </div>
+                          <ChevronRight className="h-3.5 w-3.5 text-slate-400 group-hover/item:text-emerald-600 group-hover/item:translate-x-0.5 transition-all shrink-0" />
                         </button>
 
                         <button
@@ -1721,10 +1879,15 @@ export default function DashboardLayout() {
                             setProfileDropdownOpen(false)
                             handleResetCache()
                           }}
-                          className="w-full sm:hidden flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
+                          className="group/item w-full sm:hidden flex items-center justify-between gap-3 px-2.5 py-2 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-emerald-50/90 dark:hover:bg-emerald-950/40 hover:text-emerald-800 dark:hover:text-emerald-200 transition-all cursor-pointer"
                         >
-                          <RefreshCw className="h-5 w-5 text-amber-600 dark:text-amber-400 stroke-[1.8]" />
-                          <span>Atur Ulang Cache</span>
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span className="flex size-8 items-center justify-center rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 shrink-0 transition-transform group-hover/item:scale-105">
+                              <RefreshCw className="h-4 w-4 stroke-[2.1]" />
+                            </span>
+                            <span className="truncate">Atur Ulang Cache</span>
+                          </div>
+                          <ChevronRight className="h-3.5 w-3.5 text-slate-400 group-hover/item:text-emerald-600 group-hover/item:translate-x-0.5 transition-all shrink-0" />
                         </button>
 
                         {!isDivisiPendidikan && (
@@ -1734,10 +1897,15 @@ export default function DashboardLayout() {
                               setProfileDropdownOpen(false)
                               navigate('/dashboard/students/unit-pendidikan')
                             }}
-                            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
+                            className="group/item w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-emerald-50/90 dark:hover:bg-emerald-950/40 hover:text-emerald-800 dark:hover:text-emerald-200 transition-all cursor-pointer"
                           >
-                            <Building2 className="h-5 w-5 text-slate-600 dark:text-slate-300 stroke-[1.8]" />
-                            <span>Unit Pendidikan</span>
+                            <div className="flex items-center gap-3 min-w-0">
+                              <span className="flex size-8 items-center justify-center rounded-xl bg-sky-100 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 shrink-0 transition-transform group-hover/item:scale-105">
+                                <Building2 className="h-4 w-4 stroke-[2.1]" />
+                              </span>
+                              <span className="truncate">Unit Pendidikan</span>
+                            </div>
+                            <ChevronRight className="h-3.5 w-3.5 text-slate-400 group-hover/item:text-emerald-600 group-hover/item:translate-x-0.5 transition-all shrink-0" />
                           </button>
                         )}
 
@@ -1747,10 +1915,17 @@ export default function DashboardLayout() {
                             setProfileDropdownOpen(false)
                             setShowPwaModal(true)
                           }}
-                          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
+                          className="group/item w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-emerald-50/90 dark:hover:bg-emerald-950/40 hover:text-emerald-800 dark:hover:text-emerald-200 transition-all cursor-pointer"
                         >
-                          <Download className="h-5 w-5 text-emerald-600 dark:text-emerald-400 stroke-[1.8]" />
-                          <span>Pasang Aplikasi (PWA)</span>
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span className="flex size-8 items-center justify-center rounded-xl bg-teal-100 text-teal-700 dark:bg-teal-950/70 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 shrink-0 transition-transform group-hover/item:scale-105">
+                              <Download className="h-4 w-4 stroke-[2.1]" />
+                            </span>
+                            <span className="truncate">Pasang Aplikasi (PWA)</span>
+                          </div>
+                          <span className="px-1.5 py-0.5 rounded-md bg-teal-100 text-teal-800 dark:bg-teal-900/70 dark:text-teal-300 text-[10px] font-black uppercase shrink-0">
+                            App
+                          </span>
                         </button>
 
                         <button
@@ -1759,26 +1934,32 @@ export default function DashboardLayout() {
                             setProfileDropdownOpen(false)
                             navigate('/dashboard/bantuan')
                           }}
-                          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
+                          className="group/item w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-emerald-50/90 dark:hover:bg-emerald-950/40 hover:text-emerald-800 dark:hover:text-emerald-200 transition-all cursor-pointer"
                         >
-                          <HelpCircle className="h-5 w-5 text-slate-600 dark:text-slate-300 stroke-[1.8]" />
-                          <span>Bantuan {'&'} Panduan</span>
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span className="flex size-8 items-center justify-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-950/70 dark:text-violet-300 border border-violet-200/80 dark:border-violet-800/60 shrink-0 transition-transform group-hover/item:scale-105">
+                              <HelpCircle className="h-4 w-4 stroke-[2.1]" />
+                            </span>
+                            <span className="truncate">Bantuan {'&'} Panduan</span>
+                          </div>
+                          <ChevronRight className="h-3.5 w-3.5 text-slate-400 group-hover/item:text-emerald-600 group-hover/item:translate-x-0.5 transition-all shrink-0" />
                         </button>
                       </div>
 
-                      <hr className="my-3.5 border-emerald-100/80 dark:border-emerald-800/60" />
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setProfileDropdownOpen(false)
-                          logout()
-                        }}
-                        className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-rose-600 dark:text-slate-200 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
-                      >
-                        <LogOut className="h-5 w-5 text-slate-600 dark:text-slate-300 stroke-[1.8]" />
-                        <span>Keluar</span>
-                      </button>
+                      {/* Soft Slate Footer with Solid Squircle Logout */}
+                      <div className="bg-slate-100/90 dark:bg-slate-900/80 border-t border-emerald-200/80 dark:border-emerald-800/60 p-3">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setProfileDropdownOpen(false)
+                            logout()
+                          }}
+                          className="w-full flex items-center justify-center gap-2 h-9.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white dark:bg-rose-950/40 dark:hover:bg-rose-600 dark:text-rose-300 dark:hover:text-white border-2 border-rose-200 hover:border-rose-600 dark:border-rose-800/60 text-xs font-black transition-all active:scale-95 cursor-pointer shadow-2xs"
+                        >
+                          <LogOut className="h-4 w-4 stroke-[2.2]" />
+                          <span>Keluar dari Sistem</span>
+                        </button>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -1850,6 +2031,9 @@ export default function DashboardLayout() {
       {!isPureStudent && !isPureParent && canCreateStudent && (location.pathname.startsWith('/dashboard/students') || location.pathname.startsWith('/dashboard/master/siswa') || location.pathname.startsWith('/dashboard/yayasan/siswa')) && (
         <FAB onClick={() => navigate('/dashboard/students?action=add')} label="Tambah Siswa" />
       )}
+
+      {/* Global Smart Scroll Navigator (muncul di semua halaman yang belum memiliki page-level FAB) */}
+      <SmartScrollFab isGlobal downTooltip="Langsung ke Bawah / Tabel" />
 
       {/* Floating Chat Pop-Up & Melayang Button */}
       <FloatingChatWidget />

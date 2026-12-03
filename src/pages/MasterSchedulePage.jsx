@@ -410,6 +410,7 @@ const emptyForm = {
  unit_pendidikan_id: '',
  kelas_id: '',
  employee_id: '',
+ employee_ids: [],
  subject_id: '',
  activity_type: 'kbm', // 'kbm' | 'routine' | 'break'
  activity_name: '',
@@ -566,9 +567,9 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  return
  }
 
- const { academic_year_id, semester_id, day_of_week, time_start, time_end, employee_id, kelas_id } = form
+ const { academic_year_id, semester_id, day_of_week, time_start, time_end, employee_id, employee_ids, kelas_id } = form
 
- if (!academic_year_id || !semester_id || !day_of_week || !time_start || !time_end || (!employee_id && !kelas_id)) {
+ if (!academic_year_id || !semester_id || !day_of_week || !time_start || !time_end || (!employee_id && (!employee_ids || employee_ids.length === 0) && !kelas_id)) {
  setLiveConflicts([])
  setConflictWarning('')
  return
@@ -583,7 +584,8 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  day_of_week: Number(day_of_week),
  time_start: time_start.slice(0, 5),
  time_end: time_end.slice(0, 5),
- employee_id: employee_id || undefined,
+ employee_id: employee_id || employee_ids?.[0] || undefined,
+ employee_ids: employee_ids?.length > 0 ? employee_ids : undefined,
  kelas_id: kelas_id || undefined,
  ignore_id: editing?.id || undefined,
  }
@@ -611,6 +613,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  form.time_start,
  form.time_end,
  form.employee_id,
+ form.employee_ids,
  form.kelas_id,
  editing?.id,
  ])
@@ -843,16 +846,34 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
 
  const filteredSubjects = useMemo(() => {
  const list = options.mata_pelajaran || []
- if (!form.unit_pendidikan_id) return list
- const filtered = list.filter((m) => !m.unit_pendidikan_id || m.unit_pendidikan_id === form.unit_pendidikan_id)
- return filtered.length > 0 ? filtered : list
- }, [options.mata_pelajaran, form.unit_pendidikan_id])
+ let result = list
+ if (form.unit_pendidikan_id) {
+ const unitSubjects = list.filter(
+ (m) => m.unit_pendidikan_id && String(m.unit_pendidikan_id) === String(form.unit_pendidikan_id)
+ )
+ const activeUnitKurikulums = (options.kurikulum_aktif || []).filter(
+ (k) => String(k.unit_pendidikan_id) === String(form.unit_pendidikan_id) &&
+ (!form.academic_year_id || !k.tahun_ajaran_id || String(k.tahun_ajaran_id) === String(form.academic_year_id))
+ )
+ if (activeUnitKurikulums.length > 0) {
+ const kurIds = new Set(activeUnitKurikulums.map((k) => String(k.id)))
+ result = unitSubjects.filter((m) => m.kurikulum_id && kurIds.has(String(m.kurikulum_id)))
+ } else {
+ result = unitSubjects
+ }
+ }
+ // Pastikan mapel milik jadwal yang sedang diedit tetap muncul di opsi dropdown
+ if (editing?.subject && !result.some((m) => String(m.id) === String(editing.subject.id))) {
+ return [editing.subject, ...result]
+ }
+ return result
+ }, [options.mata_pelajaran, options.kurikulum_aktif, form.unit_pendidikan_id, form.academic_year_id, editing])
 
  // ── Opsi Guru & Mata Pelajaran Terikat (Cascading Turunan & Hanya Guru dengan Jadwal Nyata) ──
  const filterSubjectOptions = useMemo(() => {
  let list = options.mata_pelajaran || []
  if (unitFilter) {
- list = list.filter((m) => !m.unit_pendidikan_id || m.unit_pendidikan_id === unitFilter)
+ list = list.filter((m) => m.unit_pendidikan_id && String(m.unit_pendidikan_id) === String(unitFilter))
  }
  if (teacherFilter) {
  const direct = list.filter((m) => Array.isArray(m.guru_ids) && m.guru_ids.includes(teacherFilter))
@@ -1023,15 +1044,35 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  }, [filteredKelas])
 
  const formGuruOptions = useMemo(() => {
+ const selectedSubj = form.subject_id
+ ? (options.mata_pelajaran || []).find((m) => String(m.id) === String(form.subject_id))
+ : null
+ const subjectTeacherSet = new Set(
+ Array.isArray(selectedSubj?.guru_ids) ? selectedSubj.guru_ids.map(String) : []
+ )
+
+ const sortedGuru = [...filteredGuru].sort((a, b) => {
+ const aIn = subjectTeacherSet.has(String(a.id)) ? 0 : 1
+ const bIn = subjectTeacherSet.has(String(b.id)) ? 0 : 1
+ if (aIn !== bIn) return aIn - bIn
+ return String(a.nama_lengkap || '').localeCompare(String(b.nama_lengkap || ''))
+ })
+
  return [
- { value: '', label: filteredGuru.length === 0 ? 'Tidak ada guru sesuai unit' : 'Pilih Guru Pengampu' },
- ...filteredGuru.map((item) => ({
+ { value: '', label: sortedGuru.length === 0 ? 'Tidak ada guru sesuai unit' : 'Pilih Guru Pengampu' },
+ ...sortedGuru.map((item) => {
+ const isTeam = subjectTeacherSet.has(String(item.id))
+ const idLabel = item.niy ? `NIY: ${item.niy}` : (item.nip ? `NIP: ${item.nip}` : '')
+ return {
  value: String(item.id),
  label: item.nama_lengkap,
- subtext: item.niy ? `NIY: ${item.niy}` : (item.nip ? `NIP: ${item.nip}` : undefined),
- })),
+ subtext: isTeam
+ ? `Tim Pengampu Mapel${idLabel ? ` • ${idLabel}` : ''}`
+ : idLabel || undefined,
+ }
+ }),
  ]
- }, [filteredGuru])
+ }, [filteredGuru, form.subject_id, options.mata_pelajaran])
 
  const formSubjectOptions = useMemo(() => {
  return [
@@ -1125,10 +1166,17 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  item.employee?.unit_id ||
  ''
 
+ const initialEmpIds = Array.isArray(item.employees) && item.employees.length > 0
+ ? item.employees.map((e) => String(e.id))
+ : Array.isArray(item.employee_ids) && item.employee_ids.length > 0
+ ? item.employee_ids.map(String)
+ : (item.employee_id || item.teacher_id ? [String(item.employee_id || item.teacher_id)] : [])
+
  setForm({
  unit_pendidikan_id: detectedUnitId,
- kelas_id: item.kelas_id || item.school_class_id || '',
- employee_id: item.employee_id || item.teacher_id || '',
+ kelas_id: item.kelas_id || item.class_id || item.school_class_id || '',
+ employee_id: initialEmpIds[0] || '',
+ employee_ids: initialEmpIds,
  subject_id: item.subject_id || '',
  activity_type: item.activity_type || 'kbm',
  activity_name: item.activity_name || '',
@@ -1161,10 +1209,11 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  )
  if (!validClass) updated.kelas_id = ''
 
- const validGuru = (options.guru || []).find(
- (g) => g.id === prev.employee_id && g.unit_id === value
+ const validEmpIds = (prev.employee_ids || []).filter((empId) =>
+ (options.guru || []).some((g) => String(g.id) === String(empId) && String(g.unit_id) === String(value))
  )
- if (!validGuru) updated.employee_id = ''
+ updated.employee_ids = validEmpIds
+ updated.employee_id = validEmpIds[0] || ''
 
  const validSubject = (options.mata_pelajaran || []).find(
  (m) =>
@@ -1173,6 +1222,12 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  )
  if (!validSubject) updated.subject_id = ''
  }
+ }
+
+ // If Subject changes: reset selected teachers so teacher choice follows the selected subject
+ if (field === 'subject_id' && String(value || '') !== String(prev.subject_id || '')) {
+ updated.employee_ids = []
+ updated.employee_id = ''
  }
 
  // If Tahun Ajaran changes: reset semester & kelas
@@ -1209,6 +1264,47 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  })
  }
 
+ const addTeacherToForm = (empId) => {
+ if (!empId) return
+ const idStr = String(empId)
+ setIsDirty(true)
+ setFormErrors((prev) => ({ ...prev, employee_id: null }))
+ setConflictWarning('')
+ setForm((prev) => {
+ const current = (prev.employee_ids || []).map(String)
+ if (current.includes(idStr)) return prev
+ const nextIds = [...current, idStr]
+ return { ...prev, employee_ids: nextIds, employee_id: nextIds[0] || '' }
+ })
+ }
+
+ const removeTeacherFromForm = (empId) => {
+ const idStr = String(empId)
+ setIsDirty(true)
+ setConflictWarning('')
+ setForm((prev) => {
+ const nextIds = (prev.employee_ids || []).map(String).filter((id) => id !== idStr)
+ return { ...prev, employee_ids: nextIds, employee_id: nextIds[0] || '' }
+ })
+ }
+
+ const toggleTeacherInForm = (empId) => {
+ const idStr = String(empId)
+ const exists = (form.employee_ids || []).map(String).includes(idStr)
+ if (exists) {
+ removeTeacherFromForm(idStr)
+ } else {
+ addTeacherToForm(idStr)
+ }
+ }
+
+ const formatScheduleTeachers = (item, fallback = 'Guru Pengampu') => {
+ if (Array.isArray(item?.employees) && item.employees.length > 0) {
+ return item.employees.map((e) => e.nama_lengkap).filter(Boolean).join(', ')
+ }
+ return item?.employee?.nama_lengkap || item?.teacher?.name || item?.guru_name || fallback
+ }
+
  // Validate form client-side
  const validateClient = () => {
  const errors = {}
@@ -1219,7 +1315,9 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  const isKbm = (form.activity_type || 'kbm') === 'kbm'
 
  if (isKbm) {
- if (!form.employee_id) errors.employee_id = 'Guru Pengampu wajib dipilih.'
+ if ((!form.employee_ids || form.employee_ids.length === 0) && !form.employee_id) {
+ errors.employee_id = 'Minimal satu Guru Pengampu wajib dipilih.'
+ }
  if (!form.subject_id) errors.subject_id = 'Mata Pelajaran wajib dipilih.'
  } else {
  if (!form.activity_name?.trim()) {
@@ -1246,9 +1344,13 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  }
 
  const isKbm = (form.activity_type || 'kbm') === 'kbm'
+ const teacherIds = (form.employee_ids && form.employee_ids.length > 0)
+ ? form.employee_ids
+ : (form.employee_id ? [form.employee_id] : [])
  const payload = {
  kelas_id: form.kelas_id,
- employee_id: isKbm ? form.employee_id : (form.employee_id || null),
+ employee_id: isKbm ? (teacherIds[0] || form.employee_id) : (teacherIds[0] || null),
+ employee_ids: teacherIds,
  subject_id: isKbm ? form.subject_id : null,
  activity_type: isKbm ? 'kbm' : 'activity',
  activity_name: !isKbm ? (form.activity_name?.trim() || null) : null,
@@ -2589,7 +2691,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  </p>
  <p className="flex items-center gap-1.5 font-medium">
  <Users className="h-3.5 w-3.5 shrink-0 text-emerald-600/70 dark:text-emerald-400/70" />
- <span>{item.employee?.nama_lengkap || item.teacher?.name || (item.activity_type && item.activity_type !== 'kbm' ? 'Umum / Mandiri' : 'Guru Pengampu')}</span>
+ <span>{formatScheduleTeachers(item, item.activity_type && item.activity_type !== 'kbm' ? 'Umum / Mandiri' : 'Guru Pengampu')}</span>
  </p>
  </div>
 
@@ -2679,7 +2781,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                         item.employee?.avatar_url ||
                         item.employee?.foto
                       }
-                      name={item.employee?.nama_lengkap || item.teacher?.name || (item.activity_type && item.activity_type !== 'kbm' ? 'Umum / Mandiri' : '-')}
+                      name={formatScheduleTeachers(item, item.activity_type && item.activity_type !== 'kbm' ? 'Umum / Mandiri' : '-')}
                       subtitle={
                         item.employee?.niy ? `NIY ${item.employee.niy}` : (item.activity_type && item.activity_type !== 'kbm' ? 'Pembina / Pendamping' : 'Guru pengampu')
                       }
@@ -2741,7 +2843,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  },
  {
  label: 'Guru Pengampu',
- value: item.employee?.nama_lengkap || item.teacher?.name || 'Guru',
+ value: formatScheduleTeachers(item, 'Guru'),
  icon: Users,
  },
  ]}
@@ -2873,11 +2975,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  detailDrawerItem.employee?.photo_url ||
  detailDrawerItem.employee?.avatar_url
  }
- name={
- detailDrawerItem.employee?.nama_lengkap ||
- detailDrawerItem.teacher?.name ||
- '-'
- }
+ name={formatScheduleTeachers(detailDrawerItem, '-')}
  subtitle={
  detailDrawerItem.employee?.niy
  ? `NIY ${detailDrawerItem.employee.niy}`
@@ -3009,9 +3107,12 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  {filteredKelas.find((k) => String(k.id) === String(form.kelas_id))?.nama_kelas || 'Kelas Terpilih'}
  </span>
  )}
- {form.employee_id && (
+ {(form.employee_ids || []).length > 0 && (
  <span className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white/90 px-2.5 py-1 text-xs font-bold text-teal-800 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-teal-300 shadow-xs">
- {filteredGuru.find((g) => String(g.id) === String(form.employee_id))?.nama_lengkap || 'Guru Terpilih'}
+ {form.employee_ids
+ .map((id) => filteredGuru.find((g) => String(g.id) === String(id))?.nama_lengkap)
+ .filter(Boolean)
+ .join(', ') || `${form.employee_ids.length} Guru Terpilih`}
  </span>
  )}
  </div>
@@ -3222,47 +3323,10 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  </p>
  </div>
  ) : (
- /* Guru Pengampu untuk KBM */
+ /* KBM: Pilih Mata Pelajaran dulu, baru Guru Pengampu aktif */
+ <>
+ {/* 1. MATA PELAJARAN (WAJIB) */}
  <div>
- <div className="flex items-center justify-between mb-2">
- <label className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-100">
- <UserCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
- <span>Guru Pengampu *</span>
- </label>
- <button
- type="button"
- onClick={() => setGuruPickerOpen(true)}
- className="inline-flex items-center gap-1 text-xs font-bold text-[#059669] hover:text-emerald-700 dark:text-[#10B981] bg-emerald-50 hover:bg-emerald-100/90 dark:bg-emerald-950/50 px-2 py-0.5 rounded-lg border-2 border-emerald-300 dark:border-emerald-800/80 transition-all cursor-pointer"
- >
- <Search className="h-3 w-3" />
- <span>Cari & Pilih Guru</span>
- </button>
- </div>
- <HeroUiFilterSelect
- ariaLabel="Guru Pengampu"
- value={form.employee_id}
- onChange={(val) => handleFormChange('employee_id', val)}
- options={formGuruOptions}
- placeholder={filteredGuru.length === 0 ? 'Tidak ada guru sesuai unit' : 'Pilih Guru Pengampu'}
- icon={UserCheck}
- searchable
- required
- error={Boolean(formErrors.employee_id)}
- className="w-full"
- popoverWidth="w-full"
- size="md"
- />
- {formErrors.employee_id && (
- <p className="mt-1.5 text-xs font-medium text-rose-500">
- {formErrors.employee_id}
- </p>
- )}
- </div>
- )}
-
- {/* JIKA KBM: MATA PELAJARAN (WAJIB) */}
- {(!form.activity_type || form.activity_type === 'kbm') && (
- <div className="sm:col-span-2">
  <label className="mb-2 flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-100">
  <BookOpen className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
  <span>Mata Pelajaran *</span>
@@ -3272,7 +3336,11 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  value={form.subject_id}
  onChange={(val) => handleFormChange('subject_id', val)}
  options={formSubjectOptions}
- placeholder={filteredSubjects.length === 0 ? 'Tidak ada mapel sesuai unit' : 'Pilih Mata Pelajaran'}
+ placeholder={
+ filteredSubjects.length === 0
+ ? 'Belum ada mapel pada kurikulum unit ini'
+ : 'Pilih Mata Pelajaran'
+ }
  icon={BookOpen}
  searchable
  required
@@ -3287,6 +3355,94 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  </p>
  )}
  </div>
+
+ {/* 2. GURU PENGAMPU (TERKUNCI SEBELUM MAPEL DIPILIH) */}
+ <div>
+ <div className="flex items-center justify-between mb-2">
+ <label className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-100">
+ <UserCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+ <span>Guru Pengampu *</span>
+ </label>
+ <button
+ type="button"
+ disabled={filteredSubjects.length === 0 || !form.subject_id}
+ onClick={() => setGuruPickerOpen(true)}
+ className="inline-flex items-center gap-1 text-xs font-bold text-[#059669] hover:text-emerald-700 dark:text-[#10B981] bg-emerald-50 hover:bg-emerald-100/90 dark:bg-emerald-950/50 px-2 py-0.5 rounded-lg border-2 border-emerald-300 dark:border-emerald-800/80 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+ >
+ <Search className="h-3 w-3" />
+ <span>Cari & Pilih Guru</span>
+ </button>
+ </div>
+ <HeroUiFilterSelect
+ ariaLabel="Guru Pengampu"
+ value=""
+ onChange={(val) => addTeacherToForm(val)}
+ disabled={filteredSubjects.length === 0 || !form.subject_id}
+ options={formGuruOptions.filter(
+ (opt) => !(form.employee_ids || []).map(String).includes(String(opt.value))
+ )}
+ placeholder={
+ filteredSubjects.length === 0
+ ? 'Belum ada mapel pada kurikulum unit ini'
+ : !form.subject_id
+ ? 'Pilih mata pelajaran terlebih dahulu'
+ : filteredGuru.length === 0
+ ? 'Tidak ada guru sesuai unit'
+ : (form.employee_ids || []).length > 0
+ ? '+ Tambah Guru Pengampu Lainnya...'
+ : 'Pilih Guru Pengampu'
+ }
+ icon={UserCheck}
+ searchable
+ error={Boolean(formErrors.employee_id)}
+ className="w-full"
+ popoverWidth="w-full"
+ size="md"
+ />
+ {(filteredSubjects.length === 0 || !form.subject_id) && (
+ <p className="mt-1.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+ {filteredSubjects.length === 0
+ ? 'Unit/kurikulum ini belum memiliki mata pelajaran aktif.'
+ : 'Pilih mata pelajaran terlebih dahulu untuk membuka pilihan guru pengampu.'}
+ </p>
+ )}
+ {(form.employee_ids || []).length > 0 && (
+ <div className="mt-2.5 flex flex-wrap gap-2">
+ {form.employee_ids.map((empId, idx) => {
+ const guruObj = (options.all_guru || options.guru || []).find(
+ (g) => String(g.id) === String(empId)
+ )
+ return (
+ <span
+ key={empId}
+ className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/80 dark:bg-emerald-950/50 px-2.5 py-1 text-xs font-bold text-emerald-950 dark:text-emerald-100 shadow-2xs"
+ >
+ <span>{guruObj?.nama_lengkap || 'Guru'}</span>
+ {idx === 0 && (
+ <span className="px-1.5 py-0.5 rounded-md bg-emerald-600 text-white text-[9px] font-black uppercase">
+ Utama
+ </span>
+ )}
+ <button
+ type="button"
+ onClick={() => removeTeacherFromForm(empId)}
+ className="ml-0.5 rounded-md p-0.5 text-slate-500 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-950/60 transition cursor-pointer"
+ title="Hapus guru dari jadwal"
+ >
+ <X className="size-3.5" />
+ </button>
+ </span>
+ )
+ })}
+ </div>
+ )}
+ {formErrors.employee_id && (
+ <p className="mt-1.5 text-xs font-medium text-rose-500">
+ {formErrors.employee_id}
+ </p>
+ )}
+ </div>
+ </>
  )}
 
  {/* JIKA KEGIATAN NON-KBM: GURU PEMBINA / PENDAMPING / PENGAWAS (OPSIONAL) */}
@@ -3308,17 +3464,52 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  </div>
  <HeroUiFilterSelect
  ariaLabel="Guru Pembina / Pendamping"
- value={form.employee_id || ''}
- onChange={(val) => handleFormChange('employee_id', val)}
- options={formPembinaOptions}
- placeholder="-- Tanpa Guru Khusus (Umum / Mandiri) --"
+ value=""
+ onChange={(val) => addTeacherToForm(val)}
+ options={formPembinaOptions.filter(
+ (opt) => opt.value && !(form.employee_ids || []).map(String).includes(String(opt.value))
+ )}
+ placeholder={
+ (form.employee_ids || []).length > 0
+ ? '+ Tambah Guru Pendamping Lainnya...'
+ : '-- Tanpa Guru Khusus (Umum / Mandiri) --'
+ }
  icon={UserCheck}
  searchable
- allowClear
  className="w-full"
  popoverWidth="w-full"
  size="md"
  />
+ {(form.employee_ids || []).length > 0 && (
+ <div className="mt-2.5 flex flex-wrap gap-2">
+ {form.employee_ids.map((empId, idx) => {
+ const guruObj = (options.all_guru || options.guru || []).find(
+ (g) => String(g.id) === String(empId)
+ )
+ return (
+ <span
+ key={empId}
+ className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/80 dark:bg-emerald-950/50 px-2.5 py-1 text-xs font-bold text-emerald-950 dark:text-emerald-100 shadow-2xs"
+ >
+ <span>{guruObj?.nama_lengkap || 'Guru'}</span>
+ {idx === 0 && (
+ <span className="px-1.5 py-0.5 rounded-md bg-emerald-600 text-white text-[9px] font-black uppercase">
+ Utama
+ </span>
+ )}
+ <button
+ type="button"
+ onClick={() => removeTeacherFromForm(empId)}
+ className="ml-0.5 rounded-md p-0.5 text-slate-500 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-950/60 transition cursor-pointer"
+ title="Hapus guru dari jadwal"
+ >
+ <X className="size-3.5" />
+ </button>
+ </span>
+ )
+ })}
+ </div>
+ )}
  </div>
  )}
  </div>
@@ -3717,17 +3908,14 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  </div>
  ) : (
  filteredGuruInPicker.map((guru) => {
- const isSelected = form.employee_id === guru.id
+ const isSelected = (form.employee_ids || []).map(String).includes(String(guru.id))
  return (
  <div
  key={guru.id}
- onClick={() => {
- handleFormChange('employee_id', guru.id)
- setGuruPickerOpen(false)
- }}
- className={`flex items-center justify-between p-3.5 rounded-xl border cursor-pointer transition-all ${isSelected
- ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/30'
- : 'border-emerald-100/80 hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-slate-50 dark:border-emerald-800/60 dark:hover:bg-slate-800/40'
+ onClick={() => toggleTeacherInForm(guru.id)}
+ className={`flex items-center justify-between p-3.5 rounded-xl border-2 cursor-pointer transition-all ${isSelected
+ ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/30'
+ : 'border-[#b6f6d9] hover:border-emerald-400 hover:bg-slate-50 dark:border-emerald-800/60 dark:hover:bg-slate-800/40'
  }`}
  >
  <div className="flex items-center gap-3">
@@ -3745,15 +3933,14 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  type="button"
  onClick={(e) => {
  e.stopPropagation()
- handleFormChange('employee_id', guru.id)
- setGuruPickerOpen(false)
+ toggleTeacherInForm(guru.id)
  }}
- className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${isSelected
+ className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${isSelected
  ? 'bg-[#059669] text-white'
  : 'bg-slate-100 text-slate-700 hover:bg-[#059669] hover:text-white dark:bg-slate-800 dark:text-slate-200'
  }`}
  >
- {isSelected ? 'Terpilih' : 'Pilih Guru'}
+ {isSelected ? 'Terpilih' : '+ Pilih'}
  </button>
  </div>
  )

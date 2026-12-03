@@ -37,7 +37,9 @@ import {
  Loader2,
  Check,
  Tag,
+ Users,
 } from 'lucide-react'
+import { api } from '../services/api'
 import { cn } from '../lib/utils'
 import { useDebounce } from '../hooks/useDebounce'
 import { subjectService } from '../services/subjectService'
@@ -195,6 +197,7 @@ export default function MasterSubjectPage({
  urutan_tampil: 1,
  status: true,
  deskripsi: '',
+ teacher_ids: [],
  })
 
  // User Auth & Role Scoping
@@ -220,7 +223,8 @@ export default function MasterSubjectPage({
 
  const canViewAllUnits = useMemo(() => {
  if (!user || userRoles.length === 0) return false
- return isFoundation || userLevel <= ROLE_LEVELS.YAYASAN // Level 1-2: Admin Sistem & Yayasan
+ if (isFoundation || userLevel <= ROLE_LEVELS.YAYASAN) return true
+ return userRoles.some((r) => /divisi[\s_-]*pendidikan|kepala[\s_-]*bidang[\s_-]*pendidikan|bidang[\s_-]*pendidikan/i.test(String(r)))
  }, [user, userRoles, userLevel, isFoundation])
 
  // Queries
@@ -357,6 +361,21 @@ export default function MasterSubjectPage({
  },
  })
 
+ const { data: teacherDropdown = [] } = useQuery({
+ queryKey: ['subject-teacher-options'],
+ queryFn: async () => {
+ try {
+ const res = await api.get('/employees', { params: { per_page: 250, status: 'Aktif' } })
+ const payload = res?.data?.data
+ if (Array.isArray(payload?.data)) return payload.data
+ if (Array.isArray(payload)) return payload
+ return []
+ } catch {
+ return []
+ }
+ },
+ })
+
  // Mutations with ToastStack Feedback (Zero SweetAlert2)
  const simpanMutation = useMutation({
  mutationFn: (payload) => {
@@ -370,6 +389,9 @@ export default function MasterSubjectPage({
  setIsFormModalOpen(false)
  setSelectedForEdit(null)
  queryClient.invalidateQueries(['master-subjects-list'])
+ queryClient.invalidateQueries(['master-kurikulum-list'])
+ queryClient.invalidateQueries(['schedules-options'])
+ queryClient.invalidateQueries(['subject-modal-preview'])
  },
  onError: (err) => {
  const msg = err.response?.data?.message || 'Gagal menyimpan data mata pelajaran.'
@@ -383,6 +405,9 @@ export default function MasterSubjectPage({
  notify('Berhasil Dihapus', res?.message || 'Mata pelajaran berhasil dihapus.', 'success')
  setDeleteTarget(null)
  queryClient.invalidateQueries(['master-subjects-list'])
+ queryClient.invalidateQueries(['master-kurikulum-list'])
+ queryClient.invalidateQueries(['schedules-options'])
+ queryClient.invalidateQueries(['subject-modal-preview'])
  },
  onError: (err) => {
  notify('Gagal Menghapus', err.response?.data?.message || 'Gagal menghapus mata pelajaran.', 'danger')
@@ -394,6 +419,9 @@ export default function MasterSubjectPage({
  onSuccess: (res) => {
  notify('Berhasil Dipulihkan', res?.message || 'Mata pelajaran berhasil dipulihkan.', 'success')
  queryClient.invalidateQueries(['master-subjects-list'])
+ queryClient.invalidateQueries(['master-kurikulum-list'])
+ queryClient.invalidateQueries(['schedules-options'])
+ queryClient.invalidateQueries(['subject-modal-preview'])
  },
  onError: (err) => {
  notify('Gagal Memulihkan', err.response?.data?.message || 'Gagal memulihkan mata pelajaran.', 'danger')
@@ -406,6 +434,9 @@ export default function MasterSubjectPage({
  notify('Status Diperbarui', res?.message || 'Status berhasil diperbarui secara massal.', 'success')
  setSelectedIds([])
  queryClient.invalidateQueries(['master-subjects-list'])
+ queryClient.invalidateQueries(['master-kurikulum-list'])
+ queryClient.invalidateQueries(['schedules-options'])
+ queryClient.invalidateQueries(['subject-modal-preview'])
  },
  onError: (err) => {
  notify('Gagal Memperbarui', err.response?.data?.message || 'Gagal memperbarui status massal.', 'danger')
@@ -419,6 +450,9 @@ export default function MasterSubjectPage({
  setSelectedIds([])
  setBulkDeleteConfirmOpen(false)
  queryClient.invalidateQueries(['master-subjects-list'])
+ queryClient.invalidateQueries(['master-kurikulum-list'])
+ queryClient.invalidateQueries(['schedules-options'])
+ queryClient.invalidateQueries(['subject-modal-preview'])
  },
  onError: (err) => {
  notify('Gagal Hapus Massal', err.response?.data?.message || 'Gagal menghapus data massal.', 'danger')
@@ -431,31 +465,12 @@ export default function MasterSubjectPage({
  const archiveCount = Number(stats.tidak_aktif || 0) + Number(stats.terhapus || 0)
 
  const resolveKurikulumForUnit = (unitId) => {
- if (!unitId) return kurikulumDropdown
- const currentUnit = (unitDropdown || []).find((u) => String(u.id) === String(unitId))
- const jenjang = getUnitJenjang(currentUnit)
-
- const direct = kurikulumDropdown.filter(
+ if (!unitId) {
+ return canViewAllUnits ? kurikulumDropdown : []
+ }
+ return kurikulumDropdown.filter(
  (k) => String(k.unit_pendidikan_id) === String(unitId) || String(k.unit_id) === String(unitId)
  )
- const byJenjang = kurikulumDropdown.filter((k) => {
- if (!jenjang) return false
- const kJ = String(k.jenjang || '').toUpperCase()
- if (kJ === jenjang) return true
- if (jenjang === 'SMP' && (kJ.includes('SMP') || kJ.includes('PESANTREN'))) return true
- if (jenjang === 'SMA' && (kJ.includes('SMA') || kJ.includes('PESANTREN'))) return true
- const kText = `${k.nama_kurikulum || ''} ${k.kode_kurikulum || ''}`.toUpperCase()
- return kText.includes(jenjang)
- })
- const seen = new Set()
- const result = []
- ;[...direct, ...byJenjang].forEach((item) => {
- if (!seen.has(String(item.id))) {
- seen.add(String(item.id))
- result.push(item)
- }
- })
- return result.length > 0 ? result : kurikulumDropdown
  }
 
  const availableKurikulumForFilter = useMemo(() => {
@@ -463,8 +478,42 @@ export default function MasterSubjectPage({
  }, [selectedUnitFilter, kurikulumDropdown, unitDropdown])
 
  const availableKurikulumForForm = useMemo(() => {
- return resolveKurikulumForUnit(formData.unit_pendidikan_id)
- }, [formData.unit_pendidikan_id, kurikulumDropdown, unitDropdown])
+ const list = resolveKurikulumForUnit(formData.unit_pendidikan_id)
+ if (
+ selectedForEdit?.kurikulum &&
+ !list.some((k) => String(k.id) === String(selectedForEdit.kurikulum.id))
+ ) {
+ return [selectedForEdit.kurikulum, ...list]
+ }
+ return list
+ }, [formData.unit_pendidikan_id, kurikulumDropdown, unitDropdown, selectedForEdit])
+
+ // Otomatis pilih kurikulum mengikuti unit pendidikan jika belum terisi
+ useEffect(() => {
+ if (!isFormModalOpen || !formData.unit_pendidikan_id) return
+ if (!formData.kurikulum_id && availableKurikulumForForm.length > 0) {
+ setFormData((prev) => ({
+ ...prev,
+ kurikulum_id: String(availableKurikulumForForm[0].id),
+ }))
+ }
+ }, [isFormModalOpen, formData.unit_pendidikan_id, formData.kurikulum_id, availableKurikulumForForm])
+
+ const { data: modalSubjectsPreviewRes, isLoading: loadingModalSubjectsPreview } = useQuery({
+ queryKey: ['subject-modal-preview', formData.unit_pendidikan_id, formData.kurikulum_id],
+ queryFn: () =>
+ subjectService.getDropdown({
+ unit_pendidikan_id: formData.unit_pendidikan_id,
+ kurikulum_id: formData.kurikulum_id || undefined,
+ }),
+ enabled: Boolean(isFormModalOpen && formData.unit_pendidikan_id),
+ })
+
+ const modalSubjectsPreview = useMemo(() => {
+ if (Array.isArray(modalSubjectsPreviewRes?.data)) return modalSubjectsPreviewRes.data
+ if (Array.isArray(modalSubjectsPreviewRes)) return modalSubjectsPreviewRes
+ return []
+ }, [modalSubjectsPreviewRes])
 
  const resetFilters = () => {
  setSearch('')
@@ -526,6 +575,7 @@ export default function MasterSubjectPage({
  urutan_tampil: (meta.total || items.length) + 1,
  status: true,
  deskripsi: '',
+ teacher_ids: [],
  })
  setIsFormModalOpen(true)
  }
@@ -533,9 +583,17 @@ export default function MasterSubjectPage({
  const handleOpenFormEdit = (row) => {
  if (!canManage) return
  setSelectedForEdit(row)
+ const editUnitId = row.unit_pendidikan_id || ''
+ const matchedKur = resolveKurikulumForUnit(editUnitId)
+ const editTeacherIds = Array.isArray(row.teacher_ids) && row.teacher_ids.length > 0
+ ? row.teacher_ids.map(String)
+ : Array.isArray(row.teachers) && row.teachers.length > 0
+ ? row.teachers.map((t) => String(t.id))
+ : (row.guru_pengampu_id ? [String(row.guru_pengampu_id)] : [])
+
  setFormData({
- unit_pendidikan_id: row.unit_pendidikan_id || '',
- kurikulum_id: row.kurikulum_id || '',
+ unit_pendidikan_id: editUnitId,
+ kurikulum_id: row.kurikulum_id || matchedKur[0]?.id || '',
  kode_mapel: row.kode_mapel || row.code || '',
  nama_mapel: row.nama_mapel || row.name || '',
  nama_singkat: row.nama_singkat || '',
@@ -553,6 +611,7 @@ export default function MasterSubjectPage({
  urutan_tampil: row.urutan_tampil || 1,
  status: row.status ?? true,
  deskripsi: row.deskripsi || row.description || '',
+ teacher_ids: editTeacherIds,
  })
  setIsFormModalOpen(true)
  }
@@ -568,7 +627,14 @@ export default function MasterSubjectPage({
  notify('Peringatan', 'Kode dan Nama Mata Pelajaran wajib diisi.', 'warning')
  return
  }
- simpanMutation.mutate(formData)
+ const teacherIds = Array.isArray(formData.teacher_ids) ? formData.teacher_ids : []
+ simpanMutation.mutate({
+ ...formData,
+ teacher_ids: teacherIds,
+ guru_pengampu_id: teacherIds[0] || formData.guru_pengampu_id || null,
+ nama_singkat: formData.nama_singkat || null,
+ tingkat_kelas: formData.tingkat_kelas || 'All',
+ })
  }
 
  // ── Harmonized Export Execution ───────────────────────────────────────────
@@ -654,6 +720,9 @@ export default function MasterSubjectPage({
  setImportFile(null)
  setOverwriteExisting(false)
  queryClient.invalidateQueries(['master-subjects-list'])
+ queryClient.invalidateQueries(['master-kurikulum-list'])
+ queryClient.invalidateQueries(['schedules-options'])
+ queryClient.invalidateQueries(['subject-modal-preview'])
  } catch (err) {
  notify('Gagal Impor', err.response?.data?.message || 'Proses impor gagal.', 'danger')
  }
@@ -1103,7 +1172,12 @@ export default function MasterSubjectPage({
       {/* ── HARMONIZED FORM MODAL (CREATE / EDIT) ─────────────────────────────── */}
       <AppModal
         isOpen={isFormModalOpen}
-        onClose={() => !simpanMutation.isPending && setIsFormModalOpen(false)}
+        onClose={() => {
+          if (!simpanMutation.isPending) {
+            setIsFormModalOpen(false)
+            setSelectedForEdit(null)
+          }
+        }}
         title={selectedForEdit ? 'Edit Mata Pelajaran' : 'Tambah Mata Pelajaran Baru'}
         badge={selectedForEdit ? 'Perbarui' : 'Data Baru'}
         description="Lengkapi referensi kurikulum, klasifikasi, alokasi JP, dan parameter penilaian rapor."
@@ -1192,6 +1266,67 @@ export default function MasterSubjectPage({
  searchable
  className="w-full"
  />
+ </div>
+
+ {/* Rincian Mata Pelajaran Terdaftar pada Unit & Kurikulum Terpilih */}
+ <div className="sm:col-span-2 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/30 dark:bg-slate-900/50 p-3.5 space-y-2.5">
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <div className="flex items-center gap-2">
+ <span className="flex size-6 items-center justify-center rounded-lg bg-emerald-600 text-white">
+ <BookOpen className="size-3.5" />
+ </span>
+ <div>
+ <p className="text-xs font-black text-slate-800 dark:text-slate-100">
+ Rincian Mata Pelajaran di Kurikulum Ini
+ </p>
+ <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+ Mapel baru yang disimpan akan langsung ditambahkan ke unit &amp; kurikulum terpilih.
+ </p>
+ </div>
+ </div>
+ <span className="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white text-[11px] font-black">
+ {modalSubjectsPreview.length} Mapel
+ </span>
+ </div>
+
+ {!formData.unit_pendidikan_id ? (
+ <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 py-1">
+ Pilih Unit Pendidikan terlebih dahulu untuk melihat rincian mata pelajaran yang sudah terdaftar.
+ </p>
+ ) : loadingModalSubjectsPreview ? (
+ <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-300 py-2">
+ <Loader2 className="size-3.5 animate-spin" />
+ <span>Memuat rincian mata pelajaran...</span>
+ </div>
+ ) : modalSubjectsPreview.length === 0 ? (
+ <p className="text-xs font-semibold text-amber-700 dark:text-amber-300 py-1">
+ Belum ada mata pelajaran pada unit &amp; kurikulum ini. Mapel baru yang Anda simpan akan langsung masuk ke kurikulum ini.
+ </p>
+ ) : (
+ <div className="max-h-36 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2 pr-1">
+ {modalSubjectsPreview.map((subj) => (
+ <div
+ key={subj.id}
+ className="rounded-xl border border-[#b6f6d9] dark:border-emerald-700/70 bg-white dark:bg-slate-900 px-3 py-2 flex items-center justify-between gap-2"
+ >
+ <div className="min-w-0">
+ <p className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+ {subj.nama_mapel || subj.name}
+ </p>
+ <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400 truncate">
+ <span className="font-mono text-emerald-700 dark:text-emerald-300">{subj.kode_mapel || subj.code}</span>
+ {subj.kelompok_mapel ? ` • ${subj.kelompok_mapel}` : ''}
+ </p>
+ </div>
+ {subj.kategori && (
+ <span className="shrink-0 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 text-[10px] font-extrabold">
+ {subj.kategori}
+ </span>
+ )}
+ </div>
+ ))}
+ </div>
+ )}
  </div>
 
  {/* Kode Mapel */}
@@ -1397,6 +1532,94 @@ export default function MasterSubjectPage({
  />
  </div>
  </div>
+ </div>
+
+ {/* ── TIM GURU PENGAMPU (MULTI-GURU / SUBJECT_TEACHERS) ────────── */}
+ <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/30 dark:bg-slate-900/50 p-3.5 space-y-2.5">
+ <div className="flex items-center justify-between gap-2">
+ <div className="flex items-center gap-2">
+ <span className="flex size-6 items-center justify-center rounded-lg bg-emerald-600 text-white">
+ <Users className="size-3.5" />
+ </span>
+ <div>
+ <label className="block text-xs font-black text-slate-800 dark:text-slate-100">
+ Tim Guru Pengampu (Opsional, Bisa Lebih dari 1)
+ </label>
+ <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+ Guru yang dipilih di sini akan diprioritaskan saat menyusun jadwal pelajaran mapel ini.
+ </p>
+ </div>
+ </div>
+ <span className="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white text-[11px] font-black">
+ {(formData.teacher_ids || []).length} Guru
+ </span>
+ </div>
+
+ <HeroUiFilterSelect
+ ariaLabel="Tambah guru pengampu mata pelajaran"
+ value=""
+ onChange={(val) => {
+ if (!val) return
+ const idStr = String(val)
+ setFormData((prev) => {
+ const current = (prev.teacher_ids || []).map(String)
+ if (current.includes(idStr)) return prev
+ return { ...prev, teacher_ids: [...current, idStr] }
+ })
+ }}
+ options={teacherDropdown
+ .filter((t) => {
+ const matchesUnit = !formData.unit_pendidikan_id || !t.unit_id || String(t.unit_id) === String(formData.unit_pendidikan_id)
+ const notSelected = !(formData.teacher_ids || []).map(String).includes(String(t.id))
+ return matchesUnit && notSelected
+ })
+ .map((t) => ({
+ value: String(t.id),
+ label: t.nama_lengkap || t.name || 'Guru',
+ subtext: t.niy ? `NIY: ${t.niy}` : undefined,
+ }))}
+ placeholder="+ Tambah Guru Pengampu..."
+ icon={Users}
+ searchable
+ className="w-full"
+ popoverWidth="w-full"
+ />
+
+ {(formData.teacher_ids || []).length > 0 && (
+ <div className="flex flex-wrap gap-2 pt-1">
+ {formData.teacher_ids.map((tid, idx) => {
+ const tObj =
+ teacherDropdown.find((t) => String(t.id) === String(tid)) ||
+ (selectedForEdit?.teachers || []).find((t) => String(t.id) === String(tid))
+ return (
+ <span
+ key={tid}
+ className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-2.5 py-1 text-xs font-bold text-emerald-950 dark:text-emerald-100 shadow-2xs"
+ >
+ <span>{tObj?.nama_lengkap || tObj?.name || 'Guru'}</span>
+ {idx === 0 && (
+ <span className="px-1.5 py-0.5 rounded-md bg-emerald-600 text-white text-[9px] font-black uppercase">
+ Utama
+ </span>
+ )}
+ <button
+ type="button"
+ onClick={() =>
+ setFormData((prev) => ({
+ ...prev,
+ teacher_ids: (prev.teacher_ids || []).map(String).filter((id) => id !== String(tid)),
+ }))
+ }
+ className="ml-0.5 rounded-md p-0.5 text-slate-500 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-950/60 transition cursor-pointer"
+ title="Hapus guru dari tim pengampu"
+ >
+ <X className="size-3.5" />
+ </button>
+ </span>
+ )
+ })}
+ </div>
+ )}
  </div>
 
  {/* ── INTERACTIVE OPERATIONAL STATUS TOGGLE CARD ─────────────── */}

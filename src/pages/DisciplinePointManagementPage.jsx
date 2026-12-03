@@ -152,6 +152,7 @@ export default function DisciplinePointManagementPage() {
  const [masterSearch, setMasterSearch] = useState('')
  const debouncedMasterSearch = useDebounce(masterSearch, 350)
  const [masterCluster, setMasterCluster] = useState('all')
+ const [masterType, setMasterType] = useState('all') // 'all' | 'violation' | 'achievement'
 
  // State Ambang Batas Sanksi
  const [thresholds, setThresholds] = useState([])
@@ -199,6 +200,7 @@ export default function DisciplinePointManagementPage() {
  const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false)
  const [editingCategory, setEditingCategory] = useState(null)
  const [categoryForm, setCategoryForm] = useState({
+ type: 'violation',
  cluster: 'peraturan_umum',
  pasal_number: '1',
  rule_name: '',
@@ -206,7 +208,7 @@ export default function DisciplinePointManagementPage() {
  violation_detail: '',
  level: 'ringan',
  code: '',
- point_weight: 10,
+ point_weight: '',
  direct_consequence: '',
  is_permanent: false,
  target_unit_type: 'all',
@@ -330,6 +332,27 @@ export default function DisciplinePointManagementPage() {
  }
  }, [fetchCategories, activeTab, isInputModalOpen])
 
+ const masterTypeCounts = useMemo(() => {
+ let violation = 0
+ let achievement = 0
+ categories.forEach((c) => {
+ if (String(c.type || '').toLowerCase() === 'achievement') {
+ achievement += 1
+ } else {
+ violation += 1
+ }
+ })
+ return { all: categories.length, violation, achievement }
+ }, [categories])
+
+ const filteredMasterCategories = useMemo(() => {
+ if (masterType === 'all') return categories
+ return categories.filter((c) => {
+ const t = String(c.type || 'violation').toLowerCase()
+ return masterType === 'achievement' ? t === 'achievement' : t !== 'achievement'
+ })
+ }, [categories, masterType])
+
  const canSwitchUnit = useMemo(() => canSwitchEducationUnit(user), [user])
  const userAssignedUnitId =
  user?.education_unit_id ||
@@ -399,14 +422,21 @@ export default function DisciplinePointManagementPage() {
  })
  }, [categories, modalCategoryCluster, modalCategorySearch])
 
- // Opsi Butir Pelanggaran untuk HeroUiFilterSelect di Modal
+ // Opsi Butir Pelanggaran & Prestasi untuk HeroUiFilterSelect di Modal
  const modalCategoryOptions = useMemo(() => {
- return filteredModalCategories.map((c) => ({
+ return filteredModalCategories.map((c) => {
+ const isAchievement = String(c.type || '').toLowerCase() === 'achievement'
+ const absWeight = Math.abs(Number(c.point_weight || 0))
+ return {
  value: String(c.id),
- label: `[Pasal ${c.pasal_number || c.code}] ${c.rule_name || c.name}`,
- badge: `+${c.point_weight} Poin`,
- subtext: `Tingkat ${c.level?.toUpperCase()} • ${c.is_permanent ? 'Permanen (Tanpa Pemutihan)' : 'Bisa Diputihkan'}${c.direct_consequence ? ' • Sanksi: ' + c.direct_consequence : ''}`,
- }))
+ label: `[${isAchievement ? 'Prestasi' : 'Pasal'} ${c.pasal_number || c.code}] ${c.rule_name || c.name}`,
+ badge: `${isAchievement ? '+' : '-'}${absWeight} Poin`,
+ badgeColor: isAchievement
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
+ subtext: `Tingkat ${(c.level || '-').toUpperCase()} • ${isAchievement ? 'Poin Prestasi (+)' : (c.is_permanent ? 'Permanen (Tanpa Pemutihan)' : 'Bisa Diputihkan')}${c.direct_consequence ? ` • ${isAchievement ? 'Apresiasi' : 'Sanksi'}: ${c.direct_consequence}` : ''}`,
+ }
+ })
  }, [filteredModalCategories])
 
  // 4. Cari Siswa Dinamis untuk Form Input (Melalui dedicated disciplineService.searchStudents)
@@ -744,8 +774,8 @@ export default function DisciplinePointManagementPage() {
  {
  key: 'katalog-aturan',
  label: 'Katalog Tata Tertib',
- value: categories.length || 122,
- subtitle: 'Pasal aturan aktif',
+ value: categories.length || stats?.categories_count || 0,
+ subtitle: 'Pasal aturan & prestasi aktif',
  tag: '4 Kluster',
  footer: 'Buku Saku Resmi',
  icon: Scale,
@@ -792,13 +822,10 @@ export default function DisciplinePointManagementPage() {
  })}
  </div>
 
- {/* 3. TABS NAVIGASI UTAMA (HERO UI / APPTABS) */}
+ {/* 3. TABS NAVIGASI UTAMA (HERO UI SEGMENTED TABS STANDARD) */}
  <div className="mt-6">
- <AppTabs
- activeTab={activeTab}
- onChange={(key) => setActiveTab(String(key))}
- variant="pill"
- tabs={[
+ <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs w-fit">
+ {[
  {
  id: 'violations',
  label: 'Buku Pelanggaran & Catat Poin',
@@ -809,7 +836,7 @@ export default function DisciplinePointManagementPage() {
  id: 'rules',
  label: 'Katalog Master Tata Tertib',
  icon: BookOpen,
- badge: categories.length || 122,
+ badge: categories.length || 0,
  },
  {
  id: 'thresholds',
@@ -817,8 +844,35 @@ export default function DisciplinePointManagementPage() {
  icon: Scale,
  badge: '6 Tingkat',
  },
- ]}
- />
+ ].map((tabItem) => {
+ const TabIcon = tabItem.icon
+ const isActive = activeTab === tabItem.id
+ return (
+ <button
+ key={tabItem.id}
+ type="button"
+ onClick={() => setActiveTab(tabItem.id)}
+ className={
+ isActive
+ ? 'bg-emerald-600 text-white font-black shadow-xs rounded-lg px-3 py-1.5 text-xs transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer'
+ : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800 rounded-lg px-3 py-1.5 text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer'
+ }
+ >
+ <TabIcon className="w-3.5 h-3.5 shrink-0" />
+ <span>{tabItem.label}</span>
+ <span
+ className={`px-1.5 py-0.2 rounded-md text-[10px] font-black ${
+ isActive
+ ? 'bg-white text-emerald-800'
+ : 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
+ }`}
+ >
+ {tabItem.badge}
+ </span>
+ </button>
+ )
+ })}
+ </div>
  </div>
 
  {/* TAB 1: BUKU PELANGGARAN & LEDGER TRANSAKSI */}
@@ -871,6 +925,7 @@ export default function DisciplinePointManagementPage() {
  value={selectedUnitId}
  onChange={(val) => {
  setSelectedUnitId(val || 'all')
+ setSelectedClassId('all')
  setPage(1)
  }}
  options={unitFilterOptions}
@@ -1186,18 +1241,20 @@ export default function DisciplinePointManagementPage() {
  {isAdmin && (
  <PageToolbarActions
  primaryAction={{
- label: 'Tambah Aturan Tata Tertib',
+ label: 'Tambah Aturan / Kategori',
  onClick: () => {
+ const defaultType = masterType === 'achievement' ? 'achievement' : 'violation'
  setEditingCategory(null)
  setCategoryForm({
+ type: defaultType,
  cluster: 'peraturan_umum',
  pasal_number: '1',
  rule_name: '',
  name: '',
  violation_detail: '',
  level: 'ringan',
- code: `VIO-${Date.now().toString().slice(-4)}`,
- point_weight: 10,
+ code: `${defaultType === 'achievement' ? 'ACH' : 'VIO'}-${Date.now().toString().slice(-4)}`,
+ point_weight: '',
  direct_consequence: '',
  is_permanent: false,
  target_unit_type: 'all',
@@ -1209,17 +1266,56 @@ export default function DisciplinePointManagementPage() {
  )}
  </div>
 
+ {/* Sub-Tab Filter Jenis Kategori (HeroUI Segmented Tabs) */}
+ <div className="px-4 sm:px-5 py-2.5 bg-emerald-50/70 dark:bg-emerald-950/30 border-b border-emerald-200/80 dark:border-emerald-800/60 flex flex-wrap items-center justify-between gap-2">
+ <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
+ {[
+ { id: 'all', label: 'Semua Jenis', count: masterTypeCounts.all },
+ { id: 'violation', label: 'Pelanggaran (Minus)', count: masterTypeCounts.violation },
+ { id: 'achievement', label: 'Prestasi & Kebaikan (Plus)', count: masterTypeCounts.achievement },
+ ].map((sub) => {
+ const isActive = masterType === sub.id
+ return (
+ <button
+ key={sub.id}
+ type="button"
+ onClick={() => setMasterType(sub.id)}
+ className={
+ isActive
+ ? 'bg-emerald-600 text-white font-black shadow-xs rounded-lg px-3 py-1.5 text-xs transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer'
+ : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800 rounded-lg px-3 py-1.5 text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer'
+ }
+ >
+ <span>{sub.label}</span>
+ <span
+ className={`px-1.5 py-0.2 rounded-md text-[10px] font-black ${
+ isActive
+ ? 'bg-white text-emerald-800'
+ : 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
+ }`}
+ >
+ {sub.count}
+ </span>
+ </button>
+ )
+ })}
+ </div>
+ <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+ Menampilkan {filteredMasterCategories.length} dari {categories.length} kategori
+ </span>
+ </div>
+
  {/* Table Master Rules */}
  <div className="overflow-x-auto bg-white dark:bg-[#1B2433]">
  <table className="w-full text-left text-xs">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
  <tr>
  <th className="p-3.5 sm:px-4">Kode & No</th>
- <th className="p-3.5 sm:px-4">Peraturan Induk</th>
- <th className="p-3.5 sm:px-4">Pelanggaran & Rincian</th>
+ <th className="p-3.5 sm:px-4">Jenis & Induk</th>
+ <th className="p-3.5 sm:px-4">Nama Kategori & Rincian</th>
  <th className="p-3.5 sm:px-4 text-center">Poin</th>
- <th className="p-3.5 sm:px-4">Kategori</th>
- <th className="p-3.5 sm:px-4">Konsekuensi Langsung</th>
+ <th className="p-3.5 sm:px-4">Tingkat</th>
+ <th className="p-3.5 sm:px-4">Konsekuensi / Apresiasi</th>
  <th className="p-3.5 sm:px-4 text-center">Status</th>
  {isAdmin && <th className="p-3.5 sm:px-4 text-right">Aksi</th>}
  </tr>
@@ -1231,8 +1327,17 @@ export default function DisciplinePointManagementPage() {
  <HeroSpinner color="primary" label="Memuat katalog master tata tertib..." />
  </td>
  </tr>
+ ) : filteredMasterCategories.length === 0 ? (
+ <tr>
+ <td colSpan={isAdmin ? 8 : 7} className="py-12 text-center text-slate-500 font-semibold">
+ Belum ada data kategori untuk filter ini.
+ </td>
+ </tr>
  ) : (
- categories.map((cat) => (
+ filteredMasterCategories.map((cat) => {
+ const isAchievement = String(cat.type || '').toLowerCase() === 'achievement'
+ const absWeight = Math.abs(Number(cat.point_weight || 0))
+ return (
  <tr key={cat.id} className="hover:bg-emerald-50/30 dark:hover:bg-emerald-950/20 transition">
  <td className="p-3.5 sm:px-4 whitespace-nowrap font-mono font-bold text-slate-700 dark:text-slate-300">
  {cat.code}
@@ -1241,6 +1346,17 @@ export default function DisciplinePointManagementPage() {
  </span>
  </td>
  <td className="p-3.5 sm:px-4 max-w-xs">
+ <div className="mb-1">
+ <span
+ className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${
+ isAchievement
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300'
+ : 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300'
+ }`}
+ >
+ {isAchievement ? 'Prestasi (+)' : 'Pelanggaran (-)'}
+ </span>
+ </div>
  <span className="font-bold text-emerald-900 dark:text-emerald-300 block line-clamp-2">
  {cat.rule_name || '-'}
  </span>
@@ -1253,8 +1369,14 @@ export default function DisciplinePointManagementPage() {
  )}
  </td>
  <td className="p-3.5 sm:px-4 text-center">
- <span className="px-2 py-0.5 rounded-lg font-black text-rose-700 bg-rose-100 dark:bg-rose-950 dark:text-rose-300">
- +{cat.point_weight}
+ <span
+ className={`px-2 py-0.5 rounded-lg font-black ${
+ isAchievement
+ ? 'text-emerald-700 bg-emerald-100 dark:bg-emerald-950 dark:text-emerald-300'
+ : 'text-rose-700 bg-rose-100 dark:bg-rose-950 dark:text-rose-300'
+ }`}
+ >
+ {isAchievement ? `+${absWeight}` : `-${absWeight}`}
  </span>
  </td>
  <td className="p-3.5 sm:px-4 whitespace-nowrap">{getLevelBadge(cat.level)}</td>
@@ -1283,6 +1405,7 @@ export default function DisciplinePointManagementPage() {
  onPress={() => {
  setEditingCategory(cat)
  setCategoryForm({
+ type: cat.type || 'violation',
  cluster: cat.cluster || 'peraturan_umum',
  pasal_number: cat.pasal_number || '1',
  rule_name: cat.rule_name || '',
@@ -1290,7 +1413,7 @@ export default function DisciplinePointManagementPage() {
  violation_detail: cat.violation_detail || '',
  level: cat.level || 'ringan',
  code: cat.code || '',
- point_weight: cat.point_weight || 10,
+ point_weight: cat.point_weight !== undefined && cat.point_weight !== null ? Math.abs(Number(cat.point_weight)) : '',
  direct_consequence: cat.direct_consequence || '',
  is_permanent: Boolean(cat.is_permanent),
  target_unit_type: cat.target_unit_type || 'all',
@@ -1326,7 +1449,8 @@ export default function DisciplinePointManagementPage() {
  </td>
  )}
  </tr>
- ))
+ )
+ })
  )}
  </tbody>
  </table>
@@ -2106,170 +2230,218 @@ export default function DisciplinePointManagementPage() {
         >
           <form
             id="discipline-category-form"
- onSubmit={async (e) => {
- e.preventDefault()
- try {
- setSavingCategory(true)
- if (editingCategory) {
- await disciplineService.updateCategory(editingCategory.id, categoryForm)
- Swal.fire({ icon: 'success', title: 'Berhasil', text: 'Aturan tata tertib diperbarui.' })
- } else {
- await disciplineService.createCategory(categoryForm)
- Swal.fire({ icon: 'success', title: 'Berhasil', text: 'Aturan tata tertib ditambahkan.' })
- }
- setIsCategoryModalOpen(false)
- fetchCategories()
- } catch (err) {
- Swal.fire({ icon: 'error', title: 'Gagal', text: err?.response?.data?.message || 'Terjadi kesalahan.' })
- } finally {
- setSavingCategory(false)
- }
- }}
-            className="space-y-3 text-xs"
+            onSubmit={async (e) => {
+              e.preventDefault()
+              try {
+                setSavingCategory(true)
+                const payload = {
+                  ...categoryForm,
+                  point_weight: Math.abs(Number(categoryForm.point_weight || 0)),
+                }
+                if (editingCategory) {
+                  await disciplineService.updateCategory(editingCategory.id, payload)
+                  Swal.fire({ icon: 'success', title: 'Berhasil', text: 'Kategori tata tertib & poin berhasil diperbarui.' })
+                } else {
+                  await disciplineService.createCategory(payload)
+                  Swal.fire({ icon: 'success', title: 'Berhasil', text: 'Kategori tata tertib & poin berhasil ditambahkan.' })
+                }
+                setIsCategoryModalOpen(false)
+                fetchCategories()
+              } catch (err) {
+                Swal.fire({ icon: 'error', title: 'Gagal', text: err?.response?.data?.message || 'Terjadi kesalahan.' })
+              } finally {
+                setSavingCategory(false)
+              }
+            }}
+            className="space-y-3.5 text-xs"
           >
- <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
- <div>
- <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Kluster</label>
- <HeroUiFilterSelect
- value={categoryForm.cluster}
- onChange={(val) => setCategoryForm((prev) => ({ ...prev, cluster: val || 'peraturan_umum' }))}
- options={[
- { value: 'peraturan_umum', label: 'A. Peraturan Umum' },
- { value: 'kelas_halaqoh', label: 'B. Kelas & Halaqoh' },
- { value: 'asrama', label: 'C. Peraturan Asrama' },
- { value: 'masjid', label: 'D. Peraturan di Masjid' },
- ]}
- placeholder="Pilih Kluster"
- size="sm"
- className="w-full"
- />
- </div>
+            <div>
+              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Jenis Kategori</label>
+              <HeroUiFilterSelect
+                value={categoryForm.type || 'violation'}
+                onChange={(val) => {
+                  const nextType = val || 'violation'
+                  setCategoryForm((prev) => ({
+                    ...prev,
+                    type: nextType,
+                    is_permanent: nextType === 'achievement' ? false : prev.is_permanent,
+                  }))
+                }}
+                options={[
+                  { value: 'violation', label: 'Pelanggaran / Sanksi (Poin Minus)', badge: 'Minus', badgeColor: 'bg-rose-100 text-rose-800' },
+                  { value: 'achievement', label: 'Prestasi / Kebaikan (Poin Plus)', badge: 'Plus', badgeColor: 'bg-emerald-100 text-emerald-800' },
+                ]}
+                placeholder="Pilih Jenis Kategori"
+                size="sm"
+                className="w-full"
+              />
+            </div>
 
- <div>
- <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Nomor / Pasal</label>
- <UiInput
- type="text"
- size="sm"
- value={categoryForm.pasal_number}
- onChange={(e) => setCategoryForm({ ...categoryForm, pasal_number: e.target.value })}
- className="w-full rounded-xl border-emerald-200/80 dark:border-emerald-700/80 bg-white dark:bg-slate-800"
- />
- </div>
- </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Kluster</label>
+                <HeroUiFilterSelect
+                  value={categoryForm.cluster}
+                  onChange={(val) => setCategoryForm((prev) => ({ ...prev, cluster: val || 'peraturan_umum' }))}
+                  options={[
+                    { value: 'peraturan_umum', label: 'A. Peraturan Umum' },
+                    { value: 'kelas_halaqoh', label: 'B. Kelas & Halaqoh' },
+                    { value: 'asrama', label: 'C. Peraturan Asrama' },
+                    { value: 'masjid', label: 'D. Peraturan di Masjid' },
+                  ]}
+                  placeholder="Pilih Kluster"
+                  size="sm"
+                  className="w-full"
+                />
+              </div>
 
- <div>
- <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
- Peraturan Induk (Bab/Pasal)
- </label>
- <UiInput
- type="text"
- size="sm"
- placeholder="Contoh: Santri wajib menjalankan ibadah sesuai syariat islam"
- value={categoryForm.rule_name}
- onChange={(e) => setCategoryForm({ ...categoryForm, rule_name: e.target.value })}
- className="w-full rounded-xl border-emerald-200/80 dark:border-emerald-700/80 bg-white dark:bg-slate-800"
- required
- />
- </div>
+              <div>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Nomor / Pasal</label>
+                <UiInput
+                  type="text"
+                  size="sm"
+                  value={categoryForm.pasal_number}
+                  onChange={(e) => setCategoryForm({ ...categoryForm, pasal_number: e.target.value })}
+                  className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
+                />
+              </div>
+            </div>
 
- <div>
- <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
- Nama Pelanggaran
- </label>
- <UiInput
- type="text"
- size="sm"
- placeholder="Contoh: Meninggalkan shalat 5 waktu"
- value={categoryForm.name}
- onChange={(e) => setCategoryForm({ ...categoryForm, name: e.target.value })}
- className="w-full rounded-xl border-emerald-200/80 dark:border-emerald-700/80 bg-white dark:bg-slate-800"
- required
- />
- </div>
+            <div>
+              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
+                Peraturan Induk (Bab/Pasal)
+              </label>
+              <UiInput
+                type="text"
+                size="sm"
+                placeholder={
+                  categoryForm.type === 'achievement'
+                    ? 'Contoh: Santri teladan dalam ibadah, adab, dan prestasi'
+                    : 'Contoh: Santri wajib menjalankan ibadah sesuai syariat islam'
+                }
+                value={categoryForm.rule_name}
+                onChange={(e) => setCategoryForm({ ...categoryForm, rule_name: e.target.value })}
+                className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
+                required
+              />
+            </div>
 
- <div>
- <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
- Rincian Spesifik Kasus (Opsional)
- </label>
- <UiInput
- type="text"
- size="sm"
- placeholder="Contoh: Melukai dengan sengaja"
- value={categoryForm.violation_detail}
- onChange={(e) => setCategoryForm({ ...categoryForm, violation_detail: e.target.value })}
- className="w-full rounded-xl border-emerald-200/80 dark:border-emerald-700/80 bg-white dark:bg-slate-800"
- />
- </div>
+            <div>
+              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
+                {categoryForm.type === 'achievement' ? 'Nama Prestasi / Kebaikan' : 'Nama Pelanggaran'}
+              </label>
+              <UiInput
+                type="text"
+                size="sm"
+                placeholder={
+                  categoryForm.type === 'achievement'
+                    ? 'Contoh: Lulus Ujian Tasmi’ Al-Qur’an Sekali Duduk'
+                    : 'Contoh: Meninggalkan shalat 5 waktu'
+                }
+                value={categoryForm.name}
+                onChange={(e) => setCategoryForm({ ...categoryForm, name: e.target.value })}
+                className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
+                required
+              />
+            </div>
 
- <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
- <div>
- <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Kode Unik</label>
- <UiInput
- type="text"
- size="sm"
- value={categoryForm.code}
- onChange={(e) => setCategoryForm({ ...categoryForm, code: e.target.value })}
- className="w-full rounded-xl border-emerald-200/80 dark:border-emerald-700/80 bg-white dark:bg-slate-800 font-mono font-bold"
- required
- />
- </div>
+            <div>
+              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
+                Rincian Spesifik (Opsional)
+              </label>
+              <UiInput
+                type="text"
+                size="sm"
+                placeholder={
+                  categoryForm.type === 'achievement'
+                    ? 'Contoh: Mendapat predikat Mumtaz dari penguji'
+                    : 'Contoh: Melukai dengan sengaja'
+                }
+                value={categoryForm.violation_detail}
+                onChange={(e) => setCategoryForm({ ...categoryForm, violation_detail: e.target.value })}
+                className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
+              />
+            </div>
 
- <div>
- <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Bobot Poin</label>
- <UiInput
- type="number"
- size="sm"
- value={categoryForm.point_weight}
- onChange={(e) => setCategoryForm({ ...categoryForm, point_weight: e.target.value })}
- className="w-full rounded-xl border-emerald-200/80 dark:border-emerald-700/80 bg-white dark:bg-slate-800 font-black text-rose-600"
- required
- />
- </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Kode Unik</label>
+                <UiInput
+                  type="text"
+                  size="sm"
+                  value={categoryForm.code}
+                  onChange={(e) => setCategoryForm({ ...categoryForm, code: e.target.value })}
+                  className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-mono font-bold focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
+                  required
+                />
+              </div>
 
- <div>
- <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Kategori</label>
- <HeroUiFilterSelect
- value={categoryForm.level}
- onChange={(val) => setCategoryForm((prev) => ({ ...prev, level: val || 'ringan' }))}
- options={[
- { value: 'ringan', label: 'Ringan' },
- { value: 'sedang', label: 'Sedang' },
- { value: 'berat', label: 'Berat' },
- ]}
- placeholder="Pilih Kategori"
- size="sm"
- className="w-full"
- />
- </div>
- </div>
+              <div>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  Bobot Poin {categoryForm.type === 'achievement' ? '(Plus)' : '(Minus)'}
+                </label>
+                <UiInput
+                  type="number"
+                  min={1}
+                  size="sm"
+                  value={categoryForm.point_weight}
+                  onChange={(e) => setCategoryForm({ ...categoryForm, point_weight: e.target.value })}
+                  className={`w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-black focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all ${
+                    categoryForm.type === 'achievement' ? 'text-emerald-600' : 'text-rose-600'
+                  }`}
+                  required
+                />
+              </div>
 
- <div>
- <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
- Konsekuensi Langsung (Opsional)
- </label>
- <UiInput
- type="text"
- size="sm"
- placeholder="Contoh: Pakaian disita dan tidak dikembalikan, Diberdirikan, dll"
- value={categoryForm.direct_consequence}
- onChange={(e) => setCategoryForm({ ...categoryForm, direct_consequence: e.target.value })}
- className="w-full rounded-xl border-emerald-200/80 dark:border-emerald-700/80 bg-white dark:bg-slate-800"
- />
- </div>
+              <div>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Tingkat</label>
+                <HeroUiFilterSelect
+                  value={categoryForm.level}
+                  onChange={(val) => setCategoryForm((prev) => ({ ...prev, level: val || 'ringan' }))}
+                  options={[
+                    { value: 'ringan', label: 'Ringan' },
+                    { value: 'sedang', label: 'Sedang' },
+                    { value: 'berat', label: 'Berat' },
+                  ]}
+                  placeholder="Pilih Tingkat"
+                  size="sm"
+                  className="w-full"
+                />
+              </div>
+            </div>
 
- <div className="flex items-center gap-2 pt-2">
- <input
- type="checkbox"
- id="is_permanent_check"
- checked={categoryForm.is_permanent}
- onChange={(e) => setCategoryForm({ ...categoryForm, is_permanent: e.target.checked })}
- className="w-4 h-4 rounded text-rose-600 focus:ring-rose-500"
- />
- <label htmlFor="is_permanent_check" className="text-xs font-bold text-rose-700 dark:text-rose-400">
- Poin Pelanggaran Bersifat PERMANENT (Tidak dapat diputihkan)
- </label>
- </div>
+            <div>
+              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
+                {categoryForm.type === 'achievement' ? 'Apresiasi / Penghargaan Langsung (Opsional)' : 'Konsekuensi Langsung (Opsional)'}
+              </label>
+              <UiInput
+                type="text"
+                size="sm"
+                placeholder={
+                  categoryForm.type === 'achievement'
+                    ? 'Contoh: Piagam apresiasi, sertifikat tahfizh, dll'
+                    : 'Contoh: Pakaian disita dan tidak dikembalikan, Diberdirikan, dll'
+                }
+                value={categoryForm.direct_consequence}
+                onChange={(e) => setCategoryForm({ ...categoryForm, direct_consequence: e.target.value })}
+                className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
+              />
+            </div>
 
+            {categoryForm.type !== 'achievement' && (
+              <div className="flex items-center gap-2 pt-2">
+                <input
+                  type="checkbox"
+                  id="is_permanent_check"
+                  checked={categoryForm.is_permanent}
+                  onChange={(e) => setCategoryForm({ ...categoryForm, is_permanent: e.target.checked })}
+                  className="w-4 h-4 rounded text-rose-600 focus:ring-rose-500"
+                />
+                <label htmlFor="is_permanent_check" className="text-xs font-bold text-rose-700 dark:text-rose-400">
+                  Poin Pelanggaran Bersifat PERMANENT (Tidak dapat diputihkan)
+                </label>
+              </div>
+            )}
           </form>
         </AppModal>
  )}

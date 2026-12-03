@@ -17,6 +17,7 @@ import {
   useSearchParams,
   useNavigate
 } from 'react-router-dom'
+import { STUDENT_PORTAL_MENU_OPTIONS, DEFAULT_UNLOCKED_MENUS_UNPAID } from '../utils/portalGate'
 import {
   FaArrowLeft,
   FaArrowRight,
@@ -619,6 +620,8 @@ export default function StudentsPage() {
  const [portalGateTarget, setPortalGateTarget] = useState(null)
  const [portalGateReason, setPortalGateReason] = useState('')
  const [portalGateUntil, setPortalGateUntil] = useState('')
+ const [portalGateMode, setPortalGateMode] = useState('all')
+ const [portalGateMenus, setPortalGateMenus] = useState(DEFAULT_UNLOCKED_MENUS_UNPAID)
  const [isSavingPortalGate, setIsSavingPortalGate] = useState(false)
  const [showGenerateVaModal, setShowGenerateVaModal] = useState(false)
  const [isGeneratingVa, setIsGeneratingVa] = useState(false)
@@ -1415,9 +1418,27 @@ export default function StudentsPage() {
  })
  }
 
- // Pagination
+ // Pagination & Table Header Sorting
+ const [studentSortKey, setStudentSortKey] = useState('')
+ const [studentSortDir, setStudentSortDir] = useState('asc')
+ const handleStudentSort = (key) => {
+  if (studentSortKey === key) {
+   setStudentSortDir((prev) => (prev === 'asc' ? 'desc' : 'asc'))
+  } else {
+   setStudentSortKey(key)
+   setStudentSortDir('asc')
+  }
+ }
  const totalPages = Math.max(1, studentPagination.lastPage)
- const paginatedStudents = filteredStudents
+ const paginatedStudents = useMemo(() => {
+  if (!studentSortKey) return filteredStudents
+  const dir = studentSortDir === 'asc' ? 1 : -1
+  return [...filteredStudents].sort((a, b) => {
+   const av = a?.[studentSortKey] ?? ''
+   const bv = b?.[studentSortKey] ?? ''
+   return String(av).localeCompare(String(bv), 'id', { numeric: true }) * dir
+  })
+ }, [filteredStudents, studentSortKey, studentSortDir])
 
  // Form Handlers
  const handleOpenTambah = () => {
@@ -1969,10 +1990,10 @@ export default function StudentsPage() {
           <TableRoot className="w-full table-fixed text-left text-sm text-slate-600" aria-label="Daftar siswa">
             <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
               <TableRow className="border-b border-emerald-200/90 dark:border-emerald-800/60 bg-transparent text-emerald-950 dark:text-emerald-200">
-                <TableHead className="w-[34%] bg-transparent px-4 py-3.5 font-extrabold text-xs uppercase tracking-wider text-emerald-950 dark:text-emerald-200">Identitas Siswa</TableHead>
-                <TableHead className="w-[20%] bg-transparent px-3 py-3.5 font-extrabold text-xs uppercase tracking-wider text-emerald-950 dark:text-emerald-200">Unit Pendidikan</TableHead>
-                <TableHead className="w-[18%] bg-transparent px-3 py-3.5 font-extrabold text-xs uppercase tracking-wider text-emerald-950 dark:text-emerald-200">Kelas / Rombel</TableHead>
-                <TableHead className="w-[16%] bg-transparent px-3 py-3.5 text-center font-extrabold text-xs uppercase tracking-wider text-emerald-950 dark:text-emerald-200">Status</TableHead>
+                <TableHead className="w-[34%] bg-transparent px-4 py-3.5 font-extrabold text-xs uppercase tracking-wider text-emerald-950 dark:text-emerald-200" sortKey="nama" activeSortKey={studentSortKey} sortDir={studentSortDir} onSort={handleStudentSort}>Identitas Siswa</TableHead>
+                <TableHead className="w-[20%] bg-transparent px-3 py-3.5 font-extrabold text-xs uppercase tracking-wider text-emerald-950 dark:text-emerald-200" sortKey="unit" activeSortKey={studentSortKey} sortDir={studentSortDir} onSort={handleStudentSort}>Unit Pendidikan</TableHead>
+                <TableHead className="w-[18%] bg-transparent px-3 py-3.5 font-extrabold text-xs uppercase tracking-wider text-emerald-950 dark:text-emerald-200" sortKey="kelas" activeSortKey={studentSortKey} sortDir={studentSortDir} onSort={handleStudentSort}>Kelas / Rombel</TableHead>
+                <TableHead className="w-[16%] bg-transparent px-3 py-3.5 text-center font-extrabold text-xs uppercase tracking-wider text-emerald-950 dark:text-emerald-200" sortKey="status" activeSortKey={studentSortKey} sortDir={studentSortDir} onSort={handleStudentSort}>Status</TableHead>
                 <TableHead className="w-[12%] bg-transparent px-3 py-3.5 text-right select-none" />
               </TableRow>
             </TableHeader>
@@ -2010,13 +2031,30 @@ export default function StudentsPage() {
                   <TableCell className="whitespace-nowrap px-3 py-3 text-center">
                     <div className="inline-flex flex-col items-center gap-1">
                       {renderStatusBadge(item.status)}
-                      {item.raw?.portal_gate_unlocked && (
+                      {item.raw?.portal_gate_unlocked || item.raw?.portal_gate_effective_unlocked ? (
                         <span
-                          title={item.raw?.portal_gate_unlock_reason || 'Akses portal dibuka manual oleh admin'}
+                          title={
+                            item.raw?.portal_gate_unlocked
+                              ? (item.raw?.portal_gate_unlock_reason || 'Akses portal dibuka manual oleh admin')
+                              : (item.raw?.portal_gate_reason || 'Portal terbuka (SPP terverifikasi / sesuai aturan akses)')
+                          }
                           className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60"
                         >
                           <Unlock className="w-2.5 h-2.5" />
-                          <span>Portal Terbuka</span>
+                          <span>{item.raw?.portal_gate_unlocked ? 'Portal Terbuka (Manual)' : 'Portal Terbuka'}</span>
+                        </span>
+                      ) : (
+                        <span
+                          title={
+                            item.raw?.portal_gate_reason ||
+                            (item.raw?.portal_gate_payment_status === 'NIS_NOT_FOUND'
+                              ? 'Portal siswa terkunci (NIS belum ditemukan di SIPDEI)'
+                              : 'Portal siswa terkunci (Menunggu pelunasan atau buka kunci manual)')
+                          }
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/60"
+                        >
+                          <Lock className="w-2.5 h-2.5" />
+                          <span>Portal Terkunci</span>
                         </span>
                       )}
                     </div>
@@ -2049,6 +2087,7 @@ export default function StudentsPage() {
                               ? <Lock className="w-4 h-4 text-rose-600" />
                               : <Unlock className="w-4 h-4 text-emerald-600" />,
                             onClick: () => {
+                              const customMenus = item.raw?.metadata?.portal_gate_unlocked_menus
                               setPortalGateTarget(item)
                               setPortalGateReason(item.raw?.portal_gate_unlock_reason || '')
                               setPortalGateUntil(
@@ -2056,6 +2095,13 @@ export default function StudentsPage() {
                                   ? String(item.raw.portal_gate_unlocked_until).slice(0, 10)
                                   : ''
                               )
+                              if (Array.isArray(customMenus)) {
+                                setPortalGateMode('custom')
+                                setPortalGateMenus(customMenus)
+                              } else {
+                                setPortalGateMode('all')
+                                setPortalGateMenus(DEFAULT_UNLOCKED_MENUS_UNPAID)
+                              }
                             },
                           }] : []),
                         ]}
@@ -3652,9 +3698,9 @@ export default function StudentsPage() {
               ? `${portalGateTarget.nama} (${portalGateTarget.nis || '-'}) · ${portalGateTarget.unit || '-'}`
               : 'Pengaturan akses menu portal siswa & orang tua'
           }
-          maxWidth="max-w-lg"
+          maxWidth="max-w-2xl"
           footer={
-            <div className="flex items-center justify-between w-full">
+            <div className="flex items-center justify-between w-full gap-2 flex-wrap">
               <button
                 type="button"
                 disabled={isSavingPortalGate}
@@ -3664,57 +3710,97 @@ export default function StudentsPage() {
                 <X className="size-4" strokeWidth={2} />
                 <span>Batal</span>
               </button>
-              <button
-                type="button"
-                disabled={isSavingPortalGate}
-                onClick={async () => {
-                  if (!portalGateTarget?.id) return
-                  const willUnlock = !portalGateTarget?.raw?.portal_gate_unlocked
-                  setIsSavingPortalGate(true)
-                  try {
-                    const res = await api.post(`/students/${portalGateTarget.id}/portal-gate-override`, {
-                      unlocked: willUnlock,
-                      reason: willUnlock ? portalGateReason : null,
-                      unlocked_until: willUnlock && portalGateUntil ? portalGateUntil : null,
-                    })
-                    pushToast(
-                      'Berhasil',
-                      res?.data?.message ||
-                        (willUnlock
-                          ? 'Akses portal siswa dibuka tanpa melunasi tagihan.'
-                          : 'Kunci portal siswa dikembalikan ke status SIPDEI.'),
-                      'success'
-                    )
-                    setPortalGateTarget(null)
-                    if (typeof refetch === 'function') refetch()
-                  } catch (err) {
-                    pushToast(
-                      'Gagal',
-                      err?.response?.data?.message || 'Gagal memperbarui status kunci portal siswa.',
-                      'error'
-                    )
-                  } finally {
-                    setIsSavingPortalGate(false)
-                  }
-                }}
-                className={cn(
-                  'h-9.5 px-5 rounded-xl text-white text-xs font-black inline-flex items-center gap-2 transition-all active:scale-95 disabled:opacity-50 cursor-pointer border-2 shadow-md',
-                  portalGateTarget?.raw?.portal_gate_unlocked
-                    ? 'bg-rose-600 hover:bg-rose-700 border-rose-600 shadow-rose-600/20'
-                    : 'bg-emerald-600 hover:bg-emerald-700 border-emerald-600 shadow-emerald-600/20'
+              <div className="flex items-center gap-2">
+                {portalGateTarget?.raw?.portal_gate_unlocked && (
+                  <button
+                    type="button"
+                    disabled={isSavingPortalGate}
+                    onClick={async () => {
+                      if (!portalGateTarget?.id) return
+                      setIsSavingPortalGate(true)
+                      try {
+                        const res = await api.post(`/students/${portalGateTarget.id}/portal-gate-override`, {
+                          unlocked: true,
+                          reason: portalGateReason,
+                          unlocked_until: portalGateUntil || null,
+                          unlocked_menus: portalGateMode === 'custom' ? portalGateMenus : null,
+                        })
+                        pushToast(
+                          'Berhasil',
+                          res?.data?.message || 'Pengaturan menu portal siswa berhasil diperbarui.',
+                          'success'
+                        )
+                        setPortalGateTarget(null)
+                        if (typeof refetch === 'function') refetch()
+                      } catch (err) {
+                        pushToast(
+                          'Gagal',
+                          err?.response?.data?.message || 'Gagal memperbarui pengaturan menu portal siswa.',
+                          'error'
+                        )
+                      } finally {
+                        setIsSavingPortalGate(false)
+                      }
+                    }}
+                    className="h-9.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 border-2 border-emerald-600 text-white text-xs font-black inline-flex items-center gap-1.5 transition-all active:scale-95 disabled:opacity-50 cursor-pointer shadow-md shadow-emerald-600/20"
+                  >
+                    <Unlock className="size-4" strokeWidth={2} />
+                    <span>Simpan Pilihan Menu</span>
+                  </button>
                 )}
-              >
-                {isSavingPortalGate ? (
-                  <span className="size-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                ) : portalGateTarget?.raw?.portal_gate_unlocked ? (
-                  <Lock className="size-4" strokeWidth={2} />
-                ) : (
-                  <Unlock className="size-4" strokeWidth={2} />
-                )}
-                <span>
-                  {portalGateTarget?.raw?.portal_gate_unlocked ? 'Kunci Kembali Portal' : 'Buka Kunci Portal'}
-                </span>
-              </button>
+                <button
+                  type="button"
+                  disabled={isSavingPortalGate}
+                  onClick={async () => {
+                    if (!portalGateTarget?.id) return
+                    const willUnlock = !portalGateTarget?.raw?.portal_gate_unlocked
+                    setIsSavingPortalGate(true)
+                    try {
+                      const res = await api.post(`/students/${portalGateTarget.id}/portal-gate-override`, {
+                        unlocked: willUnlock,
+                        reason: willUnlock ? portalGateReason : null,
+                        unlocked_until: willUnlock && portalGateUntil ? portalGateUntil : null,
+                        unlocked_menus: willUnlock && portalGateMode === 'custom' ? portalGateMenus : null,
+                      })
+                      pushToast(
+                        'Berhasil',
+                        res?.data?.message ||
+                          (willUnlock
+                            ? 'Akses portal siswa dibuka tanpa melunasi tagihan.'
+                            : 'Kunci portal siswa dikembalikan ke status SIPDEI.'),
+                        'success'
+                      )
+                      setPortalGateTarget(null)
+                      if (typeof refetch === 'function') refetch()
+                    } catch (err) {
+                      pushToast(
+                        'Gagal',
+                        err?.response?.data?.message || 'Gagal memperbarui status kunci portal siswa.',
+                        'error'
+                      )
+                    } finally {
+                      setIsSavingPortalGate(false)
+                    }
+                  }}
+                  className={cn(
+                    'h-9.5 px-5 rounded-xl text-white text-xs font-black inline-flex items-center gap-2 transition-all active:scale-95 disabled:opacity-50 cursor-pointer border-2 shadow-md',
+                    portalGateTarget?.raw?.portal_gate_unlocked
+                      ? 'bg-rose-600 hover:bg-rose-700 border-rose-600 shadow-rose-600/20'
+                      : 'bg-emerald-600 hover:bg-emerald-700 border-emerald-600 shadow-emerald-600/20'
+                  )}
+                >
+                  {isSavingPortalGate ? (
+                    <span className="size-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                  ) : portalGateTarget?.raw?.portal_gate_unlocked ? (
+                    <Lock className="size-4" strokeWidth={2} />
+                  ) : (
+                    <Unlock className="size-4" strokeWidth={2} />
+                  )}
+                  <span>
+                    {portalGateTarget?.raw?.portal_gate_unlocked ? 'Kunci Kembali Portal' : 'Buka Kunci Portal'}
+                  </span>
+                </button>
+              </div>
             </div>
           }
         >
@@ -3725,43 +3811,129 @@ export default function StudentsPage() {
                 <p className="font-bold">Buka Kunci Saja (Bukan Pelunasan)</p>
                 <p className="mt-0.5 text-[11.5px] leading-relaxed">
                   {portalGateTarget?.raw?.portal_gate_unlocked
-                    ? 'Menutup kembali override akan mengembalikan akses portal siswa mengikuti status tagihan & NIS di SIPDEI secara otomatis.'
-                    : 'Tindakan ini hanya membuka akses menu akademik siswa di aplikasi & portal orang tua. Status tagihan SPP di SIPDEI tetap tercatat belum lunas.'}
+                    ? 'Anda dapat mengubah menu yang dibuka di bawah ini, atau menekan Kunci Kembali Portal untuk mengembalikan akses mengikuti status SIPDEI.'
+                    : 'Tindakan ini hanya membuka akses menu siswa sesuai pilihan di bawah. Status tagihan SPP di SIPDEI tetap tercatat belum lunas.'}
                 </p>
               </div>
             </div>
 
-            {!portalGateTarget?.raw?.portal_gate_unlocked && (
-              <>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
-                    Berlaku Sampai Tanggal (Opsional)
-                  </label>
-                  <input
-                    type="date"
-                    value={portalGateUntil}
-                    onChange={(e) => setPortalGateUntil(e.target.value)}
-                    className="w-full h-10 px-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
-                  />
-                  <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                    Kosongkan jika ingin terbuka hingga dikunci kembali secara manual.
-                  </p>
-                </div>
+            <div className="space-y-2.5">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+                Mode Akses Menu Siswa
+              </label>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setPortalGateMode('all')}
+                  className={cn(
+                    'rounded-xl border-2 p-3 text-left transition-all cursor-pointer',
+                    portalGateMode === 'all'
+                      ? 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200'
+                      : 'border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300'
+                  )}
+                >
+                  <p className="text-xs font-black">Buka Semua Menu</p>
+                  <p className="mt-0.5 text-[11px] opacity-80">Seluruh menu portal siswa dibuka sementara.</p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPortalGateMode('custom')}
+                  className={cn(
+                    'rounded-xl border-2 p-3 text-left transition-all cursor-pointer',
+                    portalGateMode === 'custom'
+                      ? 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200'
+                      : 'border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300'
+                  )}
+                >
+                  <p className="text-xs font-black">Pilih Menu yang Dibuka</p>
+                  <p className="mt-0.5 text-[11px] opacity-80">Centang menu yang dibuka; sisanya tetap dikunci.</p>
+                </button>
+              </div>
+            </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
-                    Alasan / Keterangan
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={portalGateReason}
-                    onChange={(e) => setPortalGateReason(e.target.value)}
-                    placeholder="Contoh: Dispensasi penundaan pembayaran SPP s/d akhir bulan..."
-                    className="w-full p-3.5 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none leading-relaxed transition-all"
-                  />
+            {portalGateMode === 'custom' && (
+              <div className="space-y-2 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-emerald-50/30 dark:bg-emerald-950/20 p-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                    Pilih Menu yang Dibuka ({portalGateMenus.length}/{STUDENT_PORTAL_MENU_OPTIONS.length})
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setPortalGateMenus(STUDENT_PORTAL_MENU_OPTIONS.map((m) => m.key))}
+                      className="text-[11px] font-bold text-emerald-700 hover:underline cursor-pointer"
+                    >
+                      Pilih Semua
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPortalGateMenus(DEFAULT_UNLOCKED_MENUS_UNPAID)}
+                      className="text-[11px] font-bold text-slate-600 hover:underline cursor-pointer"
+                    >
+                      Default
+                    </button>
+                  </div>
                 </div>
-              </>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-48 overflow-y-auto pr-1">
+                  {STUDENT_PORTAL_MENU_OPTIONS.map((opt) => {
+                    const checked = portalGateMenus.includes(opt.key)
+                    return (
+                      <label
+                        key={opt.key}
+                        className={cn(
+                          'flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold cursor-pointer transition',
+                          checked
+                            ? 'border-emerald-400 bg-emerald-50 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-200'
+                            : 'border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400'
+                        )}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={(e) => {
+                            setPortalGateMenus((prev) =>
+                              e.target.checked
+                                ? Array.from(new Set([...prev, opt.key]))
+                                : prev.filter((k) => k !== opt.key)
+                            )
+                          }}
+                          className="h-3.5 w-3.5 rounded border-emerald-300 text-emerald-600 focus:ring-emerald-500"
+                        />
+                        <span className="truncate">{opt.label}</span>
+                      </label>
+                    )
+                  })}
+                </div>
+              </div>
             )}
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                Berlaku Sampai Tanggal (Opsional)
+              </label>
+              <input
+                type="date"
+                value={portalGateUntil}
+                onChange={(e) => setPortalGateUntil(e.target.value)}
+                className="w-full h-10 px-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
+              />
+              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                Kosongkan jika ingin terbuka hingga dikunci kembali secara manual.
+              </p>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                Alasan / Keterangan
+              </label>
+              <textarea
+                rows={2}
+                value={portalGateReason}
+                onChange={(e) => setPortalGateReason(e.target.value)}
+                placeholder="Contoh: Dispensasi penundaan pembayaran SPP s/d akhir bulan..."
+                className="w-full p-3.5 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none leading-relaxed transition-all"
+              />
+            </div>
           </div>
         </AppModal>
  </MasterDataPage>

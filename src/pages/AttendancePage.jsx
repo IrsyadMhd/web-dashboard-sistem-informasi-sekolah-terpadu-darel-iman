@@ -226,7 +226,11 @@ export default function AttendancePage() {
  {
  accessorKey: 'attendance_method',
  header: 'Metode',
- cell: (info) => <Badge variant="outline">{info.getValue() || 'MANUAL'}</Badge>,
+ cell: (info) => {
+ const m = String(info.getValue() || 'MANUAL').toUpperCase()
+ const c = m.includes('QR') ? 'cyan' : m.includes('RFID') || m.includes('NFC') ? 'blue' : 'warning'
+ return <Badge color={c} size="sm">{m}</Badge>
+ },
  },
  {
  accessorKey: 'status',

@@ -266,7 +266,7 @@ function initialFormState() {
     latitude: '', longitude: '', radius_meter: 100,
     address: '', city: 'Padang', province: 'Sumatera Barat', district: '', subdistrict: '', postal_code: '',
     principal_name: '', principal_nip: '', established_year: new Date().getFullYear(),
-    accreditation: 'A', sk_pendirian: '', tgl_sk: '', logo_url: '', is_active: true, description: '',
+    accreditation: 'A', sk_pendirian: '', tgl_sk: '', logo_url: '', is_active: true, cbt_enabled: false, description: '',
   }
 }
 
@@ -302,6 +302,7 @@ function parseFromApi(item) {
     tgl_sk: meta.tgl_sk || '',
     logo_url: meta.logo_url || '',
     is_active: item?.is_active ?? true,
+    cbt_enabled: item?.cbt_enabled ?? meta.cbt_enabled ?? (String(item?.level || item?.code || item?.name || '').toUpperCase().includes('SMA')),
     description: item?.description || '',
     total_siswa: item?.total_siswa ?? 0,
     total_siswa_laki: item?.total_siswa_laki ?? 0,
@@ -327,8 +328,10 @@ function makePayload(form) {
     longitude: lng,
     radius_meter: rad,
     description: form.description, is_active: form.is_active,
+    cbt_enabled: Boolean(form.cbt_enabled),
     metadata: {
       program_type: form.program_type || 'fullday',
+      cbt_enabled: Boolean(form.cbt_enabled),
       jam_masuk: form.jam_masuk || '',
       jam_pulang: form.jam_pulang || '',
       jam_kegiatan: form.jam_kegiatan || '',
@@ -1288,7 +1291,7 @@ export default function EducationUnitsPage() {
   const columns = [
     {
       key: 'name',
-      label: 'Unit Pendidikan',
+      label: 'Unit Pendidikan', sortable: true,
       render: (row) => {
         const style = getUnitStyle(row.unit_type)
         return (
@@ -1360,7 +1363,7 @@ export default function EducationUnitsPage() {
     },
     {
       key: 'unit_type',
-      label: 'Jenis & Program',
+      label: 'Jenis & Program', sortable: true,
       className: 'hidden md:table-cell',
       render: (row) => (
         <EducationUnitWithProgramCell
@@ -1372,7 +1375,7 @@ export default function EducationUnitsPage() {
     },
     {
       key: 'statistik',
-      label: 'Statistik Civitas',
+      label: 'Statistik Civitas', sortable: true,
       className: 'text-center',
       render: (row) => (
         <div className="flex items-center justify-center gap-3 text-xs font-bold text-slate-700 dark:text-slate-200">
@@ -1390,7 +1393,7 @@ export default function EducationUnitsPage() {
     },
     {
       key: 'is_active',
-      label: 'Status',
+      label: 'Status', sortable: true,
       className: 'text-center',
       render: (row) => <HeroStatusBadge active={row.is_active} inactiveLabel="Nonaktif" />,
     },
@@ -2735,6 +2738,26 @@ export default function EducationUnitsPage() {
                               </p>
                             </div>
                           </div>
+                        </div>
+
+                        {/* Jam Masuk, Jam Pulang, Jam Kegiatan */}
+                        <div className="pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60">
+                          <label className="flex items-start gap-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 p-3 cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={Boolean(formData.cbt_enabled)}
+                              onChange={(e) => setFormData((p) => ({ ...p, cbt_enabled: e.target.checked }))}
+                              className="mt-0.5 h-4 w-4 rounded border-emerald-300 text-emerald-600 focus:ring-emerald-500"
+                            />
+                            <div className="min-w-0">
+                              <span className="block text-xs font-black text-slate-900 dark:text-white">
+                                Tampilkan Menu Ujian CBT (Portal Siswa &amp; Orang Tua)
+                              </span>
+                              <span className="block text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                                Aktifkan agar menu Ujian CBT tampil pada unit ini di Web Dashboard &amp; Mobile App (dapat diubah sewaktu-waktu).
+                              </span>
+                            </div>
+                          </label>
                         </div>
 
                         {/* Jam Masuk, Jam Pulang, Jam Kegiatan */}
@@ -4184,5 +4207,4 @@ export default function EducationUnitsPage() {
 
     </PageContainer>
   )
-  be
 }

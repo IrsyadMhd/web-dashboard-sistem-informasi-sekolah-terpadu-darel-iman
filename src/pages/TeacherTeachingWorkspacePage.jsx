@@ -8,7 +8,8 @@ import PageContainer from '../components/app/PageContainer'
 import AppBreadcrumb from '../components/app/AppBreadcrumb'
 import ActionDropdown from '../components/app/ActionDropdown'
 import {
-  AppModal
+  AppModal,
+  AppDataTable,
 } from '../components/app'
 import {
   AlertCircle,
@@ -61,6 +62,7 @@ import {
   Printer,
   QrCode,
   Radio,
+  RefreshCcw,
   RefreshCw,
   Save,
   Scan,
@@ -1003,6 +1005,7 @@ export default function TeacherTeachingWorkspacePage() {
   const debouncedTahfizhSearch = useDebounce(tahfizhSearch, 350)
   const [tahfizhFilterClass, setTahfizhFilterClass] = useState('all')
   const [tahfizhSortOrder, setTahfizhSortOrder] = useState('highest')
+  const [tahfizhTableSort, setTahfizhTableSort] = useState({ key: null, dir: 'desc' })
   const TAHFIZH_PER_PAGE = 10
   const [tahfizhPerPage, setTahfizhPerPage] = useState(10)
   const [tahfizhPage, setTahfizhPage] = useState(1)
@@ -1012,6 +1015,7 @@ export default function TeacherTeachingWorkspacePage() {
   const [academicYears, setAcademicYears] = useState([])
   const [schedules, setSchedules] = useState([])
   const [allTeacherSchedules, setAllTeacherSchedules] = useState([])
+  const [teacherSubjects, setTeacherSubjects] = useState([])
   const [students, setStudents] = useState([])
   const [materials, setMaterials] = useState([])
   const [assignments, setAssignments] = useState([])
@@ -1277,6 +1281,12 @@ export default function TeacherTeachingWorkspacePage() {
 
   const [penilaianPage, setPenilaianPage] = useState(1)
   const penilaianPerPage = 10
+  const [catatanPage, setCatatanPage] = useState(1)
+  const catatanPerPage = 10
+  const [unlockedGradeRows, setUnlockedGradeRows] = useState({})
+  const [gradeDetailStudent, setGradeDetailStudent] = useState(null)
+  const [gradeDetailTasks, setGradeDetailTasks] = useState([])
+  const [gradeDetailQuizzes, setGradeDetailQuizzes] = useState([])
 
   // Pending permissions from parents (for attendance approval)
   const [pendingPermissions, setPendingPermissions] = useState({}) // { [student_id]: permission_object }
@@ -1420,7 +1430,10 @@ export default function TeacherTeachingWorkspacePage() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [showCommandPalette, showAttendanceMethodModal, showPresensiModal, showFaceModal, showModal, showDetailModal, showTahfizhDetail, showExportModal, showAktivitasModal])
 
+  const [initialReady, setInitialReady] = useState(false)
+
   useEffect(() => {
+    if (!initialReady) return
     if (activeTab === 'jadwal') {
       fetchSchedules()
       fetchStudentsForClass()
@@ -1463,7 +1476,7 @@ export default function TeacherTeachingWorkspacePage() {
     if (activeTab === 'log-absensi') {
       fetchTeacherAttendanceLogs(teacherLogMonth)
     }
-  }, [activeTab, selectedClass])
+  }, [activeTab, selectedClass, initialReady])
 
   useEffect(() => {
     if (activeTab !== 'materi') return
@@ -1537,8 +1550,16 @@ export default function TeacherTeachingWorkspacePage() {
   const fetchInitialData = async () => {
     setLoading(true)
     try {
-      const resDash = await api.get('/teacher/dashboard').catch(() => null)
-      const resCal = await api.get('/teacher/academic-calendar').catch(() => null)
+      const needsScheduleUpfront = activeTab === 'jadwal' || activeTab === 'presensi'
+      const [resDash, resCal, resClasses, resAllSch, resAllUnitClasses, resTeacherSubjects] = await Promise.all([
+        api.get('/teacher/dashboard').catch(() => null),
+        needsScheduleUpfront ? api.get('/teacher/academic-calendar').catch(() => null) : Promise.resolve(null),
+        api.get('/teacher/classes', { params: { per_page: 500 } }).catch(() => null),
+        api.get('/teacher/schedules').catch(() => null),
+        isManagerial ? api.get('/kelas', { params: { per_page: 150 } }).catch(() => null) : Promise.resolve(null),
+        api.get('/teacher/subjects').catch(() => null),
+      ])
+
       if (resCal?.data?.data) {
         setAcademicCalendarEvents(resCal.data.data)
       } else if (resDash?.data?.data?.announcements) {
@@ -1560,37 +1581,20 @@ export default function TeacherTeachingWorkspacePage() {
       }
       if (resDash?.data?.data?.teacher_attendance_logs && Array.isArray(resDash.data.data.teacher_attendance_logs)) {
         setTeacherLogAbsensi(resDash.data.data.teacher_attendance_logs)
-      } else {
-        const resProf = await api.get('/teacher/profile').catch(() => null)
-        if (resProf?.data?.data?.user) {
-          const teacherObj = resProf.data.data.teacher
-          const unitObj = teacherObj?.education_unit || teacherObj?.educationUnit || resProf.data.data.unit
-          setTeacherProfile({
-            id: teacherObj?.id,
-            name: resProf.data.data.user?.name || resProf.data.data.user?.email || 'Guru',
-            nip_niy: teacherObj?.employee_number || resProf.data.data.user?.nip_niy || resProf.data.data.user?.email || '-',
-            education_unit: unitObj?.name || (typeof teacherObj?.education_unit === 'string' ? teacherObj.education_unit : '-'),
-            education_unit_data: unitObj || null,
-          })
-        }
       }
-
-      const [resClasses, resAllSch] = await Promise.all([
-        api.get('/teacher/classes').catch(() => null),
-        api.get('/teacher/schedules').catch(() => null),
-      ])
 
       const schList = resAllSch?.data?.data || []
       if (schList.length > 0) {
         setAllTeacherSchedules(schList)
         setSchedules(schList)
       }
+      const subjList = resTeacherSubjects?.data?.data || resTeacherSubjects?.data || []
+      if (Array.isArray(subjList) && subjList.length > 0) {
+        setTeacherSubjects(subjList)
+      }
 
       let clsList = resClasses?.data?.data || []
       if (isManagerial) {
-        // Hak akses manajerial (Super Admin / Waka Kurikulum / Kepala Sekolah / Divisi Pendidikan)
-        // Tetap dapat memilih seluruh rombel di unitnya saat meninjau ruang kerja guru
-        const resAllUnitClasses = await api.get('/kelas', { params: { per_page: 150 } }).catch(() => null)
         const allCls = resAllUnitClasses?.data?.data || []
         if (allCls.length > 0) {
           const classMap = new Map()
@@ -1658,16 +1662,11 @@ export default function TeacherTeachingWorkspacePage() {
         }
       }
 
-      // Eagerly fetch core operational dataset so Master KPI cards show real database counts immediately
-      await Promise.allSettled([
-        fetchStudentsForClass(initialClassId || null),
-        fetchMaterials(),
-        fetchAssignments(),
-        canAccessTahfizh ? fetchTahfizh() : Promise.resolve(),
-        fetchStudentNotes(),
-      ])
+      // Tandai inisialisasi awal selesai agar useEffect tab aktif memuat data tabnya tepat 1x (tanpa duplikasi gelombang 'all' vs rombel)
+      setInitialReady(true)
     } catch (e) {
       console.error(e)
+      setInitialReady(true)
     } finally {
       setLoading(false)
     }
@@ -1678,7 +1677,7 @@ export default function TeacherTeachingWorkspacePage() {
     try {
       const classIdToUse = overrideClassId !== null ? overrideClassId : selectedClass
       const params = {
-        per_page: (isPengurusYayasan || isKepalaSekolahOrDivisiPendidikan) ? 500 : 100,
+        per_page: 100,
       }
       if (classIdToUse && classIdToUse !== 'all') {
         params.class_id = classIdToUse
@@ -1780,6 +1779,8 @@ export default function TeacherTeachingWorkspacePage() {
               nilai_uas: item.nilai_uas ?? item.score_final ?? '',
               nilai_akhir: item.nilai_akhir ?? item.final_score ?? '',
               catatan: item.notes ?? item.catatan ?? item.metadata?.notes ?? '',
+              task_details: Array.isArray(item.metadata?.task_details) ? item.metadata.task_details : [],
+              quiz_details: Array.isArray(item.metadata?.quiz_details) ? item.metadata.quiz_details : [],
             }
           }
         })
@@ -1925,6 +1926,7 @@ export default function TeacherTeachingWorkspacePage() {
   }
 
   const fetchEducationUnits = async () => {
+    if (educationUnits.length > 0) return
     try {
       const res = await api.get('/education-units').catch(() => null)
       if (res?.data?.data) {
@@ -1940,7 +1942,7 @@ export default function TeacherTeachingWorkspacePage() {
     setLoading(true)
     try {
       const params = {
-        per_page: (isPengurusYayasan || isKepalaSekolahOrDivisiPendidikan) ? 500 : 200,
+        per_page: 150,
       }
       if (selectedClass && selectedClass !== 'all') {
         params.class_id = selectedClass
@@ -2319,8 +2321,32 @@ export default function TeacherTeachingWorkspacePage() {
   }
 
   const getCurrentSubjectId = () => {
+    if (materialMapelFilter && materialMapelFilter !== 'all') {
+      return materialMapelFilter
+    }
     const schedule = getCurrentSchedule()
-    return schedule?.subject_id || schedule?.subject?.id || ''
+    if (schedule?.subject_id || schedule?.subject?.id) {
+      return schedule.subject_id || schedule.subject?.id
+    }
+    if (Array.isArray(uniqueMapelOptions) && uniqueMapelOptions.length > 0) {
+      return uniqueMapelOptions[0].id || ''
+    }
+    return ''
+  }
+
+  const formatRombelLabel = (cls) => {
+    if (!cls) return 'Rombel Terpilih'
+    const rawName = String(cls.nama_kelas || cls.name || '').trim()
+    const tingkat = String(cls.tingkat || '').trim()
+    if (!rawName) return cls.kode_kelas || `Kelas ${cls.id}`
+    const isShortNumericOrCode = rawName.length <= 2 || /^\d+$/.test(rawName)
+    if (tingkat && tingkat.toLowerCase() !== rawName.toLowerCase() && !rawName.toLowerCase().includes(tingkat.toLowerCase())) {
+      return `Kelas ${tingkat} - ${rawName}`
+    }
+    if (isShortNumericOrCode && !/^kelas\b/i.test(rawName) && !/^rombel\b/i.test(rawName)) {
+      return `Kelas ${rawName}`
+    }
+    return rawName
   }
 
   const selectedClassName = useMemo(() => {
@@ -3782,16 +3808,24 @@ export default function TeacherTeachingWorkspacePage() {
 
       const studentTugasMap = {}
       const studentKuisMap = {}
+      const studentTugasDetailMap = {}
+      const studentKuisDetailMap = {}
       list.forEach((sub) => {
         const sid = sub.siswa_id || sub.student_id || sub.student?.id || sub.siswa?.id
         if (sid && sub.nilai_guru !== null && sub.nilai_guru !== undefined && sub.nilai_guru !== '') {
           const isQuiz = sub.penugasan?.jenis_tugas === 'quiz' || sub.jenis_tugas === 'quiz' || sub.penugasan?.jenis_soal === 'quiz'
+          const itemTitle = sub.penugasan?.judul || sub.judul_tugas || (isQuiz ? 'Kuis LMS' : 'Tugas LMS')
+          const scoreNum = Number(sub.nilai_guru)
           if (isQuiz) {
             if (!studentKuisMap[sid]) studentKuisMap[sid] = []
-            studentKuisMap[sid].push(Number(sub.nilai_guru))
+            if (!studentKuisDetailMap[sid]) studentKuisDetailMap[sid] = []
+            studentKuisMap[sid].push(scoreNum)
+            studentKuisDetailMap[sid].push({ label: itemTitle, score: scoreNum })
           } else {
             if (!studentTugasMap[sid]) studentTugasMap[sid] = []
-            studentTugasMap[sid].push(Number(sub.nilai_guru))
+            if (!studentTugasDetailMap[sid]) studentTugasDetailMap[sid] = []
+            studentTugasMap[sid].push(scoreNum)
+            studentTugasDetailMap[sid].push({ label: itemTitle, score: scoreNum })
           }
         }
       })
@@ -3816,6 +3850,8 @@ export default function TeacherTeachingWorkspacePage() {
             nilai_tugas: finalTugas,
             nilai_kuis: finalKuis,
             nilai_akhir: newAkhir,
+            task_details: studentTugasDetailMap[st.id] || curr.task_details || [],
+            quiz_details: studentKuisDetailMap[st.id] || curr.quiz_details || [],
           }
           countUpdated++
         }
@@ -3850,6 +3886,14 @@ export default function TeacherTeachingWorkspacePage() {
         subject_id: subjectId,
         grades: students.map((st) => {
           const g = gradesData[st.id] || {}
+          const taskDetails = Array.isArray(g.task_details)
+            ? g.task_details.filter((item) => item && item.score !== '' && item.score !== null && item.score !== undefined && !isNaN(Number(item.score)))
+              .map((item, idx) => ({ label: (item.label || `Tugas ${idx + 1}`).trim(), score: Number(item.score) }))
+            : []
+          const quizDetails = Array.isArray(g.quiz_details)
+            ? g.quiz_details.filter((item) => item && item.score !== '' && item.score !== null && item.score !== undefined && !isNaN(Number(item.score)))
+              .map((item, idx) => ({ label: (item.label || `Kuis ${idx + 1}`).trim(), score: Number(item.score) }))
+            : []
           return {
             student_id: st.id,
             nilai_tugas: g.nilai_tugas !== '' && g.nilai_tugas !== undefined && g.nilai_tugas !== null ? Number(g.nilai_tugas) : null,
@@ -3860,16 +3904,136 @@ export default function TeacherTeachingWorkspacePage() {
             nilai_akhir: g.nilai_akhir !== '' && g.nilai_akhir !== undefined && g.nilai_akhir !== null ? Number(g.nilai_akhir) : null,
             catatan: g.catatan || g.notes || '',
             notes: g.catatan || g.notes || '',
+            metadata: {
+              task_details: taskDetails,
+              quiz_details: quizDetails,
+            },
           }
         }),
       }
       const response = await api.post('/teacher/grades', payload)
+      setUnlockedGradeRows({})
       addToast('success', 'Nilai Disimpan', response?.data?.message || 'Seluruh daftar nilai berhasil disimpan ke rapor!')
       await fetchGrades()
     } catch (err) {
       const message = err?.response?.data?.message || 'Gagal menyimpan daftar nilai.'
       addToast('error', 'Gagal Simpan', message)
     }
+  }
+
+  const toggleGradeRowEdit = (studentId) => {
+    setUnlockedGradeRows((prev) => ({
+      ...prev,
+      [studentId]: !prev[studentId],
+    }))
+  }
+
+  const openGradeDetailModal = (student) => {
+    const g = gradesData[student.id] || {}
+    const existingTasks = Array.isArray(g.task_details) && g.task_details.length > 0
+      ? g.task_details.map((item, idx) => ({ label: item.label || `Tugas ${idx + 1}`, score: item.score ?? '' }))
+      : []
+    const existingQuizzes = Array.isArray(g.quiz_details) && g.quiz_details.length > 0
+      ? g.quiz_details.map((item, idx) => ({ label: item.label || `Kuis ${idx + 1}`, score: item.score ?? '' }))
+      : []
+
+    setGradeDetailTasks(existingTasks)
+    setGradeDetailQuizzes(existingQuizzes)
+    setGradeDetailStudent(student)
+  }
+
+  const computeDetailAvg = (items) => {
+    const valid = items
+      .map((item) => Number(item.score))
+      .filter((num, idx) => items[idx].score !== '' && items[idx].score !== null && items[idx].score !== undefined && !isNaN(num))
+    if (valid.length === 0) return ''
+    return Math.round(valid.reduce((sum, n) => sum + n, 0) / valid.length)
+  }
+
+  const applyGradeDetails = () => {
+    if (!gradeDetailStudent) return
+    const stId = gradeDetailStudent.id
+    const curr = gradesData[stId] || { nilai_tugas: '', nilai_kuis: '', nilai_uts: '', nilai_uas: '', nilai_akhir: '', catatan: '' }
+
+    const cleanedTasks = gradeDetailTasks
+      .filter((item) => item.score !== '' && item.score !== null && item.score !== undefined && !isNaN(Number(item.score)))
+      .map((item, idx) => ({ label: (item.label || `Tugas ${idx + 1}`).trim(), score: Math.max(0, Math.min(100, Number(item.score))) }))
+    const cleanedQuizzes = gradeDetailQuizzes
+      .filter((item) => item.score !== '' && item.score !== null && item.score !== undefined && !isNaN(Number(item.score)))
+      .map((item, idx) => ({ label: (item.label || `Kuis ${idx + 1}`).trim(), score: Math.max(0, Math.min(100, Number(item.score))) }))
+
+    const avgTugas = cleanedTasks.length > 0 ? Math.round(cleanedTasks.reduce((s, x) => s + x.score, 0) / cleanedTasks.length) : curr.nilai_tugas
+    const avgKuis = cleanedQuizzes.length > 0 ? Math.round(cleanedQuizzes.reduce((s, x) => s + x.score, 0) / cleanedQuizzes.length) : curr.nilai_kuis
+    const newAkhir = calcAkhir(avgTugas, avgKuis, curr.nilai_uts, curr.nilai_uas)
+
+    setGradesData((prev) => ({
+      ...prev,
+      [stId]: {
+        ...curr,
+        nilai_tugas: avgTugas,
+        nilai_kuis: avgKuis,
+        nilai_akhir: newAkhir,
+        task_details: cleanedTasks,
+        quiz_details: cleanedQuizzes,
+      },
+    }))
+
+    setGradeDetailStudent(null)
+    addToast('success', 'Rincian Diterapkan', 'Rata-rata Tugas & Kuis berhasil diperbarui. Jangan lupa klik "Simpan Nilai".')
+  }
+
+  const handlePrintSingleStudentGrade = (student) => {
+    const g = gradesData[student.id] || {}
+    const hasScore = (val) => val !== '' && val !== undefined && val !== null
+    const tugas = hasScore(g.nilai_tugas) ? g.nilai_tugas : '-'
+    const kuis = hasScore(g.nilai_kuis) ? g.nilai_kuis : '-'
+    const uts = hasScore(g.nilai_uts) ? g.nilai_uts : '-'
+    const uas = hasScore(g.nilai_uas) ? g.nilai_uas : '-'
+    const computedAkhir = calcAkhir(g.nilai_tugas, g.nilai_kuis, g.nilai_uts, g.nilai_uas)
+    const akhir = hasScore(g.nilai_akhir) ? g.nilai_akhir : (computedAkhir !== '' ? computedAkhir : '-')
+    const catatan = g.catatan || g.notes || '-'
+    const studentName = student.nama_lengkap || student.full_name || student.name || '-'
+    const currentSubId = getCurrentSubjectId()
+    const foundSubject = (uniqueMapelOptions || []).find((opt) => String(opt.id) === String(currentSubId))
+      || (Array.isArray(teacherProfile?.subjects) ? teacherProfile.subjects.find((sub) => String(sub.id) === String(currentSubId)) : null)
+    const subjectLabel = foundSubject?.name || foundSubject?.nama_mapel || foundSubject?.label || 'Mata Pelajaran'
+
+    const taskDetailRows = Array.isArray(g.task_details) && g.task_details.length > 0
+      ? g.task_details.map((t, i) => [
+        `• Rincian ${t.label || `Tugas ${i + 1}`}`,
+        t.score ?? '-',
+        'Item Tugas Manual / LMS',
+      ])
+      : []
+
+    const quizDetailRows = Array.isArray(g.quiz_details) && g.quiz_details.length > 0
+      ? g.quiz_details.map((q, i) => [
+        `• Rincian ${q.label || `Kuis ${i + 1}`}`,
+        q.score ?? '-',
+        'Item Kuis Manual / LMS',
+      ])
+      : []
+
+    const rows = [
+      ['Identitas Siswa', `${studentName} (NIS: ${student.nis || '-'})`, `${selectedClassName} • ${subjectLabel}`],
+      ['Tugas (Bobot 20%)', tugas, taskDetailRows.length > 0 ? `Rata-rata dari ${taskDetailRows.length} tugas` : 'Nilai Rekap Tugas'],
+      ...taskDetailRows,
+      ['Kuis (Bobot 20%)', kuis, quizDetailRows.length > 0 ? `Rata-rata dari ${quizDetailRows.length} kuis` : 'Nilai Rekap Kuis'],
+      ...quizDetailRows,
+      ['UTS (Bobot 30%)', uts, 'Ujian Tengah Semester'],
+      ['UAS (Bobot 30%)', uas, 'Ujian Akhir Semester'],
+      ['Nilai Akhir Rapor', akhir, `Catatan Guru: ${catatan}`],
+    ]
+
+    printCleanTable({
+      title: `Slip Nilai Siswa — ${studentName}`,
+      subtitle: `NIS: ${student.nis || '-'} | Rombel: ${selectedClassName} | Mapel: ${subjectLabel}`,
+      headers: ['Komponen Penilaian', 'Nilai / Data', 'Keterangan / Rincian'],
+      rows,
+      user,
+      unit: teacherProfile?.unit || user?.employee?.unit || user?.unit,
+    })
+    addToast('info', 'Dokumen Siap Dicetak', `Pratinjau cetak nilai untuk ${studentName} berhasil dibuka.`)
   }
 
   const handleSaveMateri = async (customFormData = null) => {
@@ -5210,26 +5374,51 @@ export default function TeacherTeachingWorkspacePage() {
   const uniqueMapelOptions = useMemo(() => {
     const seen = new Map()
     const pool = (allTeacherSchedules && allTeacherSchedules.length > 0) ? allTeacherSchedules : schedules
+    const addFromSchedule = (s) => {
+      const id = s.subject_id || s.subject?.id || s.mata_pelajaran_id || s.mata_pelajaran?.id
+      const name = s.subject?.nama_mapel || s.subject?.name || s.mata_pelajaran?.nama_mapel || s.mata_pelajaran?.name || s.subject_name || s.nama_mapel || getScheduleSubject(s)
+      if (id && name && !seen.has(String(id))) {
+        seen.set(String(id), name)
+      }
+    }
+
     pool.forEach((s) => {
       const sClassId = s.class_id || s.kelas_id || s.kelas?.id || s.class?.id
       if (!selectedClass || selectedClass === 'all' || String(sClassId) === String(selectedClass)) {
-        const id = s.subject_id || s.subject?.id
-        const name = s.subject?.nama_mapel || s.subject?.name
-        if (id && name && !seen.has(String(id))) {
-          seen.set(String(id), name)
-        }
+        addFromSchedule(s)
       }
     })
-    // Fallback/tambahan dari materials yang ter-load
-    materials.forEach((m) => {
-      const id = m.subject?.id || m.mata_pelajaran_id
-      const name = m.subject?.name || m.subject?.nama_mapel
+
+    // Fallback ke semua jadwal guru jika kelas terpilih belum memiliki jadwal spesifik
+    if (seen.size === 0 && pool.length > 0) {
+      pool.forEach(addFromSchedule)
+    }
+
+    // Fallback/tambahan dari /teacher/subjects, materials, dan assignments
+    teacherSubjects.forEach((subj) => {
+      const id = subj.id || subj.subject_id
+      const name = subj.nama_mapel || subj.name
       if (id && name && !seen.has(String(id))) {
         seen.set(String(id), name)
       }
     })
+    materials.forEach((m) => {
+      const id = m.subject?.id || m.subject_id || m.mata_pelajaran_id
+      const name = m.subject?.name || m.subject?.nama_mapel || m.mata_pelajaran
+      if (id && name && !seen.has(String(id))) {
+        seen.set(String(id), name)
+      }
+    })
+    assignments.forEach((a) => {
+      const id = a.subject?.id || a.subject_id || a.mata_pelajaran_id
+      const name = a.subject?.name || a.subject?.nama_mapel || a.mata_pelajaran
+      if (id && name && !seen.has(String(id))) {
+        seen.set(String(id), name)
+      }
+    })
+
     return Array.from(seen.entries()).map(([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name))
-  }, [allTeacherSchedules, schedules, selectedClass, materials])
+  }, [allTeacherSchedules, schedules, teacherSubjects, selectedClass, materials, assignments])
 
   // Daftar rombel unik yang disaring sesuai Mapel yang dipilih (jika memilih mapel tertentu)
   const filteredClassesOptions = useMemo(() => {
@@ -5606,13 +5795,31 @@ export default function TeacherTeachingWorkspacePage() {
     })
   }, [students, classes, tahfizhModalClass, studentModalSearch, teacherProfile, user, isAdminOrSuperAdmin, isPengurusYayasan])
 
+  const [loadingStudentTahfizhLog, setLoadingStudentTahfizhLog] = useState(false)
   const selectedTahfizhSurah = quranSurahs.find((surah) => Number(surah.nomor) === Number(tahfizhForm.surah_number))
   const selectedTahfizhStudent = students.find((student) => String(student.id) === String(tahfizhForm.student_id)) || null
   const isStudentSelected = Boolean(tahfizhForm.student_id)
+  const isTahfizhModalBootstrapping = loading || loadingSurahs || !initialReady
+  const isTahfizhFormFieldsLocked = isTahfizhModalBootstrapping || loadingStudentTahfizhLog || !isStudentSelected
   const selectedStudentTahfizhLogs = tahfizhLogs
-    .filter((log) => log.student_id === tahfizhForm.student_id)
-    .sort((first, second) => String(second.record_date || '').localeCompare(String(first.record_date || '')))
+    .filter((log) => String(log.student_id) === String(tahfizhForm.student_id))
+    .sort((first, second) => {
+      const dateCmp = String(second.record_date || '').localeCompare(String(first.record_date || ''))
+      if (dateCmp !== 0) return dateCmp
+      return String(second.created_at || '').localeCompare(String(first.created_at || ''))
+    })
   const previousTahfizhLog = selectedStudentTahfizhLogs[0] || null
+
+  const resolveTahfizhSurahNumber = (log) => {
+    if (!log) return 0
+    const rawNum = Number(log.hafalan_surah_number || 0)
+    if (rawNum > 0) return rawNum
+    const norm = (val) => String(val || '').toLowerCase().replace(/^surah\s+/i, '').replace(/[^a-z0-9]/g, '')
+    const targetName = norm(log.hafalan_surah_name)
+    if (!targetName || !quranSurahs.length) return 0
+    const matched = quranSurahs.find((s) => norm(s.nama_latin) === targetName || norm(s.nama) === targetName)
+    return matched ? Number(matched.nomor) : 0
+  }
 
   const getQuranJuz = (surahNumber, ayahNumber) => {
     const juzStarts = [[1, 1], [2, 142], [2, 253], [3, 93], [4, 24], [4, 148], [5, 83], [6, 111], [7, 88], [8, 41], [9, 93], [11, 6], [12, 53], [15, 1], [17, 1], [18, 75], [21, 1], [23, 1], [25, 21], [27, 56], [29, 46], [33, 31], [36, 28], [39, 32], [41, 47], [46, 1], [51, 31], [58, 1], [67, 1], [78, 1]]
@@ -5662,23 +5869,28 @@ export default function TeacherTeachingWorkspacePage() {
       return isRepeatEvaluation(val)
     })
 
-    const currentSurah = quranSurahs.find((surah) => Number(surah.nomor) === Number(latestLog.hafalan_surah_number))
-    const surahName = currentSurah?.nama_latin || latestLog.hafalan_surah_name || `Surah ${latestLog.hafalan_surah_number}`
+    const resolvedSurahNum = resolveTahfizhSurahNumber(latestLog)
+    if (!resolvedSurahNum || resolvedSurahNum <= 0) return null
+
+    const currentSurah = quranSurahs.find((surah) => Number(surah.nomor) === resolvedSurahNum)
+    const surahName = currentSurah?.nama_latin || latestLog.hafalan_surah_name || `Surah ${resolvedSurahNum}`
+    const prevStart = Number(latestLog.hafalan_ayah_start || 1)
+    const prevEnd = Number(latestLog.hafalan_ayah_end || prevStart)
 
     if (needsRepeat) {
       return {
-        surahNumber: Number(latestLog.hafalan_surah_number),
+        surahNumber: resolvedSurahNum,
         surah_name: surahName,
-        ayatStart: Number(latestLog.hafalan_ayah_start),
-        ayat_start: Number(latestLog.hafalan_ayah_start),
-        ayatEnd: Number(latestLog.hafalan_ayah_end),
-        ayat_end: Number(latestLog.hafalan_ayah_end),
+        ayatStart: prevStart,
+        ayat_start: prevStart,
+        ayatEnd: prevEnd,
+        ayat_end: prevEnd,
         repeated: true,
       }
     }
 
-    const previousRangeSize = Math.max(Number(latestLog.hafalan_ayah_end) - Number(latestLog.hafalan_ayah_start) + 1, 1)
-    const nextAyah = Number(latestLog.hafalan_ayah_end) + 1
+    const previousRangeSize = Math.max(prevEnd - prevStart + 1, 1)
+    const nextAyah = prevEnd + 1
     if (currentSurah && nextAyah <= Number(currentSurah.jumlah_ayat)) {
       return {
         surahNumber: Number(currentSurah.nomor),
@@ -5691,7 +5903,7 @@ export default function TeacherTeachingWorkspacePage() {
       }
     }
 
-    const nextSurah = quranSurahs.find((surah) => Number(surah.nomor) === Number(latestLog.hafalan_surah_number) + 1)
+    const nextSurah = quranSurahs.find((surah) => Number(surah.nomor) === resolvedSurahNum + 1)
     return nextSurah
       ? {
         surahNumber: Number(nextSurah.nomor),
@@ -5703,12 +5915,12 @@ export default function TeacherTeachingWorkspacePage() {
         repeated: false,
       }
       : {
-        surahNumber: Number(latestLog.hafalan_surah_number),
+        surahNumber: resolvedSurahNum,
         surah_name: surahName,
-        ayatStart: Number(latestLog.hafalan_ayah_start),
-        ayat_start: Number(latestLog.hafalan_ayah_start),
-        ayatEnd: Number(latestLog.hafalan_ayah_end),
-        ayat_end: Number(latestLog.hafalan_ayah_end),
+        ayatStart: prevStart,
+        ayat_start: prevStart,
+        ayatEnd: prevEnd,
+        ayat_end: prevEnd,
         repeated: true,
       }
   }
@@ -5748,18 +5960,32 @@ export default function TeacherTeachingWorkspacePage() {
     let list = allStudentsList.map((student) => {
       const studentLogs = tahfizhLogs
         .filter((log) => log.student_id === student.id || log.student?.id === student.id)
-        .sort((first, second) => String(second.record_date || '').localeCompare(String(first.record_date || '')))
-      const latest = studentLogs[0] || null
+        .sort((first, second) => {
+          const dateCmp = String(second.record_date || '').localeCompare(String(first.record_date || ''))
+          if (dateCmp !== 0) return dateCmp
+          return String(second.created_at || '').localeCompare(String(first.created_at || ''))
+        })
 
-      // Hitung hanya setoran hafalan baru (Ziyadah) tervalidasi dengan interval merging
+      // Pisahkan Ziyadah (hafalan baru) dan Murajaah agar capaian utama tidak tertimpa murajaah
       const ziyadahLogs = studentLogs.filter((log) => {
-        const rawT = String(log.metadata?.type || log.type || (log.hafalan_surah_number ? 'Ziyadah' : 'Murajaah')).toLowerCase()
-        return rawT !== 'murajaah' && rawT !== 'murojaah' && !!log.hafalan_surah_number
+        const sNum = resolveTahfizhSurahNumber(log)
+        const rawT = String(log.metadata?.type || log.type || (sNum > 0 ? 'Ziyadah' : 'Murajaah')).toLowerCase()
+        return rawT !== 'murajaah' && rawT !== 'murojaah' && sNum > 0
       })
+      const murajaahLogs = studentLogs.filter((log) => {
+        const sNum = resolveTahfizhSurahNumber(log)
+        const rawT = String(log.metadata?.type || log.type || (sNum > 0 ? 'Ziyadah' : 'Murajaah')).toLowerCase()
+        return rawT === 'murajaah' || rawT === 'murojaah'
+      })
+
+      const latestZiyadah = ziyadahLogs[0] || null
+      const latestMurajaah = murajaahLogs[0] || null
+      const latest = latestZiyadah || studentLogs[0] || null
 
       const surahMap = {}
       ziyadahLogs.forEach((log) => {
-        const sNum = log.hafalan_surah_number
+        const sNum = resolveTahfizhSurahNumber(log)
+        if (!sNum) return
         if (!surahMap[sNum]) surahMap[sNum] = []
         const start = Number(log.hafalan_ayah_start || 1)
         const end = Number(log.hafalan_ayah_end || start)
@@ -5768,6 +5994,7 @@ export default function TeacherTeachingWorkspacePage() {
 
       let totalAyat = 0
       let completedSurahs = 0
+      const surahDetails = []
       Object.entries(surahMap).forEach(([sNum, ranges]) => {
         if (!ranges.length) return
         ranges.sort((a, b) => a.start - b.start)
@@ -5784,15 +6011,37 @@ export default function TeacherTeachingWorkspacePage() {
         const surahAyats = merged.reduce((acc, r) => acc + (r.end - r.start + 1), 0)
         totalAyat += surahAyats
         const qSurah = quranSurahs.find((s) => Number(s.nomor) === Number(sNum))
-        if (qSurah && surahAyats >= Number(qSurah.jumlah_ayat)) {
+        const totalAyatSurah = qSurah ? Number(qSurah.jumlah_ayat) : null
+        const isCompleted = Boolean(qSurah && surahAyats >= totalAyatSurah)
+        if (isCompleted) {
           completedSurahs++
         }
+        const sampleLog = ziyadahLogs.find((l) => resolveTahfizhSurahNumber(l) === Number(sNum))
+        surahDetails.push({
+          surahNumber: Number(sNum),
+          surahName: qSurah?.nama_latin || sampleLog?.hafalan_surah_name || `Surah ${sNum}`,
+          ayats: surahAyats,
+          totalAyatSurah,
+          isCompleted,
+        })
       })
+      surahDetails.sort((a, b) => b.surahNumber - a.surahNumber)
 
       const unitName = student.unit_name || student.education_unit?.name || student.unit?.name || student.kelas?.unit_pendidikan?.name || 'Unit Sekolah'
       const className = student.class_name || student.kelas?.nama_kelas || selectedClassName || 'Kelas -'
 
-      return { student, latest, totalAyat, completedSurahs, totalSetoran: studentLogs.length, unitName, className }
+      return {
+        student,
+        latest,
+        latestZiyadah,
+        latestMurajaah,
+        totalAyat,
+        completedSurahs,
+        surahDetails,
+        totalSetoran: studentLogs.length,
+        unitName,
+        className,
+      }
     })
 
     // Filter by rombel (either via explicit tahfizhFilterClass or fallback to workspace selectedClass)
@@ -5858,8 +6107,44 @@ export default function TeacherTeachingWorkspacePage() {
       )
     }
 
-    // Dynamic Sorting based on tahfizhSortOrder (Default: highest / terbanyak hafalan)
-    return list.sort((a, b) => {
+    // Tetapkan peringkat asli (rank 1..N) berdasarkan akumulasi hafalan terbanyak sebelum sorting tampilan
+    const rankedList = [...list]
+      .sort((a, b) => {
+        if (b.totalAyat !== a.totalAyat) return b.totalAyat - a.totalAyat
+        if (b.completedSurahs !== a.completedSurahs) return b.completedSurahs - a.completedSurahs
+        if (b.totalSetoran !== a.totalSetoran) return b.totalSetoran - a.totalSetoran
+        const nameCompare = (a.student.nama_lengkap || '').localeCompare(b.student.nama_lengkap || '')
+        if (nameCompare !== 0) return nameCompare
+        return String(a.student.id || '').localeCompare(String(b.student.id || ''))
+      })
+      .map((item, idx) => ({ ...item, rank: idx + 1 }))
+
+    // Dynamic Sorting based on header click (tahfizhTableSort) or dropdown (tahfizhSortOrder)
+    return rankedList.sort((a, b) => {
+      if (tahfizhTableSort?.key) {
+        const dir = tahfizhTableSort.dir === 'asc' ? 1 : -1
+        if (tahfizhTableSort.key === 'rank') {
+          return (a.rank - b.rank) * dir
+        }
+        if (tahfizhTableSort.key === 'student') {
+          return (a.student.nama_lengkap || '').localeCompare(b.student.nama_lengkap || '', 'id') * dir
+        }
+        if (tahfizhTableSort.key === 'unitClass') {
+          const uCmp = (a.unitName || '').localeCompare(b.unitName || '', 'id')
+          if (uCmp !== 0) return uCmp * dir
+          return (a.className || '').localeCompare(b.className || '', 'id') * dir
+        }
+        if (tahfizhTableSort.key === 'latest') {
+          const dateA = a.latest?.record_date || ''
+          const dateB = b.latest?.record_date || ''
+          return dateA.localeCompare(dateB) * dir
+        }
+        if (tahfizhTableSort.key === 'totalAyat') {
+          if (a.totalAyat !== b.totalAyat) return (a.totalAyat - b.totalAyat) * dir
+          return (a.completedSurahs - b.completedSurahs) * dir
+        }
+      }
+
       if (tahfizhSortOrder === 'surah') {
         if (b.completedSurahs !== a.completedSurahs) return b.completedSurahs - a.completedSurahs
         return b.totalAyat - a.totalAyat
@@ -5883,7 +6168,7 @@ export default function TeacherTeachingWorkspacePage() {
       if (nameCompare !== 0) return nameCompare
       return (a.student.id || '').localeCompare(b.student.id || '')
     })
-  }, [students, tahfizhLogs, selectedTahfizhUnit, debouncedTahfizhSearch, tahfizhFilterClass, tahfizhSortOrder, selectedClass, isGlobalTahfizhScope, isPengurusYayasan, isKepalaSekolahOrDivisiPendidikan, teacherProfile, user, selectedClassName, quranSurahs])
+  }, [students, tahfizhLogs, selectedTahfizhUnit, debouncedTahfizhSearch, tahfizhFilterClass, tahfizhSortOrder, tahfizhTableSort, selectedClass, isGlobalTahfizhScope, isPengurusYayasan, isKepalaSekolahOrDivisiPendidikan, teacherProfile, user, selectedClassName, quranSurahs])
 
   const top5TahfizhStudents = React.useMemo(() => {
     return sortedTahfizhLeaderboard
@@ -5926,6 +6211,66 @@ export default function TeacherTeachingWorkspacePage() {
 
   const tahfizhByStudent = paginatedTahfizhLeaderboard
 
+  // Turunan Filter Rombel berdasarkan Unit Pendidikan yang dipilih
+  const filteredTahfizhClasses = React.useMemo(() => {
+    const activeUnitTarget = isGlobalTahfizhScope
+      ? (selectedTahfizhUnit && selectedTahfizhUnit !== 'semua' ? selectedTahfizhUnit : null)
+      : (teacherProfile?.education_unit || user?.education_unit?.name || user?.unit_name || user?.unit?.nama || null)
+
+    if (!activeUnitTarget || activeUnitTarget === '-') return classes
+
+    const targetLower = String(activeUnitTarget).toLowerCase().trim()
+    const targetUnitObj = educationUnits.find(
+      (u) => String(u.nama || u.name || '').toLowerCase().trim() === targetLower || String(u.id) === String(activeUnitTarget)
+    )
+    const targetUnitId = targetUnitObj ? String(targetUnitObj.id) : String(activeUnitTarget)
+
+    const classIdsFromStudents = new Set()
+    students.forEach((s) => {
+      const sUnitName = String(s.unit_name || s.education_unit?.name || s.unit?.name || s.kelas?.unit_pendidikan?.name || '').toLowerCase().trim()
+      const sUnitId = String(s.education_unit_id || s.unit_id || s.education_unit?.id || s.kelas?.unit_pendidikan_id || '')
+      if (
+        (sUnitName && (sUnitName.includes(targetLower) || targetLower.includes(sUnitName))) ||
+        (targetUnitId && sUnitId === targetUnitId)
+      ) {
+        const cid = s.kelas_id || s.class_id || s.kelas?.id
+        if (cid) classIdsFromStudents.add(String(cid))
+      }
+    })
+
+    return classes.filter((cls) => {
+      const clsUnitName = String(cls.unit_name || cls.education_unit?.name || cls.unit?.nama || cls.unit?.name || cls.unit_pendidikan?.name || '').toLowerCase().trim()
+      const clsUnitId = String(cls.education_unit_id || cls.unit_id || cls.unit_pendidikan_id || cls.education_unit?.id || '')
+      if (clsUnitName && (clsUnitName.includes(targetLower) || targetLower.includes(clsUnitName))) return true
+      if (targetUnitId && clsUnitId && clsUnitId === targetUnitId) return true
+      return classIdsFromStudents.has(String(cls.id))
+    })
+  }, [classes, students, educationUnits, selectedTahfizhUnit, isGlobalTahfizhScope, teacherProfile, user])
+
+  useEffect(() => {
+    if (tahfizhFilterClass !== 'all' && !filteredTahfizhClasses.some((c) => String(c.id) === String(tahfizhFilterClass))) {
+      setTahfizhFilterClass('all')
+    }
+  }, [filteredTahfizhClasses, tahfizhFilterClass])
+
+  const tahfizhLeaderboardRows = React.useMemo(() => {
+    const currentPerPage = tahfizhPerPage === 'all' ? sortedTahfizhLeaderboard.length : (Number(tahfizhPerPage) || TAHFIZH_PER_PAGE)
+    return paginatedTahfizhLeaderboard.map((item, index) => {
+      const absoluteIndex = (tahfizhPage - 1) * currentPerPage + index
+      const rankNumber = item.rank ?? (absoluteIndex + 1)
+      const hasHafalan = (item.totalAyat > 0 || item.totalSetoran > 0)
+      return {
+        ...item,
+        id: item.student?.id ?? `tahfizh-row-${absoluteIndex}`,
+        absoluteIndex,
+        rankNumber,
+        isTop1: rankNumber === 1 && hasHafalan,
+        isTop2: rankNumber === 2 && hasHafalan,
+        isTop3: rankNumber === 3 && hasHafalan,
+      }
+    })
+  }, [paginatedTahfizhLeaderboard, sortedTahfizhLeaderboard.length, tahfizhPage, tahfizhPerPage])
+
   const openTahfizhForm = (student = null) => {
     const studentClassId = student?.kelas_id || student?.class_id || student?.kelas?.id || selectedClass || (classes[0]?.id ? String(classes[0].id) : '')
     setTahfizhModalClass(studentClassId || 'all')
@@ -5950,16 +6295,52 @@ export default function TeacherTeachingWorkspacePage() {
     }
   }
 
-  useEffect(() => {
+  const applyAutomaticTahfizhTarget = () => {
     if (!tahfizhForm.student_id || !automaticTahfizhTarget) return
     setTahfizhForm((current) => ({
       ...current,
+      type: automaticTahfizhTarget.repeated ? 'Murajaah' : 'Ziyadah',
       surah_number: automaticTahfizhTarget.surahNumber,
       ayat_start: automaticTahfizhTarget.ayatStart,
       ayat_end: automaticTahfizhTarget.ayatEnd,
       juz: getQuranJuz(automaticTahfizhTarget.surahNumber, automaticTahfizhTarget.ayatStart),
     }))
-  }, [tahfizhForm.student_id, previousTahfizhLog?.id, quranSurahs.length])
+  }
+
+  useEffect(() => {
+    if (!showModal || modalType !== 'tahfizh' || !tahfizhForm.student_id || !automaticTahfizhTarget) return
+    applyAutomaticTahfizhTarget()
+  }, [showModal, modalType, tahfizhForm.student_id, previousTahfizhLog?.id, quranSurahs.length])
+
+  // Pastikan log hafalan terakhir santri tetap terambil langsung dari backend jika belum ada di 500 log awal
+  useEffect(() => {
+    if (!showModal || modalType !== 'tahfizh' || !tahfizhForm.student_id) {
+      setLoadingStudentTahfizhLog(false)
+      return
+    }
+    let cancelled = false
+    setLoadingStudentTahfizhLog(true)
+    api.get('/teacher/tahfizh', { params: { student_id: tahfizhForm.student_id, per_page: 10 } })
+      .then((res) => {
+        if (cancelled) return
+        const rows = Array.isArray(res?.data?.data?.data)
+          ? res.data.data.data
+          : (Array.isArray(res?.data?.data) ? res.data.data : [])
+        if (!rows.length) return
+        setTahfizhLogs((prev) => {
+          const existingIds = new Set(prev.map((item) => String(item.id)))
+          const additions = rows.filter((item) => item?.id && !existingIds.has(String(item.id)))
+          return additions.length > 0 ? [...additions, ...prev] : prev
+        })
+      })
+      .catch(() => { })
+      .finally(() => {
+        if (!cancelled) setLoadingStudentTahfizhLog(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [showModal, modalType, tahfizhForm.student_id])
 
   const openTahfizhDetail = (student) => {
     setTahfizhDetailStudent(student)
@@ -6133,111 +6514,6 @@ export default function TeacherTeachingWorkspacePage() {
         )}
       </AnimatePresence>
 
-      {/* ── BAR KONTROL ROMBEL & MATA PELAJARAN (SUB-HEADER WORKSPACE) ── */}
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25 }}
-        className="relative overflow-hidden rounded-xl border border-emerald-200/80 bg-white p-4 sm:p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433] z-20"
-      >
-
-        <div className="relative z-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          {/* Sisi Kiri: Ikon Squircle, Judul, Pill Aktif, dan Penjelasan */}
-          <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-            <div className="flex size-11 sm:size-12 shrink-0 items-center justify-center rounded-xl !bg-emerald-600 !text-white shadow-md border border-emerald-200/80 dark:border-emerald-800/60">
-              <Layers className="size-5 sm:size-6" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-sm sm:text-base font-black tracking-tight text-slate-900 dark:text-white">
-                  Filter Rombel &amp; Mata Pelajaran
-                </h3>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 px-2.5 py-0.5 text-[10px] font-extrabold border border-emerald-200/80 dark:border-emerald-800/60">
-                  <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Aktif
-                </span>
-                {selectedClass && selectedClass !== 'all' && (
-                  <span className="hidden md:inline-flex items-center rounded-full bg-emerald-50 text-emerald-700  dark:bg-emerald-50/70 text-emerald-700 dark:text-emerald-400 px-2.5 py-0.5 text-[10px] font-bold border border-emerald-200/80  dark:border-emerald-800/60 ">
-                    Rombel: {selectedClassName || selectedClass}
-                  </span>
-                )}
-              </div>
-              <p className="text-xs font-medium text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
-                Pilih rombel dan mata pelajaran untuk memfilter jadwal, presensi, materi, tugas, nilai, &amp; mutaba'ah siswa secara terpadu.
-              </p>
-            </div>
-          </div>
-
-          {/* Sisi Kanan: Kontrol Filter Presisi & Rapi */}
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            {/* Filter Rombel */}
-            <div className="w-full sm:w-[220px]">
-              <HeroUiFilterSelect
-                id="workspace-rombel-select"
-                size="md"
-                value={activeWorkspaceClassValue}
-                onChange={(val) => handleWorkspaceClassChange(val)}
-                options={[
-                  { value: 'all', label: 'Semua Rombel', subtext: 'Seluruh rombel yang diampu' },
-                  ...filteredClassesOptions.map((c) => ({
-                    value: String(c.id),
-                    label: c.nama_kelas || c.name || `Kelas ${c.id}`,
-                    subtext: c.kode_kelas ? `Kode: ${c.kode_kelas}` : undefined,
-                  })),
-                ]}
-                icon={Users}
-                placeholder="Pilih Rombel"
-                ariaLabel="Pilih Rombel"
-                searchable
-              />
-            </div>
-
-            {/* Filter Mata Pelajaran */}
-            <div className="w-full sm:w-[220px]">
-              <HeroUiFilterSelect
-                id="workspace-mapel-select"
-                size="md"
-                value={activeWorkspaceMapelValue}
-                onChange={(val) => handleWorkspaceMapelChange(val)}
-                options={[
-                  { value: 'all', label: 'Semua Mata Pelajaran', subtext: 'Seluruh mapel yang diampu' },
-                  ...uniqueMapelOptions.map((subj) => ({
-                    value: String(subj.id),
-                    label: subj.name,
-                  })),
-                ]}
-                icon={BookOpen}
-                placeholder="Pilih Mata Pelajaran"
-                ariaLabel="Pilih Mata Pelajaran"
-                searchable
-              />
-            </div>
-
-            {/* Tombol Reset Filter jika ada filter aktif */}
-            {(selectedClass !== 'all' || materialMapelFilter !== 'all') && (
-              <button
-                type="button"
-                onClick={() => {
-                  handleWorkspaceClassChange('all')
-                  handleWorkspaceMapelChange('all')
-                }}
-                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-rose-50/80 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-xs font-bold transition-all cursor-pointer shadow-2xs"
-                title="Reset filter ke Semua Rombel & Semua Mapel"
-              >
-                <RefreshCw className="size-3.5" />
-                <span>Reset</span>
-              </button>
-            )}
-
-            {/* Pill Siswa Terdaftar */}
-            <div className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-white dark:bg-[#1B2433] dark:from-emerald-950/50 dark:to-teal-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-black text-emerald-900 dark:text-emerald-200 shadow-2xs">
-              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span>{students.length} Siswa</span>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-
       {/* ── BANNER JAM PELAJARAN SEDANG AKTIF (DI BAWAH CARD HERO WORKSPACE) ── */}
       <ActiveScheduleNotice />
 
@@ -6347,7 +6623,109 @@ export default function TeacherTeachingWorkspacePage() {
         ))}
       </section>
 
+      {/* ── BAR KONTROL ROMBEL & MATA PELAJARAN (DI BAWAH KPI) ── */}
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25 }}
+        className="relative overflow-hidden rounded-xl border border-emerald-200/80 bg-white p-4 sm:p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433] z-20"
+      >
+        <div className="relative z-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          {/* Sisi Kiri: Ikon Squircle, Judul, Pill Aktif, dan Penjelasan */}
+          <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+            <div className="flex size-11 sm:size-12 shrink-0 items-center justify-center rounded-xl !bg-emerald-600 !text-white shadow-md border border-emerald-200/80 dark:border-emerald-800/60">
+              <Layers className="size-5 sm:size-6" />
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="text-sm sm:text-base font-black tracking-tight text-slate-900 dark:text-white">
+                  Filter Rombel &amp; Mata Pelajaran
+                </h3>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 px-2.5 py-0.5 text-[10px] font-extrabold border border-emerald-200/80 dark:border-emerald-800/60">
+                  <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  Aktif
+                </span>
+                {selectedClass && selectedClass !== 'all' && (
+                  <span className="hidden md:inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 px-2.5 py-0.5 text-[10px] font-bold border border-emerald-200/80 dark:border-emerald-800/60">
+                    Rombel: {selectedClassName || selectedClass}
+                  </span>
+                )}
+              </div>
+              <p className="text-xs font-medium text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+                Pilih rombel dan mata pelajaran untuk memfilter jadwal, presensi, materi, tugas, nilai, &amp; mutaba'ah siswa secara terpadu.
+              </p>
+            </div>
+          </div>
 
+          {/* Sisi Kanan: Kontrol Filter Presisi & Rapi */}
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            {/* Filter Rombel */}
+            <div className="w-full sm:w-[220px]">
+              <HeroUiFilterSelect
+                id="workspace-rombel-select"
+                size="md"
+                value={activeWorkspaceClassValue}
+                onChange={(val) => handleWorkspaceClassChange(val)}
+                options={[
+                  { value: 'all', label: 'Semua Rombel', subtext: 'Seluruh rombel yang diampu' },
+                  ...filteredClassesOptions.map((c) => ({
+                    value: String(c.id),
+                    label: formatRombelLabel(c),
+                    subtext: c.kode_kelas ? `Kode: ${c.kode_kelas}` : undefined,
+                  })),
+                ]}
+                icon={Users}
+                placeholder="Pilih Rombel"
+                ariaLabel="Pilih Rombel"
+                searchable
+              />
+            </div>
+
+            {/* Filter Mata Pelajaran */}
+            <div className="w-full sm:w-[220px]">
+              <HeroUiFilterSelect
+                id="workspace-mapel-select"
+                size="md"
+                value={activeWorkspaceMapelValue}
+                onChange={(val) => handleWorkspaceMapelChange(val)}
+                options={[
+                  { value: 'all', label: 'Semua Mata Pelajaran', subtext: 'Seluruh mapel yang diampu' },
+                  ...uniqueMapelOptions.map((subj) => ({
+                    value: String(subj.id),
+                    label: subj.name,
+                  })),
+                ]}
+                icon={BookOpen}
+                placeholder="Pilih Mata Pelajaran"
+                ariaLabel="Pilih Mata Pelajaran"
+                searchable
+              />
+            </div>
+
+            {/* Tombol Reset Filter jika ada filter aktif */}
+            {(selectedClass !== 'all' || materialMapelFilter !== 'all') && (
+              <button
+                type="button"
+                onClick={() => {
+                  handleWorkspaceClassChange('all')
+                  handleWorkspaceMapelChange('all')
+                }}
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-rose-50/80 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-xs font-bold transition-all cursor-pointer"
+                title="Reset filter ke Semua Rombel & Semua Mapel"
+              >
+                <RefreshCw className="size-3.5" />
+                <span>Reset</span>
+              </button>
+            )}
+
+            {/* Pill Siswa Terdaftar */}
+            <div className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-white dark:bg-[#1B2433] border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-black text-emerald-900 dark:text-emerald-200 shadow-2xs">
+              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <span>{students.length} Siswa</span>
+            </div>
+          </div>
+        </div>
+      </motion.div>
 
       {/* ── CARD AKSI CEPAT & NAVIGASI MODUL ────────────────────────────────────────── */}
       <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]" aria-label="Aksi Cepat Workspace Guru">
@@ -8487,7 +8865,7 @@ export default function TeacherTeachingWorkspacePage() {
                   <SquircleActionButton
                     variant="sync"
                     icon={Sparkles}
-                    label="Tarik Nilai LMS"
+                    label="Tarik Nilai"
                     onClick={handleSyncGradesFromAssignments}
                     title="Tarik rata-rata nilai tugas & kuis yang dikumpulkan siswa di LMS"
                     showLabel
@@ -8497,14 +8875,49 @@ export default function TeacherTeachingWorkspacePage() {
 
               {/* Subbar Info & Filter */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/60 dark:bg-slate-900/40 px-5 py-2.5">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Batas Baris:</span>
                   <span className="inline-flex items-center rounded-lg bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-1 text-xs font-black text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                     {penilaianPerPage} data / halaman
                   </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-amber-50 border border-amber-200/80 dark:border-amber-800/60 px-2.5 py-1 text-[11px] font-bold text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
+                    <Lock className="w-3 h-3" />
+                    <span>Klik <strong>Edit</strong> di baris siswa untuk mengaktifkan input manual</span>
+                  </span>
                 </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  Total <strong className="text-emerald-700 dark:text-emerald-300">{students.length}</strong> siswa terdaftar
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const anyUnlocked = Object.values(unlockedGradeRows).some(Boolean)
+                      if (anyUnlocked) {
+                        setUnlockedGradeRows({})
+                      } else {
+                        const all = {}
+                        students.forEach((st) => { all[st.id] = true })
+                        setUnlockedGradeRows(all)
+                      }
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-black text-white transition-all shadow-xs active:scale-95 ${Object.values(unlockedGradeRows).some(Boolean)
+                      ? 'bg-amber-500 hover:bg-amber-600 border border-amber-500'
+                      : 'bg-indigo-600 hover:bg-indigo-700 border border-indigo-600'
+                      }`}
+                  >
+                    {Object.values(unlockedGradeRows).some(Boolean) ? (
+                      <>
+                        <Lock className="w-3.5 h-3.5" />
+                        <span>Kunci Semua</span>
+                      </>
+                    ) : (
+                      <>
+                        <Edit3 className="w-3.5 h-3.5" />
+                        <span>Edit Semua</span>
+                      </>
+                    )}
+                  </button>
+                  <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                    Total <strong className="text-emerald-700 dark:text-emerald-300">{students.length}</strong> siswa terdaftar
+                  </div>
                 </div>
               </div>
 
@@ -8641,13 +9054,16 @@ export default function TeacherTeachingWorkspacePage() {
                         </div>
                       </th>
                       <th
-                        className="px-3 py-3 font-bold text-left min-w-[220px]"
+                        className="px-3 py-3 font-bold text-left min-w-[200px]"
                         title="Catatan evaluasi guru / feedback rapor siswa"
                       >
                         <div className="flex items-center gap-1.5">
                           <MessageSquare className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                           <span>Catatan Penilaian Guru</span>
                         </div>
+                      </th>
+                      <th className="px-3 py-3 font-bold text-center w-44">
+                        Aksi
                       </th>
                     </tr>
                   </thead>
@@ -8656,9 +9072,17 @@ export default function TeacherTeachingWorkspacePage() {
                       .slice((penilaianPage - 1) * penilaianPerPage, penilaianPage * penilaianPerPage)
                       .map((st, idx) => {
                         const absoluteIndex = (penilaianPage - 1) * penilaianPerPage + idx + 1
-                        const grade = gradesData[st.id] || { nilai_tugas: '', nilai_kuis: '', nilai_uts: '', nilai_uas: '', nilai_akhir: '', catatan: '' }
+                        const grade = gradesData[st.id] || { nilai_tugas: '', nilai_kuis: '', nilai_uts: '', nilai_uas: '', nilai_akhir: '', catatan: '', task_details: [], quiz_details: [] }
+                        const isRowEditable = Boolean(unlockedGradeRows[st.id])
+                        const detailCount = (grade.task_details?.length || 0) + (grade.quiz_details?.length || 0)
+                        const inputStateClass = isRowEditable
+                          ? 'border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20'
+                          : 'border-2 border-slate-200 dark:border-slate-700/70 bg-slate-100/80 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 cursor-not-allowed opacity-85'
+                        const quizInputStateClass = isRowEditable
+                          ? 'border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-violet-50/50 dark:bg-slate-900 text-violet-900 dark:text-violet-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20'
+                          : 'border-2 border-slate-200 dark:border-slate-700/70 bg-slate-100/80 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 cursor-not-allowed opacity-85'
                         return (
-                          <tr key={st.id} className="hover:bg-emerald-50/40 transition-colors dark:hover:bg-emerald-950/30">
+                          <tr key={st.id} className={`transition-colors ${isRowEditable ? 'bg-emerald-50/35 dark:bg-emerald-950/25' : 'hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30'}`}>
                             <td className="p-3 text-slate-400 font-mono text-xs">{absoluteIndex}</td>
                             <td className="p-3 font-bold text-slate-900 dark:text-white">
                               {st.nama_lengkap}
@@ -8667,52 +9091,56 @@ export default function TeacherTeachingWorkspacePage() {
                             <td className="p-3 text-center">
                               <input
                                 type="number"
+                                disabled={!isRowEditable}
                                 value={grade.nilai_tugas ?? ''}
                                 onChange={(e) => {
                                   const val = e.target.value === '' ? '' : Number(e.target.value)
                                   const newAkhir = calcAkhir(val, grade.nilai_kuis, grade.nilai_uts, grade.nilai_uas)
                                   setGradesData({ ...gradesData, [st.id]: { ...grade, nilai_tugas: val, nilai_akhir: newAkhir } })
                                 }}
-                                className="w-16 h-9 px-2 text-center border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                                className={`w-16 h-9 px-2 text-center rounded-xl text-xs font-bold transition-all ${inputStateClass}`}
                                 placeholder="-"
                               />
                             </td>
                             <td className="p-3 text-center bg-violet-50/30 dark:bg-violet-950/10">
                               <input
                                 type="number"
+                                disabled={!isRowEditable}
                                 value={grade.nilai_kuis ?? ''}
                                 onChange={(e) => {
                                   const val = e.target.value === '' ? '' : Number(e.target.value)
                                   const newAkhir = calcAkhir(grade.nilai_tugas, val, grade.nilai_uts, grade.nilai_uas)
                                   setGradesData({ ...gradesData, [st.id]: { ...grade, nilai_kuis: val, nilai_akhir: newAkhir } })
                                 }}
-                                className="w-16 h-9 px-2 text-center border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl bg-violet-50/50 dark:bg-slate-900 text-xs font-extrabold text-violet-900 dark:text-violet-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                                className={`w-16 h-9 px-2 text-center rounded-xl text-xs font-extrabold transition-all ${quizInputStateClass}`}
                                 placeholder="-"
                               />
                             </td>
                             <td className="p-3 text-center">
                               <input
                                 type="number"
+                                disabled={!isRowEditable}
                                 value={grade.nilai_uts ?? ''}
                                 onChange={(e) => {
                                   const val = e.target.value === '' ? '' : Number(e.target.value)
                                   const newAkhir = calcAkhir(grade.nilai_tugas, grade.nilai_kuis, val, grade.nilai_uas)
                                   setGradesData({ ...gradesData, [st.id]: { ...grade, nilai_uts: val, nilai_akhir: newAkhir } })
                                 }}
-                                className="w-16 h-9 px-2 text-center border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                                className={`w-16 h-9 px-2 text-center rounded-xl text-xs font-bold transition-all ${inputStateClass}`}
                                 placeholder="-"
                               />
                             </td>
                             <td className="p-3 text-center">
                               <input
                                 type="number"
+                                disabled={!isRowEditable}
                                 value={grade.nilai_uas ?? ''}
                                 onChange={(e) => {
                                   const val = e.target.value === '' ? '' : Number(e.target.value)
                                   const newAkhir = calcAkhir(grade.nilai_tugas, grade.nilai_kuis, grade.nilai_uts, val)
                                   setGradesData({ ...gradesData, [st.id]: { ...grade, nilai_uas: val, nilai_akhir: newAkhir } })
                                 }}
-                                className="w-16 h-9 px-2 text-center border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                                className={`w-16 h-9 px-2 text-center rounded-xl text-xs font-bold transition-all ${inputStateClass}`}
                                 placeholder="-"
                               />
                             </td>
@@ -8722,6 +9150,7 @@ export default function TeacherTeachingWorkspacePage() {
                             <td className="p-3">
                               <input
                                 type="text"
+                                disabled={!isRowEditable}
                                 value={grade.catatan ?? ''}
                                 onChange={(e) => {
                                   const val = e.target.value
@@ -8730,9 +9159,57 @@ export default function TeacherTeachingWorkspacePage() {
                                     [st.id]: { ...grade, catatan: val, notes: val },
                                   })
                                 }}
-                                className="w-full min-w-[200px] h-9 px-3 text-xs font-bold border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-400 transition-all"
-                                placeholder="Catatan capaian / evaluasi siswa..."
+                                className={`w-full min-w-[180px] h-9 px-3 text-xs font-bold rounded-xl placeholder:text-slate-400 transition-all ${inputStateClass}`}
+                                placeholder={isRowEditable ? 'Catatan capaian / evaluasi siswa...' : 'Klik Edit untuk mengisi...'}
                               />
+                            </td>
+                            <td className="p-3">
+                              <div className="flex items-center justify-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => toggleGradeRowEdit(st.id)}
+                                  title={isRowEditable ? 'Kunci Input' : 'Edit Nilai'}
+                                  aria-label={isRowEditable ? 'Kunci Input' : 'Edit Nilai'}
+                                  className={`group relative inline-flex items-center justify-center size-8 rounded-xl text-white transition-all active:scale-95 ${isRowEditable
+                                    ? 'bg-amber-500 hover:bg-amber-600 shadow-xs'
+                                    : 'bg-emerald-600 hover:bg-emerald-700 shadow-xs'
+                                    }`}
+                                >
+                                  {isRowEditable ? <Lock className="w-3.5 h-3.5" /> : <Edit3 className="w-3.5 h-3.5" />}
+                                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
+                                    {isRowEditable ? 'Kunci Input' : 'Edit Nilai'}
+                                  </span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => openGradeDetailModal(st)}
+                                  title="Rincian Tugas & Kuis"
+                                  aria-label="Rincian Tugas & Kuis"
+                                  className="group relative inline-flex items-center justify-center size-8 rounded-xl bg-violet-600 hover:bg-violet-700 text-white shadow-xs transition-all active:scale-95"
+                                >
+                                  <Layers className="w-3.5 h-3.5" />
+                                  {detailCount > 0 && (
+                                    <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full bg-amber-400 text-slate-950 text-[9px] font-black shadow-xs">
+                                      {detailCount}
+                                    </span>
+                                  )}
+                                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
+                                    Rincian Tugas &amp; Kuis
+                                  </span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handlePrintSingleStudentGrade(st)}
+                                  title="Cetak Nilai Siswa"
+                                  aria-label="Cetak Nilai Siswa"
+                                  className="group relative inline-flex items-center justify-center size-8 rounded-xl bg-sky-600 hover:bg-sky-700 text-white shadow-xs transition-all active:scale-95"
+                                >
+                                  <Printer className="w-3.5 h-3.5" />
+                                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
+                                    Cetak Nilai Siswa
+                                  </span>
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         )
@@ -8866,8 +9343,18 @@ export default function TeacherTeachingWorkspacePage() {
                     </span>
                   </div>
 
-                  <div className="grid gap-3.5 sm:gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 items-stretch">
-                    {top5TahfizhStudents.map(({ student, latest, totalAyat, completedSurahs, totalSetoran, unitName, className }, index) => {
+                  <div className={`grid gap-3.5 sm:gap-4 items-stretch ${top5TahfizhStudents.length === 1
+                    ? 'grid-cols-1'
+                    : top5TahfizhStudents.length === 2
+                      ? 'grid-cols-1 sm:grid-cols-2'
+                      : top5TahfizhStudents.length === 3
+                        ? 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3'
+                        : top5TahfizhStudents.length === 4
+                          ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+                          : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5'
+                    }`}>
+                    {top5TahfizhStudents.map(({ student, latest, totalAyat, completedSurahs, surahDetails = [], totalSetoran, unitName, className }, index) => {
+                      const isSingleTopCard = top5TahfizhStudents.length === 1
                       const getInitials = (name = '') => {
                         return name.split(' ').map((n) => n[0]).filter(Boolean).slice(0, 2).join('').toUpperCase() || 'S'
                       }
@@ -8896,14 +9383,15 @@ export default function TeacherTeachingWorkspacePage() {
 
                       const surahName = latest?.hafalan_surah_name || 'Belum setoran'
                       const ayahRange = latest ? `Ayat ${latest.hafalan_ayah_start}–${latest.hafalan_ayah_end}` : '—'
-                      const juzNum = latest ? (latest.metadata?.juz || getQuranJuz(latest.hafalan_surah_number, latest.hafalan_ayah_start)) : '—'
+                      const resolvedLatestSurahNum = resolveTahfizhSurahNumber(latest)
+                      const juzNum = latest ? (latest.metadata?.juz || (resolvedLatestSurahNum > 0 ? getQuranJuz(resolvedLatestSurahNum, latest.hafalan_ayah_start) : '—')) : '—'
 
                       return (
                         <article
                           key={student.id || index}
-                          className={`group relative flex flex-col justify-between h-full rounded-[22px] p-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${rankStyle.card}`}
+                          className={`group relative flex flex-col justify-between h-full rounded-[22px] p-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${isSingleTopCard ? 'lg:flex-row lg:items-center lg:gap-6 lg:p-5' : ''} ${rankStyle.card}`}
                         >
-                          <div>
+                          <div className={isSingleTopCard ? 'lg:w-[32%] lg:shrink-0' : ''}>
                             {/* Rank Badge & Unit Label */}
                             <div className="flex items-center justify-between gap-1.5 mb-3">
                               <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black whitespace-nowrap shrink-0 ${rankStyle.badge}`}>
@@ -8936,9 +9424,9 @@ export default function TeacherTeachingWorkspacePage() {
                             </div>
                           </div>
 
-                          <div className="mt-3.5 space-y-3">
+                          <div className={`mt-3.5 space-y-3 ${isSingleTopCard ? 'lg:mt-0 lg:flex-1 lg:flex lg:items-center lg:gap-4 lg:space-y-0' : ''}`}>
                             {/* Detail Hafalan Tahfizh (Nama Surah, Ayat, Juz, Total Surah & Total Ayat) */}
-                            <div className="space-y-2 rounded-xl bg-white/90 dark:bg-slate-800/80 p-3 text-xs border border-emerald-200/80 dark:border-emerald-700/80">
+                            <div className={`space-y-2 rounded-xl bg-white/90 dark:bg-slate-800/80 p-3 text-xs border border-emerald-200/80 dark:border-emerald-700/80 ${isSingleTopCard ? 'lg:flex-1' : ''}`}>
                               {/* Nama Surah */}
                               <div className="flex items-center justify-between gap-1 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-1.5">
                                 <span className="text-[10px] font-bold text-slate-400 shrink-0">Nama Surah:</span>
@@ -8972,10 +9460,29 @@ export default function TeacherTeachingWorkspacePage() {
                                   <p className="text-xs font-black text-emerald-800 dark:text-emerald-200 tabular-nums">{totalAyat} Ayat</p>
                                 </div>
                               </div>
+                              {surahDetails.length > 0 && (
+                                <div className="mt-2 pt-1.5 border-t border-dashed border-emerald-200/70 dark:border-emerald-800/60 flex flex-wrap gap-1">
+                                  {surahDetails.map((sd) => (
+                                    <span
+                                      key={sd.surahNumber}
+                                      className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9.5px] font-bold border ${
+                                        sd.isCompleted
+                                          ? 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/70'
+                                          : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+                                      }`}
+                                    >
+                                      <span>{sd.surahName}:</span>
+                                      <span className="font-black">
+                                        {sd.totalAyatSurah ? `${sd.ayats}/${sd.totalAyatSurah}` : `${sd.ayats} ayat`}
+                                      </span>
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
                             </div>
 
                             {/* Action Buttons */}
-                            <div className="grid grid-cols-2 gap-2">
+                            <div className={`grid grid-cols-2 gap-2 ${isSingleTopCard ? 'lg:w-56 lg:shrink-0' : ''}`}>
                               <button
                                 type="button"
                                 onClick={() => openTahfizhDetail(student)}
@@ -9021,7 +9528,14 @@ export default function TeacherTeachingWorkspacePage() {
 
               {/* 3. MULTI-UNIT SUMMARY CARDS (For Super Admin, Admin, Pengurus Yayasan & Divisi Pendidikan) */}
               {isGlobalTahfizhScope && unitStatsSummary.length > 0 && (
-                <div className="grid gap-3.5 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className={`grid gap-3.5 sm:gap-4 ${unitStatsSummary.length === 1
+                  ? 'grid-cols-1'
+                  : unitStatsSummary.length === 2
+                    ? 'grid-cols-1 sm:grid-cols-2'
+                    : unitStatsSummary.length === 3
+                      ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+                      : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+                  }`}>
                   {unitStatsSummary.map((unitStat) => (
                     <div
                       key={unitStat.unitName}
@@ -9057,29 +9571,15 @@ export default function TeacherTeachingWorkspacePage() {
                 </div>
               )}
 
-              {/* 4. HEROUI EMERALD DATATABLE CONTAINER (Leaderboard Table) */}
-              <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433]">
-                {/* Toolbar Header */}
-                <div className="bg-emerald-500/10 border-b border-emerald-200/80 dark:border-emerald-800/60 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
-                      <Layers className="size-5 text-white" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
-                          Daftar Ranking &amp; Rekapitulasi Tahfizh Santri
-                        </h3>
-                        <span className="inline-flex items-center rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-0.5 text-xs font-extrabold">
-                          {sortedTahfizhLeaderboard.length} Santri Terdata
-                        </span>
-                      </div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                        Peringkat santri diurutkan berdasarkan akumulasi ayat hafalan yang telah disetorkan
-                      </p>
-                    </div>
-                  </div>
-
+              {/* 4. APP DATA TABLE (Leaderboard & Rekapitulasi Tahfizh Santri) */}
+              <AppDataTable
+                id="tahfizh-leaderboard-table"
+                title="Daftar Ranking & Rekapitulasi Tahfizh Santri"
+                countLabel={`${sortedTahfizhLeaderboard.length} Santri Terdata`}
+                description="Peringkat santri diurutkan berdasarkan akumulasi ayat hafalan yang telah disetorkan"
+                icon={Layers}
+                headerClassName="bg-emerald-500/10"
+                actions={
                   <PageToolbarActions
                     onPrint={handlePrintTahfizhLeaderboard}
                     printLabel="Cetak Ranking"
@@ -9087,45 +9587,47 @@ export default function TeacherTeachingWorkspacePage() {
                     exportLabel="Unduh PDF"
                     showLabel
                   />
-                </div>
-
-                {/* ── TOOLBAR BARIS 2: Full-Width Search Input ── */}
-                <div className="bg-white dark:bg-[#1B2433] dark:from-emerald-950/20 dark:via-teal-950/10 dark:to-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-800/80 p-3 sm:px-5 sm:py-3.5">
-                  <div className="relative w-full">
-                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-emerald-600/70 dark:text-emerald-400/70" />
-                    <input
-                      type="text"
-                      value={tahfizhSearch}
-                      onChange={(e) => setTahfizhSearch(e.target.value)}
-                      placeholder="Cari nama santri binaan, NIS, NISN, unit, atau kelas rombel..."
-                      className="w-full h-9 pl-10 pr-9 rounded-xl text-xs bg-white dark:bg-[#151D2A] border-2 border-[#b6f6d9] dark:border-emerald-800/60 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 text-slate-900 dark:text-white placeholder:text-slate-400 shadow-2xs font-medium"
-                    />
-                    {tahfizhSearch && (
-                      <button
-                        type="button"
-                        onClick={() => setTahfizhSearch('')}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer p-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                        title="Hapus pencarian"
-                      >
-                        <X className="size-3.5" />
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                {/* ── TOOLBAR BARIS 3: Filter Bar Terstruktur & Rapi (Unit, Rombel, Urutkan, Tampilkan, Reset) ── */}
-                <div className="bg-white dark:bg-[#1B2433] dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/80 p-3 sm:px-5 sm:py-3">
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-                    {/* Left: Filter Controls Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-2.5 flex-1 min-w-0">
-                      {/* Unit Dropdown / Locked Unit Badge */}
-                      {isGlobalTahfizhScope ? (
-                        <div className="w-full lg:w-auto lg:min-w-[220px]">
+                }
+                search={tahfizhSearch}
+                onSearchChange={(val) => {
+                  setTahfizhSearch(val)
+                  setTahfizhPage(1)
+                }}
+                searchPlaceholder="Cari nama santri binaan, NIS, NISN, unit, atau kelas rombel..."
+                hasActiveFilters={Boolean(
+                  tahfizhSearch ||
+                  (isGlobalTahfizhScope && selectedTahfizhUnit !== 'semua') ||
+                  tahfizhFilterClass !== 'all' ||
+                  tahfizhSortOrder !== 'highest' ||
+                  tahfizhPerPage !== 10
+                )}
+                onResetFilters={() => {
+                  setTahfizhSearch('')
+                  if (isGlobalTahfizhScope) setSelectedTahfizhUnit('semua')
+                  setTahfizhFilterClass('all')
+                  setTahfizhSortOrder('highest')
+                  setTahfizhPerPage(10)
+                  setTahfizhPage(1)
+                }}
+                emptyTitle="Belum ada data santri Tahfizh"
+                emptyDescription="Data pencapaian hafalan santri akan muncul di sini setelah setoran dicatat."
+                filteredEmptyTitle="Tidak ada data pencapaian tahfizh yang sesuai dengan filter"
+                filteredEmptyDescription="Coba ubah kata kunci pencarian, unit pendidikan, atau rombel yang dipilih."
+                filters={
+                  <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-2.5 w-full">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 flex-1 min-w-0">
+                      {/* 1. Induk Filter: Unit Pendidikan */}
+                      <div>
+                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                          Unit Pendidikan
+                        </label>
+                        {isGlobalTahfizhScope ? (
                           <HeroUiFilterSelect
                             id="filter-unit-tahfizh"
                             value={selectedTahfizhUnit}
                             onChange={(val) => {
                               setSelectedTahfizhUnit(val)
+                              setTahfizhFilterClass('all')
                               setTahfizhPage(1)
                             }}
                             options={[
@@ -9139,27 +9641,31 @@ export default function TeacherTeachingWorkspacePage() {
                             icon={School}
                             ariaLabel="Filter Unit Pendidikan Tahfizh"
                             popoverWidth="min-w-[240px]"
+                            className="!w-full !block"
                             searchable
                             align="left"
                           />
-                        </div>
-                      ) : (
-                        <div
-                          title="Unit Terkunci: Menampilkan data khusus unit wewenang Anda"
-                          className="inline-flex h-9 items-center justify-between gap-2 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-white/90 dark:bg-emerald-950/60 dark:border-emerald-800/60 px-3.5 text-xs font-bold text-emerald-800 dark:text-emerald-200 shadow-2xs w-full lg:w-auto shrink-0"
-                        >
-                          <div className="flex items-center gap-2 min-w-0">
-                            <School className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                            <span className="truncate max-w-[210px] font-extrabold">
-                              {teacherProfile?.education_unit || user?.education_unit?.name || user?.unit_name || 'Unit Terikat'}
-                            </span>
+                        ) : (
+                          <div
+                            title="Unit Terkunci: Menampilkan data khusus unit wewenang Anda"
+                            className="inline-flex h-10 items-center justify-between gap-2 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-xs bg-white/90 dark:bg-emerald-950/60 px-3.5 text-xs font-bold text-emerald-800 dark:text-emerald-200 w-full"
+                          >
+                            <div className="flex items-center gap-2 min-w-0">
+                              <School className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                              <span className="truncate font-extrabold">
+                                {teacherProfile?.education_unit || user?.education_unit?.name || user?.unit_name || 'Unit Terikat'}
+                              </span>
+                            </div>
+                            <Lock className="size-3 text-emerald-500/80 shrink-0 ml-1" />
                           </div>
-                          <Lock className="size-3 text-emerald-500/80 shrink-0 ml-1" />
-                        </div>
-                      )}
+                        )}
+                      </div>
 
-                      {/* Rombel Dropdown */}
-                      <div className="w-full lg:w-auto lg:min-w-[190px]">
+                      {/* 2. Turunan Unit: Rombel */}
+                      <div>
+                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                          Rombel {isGlobalTahfizhScope && selectedTahfizhUnit !== 'semua' ? `(${filteredTahfizhClasses.length})` : ''}
+                        </label>
                         <HeroUiFilterSelect
                           id="filter-rombel-tahfizh"
                           value={tahfizhFilterClass}
@@ -9168,8 +9674,13 @@ export default function TeacherTeachingWorkspacePage() {
                             setTahfizhPage(1)
                           }}
                           options={[
-                            { value: 'all', label: '✨ Semua Rombel' },
-                            ...classes.map((cls) => ({
+                            {
+                              value: 'all',
+                              label: isGlobalTahfizhScope && selectedTahfizhUnit !== 'semua'
+                                ? `✨ Semua Rombel (${filteredTahfizhClasses.length})`
+                                : '✨ Semua Rombel',
+                            },
+                            ...filteredTahfizhClasses.map((cls) => ({
                               value: String(cls.id),
                               label: `${cls.nama_kelas || cls.name}${cls.kode_kelas ? ` · ${cls.kode_kelas}` : ''}`,
                             })),
@@ -9178,18 +9689,23 @@ export default function TeacherTeachingWorkspacePage() {
                           icon={Layers}
                           ariaLabel="Filter Rombel Tahfizh"
                           popoverWidth="min-w-[210px]"
+                          className="!w-full !block"
                           searchable
                           align="left"
                         />
                       </div>
 
-                      {/* Urutkan Dropdown */}
-                      <div className="w-full lg:w-auto lg:min-w-[230px]">
+                      {/* 3. Urutkan */}
+                      <div>
+                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                          Urutkan Peringkat
+                        </label>
                         <HeroUiFilterSelect
                           id="filter-sort-tahfizh"
                           value={tahfizhSortOrder}
                           onChange={(val) => {
                             setTahfizhSortOrder(val)
+                            setTahfizhTableSort({ key: null, dir: 'desc' })
                             setTahfizhPage(1)
                           }}
                           options={[
@@ -9203,12 +9719,16 @@ export default function TeacherTeachingWorkspacePage() {
                           icon={Trophy}
                           ariaLabel="Urutkan Leaderboard Tahfizh"
                           popoverWidth="min-w-[240px]"
+                          className="!w-full !block"
                           align="left"
                         />
                       </div>
 
-                      {/* Limit Per Halaman Dropdown */}
-                      <div className="w-full lg:w-auto lg:min-w-[190px]">
+                      {/* 4. Limit Per Halaman */}
+                      <div>
+                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                          Data Per Halaman
+                        </label>
                         <HeroUiFilterSelect
                           id="filter-limit-tahfizh"
                           value={String(tahfizhPerPage)}
@@ -9226,240 +9746,240 @@ export default function TeacherTeachingWorkspacePage() {
                           icon={Eye}
                           ariaLabel="Tampilkan per halaman"
                           popoverWidth="min-w-[200px]"
+                          className="!w-full !block"
                           align="left"
                         />
                       </div>
                     </div>
 
-                    {/* Right: Reset Filter Button */}
-                    {(tahfizhSearch || (isGlobalTahfizhScope && selectedTahfizhUnit !== 'semua') || tahfizhFilterClass !== 'all' || tahfizhSortOrder !== 'highest' || tahfizhPerPage !== 10) && (
-                      <SquircleActionButton
-                        variant="delete"
-                        icon={RefreshCw}
-                        label="Reset Filter"
-                        onClick={() => {
-                          setTahfizhSearch('')
-                          if (isGlobalTahfizhScope) setSelectedTahfizhUnit('semua')
-                          setTahfizhFilterClass('all')
-                          setTahfizhSortOrder('highest')
-                          setTahfizhPerPage(10)
-                          setTahfizhPage(1)
-                        }}
-                        title="Reset Semua Filter"
-                        showLabel
-                      />
+                    {(tahfizhSearch || (isGlobalTahfizhScope && selectedTahfizhUnit !== 'semua') || tahfizhFilterClass !== 'all' || tahfizhSortOrder !== 'highest' || tahfizhTableSort?.key || tahfizhPerPage !== 10) && (
+                      <div className="shrink-0">
+                        <SquircleActionButton
+                          variant="delete"
+                          icon={RefreshCw}
+                          label="Reset Filter"
+                          onClick={() => {
+                            setTahfizhSearch('')
+                            if (isGlobalTahfizhScope) setSelectedTahfizhUnit('semua')
+                            setTahfizhFilterClass('all')
+                            setTahfizhSortOrder('highest')
+                            setTahfizhTableSort({ key: null, dir: 'desc' })
+                            setTahfizhPerPage(10)
+                            setTahfizhPage(1)
+                          }}
+                          title="Reset Semua Filter"
+                          showLabel
+                        />
+                      </div>
                     )}
                   </div>
-                </div>
-
-                {/* Mobile Card View */}
-                <div className="divide-y divide-emerald-100/80 md:hidden dark:divide-emerald-900/40">
-                  {paginatedTahfizhLeaderboard.map(({ student, latest, totalAyat, completedSurahs, totalSetoran, unitName, className }, index) => {
-                    const currentPerPage = tahfizhPerPage === 'all' ? sortedTahfizhLeaderboard.length : (Number(tahfizhPerPage) || TAHFIZH_PER_PAGE)
-                    const absoluteIndex = (tahfizhPage - 1) * currentPerPage + index
-                    // Syarat medali Gold, Perak, Tembaga: Harus yang terbanyak hafalan dan memiliki hafalan (> 0 ayat / setoran)
-                    const hasHafalan = (totalAyat > 0 || totalSetoran > 0)
-                    const isTop1 = absoluteIndex === 0 && hasHafalan
-                    const isTop2 = absoluteIndex === 1 && hasHafalan
-                    const isTop3 = absoluteIndex === 2 && hasHafalan
-                    return (
-                      <article key={student.id} className="p-4 space-y-3">
-                        <div className="flex items-start justify-between gap-3">
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <span className={`inline-flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-black ${isTop1 ? 'bg-amber-100 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60' :
-                              isTop2 ? 'bg-slate-200 text-slate-800 border border-emerald-200/80 dark:border-emerald-800/60' :
-                                isTop3 ? 'bg-orange-100 text-orange-800 border border-emerald-200/80' :
-                                  'bg-slate-100 text-slate-600 dark:bg-emerald-950/60 dark:text-emerald-300'
-                              }`}>
-                              {isTop1 ? '🥇' : isTop2 ? '🥈' : isTop3 ? '🥉' : `#${absoluteIndex + 1}`}
+                }
+                data={tahfizhLeaderboardRows}
+                keyField="id"
+                isLoading={loading}
+                serverControlled
+                sortKey={tahfizhTableSort.key}
+                sortDir={tahfizhTableSort.dir}
+                onSortChange={(key, dir) => {
+                  setTahfizhTableSort({ key, dir })
+                  setTahfizhPage(1)
+                }}
+                onView={(row) => openTahfizhDetail(row.student)}
+                extraItems={(row) => [
+                  {
+                    label: 'Input Tahfizh',
+                    icon: Plus,
+                    onClick: () => openTahfizhForm(row.student),
+                  },
+                ]}
+                page={tahfizhPage}
+                totalPages={totalTahfizhPages}
+                totalItems={sortedTahfizhLeaderboard.length}
+                itemsPerPage={tahfizhPerPage === 'all' ? Math.max(sortedTahfizhLeaderboard.length, 1) : (Number(tahfizhPerPage) || TAHFIZH_PER_PAGE)}
+                onPageChange={(p) => setTahfizhPage(p)}
+                showPagination={sortedTahfizhLeaderboard.length > 0 && tahfizhPerPage !== 'all'}
+                columns={[
+                  {
+                    key: 'rank',
+                    label: 'Rank',
+                    sortable: true,
+                    className: 'w-16 text-center',
+                    render: (row) => (
+                      <div className="flex justify-center">
+                        <span className={`inline-flex size-7 items-center justify-center rounded-full text-xs font-black ${
+                          row.isTop1 ? 'bg-amber-100 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs' :
+                          row.isTop2 ? 'bg-slate-200 text-slate-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs' :
+                          row.isTop3 ? 'bg-orange-100 text-orange-800 border border-emerald-200/80 shadow-xs' :
+                          'bg-slate-100 text-slate-600 dark:bg-emerald-950/60 dark:text-emerald-300'
+                        }`}>
+                          {row.isTop1 ? '🥇' : row.isTop2 ? '🥈' : row.isTop3 ? '🥉' : `#${row.rankNumber ?? (row.absoluteIndex + 1)}`}
+                        </span>
+                      </div>
+                    ),
+                  },
+                  {
+                    key: 'student',
+                    label: 'Santri Binaan',
+                    sortable: true,
+                    render: (row) => (
+                      <div>
+                        <p className="font-extrabold text-slate-900 dark:text-white">{row.student.nama_lengkap}</p>
+                        <p className="mt-0.5 text-[10px] text-slate-500 font-medium">NIS: {row.student.nis || row.student.nisn || 'N/A'}</p>
+                      </div>
+                    ),
+                  },
+                  {
+                    key: 'unitClass',
+                    label: 'Unit & Rombel',
+                    sortable: true,
+                    render: (row) => (
+                      <div className="space-y-1">
+                        <span className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-extrabold border ${
+                          row.unitName.includes('SMA') ? 'bg-blue-50 text-blue-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/40 dark:text-blue-300' :
+                          row.unitName.includes('SMP') ? 'bg-indigo-50 text-indigo-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950/40 dark:text-indigo-300' :
+                          row.unitName.includes('SD') ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300' :
+                          'bg-amber-50 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300'
+                        }`}>
+                          {row.unitName}
+                        </span>
+                        <p className="text-[11px] font-bold text-slate-700 dark:text-slate-200">{row.className}</p>
+                      </div>
+                    ),
+                  },
+                  {
+                    key: 'latest',
+                    label: 'Capaian & Setoran',
+                    sortable: true,
+                    render: (row) => {
+                      if (!row.latest) {
+                        return <span className="text-slate-400 italic">Belum ada capaian</span>
+                      }
+                      const resolvedSNum = resolveTahfizhSurahNumber(row.latest)
+                      const juzVal = row.latest.metadata?.juz || row.latest.calculated_juz || (resolvedSNum > 0 ? getQuranJuz(resolvedSNum, row.latest.hafalan_ayah_start) : null) || '-'
+                      const latestType = row.latest.metadata?.type || row.latest.type || (resolvedSNum > 0 ? 'Ziyadah' : 'Murajaah')
+                      return (
+                        <div className="space-y-1">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="inline-block rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.2 text-[9.5px] font-bold">
+                              Juz {juzVal}
                             </span>
-                            <div className="min-w-0">
-                              <h4 className=" text-sm font-black text-slate-900 dark:text-white">{student.nama_lengkap}</h4>
-                              <p className="text-[10px] text-slate-500">{student.nis || student.nisn || 'NIS N/A'} · {className}</p>
-                            </div>
+                            <span className="font-black text-[#059669] dark:text-[#10B981]">{row.latest.hafalan_surah_name}</span>
                           </div>
-                          <span className="shrink-0 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-0.5 text-xs font-black">
-                            {totalAyat} ayat
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="rounded-md bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-sky-950/40 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                            {unitName}
-                          </span>
-                        </div>
-                        <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60 text-xs">
-                          {latest ? (
-                            <>
-                              <p className="font-bold text-slate-800 dark:text-slate-100">
-                                Juz {latest.metadata?.juz || '-'} · <span className="text-[#059669] dark:text-[#10B981]">{latest.hafalan_surah_name}</span>
-                              </p>
-                              <p className="mt-1 text-xs text-slate-500">
-                                Ayat {latest.hafalan_ayah_start}–{latest.hafalan_ayah_end} · {latest.record_date}
-                              </p>
-                            </>
-                          ) : (
-                            <p className="text-slate-400">Belum ada setoran Tahfizh.</p>
+                          <p className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                            Ayat {row.latest.hafalan_ayah_start}–{row.latest.hafalan_ayah_end} · <span className="text-[10px] text-slate-500 font-medium">{row.latest.record_date}</span> · <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">{latestType}</span>
+                          </p>
+                          {row.latestMurajaah && row.latestMurajaah.id !== row.latest.id && (
+                            <p className="text-[10px] font-medium text-sky-700 dark:text-sky-300">
+                              Murajaah: {row.latestMurajaah.hafalan_surah_name} ({row.latestMurajaah.hafalan_ayah_start}–{row.latestMurajaah.hafalan_ayah_end}) · {row.latestMurajaah.record_date}
+                            </p>
                           )}
-                          <p className="mt-2 text-[10px] text-slate-500 font-semibold">{completedSurahs} surah · {totalSetoran} setoran</p>
                         </div>
-                        <div className="grid grid-cols-2 gap-2">
-                          <button
-                            type="button"
-                            onClick={() => openTahfizhDetail(student)}
-                            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-sky-50 text-xs font-bold text-sky-700 hover:bg-sky-100 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 transition-all cursor-pointer"
-                          >
-                            <Eye className="size-3.5" /> Lihat Detail
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => openTahfizhForm(student)}
-                            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] dark:text-white text-xs font-bold hover:from-emerald-700 hover:to-teal-700 transition-all cursor-pointer shadow-xs"
-                          >
-                            <Plus className="size-3.5 text-emerald-600" /> Input Tahfizh
-                          </button>
+                      )
+                    },
+                  },
+                  {
+                    key: 'totalAyat',
+                    label: 'Akumulasi Hafalan',
+                    sortable: true,
+                    className: 'text-center',
+                    render: (row) => (
+                      <div className="text-center space-y-1">
+                        <p className="font-black text-emerald-700 dark:text-emerald-400 text-sm">{row.totalAyat} ayat</p>
+                        <p className="text-[10px] text-slate-500 font-medium">{row.completedSurahs} surah tuntas · {row.totalSetoran} setoran</p>
+                        {Array.isArray(row.surahDetails) && row.surahDetails.length > 0 && (
+                          <div className="flex flex-wrap justify-center gap-1 pt-0.5 max-w-[230px] mx-auto">
+                            {row.surahDetails.map((sd) => (
+                              <span
+                                key={sd.surahNumber}
+                                title={`${sd.surahName}: ${sd.ayats}${sd.totalAyatSurah ? ` / ${sd.totalAyatSurah}` : ''} ayat`}
+                                className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9.5px] font-bold border ${
+                                  sd.isCompleted
+                                    ? 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/70'
+                                    : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+                                }`}
+                              >
+                                <span>{sd.surahName}:</span>
+                                <span className="font-black">
+                                  {sd.totalAyatSurah ? `${sd.ayats}/${sd.totalAyatSurah}` : `${sd.ayats}`}
+                                </span>
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ),
+                  },
+                ]}
+                renderMobileCard={({ row }) => {
+                  if (!row?.student) return null
+                  return (
+                  <article key={row.id} className="space-y-3 p-4 border-b border-emerald-100/80 dark:border-emerald-900/40 last:border-b-0">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className={`inline-flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-black ${
+                          row.isTop1 ? 'bg-amber-100 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs' :
+                          row.isTop2 ? 'bg-slate-200 text-slate-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs' :
+                          row.isTop3 ? 'bg-orange-100 text-orange-800 border border-emerald-200/80 shadow-xs' :
+                          'bg-slate-100 text-slate-600 dark:bg-emerald-950/60 dark:text-emerald-300'
+                        }`}>
+                          {row.isTop1 ? '🥇' : row.isTop2 ? '🥈' : row.isTop3 ? '🥉' : `#${row.rankNumber ?? (row.absoluteIndex + 1)}`}
+                        </span>
+                        <div className="min-w-0">
+                          <h4 className="text-sm font-black text-slate-900 dark:text-white">{row.student.nama_lengkap}</h4>
+                          <p className="text-[10px] text-slate-500">{row.student.nis || row.student.nisn || 'NIS N/A'} · {row.className}</p>
                         </div>
-                      </article>
-                    )
-                  })}
-                </div>
-
-                {/* Desktop Datatable */}
-                <div className="hidden md:block overflow-x-auto">
-                  <table className="w-full table-fixed text-left text-xs">
-                    <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
-                      <tr>
-                        <th className="w-16 p-3.5 text-center">Rank</th>
-                        <th className="p-3.5">Santri Binaan</th>
-                        <th className="p-3.5">Unit Sekolah</th>
-                        <th className="p-3.5">Kelas &amp; Rombel</th>
-                        <th className="p-3.5">Capaian Terakhir</th>
-                        <th className="p-3.5">Riwayat Setoran</th>
-                        <th className="p-3.5 text-center">Akumulasi Hafalan</th>
-                        <th className="w-32 p-3.5 text-right">Aksi</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
-                      {paginatedTahfizhLeaderboard.map(({ student, latest, totalAyat, completedSurahs, totalSetoran, unitName, className }, index) => {
-                        const currentPerPage = tahfizhPerPage === 'all' ? sortedTahfizhLeaderboard.length : (Number(tahfizhPerPage) || TAHFIZH_PER_PAGE)
-                        const absoluteIndex = (tahfizhPage - 1) * currentPerPage + index
-                        // Syarat medali Gold, Perak, Tembaga: Harus yang terbanyak hafalan dan memiliki hafalan (> 0 ayat / setoran)
-                        const hasHafalan = (totalAyat > 0 || totalSetoran > 0)
-                        const isTop1 = absoluteIndex === 0 && hasHafalan
-                        const isTop2 = absoluteIndex === 1 && hasHafalan
-                        const isTop3 = absoluteIndex === 2 && hasHafalan
-                        return (
-                          <tr key={student.id} className="hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 transition-colors">
-                            <td className="p-3.5 text-center">
-                              <span className={`inline-flex size-7 items-center justify-center rounded-full text-xs font-black ${isTop1 ? 'bg-amber-100 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs' :
-                                isTop2 ? 'bg-slate-200 text-slate-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs' :
-                                  isTop3 ? 'bg-orange-100 text-orange-800 border border-emerald-200/80 shadow-xs' :
-                                    'bg-slate-100 text-slate-600 dark:bg-emerald-950/60 dark:text-emerald-300'
-                                }`}>
-                                {isTop1 ? '🥇' : isTop2 ? '🥈' : isTop3 ? '🥉' : `#${absoluteIndex + 1}`}
-                              </span>
-                            </td>
-                            <td className="p-3.5">
-                              <p className="font-extrabold text-slate-900 dark:text-white">{student.nama_lengkap}</p>
-                              <p className="mt-0.5 text-[10px] text-slate-500 font-medium">NIS: {student.nis || student.nisn || 'N/A'}</p>
-                            </td>
-                            <td className="p-3.5">
-                              <span className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-extrabold border ${unitName.includes('SMA') ? 'bg-blue-50 text-blue-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/40 dark:text-blue-300 dark:border-emerald-800/60' :
-                                unitName.includes('SMP') ? 'bg-indigo-50 text-indigo-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-emerald-800/60' :
-                                  unitName.includes('SD') ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60' :
-                                    'bg-amber-50 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 dark:border-emerald-800/60'
-                                }`}>
-                                {unitName}
-                              </span>
-                            </td>
-                            <td className="p-3.5">
-                              <span className="font-bold text-slate-800 dark:text-slate-200">{className}</span>
-                            </td>
-                            <td className="p-3.5">
-                              {latest ? (
-                                <div>
-                                  <span className="inline-block rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.2 text-[9.5px] font-bold">
-                                    Juz {latest.metadata?.juz || '-'}
-                                  </span>
-                                  <p className="mt-1 font-black text-[#059669] dark:text-[#10B981]">{latest.hafalan_surah_name}</p>
-                                </div>
-                              ) : (
-                                <span className="text-slate-400 italic">Belum ada capaian</span>
-                              )}
-                            </td>
-                            <td className="p-3.5">
-                              {latest ? (
-                                <div>
-                                  <p className="font-semibold text-slate-800 dark:text-slate-200">
-                                    Ayat {latest.hafalan_ayah_start}–{latest.hafalan_ayah_end}
-                                  </p>
-                                  <p className="mt-0.5 text-[10px] text-slate-500 font-medium">
-                                    {latest.record_date} · <span className="font-semibold text-emerald-700 dark:text-emerald-400">{latest.metadata?.type || 'Ziyadah'}</span>
-                                  </p>
-                                </div>
-                              ) : (
-                                <span className="text-slate-400">—</span>
-                              )}
-                            </td>
-                            <td className="p-3.5 text-center">
-                              <p className="font-black text-emerald-700 dark:text-emerald-400 text-sm">{totalAyat} ayat</p>
-                              <p className="text-[10px] text-slate-500 font-medium mt-0.5">{completedSurahs} surah · {totalSetoran} setoran</p>
-                            </td>
-                            <td className="p-3.5 text-right">
-                              <div className="inline-flex items-center gap-1.5 justify-end">
-                                <button
-                                  type="button"
-                                  onClick={() => openTahfizhDetail(student)}
-                                  title="Lihat detail jurnal"
-                                  aria-label={`Lihat detail jurnal ${student.nama_lengkap}`}
-                                  className="inline-flex size-8.5 items-center justify-center rounded-xl border-2 border-sky-200 dark:border-sky-800/60 shadow-xs bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900 text-sky-700 dark:text-sky-300 transition-all cursor-pointer active:scale-95"
-                                >
-                                  <Eye className="size-4" />
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => openTahfizhForm(student)}
-                                  title="Input Tahfizh"
-                                  aria-label={`Input Tahfizh ${student.nama_lengkap}`}
-                                  className="inline-flex size-8.5 items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-all cursor-pointer shadow-xs active:scale-95"
-                                >
-                                  <Plus className="size-4 text-white" />
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        )
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-
-                {!loading && sortedTahfizhLeaderboard.length === 0 && (
-                  <div className="p-12 text-center">
-                    <Users className="mx-auto size-9 text-slate-300 dark:text-slate-600" />
-                    <p className="mt-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                      Tidak ada data pencapaian tahfizh yang sesuai dengan filter.
-                    </p>
-                  </div>
-                )}
-
-                {/* Footer Pagination Controls */}
-                <div className="w-full border-t border-emerald-200/80 dark:border-emerald-800/80 px-4 py-3.5 sm:px-6 bg-white dark:bg-[#1B2433] flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                    Menampilkan <span className="font-bold text-slate-800 dark:text-slate-200">{sortedTahfizhLeaderboard.length > 0 ? (tahfizhPage - 1) * (tahfizhPerPage === 'all' ? sortedTahfizhLeaderboard.length : Number(tahfizhPerPage)) + 1 : 0}</span> s.d. <span className="font-bold text-slate-800 dark:text-slate-200">{tahfizhPerPage === 'all' ? sortedTahfizhLeaderboard.length : Math.min(tahfizhPage * Number(tahfizhPerPage), sortedTahfizhLeaderboard.length)}</span> dari <span className="font-bold text-slate-800 dark:text-slate-200">{sortedTahfizhLeaderboard.length}</span> santri binaan
-                  </div>
-                  {totalTahfizhPages > 1 && (
-                    <div className="w-full sm:w-auto">
-                      <Pagination
-                        currentPage={tahfizhPage}
-                        totalPages={totalTahfizhPages}
-                        onPageChange={(p) => setTahfizhPage(p)}
-                        sideLayout="full"
-                        variant="default"
-                      />
+                      </div>
+                      <span className="shrink-0 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-0.5 text-xs font-black">
+                        {row.totalAyat} ayat
+                      </span>
                     </div>
-                  )}
-                </div>
-              </div>
+                    <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60 text-xs">
+                      {row.latest ? (
+                        <>
+                          <p className="font-bold text-slate-800 dark:text-slate-100">
+                            Juz {row.latest.metadata?.juz || row.latest.calculated_juz || (resolveTahfizhSurahNumber(row.latest) > 0 ? getQuranJuz(resolveTahfizhSurahNumber(row.latest), row.latest.hafalan_ayah_start) : null) || '-'} · <span className="text-[#059669] dark:text-[#10B981]">{row.latest.hafalan_surah_name}</span>
+                          </p>
+                          <p className="mt-1 text-xs text-slate-500">
+                            Ayat {row.latest.hafalan_ayah_start}–{row.latest.hafalan_ayah_end} · {row.latest.record_date}
+                          </p>
+                          {Array.isArray(row.surahDetails) && row.surahDetails.length > 0 && (
+                            <div className="mt-2 flex flex-wrap gap-1">
+                              {row.surahDetails.map((sd) => (
+                                <span
+                                  key={sd.surahNumber}
+                                  className="inline-flex items-center gap-1 rounded-md bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 px-1.5 py-0.5 text-[10px] font-bold text-slate-700 dark:text-slate-300"
+                                >
+                                  {sd.surahName}: {sd.totalAyatSurah ? `${sd.ayats}/${sd.totalAyatSurah}` : `${sd.ayats}`}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <p className="text-slate-400">Belum ada setoran Tahfizh.</p>
+                      )}
+                      <p className="mt-2 text-[10px] text-slate-500 font-semibold">{row.completedSurahs} surah · {row.totalSetoran} setoran</p>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => openTahfizhDetail(row.student)}
+                        className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-sky-50 text-xs font-bold text-sky-700 hover:bg-sky-100 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 transition-all cursor-pointer"
+                      >
+                        <Eye className="size-3.5" /> Lihat Detail
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openTahfizhForm(row.student)}
+                        className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-emerald-50 text-xs font-bold text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 transition-all cursor-pointer"
+                      >
+                        <Plus className="size-3.5 text-emerald-600" /> Input Tahfizh
+                      </button>
+                    </div>
+                  </article>
+                  )
+                }}
+              />
             </section>
           )}
 
@@ -9566,13 +10086,16 @@ export default function TeacherTeachingWorkspacePage() {
               </div>
 
               {/* Filter Bar */}
-              <div className="border-b border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/60 dark:bg-slate-900/40 px-5 py-3">
+              <div className="border-b border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/60 dark:bg-slate-900/40 px-5 py-3 space-y-2.5">
                 <div className="grid gap-3 md:grid-cols-[1fr_200px_180px]">
                   <div className="relative">
                     <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
                     <input
                       value={studentNoteSearch}
-                      onChange={(e) => setStudentNoteSearch(e.target.value)}
+                      onChange={(e) => {
+                        setStudentNoteSearch(e.target.value)
+                        setCatatanPage(1)
+                      }}
                       placeholder="Cari siswa, judul, atau isi catatan..."
                       className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-9 pr-3 text-xs font-bold text-slate-800 dark:bg-slate-900 dark:text-slate-100 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                     />
@@ -9580,7 +10103,10 @@ export default function TeacherTeachingWorkspacePage() {
                   <div>
                     <HeroUiFilterSelect
                       value={studentNoteCategory}
-                      onChange={(val) => setStudentNoteCategory(val)}
+                      onChange={(val) => {
+                        setStudentNoteCategory(val)
+                        setCatatanPage(1)
+                      }}
                       options={[
                         { value: 'semua', label: 'Semua Kategori' },
                         ...['Akademik', 'Perilaku', 'Kedisiplinan', 'Prestasi', 'Konseling', 'Tahfizh', 'Ibadah', 'Kesehatan'].map((cat) => ({
@@ -9596,7 +10122,10 @@ export default function TeacherTeachingWorkspacePage() {
                   <div>
                     <HeroUiFilterSelect
                       value={studentNotePriority}
-                      onChange={(val) => setStudentNotePriority(val)}
+                      onChange={(val) => {
+                        setStudentNotePriority(val)
+                        setCatatanPage(1)
+                      }}
                       options={[
                         { value: 'semua', label: 'Semua Prioritas' },
                         { value: 'low', label: 'Rendah' },
@@ -9610,11 +10139,25 @@ export default function TeacherTeachingWorkspacePage() {
                     />
                   </div>
                 </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+                  <div className="flex items-center gap-2">
+                    <span className="text-slate-500 dark:text-slate-400 font-medium">Batas Baris:</span>
+                    <span className="inline-flex items-center rounded-lg bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-0.5 text-[11px] font-black text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                      {catatanPerPage} data / halaman
+                    </span>
+                  </div>
+                  <div className="text-slate-500 dark:text-slate-400 font-medium">
+                    Menampilkan <strong className="text-emerald-700 dark:text-emerald-300">{catatanStudents.length}</strong> siswa
+                  </div>
+                </div>
               </div>
 
               {/* Mobile Card View for Catatan Siswa (screens < lg) */}
               <div className="block lg:hidden divide-y divide-emerald-100/80 p-3 dark:divide-emerald-900/40">
-                {catatanStudents.map((student, index) => {
+                {catatanStudents
+                  .slice((catatanPage - 1) * catatanPerPage, catatanPage * catatanPerPage)
+                  .map((student, index) => {
+                  const absoluteIndex = (catatanPage - 1) * catatanPerPage + index + 1;
                   const notes = studentNotes.filter((note) => note.student_id === student.id);
                   const latest = notes[0];
                   const isSigned = latest?.signature_status === 'signed' || Boolean(latest?.signed_by_user_id && latest?.signed_at);
@@ -9623,12 +10166,12 @@ export default function TeacherTeachingWorkspacePage() {
                   return (
                     <div
                       key={student.id}
-                      className="rounded-xl border border-emerald-200/80 bg-white p-3.5 mb-2.5 shadow-xs dark:border-emerald-800/60 dark:bg-[#151F2E]"
+                      className="rounded-2xl border-2 border-emerald-200/80 bg-white p-3.5 mb-2.5 shadow-xs dark:border-emerald-800/60 dark:bg-[#151F2E]"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2.5 min-w-0">
                           <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
-                            {index + 1}
+                            {absoluteIndex}
                           </span>
                           <div className="min-w-0">
                             <p className="truncate text-xs font-bold text-slate-900 dark:text-white">
@@ -9684,45 +10227,55 @@ export default function TeacherTeachingWorkspacePage() {
                           <button
                             type="button"
                             onClick={() => openStudentDetail(student)}
-                            className="inline-flex h-8 items-center justify-center gap-1 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-sky-50 px-2.5 text-[10px] font-bold text-sky-700 hover:bg-sky-100 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300"
+                            title={`Lihat Riwayat Catatan (${notes.length})`}
+                            className="relative inline-flex size-8 items-center justify-center rounded-xl bg-sky-600 hover:bg-sky-700 text-white shadow-xs transition active:scale-95"
                           >
-                            <Eye className="h-3.5 w-3.5" /> Lihat
+                            <Eye className="h-3.5 w-3.5" />
+                            {notes.length > 0 && (
+                              <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full bg-amber-400 text-slate-950 text-[9px] font-black shadow-xs">
+                                {notes.length}
+                              </span>
+                            )}
                           </button>
                           <button
                             type="button"
                             onClick={() => handlePrintWeeklyEvaluation(student)}
-                            className="inline-flex h-8 items-center justify-center gap-1 rounded-xl border border-emerald-200/80 bg-orange-50 px-2 text-[10px] font-bold text-orange-700 hover:bg-orange-100 dark:border-emerald-800/60 dark:bg-orange-950/60 dark:text-orange-300"
+                            title="Cetak Evaluasi Mingguan"
+                            className="inline-flex size-8 items-center justify-center rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition active:scale-95"
                           >
                             <Printer className="h-3.5 w-3.5" />
                           </button>
                           <button
                             type="button"
                             onClick={() => openCatatanForm(null, student)}
-                            className="inline-flex h-8 items-center justify-center gap-1 rounded-xl bg-[#059669] px-2.5 text-[10px] font-bold text-white hover:bg-emerald-800"
+                            title="Tambah Catatan Siswa"
+                            className="inline-flex size-8 items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition active:scale-95"
                           >
-                            <Plus className="h-3.5 w-3.5" /> Catatan
+                            <Plus className="h-3.5 w-3.5" />
                           </button>
                           <button
                             type="button"
                             onClick={() => openPelanggaranModal(student)}
-                            title="Catat Penilaian Perilaku / Pelanggaran Tata Tertib TU"
-                            className="inline-flex h-8 items-center justify-center gap-1 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-rose-50 px-2.5 text-[10px] font-bold text-rose-700 hover:bg-rose-100 transition dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300"
+                            title="Catat Penilaian Perilaku / Tata Tertib TU"
+                            className="inline-flex size-8 items-center justify-center rounded-xl bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition active:scale-95"
                           >
-                            <ShieldAlert className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" /> Perilaku
+                            <ShieldAlert className="h-3.5 w-3.5" />
                           </button>
                           {latest?.teacher_id === teacherProfile?.id && (
                             <>
                               <button
                                 type="button"
                                 onClick={() => openCatatanForm(latest)}
-                                className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300"
+                                title="Edit Catatan Terakhir"
+                                className="inline-flex size-8 items-center justify-center rounded-xl bg-amber-500 hover:bg-amber-600 text-white shadow-xs transition active:scale-95"
                               >
                                 <Edit3 className="h-3.5 w-3.5" />
                               </button>
                               <button
                                 type="button"
                                 onClick={() => confirmDeleteModal('catatan', latest.id, latest.title)}
-                                className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-950/50 dark:text-rose-300"
+                                title="Hapus Catatan Terakhir"
+                                className="inline-flex size-8 items-center justify-center rounded-xl bg-rose-700 hover:bg-rose-800 text-white shadow-xs transition active:scale-95"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -9737,8 +10290,8 @@ export default function TeacherTeachingWorkspacePage() {
 
               {/* Datatable Body (Desktop / Tablet view >= lg) */}
               <div className="hidden lg:block overflow-x-auto">
-                <table className="w-full min-w-[1040px] table-fixed text-left text-xs">
-                  <colgroup><col className="w-14" /><col className="w-60" /><col className="w-36" /><col /><col className="w-20" /><col className="w-[430px]" /></colgroup>
+                <table className="w-full min-w-[820px] table-fixed text-left text-xs">
+                  <colgroup><col className="w-14" /><col className="w-56" /><col className="w-32" /><col /><col className="w-20" /><col className="w-64" /></colgroup>
                   <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
                     <tr>
                       <th className="px-4 py-3 font-bold text-center">No</th>
@@ -9770,14 +10323,17 @@ export default function TeacherTeachingWorkspacePage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
-                    {catatanStudents.map((student, index) => {
+                    {catatanStudents
+                      .slice((catatanPage - 1) * catatanPerPage, catatanPage * catatanPerPage)
+                      .map((student, index) => {
+                      const absoluteIndex = (catatanPage - 1) * catatanPerPage + index + 1;
                       const notes = studentNotes.filter((note) => note.student_id === student.id);
                       const latest = notes[0];
                       const isSigned = latest?.signature_status === 'signed' || Boolean(latest?.signed_by_user_id && latest?.signed_at);
                       const isStale = latest?.signature_status === 'signed_updated';
                       return (
-                        <tr key={student.id} className="h-[76px] hover:bg-emerald-50/40 dark:hover:bg-emerald-950/10">
-                          <td className="p-3 text-center font-mono text-slate-400">{index + 1}</td>
+                        <tr key={student.id} className="h-[76px] hover:bg-emerald-50/40 transition-colors dark:hover:bg-emerald-950/30">
+                          <td className="p-3 text-center font-mono text-slate-400">{absoluteIndex}</td>
                           <td className="overflow-hidden p-3">
                             <p className="truncate font-bold text-slate-900 dark:text-white" title={student.nama_lengkap || student.full_name}>
                               {student.nama_lengkap || student.full_name}
@@ -9824,55 +10380,86 @@ export default function TeacherTeachingWorkspacePage() {
                           <td className="p-3 text-center">
                             <span className="font-black text-[#059669]">{notes.length}</span>
                           </td>
-                          <td className="whitespace-nowrap p-3 text-right">
+                          <td className="whitespace-nowrap p-3 text-right pr-5">
                             <div className="inline-flex items-center justify-end gap-1.5">
                               <button
                                 type="button"
                                 onClick={() => openStudentDetail(student)}
-                                className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-sky-50 px-2.5 text-[10px] font-bold text-sky-700 transition hover:bg-sky-100 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300"
+                                title={`Lihat Catatan (${notes.length})`}
+                                aria-label={`Lihat Catatan (${notes.length})`}
+                                className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-sky-600 hover:bg-sky-700 text-white shadow-xs transition-all active:scale-95"
                               >
-                                <Eye className="h-3.5 w-3.5 shrink-0" /> Lihat ({notes.length})
+                                <Eye className="h-3.5 w-3.5" />
+                                {notes.length > 0 && (
+                                  <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full bg-amber-400 text-slate-950 text-[9px] font-black shadow-xs">
+                                    {notes.length}
+                                  </span>
+                                )}
+                                <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
+                                  Lihat ({notes.length})
+                                </span>
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handlePrintWeeklyEvaluation(student)}
-                                title="Cetak Lembar Evaluasi Mingguan Santri"
-                                className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-emerald-200/80 bg-orange-50 px-2.5 text-[10px] font-bold text-orange-700 hover:bg-orange-100 transition dark:border-emerald-800/60 dark:bg-orange-950/60 dark:text-orange-300"
+                                title="Cetak Evaluasi Mingguan"
+                                aria-label="Cetak Evaluasi Mingguan"
+                                className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-all active:scale-95"
                               >
-                                <Printer className="h-3.5 w-3.5 shrink-0" /> Evaluasi
+                                <Printer className="h-3.5 w-3.5" />
+                                <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
+                                  Cetak Evaluasi
+                                </span>
                               </button>
                               <button
                                 type="button"
                                 onClick={() => openCatatanForm(null, student)}
-                                className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#059669] px-2.5 text-[10px] font-bold text-white hover:bg-emerald-800 transition"
+                                title="Tambah Catatan Siswa"
+                                aria-label="Tambah Catatan Siswa"
+                                className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-all active:scale-95"
                               >
-                                <Plus className="h-3.5 w-3.5 shrink-0" /> Catatan
+                                <Plus className="h-3.5 w-3.5" />
+                                <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
+                                  Tambah Catatan
+                                </span>
                               </button>
                               <button
                                 type="button"
                                 onClick={() => openPelanggaranModal(student)}
-                                title="Catat Penilaian Perilaku / Pelanggaran Tata Tertib TU"
-                                className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-rose-50 px-2.5 text-[10px] font-bold text-rose-700 hover:bg-rose-100 transition dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300"
+                                title="Penilaian Perilaku / Tata Tertib TU"
+                                aria-label="Penilaian Perilaku / Tata Tertib TU"
+                                className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition-all active:scale-95"
                               >
-                                <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-rose-600 dark:text-rose-400" /> Perilaku
+                                <ShieldAlert className="h-3.5 w-3.5" />
+                                <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
+                                  Penilaian Perilaku
+                                </span>
                               </button>
                               {latest?.teacher_id === teacherProfile?.id && (
                                 <>
                                   <button
                                     type="button"
                                     onClick={() => openCatatanForm(latest)}
-                                    title="Edit catatan terakhir"
-                                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300"
+                                    title="Edit Catatan Terakhir"
+                                    aria-label="Edit Catatan Terakhir"
+                                    className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-amber-500 hover:bg-amber-600 text-white shadow-xs transition-all active:scale-95"
                                   >
                                     <Edit3 className="h-3.5 w-3.5" />
+                                    <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
+                                      Edit Catatan
+                                    </span>
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => confirmDeleteModal('catatan', latest.id, latest.title)}
-                                    title="Hapus catatan terakhir"
-                                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-950/50 dark:text-rose-300"
+                                    title="Hapus Catatan Terakhir"
+                                    aria-label="Hapus Catatan Terakhir"
+                                    className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-rose-700 hover:bg-rose-800 text-white shadow-xs transition-all active:scale-95"
                                   >
                                     <Trash2 className="h-3.5 w-3.5" />
+                                    <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
+                                      Hapus Catatan
+                                    </span>
                                   </button>
                                 </>
                               )}
@@ -9885,15 +10472,39 @@ export default function TeacherTeachingWorkspacePage() {
                 </table>
                 {!loading && catatanStudents.length === 0 && <div className="py-12 text-center"><Users className="mx-auto h-9 w-9 text-slate-300" /><p className="mt-2 text-xs font-semibold text-slate-500">Tidak ada siswa pada rombel atau filter ini.</p></div>}
               </div>
+
+              {/* Pagination Kontrol Catatan Siswa (Maksimal 10 Baris) */}
+              {catatanStudents.length > catatanPerPage && (
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] px-5 py-3.5">
+                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    Menampilkan{' '}
+                    <strong className="text-emerald-700 dark:text-emerald-300">
+                      {(catatanPage - 1) * catatanPerPage + 1}
+                    </strong>{' '}
+                    s.d.{' '}
+                    <strong className="text-emerald-700 dark:text-emerald-300">
+                      {Math.min(catatanPage * catatanPerPage, catatanStudents.length)}
+                    </strong>{' '}
+                    dari <strong className="text-slate-900 dark:text-white">{catatanStudents.length}</strong> siswa
+                  </div>
+                  <Pagination
+                    currentPage={catatanPage}
+                    totalPages={Math.max(1, Math.ceil(catatanStudents.length / catatanPerPage))}
+                    onPageChange={setCatatanPage}
+                    sideLayout="full"
+                    variant="compact"
+                  />
+                </div>
+              )}
             </div>
           )}
 
           {/* TAB 9: LOG ABSENSI GURU (READ ONLY) */}
           {activeTab === 'log-absensi' && (() => {
             const logTotalCount = teacherLogAbsensi.length
-            const logHadirCount = teacherLogAbsensi.filter((l) => l.status === 'Hadir').length
-            const logTerlambatCount = teacherLogAbsensi.filter((l) => l.status === 'Terlambat').length
-            const logIzinSakitCount = teacherLogAbsensi.filter((l) => l.status === 'Izin' || l.status === 'Sakit').length
+            const logHadirCount = teacherLogAbsensi.filter((l) => String(l.status || '').toLowerCase() === 'hadir').length
+            const logTerlambatCount = teacherLogAbsensi.filter((l) => String(l.status || '').toLowerCase() === 'terlambat').length
+            const logIzinSakitCount = teacherLogAbsensi.filter((l) => ['izin', 'sakit'].includes(String(l.status || '').toLowerCase())).length
             const logDisiplinRate = logTotalCount > 0 ? Math.round((logHadirCount / logTotalCount) * 100) : 100
 
             return (
@@ -12268,7 +12879,7 @@ export default function TeacherTeachingWorkspacePage() {
               <article key={dateKey} className="overflow-hidden rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 dark:border-emerald-700/80">
                 <header className="flex items-center justify-between bg-emerald-50 px-4 py-3 dark:bg-emerald-950/30"><div><p className="text-sm font-black text-slate-900 dark:text-white">{index + 1}. {new Intl.DateTimeFormat('id-ID', { weekday: 'long' }).format(date)}</p><p className="text-[10px] text-slate-500">{new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'long', year: 'numeric' }).format(date)}</p></div>{log ? <span className="rounded-full bg-emerald-600 px-2.5 py-1 text-[10px] font-bold text-white">Terisi</span> : <span className="rounded-full bg-slate-200 px-2.5 py-1 text-[10px] font-bold text-slate-500 dark:bg-slate-700 dark:text-slate-300">Kosong</span>}</header>
                 <div className="grid grid-cols-2 gap-px bg-slate-200 text-xs dark:bg-slate-700">
-                  {[['Tilawah', log?.tilawah_text || '—'], ['Baris Tilawah', log?.tilawah_baris || '—'], ['Hafalan Baru', log?.hafalan_surah_name ? `${log.hafalan_surah_name}, ayat ${log.hafalan_ayah_start}–${log.hafalan_ayah_end}` : '—'], ['Juz / Jumlah', log ? `Juz ${log.metadata?.juz || '-'} · ${log.hafalan_baris || 0} ayat` : '—'], ['Murajaah', log?.murajaah_text || '—'], ['Lembar', log?.murajaah_lembar || '—'], ['Catatan', log?.notes_teacher || '—'], ['Tanda tangan', log?.signature_teacher ? 'Sudah ditandatangani' : '—']].map(([label, value]) => <div key={label} className="min-w-0 bg-white p-3 dark:bg-card-dark"><p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">{label}</p><p className="mt-1 break-words font-semibold text-slate-800 dark:text-slate-100">{value}</p></div>)}
+                  {[['Tilawah', log?.tilawah_text || '—'], ['Baris Tilawah', log?.tilawah_baris || '—'], ['Hafalan Baru', log?.hafalan_surah_name ? `${log.hafalan_surah_name}, ayat ${log.hafalan_ayah_start}–${log.hafalan_ayah_end}` : '—'], ['Juz / Jumlah', log ? `Juz ${log.metadata?.juz || '-'} · ${log.hafalan_baris || 0} ayat` : '—'], ['Murajaah', log?.murajaah_text || '—'], ['Lembar', log?.murajaah_lembar || '—'], ['Catatan Guru', log?.notes_teacher || '—'], ['Catatan Orang Tua', log?.notes_parent || '—'], ['Ttd Guru', log?.signature_teacher ? `Sudah (${log.signature_teacher})` : '—'], ['Ttd Orang Tua', log?.signature_parent ? `Sudah (${log.signature_parent})` : 'Belum ditandatangani']].map(([label, value]) => <div key={label} className="min-w-0 bg-white p-3 dark:bg-card-dark"><p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">{label}</p><p className="mt-1 break-words font-semibold text-slate-800 dark:text-slate-100">{value}</p></div>)}
                 </div>
               </article>
             ))}
@@ -14188,6 +14799,208 @@ export default function TeacherTeachingWorkspacePage() {
               </button>
             )
           })}
+        </div>
+      </AppModal>
+
+      {/* RINCIAN NILAI TUGAS & KUIS PER SISWA MODAL */}
+      <AppModal
+        isOpen={Boolean(gradeDetailStudent)}
+        onClose={() => setGradeDetailStudent(null)}
+        zIndex={55}
+        maxWidth="max-w-2xl"
+        title={`Rincian Nilai Tugas & Kuis — ${gradeDetailStudent?.nama_lengkap || gradeDetailStudent?.full_name || ''}`}
+        description={`NIS: ${gradeDetailStudent?.nis || '-'} • Rombel: ${selectedClassName}`}
+        icon={Layers}
+        bodyClassName="p-5 sm:p-6 space-y-5 max-h-[70vh] overflow-y-auto"
+        footer={
+          <div className="flex flex-wrap items-center justify-end gap-2.5 w-full">
+            <button
+              type="button"
+              onClick={() => setGradeDetailStudent(null)}
+              className="inline-flex items-center justify-center rounded-xl h-9.5 px-4 text-xs font-black bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition-all active:scale-95"
+            >
+              Tutup
+            </button>
+            {gradeDetailStudent && unlockedGradeRows[gradeDetailStudent.id] && (
+              <button
+                type="button"
+                onClick={applyGradeDetails}
+                className="inline-flex items-center gap-1.5 justify-center rounded-xl h-9.5 px-5 text-xs font-black bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-emerald-600 shadow-md shadow-emerald-600/20 transition-all active:scale-95"
+              >
+                <Check className="w-4 h-4" />
+                <span>Terapkan ke Nilai</span>
+              </button>
+            )}
+          </div>
+        }
+      >
+        {gradeDetailStudent && !unlockedGradeRows[gradeDetailStudent.id] && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-amber-300/90 bg-amber-50/80 dark:border-amber-700/70 dark:bg-amber-950/30 p-3.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-amber-900 dark:text-amber-200">
+              <Lock className="w-4 h-4 shrink-0 text-amber-600" />
+              <span>Input manual sedang terkunci. Aktifkan mode Edit untuk menambah atau mengubah rincian nilai.</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => toggleGradeRowEdit(gradeDetailStudent.id)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 text-xs font-black text-white shadow-xs transition-all active:scale-95"
+            >
+              <Edit3 className="w-3.5 h-3.5" />
+              <span>Aktifkan Edit</span>
+            </button>
+          </div>
+        )}
+
+        {/* Section 1: Rincian Tugas */}
+        <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/30 dark:bg-slate-900/60 p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 className="text-xs font-black uppercase tracking-wider text-emerald-900 dark:text-emerald-300">
+                Rincian Nilai Tugas (Bobot 20%)
+              </h4>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Rata-rata Tugas: <strong className="text-emerald-700 dark:text-emerald-300">{computeDetailAvg(gradeDetailTasks) !== '' ? computeDetailAvg(gradeDetailTasks) : '-'}</strong>
+              </p>
+            </div>
+            {gradeDetailStudent && unlockedGradeRows[gradeDetailStudent.id] && (
+              <button
+                type="button"
+                onClick={() => setGradeDetailTasks((prev) => [...prev, { label: `Tugas ${prev.length + 1}`, score: '' }])}
+                className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 text-xs font-black text-white shadow-xs transition-all active:scale-95"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Tambah Tugas</span>
+              </button>
+            )}
+          </div>
+
+          {gradeDetailTasks.length === 0 ? (
+            <p className="text-xs text-slate-500 dark:text-slate-400 italic">
+              Belum ada rincian tugas 1 per 1.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {gradeDetailTasks.map((item, idx) => {
+                const editable = gradeDetailStudent && unlockedGradeRows[gradeDetailStudent.id]
+                return (
+                  <div key={`task-${idx}`} className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      disabled={!editable}
+                      value={item.label}
+                      onChange={(e) => {
+                        const next = [...gradeDetailTasks]
+                        next[idx] = { ...next[idx], label: e.target.value }
+                        setGradeDetailTasks(next)
+                      }}
+                      placeholder={`Tugas ${idx + 1}`}
+                      className="flex-1 h-10 px-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 disabled:bg-slate-100 disabled:text-slate-500"
+                    />
+                    <input
+                      type="number"
+                      min="0"
+                      max="100"
+                      disabled={!editable}
+                      value={item.score}
+                      onChange={(e) => {
+                        const next = [...gradeDetailTasks]
+                        next[idx] = { ...next[idx], score: e.target.value === '' ? '' : Number(e.target.value) }
+                        setGradeDetailTasks(next)
+                      }}
+                      placeholder="Nilai"
+                      className="w-24 h-10 px-3 text-center rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-black text-slate-800 dark:text-slate-100 disabled:bg-slate-100 disabled:text-slate-500"
+                    />
+                    {editable && (
+                      <button
+                        type="button"
+                        onClick={() => setGradeDetailTasks((prev) => prev.filter((_, i) => i !== idx))}
+                        className="inline-flex items-center justify-center size-10 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 border border-rose-200 transition-all"
+                        title="Hapus item tugas"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Section 2: Rincian Kuis */}
+        <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-violet-50/30 dark:bg-slate-900/60 p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 className="text-xs font-black uppercase tracking-wider text-violet-900 dark:text-violet-300">
+                Rincian Nilai Kuis (Bobot 20%)
+              </h4>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Rata-rata Kuis: <strong className="text-violet-700 dark:text-violet-300">{computeDetailAvg(gradeDetailQuizzes) !== '' ? computeDetailAvg(gradeDetailQuizzes) : '-'}</strong>
+              </p>
+            </div>
+            {gradeDetailStudent && unlockedGradeRows[gradeDetailStudent.id] && (
+              <button
+                type="button"
+                onClick={() => setGradeDetailQuizzes((prev) => [...prev, { label: `Kuis ${prev.length + 1}`, score: '' }])}
+                className="inline-flex items-center gap-1 rounded-xl bg-violet-600 hover:bg-violet-700 px-3 py-1.5 text-xs font-black text-white shadow-xs transition-all active:scale-95"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Tambah Kuis</span>
+              </button>
+            )}
+          </div>
+
+          {gradeDetailQuizzes.length === 0 ? (
+            <p className="text-xs text-slate-500 dark:text-slate-400 italic">
+              Belum ada rincian kuis 1 per 1.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {gradeDetailQuizzes.map((item, idx) => {
+                const editable = gradeDetailStudent && unlockedGradeRows[gradeDetailStudent.id]
+                return (
+                  <div key={`quiz-${idx}`} className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      disabled={!editable}
+                      value={item.label}
+                      onChange={(e) => {
+                        const next = [...gradeDetailQuizzes]
+                        next[idx] = { ...next[idx], label: e.target.value }
+                        setGradeDetailQuizzes(next)
+                      }}
+                      placeholder={`Kuis ${idx + 1}`}
+                      className="flex-1 h-10 px-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 disabled:bg-slate-100 disabled:text-slate-500"
+                    />
+                    <input
+                      type="number"
+                      min="0"
+                      max="100"
+                      disabled={!editable}
+                      value={item.score}
+                      onChange={(e) => {
+                        const next = [...gradeDetailQuizzes]
+                        next[idx] = { ...next[idx], score: e.target.value === '' ? '' : Number(e.target.value) }
+                        setGradeDetailQuizzes(next)
+                      }}
+                      placeholder="Nilai"
+                      className="w-24 h-10 px-3 text-center rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-black text-slate-800 dark:text-slate-100 disabled:bg-slate-100 disabled:text-slate-500"
+                    />
+                    {editable && (
+                      <button
+                        type="button"
+                        onClick={() => setGradeDetailQuizzes((prev) => prev.filter((_, i) => i !== idx))}
+                        className="inline-flex items-center justify-center size-10 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 border border-rose-200 transition-all"
+                        title="Hapus item kuis"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          )}
         </div>
       </AppModal>
 

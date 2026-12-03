@@ -42,7 +42,7 @@ const mapVariant = (variant) => {
 		case 'outline':
 		case 'default':
 		default:
-			return { variant: 'outline', extraClass: 'border border-slate-300/80 dark:border-slate-700 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold shadow-xs inline-flex items-center justify-center gap-2 rounded-xl' }
+			return { variant: 'flat', extraClass: 'border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold shadow-xs inline-flex items-center justify-center gap-2 rounded-xl' }
 	}
 }
 

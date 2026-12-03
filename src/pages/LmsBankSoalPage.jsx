@@ -1722,7 +1722,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
   const soalColumns = useMemo(() => [
     {
       key: 'kode_soal',
-      label: 'Kode & Tipe',
+      label: 'Kode & Tipe', sortable: true,
       width: '16%',
       render: (item) => (
         <div>
@@ -1735,7 +1735,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
     },
     {
       key: 'pertanyaan',
-      label: 'Pertanyaan / Butir Soal',
+      label: 'Pertanyaan / Butir Soal', sortable: true,
       render: (item) => (
         <div>
           <p className="font-bold text-slate-900 dark:text-white line-clamp-2 leading-relaxed group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
@@ -1751,7 +1751,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
     },
     {
       key: 'kisi_kisi',
-      label: 'Kisi-kisi & Mapel',
+      label: 'Kisi-kisi & Mapel', sortable: true,
       width: '18%',
       render: (item) => (
         <div>
@@ -1771,7 +1771,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
     },
     {
       key: 'poin',
-      label: 'Poin & Level',
+      label: 'Poin & Level', sortable: true,
       width: '10%',
       align: 'center',
       render: (item) => (
@@ -1785,7 +1785,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
     },
     {
       key: 'status',
-      label: 'Status',
+      label: 'Status', sortable: true,
       width: '8%',
       align: 'center',
       render: (item) => (

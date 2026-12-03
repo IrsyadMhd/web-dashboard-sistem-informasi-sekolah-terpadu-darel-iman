@@ -153,6 +153,7 @@ const CONTAINERS = {
  component: MasterCapaianPembelajaranPage,
  icon: Target,
  description: 'Standar Capaian',
+ hideForTeacher: true,
  squircleStyle: 'bg-sky-100 text-sky-600 dark:bg-sky-950/80 dark:text-sky-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
@@ -331,9 +332,22 @@ export default function AcademicLmsContainerPage({ section }) {
  )
  }, [section, userRoles])
 
+ const isTeacherOnlyRole = useMemo(() => {
+ const hasElevated = userRoles.some((r) =>
+ ['Super Admin', 'SuperAdmin', 'superadmin', 'Admin', 'admin', 'Kepala Sekolah', 'kepala_sekolah', 'KepalaSekolah', 'Waka Kurikulum', 'waka_kurikulum', 'Divisi Pendidikan', 'divisi_pendidikan', 'Tata Usaha', 'tata_usaha', 'Operator', 'operator'].includes(r)
+ )
+ if (hasElevated) return false
+ return userRoles.some((r) =>
+ ['Guru', 'guru', 'Wali Kelas', 'wali_kelas', 'Guru Mapel', 'Guru Tahfizh', 'Guru BK', 'Musyrif', 'Musyrifah', 'musyrif', 'musyrifah'].includes(r)
+ )
+ }, [userRoles])
+
  const config = CONTAINERS[section]
  const userPermissions = useMemo(() => new Set((user?.permissions || []).map((p) => typeof p === 'string' ? p : p.name)), [user])
- const availableTabs = useMemo(() => config.tabs.filter((tab) => !tab.requiredPermission || userPermissions.has(tab.requiredPermission) || userPermissions.has('*')), [config.tabs, userPermissions])
+ const availableTabs = useMemo(() => config.tabs.filter((tab) => {
+ if (tab.hideForTeacher && isTeacherOnlyRole) return false
+ return !tab.requiredPermission || userPermissions.has(tab.requiredPermission) || userPermissions.has('*')
+ }), [config.tabs, userPermissions, isTeacherOnlyRole])
  const location = useLocation()
  const [searchParams] = useSearchParams()
  const navigate = useNavigate()

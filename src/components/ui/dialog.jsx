@@ -74,7 +74,7 @@ export function Dialog({
                     size="sm"
                     onPress={resolvedOnClose}
                     aria-label="Tutup dialog"
-                    className="absolute right-4 top-4 rounded-xl size-9 flex items-center justify-center bg-emerald-50 hover:bg-rose-50 hover:text-rose-600 text-slate-400 hover:border-rose-200 dark:bg-emerald-950/40 dark:hover:bg-rose-950/40 dark:hover:text-rose-400 transition-all cursor-pointer active:scale-95 z-20 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs"
+                    className="absolute right-4 top-4 rounded-xl size-9 flex items-center justify-center bg-white/20 hover:bg-rose-500 hover:text-white text-white transition-all cursor-pointer active:scale-95 z-20 border border-white/25 shadow-xs"
                   >
                     <X className="size-4" strokeWidth={2.2} />
                   </HeroButton>
@@ -90,15 +90,15 @@ export function Dialog({
 }
 
 export function DialogHeader({ className, ...props }) {
-  return <div className={cn('sticky top-0 z-10 px-6 py-4.5 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-white/95 dark:bg-surface-dark-inner/95 backdrop-blur-sm flex flex-col space-y-1.5 text-center sm:text-left shrink-0', className)} {...props} />
+  return <div className={cn('sticky top-0 z-10 px-6 py-4.5 border-b border-emerald-500/30 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white [&_[data-slot=dialog-title]]:!text-white [&_[data-slot=dialog-description]]:!text-emerald-100 flex flex-col space-y-1 text-left shrink-0', className)} {...props} />
 }
 
 export function DialogTitle({ className, ...props }) {
-  return <h2 className={cn('text-lg font-bold text-slate-900 dark:text-white tracking-tight', className)} {...props} />
+  return <h2 data-slot="dialog-title" className={cn('text-lg font-black text-white tracking-tight pr-10', className)} {...props} />
 }
 
 export function DialogDescription({ className, ...props }) {
-  return <p className={cn('text-sm font-normal text-slate-500 dark:text-slate-400 mt-0.5', className)} {...props} />
+  return <p data-slot="dialog-description" className={cn('text-xs font-medium text-emerald-100 mt-0.5 pr-10', className)} {...props} />
 }
 
 export function DialogBody({ className, ...props }) {

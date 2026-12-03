@@ -209,7 +209,7 @@ export default function GuruTahfizhDashboardPage() {
  const setoranColumns = [
  {
  key: 'student',
- label: 'Siswa Binaan',
+ label: 'Siswa Binaan', sortable: true,
  render: (row) => (
  <span className="font-extrabold text-slate-900 dark:text-white text-xs">
  {row.student?.full_name || 'Siswa'}
@@ -218,7 +218,7 @@ export default function GuruTahfizhDashboardPage() {
  },
  {
  key: 'surah',
- label: 'Surah & Ayat',
+ label: 'Surah & Ayat', sortable: true,
  render: (row) => (
  <span className="font-bold text-[#0E5C44] dark:text-[#3FBF75] text-xs whitespace-nowrap">
  {row.hafalan_surah_name || 'Surah'} ({row.hafalan_ayah_start || 1}-{row.hafalan_ayah_end || 1})
@@ -227,12 +227,12 @@ export default function GuruTahfizhDashboardPage() {
  },
  {
  key: 'baris',
- label: 'Baris',
+ label: 'Baris', sortable: true,
  render: (row) => <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs whitespace-nowrap">{row.hafalan_baris || row.line_count || 0} Baris</span>,
  },
  {
  key: 'murajaah',
- label: 'Murajaah',
+ label: 'Murajaah', sortable: true,
  render: (row) => (
  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60 max-w-[150px] truncate" title={row.murajaah_text || `${row.murajaah_lembar || 0} Lembar`}>
  {row.murajaah_text || `${row.murajaah_lembar || 0} Lembar`}
@@ -241,7 +241,7 @@ export default function GuruTahfizhDashboardPage() {
  },
  {
  key: 'date',
- label: 'Tanggal',
+ label: 'Tanggal', sortable: true,
  render: (row) => (
  <span className="text-xs text-slate-500 font-medium whitespace-nowrap">
  {row.record_date || row.date || (row.created_at ? new Date(row.created_at).toLocaleDateString('id-ID') : '-')}

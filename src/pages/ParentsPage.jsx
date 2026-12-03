@@ -175,13 +175,13 @@ export default function ParentsPage() {
  const handlePrint = (type) => {
  const columns = [
  { key: 'no', label: 'No' },
- { key: 'nama', label: 'Nama Orang Tua / Wali' },
- { key: 'hubungan', label: 'Hubungan' },
- { key: 'namaSiswa', label: 'Nama Siswa' },
- { key: 'unitPendidikan', label: 'Unit' },
- { key: 'kelasSiswa', label: 'Kelas' },
- { key: 'pekerjaan', label: 'Pekerjaan' },
- { key: 'noHp', label: 'No. Handphone' },
+ { key: 'nama', label: 'Nama Orang Tua / Wali', sortable: true },
+ { key: 'hubungan', label: 'Hubungan', sortable: true },
+ { key: 'namaSiswa', label: 'Nama Siswa', sortable: true },
+ { key: 'unitPendidikan', label: 'Unit', sortable: true },
+ { key: 'kelasSiswa', label: 'Kelas', sortable: true },
+ { key: 'pekerjaan', label: 'Pekerjaan', sortable: true },
+ { key: 'noHp', label: 'No. Handphone', sortable: true },
  ]
  const rows = parentList.map((p, idx) => ({
  no: ((meta.current_page || page) - 1) * (meta.per_page || 20) + idx + 1,

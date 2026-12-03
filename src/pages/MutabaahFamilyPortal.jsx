@@ -1,5 +1,7 @@
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
+import HeroUiFilterSelect from "../components/ui/HeroUiFilterSelect"
 import AppModal from "../components/app/AppModal"
+import { useDebounce } from '../hooks/useDebounce'
 import {
   KpiStatCard
 } from '../components/app'
@@ -31,6 +33,7 @@ import {
   Download,
   Edit3,
   Eye,
+  FileText,
   History,
   MessageSquareText,
   Printer,
@@ -327,166 +330,6 @@ function ModernKpiCard({
   )
 }
 
-// ── HEROUI FILTER BAR SELECT DROPDOWN COMPONENT ──
-function HeroUiFilterSelect({
- value,
- onChange,
- options = [],
- placeholder = 'Pilih...',
- icon: IconComponent = null,
- className = '',
- popoverWidth = 'min-w-[200px]',
- searchable = false,
- ariaLabel = '',
- disabled = false,
-}) {
- const [isOpen, setIsOpen] = useState(false)
- const [search, setSearch] = useState('')
- const containerRef = useRef(null)
-
- useEffect(() => {
- function handleClickOutside(event) {
- if (containerRef.current && !containerRef.current.contains(event.target)) {
- setIsOpen(false)
- }
- }
- if (isOpen) {
- document.addEventListener('mousedown', handleClickOutside)
- }
- return () => {
- document.removeEventListener('mousedown', handleClickOutside)
- }
- }, [isOpen])
-
- const selectedOption = useMemo(() => {
- return options.find((opt) => String(opt.value) === String(value))
- }, [options, value])
-
- const filteredOptions = useMemo(() => {
- if (!searchable || !search.trim()) return options
- const q = search.toLowerCase()
- return options.filter((opt) =>
- (opt.label && String(opt.label).toLowerCase().includes(q)) ||
- (opt.subtext && String(opt.subtext).toLowerCase().includes(q))
- )
- }, [options, search, searchable])
-
- const hasValue = value !== '' && value !== undefined && value !== null
-
- return (
- <div className={`relative ${className}`} ref={containerRef}>
- <button
- type="button"
- aria-label={ariaLabel}
- disabled={disabled}
- onClick={() => {
- if (!disabled) {
- setIsOpen((prev) => !prev)
- setSearch('')
- }
- }}
- className={`h-9 sm:h-10 w-full flex items-center justify-between gap-2 rounded-lg border px-3 text-xs font-semibold transition-all duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${isOpen
- ? 'border-slate-600 bg-white ring-2 ring-emerald-500/20 dark:border-emerald-800/60 dark:bg-slate-800 dark:ring-emerald-400/20 text-slate-900 dark:text-white shadow-xs'
- : hasValue
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/80 text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-200 font-bold'
- : 'border-emerald-300 dark:border-emerald-700/80 bg-white text-slate-700 hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-emerald-600/80'
- }`}
- >
- <div className="flex items-center gap-2 truncate">
- {IconComponent && (
- <IconComponent className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
- <span className="truncate">
- {selectedOption ? (
- <>
- <span>{selectedOption.label}</span>
- {selectedOption.subtext && (
- <span className="ml-1.5 opacity-75 font-normal text-xs">
- ({selectedOption.subtext})
- </span>
- )}
- </>
- ) : (
- placeholder
- )}
- </span>
- </div>
- <ChevronDown
- className={`size-3.5 text-slate-400 dark:text-slate-500 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''
- }`}
- />
- </button>
-
- <AnimatePresence>
- {isOpen && (
- <motion.div
- initial={{ opacity: 0, scale: 0.96, y: -4 }}
- animate={{ opacity: 1, scale: 1, y: 0 }}
- exit={{ opacity: 0, scale: 0.96, y: -4 }}
- transition={{ duration: 0.15, ease: 'easeOut' }}
- className={`absolute left-0 top-full mt-1.5 z-[90] ${popoverWidth} overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 bg-white dark:bg-slate-800 p-1.5 shadow-xl shadow-slate-900/10 dark:shadow-black/40`}
- >
- {searchable && options.length > 5 && (
- <div className="p-1.5 border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80/60 mb-1">
- <div className="relative">
- <Search className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
- <input
- type="text"
- value={search}
- onChange={(e) => setSearch(e.target.value)}
- placeholder="Cari..."
- className="w-full rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900/60 pl-8 pr-2.5 py-1 text-xs text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
- autoFocus
- />
- </div>
- </div>
- )}
-
- <div className="max-h-56 overflow-y-auto space-y-0.5">
- {filteredOptions.length === 0 ? (
- <div className="px-3 py-3 text-center text-xs text-slate-400 dark:text-slate-500">
- Tidak ada data
- </div>
- ) : (
- filteredOptions.map((opt) => {
- const isSelected = String(opt.value) === String(value)
- return (
- <button
- key={String(opt.value)}
- type="button"
- onClick={() => {
- onChange(opt.value)
- setIsOpen(false)
- setSearch('')
- }}
- className={`w-full flex items-center justify-between rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors text-left cursor-pointer ${isSelected
- ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-bold'
- : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-200 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300'
- }`}
- >
- <div className="truncate pr-2">
- <div className="truncate font-semibold">{opt.label}</div>
- {opt.subtext && (
- <div className="text-[10px] text-slate-400 dark:text-slate-500 font-normal truncate mt-0.5">
- {opt.subtext}
- </div>
- )}
- </div>
- {isSelected && (
- <Check className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
- </button>
- )
- })
- )}
- </div>
- </motion.div>
- )}
- </AnimatePresence>
- </div>
- )
-}
-
 export default function MutabaahFamilyPortal({ mode }) {
  const queryClient = useQueryClient()
  const user = useAuthStore((state) => state.user)
@@ -501,9 +344,50 @@ export default function MutabaahFamilyPortal({ mode }) {
  const [signatureOpen, setSignatureOpen] = useState(false)
  const [noteOpen, setNoteOpen] = useState(false)
  const [printModalOpen, setPrintModalOpen] = useState(false)
+ const [weeklyReportModalOpen, setWeeklyReportModalOpen] = useState(false)
+ const [reportRange, setReportRange] = useState('pekanan')
+ const [reportDateFrom, setReportDateFrom] = useState('')
+ const [reportDateTo, setReportDateTo] = useState('')
+
+ useEffect(() => {
+  const base = new Date(`${date}T12:00:00`)
+  if (Number.isNaN(base.getTime())) return
+  if (reportRange === 'bulanan') {
+   const end = new Date(base)
+   const start = new Date(base)
+   start.setDate(start.getDate() - 29)
+   setReportDateFrom(start.toLocaleDateString('en-CA'))
+   setReportDateTo(end.toLocaleDateString('en-CA'))
+  } else if (reportRange === 'semester') {
+   const end = new Date(base)
+   const start = new Date(base)
+   start.setDate(start.getDate() - 182)
+   setReportDateFrom(start.toLocaleDateString('en-CA'))
+   setReportDateTo(end.toLocaleDateString('en-CA'))
+  } else {
+   const day = base.getDay()
+   const diffToMon = day === 0 ? -6 : 1 - day
+   const mon = new Date(base)
+   mon.setDate(base.getDate() + diffToMon)
+   const sun = new Date(mon)
+   sun.setDate(mon.getDate() + 6)
+   setReportDateFrom(mon.toLocaleDateString('en-CA'))
+   setReportDateTo(sun.toLocaleDateString('en-CA'))
+  }
+ }, [reportRange, date])
  const [staffTableTab, setStaffTableTab] = useState('all')
  const [staffProgramFilter, setStaffProgramFilter] = useState('all')
  const [staffTablePage, setStaffTablePage] = useState(1)
+ const [staffPageSize, setStaffPageSize] = useState(15)
+ const [staffSortKey, setStaffSortKey] = useState('name')
+ const [staffSortDir, setStaffSortDir] = useState('asc')
+ const debouncedStaffSearch = useDebounce(search, 350)
+
+ const serverSortCol = staffSortKey === 'progress'
+ ? 'progress_today'
+ : staffSortKey === 'status'
+ ? 'today_status'
+ : 's.full_name'
 
  // Master options (units, classes) for staff filtering
  const optionsQuery = useQuery({
@@ -514,37 +398,46 @@ export default function MutabaahFamilyPortal({ mode }) {
 
  // Children query
  const children = useQuery({
- queryKey: ['parent-mutabaah-children', unitId, classId, search],
- queryFn: () => mutabaahService.parentChildren({ unit_id: unitId, class_id: classId, search }),
+ queryKey: ['parent-mutabaah-children', unitId, classId, debouncedStaffSearch],
+ queryFn: () => mutabaahService.parentChildren({ unit_id: unitId, class_id: classId, search: debouncedStaffSearch }),
  enabled: mode === 'parent' || isStaff,
  })
 
- // Staff monitoring list (status pengisian & paraf orang tua per siswa)
+ // Staff monitoring list (status pengisian & paraf orang tua per siswa — server-side pagination across all students)
  const staffMonitoringQuery = useQuery({
- queryKey: ['mutabaah-staff-parent-monitoring', unitId, classId, search, date],
+ queryKey: ['mutabaah-staff-parent-monitoring', unitId, classId, debouncedStaffSearch, date, staffTableTab, staffTablePage, staffPageSize, serverSortCol, staffSortDir],
  enabled: isStaff,
+ placeholderData: keepPreviousData,
  queryFn: () => mutabaahService.recapAnalytics({
- date_from: date,
+ date,
+  date_from: date,
  date_to: date,
  ...(unitId ? { education_unit_id: unitId } : {}),
  ...(classId ? { class_id: classId } : {}),
- ...(search ? { search } : {}),
- per_page: 200,
- page: 1,
+ ...(debouncedStaffSearch ? { search: debouncedStaffSearch } : {}),
+ ...(staffTableTab === 'signed' ? { signature_status: 'signed' } : {}),
+ sort: serverSortCol,
+ direction: staffSortDir,
+ per_page: staffPageSize,
+ page: staffTablePage,
  }),
  })
 
  const staffMonitoringRows = useMemo(() => {
  if (!isStaff) return []
+ const unitsList = optionsQuery.data?.units || []
  const recapList = Array.isArray(staffMonitoringQuery.data?.rows?.data)
  ? staffMonitoringQuery.data.rows.data
  : (Array.isArray(staffMonitoringQuery.data?.data?.rows?.data) ? staffMonitoringQuery.data.data.rows.data : [])
  const source = recapList.length > 0
  ? recapList.map((r) => {
  const uName = r.unit_name || '-'
- const isBoarding = /ponpes|pesantren|mahad|boarding/i.test(uName)
- const progress = Number(r.progress || 0)
- const isSigned = Boolean(r.parent_signed || r.signature_status === 'signed' || r.signature_status === 'approved')
+ const matchedUnit = unitsList.find((u) => String(u.name || '').toLowerCase() === String(uName).toLowerCase())
+ const isBoarding = matchedUnit?.program_type
+ ? String(matchedUnit.program_type).toLowerCase() === 'boarding'
+ : /ponpes|pesantren|mahad|boarding|smait/i.test(uName)
+ const progress = Number(r.progress_today ?? r.progress ?? 0)
+ const isSigned = Boolean(r.parent_signed || r.signature_status === 'signed' || r.signature_status === 'approved' || ['parent_signed', 'parent_reviewed'].includes(String(r.today_status || '').toLowerCase()))
  return {
  id: String(r.id),
  name: r.full_name || r.name || '-',
@@ -554,12 +447,16 @@ export default function MutabaahFamilyPortal({ mode }) {
  program: isBoarding ? 'boarding' : 'fullday',
  progress,
  isSigned,
+ todayStatus: String(r.today_status || '').toLowerCase(),
  finalized: Boolean(r.finalized),
  }
  })
  : (children.data || []).map((c) => {
  const uName = c.unit || '-'
- const isBoarding = /ponpes|pesantren|mahad|boarding/i.test(uName)
+ const matchedUnit = unitsList.find((u) => String(u.name || '').toLowerCase() === String(uName).toLowerCase())
+ const isBoarding = matchedUnit?.program_type
+ ? String(matchedUnit.program_type).toLowerCase() === 'boarding'
+ : /ponpes|pesantren|mahad|boarding|smait/i.test(uName)
  return {
  id: String(c.id),
  name: c.name || '-',
@@ -569,29 +466,67 @@ export default function MutabaahFamilyPortal({ mode }) {
  program: isBoarding ? 'boarding' : 'fullday',
  progress: Number(c.progress || 0),
  isSigned: Boolean(c.parent_signed),
+ todayStatus: '',
  finalized: Boolean(c.finalized),
  }
  })
  return source
- }, [isStaff, staffMonitoringQuery.data, children.data])
+ }, [isStaff, staffMonitoringQuery.data, children.data, optionsQuery.data?.units])
+
+ const handleStaffSort = (key) => {
+ if (staffSortKey === key) {
+ setStaffSortDir((prev) => (prev === 'asc' ? 'desc' : 'asc'))
+ } else {
+ setStaffSortKey(key)
+ setStaffSortDir('asc')
+ }
+ setStaffTablePage(1)
+ }
+
+ const renderStaffSortIcon = (key) => {
+ if (staffSortKey !== key) return <span className="ml-1 text-[10px] opacity-40">⇅</span>
+ return <span className="ml-1 text-[10px] font-black text-emerald-700 dark:text-emerald-300">{staffSortDir === 'desc' ? '▼' : '▲'}</span>
+ }
 
  const filteredStaffRows = useMemo(() => {
- return staffMonitoringRows.filter((r) => {
+ const q = search.trim().toLowerCase()
+ const filtered = staffMonitoringRows.filter((r) => {
  if (staffProgramFilter !== 'all' && r.program !== staffProgramFilter) return false
- if (staffTableTab === 'signed') return r.isSigned
- if (staffTableTab === 'filled') return r.progress > 0 && !r.isSigned
- if (staffTableTab === 'empty') return r.progress === 0
+ if (staffTableTab === 'signed' && !r.isSigned) return false
+ if (staffTableTab === 'filled' && !(r.progress > 0 && !r.isSigned)) return false
+ if (staffTableTab === 'empty' && r.progress !== 0) return false
+ if (q) {
+ const hay = `${r.name} ${r.nis} ${r.class_name} ${r.unit_name}`.toLowerCase()
+ if (!hay.includes(q)) return false
+ }
  return true
  })
- }, [staffMonitoringRows, staffProgramFilter, staffTableTab])
+ const dir = staffSortDir === 'desc' ? -1 : 1
+ return [...filtered].sort((a, b) => {
+ if (staffSortKey === 'progress') return (a.progress - b.progress) * dir
+ if (staffSortKey === 'status') {
+ const sa = a.isSigned ? 2 : a.progress > 0 ? 1 : 0
+ const sb = b.isSigned ? 2 : b.progress > 0 ? 1 : 0
+ return (sa - sb) * dir
+ }
+ const va = String(a[staffSortKey] || '').toLowerCase()
+ const vb = String(b[staffSortKey] || '').toLowerCase()
+ return va.localeCompare(vb, 'id') * dir
+ })
+ }, [staffMonitoringRows, staffProgramFilter, staffTableTab, search, staffSortKey, staffSortDir])
 
- const STAFF_PAGE_SIZE = 10
- const staffTotalPages = Math.max(1, Math.ceil(filteredStaffRows.length / STAFF_PAGE_SIZE))
+ const staffRecapMeta = staffMonitoringQuery.data?.rows || staffMonitoringQuery.data?.data?.rows || null
+ const isServerPaginated = Boolean(staffRecapMeta && Array.isArray(staffRecapMeta.data))
+ const staffTotalPages = isServerPaginated ? Math.max(1, Number(staffRecapMeta.last_page || 1)) : Math.max(1, Math.ceil(filteredStaffRows.length / staffPageSize))
+ const staffTotalRows = isServerPaginated && staffProgramFilter === 'all' && (staffTableTab === 'all' || staffTableTab === 'signed')
+ ? Number(staffRecapMeta.total ?? filteredStaffRows.length)
+ : filteredStaffRows.length
  const staffSafePage = Math.min(staffTablePage, staffTotalPages)
  const paginatedStaffRows = useMemo(() => {
- const start = (staffSafePage - 1) * STAFF_PAGE_SIZE
- return filteredStaffRows.slice(start, start + STAFF_PAGE_SIZE)
- }, [filteredStaffRows, staffSafePage])
+ if (isServerPaginated) return filteredStaffRows
+ const start = (staffSafePage - 1) * staffPageSize
+ return filteredStaffRows.slice(start, start + staffPageSize)
+ }, [isServerPaginated, filteredStaffRows, staffSafePage, staffPageSize])
 
  const unitOptions = useMemo(() => {
  const list = (optionsQuery.data?.units || []).map((u) => ({
@@ -602,16 +537,31 @@ export default function MutabaahFamilyPortal({ mode }) {
  }, [optionsQuery.data?.units])
 
  const santriOptions = useMemo(() => {
- return (children.data || []).map((child) => ({
- value: String(child.id),
- label: child.name,
- subtext: `Kelas ${child.class_name || '-'} (${child.unit || '-'})`,
- }))
- }, [children.data])
+  const childList = children.data || []
+  if (childList.length > 0) {
+   return childList.map((child) => ({
+    value: String(child.id),
+    label: child.name,
+    subtext: `Kelas ${child.class_name || '-'} (${child.unit || '-'})`,
+   }))
+  }
+  if (isStaff && staffMonitoringRows.length > 0) {
+   return staffMonitoringRows.map((row) => ({
+    value: String(row.id),
+    label: row.name,
+    subtext: `Kelas ${row.class_name || '-'} (${row.unit_name || '-'})`,
+   }))
+  }
+  return []
+ }, [children.data, isStaff, staffMonitoringRows])
 
  useEffect(() => {
- if (!studentId && children.data?.[0]?.id) setStudentId(children.data[0].id)
- }, [children.data, studentId])
+  if (!santriOptions.length) return
+  const existsInOptions = santriOptions.some((opt) => String(opt.value) === String(studentId))
+  if (!studentId || (isStaff && debouncedStaffSearch && !existsInOptions)) {
+   setStudentId(String(santriOptions[0].value))
+  }
+ }, [santriOptions, studentId, isStaff, debouncedStaffSearch])
 
  const enabled = mode === 'student' || Boolean(studentId)
  const overview = useQuery({
@@ -622,9 +572,19 @@ export default function MutabaahFamilyPortal({ mode }) {
  })
 
  const history = useQuery({
- queryKey: ['family-mutabaah-history', mode, studentId],
- queryFn: () => (mode === 'parent' || isStaff ? mutabaahService.parentHistory(studentId) : mutabaahService.studentMutabaahHistory()),
- enabled,
+  queryKey: ['family-mutabaah-history', mode, studentId, date],
+  queryFn: () => (mode === 'parent' || isStaff ? mutabaahService.parentHistory(studentId, { until: date }) : mutabaahService.studentMutabaahHistory({ until: date })),
+  enabled,
+ })
+
+ const weeklyReportQuery = useQuery({
+  queryKey: ['family-mutabaah-weekly-preview', studentId, reportRange, reportDateFrom, reportDateTo],
+  queryFn: () => mutabaahService.parentReportPreview(studentId, {
+   range: reportRange,
+   date,
+   ...(reportDateFrom && reportDateTo ? { date_from: reportDateFrom, date_to: reportDateTo } : {}),
+  }),
+  enabled: Boolean(studentId) && weeklyReportModalOpen && Boolean(reportDateFrom) && Boolean(reportDateTo),
  })
 
  const data = overview.data
@@ -796,6 +756,9 @@ export default function MutabaahFamilyPortal({ mode }) {
 
  <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap">
  {/* PRINT BUTTON */}
+ {Boolean(studentId) && (
+ <SquircleActionButton variant="secondary" icon={FileText} label="Lihat Laporan Pekanan" onClick={() => setWeeklyReportModalOpen(true)} />
+ )}
  <SquircleActionButton variant="print" icon={Printer} label="Cetak Data" onClick={() => setPrintModalOpen(true)} />
 
  {/* EXPORT BUTTON */}
@@ -870,17 +833,17 @@ export default function MutabaahFamilyPortal({ mode }) {
  onChange={(val) => setStudentId(val)}
  options={santriOptions}
  placeholder={
- !children.data?.length
- ? children.isLoading
- ? 'Memuat data santri...'
- : '-- Tidak Ada Data Santri --'
- : '-- Pilih Santri --'
- }
- icon={UserRound}
- ariaLabel="Pilih santri"
- popoverWidth="min-w-[280px] sm:w-96"
- searchable
- disabled={children.isLoading || !children.data?.length}
+            !santriOptions.length
+              ? (children.isLoading || (isStaff && staffMonitoringQuery.isLoading))
+                ? 'Memuat data santri...'
+                : '-- Tidak Ada Data Santri --'
+              : '-- Pilih Santri --'
+          }
+          icon={UserRound}
+          ariaLabel="Pilih santri"
+          popoverWidth="min-w-[280px] sm:w-96"
+          searchable
+          disabled={(children.isLoading && !santriOptions.length) || !santriOptions.length}
  />
  </div>
 
@@ -973,8 +936,9 @@ export default function MutabaahFamilyPortal({ mode }) {
  </div>
  </div>
 
- {/* Segmented Status Tabs */}
- <div className="px-4 py-2.5 sm:px-6 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20 flex flex-wrap items-center gap-1.5">
+ {/* Segmented Status Tabs + Search + Per Halaman */}
+ <div className="px-4 py-3 sm:px-6 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20 flex flex-col gap-2.5">
+ <div className="flex flex-wrap items-center gap-1.5">
  {[
  { id: 'all', label: 'Semua', count: staffMonitoringRows.length },
  { id: 'signed', label: 'Disetujui / Diparaf Ortu', count: staffMonitoringRows.filter((r) => r.isSigned).length },
@@ -1000,38 +964,83 @@ export default function MutabaahFamilyPortal({ mode }) {
  </button>
  ))}
  </div>
+ <div className="flex flex-wrap items-center gap-2">
+ <div className="relative flex-1 min-w-[200px]">
+ <Search className="size-4 text-emerald-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+ <input
+ type="text"
+ value={search}
+ onChange={(e) => { setSearch(e.target.value); setStaffTablePage(1) }}
+ placeholder="Cari santri, NIS, kelas, atau unit..."
+ className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 pl-10 pr-4 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+ />
+ </div>
+ <HeroUiFilterSelect
+ value={String(staffPageSize)}
+ onChange={(val) => { setStaffPageSize(Number(val)); setStaffTablePage(1) }}
+ options={[
+ { value: '10', label: '10 per hal' },
+ { value: '15', label: '15 per hal' },
+ { value: '25', label: '25 per hal' },
+ { value: '50', label: '50 per hal' },
+ ]}
+ placeholder="15 per hal"
+ size="lg"
+ popoverWidth="min-w-[140px]"
+ />
+ <button
+ type="button"
+ onClick={() => {
+ setSearch('')
+ setStaffTableTab('all')
+ setStaffProgramFilter('all')
+ setStaffSortKey('name')
+ setStaffSortDir('asc')
+ setStaffTablePage(1)
+ }}
+ className="h-10 rounded-xl border-2 border-emerald-300 bg-emerald-100/90 hover:bg-emerald-200 px-3.5 text-xs font-extrabold text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 transition-all cursor-pointer"
+ >
+ Reset
+ </button>
+ </div>
+ </div>
 
- <div className="overflow-x-auto">
  <TableRoot fullBleed={true} className="text-xs">
- <TableHeader>
- <TableRow className="bg-transparent">
- <TableHead className="px-4 py-3 text-center w-12">No</TableHead>
- <TableHead className="px-4 py-3">Santri &amp; NIS</TableHead>
- <TableHead className="px-4 py-3">Kelas &amp; Unit</TableHead>
- <TableHead className="px-4 py-3 text-center">Program</TableHead>
- <TableHead className="px-4 py-3 text-center">Capaian</TableHead>
- <TableHead className="px-4 py-3 text-center">Status Orang Tua</TableHead>
- <TableHead className="px-4 py-3 text-center w-28">Aksi</TableHead>
+ <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-emerald-950 dark:text-emerald-200">
+ <TableRow className="bg-transparent hover:bg-transparent">
+ <TableHead onClick={() => handleStaffSort('name')} className="px-4 py-3 font-black text-xs uppercase tracking-wider whitespace-nowrap cursor-pointer select-none hover:bg-emerald-200/40 transition-colors">
+ <span className="inline-flex items-center">Santri &amp; NIS {renderStaffSortIcon('name')}</span>
+ </TableHead>
+ <TableHead onClick={() => handleStaffSort('class_name')} className="px-4 py-3 font-black text-xs uppercase tracking-wider whitespace-nowrap cursor-pointer select-none hover:bg-emerald-200/40 transition-colors">
+ <span className="inline-flex items-center">Kelas &amp; Unit {renderStaffSortIcon('class_name')}</span>
+ </TableHead>
+ <TableHead onClick={() => handleStaffSort('program')} className="px-4 py-3 font-black text-xs uppercase tracking-wider text-center whitespace-nowrap cursor-pointer select-none hover:bg-emerald-200/40 transition-colors">
+ <span className="inline-flex items-center justify-center">Program {renderStaffSortIcon('program')}</span>
+ </TableHead>
+ <TableHead onClick={() => handleStaffSort('progress')} className="px-4 py-3 font-black text-xs uppercase tracking-wider text-center whitespace-nowrap cursor-pointer select-none hover:bg-emerald-200/40 transition-colors">
+ <span className="inline-flex items-center justify-center">Capaian {renderStaffSortIcon('progress')}</span>
+ </TableHead>
+ <TableHead onClick={() => handleStaffSort('status')} className="px-4 py-3 font-black text-xs uppercase tracking-wider text-center whitespace-nowrap cursor-pointer select-none hover:bg-emerald-200/40 transition-colors">
+ <span className="inline-flex items-center justify-center">Status Orang Tua {renderStaffSortIcon('status')}</span>
+ </TableHead>
  </TableRow>
  </TableHeader>
- <TableBody>
+ <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
  {staffMonitoringQuery.isLoading ? (
  <TableRow>
- <TableCell colSpan={7} className="p-6 text-center text-slate-500">Memuat daftar status santri...</TableCell>
+ <TableCell colSpan={5} className="p-6 text-center text-slate-500">Memuat daftar status santri...</TableCell>
  </TableRow>
  ) : paginatedStaffRows.length === 0 ? (
  <TableRow>
- <TableCell colSpan={7} className="p-6 text-center text-slate-500 font-semibold">Belum ada data santri pada kategori ini.</TableCell>
+ <TableCell colSpan={5} className="p-6 text-center text-slate-500 font-semibold">Belum ada data santri pada kategori ini.</TableCell>
  </TableRow>
  ) : (
- paginatedStaffRows.map((row, idx) => (
+ paginatedStaffRows.map((row) => (
  <TableRow
  key={row.id}
- className={String(studentId) === String(row.id) ? 'bg-emerald-50/70 dark:bg-emerald-950/40' : ''}
+ onClick={() => setStudentId(row.id)}
+ className={`cursor-pointer hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition-colors ${String(studentId) === String(row.id) ? 'bg-emerald-50/70 dark:bg-emerald-950/40' : ''}`}
  >
- <TableCell className="px-4 py-3 text-center font-bold text-slate-400 tabular-nums">
- {(staffSafePage - 1) * STAFF_PAGE_SIZE + idx + 1}
- </TableCell>
  <TableCell className="px-4 py-3">
  <div className="font-extrabold text-slate-900 dark:text-white">{row.name}</div>
  <div className="text-[10px] font-mono text-indigo-700 dark:text-indigo-300">NIS: {row.nis}</div>
@@ -1054,39 +1063,28 @@ export default function MutabaahFamilyPortal({ mode }) {
  </TableCell>
  <TableCell className="px-4 py-3 text-center">
  {row.isSigned ? (
- <span className="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">
+ <span className="inline-flex whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">
  Disetujui Ortu
  </span>
- ) : row.progress > 0 ? (
- <span className="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">
+ ) : row.progress > 0 || row.todayStatus === 'draft' ? (
+ <span className="inline-flex whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">
  Sudah Diisi · Menunggu Paraf
  </span>
  ) : (
- <span className="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800">
+ <span className="inline-flex whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800">
  Belum Diisi
  </span>
  )}
- </TableCell>
- <TableCell className="px-4 py-3 text-center">
- <button
- type="button"
- onClick={() => setStudentId(row.id)}
- className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 text-[11px] font-black shadow-xs transition-all active:scale-95 cursor-pointer"
- >
- <Eye className="size-3.5" />
- <span>Lihat</span>
- </button>
  </TableCell>
  </TableRow>
  ))
  )}
  </TableBody>
  </TableRoot>
- </div>
 
  <div className="flex flex-col sm:flex-row items-center justify-between gap-2 px-4 py-3 sm:px-6 border-t border-emerald-200/80 dark:border-emerald-800/60">
  <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
- Menampilkan {filteredStaffRows.length === 0 ? 0 : (staffSafePage - 1) * STAFF_PAGE_SIZE + 1}–{Math.min(staffSafePage * STAFF_PAGE_SIZE, filteredStaffRows.length)} dari {filteredStaffRows.length} santri (10/halaman)
+ Menampilkan {paginatedStaffRows.length === 0 ? 0 : (staffSafePage - 1) * staffPageSize + 1}–{Math.min((staffSafePage - 1) * staffPageSize + paginatedStaffRows.length, staffTotalRows)} dari {staffTotalRows} santri ({staffPageSize}/halaman)
  </span>
  {staffTotalPages > 1 && (
  <Pagination
@@ -1153,13 +1151,27 @@ export default function MutabaahFamilyPortal({ mode }) {
  <StatusIcon className="size-4" />
  </div>
  <div className="flex-1 min-w-0">
- <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">{item.category}</span>
- <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 ">{item.name}</h4>
- {item.notes && <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">{item.notes}</p>}
- </div>
- <span className={`shrink-0 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${meta.bg} ${meta.text}`}>
- {meta.label}
- </span>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">{item.category}</span>
+                    <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 ">{item.name}</h4>
+                    {item.numeric_value !== null && item.numeric_value !== undefined && item.numeric_value !== '' && (
+                      <p className="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5">
+                        Capaian: {item.numeric_value} {item.input_type === 'duration' ? 'menit' : item.input_type === 'pages' ? 'halaman' : item.input_type === 'verses' ? 'ayat' : ''}
+                      </p>
+                    )}
+                    {item.text_value && (
+                      <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 mt-0.5 line-clamp-2">
+                        {item.text_value}
+                      </p>
+                    )}
+                    {item.notes && <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">{item.notes}</p>}
+                  </div>
+                  <span className={`shrink-0 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${meta.bg} ${meta.text}`}>
+                    {item.input_type === 'yes_no'
+                      ? (item.status_value === 'good' ? 'Ya' : item.status_value === 'not_done' ? 'Tidak' : meta.label)
+                      : item.input_type === 'checklist'
+                        ? (item.status_value === 'good' ? 'Selesai' : item.status_value === 'not_done' ? 'Belum' : meta.label)
+                        : meta.label}
+                  </span>
  </motion.div>
  )
  })}
@@ -1244,6 +1256,245 @@ export default function MutabaahFamilyPortal({ mode }) {
  </motion.div>
  )}
 
+ {/* MODAL PRATINJAU LAPORAN PEKANAN RESMI */}
+ <AppModal
+ isOpen={weeklyReportModalOpen}
+ onClose={() => setWeeklyReportModalOpen(false)}
+ icon={FileText}
+ title="Laporan Perkembangan Pekanan"
+ badge={weeklyReportQuery.data?.period_text || 'Format Resmi Pekanan'}
+ description={weeklyReportQuery.data?.student?.name ? `${weeklyReportQuery.data.student.name} (${weeklyReportQuery.data.student.nis || '-'}) • ${weeklyReportQuery.data.class_name || '-'}` : 'Pratinjau data pekanan santri dari database'}
+ maxWidth="max-w-4xl"
+ zIndex={70}
+ bodyClassName="space-y-4 text-xs"
+ footer={
+ <div className="w-full flex items-center justify-between gap-2">
+ <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+ Sumber: Database Mutaba&apos;ah &amp; Presensi Sekolah
+ </span>
+ <div className="flex items-center gap-2">
+ <button
+ type="button"
+ onClick={() => setWeeklyReportModalOpen(false)}
+ className="inline-flex items-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 h-9.5 px-4 text-xs font-black border border-slate-300 dark:border-slate-700 cursor-pointer"
+ >
+ Tutup
+ </button>
+{mode === 'parent' && !isStaff && weeklyReportQuery.data?.latest_signable_header_id && !weeklyReportQuery.data?.latest_signable_header_signed && (
+ <button
+ type="button"
+ disabled={sign.isPending}
+ onClick={() => {
+ sign.mutate(
+ {
+ id: weeklyReportQuery.data.latest_signable_header_id,
+ payload: { signature_status: 'approved', comment: 'Disetujui melalui pratinjau laporan' },
+ },
+ { onSuccess: () => weeklyReportQuery.refetch() }
+ )
+ }}
+ className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white h-9.5 px-4 text-xs font-black border-2 border-amber-500 shadow-xs cursor-pointer"
+ >
+ <Signature className="size-3.5" />
+ <span>{sign.isPending ? 'Menyimpan...' : 'Beri Paraf Ortu'}</span>
+ </button>
+ )}
+  <button
+ type="button"
+ onClick={() => {
+ const base = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || '/api').replace(/\/api(\/v1)?\/?$/, '')
+ window.open(`${base}/api/parent/mutabaah/${studentId}/weekly-pdf?range=${reportRange}&date=${date}&date_from=${reportDateFrom}&date_to=${reportDateTo}&scope=all`, '_blank')
+ }}
+ className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white h-9.5 px-5 text-xs font-black border-2 border-emerald-600 shadow-md shadow-emerald-600/20 cursor-pointer"
+ >
+ <Printer className="size-3.5" />
+ <span>Cetak PDF Resmi</span>
+ </button>
+ </div>
+ </div>
+ }
+ >
+ <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/50 dark:bg-emerald-950/30 p-3 flex flex-wrap items-center justify-between gap-2.5">
+ <div className="flex items-center gap-1.5 flex-wrap">
+ {[
+ { key: 'pekanan', label: 'Pekanan (Maks 7 Hari)' },
+ { key: 'bulanan', label: 'Bulanan (Maks 30 Hari)' },
+ { key: 'semester', label: 'Semester (6 Bulan)' },
+ ].map((opt) => (
+ <button
+ key={opt.key}
+ type="button"
+ onClick={() => setReportRange(opt.key)}
+ className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+ reportRange === opt.key
+ ? 'bg-emerald-600 text-white shadow-xs'
+ : 'bg-white text-slate-600 border border-emerald-200 hover:bg-emerald-100/60 dark:bg-slate-800 dark:text-slate-200 dark:border-emerald-800'
+ }`}
+ >
+ {opt.label}
+ </button>
+ ))}
+ </div>
+ <div className="flex items-center gap-2 flex-wrap">
+ <input
+ type="date"
+ value={reportDateFrom}
+ onChange={(e) => {
+ const nextFrom = e.target.value
+ setReportDateFrom(nextFrom)
+ if (nextFrom && reportDateTo) {
+ const maxDays = reportRange === 'pekanan' ? 6 : reportRange === 'bulanan' ? 29 : 182
+ const f = new Date(`${nextFrom}T12:00:00`)
+ const t = new Date(`${reportDateTo}T12:00:00`)
+ if (t < f || (t - f) / 86400000 > maxDays) {
+ const capped = new Date(f)
+ capped.setDate(capped.getDate() + maxDays)
+ setReportDateTo(capped.toLocaleDateString('en-CA'))
+ }
+ }
+ }}
+ className="h-9 rounded-xl border-2 border-[#b6f6d9] bg-white dark:bg-slate-900 px-2.5 text-xs font-bold text-slate-800 dark:text-slate-100"
+ />
+ <span className="text-xs font-bold text-slate-500">s.d.</span>
+ <input
+ type="date"
+ min={reportDateFrom || undefined}
+ max={(() => {
+  if (!reportDateFrom) return undefined
+  const f = new Date(`${reportDateFrom}T12:00:00`)
+  const maxDays = reportRange === 'pekanan' ? 6 : reportRange === 'bulanan' ? 29 : 182
+  f.setDate(f.getDate() + maxDays)
+  return f.toLocaleDateString('en-CA')
+ })()}
+ value={reportDateTo}
+ onChange={(e) => {
+ const nextTo = e.target.value
+ if (reportDateFrom && nextTo) {
+ const maxDays = reportRange === 'pekanan' ? 6 : reportRange === 'bulanan' ? 29 : 182
+ const f = new Date(`${reportDateFrom}T12:00:00`)
+ const t = new Date(`${nextTo}T12:00:00`)
+ if (t < f) {
+ setReportDateTo(reportDateFrom)
+ return
+ }
+ if ((t - f) / 86400000 > maxDays) {
+ const capped = new Date(f)
+ capped.setDate(capped.getDate() + maxDays)
+ setReportDateTo(capped.toLocaleDateString('en-CA'))
+ return
+ }
+ }
+ setReportDateTo(nextTo)
+ }}
+ className="h-9 rounded-xl border-2 border-[#b6f6d9] bg-white dark:bg-slate-900 px-2.5 text-xs font-bold text-slate-800 dark:text-slate-100"
+ />
+ </div>
+ </div>
+ {weeklyReportQuery.isLoading ? (
+ <AppSkeleton variant="card" className="h-48" />
+ ) : weeklyReportQuery.data ? (
+ <div className="space-y-4">
+ {/* Kop Lembaga */}
+ <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 text-center">
+ <p className="text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-300">
+ {weeklyReportQuery.data.foundation_name}
+ </p>
+ <h4 className="text-sm font-black text-slate-900 dark:text-white mt-0.5">
+ {weeklyReportQuery.data.unit_name}
+ </h4>
+ <p className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 mt-1">
+ Periode: {weeklyReportQuery.data.period_text} • Skor Pekanan: {Math.round(Number(weeklyReportQuery.data.summary?.score ?? 0))}% ({weeklyReportQuery.data.summary?.filled_days ?? 0}/{weeklyReportQuery.data.summary?.total_days ?? 7} hari)
+ </p>
+ </div>
+
+ {/* 1. Kedisiplinan & Kehadiran Pagi */}
+ <div>
+ <h5 className="text-xs font-black text-emerald-800 dark:text-emerald-300 uppercase tracking-wider mb-2">
+ 1. Kedisiplinan &amp; Kehadiran Pagi
+ </h5>
+ <div className="overflow-x-auto rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80">
+ <table className="w-full text-left border-collapse text-xs">
+ <thead className="bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-black">
+ <tr>
+ <th className="p-2 border-b border-emerald-200">Hari, Tanggal</th>
+ <th className="p-2 border-b border-emerald-200 text-center">Status Kehadiran</th>
+ <th className="p-2 border-b border-emerald-200 text-center">Waktu / Keterangan</th>
+ </tr>
+ </thead>
+ <tbody className="divide-y divide-emerald-100 dark:divide-slate-800">
+ {(weeklyReportQuery.data.weekly_attendance || []).map((att, idx) => (
+ <tr key={idx} className="bg-white dark:bg-slate-900">
+ <td className="p-2 font-bold text-slate-800 dark:text-slate-200">{att.day_date}</td>
+ <td className="p-2 text-center font-extrabold text-emerald-700 dark:text-emerald-300">{att.status_label}</td>
+ <td className="p-2 text-center text-slate-500">{att.time || att.note || '—'}</td>
+ </tr>
+ ))}
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ {/* 2. Rekap Shalat & Rincian Mutaba'ah */}
+ <div>
+ <h5 className="text-xs font-black text-emerald-800 dark:text-emerald-300 uppercase tracking-wider mb-2">
+ 2. Rekap Shalat &amp; Rincian Butir Mutaba&apos;ah
+ </h5>
+ <div className="overflow-x-auto rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 mb-3">
+ <table className="w-full text-center border-collapse text-xs">
+ <thead className="bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-black">
+ <tr>
+ <th className="p-2 border-b border-emerald-200 text-left">Hari</th>
+ <th className="p-2 border-b border-emerald-200">Subuh</th>
+ <th className="p-2 border-b border-emerald-200">Zuhur</th>
+ <th className="p-2 border-b border-emerald-200">Ashar</th>
+ <th className="p-2 border-b border-emerald-200">Maghrib</th>
+ <th className="p-2 border-b border-emerald-200">Isya</th>
+ </tr>
+ </thead>
+ <tbody className="divide-y divide-emerald-100 dark:divide-slate-800">
+ {(weeklyReportQuery.data.weekly_worship || []).map((w, idx) => (
+ <tr key={idx} className="bg-white dark:bg-slate-900">
+ <td className="p-2 text-left font-bold text-slate-800 dark:text-slate-200">{w.day_name} ({w.date_short})</td>
+ <td className="p-2">{w.subuh_label}</td>
+ <td className="p-2">{w.zuhur_label}</td>
+ <td className="p-2">{w.ashar_label}</td>
+ <td className="p-2">{w.maghrib_label}</td>
+ <td className="p-2">{w.isya_label}</td>
+ </tr>
+ ))}
+ </tbody>
+ </table>
+ </div>
+
+ {Array.isArray(weeklyReportQuery.data.item_breakdown) && weeklyReportQuery.data.item_breakdown.length > 0 && (
+ <div className="overflow-x-auto rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80">
+ <table className="w-full text-left border-collapse text-xs">
+ <thead className="bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-black">
+ <tr>
+ <th className="p-2 border-b border-emerald-200 w-10 text-center">No</th>
+ <th className="p-2 border-b border-emerald-200">Rincian Agenda</th>
+ <th className="p-2 border-b border-emerald-200 text-center">Capaian Pekanan</th>
+ </tr>
+ </thead>
+ <tbody className="divide-y divide-emerald-100 dark:divide-slate-800">
+ {weeklyReportQuery.data.item_breakdown.map((it, idx) => (
+ <tr key={it.agenda_item_id || idx} className="bg-white dark:bg-slate-900">
+ <td className="p-2 text-center font-bold text-slate-500">{idx + 1}</td>
+ <td className="p-2 font-semibold text-slate-800 dark:text-slate-200">{it.name}</td>
+ <td className="p-2 text-center font-extrabold text-emerald-700 dark:text-emerald-300">
+ {it.total_filled > 0 ? `${it.good_count}/${it.target_days ?? it.total_filled} (${it.percentage}%)` : '—'}
+ </td>
+ </tr>
+ ))}
+ </tbody>
+ </table>
+ </div>
+ )}
+ </div>
+ </div>
+ ) : null}
+ </AppModal>
+
  {/* MODAL PARAF ORANG TUA (WITH ANIMATE PRESENCE SPRING POPUP) */}
  <AnimatePresence>
  {signatureOpen && data?.today && (
@@ -1315,6 +1566,12 @@ function StudentSummary({ data }) {
 }
 
 function ProgressCard({ title, data }) {
+ const formatShortDate = (iso) => {
+  if (!iso) return ''
+  const d = new Date(`${iso}T12:00:00`)
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+ }
+ const periodLabel = data?.from && data?.until ? `${formatShortDate(data.from)} – ${formatShortDate(data.until)}` : null
  return (
  <motion.div
  whileHover={{ y: -2, scale: 1.01 }}
@@ -1322,10 +1579,15 @@ function ProgressCard({ title, data }) {
  className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-xs dark:border-emerald-800/60 dark:bg-[#1B2433]"
  >
  <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3 dark:border-emerald-800/60 mb-3">
- <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider">{title}</h4>
+ <div>
+  <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider">{title}</h4>
+  {periodLabel && <p className="text-[11px] font-medium text-slate-400 mt-0.5">{periodLabel}</p>}
+ </div>
  <span className="text-lg font-black text-emerald-600 dark:text-emerald-400 tabular-nums">{data.score}%</span>
  </div>
- <p className="text-xs text-slate-400 mb-3">{data.days} hari tercatat dalam periode</p>
+ <p className="text-xs text-slate-400 mb-3">
+  {data.total_days ? `${data.days} dari ${data.total_days} hari tercatat dalam periode` : `${data.days} hari tercatat dalam periode`}
+ </p>
  <div className="grid grid-cols-4 gap-2 text-center text-[10px] font-bold">
  <div className="rounded-xl bg-emerald-50 p-2 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
  <span>Baik</span>
@@ -1376,7 +1638,7 @@ function HistoryTimeline({ rows }) {
  className="flex items-center justify-between p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/70 hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:border-emerald-800/60 dark:bg-slate-900/40 text-xs"
  >
  <div className="flex items-center gap-3">
- <span className={`size-2.5 rounded-full ${row.parent_signed ? 'bg-emerald-500 ring-4 ring-emerald-100 dark:ring-emerald-950' : 'bg-slate-300 dark:bg-slate-600'}`} />
+ <span className={`size-2.5 rounded-full ${(row.signed_at || row.parent_signed || row.signature_status === 'approved') ? 'bg-emerald-500 ring-4 ring-emerald-100 dark:ring-emerald-950' : 'bg-slate-300 dark:bg-slate-600'}`} />
  <div>
  <b className="block font-bold text-slate-800 dark:text-slate-200">
  {new Date(row.activity_date).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' })}

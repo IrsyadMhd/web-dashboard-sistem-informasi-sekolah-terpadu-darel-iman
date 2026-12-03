@@ -1,4 +1,5 @@
 import CustomSelect from "../components/ui/CustomSelect"
+import { JadwalSholatWidget } from "../components/JadwalSholatWidget"
 import {
   useEffect,
   useMemo,

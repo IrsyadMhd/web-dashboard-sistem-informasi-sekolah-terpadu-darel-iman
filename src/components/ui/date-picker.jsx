@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect, useId } from 'react'
+import React, { useState, useRef, useEffect, useId, useCallback } from 'react'
+import { createPortal } from 'react-dom'
 import PropTypes from 'prop-types'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, X, Clock } from 'lucide-react'
@@ -77,6 +78,22 @@ export const DatePicker = React.forwardRef(function DatePicker(
 
  const [isOpen, setIsOpen] = useState(false)
  const containerRef = useRef(null)
+ const popoverRef = useRef(null)
+ const [coords, setCoords] = useState({ top: 0, bottom: null, left: 0 })
+
+ const updatePosition = useCallback(() => {
+  if (!containerRef.current) return
+  const rect = containerRef.current.getBoundingClientRect()
+  const popoverW = 288
+  const spaceBelow = window.innerHeight - rect.bottom
+  const openTop = spaceBelow < 320 && rect.top > spaceBelow
+  const leftPos = Math.min(Math.max(8, rect.left), Math.max(8, window.innerWidth - popoverW - 8))
+  setCoords({
+   top: openTop ? null : rect.bottom + 6,
+   bottom: openTop ? window.innerHeight - rect.top + 6 : null,
+   left: leftPos,
+  })
+ }, [])
 
  // Current view date in picker
  const initialDate = internalValue ? new Date(internalValue) : new Date()
@@ -94,17 +111,26 @@ export const DatePicker = React.forwardRef(function DatePicker(
  }
  }, [internalValue])
 
- // Click outside listener
+ // Click outside & portal position listener
  useEffect(() => {
- if (!isOpen) return
- function handleClickOutside(e) {
- if (containerRef.current && !containerRef.current.contains(e.target)) {
- setIsOpen(false)
- }
- }
- document.addEventListener('mousedown', handleClickOutside, true)
- return () => document.removeEventListener('mousedown', handleClickOutside, true)
- }, [isOpen])
+  if (!isOpen) return
+  updatePosition()
+  function handleClickOutside(e) {
+   const inTrigger = containerRef.current && containerRef.current.contains(e.target)
+   const inPopover = popoverRef.current && popoverRef.current.contains(e.target)
+   if (!inTrigger && !inPopover) {
+    setIsOpen(false)
+   }
+  }
+  document.addEventListener('mousedown', handleClickOutside, true)
+  window.addEventListener('scroll', updatePosition, true)
+  window.addEventListener('resize', updatePosition)
+  return () => {
+   document.removeEventListener('mousedown', handleClickOutside, true)
+   window.removeEventListener('scroll', updatePosition, true)
+   window.removeEventListener('resize', updatePosition)
+  }
+ }, [isOpen, updatePosition])
 
  const handleSelectDate = (year, month, day) => {
  const isoString = toIsoDate(year, month, day)
@@ -236,20 +262,28 @@ export const DatePicker = React.forwardRef(function DatePicker(
  </div>
  </button>
 
- {/* Floating Popover Calendar */}
- <AnimatePresence>
- {isOpen && (
- <motion.div
- initial={{ opacity: 0, y: 6, scale: 0.98 }}
- animate={{ opacity: 1, y: 0, scale: 1 }}
- exit={{ opacity: 0, y: 4, scale: 0.98 }}
- transition={{ duration: 0.15, ease: 'easeOut' }}
- className={cn(
- 'absolute left-0 z-[100] mt-1.5 w-72 rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xl shadow-emerald-950/15 bg-white p-3.5 shadow-2xl shadow-sm backdrop-blur-md',
- 'dark:border-emerald-800/60 dark:bg-[#131D2E] dark:shadow-black/40',
- popoverClassName
- )}
- >
+ {/* Floating Popover Calendar (Portal to body so overflow-hidden parents never clip it) */}
+ {typeof document !== 'undefined' && createPortal(
+  <AnimatePresence>
+   {isOpen && (
+    <motion.div
+     ref={popoverRef}
+     initial={{ opacity: 0, y: 6, scale: 0.98 }}
+     animate={{ opacity: 1, y: 0, scale: 1 }}
+     exit={{ opacity: 0, y: 4, scale: 0.98 }}
+     transition={{ duration: 0.15, ease: 'easeOut' }}
+     style={{
+      position: 'fixed',
+      left: coords.left,
+      ...(coords.top !== null ? { top: coords.top } : { bottom: coords.bottom }),
+      zIndex: 9999,
+     }}
+     className={cn(
+      'w-72 rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xl shadow-emerald-950/15 bg-white p-3.5 backdrop-blur-md',
+      'dark:border-emerald-800/60 dark:bg-[#131D2E] dark:shadow-black/40',
+      popoverClassName
+     )}
+    >
  {/* Calendar Header */}
  <div className="mb-3 flex items-center justify-between">
  <button
@@ -350,9 +384,11 @@ export const DatePicker = React.forwardRef(function DatePicker(
  Tutup
  </button>
  </div>
- </motion.div>
+    </motion.div>
+   )}
+  </AnimatePresence>,
+  document.body
  )}
- </AnimatePresence>
  </div>
  )
 })

@@ -25,6 +25,7 @@ import { Badge } from '../ui/badge'
 import { Modal } from '../ui/modal'
 import { Avatar, AvatarFallback } from '../ui/avatar'
 import HeroUiFilterSelect from '../ui/HeroUiFilterSelect'
+import KbmLiveMonitorPanel from '../kbm/KbmLiveMonitorPanel'
 import { divisiPendidikanWorkspaceService } from '../../services/divisiPendidikanWorkspaceService'
 import Swal from 'sweetalert2'
 
@@ -190,6 +191,12 @@ export default function SupervisiKbmSection({ onDataMutate }) {
 
  return (
  <div className="space-y-6">
+ <KbmLiveMonitorPanel
+   unitId={filterUnit !== 'all' ? filterUnit : ''}
+   canManageSubstitute
+   title="Pantauan Kehadiran Guru Mapel di Kelas (Lintas Unit)"
+   subtitle="Monitoring real-time keterlaksanaan KBM, deteksi belum masuk >15 menit, dan penugasan guru pengganti"
+ />
  {/* Top Action & Filter Toolbar */}
  <Card className="border border-emerald-200/80 dark:border-emerald-800/80 shadow-sm bg-white dark:bg-[#1B2433] dark:bg-slate-900">
  <CardContent className="p-4 sm:p-5">
@@ -629,7 +636,7 @@ export default function SupervisiKbmSection({ onDataMutate }) {
  description={`${selectedItem?.guru_name} - ${selectedItem?.unit_name}`}
  maxWidth="max-w-xl"
  footer={
- <Button variant="outline" size="sm" onClick={() => setIsDetailOpen(false)}>
+ <Button variant="outline" size="sm" onClick={() => setIsDetailOpen(false)} className="bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 font-black rounded-xl border border-slate-300">
  Tutup
  </Button>
  }

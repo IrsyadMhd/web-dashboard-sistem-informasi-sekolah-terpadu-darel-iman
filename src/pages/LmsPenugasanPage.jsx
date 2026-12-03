@@ -1386,7 +1386,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
   const penugasanColumns = useMemo(() => [
     {
       key: 'judul',
-      label: 'Penugasan & Modul Ajar',
+      label: 'Penugasan & Modul Ajar', sortable: true,
       width: '35%',
       render: (item) => (
         <div>
@@ -1410,7 +1410,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
     },
     {
       key: 'kelas_guru',
-      label: 'Kelas & Pengajar',
+      label: 'Kelas & Pengajar', sortable: true,
       width: '24%',
       render: (item) => (
         <div>
@@ -1434,7 +1434,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
     },
     {
       key: 'deadline_pengumpulan',
-      label: 'Tenggat & Evaluasi',
+      label: 'Tenggat & Evaluasi', sortable: true,
       width: '23%',
       render: (item) => (
         <div>
@@ -1457,7 +1457,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
     },
     {
       key: 'status',
-      label: 'Status',
+      label: 'Status', sortable: true,
       width: '12%',
       render: (item) => (
         <button
@@ -1634,6 +1634,9 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                   value={selectedUnit}
                   onChange={(val) => {
                     setSelectedUnit(val)
+                    setSelectedKelas('')
+                    setSelectedGuru('')
+                    setSelectedModulAjar('')
                     setPage(1)
                   }}
                   placeholder={`Semua Unit (${options.units?.length || 'SIT'})`}

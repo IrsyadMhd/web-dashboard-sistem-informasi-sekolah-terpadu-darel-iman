@@ -4,6 +4,8 @@ import {
  Calendar,
  Building2,
  Tag,
+ CheckCircle2,
+ Send,
 } from 'lucide-react'
 import ActionDropdown from '../app/ActionDropdown'
 import AppBadge from '../app/AppBadge'
@@ -16,6 +18,9 @@ export default function KurikulumTable({
   onEdit,
   onDelete,
   onRestore,
+  onSubmitApproval,
+  onApprove,
+  canApprove = false,
 }) {
   const getJenisBadgeColor = (jenis, nama = '') => {
     const val = `${jenis || ''} ${nama || ''}`.toLowerCase()
@@ -79,9 +84,21 @@ export default function KurikulumTable({
                     <span className="font-bold text-slate-900 dark:text-white text-xs leading-snug">
                       {item.nama_kurikulum}
                     </span>
-                    <span className="font-mono text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
-                      {item.kode_kurikulum}
-                    </span>
+                    <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+                      <span className="font-mono text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                        {item.kode_kurikulum}
+                      </span>
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                        {item.subjects_count ?? (Array.isArray(item.subjects) ? item.subjects.length : 0)} Mapel
+                      </span>
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-extrabold uppercase ${
+                        String(item.program_type || 'fullday').toLowerCase() === 'boarding'
+                          ? 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800'
+                          : 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800'
+                      }`}>
+                        {item.program_type || 'fullday'}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </td>
@@ -121,9 +138,30 @@ export default function KurikulumTable({
 
               {/* Status */}
               <td className="py-3.5 px-4 text-center">
-                <AppBadge variant={isTerhapus ? 'danger' : item.status ? 'success' : 'warning'} dot>
-                  {isTerhapus ? 'Terhapus' : item.status ? 'Aktif' : 'Non-Aktif'}
-                </AppBadge>
+                <div className="inline-flex flex-col items-center gap-1">
+                  <AppBadge variant={isTerhapus ? 'danger' : item.status ? 'success' : 'warning'} dot>
+                    {isTerhapus ? 'Terhapus' : item.status ? 'Aktif' : 'Non-Aktif'}
+                  </AppBadge>
+                  {!isTerhapus && (
+                    <span className={`text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-md border ${
+                      item.approval_status === 'approved'
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800'
+                        : item.approval_status === 'submitted'
+                        ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800'
+                        : 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+                    }`}>
+                      {item.approval_status === 'approved'
+                        ? 'Disahkan'
+                        : item.approval_status === 'submitted'
+                        ? 'Diajukan'
+                        : item.approval_status === 'rejected'
+                        ? 'Ditolak'
+                        : item.approval_status === 'archived'
+                        ? 'Arsip'
+                        : 'Draft'}
+                    </span>
+                  )}
+                </div>
               </td>
 
               {/* Aksi */}
@@ -142,6 +180,14 @@ export default function KurikulumTable({
                     onView={onDetail ? () => onDetail(item) : undefined}
                     onEdit={onEdit ? () => onEdit(item) : undefined}
                     onDelete={onDelete ? () => onDelete(item) : undefined}
+                    extraItems={[
+                      ...(!canApprove && item.approval_status !== 'approved' && onSubmitApproval
+                        ? [{ label: 'Ajukan Pengesahan', icon: Send, onClick: () => onSubmitApproval(item) }]
+                        : []),
+                      ...(canApprove && item.approval_status !== 'approved' && onApprove
+                        ? [{ label: 'Sahkan Kurikulum', icon: CheckCircle2, onClick: () => onApprove(item) }]
+                        : []),
+                    ]}
                   />
                 )}
               </td>

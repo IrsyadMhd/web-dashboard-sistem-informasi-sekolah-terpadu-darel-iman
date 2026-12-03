@@ -924,19 +924,31 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
 
  const filterKelasOptions = useMemo(() => [
  { value: '', label: 'Semua Kelas' },
- ...(options.kelas || []).map((k) => ({
+ ...(options.kelas || [])
+ .filter((k) => {
+ if (!selectedUnit) return true
+ const uId = k.unit_pendidikan_id || k.education_unit_id || k.unit_id
+ return !uId || String(uId) === String(selectedUnit)
+ })
+ .map((k) => ({
  value: String(k.id),
  label: k.nama_kelas,
  })),
- ], [options.kelas])
+ ], [options.kelas, selectedUnit])
 
  const filterSubjectOptions = useMemo(() => [
  { value: '', label: 'Semua Mata Pelajaran' },
- ...(options.subjects || []).map((s) => ({
+ ...(options.subjects || [])
+ .filter((s) => {
+ if (!selectedUnit) return true
+ const uId = s.unit_pendidikan_id || s.education_unit_id || s.unit_id
+ return !uId || String(uId) === String(selectedUnit)
+ })
+ .map((s) => ({
  value: String(s.id),
  label: s.name,
  })),
- ], [options.subjects])
+ ], [options.subjects, selectedUnit])
 
  const filterSemesterOptions = useMemo(() => [
  { value: '', label: 'Semua Semester' },
@@ -1986,6 +1998,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  value={selectedUnit}
  onChange={(val) => {
  setSelectedUnit(val)
+ setFilters((p) => ({ ...p, kelas_id: '', subject_id: '' }))
  }}
  options={filterUnitOptions}
  placeholder={`Semua Unit (${(options.units || []).length || 'SIT'})`}

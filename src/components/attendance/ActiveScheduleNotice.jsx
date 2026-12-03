@@ -87,25 +87,25 @@ export default function ActiveScheduleNotice() {
  return (
  <article
  key={schedule.id}
- className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4 rounded-xl border px-4 py-3 shadow-xs transition ${
+ className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4 rounded-[22px] border-2 px-4 py-3.5 shadow-sm transition ${
  done
- ? 'border-emerald-200/80 bg-slate-50/90 dark:border-emerald-800/60 dark:bg-slate-900/40'
+ ? 'border-[#b6f6d9] bg-slate-50/90 dark:border-emerald-800/60 dark:bg-slate-900/40'
  : isCurrent
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/30'
+ ? 'border-emerald-300 bg-gradient-to-r from-[#E6F8F3] via-emerald-50/60 to-white dark:border-emerald-700/80 dark:from-emerald-950/50 dark:to-[#1B2433]'
  : isUpcoming
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-800/60 dark:bg-amber-950/25'
+ ? 'border-[#b6f6d9] bg-white hover:border-emerald-400 dark:border-emerald-700/80 dark:bg-[#1B2433]'
  : 'border-emerald-200/80 bg-slate-50/70 dark:border-emerald-800/60 dark:bg-slate-900/40'
  }`}
  >
  <div className="flex items-center gap-3 min-w-0">
  <div
- className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white shadow-xs ${
+ className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white shadow-md ${
  done
  ? 'bg-slate-600 dark:bg-slate-700'
  : isCurrent
- ? 'bg-white dark:bg-[#1B2433] shadow-sm'
+ ? 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 shadow-emerald-600/20'
  : isUpcoming
- ? 'bg-white dark:bg-[#1B2433] shadow-sm'
+ ? 'bg-gradient-to-br from-amber-500 to-orange-600 shadow-amber-500/20'
  : 'bg-slate-500 dark:bg-slate-700'
  }`}
  >

@@ -8,6 +8,11 @@ import {
  COLOR_PALETTE,
  MODULE_LINK_OPTIONS,
  AUDIENCE_OPTIONS,
+ PROGRAM_TYPE_OPTIONS,
+ EVENT_KIND_OPTIONS,
+ APPROVAL_STATUS_META,
+ OPERATIONAL_DAY_DIMENSIONS,
+ mapCategoryToEventKind,
 } from './calendarConstants'
 import {
  CalendarDays,
@@ -114,11 +119,51 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  )
  }, [roleStr])
 
+ const permissions = useMemo(() => (Array.isArray(user?.permissions) ? user.permissions : []), [user])
+ const isAboveTuRole = useMemo(() => {
+ return (
+ roleStr.includes('kepala_sekolah') ||
+ roleStr.includes('kepala sekolah') ||
+ roleStr.includes('kepsek') ||
+ roleStr.includes('wakasek') ||
+ roleStr.includes('wakil_kepala') ||
+ roleStr.includes('pimpinan')
+ )
+ }, [roleStr])
+
+ const canApproveCalendar = useMemo(() => {
+ return (
+ isFullAccessUser &&
+ (permissions.includes('*') || permissions.includes('academic.calendar.approve'))
+ )
+ }, [isFullAccessUser, permissions])
+
+ const canProposeOperationalRule = useMemo(() => {
+ return (
+ isFullAccessUser ||
+ permissions.includes('*') ||
+ permissions.includes('academic.calendar.manage') ||
+ permissions.includes('academic.manage') ||
+ permissions.includes('sistem.master_data') ||
+ isAboveTuRole
+ )
+ }, [isFullAccessUser, permissions, isAboveTuRole])
+
+ const userUnitId = user?.education_unit_id || user?.unit?.id || null
+
  const canManage = useMemo(() => {
  if (!user) return false
  if (isFullAccessUser) return true
  if (isParentOrStudent) return false
  if (lockedUnit) return false
+ if (
+ permissions.includes('academic.calendar.manage') ||
+ permissions.includes('academic.manage') ||
+ permissions.includes('sistem.master_data') ||
+ permissions.includes('pembelajaran.kalender_pendidikan')
+ ) {
+ return true
+ }
 
  const words = roleStr.split(/[\s,_-]+/)
  const isStaffOrTeacher =
@@ -135,7 +180,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  roleStr.includes('guru') ||
  roleStr.includes('musyrif')
  return isStaffOrTeacher
- }, [user, isFullAccessUser, isParentOrStudent, lockedUnit, roleStr])
+ }, [user, isFullAccessUser, isParentOrStudent, lockedUnit, roleStr, permissions])
 
  const userUnit = useMemo(() => {
  if (!user) return ''
@@ -176,21 +221,9 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  custom: true
  })
 
- // Enabled Units Checkbox State for Left Sidebar
- const [enabledUnits, setEnabledUnits] = useState({
- 'Wali Kelas 7A': true,
- 'Laboratorium IPA': true,
- 'Perpustakaan': true,
- 'Ruang BK': true
- })
-
- // Dynamic Education Units
+ // Dynamic Education Units (dimuat murni dari API backend)
  const [unitOptions, setUnitOptions] = useState([
  { value: 'Semua Unit', label: `Semua Unit (${foundationName})` },
- { value: 'TK', label: 'TK / PAUD IT' },
- { value: 'SD', label: 'SD IT' },
- { value: 'SMP', label: 'SMP IT' },
- { value: 'SMA', label: 'SMA IT' }
  ])
 
  const resolvedTargetUnit = useMemo(() => {
@@ -272,6 +305,13 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  startDate: new Date().toISOString().split('T')[0],
  endDate: new Date().toISOString().split('T')[0],
  unit: 'Semua Unit',
+ program_type: 'all',
+ event_kind: 'school_agenda',
+ isRuleChange: false,
+ is_instructional_day: null,
+ is_school_operational_day: null,
+ is_boarding_operational_day: null,
+ is_effective_day: null,
  targetModule: '/dashboard/berita-informasi',
  audience: 'Semua Civitas',
  isPublished: true,
@@ -341,7 +381,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  const en = overrideEnd || effectiveRange.end || st
  const un = isFullAccessUser
  ? (overrideUnit || selectedUnitFilter || 'Semua Unit')
- : (activeTargetUnit || userUnit || 'TK')
+ : (activeTargetUnit || userUnit || 'Semua Unit')
 
  setFormData({
  title: '',
@@ -351,6 +391,13 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  startDate: st,
  endDate: en,
  unit: un,
+ program_type: 'all',
+ event_kind: 'school_agenda',
+ isRuleChange: false,
+ is_instructional_day: null,
+ is_school_operational_day: null,
+ is_boarding_operational_day: null,
+ is_effective_day: null,
  targetModule: '/dashboard/berita-informasi',
  audience: 'Semua Civitas',
  isPublished: true,
@@ -419,10 +466,15 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  const preset = PRESET_CATEGORIES[catKey]
  const defaultColor = preset?.defaultColor || 'slate'
  const defaultMod = preset?.defaultModule || ''
+ const mappedKind = mapCategoryToEventKind(catKey)
+ const kindMeta = EVENT_KIND_OPTIONS.find((k) => k.value === mappedKind)
+ const willBeRule = Boolean(kindMeta?.isRuleChange)
 
  setFormData((prev) => ({
  ...prev,
  category: catKey,
+ event_kind: !canProposeOperationalRule && willBeRule ? 'school_agenda' : mappedKind,
+ isRuleChange: canProposeOperationalRule ? (prev.isRuleChange || willBeRule) : false,
  color: defaultColor,
  targetModule: defaultMod
  }))
@@ -431,15 +483,39 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  const handleSaveEvent = async (e) => {
  e.preventDefault()
  if (!formData.title || !formData.startDate) return
+ if (formData.isRuleChange && !canProposeOperationalRule) {
+ await Swal.fire({
+ title: 'Akses Ditolak',
+ text: 'Guru/TU tidak berwenang mengajukan perubahan aturan operasional kalender.',
+ icon: 'error',
+ })
+ return
+ }
 
- const targetUnitValue = isFullAccessUser ? formData.unit : (activeTargetUnit || userUnit || 'TK')
- const payload = editingId
- ? { ...formData, unit: targetUnitValue, id: editingId }
- : { ...formData, unit: targetUnitValue }
- const updated = await academicCalendarService.simpanEvent(payload)
- setEvents(updated)
+ const targetUnitValue = isFullAccessUser ? formData.unit : (activeTargetUnit || userUnit)
+ const payload = {
+ ...formData,
+ unit: targetUnitValue,
+ education_unit_id: !isFullAccessUser ? userUnitId : undefined,
+ ...(editingId ? { id: editingId } : {}),
+ isRuleChange: Boolean(formData.isRuleChange && canProposeOperationalRule),
+ is_instructional_day: formData.isRuleChange ? formData.is_instructional_day : null,
+ is_school_operational_day: formData.isRuleChange ? formData.is_school_operational_day : null,
+ is_boarding_operational_day: formData.isRuleChange ? formData.is_boarding_operational_day : null,
+ is_effective_day: formData.isRuleChange ? formData.is_effective_day : null,
+ }
+ try {
+ await academicCalendarService.simpanEvent(payload)
+ await loadData()
  resetForm()
  setActiveTab('view')
+ } catch (err) {
+ await Swal.fire({
+ title: 'Gagal Menyimpan',
+ text: err?.response?.data?.message || err?.message || 'Gagal menyimpan agenda ke Central Calendar.',
+ icon: 'error',
+ })
+ }
  }
 
  const handleEditClick = (evt) => {
@@ -453,6 +529,13 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  startDate: evt.startDate || '',
  endDate: evt.endDate || evt.startDate || '',
  unit: evt.unit || 'Semua Unit',
+ program_type: evt.program_type || 'all',
+ event_kind: evt.event_kind || mapCategoryToEventKind(evt.category),
+ isRuleChange: Boolean(evt.isRuleChange),
+ is_instructional_day: evt.is_instructional_day ?? null,
+ is_school_operational_day: evt.is_school_operational_day ?? null,
+ is_boarding_operational_day: evt.is_boarding_operational_day ?? null,
+ is_effective_day: evt.is_effective_day ?? null,
  targetModule: evt.targetModule || '',
  audience: evt.audience || 'Semua Civitas',
  isPublished: evt.isPublished !== false,
@@ -466,38 +549,73 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
 
  const handleDeleteClick = async (id) => {
  const confirmResult = await Swal.fire({
- title: 'Hapus Agenda Kalender?',
- text: 'Apakah Anda yakin ingin menghapus agenda kalender ini? Agenda yang dihapus tidak dapat dipulihkan.',
+ title: 'Arsipkan Agenda Kalender?',
+ text: 'Apakah Anda yakin ingin mengarsipkan agenda kalender ini dari Central Calendar?',
  icon: 'warning',
  showCancelButton: true,
- confirmButtonText: 'Ya, Hapus Agenda',
+ confirmButtonText: 'Ya, Arsipkan Agenda',
  cancelButtonText: 'Batal',
  confirmButtonColor: '#e11d48',
  })
  if (confirmResult.isConfirmed) {
- const updated = await academicCalendarService.hapusEvent(id)
- setEvents(updated)
+ try {
+ await academicCalendarService.hapusEvent(id)
+ await loadData()
  if (selectedEventDetail?.id === id) {
  setSelectedEventDetail(null)
+ }
+ } catch (err) {
+ await Swal.fire({
+ title: 'Gagal Mengarsipkan',
+ text: err?.response?.data?.message || 'Tidak berwenang mengarsipkan agenda ini.',
+ icon: 'error',
+ })
+ }
+ }
+ }
+
+ const handleApproveFromModal = async (evt) => {
+ try {
+ await academicCalendarService.approveEvent(evt.id)
+ await loadData()
+ setSelectedEventDetail(null)
+ } catch (err) {
+ await Swal.fire({
+ title: 'Gagal Menyetujui',
+ text: err?.response?.data?.message || 'Tidak berwenang menyetujui agenda ini.',
+ icon: 'error',
+ })
+ }
+ }
+
+ const handleRejectFromModal = async (evt) => {
+ const res = await Swal.fire({
+ title: 'Tolak Pengajuan Agenda',
+ input: 'text',
+ inputPlaceholder: 'Tuliskan alasan penolakan...',
+ showCancelButton: true,
+ confirmButtonText: 'Tolak Pengajuan',
+ cancelButtonText: 'Batal',
+ confirmButtonColor: '#e11d48',
+ })
+ if (res.isConfirmed && res.value?.trim()) {
+ try {
+ await academicCalendarService.rejectEvent(evt.id, res.value.trim())
+ await loadData()
+ setSelectedEventDetail(null)
+ } catch (err) {
+ await Swal.fire({
+ title: 'Gagal Menolak',
+ text: err?.response?.data?.message || 'Tidak berwenang menolak agenda ini.',
+ icon: 'error',
+ })
  }
  }
  }
 
  const handleClearAllUserEvents = async () => {
- const confirmResult = await Swal.fire({
- title: 'Sinkronisasi Ulang Kalender?',
- text: 'Bersihkan seluruh agenda buatan lokal dan muat data terbaru murni dari API backend yayasan?',
- icon: 'question',
- showCancelButton: true,
- confirmButtonText: 'Ya, Muat Ulang',
- cancelButtonText: 'Batal',
- confirmButtonColor: '#059669',
- })
- if (confirmResult.isConfirmed) {
- const updated = await academicCalendarService.clearUserEvents()
- setEvents(updated)
+ await loadData()
  setSelectedEventDetail(null)
- }
  }
 
  const handleNavigateToModule = (url) => {
@@ -589,6 +707,11 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  })
  }, [events, todayDateStr, activeTargetUnit])
 
+ const formatLocalYmd = (d) => {
+ const pad = (n) => String(n).padStart(2, '0')
+ return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+ }
+
  const handleSelectPresetRange = (presetKey) => {
  const now = new Date()
  const currentYr = now.getFullYear()
@@ -602,14 +725,13 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  end = todayDateStr
  } else if (presetKey === 'week') {
  start = todayDateStr
- const weekEndDate = new Date(now.getTime() + 6 * 24 * 60 * 60 * 1000)
- end = weekEndDate.toISOString().split('T')[0]
+ const weekEndDate = new Date(currentYr, currentMo, now.getDate() + 6)
+ end = formatLocalYmd(weekEndDate)
  } else if (presetKey === 'month') {
  const firstDay = new Date(currentYr, currentMo, 1)
  const lastDay = new Date(currentYr, currentMo + 1, 0)
- const pad = (n) => String(n).padStart(2, '0')
- start = `${currentYr}-${pad(currentMo + 1)}-${pad(firstDay.getDate())}`
- end = `${currentYr}-${pad(currentMo + 1)}-${pad(lastDay.getDate())}`
+ start = formatLocalYmd(firstDay)
+ end = formatLocalYmd(lastDay)
  } else if (presetKey === 'semester') {
  if (currentMo >= 6) {
  start = `${currentYr}-07-01`
@@ -641,9 +763,9 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  setHoverDate(null)
  setActiveRangePreset(presetKey)
 
- const startDateObj = new Date(start)
- if (!isNaN(startDateObj.getTime())) {
- setCurrentMonthDate(startDateObj)
+ const [sy, sm, sd] = start.split('-').map(Number)
+ if (sy && sm && sd) {
+ setCurrentMonthDate(new Date(sy, sm - 1, sd))
  }
  }
 
@@ -663,21 +785,6 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  })
  }
 
- const filteredEventsList = useMemo(() => {
- return events
- .filter((evt) => {
- const matchesCat = categoryFilter === 'all' ? true : evt.category === categoryFilter
- const matchesUnit = isUnitMatch(evt.unit, activeTargetUnit)
- const matchesCategoryEnabled = enabledCategories[evt.category] !== false
- const matchesSearch = searchQuery
- ? evt.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
- (evt.notes && evt.notes.toLowerCase().includes(searchQuery.toLowerCase()))
- : true
- return matchesCat && matchesUnit && matchesCategoryEnabled && matchesSearch
- })
- .sort((a, b) => (a.startDate > b.startDate ? 1 : -1))
- }, [events, categoryFilter, activeTargetUnit, enabledCategories, searchQuery, isUnitMatch])
-
  const eventsOnSelectedRange = useMemo(() => {
  if (!effectiveRange.start) return []
  return events.filter((evt) => {
@@ -696,8 +803,8 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  if (effectiveRange.start) {
  return eventsOnSelectedRange
  }
- return filteredEventsList
- }, [effectiveRange.start, eventsOnSelectedRange, filteredEventsList])
+ return events
+ }, [effectiveRange.start, eventsOnSelectedRange, events])
 
  const getEventBadgeStyle = (evt) => {
  const colorKey = evt.color || PRESET_CATEGORIES[evt.category]?.defaultColor || 'slate'
@@ -766,6 +873,90 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  return weekDays
  }, [mainViewMode, currentMonthDate, todayDateStr, weekDays])
 
+ const activeViewRange = useMemo(() => {
+ if (effectiveRange.start && effectiveRange.end) {
+ return effectiveRange
+ }
+ if (mainViewMode === 'hari') {
+ const d = formatLocalYmd(currentMonthDate)
+ return { start: d, end: d }
+ }
+ if (mainViewMode === 'minggu' && weekDays.length === 7) {
+ return { start: weekDays[0].fullDateStr, end: weekDays[6].fullDateStr }
+ }
+ if (mainViewMode === 'bulan') {
+ const pad = (n) => String(n).padStart(2, '0')
+ const lastDay = new Date(year, month + 1, 0).getDate()
+ return { start: `${year}-${pad(month + 1)}-01`, end: `${year}-${pad(month + 1)}-${pad(lastDay)}` }
+ }
+ return { start: null, end: null }
+ }, [effectiveRange, mainViewMode, currentMonthDate, weekDays, year, month])
+
+ const filteredEventsList = useMemo(() => {
+ return events
+ .filter((evt) => {
+ const matchesCat = categoryFilter === 'all' ? true : evt.category === categoryFilter
+ const matchesUnit = isUnitMatch(evt.unit, activeTargetUnit)
+ const matchesCategoryEnabled = enabledCategories[evt.category] !== false
+ const matchesSearch = searchQuery
+ ? evt.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+ (evt.notes && evt.notes.toLowerCase().includes(searchQuery.toLowerCase()))
+ : true
+ let matchesRange = true
+ if (activeViewRange.start && activeViewRange.end) {
+ const evtStart = evt.startDate
+ const evtEnd = evt.endDate || evt.startDate
+ matchesRange =
+ (evtStart >= activeViewRange.start && evtStart <= activeViewRange.end) ||
+ (evtEnd >= activeViewRange.start && evtEnd <= activeViewRange.end) ||
+ (evtStart <= activeViewRange.start && evtEnd >= activeViewRange.end)
+ }
+ return matchesCat && matchesUnit && matchesCategoryEnabled && matchesSearch && matchesRange
+ })
+ .sort((a, b) => (a.startDate > b.startDate ? 1 : -1))
+ }, [events, categoryFilter, activeTargetUnit, enabledCategories, searchQuery, isUnitMatch, activeViewRange])
+
+ const groupedFilteredEvents = useMemo(() => {
+ const groups = []
+ const map = new Map()
+ const groupByDay = mainViewMode === 'minggu' || mainViewMode === 'hari'
+
+ filteredEventsList.forEach((evt) => {
+ const dateStr = evt.startDate || ''
+ let key = 'Lainnya'
+ let label = 'Tanpa Tanggal'
+ if (dateStr) {
+ const [y, m, d] = dateStr.split('-').map(Number)
+ if (y && m && d) {
+ const dt = new Date(y, m - 1, d)
+ if (groupByDay) {
+ key = dateStr
+ label = new Intl.DateTimeFormat('id-ID', {
+ weekday: 'long',
+ day: 'numeric',
+ month: 'short',
+ year: 'numeric',
+ }).format(dt)
+ } else {
+ key = `${y}-${String(m).padStart(2, '0')}`
+ label = new Intl.DateTimeFormat('id-ID', {
+ month: 'long',
+ year: 'numeric',
+ }).format(dt)
+ }
+ }
+ }
+ if (!map.has(key)) {
+ const grp = { key, label, items: [] }
+ map.set(key, grp)
+ groups.push(grp)
+ }
+ map.get(key).items.push(evt)
+ })
+
+ return groups
+ }, [filteredEventsList, mainViewMode])
+
  const gridColClass = displayedDays.length === 1 ? 'grid-cols-[70px_1fr]' : 'grid-cols-[70px_repeat(7,minmax(110px,1fr))]'
 
  const dateRangeDisplay = useMemo(() => {
@@ -808,8 +999,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  const currentTimeTop = useMemo(() => {
  const now = new Date()
  const hours = now.getHours() + now.getMinutes() / 60
- if (hours < 6 || hours > 18) return null
- return (hours - 6) * 48 + 4
+ return hours * 48 + 4
  }, [])
 
  const navigateMonth = (step) => {
@@ -871,25 +1061,25 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  badge="Akademik"
  icon={CalendarDays}
  variant="emerald"
- maxWidth="max-w-4xl"
+ maxWidth="max-w-[96vw] xl:max-w-[1440px]"
  zIndex={50}
  className="h-[92vh] max-h-[92vh] print:w-full print:max-w-none print:h-auto print:max-h-none print:shadow-none print:border-none print:rounded-none print:bg-white print:p-0 print:m-0 print:overflow-visible"
  bodyClassName="p-0 space-y-0 max-h-none flex flex-col overflow-hidden print:block print:overflow-visible"
  subHeader={
- <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-200/90 bg-emerald-50/70 px-5 py-2.5 dark:border-emerald-800/60 dark:bg-emerald-950/30 shrink-0 print:hidden">
- {/* LEFT SECTION: DATE SWITCHER */}
- <div className="flex flex-wrap items-center gap-3">
+ <div className="flex flex-col xl:grid xl:grid-cols-[330px_auto_1fr] items-start xl:items-center gap-2.5 border-b border-emerald-200/90 bg-emerald-50/70 px-4 py-2 dark:border-emerald-800/60 dark:bg-emerald-950/30 shrink-0 print:hidden">
+ {/* LEFT SECTION: DATE SWITCHER (FIXED WIDTH ON XL+ SO TABS NEVER SHIFT) */}
+ <div className="flex items-center gap-2 w-full xl:w-[330px] min-w-0">
  {/* HARI INI BUTTON */}
  <button
  type="button"
  onClick={() => handleSelectPresetRange('today')}
- className="inline-flex items-center justify-center rounded-xl bg-white px-3.5 py-1.5 text-xs font-black text-slate-800 hover:bg-slate-100 border border-emerald-200/80 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:border-emerald-800/60 transition-colors shadow-2xs cursor-pointer"
+ className="inline-flex shrink-0 items-center justify-center rounded-xl bg-white px-3 py-1.5 text-xs font-black text-slate-800 hover:bg-slate-100 border border-emerald-200/80 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:border-emerald-800/60 transition-colors shadow-2xs cursor-pointer"
  >
  Hari ini
  </button>
 
  {/* PREV / NEXT CHEVRONS */}
- <div className="flex items-center gap-0.5">
+ <div className="flex shrink-0 items-center gap-0.5">
  <button
  type="button"
  onClick={() => navigateMonth(-1)}
@@ -909,12 +1099,12 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  </div>
 
  {/* MAIN DATE RANGE DISPLAY */}
- <div className="flex items-center gap-2">
- <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+ <div className="flex items-center gap-1.5 min-w-0 flex-1">
+ <h3 className="text-sm font-extrabold text-slate-900 dark:text-white truncate" title={dateRangeDisplay?.title}>
  {dateRangeDisplay?.title}
  </h3>
  {dateRangeDisplay?.badge && (
- <span className="rounded-md bg-emerald-100/80 border border-emerald-200/80 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-sky-950/60 dark:text-sky-300">
+ <span className="shrink-0 whitespace-nowrap rounded-md bg-emerald-100/80 border border-emerald-200/80 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-sky-950/60 dark:text-sky-300">
  {dateRangeDisplay.badge}
  </span>
  )}
@@ -931,6 +1121,8 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  { id: 'hari', label: 'Hari' },
  { id: 'minggu', label: 'Minggu' },
  { id: 'bulan', label: 'Bulan' },
+ { id: 'semester', label: 'Semester' },
+ { id: 'tahun_ajaran', label: 'Tahun Ajaran' },
  { id: 'agenda', label: 'Agenda' },
  ].map((mode) => {
  const isSelected = mainViewMode === mode.id && activeTab === 'view'
@@ -943,8 +1135,13 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  onClick={() => {
  setMainViewMode(mode.id)
  setActiveTab('view')
+ if (mode.id === 'semester' || mode.id === 'tahun_ajaran') {
+ handleSelectPresetRange(mode.id)
+ } else {
+ handleSelectPresetRange('all')
+ }
  }}
- className={`rounded-xl px-3.5 py-1.5 text-xs font-extrabold whitespace-nowrap transition-all duration-200 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
+ className={`rounded-xl px-2.5 py-1.5 text-xs font-extrabold whitespace-nowrap transition-all duration-200 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
  isSelected
  ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm border border-emerald-400/40 scale-[1.01]'
  : 'border border-transparent text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-300 hover:bg-emerald-50/70 dark:hover:bg-slate-700/60 font-bold'
@@ -957,9 +1154,9 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  </div>
 
  {/* RIGHT SECTION: ACTIONS (UNIT, CETAK, KELOLA, REFRESH) */}
- <div className="flex items-center gap-2">
+ <div className="flex flex-wrap items-center justify-end gap-2 w-full xl:w-auto">
  {/* UNIT FILTER SELECTOR */}
- <div className="w-44 sm:w-52">
+ <div className="w-52 sm:w-60">
  <HeroUiFilterSelect
  value={activeTargetUnit}
  onChange={(val) => isFullAccessUser && !lockedUnit && setSelectedUnitFilter(val)}
@@ -984,11 +1181,11 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  <button
  type="button"
  onClick={handlePrintCalendar}
- className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-emerald-200/80 px-3 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+ className="inline-flex items-center gap-2 rounded-xl bg-white border border-emerald-200/80 px-4 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap"
  title="Cetak atau Ekspor Laporan ke PDF"
  >
  <Printer className="h-4 w-4 text-blue-600 dark:text-blue-400" />
- <span className="hidden md:inline">Cetak / PDF</span>
+ <span className="hidden sm:inline">Cetak / PDF</span>
  </button>
 
  {/* KELOLA AGENDA TAB TOGGLE */}
@@ -1003,7 +1200,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  setActiveTab('manage')
  }
  }}
- className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-black transition-all cursor-pointer ${
+ className={`inline-flex items-center gap-2 rounded-xl px-4 py-1.5 text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
  activeTab === 'manage'
  ? 'bg-emerald-600 text-white shadow-md'
  : 'bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-950/60 dark:text-blue-300'
@@ -1230,6 +1427,92 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  />
  </div>
 
+ {/* Program & Sifat Agenda */}
+ <div>
+ <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">
+ Program Pendidikan
+ </label>
+ <HeroUiFilterSelect
+ value={formData.program_type}
+ onChange={(val) => setFormData((prev) => ({ ...prev, program_type: val }))}
+ options={PROGRAM_TYPE_OPTIONS}
+ placeholder="Pilih Program"
+ icon={Building}
+ ariaLabel="Program Pendidikan"
+ size="md"
+ className="w-full"
+ />
+ </div>
+
+ <div>
+ <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">
+ Sifat Agenda
+ </label>
+ <HeroUiFilterSelect
+ value={formData.isRuleChange ? 'rule' : 'normal'}
+ onChange={(val) => {
+ if (val === 'rule' && !canProposeOperationalRule) return
+ const nextIsRule = val === 'rule'
+ setFormData((prev) => ({
+ ...prev,
+ isRuleChange: nextIsRule,
+ event_kind: nextIsRule
+ ? (['national_holiday', 'semester_holiday'].includes(prev.event_kind) ? prev.event_kind : 'semester_holiday')
+ : (['national_holiday', 'semester_holiday'].includes(prev.event_kind) ? 'school_agenda' : prev.event_kind),
+ }))
+ }}
+ disabled={!canProposeOperationalRule}
+ options={[
+ { value: 'normal', label: 'Agenda Kegiatan Biasa' },
+ ...(canProposeOperationalRule ? [{ value: 'rule', label: 'Perubahan Aturan Operasional' }] : []),
+ ]}
+ placeholder="Pilih Sifat Agenda"
+ icon={Tag}
+ ariaLabel="Sifat Agenda"
+ size="md"
+ className="w-full"
+ />
+ </div>
+
+ {formData.isRuleChange && canProposeOperationalRule && (
+ <div className="sm:col-span-2 rounded-xl border-2 border-emerald-200 bg-emerald-50/50 dark:border-emerald-800/60 dark:bg-emerald-950/30 p-3 space-y-2">
+ <span className="block text-xs font-black text-emerald-900 dark:text-emerald-200">
+ 4 Dimensi Operasional Hari (Terpisah)
+ </span>
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ {OPERATIONAL_DAY_DIMENSIONS.map((dim) => {
+ const cur = formData[dim.key]
+ const strVal = cur === true ? 'true' : cur === false ? 'false' : 'null'
+ return (
+ <div key={dim.key}>
+ <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+ {dim.label}
+ </label>
+ <HeroUiFilterSelect
+ value={strVal}
+ onChange={(val) =>
+ setFormData((prev) => ({
+ ...prev,
+ [dim.key]: val === 'true' ? true : val === 'false' ? false : null,
+ }))
+ }
+ options={[
+ { value: 'null', label: 'Mengikuti Periode (Default)' },
+ { value: 'true', label: 'Ya (Aktif / Efektif)' },
+ { value: 'false', label: 'Tidak (Libur / Nonaktif)' },
+ ]}
+ placeholder="Pilih Status"
+ ariaLabel={dim.label}
+ size="sm"
+ className="w-full"
+ />
+ </div>
+ )
+ })}
+ </div>
+ </div>
+ )}
+
  {/* Catatan / Keterangan */}
  <div className="sm:col-span-2">
  <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">
@@ -1442,43 +1725,6 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
 
  {/* CENTER MAIN WORKSPACE (TIMETABLE GRID & MONTH VIEW) */}
  <div className="flex-1 flex flex-col overflow-y-auto p-4 space-y-4 bg-slate-50 dark:bg-[#0F172A] print:p-0 min-w-0">
- {/* QUICK RANGE PRESETS PILL BAR */}
- <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200/90 bg-white p-2.5 shadow-xs dark:border-emerald-800/60 dark:bg-[#1E293B] print:hidden">
- <div className="flex flex-wrap items-center gap-1.5">
- <span className="text-xs font-black text-slate-700 dark:text-slate-300 pr-2">
- Rentang Cepat:
- </span>
- {[
- { key: 'today', label: 'Hari Ini' },
- { key: 'week', label: '1 Minggu' },
- { key: 'month', label: '1 Bulan' },
- { key: 'semester', label: 'Semester' },
- { key: 'tahun_ajaran', label: 'Tahun Ajaran' },
- { key: 'all', label: 'Semua Agenda' }
- ].map((preset) => (
- <button
- key={preset.key}
- type="button"
- onClick={() => handleSelectPresetRange(preset.key)}
- className={`rounded-xl px-3 py-1 text-xs font-extrabold transition-all cursor-pointer ${
- activeRangePreset === preset.key
- ? 'bg-blue-600 text-white shadow-sm'
- : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-slate-700'
- }`}
- >
- {preset.label}
- </button>
- ))}
- </div>
-
- {todayEvents.length > 0 && (
- <div className="flex items-center gap-1.5 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-extrabold text-emerald-900 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300">
- <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
- <span>{todayEvents.length} Agenda Aktif Hari Ini</span>
- </div>
- )}
- </div>
-
  {/* DYNAMIC CALENDAR WORKSPACE DEPENDING ON MAIN VIEW MODE */}
  {mainViewMode === 'bulan' ? (
  /* MONTH GRID VIEW */
@@ -1512,6 +1758,14 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  <div
  key={idx}
  onClick={() => handleDayClick(item.dateStr)}
+ onDoubleClick={() => {
+ const [dy, dm, dd] = item.dateStr.split('-').map(Number)
+ if (dy && dm && dd) {
+ handleSelectPresetRange('all')
+ setCurrentMonthDate(new Date(dy, dm - 1, dd))
+ setMainViewMode('minggu')
+ }
+ }}
  onMouseDown={() => handleDayMouseDown(item.dateStr)}
  onMouseEnter={() => handleDayMouseEnter(item.dateStr)}
  onMouseUp={handleDayMouseUp}
@@ -1571,14 +1825,190 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  </div>
  </div>
  </div>
+ ) : mainViewMode === 'tahun_ajaran' ? (
+ /* TAHUN AJARAN VIEW: GRID 2 SEMESTER */
+ (() => {
+ const ayStartYear = month >= 6 ? year : year - 1
+ const semesters = [
+ {
+ key: 'ganjil',
+ title: `Semester 1 (Ganjil) ${ayStartYear}/${ayStartYear + 1}`,
+ rangeLabel: `Jul ${ayStartYear} – Des ${ayStartYear}`,
+ start: `${ayStartYear}-07-01`,
+ end: `${ayStartYear}-12-31`,
+ startYear: ayStartYear,
+ startMonth: 6,
+ },
+ {
+ key: 'genap',
+ title: `Semester 2 (Genap) ${ayStartYear}/${ayStartYear + 1}`,
+ rangeLabel: `Jan ${ayStartYear + 1} – Jun ${ayStartYear + 1}`,
+ start: `${ayStartYear + 1}-01-01`,
+ end: `${ayStartYear + 1}-06-30`,
+ startYear: ayStartYear + 1,
+ startMonth: 0,
+ },
+ ]
+ return (
+ <div className="rounded-2xl border border-emerald-200/90 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1E293B] space-y-4">
+ <div className="flex items-center justify-between">
+ <h3 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">
+ Grid Semester — Tahun Ajaran {ayStartYear}/{ayStartYear + 1}
+ </h3>
+ <span className="text-[11px] font-bold text-slate-500">Klik semester untuk melihat grid bulan</span>
+ </div>
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+ {semesters.map((sem) => {
+ const semEvts = events.filter((evt) => {
+ const matchesUnit = isUnitMatch(evt.unit, activeTargetUnit)
+ const s = evt.startDate
+ const e = evt.endDate || evt.startDate
+ return matchesUnit && ((s >= sem.start && s <= sem.end) || (e >= sem.start && e <= sem.end) || (s <= sem.start && e >= sem.end))
+ })
+ return (
+ <div
+ key={sem.key}
+ onClick={() => {
+ setRangeStart(sem.start)
+ setRangeEnd(sem.end)
+ setActiveRangePreset('semester')
+ setCurrentMonthDate(new Date(sem.startYear, sem.startMonth, 1))
+ setMainViewMode('semester')
+ }}
+ className="rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 p-4 hover:border-emerald-500 hover:shadow-md transition-all cursor-pointer space-y-3 dark:border-emerald-800/60 dark:bg-emerald-950/20"
+ >
+ <div className="flex items-center justify-between gap-2">
+ <div>
+ <h4 className="text-sm font-black text-slate-900 dark:text-white">{sem.title}</h4>
+ <p className="text-xs font-bold text-emerald-700 dark:text-emerald-300">{sem.rangeLabel}</p>
+ </div>
+ <span className="rounded-xl bg-emerald-600 px-2.5 py-1 text-xs font-black text-white">
+ {semEvts.length} Agenda
+ </span>
+ </div>
+ <div className="space-y-1.5">
+ {semEvts.slice(0, 4).map((evt) => {
+ const style = getEventBadgeStyle(evt)
+ return (
+ <div key={evt.id} className={`truncate rounded-lg px-2 py-1 text-[11px] font-bold border ${style.badgeBg}`}>
+ {evt.startDate} · {evt.title}
+ </div>
+ )
+ })}
+ {semEvts.length === 0 && (
+ <p className="text-xs text-slate-400 italic">Belum ada agenda pada semester ini.</p>
+ )}
+ {semEvts.length > 4 && (
+ <p className="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300">
+ +{semEvts.length - 4} agenda lainnya →
+ </p>
+ )}
+ </div>
+ </div>
+ )
+ })}
+ </div>
+ </div>
+ )
+ })()
+ ) : mainViewMode === 'semester' ? (
+ /* SEMESTER VIEW: GRID 6 BULAN DI SEMESTER TERSEBUT */
+ (() => {
+ const isGanjil = month >= 6
+ const semYear = year
+ const monthsInSem = isGanjil ? [6, 7, 8, 9, 10, 11] : [0, 1, 2, 3, 4, 5]
+ const pad = (n) => String(n).padStart(2, '0')
+ return (
+ <div className="rounded-2xl border border-emerald-200/90 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1E293B] space-y-4">
+ <div className="flex items-center justify-between">
+ <h3 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">
+ Grid Bulan — {isGanjil ? `Semester 1 (Ganjil) ${semYear}` : `Semester 2 (Genap) ${semYear}`}
+ </h3>
+ <span className="text-[11px] font-bold text-slate-500">Klik bulan untuk membuka grid minggu & tanggal</span>
+ </div>
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+ {monthsInSem.map((mIdx) => {
+ const mStart = `${semYear}-${pad(mIdx + 1)}-01`
+ const mLast = new Date(semYear, mIdx + 1, 0).getDate()
+ const mEnd = `${semYear}-${pad(mIdx + 1)}-${pad(mLast)}`
+ const mEvts = events.filter((evt) => {
+ const matchesUnit = isUnitMatch(evt.unit, activeTargetUnit)
+ const s = evt.startDate
+ const e = evt.endDate || evt.startDate
+ return matchesUnit && ((s >= mStart && s <= mEnd) || (e >= mStart && e <= mEnd) || (s <= mStart && e >= mEnd))
+ })
+ const isCurMonth = mIdx === month
+ return (
+ <div
+ key={`sem-m-${mIdx}`}
+ onClick={() => {
+ handleSelectPresetRange('all')
+ setCurrentMonthDate(new Date(semYear, mIdx, 1))
+ setMainViewMode('bulan')
+ }}
+ className={`rounded-xl border-2 p-3.5 transition-all cursor-pointer space-y-2 hover:border-emerald-500 hover:shadow-md ${
+ isCurMonth
+ ? 'border-emerald-400 bg-emerald-50/50 dark:border-emerald-700 dark:bg-emerald-950/30'
+ : 'border-emerald-200/80 bg-slate-50/60 dark:border-emerald-800/50 dark:bg-[#182232]'
+ }`}
+ >
+ <div className="flex items-center justify-between">
+ <span className="text-xs font-black text-slate-900 dark:text-white">
+ {monthNames[mIdx]} {semYear}
+ </span>
+ <span className="rounded-lg bg-emerald-100 px-2 py-0.5 text-[10px] font-black text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+ {mEvts.length}
+ </span>
+ </div>
+ <div className="space-y-1">
+ {mEvts.slice(0, 3).map((evt) => {
+ const style = getEventBadgeStyle(evt)
+ return (
+ <div key={evt.id} className={`truncate rounded-md px-1.5 py-0.5 text-[10px] font-bold border ${style.badgeBg}`}>
+ {evt.startDate.slice(8, 10)} · {evt.title}
+ </div>
+ )
+ })}
+ {mEvts.length === 0 && (
+ <p className="text-[10px] text-slate-400 italic">Tidak ada agenda</p>
+ )}
+ {mEvts.length > 3 && (
+ <p className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+ +{mEvts.length - 3} agenda lagi
+ </p>
+ )}
+ </div>
+ </div>
+ )
+ })}
+ </div>
+ </div>
+ )
+ })()
  ) : mainViewMode === 'agenda' ? (
- /* AGENDA LIST VIEW */
+ /* AGENDA LIST VIEW (GROUPED BY MONTH) */
  <div className="rounded-2xl border border-emerald-200/90 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1E293B] space-y-4">
  <h3 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">
  Daftar Agenda Kegiatan Sekolah ({filteredEventsList.length})
  </h3>
- <div className="space-y-2.5">
- {filteredEventsList.map((evt) => {
+ {groupedFilteredEvents.length === 0 ? (
+ <div className="py-10 text-center text-xs text-slate-400 font-semibold">
+ Tidak ada agenda pada periode ini.
+ </div>
+ ) : (
+ <div className="space-y-4">
+ {groupedFilteredEvents.map((grp) => (
+ <div key={grp.key} className="space-y-2">
+ <div className="flex items-center justify-between border-b border-emerald-100 pb-1.5 dark:border-emerald-800/50">
+ <span className="text-xs font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+ {grp.label}
+ </span>
+ <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-black text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ {grp.items.length} Agenda
+ </span>
+ </div>
+ <div className="space-y-2">
+ {grp.items.map((evt) => {
  const style = getEventBadgeStyle(evt)
  return (
  <div
@@ -1605,6 +2035,10 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  })}
  </div>
  </div>
+ ))}
+ </div>
+ )}
+ </div>
  ) : (
  /* WEEKLY TIMETABLE GRID VIEW (DEFAULT MATCHING USER REFERENCE IMAGE) */
  <div className="rounded-xl border border-emerald-200/80 bg-white p-3 sm:p-4 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433] overflow-x-auto scrollbar-thin scrollbar-thumb-emerald-200 dark:scrollbar-thumb-emerald-900 space-y-2">
@@ -1613,7 +2047,19 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  <div className={`grid ${gridColClass} text-center text-xs font-black border-b border-emerald-200/80 pb-3 dark:border-emerald-800/60`}>
  <div className="text-slate-400 text-[10px] self-center">GMT+7</div>
  {displayedDays.map((col, idx) => (
- <div key={idx} className="flex flex-col items-center justify-center gap-1 px-1 py-0.5 min-w-0">
+ <button
+ key={idx}
+ type="button"
+ onClick={() => {
+ if (mainViewMode === 'minggu') {
+ handleSelectPresetRange('all')
+ setCurrentMonthDate(col.dateObj)
+ setMainViewMode('hari')
+ }
+ }}
+ title={mainViewMode === 'minggu' ? `Lihat jadwal 24 jam tanggal ${col.date}` : undefined}
+ className={`flex flex-col items-center justify-center gap-1 px-1 py-0.5 min-w-0 rounded-lg transition-colors ${mainViewMode === 'minggu' ? 'hover:bg-emerald-50 dark:hover:bg-emerald-950/40 cursor-pointer' : ''}`}
+ >
  <div className="flex items-center justify-center gap-1.5 flex-wrap">
  <span className={`text-xs font-extrabold ${col.isToday ? 'text-emerald-600 dark:text-emerald-400 font-black' : 'text-slate-600 dark:text-slate-300'}`}>
  {col.day}
@@ -1633,7 +2079,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  >
  {col.date}
  </span>
- </div>
+ </button>
  ))}
  </div>
 
@@ -1670,7 +2116,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  })}
  </div>
 
- {/* TIMETABLE SCHEDULE GRID (06.00 TO 17.00) */}
+ {/* TIMETABLE SCHEDULE GRID (24 JAM: 00.00 TO 23.00) */}
  <div className="relative">
  {/* RED CURRENT TIME INDICATOR BAR */}
  {currentTimeTop !== null && displayedDays.some((w) => w.isToday) && (
@@ -1683,10 +2129,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  </div>
  )}
 
- {[
- '06.00', '07.00', '08.00', '09.00', '10.00',
- '11.00', '12.00', '13.00', '14.00', '15.00', '16.00', '17.00'
- ].map((timeStr) => (
+ {Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, '0')}.00`).map((timeStr) => (
  <div
  key={timeStr}
  className={`grid ${gridColClass} border-b border-emerald-100/80 dark:border-emerald-800/60 min-h-[48px] items-start`}
@@ -1694,18 +2137,39 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  <div className="text-xs font-bold text-slate-400 pt-1 text-center">
  {timeStr}
  </div>
- {displayedDays.map((col, cIdx) => (
+ {displayedDays.map((col, cIdx) => {
+ const hourPrefix = timeStr.slice(0, 2)
+ const hourEvts = getEventsForDate(col.fullDateStr).filter(
+ (evt) => evt.timeStart && String(evt.timeStart).slice(0, 2) === hourPrefix
+ )
+ return (
  <div
  key={cIdx}
- className={`border-l min-h-[48px] p-0.5 relative min-w-0 ${
+ className={`border-l min-h-[48px] p-1 relative min-w-0 space-y-1 ${
  col.isToday
  ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-blue-50/30 dark:border-emerald-800/60 dark:bg-blue-950/20'
  : cIdx === displayedDays.length - 1 && displayedDays.length > 1
  ? 'border-emerald-100/80 dark:border-emerald-800/60 bg-rose-50/40 dark:bg-rose-950/20'
  : 'border-emerald-100/80 dark:border-emerald-800/60'
  }`}
- />
- ))}
+ >
+ {hourEvts.map((evt) => {
+ const style = getEventBadgeStyle(evt)
+ return (
+ <button
+ key={`hr-${evt.id}`}
+ type="button"
+ onClick={() => setSelectedEventDetail(evt)}
+ className={`w-full text-left truncate rounded-md px-1.5 py-0.5 text-[10px] font-bold border ${style.badgeBg} cursor-pointer block`}
+ title={`${evt.title} (${evt.timeStart})`}
+ >
+ {evt.timeStart} {evt.title}
+ </button>
+ )
+ })}
+ </div>
+ )
+ })}
  </div>
  ))}
  </div>
@@ -1768,6 +2232,81 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  </div>
  </div>
 
+ {/* RIGHT COLUMN: SELURUH KEGIATAN KALENDER */}
+ <div className="hidden lg:flex w-72 xl:w-80 shrink-0 flex-col border-l border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/70 dark:bg-[#131C2B] overflow-hidden print:hidden">
+ <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3 bg-white/80 dark:bg-[#182232]">
+ <div className="flex items-center gap-2">
+ <CalendarDays className="h-4 w-4 text-emerald-600" />
+ <h4 className="text-xs font-black text-slate-900 dark:text-white">
+ Seluruh Kegiatan
+ </h4>
+ </div>
+ <span className="rounded-lg bg-emerald-100 px-2 py-0.5 text-[10px] font-black text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+ {filteredEventsList.length}
+ </span>
+ </div>
+ <div className="flex-1 overflow-y-auto p-3 space-y-3">
+ {groupedFilteredEvents.length === 0 ? (
+ <div className="py-10 text-center text-xs text-slate-400 font-semibold">
+ Belum ada kegiatan pada filter saat ini.
+ </div>
+ ) : (
+ groupedFilteredEvents.map((grp) => (
+ <div key={`col-grp-${grp.key}`} className="space-y-1.5">
+ <div className="flex items-center justify-between px-1">
+ <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+ {grp.label}
+ </span>
+ <span className="text-[10px] font-bold text-slate-400">
+ {grp.items.length}
+ </span>
+ </div>
+ {grp.items.map((evt) => {
+ const palette = COLOR_PALETTE[evt.color] || COLOR_PALETTE.emerald
+ const isActive = currentDetailEvent?.id === evt.id
+ return (
+ <button
+ key={`all-col-${evt.id}`}
+ type="button"
+ onClick={() => setSelectedEventDetail(evt)}
+ className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer space-y-1 ${
+ isActive
+ ? 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/50 shadow-xs'
+ : 'border-emerald-200/70 bg-white hover:border-emerald-400 dark:border-emerald-800/50 dark:bg-[#1B2433]'
+ }`}
+ >
+ <div className="flex items-start justify-between gap-2">
+ <div className="flex items-center gap-1.5 min-w-0">
+ <span className={`h-2 w-2 rounded-full shrink-0 ${palette.dotBg}`} />
+ <span className="text-xs font-black text-slate-800 dark:text-slate-100 truncate">
+ {evt.title}
+ </span>
+ </div>
+ {evt.approvalStatus && !evt.isSystemDerived && APPROVAL_STATUS_META[evt.approvalStatus] && (
+ <span
+ className={`shrink-0 px-1.5 py-0.5 rounded border text-[9px] font-bold ${APPROVAL_STATUS_META[evt.approvalStatus].badgeClass}`}
+ >
+ {APPROVAL_STATUS_META[evt.approvalStatus].label}
+ </span>
+ )}
+ </div>
+ <div className="flex items-center justify-between text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+ <span className="truncate">{evt.unit || 'Semua Unit'}</span>
+ <span className="shrink-0">
+ {evt.startDate === evt.endDate || !evt.endDate
+ ? evt.startDate
+ : `${evt.startDate} – ${evt.endDate}`}
+ </span>
+ </div>
+ </button>
+ )
+ })}
+ </div>
+ ))
+ )}
+ </div>
+ </div>
+
  {/* RIGHT EVENT DETAIL DRAWER PANEL (MATCHING REFERENCE IMAGE SIDEBAR) */}
  {currentDetailEvent && (
  <>
@@ -1809,9 +2348,9 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  </p>
  </div>
 
- {/* ACTION BUTTONS (EDIT, HAPUS, CETAK, MODUL) */}
- <div className="flex items-center gap-2 pt-1">
- {canManage && (
+ {/* ACTION BUTTONS (EDIT, HAPUS, APPROVE/REJECT, CETAK, MODUL) */}
+ <div className="flex items-center gap-2 pt-1 flex-wrap">
+ {canManage && !currentDetailEvent.isSystemDerived && (
  <button
  type="button"
  onClick={() => handleEditClick(currentDetailEvent)}
@@ -1821,15 +2360,35 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  <span>Edit</span>
  </button>
  )}
- {canManage && (
+ {canManage && !currentDetailEvent.isSystemDerived && (
  <button
  type="button"
  onClick={() => handleDeleteClick(currentDetailEvent.id)}
  className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 dark:bg-emerald-950/60 dark:text-emerald-300 transition-colors cursor-pointer"
- title="Hapus Agenda"
+ title="Arsipkan Agenda"
  >
  <Trash2 className="h-4 w-4" />
  </button>
+ )}
+ {canApproveCalendar &&
+ currentDetailEvent.approvalStatus === 'pending_approval' &&
+ String(currentDetailEvent.createdBy) !== String(user?.id) && (
+ <>
+ <button
+ type="button"
+ onClick={() => handleApproveFromModal(currentDetailEvent)}
+ className="inline-flex h-9 items-center gap-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3 text-xs font-black text-white cursor-pointer"
+ >
+ Setujui
+ </button>
+ <button
+ type="button"
+ onClick={() => handleRejectFromModal(currentDetailEvent)}
+ className="inline-flex h-9 items-center gap-1 rounded-xl bg-rose-600 hover:bg-rose-700 px-3 text-xs font-black text-white cursor-pointer"
+ >
+ Tolak
+ </button>
+ </>
  )}
  <button
  type="button"
@@ -1850,6 +2409,54 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  </button>
  )}
  </div>
+
+ {/* Status Approval & 4 Dimensi Operasional */}
+ {!currentDetailEvent.isSystemDerived && currentDetailEvent.approvalStatus && (
+ <div className="space-y-1.5 pt-1">
+ <div className="flex items-center gap-1.5 flex-wrap">
+ {APPROVAL_STATUS_META[currentDetailEvent.approvalStatus] && (
+ <span
+ className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-bold ${APPROVAL_STATUS_META[currentDetailEvent.approvalStatus].badgeClass}`}
+ >
+ {APPROVAL_STATUS_META[currentDetailEvent.approvalStatus].label}
+ </span>
+ )}
+ {currentDetailEvent.isRuleChange && (
+ <span className="inline-flex items-center px-2 py-0.5 rounded-md border border-indigo-300 bg-indigo-50 text-indigo-800 dark:border-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 text-[10px] font-bold">
+ Perubahan Aturan
+ </span>
+ )}
+ </div>
+ {currentDetailEvent.approvalStatus === 'rejected' && currentDetailEvent.rejectionReason && (
+ <p className="text-[11px] font-semibold text-rose-700 dark:text-rose-300">
+ Alasan ditolak: {currentDetailEvent.rejectionReason}
+ </p>
+ )}
+ {(currentDetailEvent.is_instructional_day !== null ||
+ currentDetailEvent.is_school_operational_day !== null ||
+ currentDetailEvent.is_boarding_operational_day !== null ||
+ currentDetailEvent.is_effective_day !== null) && (
+ <div className="grid grid-cols-2 gap-1">
+ {OPERATIONAL_DAY_DIMENSIONS.map((dim) => {
+ const val = currentDetailEvent[dim.key]
+ if (val === null || val === undefined) return null
+ return (
+ <div
+ key={dim.key}
+ className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${
+ val
+ ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+ : 'bg-rose-50 text-rose-800 border-rose-200'
+ }`}
+ >
+ {dim.label}: {val ? 'Ya' : 'Tidak'}
+ </div>
+ )
+ })}
+ </div>
+ )}
+ </div>
+ )}
 
  {/* DETAIL TABS (DETAIL, SASARAN, LAMPIRAN) */}
  <div className="flex border-b border-emerald-200/80 dark:border-emerald-800/60 text-xs font-black">

@@ -864,7 +864,7 @@ export default function ExamSchedulePage() {
     },
     {
       key: 'exam_date',
-      label: 'Tanggal & Waktu',
+      label: 'Tanggal & Waktu', sortable: true,
       render: (row) => {
         const status = getScheduleStatus(row)
         return (
@@ -902,7 +902,7 @@ export default function ExamSchedulePage() {
     },
     {
       key: 'category',
-      label: 'Kategori Ujian',
+      label: 'Kategori Ujian', sortable: true,
       render: (row) => {
         const colorClass = CATEGORY_COLORS[row.exam_category?.color] || CATEGORY_COLORS.amber
         return (
@@ -914,7 +914,7 @@ export default function ExamSchedulePage() {
     },
     {
       key: 'subject',
-      label: 'Mata Pelajaran',
+      label: 'Mata Pelajaran', sortable: true,
       render: (row) => (
         <div>
           <span className="font-extrabold text-slate-900 dark:text-white block text-xs">
@@ -928,7 +928,7 @@ export default function ExamSchedulePage() {
     },
     {
       key: 'kelas',
-      label: 'Kelas / Rombel',
+      label: 'Kelas / Rombel', sortable: true,
       render: (row) => (
         <div>
           <span className="font-bold text-slate-800 dark:text-slate-100 block">
@@ -942,7 +942,7 @@ export default function ExamSchedulePage() {
     },
     {
       key: 'room',
-      label: 'Ruang & Pengawas',
+      label: 'Ruang & Pengawas', sortable: true,
       render: (row) => {
         const hasInvigilator = Boolean(row.invigilator?.nama_lengkap || row.invigilator_id)
         return (
@@ -1193,6 +1193,8 @@ export default function ExamSchedulePage() {
                     value={selectedUnit}
                     onChange={(val) => {
                       setSelectedUnit(val)
+                      setSelectedKelas('')
+                      setSelectedInvigilator('')
                       setPage(1)
                     }}
                     options={unitFilterOptions}

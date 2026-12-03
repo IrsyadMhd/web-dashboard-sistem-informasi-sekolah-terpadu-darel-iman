@@ -1151,7 +1151,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  </div>
  </TableCell>
  <TableCell className="py-2.5 px-4 text-xs font-medium text-slate-800">{siswa.class_name}</TableCell>
- <TableCell className="py-2.5 px-4"><Badge color="gray" size="sm">{siswa.unit_name}</Badge></TableCell>
+ <TableCell className="py-2.5 px-4"><Badge color="cyan" size="sm">{siswa.unit_name}</Badge></TableCell>
  <TableCell className="py-2.5 px-4 text-xs text-slate-700">{siswa.tahfizh.current_surah} ({siswa.tahfizh.current_ayat})</TableCell>
  <TableCell className="py-2.5 px-4 text-right">
  <span className="font-bold text-emerald-700 text-xs">{siswa.tahfizh.total_baris} Baris</span>
@@ -2005,7 +2005,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  <div>
  <div className="flex items-center gap-2">
  <span className="font-semibold text-slate-900 text-sm">{st.student_name}</span>
- <Badge color="gray" size="sm">{st.class_name}</Badge>
+ <Badge color="blue" size="sm">{st.class_name}</Badge>
  </div>
  <p className="text-xs text-slate-600 mt-1">
  Hafalan: <span className="font-medium text-emerald-700">{st.tahfizh.current_surah} ({st.tahfizh.current_ayat})</span> • Sholat 5 Waktu: <span className="font-medium text-sky-700">{st.ibadah.sholat_5_waktu}%</span>
@@ -2417,23 +2417,4 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  </div>
  </PageContainer>
  )
-              {/* Tahfizh & Mutaba'ah */}
-              <TableCell className="py-3.5 px-4 align-middle">
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">
-                      {siswa.tahfizh.current_surah} ({siswa.tahfizh.current_ayat})
-                    </span>
-                    <Badge color="emerald" size="sm">
-                      Juz {siswa.tahfizh.juz_completed} / {siswa.tahfizh.target_juz}
-                    </Badge>
-                  </div>
-                  <div className="flex items-center gap-2 mt-1 text-xs text-slate-500">
-                    <span>Total: {siswa.tahfizh.total_baris} baris</span>
-                    <span>•</span>
-                    <span className="font-semibold text-indigo-700 dark:text-indigo-400">Sholat 5 Waktu: {siswa.ibadah.sholat_5_waktu}%</span>
-                  </div>
-                </div>
-              </TableCell>
-
 }

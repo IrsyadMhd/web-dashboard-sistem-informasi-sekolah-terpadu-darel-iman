@@ -430,7 +430,7 @@ export default function TeacherTeachingSessionPanel({ onNotify, isModal = false 
  maxWidth="max-w-md"
  footer={
  <div className="flex justify-end gap-2 w-full">
- <AppButton variant="outline" onClick={() => setShowCompleteModal(false)}>
+ <AppButton variant="outline" onClick={() => setShowCompleteModal(false)} className="bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 font-black rounded-xl border border-slate-300">
  Batal
  </AppButton>
  <AppButton variant="danger" icon={Square} onClick={closeTeaching} loading={processing}>

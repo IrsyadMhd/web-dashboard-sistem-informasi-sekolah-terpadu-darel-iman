@@ -1,5 +1,5 @@
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
-import { useToast } from '../components/app/ToastProvider'
+import { useToast, KpiStatCard } from '../components/app'
 import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -104,13 +104,13 @@ function HeroUiFilterSelect({
  setSearch('')
  }
  }}
- className={`h-9 w-full flex items-center justify-between gap-2 rounded-xl border px-3 text-xs font-semibold transition-all duration-200 cursor-pointer ${disabled
- ? 'border-emerald-200/80 bg-slate-100 text-slate-400 dark:border-emerald-800/60 dark:bg-slate-800/60 cursor-not-allowed'
+ className={`h-10 w-full flex items-center justify-between gap-2 rounded-xl border-2 px-3 text-xs font-bold transition-all duration-200 cursor-pointer ${disabled
+ ? 'border-[#b6f6d9]/60 bg-slate-100 text-slate-400 dark:border-emerald-800/60 dark:bg-slate-800/60 cursor-not-allowed'
  : isOpen
- ? 'border-[#0E5C44] bg-white ring-2 ring-[#0E5C44]/15 dark:border-[#3FBF75] dark:bg-[#111827] dark:ring-[#3FBF75]/20 text-slate-900 dark:text-white shadow-xs'
+ ? 'border-emerald-500 bg-white ring-2 ring-emerald-500/20 dark:border-[#3FBF75] dark:bg-[#111827] dark:ring-[#3FBF75]/20 text-slate-900 dark:text-white shadow-xs'
  : value !== '' && value !== undefined && value !== null && value !== 'all'
- ? 'border-emerald-300 bg-emerald-50/50 text-emerald-900 dark:border-emerald-800/80 dark:bg-emerald-950/40 dark:text-emerald-200'
- : 'border-emerald-200/90 bg-white text-slate-800 hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-[#111827] dark:text-slate-100 dark:hover:border-emerald-600/80'
+ ? 'border-[#b6f6d9] bg-emerald-50/50 text-emerald-900 dark:border-emerald-700/80 dark:bg-emerald-950/40 dark:text-emerald-200'
+ : 'border-[#b6f6d9] bg-white text-slate-800 hover:border-emerald-400 dark:border-emerald-700/80 dark:bg-[#111827] dark:text-slate-100 dark:hover:border-emerald-600/80'
  }`}
  >
  <div className="flex items-center gap-1.5 truncate">
@@ -253,11 +253,11 @@ function HeroUiModalSelect({
  setSearch('')
  }
  }}
- className={`w-full flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-200 text-left cursor-pointer ${disabled
- ? 'bg-slate-100 dark:bg-slate-800/60 border-emerald-200/80 dark:border-emerald-800/60 text-slate-400 cursor-not-allowed'
+ className={`h-10 w-full flex items-center justify-between rounded-xl border-2 px-3 text-xs font-bold transition-all duration-200 text-left cursor-pointer ${disabled
+ ? 'bg-slate-100 dark:bg-slate-800/60 border-[#b6f6d9]/60 dark:border-emerald-800/60 text-slate-400 cursor-not-allowed'
  : isOpen
- ? 'border-[#0E5C44] bg-white ring-2 ring-[#0E5C44]/15 dark:border-[#3FBF75] dark:bg-slate-900 dark:ring-[#3FBF75]/20 text-slate-800 dark:text-slate-100 shadow-xs'
- : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-slate-900 dark:hover:border-emerald-600/80 text-slate-800 dark:text-slate-100'
+ ? 'border-emerald-500 bg-white ring-2 ring-emerald-500/20 dark:border-[#3FBF75] dark:bg-slate-900 dark:ring-[#3FBF75]/20 text-slate-800 dark:text-slate-100 shadow-xs'
+ : 'border-[#b6f6d9] bg-white hover:border-emerald-400 dark:border-emerald-700/80 dark:bg-slate-900 dark:hover:border-emerald-600/80 text-slate-800 dark:text-slate-100'
  }`}
  >
  <div className="flex items-center gap-2 truncate">
@@ -343,101 +343,49 @@ function HeroUiModalSelect({
 // ── DEFINISI TONE WARNA KARTU KPI MODERN (HEROUI SPEC) ──
 const MODERN_CARD_TONES = {
  emerald: {
- card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-emerald-400 dark:border-emerald-700/50 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900',
- glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
- iconBox: 'bg-slate-100 border border-emerald-200/70 text-slate-700 shadow-xs dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300 shadow-sm',
- tag: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300',
- title: 'text-emerald-700 dark:text-emerald-400',
- val: 'text-slate-900 dark:text-white',
- sub: 'text-slate-600 dark:text-slate-400',
- cta: 'text-emerald-700 dark:text-emerald-400',
- },
- blue: {
- card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-sky-400 dark:border-sky-700/50 dark:from-sky-950/40 dark:via-blue-950/20 dark:to-slate-900',
- glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
- iconBox: 'bg-white dark:bg-[#1B2433] shadow-sm shadow-sky-500/30',
- tag: 'bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300',
- title: 'text-sky-700 dark:text-sky-400',
- val: 'text-slate-900 dark:text-white',
- sub: 'text-slate-600 dark:text-slate-400',
- cta: 'text-sky-700 dark:text-sky-400',
- },
- purple: {
- card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-purple-400 dark:border-purple-700/50 dark:from-purple-950/40 dark:via-indigo-950/20 dark:to-slate-900',
- glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
- iconBox: 'bg-slate-100 border border-emerald-200/70 text-slate-700 dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300 shadow-sm shadow-sm',
- tag: 'bg-purple-100 text-purple-800 dark:bg-purple-900/60 dark:text-purple-300',
- title: 'text-purple-700 dark:text-purple-400',
- val: 'text-slate-900 dark:text-white',
- sub: 'text-slate-600 dark:text-slate-400',
- cta: 'text-purple-700 dark:text-purple-400',
- },
- amber: {
- card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-amber-400 dark:border-amber-700/50 dark:from-amber-950/40 dark:via-orange-950/20 dark:to-slate-900',
- glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
- iconBox: 'bg-white dark:bg-[#1B2433] shadow-sm shadow-sm',
- tag: 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300',
- title: 'text-amber-700 dark:text-amber-400',
- val: 'text-slate-900 dark:text-white',
- sub: 'text-slate-600 dark:text-slate-400',
- cta: 'text-amber-700 dark:text-amber-400',
+ card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-[#E6F8F3] via-[#E6F8F3]/30 to-white dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-emerald-400',
  },
 }
 
-function ModernKpiCard({ icon: Icon, label, subtext, value, tag, ctaText = 'Lihat Detail', tone = 'emerald', onClick }) {
- const t = MODERN_CARD_TONES[tone] || MODERN_CARD_TONES.emerald
- const isClickable = typeof onClick === 'function'
-
+function ModernKpiCard({
+ icon: Icon,
+ title,
+ label,
+ value,
+ subtitle,
+ subtext,
+ description,
+ tag,
+ badge,
+ tone = 'emerald',
+ variant,
+ ctaText,
+ onClick,
+ active = false,
+ isActive = false,
+ className = '',
+ trend,
+ trendText,
+ card,
+ ...props
+}) {
  return (
- <motion.article
- whileHover={{ scale: 1.02, y: -2 }}
- whileTap={{ scale: 0.98 }}
- transition={{ type: 'spring', stiffness: 400, damping: 25 }}
- onClick={onClick}
- role={isClickable ? 'button' : undefined}
- tabIndex={isClickable ? 0 : undefined}
- className={`group relative overflow-hidden rounded-2xl border-2 p-5 shadow-xs transition-[border-color,box-shadow] duration-150 text-left flex flex-col justify-between h-full ${isClickable ? 'cursor-pointer hover:shadow-md' : 'cursor-default'
- } ${t.card}`}
- >
- {/* Ambient Glow */}
-
- {/* Header dengan Icon Box & Tag */}
- <div>
- <div className="flex items-center justify-between mb-3">
- <div className="flex items-center gap-2.5">
- <div className={`flex h-10 w-10 items-center justify-center rounded-xl text-emerald-600 ${t.iconBox}`}>
- {Icon && <Icon className="h-5 w-5" />}
- </div>
- <div>
- <p className={`text-xs font-bold uppercase tracking-wider ${t.title}`}>{label}</p>
- </div>
- </div>
- {tag && (
- <span className={`rounded-lg px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${t.tag}`}>
- {tag}
- </span>
- )}
- </div>
-
- {/* Nilai Utama */}
- <p className={`text-3xl sm:text-4xl font-black tabular-nums tracking-tight ${t.val}`}>
- {value ?? '0'}
- </p>
- {subtext && (
- <p className={`mt-1 text-xs font-semibold ${t.sub}`}>
- {subtext}
- </p>
- )}
- </div>
-
- {/* CTA Footer */}
- {isClickable && (
- <div className="mt-4 pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between">
- <span className={`text-xs font-bold ${t.cta}`}>{ctaText}</span>
- <ChevronRight className={`h-3.5 w-3.5 ${t.cta} transition-transform group-hover:translate-x-1`} />
- </div>
- )}
- </motion.article>
+  <KpiStatCard
+   icon={Icon || card?.icon}
+   title={card?.title || title || label}
+   value={card?.formattedValue ?? card?.value ?? value}
+   description={card?.subtext || subtitle || subtext || description || (trendText ? `${trend ? trend + ' ' : ''}${trendText}` : undefined)}
+   badge={card?.badgeText || badge || tag}
+   tone={variant || tone || card?.tone || 'emerald'}
+   ctaText={ctaText || card?.ctaText || card?.footerLabel}
+   onClick={onClick || card?.onClick}
+   className={className}
+   active={active || isActive}
+   trend={trend}
+   trendText={trendText}
+   card={card}
+   {...props}
+  />
  )
 }
 
@@ -555,7 +503,7 @@ export default function MasterQuranSurahPage() {
  const toast = useToast()
  const pushToast = (type, title, message = '') => {
  const tone = type === 'error' || type === 'danger' ? 'error' : type === 'warning' ? 'warning' : 'success'
- toast(message ? `${title}: ${message}` : title, tone)
+ toast[tone](title, message || undefined)
  }
 
  // Delete modal state
@@ -822,13 +770,13 @@ export default function MasterQuranSurahPage() {
     () => [
       {
         key: 'nomor',
-        label: 'No',
+        label: 'No', sortable: true,
         className: 'w-16 px-4 py-3.5 text-center font-black text-emerald-700 dark:text-emerald-400',
         render: (s) => `#${s.nomor}`
       },
       {
         key: 'nama_latin',
-        label: 'Nama Surah (Klik Rincian Ayat)',
+        label: 'Nama Surah (Klik Rincian Ayat)', sortable: true,
         className: 'min-w-[200px]',
         render: (s) => (
           <div className="flex flex-col">
@@ -844,19 +792,19 @@ export default function MasterQuranSurahPage() {
       },
       {
         key: 'nama',
-        label: 'Nama Arab',
+        label: 'Nama Arab', sortable: true,
         className: 'hidden sm:table-cell px-4 py-3.5 text-right font-serif text-lg font-bold text-slate-900 dark:text-slate-100',
         render: (s) => s.nama
       },
       {
         key: 'arti',
-        label: 'Arti',
+        label: 'Arti', sortable: true,
         className: 'hidden md:table-cell px-4 py-3.5 text-xs text-slate-600 dark:text-slate-400 italic',
         render: (s) => `"${s.arti}"`
       },
       {
         key: 'jumlah_ayat',
-        label: 'Ayat',
+        label: 'Ayat', sortable: true,
         className: 'hidden sm:table-cell px-4 py-3.5 text-center font-bold text-xs',
         render: (s) => (
           <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
@@ -896,9 +844,11 @@ export default function MasterQuranSurahPage() {
       <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap">
         {canManageMaster && (
           <SquircleActionButton
-            variant="secondary"
+            variant="sync"
             icon={RefreshCw}
-            label="Sync EQuran.id"
+            label={syncing ? 'Menyinkronkan...' : 'Sync EQuran.id'}
+            showLabel
+            loading={syncing}
             disabled={syncing}
             onClick={handleSync}
           />
@@ -961,6 +911,7 @@ export default function MasterQuranSurahPage() {
         <HeroUiHeader
           title="Master Surah Al-Qur'an"
           subtitle="Pengelolaan data 114 surah Al-Qur'an, jumlah ayat, tempat turun (Makkiyah/Madaniyah), serta sinkronisasi audio & teks."
+          roleTag="Master Data Al-Qur'an"
           badge="114 Surah"
           icon={BookOpen}
         />
@@ -1015,7 +966,7 @@ export default function MasterQuranSurahPage() {
           id="tabel-katalog-surah"
           title="Katalog 114 Surah Al-Qur'an"
           icon={BookOpen}
-          iconClassName="bg-emerald-50 border border-emerald-200/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm"
+          iconClassName="bg-emerald-50 border-2 border-emerald-300 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 shadow-sm"
           countLabel={`${Number(filteredSurahs.length).toLocaleString('id-ID')} Surah`}
           description="Katalog surah Al-Qur'an lengkap dengan teks Arab, transliterasi Latin, arti, tafsir, dan audio qari."
           actions={quranPageActions}
@@ -1091,6 +1042,20 @@ export default function MasterQuranSurahPage() {
         icon={BookOpen}
         maxWidth="max-w-4xl"
         zIndex={70}
+        subHeader={
+          <div className="bg-emerald-50/90 dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 px-5 sm:px-6 py-2.5">
+            <div className="relative">
+              <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
+              <input
+                type="text"
+                value={ayatSearch}
+                onChange={(e) => setAyatSearch(e.target.value)}
+                placeholder="Cari nomor ayat, bacaan latin, atau arti terjemahan..."
+                className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 pl-9 pr-3 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+              />
+            </div>
+          </div>
+        }
         bodyClassName="space-y-4 bg-slate-50/50 dark:bg-slate-900/30"
         footer={
           <div className="flex w-full items-center justify-between gap-3">
@@ -1124,7 +1089,7 @@ export default function MasterQuranSurahPage() {
  filteredAyats.map((ayat) => (
  <div
  key={ayat.nomor_ayat}
- className="bg-white dark:bg-[#1C2637] p-4 sm:p-5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs hover:shadow-md transition-shadow space-y-3 relative group"
+ className="bg-white dark:bg-[#1C2637] p-4 sm:p-5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-xs hover:shadow-md transition-shadow space-y-3 relative group"
  >
  {/* Header Item Ayat: Nomor & Action */}
  <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-2.5">

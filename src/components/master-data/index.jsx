@@ -179,7 +179,6 @@ export function MasterActionButton({ variant = 'primary', icon: CustomIcon, chil
 	return (
 		<HeroButton
 			onPress={onPress || onClick}
-			onClick={onClick}
 			isDisabled={isDisabled}
 			className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-extrabold transition-all duration-200 hover:scale-[1.03] active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer ${variantStyle} ${className}`}
 			{...props}

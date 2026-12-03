@@ -1,6 +1,66 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import AppModal from '@/components/app/AppModal'
 import CustomSelect from '@/components/ui/CustomSelect'
+import { resolveApiBaseUrl } from '@/services/api'
+
+const MAX_CHAT_FILE_BYTES = 20 * 1024 * 1024 // 20 MB
+
+const compressImageFile = (file) => new Promise((resolve) => {
+  if (!file || !file.type.startsWith('image/') || file.type === 'image/gif') {
+    resolve(file)
+    return
+  }
+  const img = new Image()
+  const objectUrl = URL.createObjectURL(file)
+  img.onload = () => {
+    URL.revokeObjectURL(objectUrl)
+    const maxDim = 1600
+    const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1))
+    const width = Math.max(1, Math.round((img.width || 1) * scale))
+    const height = Math.max(1, Math.round((img.height || 1) * scale))
+    const canvas = document.createElement('canvas')
+    canvas.width = width
+    canvas.height = height
+    const ctx = canvas.getContext('2d')
+    if (!ctx) {
+      resolve(file)
+      return
+    }
+    ctx.fillStyle = '#FFFFFF'
+    ctx.fillRect(0, 0, width, height)
+    ctx.drawImage(img, 0, 0, width, height)
+    canvas.toBlob((blob) => {
+      if (!blob || (scale >= 1 && blob.size >= file.size)) {
+        resolve(file)
+        return
+      }
+      const baseName = (file.name || 'gambar').replace(/\.[^.]+$/, '')
+      resolve(new File([blob], `${baseName}.jpg`, { type: 'image/jpeg' }))
+    }, 'image/jpeg', 0.78)
+  }
+  img.onerror = () => {
+    URL.revokeObjectURL(objectUrl)
+    resolve(file)
+  }
+  img.src = objectUrl
+})
+
+const resolveAttachmentUrl = (rawUrl, rawPath) => {
+  const apiOrigin = resolveApiBaseUrl().replace(/\/api(\/v1)?$/i, '')
+  if (rawUrl && (rawUrl.startsWith('blob:') || rawUrl.startsWith('data:'))) {
+    return rawUrl
+  }
+  if (rawUrl && rawUrl.includes('/storage/')) {
+    return rawUrl.replace(/^https?:\/\/[^/]+/i, apiOrigin)
+  }
+  if (rawPath) {
+    if (rawPath.startsWith('http')) {
+      return rawPath.includes('/storage/') ? rawPath.replace(/^https?:\/\/[^/]+/i, apiOrigin) : rawPath
+    }
+    return `${apiOrigin}/storage/${rawPath.replace(/^\/+/, '')}`
+  }
+  return rawUrl || ''
+}
 import {
  MessageSquare,
  Search,
@@ -158,7 +218,7 @@ const ChatMessageBubble = React.memo(function ChatMessageBubble({
  <div className="mb-2 space-y-1.5">
  {msg.attachments.map((att, attIdx) => {
  const isImg = att.file_type === 'image' || (att.mime_type && att.mime_type.startsWith('image/'))
- const fileUrl = att.url || (att.path ? (att.path.startsWith('http') ? att.path : `/storage/${att.path}`) : '')
+ const fileUrl = resolveAttachmentUrl(att.url, att.path)
  if (isImg) {
  return (
  <div key={att.id || attIdx} className="relative group/att overflow-hidden rounded-xl border border-black/10 dark:border-emerald-200/10 max-w-[280px]">
@@ -282,10 +342,16 @@ const ChatMessageComposer = React.memo(function ChatMessageComposer({ onSend, se
  }
  }, [initialText])
 
- const handleFileChange = (e) => {
- const file = e.target.files?.[0]
- if (!file) return
- const isImage = file.type.startsWith('image/')
+ const handleFileChange = async (e) => {
+ const rawFile = e.target.files?.[0]
+ e.target.value = ''
+ if (!rawFile) return
+ if (rawFile.size > MAX_CHAT_FILE_BYTES) {
+ window.alert('Ukuran berkas maksimal 20 MB.')
+ return
+ }
+ const isImage = rawFile.type.startsWith('image/')
+ const file = isImage ? await compressImageFile(rawFile) : rawFile
  const previewUrl = isImage ? URL.createObjectURL(file) : null
  setStagedAttachment({
  file,
@@ -294,7 +360,6 @@ const ChatMessageComposer = React.memo(function ChatMessageComposer({ onSend, se
  isImage,
  previewUrl,
  })
- e.target.value = ''
  }
 
  const removeAttachment = () => {
@@ -479,6 +544,7 @@ export default function ChatGuruWorkspace({
  const [showAnnouncement, setShowAnnouncement] = useState(true)
 
  const messagesEndRef = useRef(null)
+ const messagesContainerRef = useRef(null)
 
  const currentUser = useMemo(() => {
  try {
@@ -584,9 +650,14 @@ export default function ChatGuruWorkspace({
  return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name))
  }, [dbUnits, directoryContacts])
 
- const scrollToBottom = () => {
- messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
- }
+ const scrollToBottom = useCallback((smooth = false) => {
+ const container = messagesContainerRef.current
+ if (!container) return
+ container.scrollTo({
+ top: container.scrollHeight,
+ behavior: smooth ? 'smooth' : 'auto',
+ })
+ }, [])
 
  // Load Contacts or Teacher/Employee Conversations
  // Load Contacts or Teacher/Employee Conversations
@@ -632,7 +703,7 @@ export default function ChatGuruWorkspace({
  setSelectedContact(firstAvailable)
  }
  } else {
- const res = await familyPortalService.teacherConversations()
+ const res = await familyPortalService.teacherConversations(querySearch)
  const list = res.data || []
  setContacts(list)
  setDirectoryContacts(list)
@@ -955,6 +1026,11 @@ export default function ChatGuruWorkspace({
  }
 
  return true
+ }).sort((a, b) => {
+ const aOnline = Boolean(a.is_online === true || String(a.status || '').toLowerCase() === 'online') ? 1 : 0
+ const bOnline = Boolean(b.is_online === true || String(b.status || '').toLowerCase() === 'online') ? 1 : 0
+ if (aOnline !== bOnline) return bOnline - aOnline
+ return 0
  })
  }, [contacts, combinedEmployeeContacts, directoryContacts, search, tab, mode, selectedUnit, selectedStatus])
 
@@ -1667,7 +1743,7 @@ export default function ChatGuruWorkspace({
  )}
 
  {/* CHAT MESSAGES STREAM */}
- <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3.5 scroll-smooth">
+ <div ref={messagesContainerRef} className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3.5">
  {/* Day Divider */}
  <div className="flex items-center justify-center my-3">
  <span className="text-xs font-medium text-slate-400 dark:text-slate-500">

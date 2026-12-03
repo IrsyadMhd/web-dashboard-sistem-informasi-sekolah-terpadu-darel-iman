@@ -18,7 +18,7 @@ export function StandardSubTabs({
 			role="tablist"
 			aria-label="Navigasi Sub-Tab"
 			className={cn(
-				'bg-emerald-50/40 dark:bg-emerald-950/20 p-1.5 rounded-2xl inline-flex items-center gap-1.5 border-2 border-emerald-300 dark:border-emerald-700/80 overflow-x-auto no-scrollbar max-w-full shrink-0',
+				'inline-flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar max-w-full shrink-0',
 				className
 			)}
 			{...props}
@@ -39,10 +39,10 @@ export function StandardSubTabs({
 							if (!tab.disabled && onChange) onChange(tabId)
 						}}
 						className={cn(
-							'inline-flex items-center gap-2 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:opacity-40 disabled:pointer-events-none shrink-0 whitespace-nowrap',
+							'flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-black transition-all cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:opacity-40 disabled:pointer-events-none shrink-0 whitespace-nowrap active:scale-95',
 							isActive
-								? 'bg-emerald-600 text-white shadow-sm font-bold opacity-100'
-								: 'text-slate-600 dark:text-slate-300 opacity-70 hover:opacity-100 hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40 hover:text-emerald-900 dark:hover:text-emerald-200'
+								? 'bg-emerald-600 text-white shadow-xs'
+								: 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
 						)}
 					>
 						{Icon && (
@@ -51,7 +51,7 @@ export function StandardSubTabs({
 									'w-4 h-4 shrink-0 transition-colors',
 									isActive
 										? 'text-white'
-										: 'text-emerald-700/80 dark:text-emerald-400/80'
+										: 'text-emerald-700 dark:text-emerald-400'
 								)}
 							/>
 						)}
@@ -61,10 +61,10 @@ export function StandardSubTabs({
 						{tab.count !== undefined && tab.count !== null && (
 							<span
 								className={cn(
-									'ml-1 px-2 py-0.5 text-[10px] font-bold rounded-full',
+									'ml-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-black',
 									isActive
-										? 'bg-white/25 text-white'
-										: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300'
+										? 'bg-white text-emerald-800'
+										: 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
 								)}
 							>
 								{tab.count}

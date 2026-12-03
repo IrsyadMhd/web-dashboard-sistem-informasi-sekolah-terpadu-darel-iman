@@ -755,14 +755,14 @@ export default function MasterHakAksesPage() {
  const tabs = [
  {
  key: 'pegawai',
- label: 'Akses Pegawai',
+ label: 'Akses Pegawai', sortable: true,
  count: metaPegawai.total !== undefined ? metaPegawai.total : (stats.total_pegawai_unit ?? 0),
  icon: Users,
  description: 'Penugasan role dan otoritas akun staf yayasan',
  },
  {
  key: 'akun',
- label: 'Manajemen Akun',
+ label: 'Manajemen Akun', sortable: true,
  count: 'Akun Login',
  icon: UserCog,
  description: 'Pembuatan akun, aktivasi, dan reset password kredensial',
@@ -771,14 +771,14 @@ export default function MasterHakAksesPage() {
  ? [
  {
  key: 'roles',
- label: 'Matriks Peran & Role',
+ label: 'Matriks Peran & Role', sortable: true,
  count: `${stats.total_role || 0} Role`,
  icon: Shield,
  description: 'Struktur kelompok peran (RBAC) dan pemetaan izin sistem',
  },
  {
  key: 'permissions',
- label: 'Katalog Hak Akses',
+ label: 'Katalog Hak Akses', sortable: true,
  count: `${stats.total_permission || 0} Izin`,
  icon: Key,
  description: 'Katalog aksi dan modul yang terproteksi dalam sistem',

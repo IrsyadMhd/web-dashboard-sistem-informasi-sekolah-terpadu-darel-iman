@@ -987,73 +987,73 @@ export default function MasterJadwalSholatPage() {
     () => [
       {
         key: 'provinsi',
-        label: 'Provinsi',
+        label: 'Provinsi', sortable: true,
         className: 'hidden sm:table-cell py-3.5 px-4 font-bold text-slate-800 dark:text-slate-200',
         render: (row) => row.provinsi || '-'
       },
       {
         key: 'kabkota',
-        label: 'Kab / Kota',
+        label: 'Kab / Kota', sortable: true,
         className: 'hidden sm:table-cell py-3.5 px-4 font-semibold text-slate-700 dark:text-slate-300',
         render: (row) => row.kabkota || '-'
       },
       {
         key: 'tanggal',
-        label: 'Tanggal',
+        label: 'Tanggal', sortable: true,
         className: 'py-3.5 px-4 font-mono font-bold text-slate-800 dark:text-slate-200',
         render: (row) => row.tanggal || '-'
       },
       {
         key: 'hari',
-        label: 'Hari',
+        label: 'Hari', sortable: true,
         className: 'hidden md:table-cell py-3.5 px-4 font-medium text-slate-600 dark:text-slate-400',
         render: (row) => row.hari || '-'
       },
       {
         key: 'imsak',
-        label: 'Imsak',
+        label: 'Imsak', sortable: true,
         className: 'hidden lg:table-cell py-3.5 px-3 text-center font-mono text-slate-500 dark:text-slate-400',
         render: (row) => row.imsak || '-'
       },
       {
         key: 'subuh',
-        label: 'Subuh',
+        label: 'Subuh', sortable: true,
         className: 'py-3.5 px-3 text-center font-mono font-bold text-emerald-800 dark:text-emerald-300',
         render: (row) => row.subuh || '-'
       },
       {
         key: 'terbit',
-        label: 'Terbit',
+        label: 'Terbit', sortable: true,
         className: 'hidden lg:table-cell py-3.5 px-3 text-center font-mono text-slate-500 dark:text-slate-400',
         render: (row) => row.terbit || '-'
       },
       {
         key: 'dhuha',
-        label: 'Dhuha',
+        label: 'Dhuha', sortable: true,
         className: 'hidden lg:table-cell py-3.5 px-3 text-center font-mono text-slate-500 dark:text-slate-400',
         render: (row) => row.dhuha || '-'
       },
       {
         key: 'dzuhur',
-        label: 'Dzuhur',
+        label: 'Dzuhur', sortable: true,
         className: 'py-3.5 px-3 text-center font-mono font-bold text-blue-800 dark:text-blue-300',
         render: (row) => row.dzuhur || '-'
       },
       {
         key: 'ashar',
-        label: 'Ashar',
+        label: 'Ashar', sortable: true,
         className: 'py-3.5 px-3 text-center font-mono font-bold text-indigo-800 dark:text-indigo-300',
         render: (row) => row.ashar || '-'
       },
       {
         key: 'maghrib',
-        label: 'Maghrib',
+        label: 'Maghrib', sortable: true,
         className: 'py-3.5 px-3 text-center font-mono font-bold text-orange-800 dark:text-orange-300',
         render: (row) => row.maghrib || '-'
       },
       {
         key: 'isya',
-        label: 'Isya',
+        label: 'Isya', sortable: true,
         className: 'py-3.5 px-3 text-center font-mono font-bold text-purple-800 dark:text-purple-300',
         render: (row) => row.isya || '-'
       }
