@@ -7,6 +7,8 @@ import { useQuery } from '@tanstack/react-query'
 import { kepalaSekolahDashboardService } from '../services/kepalaSekolahDashboardService'
 import { educationUnitService } from '../services/educationUnitService'
 import HeroUiFilterSelect from '../components/ui/HeroUiFilterSelect'
+import PrincipalReportEscalationSection from '../components/kepala-sekolah/PrincipalReportEscalationSection'
+import { SmartScrollFab } from '../components/common'
 import {
  Users,
  User,
@@ -417,6 +419,7 @@ export default function KepalaSekolahDashboardPage() {
  const [chatLoading, setChatLoading] = useState(false)
  const [chatSending, setChatSending] = useState(false)
  const [chatInputText, setChatInputText] = useState('')
+ const [chatError, setChatError] = useState('')
  const chatMessagesEndRef = React.useRef(null)
 
  // Memuat riwayat pesan saat modal chat terbuka
@@ -424,31 +427,50 @@ export default function KepalaSekolahDashboardPage() {
  if (!activeChatUser) {
  setChatMessages([])
  setChatInputText('')
+ setChatError('')
  return
  }
 
  let isMounted = true
- const recipientId = activeChatUser.id || activeChatUser.user_id
+ const recipientId = activeChatUser.user_id || (String(activeChatUser.id || '').startsWith('emp-') ? null : activeChatUser.id)
 
- const loadMessages = async () => {
+ const loadMessages = async (silent = false) => {
+ if (!recipientId) {
+ if (isMounted && !silent) {
+ setChatLoading(false)
+ setChatError('Akun user pegawai ini belum terhubung ke sistem chat.')
+ }
+ return
+ }
+ if (!silent) {
  setChatLoading(true)
+ setChatError('')
+ }
  try {
- const res = await familyPortalService.employeeMessages(recipientId).catch(() => null)
- const msgs = res?.data?.messages || res?.data || res?.messages || []
+ const res = await familyPortalService.employeeMessages(recipientId)
+ const msgs = res?.data?.messages || res?.data?.data || res?.data || res?.messages || []
  if (isMounted) {
  setChatMessages(Array.isArray(msgs) ? msgs : [])
  }
  } catch (err) {
- console.warn('Gagal memuat pesan riil, inisialisasi sesi obrolan baru:', err)
- if (isMounted) setChatMessages([])
+ if (!silent) {
+ console.warn('Gagal memuat pesan:', err)
+ setChatMessages([])
+ setChatError(err?.response?.data?.message || 'Gagal memuat riwayat pesan.')
+ }
  } finally {
- if (isMounted) setChatLoading(false)
+ if (isMounted && !silent) setChatLoading(false)
  }
  }
 
- loadMessages()
+ loadMessages(false)
+ const timer = setInterval(() => {
+ if (typeof document !== 'undefined' && document.hidden) return
+ loadMessages(true)
+ }, 5000)
  return () => {
  isMounted = false
+ clearInterval(timer)
  }
  }, [activeChatUser])
 
@@ -465,24 +487,38 @@ export default function KepalaSekolahDashboardPage() {
  const text = chatInputText.trim()
  if (!text || !activeChatUser || chatSending) return
 
- const recipientId = activeChatUser.id || activeChatUser.user_id
+ const recipientId = activeChatUser.user_id || (String(activeChatUser.id || '').startsWith('emp-') ? null : activeChatUser.id)
+ if (!recipientId) {
+ setChatError('Akun user pegawai ini belum terhubung ke sistem chat.')
+ return
+ }
+
+ const tempId = `temp-${Date.now()}`
  const tempMsg = {
- id: `temp-${Date.now()}`,
+ id: tempId,
  sender_id: currentAuthUser?.id,
+ sender_user_id: currentAuthUser?.id,
  recipient_id: recipientId,
  message: text,
  created_at: new Date().toISOString(),
  is_sender: true,
  }
 
+ setChatError('')
  setChatMessages((prev) => [...prev, tempMsg])
  setChatInputText('')
  setChatSending(true)
 
  try {
- await familyPortalService.sendEmployeeMessage(recipientId, text).catch(() => null)
+ const res = await familyPortalService.sendEmployeeMessage(recipientId, text)
+ const saved = res?.data?.data || res?.data || null
+ if (saved && saved.id) {
+ setChatMessages((prev) => prev.map((m) => (m.id === tempId ? saved : m)))
+ }
  } catch (err) {
- console.warn('Pesan terkirim secara lokal:', err)
+ setChatMessages((prev) => prev.filter((m) => m.id !== tempId))
+ setChatInputText(text)
+ setChatError(err?.response?.data?.message || 'Gagal mengirim pesan chat ke pegawai.')
  } finally {
  setChatSending(false)
  }
@@ -705,9 +741,11 @@ export default function KepalaSekolahDashboardPage() {
  const filteredSessions = React.useMemo(() => {
  return filteredByDaySessions.filter((sess) => {
  if (kbmSessionFilter === 'all') return true
+ if (kbmSessionFilter === 'late_no_show') return sess.status === 'late_no_show' || sess.is_late_no_show
  if (kbmSessionFilter === 'ongoing') return sess.is_ongoing
  if (kbmSessionFilter === 'completed') return sess.status === 'completed'
- if (kbmSessionFilter === 'scheduled') return sess.status === 'scheduled' && !sess.is_ongoing
+ if (kbmSessionFilter === 'missed') return sess.status === 'missed'
+ if (kbmSessionFilter === 'scheduled') return (sess.status === 'scheduled' || sess.status === 'waiting_checkin') && !sess.is_ongoing
  return true
  })
  }, [filteredByDaySessions, kbmSessionFilter])
@@ -1837,19 +1875,27 @@ export default function KepalaSekolahDashboardPage() {
  </div>
  </div>
 
- {/* Filter Status Tabs (Semua, KBM, Selesai, Jadwal) */}
+ {/* Filter Status Tabs (Semua, Belum >15m, KBM, Selesai, Jadwal) */}
  <div className="flex items-center gap-1.5 bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 p-1 rounded-xl text-[10.5px] font-extrabold overflow-x-auto max-w-full shadow-2xs">
  <button
  type="button"
  onClick={() => setKbmSessionFilter('all')}
- className={`px-3 py-1.5 rounded-lg transition-all ${kbmSessionFilter === 'all' ? 'bg-emerald-600 text-white shadow-xs font-black' : 'text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-white'}`}
+ className={`px-3 py-1.5 rounded-lg transition-all shrink-0 ${kbmSessionFilter === 'all' ? 'bg-emerald-600 text-white shadow-xs font-black' : 'text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-white'}`}
  >
  Semua ({filteredByDaySessions.length})
  </button>
  <button
  type="button"
+ onClick={() => setKbmSessionFilter('late_no_show')}
+ className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${kbmSessionFilter === 'late_no_show' ? 'bg-rose-600 text-white shadow-xs font-black' : 'text-rose-700 hover:bg-rose-100/70 dark:text-rose-300 dark:hover:bg-slate-800'}`}
+ >
+ <span className={`h-1.5 w-1.5 rounded-full ${kbmSessionFilter === 'late_no_show' ? 'bg-white animate-ping' : 'bg-rose-500'}`} />
+ Belum &gt;15m ({filteredByDaySessions.filter((s) => s.status === 'late_no_show' || s.is_late_no_show).length})
+ </button>
+ <button
+ type="button"
  onClick={() => setKbmSessionFilter('ongoing')}
- className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${kbmSessionFilter === 'ongoing' ? 'bg-emerald-600 text-white shadow-xs font-black' : 'text-slate-600 hover:text-sky-700 dark:text-slate-300 dark:hover:text-white'}`}
+ className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${kbmSessionFilter === 'ongoing' ? 'bg-emerald-600 text-white shadow-xs font-black' : 'text-slate-600 hover:text-sky-700 dark:text-slate-300 dark:hover:text-white'}`}
  >
  <span className={`h-1.5 w-1.5 rounded-full ${kbmSessionFilter === 'ongoing' ? 'bg-white animate-pulse' : 'bg-sky-500'}`} />
  KBM ({filteredByDaySessions.filter((s) => s.is_ongoing).length})
@@ -1857,7 +1903,7 @@ export default function KepalaSekolahDashboardPage() {
  <button
  type="button"
  onClick={() => setKbmSessionFilter('completed')}
- className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${kbmSessionFilter === 'completed' ? 'bg-emerald-600 text-white shadow-xs font-black' : 'text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-white'}`}
+ className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${kbmSessionFilter === 'completed' ? 'bg-emerald-600 text-white shadow-xs font-black' : 'text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-white'}`}
  >
  <CheckCircle2 className={`h-3 w-3 ${kbmSessionFilter === 'completed' ? 'text-white' : 'text-emerald-600'}`} />
  Selesai ({filteredByDaySessions.filter((s) => s.status === 'completed').length})
@@ -1865,9 +1911,9 @@ export default function KepalaSekolahDashboardPage() {
  <button
  type="button"
  onClick={() => setKbmSessionFilter('scheduled')}
- className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${kbmSessionFilter === 'scheduled' ? 'bg-emerald-600 text-white shadow-xs font-black' : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'}`}
+ className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${kbmSessionFilter === 'scheduled' ? 'bg-emerald-600 text-white shadow-xs font-black' : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'}`}
  >
- Jadwal ({filteredByDaySessions.filter((s) => s.status === 'scheduled' && !s.is_ongoing).length})
+ Jadwal ({filteredByDaySessions.filter((s) => (s.status === 'scheduled' || s.status === 'waiting_checkin') && !s.is_ongoing).length})
  </button>
  </div>
 
@@ -1914,13 +1960,19 @@ export default function KepalaSekolahDashboardPage() {
  {filteredSessions.map((sess, idx) => {
  const isCompleted = sess.status === 'completed'
  const isOngoing = sess.is_ongoing
+ const isLateNoShow = sess.status === 'late_no_show' || sess.is_late_no_show
+ const isMissed = sess.status === 'missed'
+ const isSubstituted = sess.kbm_status === 'substituted' || sess.status === 'substituted'
+ const isExcused = sess.status === 'excused'
  const hasJournal = Boolean(sess.meeting_notes && sess.meeting_notes.trim())
 
  return (
  <div
  key={sess.id || idx}
  className={`group relative overflow-hidden rounded-xl border p-3.5 transition-all duration-200 hover:shadow-md ${
- isCompleted
+ isLateNoShow || isMissed
+ ? 'border-rose-400/70 bg-rose-50/40 dark:border-rose-700/60 dark:bg-rose-950/20'
+ : isCompleted
  ? 'border-emerald-500/30 bg-emerald-50/20 dark:border-emerald-600/30 dark:bg-emerald-950/10'
  : isOngoing
  ? 'border-sky-500/40 bg-sky-50/25 dark:border-sky-600/30 dark:bg-sky-950/15'
@@ -1942,6 +1994,11 @@ export default function KepalaSekolahDashboardPage() {
  <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
  {sess.class_name || sess.kelas || 'Kelas'}
  </span>
+ {(isLateNoShow || isMissed) && (
+ <span className={`px-1.5 py-0.2 rounded text-[9.5px] font-black ${sess.gate_checked_in ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}`}>
+ {sess.gate_checked_in ? 'Sudah di Sekolah (Belum ke Kelas)' : 'Belum Absen Gerbang'}
+ </span>
+ )}
  </div>
  <h4 className="text-xs font-black text-slate-900 dark:text-white truncate group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
  {sess.subject_name || sess.mata_pelajaran || 'Mata Pelajaran'}
@@ -1949,6 +2006,11 @@ export default function KepalaSekolahDashboardPage() {
  <p className="text-xs font-medium text-slate-600 dark:text-slate-300 truncate">
  👨‍🏫 {sess.teacher_name || sess.guru || 'Guru Pengampu'} • <span className="font-mono text-slate-400">{sess.room || sess.ruangan || 'Ruang Kelas'}</span>
  </p>
+ {isSubstituted && sess.substitute_teacher_name && (
+ <p className="text-[10.5px] font-bold text-violet-700 dark:text-violet-300">
+ Pengganti: {sess.substitute_teacher_name} {sess.substitute_reason ? `(${sess.substitute_reason})` : ''}
+ </p>
+ )}
  {sess.topic && (
  <p className="text-[10.5px] text-slate-500 dark:text-slate-400 line-clamp-1 italic pt-0.5">
  "{sess.topic}"
@@ -1957,7 +2019,23 @@ export default function KepalaSekolahDashboardPage() {
  </div>
 
  <div className="flex flex-col items-end gap-2 shrink-0">
- {isCompleted ? (
+ {isLateNoShow ? (
+ <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-black bg-rose-100 text-rose-800 border border-rose-300 dark:bg-rose-900/60 dark:text-rose-200">
+ <AlertCircle className="h-2.5 w-2.5 text-rose-600" /> Belum Masuk ({sess.elapsed_minutes || 15}m)
+ </span>
+ ) : isMissed ? (
+ <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-black bg-rose-100 text-rose-800 border border-rose-300 dark:bg-rose-900/60 dark:text-rose-200">
+ Jam Kosong
+ </span>
+ ) : isExcused ? (
+ <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-black bg-amber-100 text-amber-800 border border-amber-300">
+ Guru Izin
+ </span>
+ ) : isSubstituted ? (
+ <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-black bg-violet-100 text-violet-800 border border-violet-300">
+ Digantikan
+ </span>
+ ) : isCompleted ? (
  hasJournal ? (
  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-900/60 dark:text-emerald-200">
  <CheckCircle2 className="h-2.5 w-2.5 text-emerald-600" /> Selesai
@@ -1969,7 +2047,11 @@ export default function KepalaSekolahDashboardPage() {
  )
  ) : isOngoing ? (
  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-black bg-sky-100 text-sky-800 border border-sky-300 dark:bg-sky-900/60 dark:text-sky-200">
- <span className="h-1.5 w-1.5 rounded-full bg-sky-500 animate-pulse" /> Sedang KBM
+ <span className="h-1.5 w-1.5 rounded-full bg-sky-500 animate-pulse" /> {sess.late_minutes >= 15 ? `KBM (Telat +${sess.late_minutes}m)` : 'Sedang KBM'}
+ </span>
+ ) : sess.status === 'waiting_checkin' ? (
+ <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+ Menunggu Check-in
  </span>
  ) : (
  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-slate-100 text-slate-600 border border-emerald-200/80 dark:bg-sky-950/60 dark:text-sky-300">
@@ -2220,13 +2302,13 @@ export default function KepalaSekolahDashboardPage() {
  
  <div className="space-y-4">
  {/* Header: Title & Automatic Operational Schedule Badge */}
- <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-emerald-500/20 dark:border-emerald-800/40 bg-emerald-500/10 dark:bg-emerald-950/40 -mx-5 sm:-mx-6 -mt-5 sm:-mt-6 px-5 sm:px-6 py-4 mb-4 min-h-[72px] h-[72px]">
- <div className="flex items-center gap-3">
+ <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-emerald-500/20 dark:border-emerald-800/40 bg-emerald-500/10 dark:bg-emerald-950/40 -mx-5 sm:-mx-6 -mt-5 sm:-mt-6 px-5 sm:px-6 py-4 mb-4 min-h-[72px]">
+ <div className="flex items-start sm:items-center gap-3 min-w-0">
                 <div className="flex size-8.5 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                   <TrendingUp className="size-4.5 text-white" strokeWidth={2.2} />
  </div>
- <div>
- <div className="flex items-center gap-2">
+ <div className="min-w-0">
+ <div className="flex flex-wrap items-center gap-2">
  <h3 className="text-base font-bold text-emerald-900 dark:text-emerald-200 leading-tight">
                     Tren Kehadiran Siswa
                   </h3>
@@ -2396,7 +2478,7 @@ export default function KepalaSekolahDashboardPage() {
  <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 sm:p-6 shadow-md shadow-emerald-500/10 flex flex-col justify-between dark:bg-card-dark">
  
  <div className="space-y-3">
- <div className="flex items-center justify-between border-b border-emerald-500/20 dark:border-emerald-800/40 bg-emerald-500/10 dark:bg-emerald-950/40 -mx-5 sm:-mx-6 -mt-5 sm:-mt-6 px-5 sm:px-6 py-4 mb-4 min-h-[72px] h-[72px]">
+ <div className="flex items-center justify-between gap-3 border-b border-emerald-500/20 dark:border-emerald-800/40 bg-emerald-500/10 dark:bg-emerald-950/40 -mx-5 sm:-mx-6 -mt-5 sm:-mt-6 px-5 sm:px-6 py-4 mb-4 min-h-[72px]">
  <div className="flex items-center gap-2">
  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400">
  <FileText className="h-4 w-4" />
@@ -2460,6 +2542,9 @@ export default function KepalaSekolahDashboardPage() {
  </div>
  </div>
  </section>
+
+ {/* Laporan Unit & Eskalasi ke Divisi Pendidikan / Pengurus Yayasan */}
+ <PrincipalReportEscalationSection unitId={schoolInfo?.id} unitName={schoolInfo?.nama} />
 
  {/* Collapsible Accordion: Profil Pengurus Yayasan & Pembina Lembaga */}
  <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-card-dark p-4 sm:p-5 shadow-md shadow-emerald-500/10">
@@ -3017,8 +3102,11 @@ export default function KepalaSekolahDashboardPage() {
  </div>
  ) : (
  chatMessages.map((msg, mIdx) => {
- const isMe = msg.is_sender || msg.sender_id === currentAuthUser?.id
- const senderDisplayName = isMe ? 'Anda' : (activeChatUser?.name || 'Pegawai')
+ const isMe = Boolean(
+ msg.is_sender ||
+ (currentAuthUser?.id && String(msg.sender_user_id || msg.sender_id || '') === String(currentAuthUser.id))
+ )
+ const senderDisplayName = isMe ? 'Anda' : (activeChatUser?.name || activeChatUser?.nama || 'Pegawai')
  return (
  <div key={msg.id || mIdx} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} mb-2`}>
  <div
@@ -3069,6 +3157,11 @@ export default function KepalaSekolahDashboardPage() {
  </div>
 
  {/* Quick Suggestions */}
+ {chatError && (
+ <div className="px-4 py-2 bg-rose-50 dark:bg-rose-950/50 border-t border-rose-200 dark:border-rose-800/60 text-[11px] font-bold text-rose-700 dark:text-rose-300">
+ {chatError}
+ </div>
+ )}
  <div className="px-4 py-2 bg-white dark:bg-card-dark border-t border-emerald-100/80 dark:border-emerald-900/40/80 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
  {["Assalamu'alaikum", 'Bisa koordinasi sebentar?', 'Mohon konfirmasi presensi hari ini'].map((quickTxt, qIdx) => (
  <button
@@ -3103,6 +3196,7 @@ export default function KepalaSekolahDashboardPage() {
  </form>
  </Dialog>
  </motion.div>
+ <SmartScrollFab targetId="heading-laporan-divisi" downTooltip="Langsung ke Laporan & Bawah" />
  </PageContainer>
  )
 }

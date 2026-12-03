@@ -965,7 +965,7 @@ export function printCleanTable({
     try {
       if (iframe.contentWindow) {
         iframe.contentWindow.focus()
-        if (typeof window !== 'undefined' && (window.__DARELIMAN_PREVENT_MODAL_BLOCK__ || window.__DARELIMAN_PREVENT_MODAL_BLOCK__)) {
+        if (typeof window !== 'undefined' && window.__DARELIMAN_PREVENT_MODAL_BLOCK__) {
           window.__LAST_PRINT_IFRAME_DOC__ = doc.documentElement.outerHTML
           console.log('Dareliman Edu Print ready in iframe (automated test mode)')
           return
@@ -1474,6 +1474,7 @@ export function printWeeklyStudentEvaluation({
   teacherNotes = '',
   homeroomTeacher = {},
   guruWali = {},
+  headmaster = {},
   yayasanLogo = '',
   unitLogo = '',
 }) {
@@ -1575,11 +1576,22 @@ export function printWeeklyStudentEvaluation({
   let academicRowsHtml = ''
   if (finalAttendance.length > 0) {
     finalAttendance.forEach((item) => {
+      const statusText = String(item.status || 'Belum Dicatat')
+      const lowerStatus = statusText.toLowerCase()
+      const statusColor = lowerStatus.includes('alpa') || lowerStatus.includes('tidak hadir')
+        ? '#be123c'
+        : lowerStatus.includes('sakit')
+          ? '#0369a1'
+          : lowerStatus.includes('izin') || lowerStatus.includes('terlambat')
+            ? '#b45309'
+            : lowerStatus.includes('belum')
+              ? '#64748b'
+              : '#047857'
       academicRowsHtml += `
         <tr>
           <td style="font-weight: 700; border: 1px solid #cbd5e1; padding: 3.5px 8px; text-align: center;">${item.dayDate || item.date || '-'}</td>
           <td style="font-weight: 600; border: 1px solid #cbd5e1; padding: 3.5px 8px; color: #0f172a;">${item.subject || item.nama_mapel || item.agenda || '-'}</td>
-          <td style="text-align: center; font-weight: 700; border: 1px solid #cbd5e1; padding: 3.5px 8px; color: #047857;">${item.status || 'Tercapai'}</td>
+          <td style="text-align: center; font-weight: 700; border: 1px solid #cbd5e1; padding: 3.5px 8px; color: ${statusColor};">${statusText}</td>
         </tr>
       `
     })
@@ -1972,12 +1984,18 @@ export function printWeeklyStudentEvaluation({
       </div>
 
       <!-- 5. TANDA TANGAN & PENGESAHAN -->
-      <div class="signature-grid">
+      <div class="signature-grid" style="grid-template-columns: repeat(3, 1fr); gap: 12px;">
         <div class="signature-box">
-          <div class="sig-title">${isBoarding ? 'Musyrif Asrama / Pembina' : 'Wali Kelas'}</div>
+          <div class="sig-title">${isBoarding ? 'Musyrif Asrama / Pembina' : 'Wali Kelas / Guru'}</div>
           <div class="sig-space">( Tanda Tangan & Evaluasi )</div>
           <div class="sig-name">${isBoarding ? (student.musyrif || student.supervisor || guruWaliName || 'Musyrif Pembina Asrama') : (waliKelasName || 'Wali Kelas')}</div>
           <div class="sig-sub">${isBoarding ? 'Pembina Asrama Santri' : `Wali Kelas ${className}`}</div>
+        </div>
+        <div class="signature-box">
+          <div class="sig-title">Mengetahui, Kepala Sekolah</div>
+          <div class="sig-space">( Tanda Tangan & Stempel )</div>
+          <div class="sig-name">${headmaster?.name || resolvedUnit.kepalaSekolah || 'Kepala Sekolah / Mudir Unit'}</div>
+          <div class="sig-sub">${headmaster?.nip ? `NIP/NIY: ${headmaster.nip}` : (resolvedUnit.name || 'Pimpinan Unit Pendidikan')}</div>
         </div>
         <div class="signature-box">
           <div class="sig-title">${isBoarding ? 'Kepala Pengasuhan / Mudir Asrama' : 'Orang Tua / Wali Siswa'}</div>
@@ -2012,7 +2030,7 @@ export function printWeeklyStudentEvaluation({
     try {
       if (iframe.contentWindow) {
         iframe.contentWindow.focus()
-        if (typeof window !== 'undefined' && (window.__DARELIMAN_PREVENT_MODAL_BLOCK__ || window.__DARELIMAN_PREVENT_MODAL_BLOCK__)) {
+        if (typeof window !== 'undefined' && window.__DARELIMAN_PREVENT_MODAL_BLOCK__) {
           window.__LAST_PRINT_IFRAME_DOC__ = doc.documentElement.outerHTML
           console.log('Dareliman Edu Print ready in iframe (automated test mode)')
           return
@@ -2625,7 +2643,7 @@ export function printWeeklyMutabaahSheet(params = {}) {
     try {
       if (iframe.contentWindow) {
         iframe.contentWindow.focus()
-        if (typeof window !== 'undefined' && (window.__DARELIMAN_PREVENT_MODAL_BLOCK__ || window.__DARELIMAN_PREVENT_MODAL_BLOCK__)) {
+        if (typeof window !== 'undefined' && window.__DARELIMAN_PREVENT_MODAL_BLOCK__) {
           window.__LAST_PRINT_IFRAME_DOC__ = doc.documentElement.outerHTML
           return
         }

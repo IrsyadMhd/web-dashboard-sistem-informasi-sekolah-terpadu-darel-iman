@@ -1,5 +1,13 @@
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import {
+  TableRoot,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell
+} from '../components/ui/table'
+import {
   KpiStatCard
 } from '../components/app'
 import {
@@ -975,7 +983,7 @@ export default function LmsAktivitasBelajarPage({ embedded = false, hideBreadcru
     },
     {
       key: 'urutan',
-      label: 'Urutan',
+      label: 'Urutan', sortable: true,
       width: 'w-16',
       align: 'center',
       render: (item, idx) => (
@@ -986,7 +994,7 @@ export default function LmsAktivitasBelajarPage({ embedded = false, hideBreadcru
     },
     {
       key: 'nama_aktivitas',
-      label: 'Nama Aktivitas Belajar',
+      label: 'Nama Aktivitas Belajar', sortable: true,
       render: (item) => (
         <div>
           <p className="font-semibold text-slate-900 dark:text-white line-clamp-1">{item.nama_aktivitas}</p>
@@ -1000,7 +1008,7 @@ export default function LmsAktivitasBelajarPage({ embedded = false, hideBreadcru
     },
     {
       key: 'jenis_aktivitas',
-      label: 'Jenis Kegiatan',
+      label: 'Jenis Kegiatan', sortable: true,
       align: 'center',
       render: (item) => (
         <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${getJenisBadgeColor(item.jenis_aktivitas)}`}>
@@ -1010,7 +1018,7 @@ export default function LmsAktivitasBelajarPage({ embedded = false, hideBreadcru
     },
     {
       key: 'modul_ajar',
-      label: 'Modul Ajar',
+      label: 'Modul Ajar', sortable: true,
       render: (item) => item.modul_ajar ? (
         <div>
           <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 line-clamp-1">
@@ -1024,7 +1032,7 @@ export default function LmsAktivitasBelajarPage({ embedded = false, hideBreadcru
     },
     {
       key: 'durasi',
-      label: 'Durasi',
+      label: 'Durasi', sortable: true,
       align: 'center',
       render: (item) => (
         <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-lg">
@@ -1034,7 +1042,7 @@ export default function LmsAktivitasBelajarPage({ embedded = false, hideBreadcru
     },
     {
       key: 'status',
-      label: 'Status',
+      label: 'Status', sortable: true,
       align: 'center',
       render: (item) => item.status === 'aktif' ? (
         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/60">

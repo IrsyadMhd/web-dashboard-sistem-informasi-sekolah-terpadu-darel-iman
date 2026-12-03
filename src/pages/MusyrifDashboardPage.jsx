@@ -83,6 +83,7 @@ import HeroUiFilterSelect from '../components/ui/HeroUiFilterSelect'
 
 import { managementDashboardService } from '../services/managementDashboardService'
 import api from '../services/api'
+import { requestCameraStream, parseCameraError, isBarcodeDetectorSupported } from '../utils/cameraHelper'
 
 // HeroUI Core Components for Modal styling matching TahfizhPage
 import {
@@ -208,6 +209,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  // Form states & Database Students
  const [quickActionModal, setQuickActionModal] = useState(null)
  const [savingQuickAction, setSavingQuickAction] = useState(false)
+ const savingQuickActionRef = React.useRef(false)
+ const [pendingSaveConfirm, setPendingSaveConfirm] = useState(null)
  const [studentSearch, setStudentSearch] = useState('')
  const [dbStudents, setDbStudents] = useState([])
  const [loadingStudents, setLoadingStudents] = useState(false)
@@ -222,7 +225,11 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  // Camera WebCam Scanner State & Batch Attendance State
  const [isCameraActive, setIsCameraActive] = useState(false)
+ const [cameraErrorInfo, setCameraErrorInfo] = useState(null)
  const videoRef = React.useRef(null)
+ const streamRef = React.useRef(null)
+ const scanTimerRef = React.useRef(null)
+ const lastScannedRef = React.useRef({ token: '', time: 0 })
  const [batchSholatMap, setBatchSholatMap] = useState({})
  const [worshipFilter, setWorshipFilter] = useState('all') // 'all' | 'wajib' | 'sunnah'
  const [selectedMutabaahDetail, setSelectedMutabaahDetail] = useState(null)
@@ -276,30 +283,33 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  }
  }, [selectedMutabaahDetail, modalBreakdownPeriod, dbStudents])
 
- const startCamera = async () => {
- setIsCameraActive(true)
- try {
- if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
- const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
- if (videoRef.current) {
- videoRef.current.srcObject = stream
- videoRef.current.play()
- }
- }
- } catch (err) {
- console.warn('Camera stream error / fallback active:', err)
- }
- }
-
  const stopCamera = () => {
- if (videoRef.current && videoRef.current.srcObject) {
- const stream = videoRef.current.srcObject
- if (stream.getTracks) {
- stream.getTracks().forEach((track) => track.stop())
+ if (scanTimerRef.current) {
+ window.clearInterval(scanTimerRef.current)
+ scanTimerRef.current = null
  }
+ const activeStream = streamRef.current || videoRef.current?.srcObject
+ if (activeStream && activeStream.getTracks) {
+ activeStream.getTracks().forEach((track) => track.stop())
+ }
+ streamRef.current = null
+ if (videoRef.current) {
  videoRef.current.srcObject = null
  }
  setIsCameraActive(false)
+ }
+
+ const startCamera = async () => {
+ setCameraErrorInfo(null)
+ stopCamera()
+ try {
+ const stream = await requestCameraStream({ preferredFacingMode: 'environment' })
+ streamRef.current = stream
+ setIsCameraActive(true)
+ } catch (err) {
+ stopCamera()
+ setCameraErrorInfo(parseCameraError(err))
+ }
  }
 
  const markAllStudentsStatus = (status) => {
@@ -334,19 +344,121 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  // Modal Form Controlled Inputs
  const [sholatForm, setSholatForm] = useState({ prayer_name: 'subuh', attendance_status: 'hadir_berjamaah', notes: '' })
+
+ const submitQrToken = async (rawToken) => {
+ const token = String(rawToken || '').trim()
+ if (!token) return
+ const now = Date.now()
+ if (lastScannedRef.current.token === token && now - lastScannedRef.current.time < 2500) {
+ return
+ }
+ lastScannedRef.current = { token, time: now }
+
+ const targetStudent =
+ dbStudents.find(
+ (s) =>
+ String(s.nis || '') === token ||
+ s.nis?.includes(token) ||
+ s.qr_token === token ||
+ s.full_name?.toLowerCase().includes(token.toLowerCase())
+ ) || dbStudents[0]
+
+ if (targetStudent) {
+ await api.post('/musyrif/worship-attendance', {
+ student_id: targetStudent.id,
+ prayer_name: sholatForm.prayer_name,
+ attendance_status: 'hadir_berjamaah',
+ notes: 'Scan QR Code Kartu Santri',
+ }).catch(() => null)
+ setScanHistory((prev) => [
+ {
+ name: targetStudent.full_name || targetStudent.nama_lengkap,
+ time: new Date().toLocaleTimeString('id-ID'),
+ status: 'Hadir Berjamaah',
+ },
+ ...prev,
+ ])
+ setScanStatusMsg(`✅ Scan Berhasil: ${targetStudent.full_name || targetStudent.nama_lengkap}`)
+ setQrInput('')
+ }
+ }
+
+ // Attach MediaStream to <video> after mount & start BarcodeDetector loop
+ useEffect(() => {
+ if (!isCameraActive || !videoRef.current || !streamRef.current) return
+
+ const videoEl = videoRef.current
+ videoEl.srcObject = streamRef.current
+ videoEl.play().catch((err) => {
+ console.warn('Video play error:', err)
+ })
+
+ if (!isBarcodeDetectorSupported()) {
+ setCameraErrorInfo({
+ title: 'Kamera Aktif (Pemindai QR Otomatis Belum Didukung Browser)',
+ message: 'Stream kamera berhasil dibuka, namun browser ini belum mendukung BarcodeDetector API untuk membaca QR secara otomatis.',
+ actionType: 'notice',
+ instructions: [
+ 'Gunakan Google Chrome atau Microsoft Edge terbaru agar QR terbaca otomatis.',
+ 'Atau ketik / tempel token QR secara manual pada kolom di bawah.',
+ ],
+ })
+ return
+ }
+
+ let detector
+ try {
+ detector = new window.BarcodeDetector({ formats: ['qr_code'] })
+ } catch {
+ return
+ }
+
+ scanTimerRef.current = window.setInterval(async () => {
+ if (!videoRef.current || videoRef.current.readyState < 2) return
+ try {
+ const codes = await detector.detect(videoRef.current)
+ const value = codes?.[0]?.rawValue
+ if (value) {
+ await submitQrToken(value)
+ }
+ } catch {
+ // Frame tanpa QR valid diabaikan sampai pemindaian berikutnya
+ }
+ }, 500)
+
+ return () => {
+ if (scanTimerRef.current) {
+ window.clearInterval(scanTimerRef.current)
+ scanTimerRef.current = null
+ }
+ }
+ }, [isCameraActive, sholatForm.prayer_name, dbStudents])
+
+ // Stop camera automatically when switching away from QR tab or on unmount
+ useEffect(() => {
+ if (sholatTab !== 'qr' && isCameraActive) {
+ stopCamera()
+ }
+ }, [sholatTab, isCameraActive])
+
+ useEffect(() => {
+ return () => {
+ stopCamera()
+ }
+ }, [])
  const [setoranForm, setSetoranForm] = useState({ type: 'Ziyadah', juz: 1, surah_number: 1, ayat_start: 1, ayat_end: 7, baris: 5, kelancaran: 'Lancar', tajwid: 'A', makhraj: 'A', notes: '' })
  const [tasmiForm, setTasmiForm] = useState({ type: 'tasmi_1_juz', juz: 1, tajwid: 'A', makhraj: 'A', score: 90, notes: '' })
  const [poinForm, setPoinForm] = useState({
  type: 'violation',
  category_id: '',
- points: -10,
+ points: '',
  status: 'tercatat',
  notes: '',
  })
  const [disciplineCategories, setDisciplineCategories] = useState([])
  const [loadingDisciplineCategories, setLoadingDisciplineCategories] = useState(false)
  const [klinikForm, setKlinikForm] = useState({ symptoms: '', medicine: '', status: 'rawat_jalan' })
- const [titipanForm, setTitipanForm] = useState({ item_type: 'smartphone', item_name: '', serial_number: '' })
+ const [titipanForm, setTitipanForm] = useState({ item_type: 'smartphone', item_name: '', serial_number: '', notes: '' })
 
  // State Perizinan Santri & Absensi Kembali (Boarding Pass)
  const [dormitoryPermits, setDormitoryPermits] = useState([])
@@ -363,14 +475,25 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  })
  const [newPermitForm, setNewPermitForm] = useState({
  student_id: '',
+ student_ids: [],
  permit_type: 'pesiar_mingguan',
  destination: '',
- scheduled_departure_at: '',
- scheduled_return_at: '',
+ departure_date: new Date().toISOString().slice(0, 10),
+ departure_time: '08:00',
+ return_date: new Date().toISOString().slice(0, 10),
+ return_time: '16:00',
+ pic_employee_id: '',
+ pic_name: '',
  pickup_person_name: '',
  pickup_person_phone: '',
  pickup_person_relation: 'Orang Tua Kandung',
  purpose_notes: '',
+ })
+ const [picOptionsState, setPicOptionsState] = useState({
+ mode: 'self_locked',
+ can_select: false,
+ default_employee: null,
+ options: [],
  })
 
  const [availableUnits, setAvailableUnits] = useState([])
@@ -403,15 +526,32 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  const fetchDormitoryPermits = async () => {
  setLoadingPermits(true)
  try {
- const res = await api.get('/musyrif/permits', {
+ const [res, picRes] = await Promise.all([
+ api.get('/musyrif/permits', {
  params: {
  status: permitFilterStatus === 'all' ? undefined : permitFilterStatus,
  search: permitSearch || undefined,
  },
- })
+ }),
+ api.get('/musyrif/permits/pic-options').catch(() => null),
+ ])
  if (res?.data) {
  setDormitoryPermits(res.data.data || [])
  setDormitoryPermitsStatistik(res.data.statistik || null)
+ }
+ if (picRes?.data) {
+ const pData = picRes.data
+ setPicOptionsState({
+ mode: pData.mode || 'self_locked',
+ can_select: Boolean(pData.can_select),
+ default_employee: pData.default_employee || null,
+ options: Array.isArray(pData.data) ? pData.data : [],
+ })
+ setNewPermitForm((prev) => ({
+ ...prev,
+ pic_employee_id: prev.pic_employee_id || pData.default_employee?.id || '',
+ pic_name: prev.pic_name || pData.default_employee?.full_name || '',
+ }))
  }
  } catch (err) {
  console.error('Failed to fetch dormitory permits:', err)
@@ -455,21 +595,50 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  const handleCreatePermit = async (e) => {
  e.preventDefault()
- if (!newPermitForm.student_id) {
- Swal.fire({ icon: 'warning', title: 'Pilih Santri', text: 'Silakan tentukan santri binaan yang mengajukan izin.' })
+ const selectedIds = Array.from(
+ new Set([
+ ...(Array.isArray(newPermitForm.student_ids) ? newPermitForm.student_ids : []),
+ ...(newPermitForm.student_id ? [newPermitForm.student_id] : []),
+ ].filter(Boolean))
+ )
+ if (selectedIds.length === 0) {
+ Swal.fire({ icon: 'warning', title: 'Pilih Santri', text: 'Silakan pilih minimal satu santri binaan.' })
  return
  }
+ const depDate = newPermitForm.departure_date || new Date().toISOString().slice(0, 10)
+ const depTime = newPermitForm.departure_time || '08:00'
+ const retDate = newPermitForm.return_date || depDate
+ const retTime = newPermitForm.return_time || '16:00'
+ const scheduledDepIso = new Date(`${depDate}T${depTime}:00`).toISOString()
+ const scheduledRetIso = new Date(`${retDate}T${retTime}:00`).toISOString()
+
+ if (new Date(scheduledRetIso) <= new Date(scheduledDepIso)) {
+ Swal.fire({ icon: 'warning', title: 'Waktu Tidak Valid', text: 'Tanggal & jam pulang harus lebih akhir dari tanggal & jam pergi.' })
+ return
+ }
+
+ const isKegiatanLuar = newPermitForm.permit_type === 'kegiatan_luar'
+ const selectedPic = picOptionsState.options.find((o) => String(o.id) === String(newPermitForm.pic_employee_id))
+ const resolvedPicName = picOptionsState.can_select
+ ? (selectedPic?.full_name || newPermitForm.pic_name || picOptionsState.default_employee?.full_name || '')
+ : (picOptionsState.default_employee?.full_name || newPermitForm.pic_name || '')
+
  try {
  const res = await api.post('/musyrif/permits', {
- student_id: newPermitForm.student_id,
+ student_id: selectedIds[0],
+ student_ids: selectedIds,
  permit_type: newPermitForm.permit_type,
  destination: newPermitForm.destination,
- scheduled_departure_at: newPermitForm.scheduled_departure_at ? new Date(newPermitForm.scheduled_departure_at).toISOString() : new Date().toISOString(),
- scheduled_return_at: newPermitForm.scheduled_return_at ? new Date(newPermitForm.scheduled_return_at).toISOString() : null,
- pickup_person_name: newPermitForm.pickup_person_name,
- pickup_person_phone: newPermitForm.pickup_person_phone,
- pickup_person_relation: newPermitForm.pickup_person_relation,
- purpose_notes: newPermitForm.purpose_notes,
+ scheduled_departure_at: scheduledDepIso,
+ scheduled_return_at: scheduledRetIso,
+ pic_employee_id: picOptionsState.can_select
+ ? (newPermitForm.pic_employee_id || undefined)
+ : (picOptionsState.default_employee?.id || undefined),
+ pic_name: resolvedPicName || undefined,
+ guardian_name: newPermitForm.pickup_person_name || (isKegiatanLuar ? resolvedPicName : ''),
+ guardian_phone: newPermitForm.pickup_person_phone || (isKegiatanLuar ? '-' : ''),
+ guardian_relation: newPermitForm.pickup_person_relation || (isKegiatanLuar ? 'Penanggung Jawab' : 'Orang Tua'),
+ notes: newPermitForm.purpose_notes,
  })
  Swal.fire({
  icon: 'success',
@@ -941,6 +1110,16 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  })
  }, [tables?.mutabaah_logs, mutabaahPeriodFilter])
 
+ const filteredDisciplineCategories = useMemo(() => {
+ return disciplineCategories.filter((c) => {
+ const catType = String(c.type || '').toLowerCase()
+ if (poinForm.type === 'achievement') {
+ return catType === 'achievement' || catType === 'prestasi' || catType === 'reward'
+ }
+ return !catType || catType === 'violation' || catType === 'pelanggaran'
+ })
+ }, [disciplineCategories, poinForm.type])
+
  if (loading && !data) return <SkeletonDashboard />
  if (error && !data) return <ErrorState message={error} onRetry={fetchDashboard} />
 
@@ -955,10 +1134,10 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  filename: `Log_Ujian_Tasmi_Santri_${new Date().toISOString().slice(0, 10)}`,
  tabKey: 'tasmi',
  columns: [
- { key: 'santri', label: 'Nama Santri' },
- { key: 'jenis', label: 'Kategori Ujian' },
- { key: 'nilai', label: 'Nilai / Tajwid' },
- { key: 'penguji', label: 'Musyrif Penguji' },
+ { key: 'santri', label: 'Nama Santri', sortable: true },
+ { key: 'jenis', label: 'Kategori Ujian', sortable: true },
+ { key: 'nilai', label: 'Nilai / Tajwid', sortable: true },
+ { key: 'penguji', label: 'Musyrif Penguji', sortable: true },
  ],
  data: customTables.tasmi || tables.tasmi_logs || [],
  }
@@ -969,10 +1148,10 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  filename: `Buku_Kedisiplinan_Santri_${new Date().toISOString().slice(0, 10)}`,
  tabKey: 'poin',
  columns: [
- { key: 'santri', label: 'Santri' },
- { key: 'kategori', label: 'Kategori' },
- { key: 'poin', label: 'Poin' },
- { key: 'tindakan', label: 'Tindakan Musyrif' },
+ { key: 'santri', label: 'Santri', sortable: true },
+ { key: 'kategori', label: 'Kategori', sortable: true },
+ { key: 'poin', label: 'Poin', sortable: true },
+ { key: 'tindakan', label: 'Tindakan Musyrif', sortable: true },
  ],
  data: customTables.poin || tables.poin_logs || [],
  }
@@ -983,10 +1162,10 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  filename: `Catatan_Klinik_Asrama_${new Date().toISOString().slice(0, 10)}`,
  tabKey: 'klinik',
  columns: [
- { key: 'santri', label: 'Santri' },
- { key: 'keluhan', label: 'Keluhan / Gejala' },
- { key: 'obat', label: 'Obat Diberikan' },
- { key: 'status', label: 'Rekomendasi' },
+ { key: 'santri', label: 'Santri', sortable: true },
+ { key: 'keluhan', label: 'Keluhan / Gejala', sortable: true },
+ { key: 'obat', label: 'Obat Diberikan', sortable: true },
+ { key: 'status', label: 'Rekomendasi', sortable: true },
  ],
  data: customTables.klinik || tables.klinik_logs || [],
  }
@@ -997,10 +1176,10 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  filename: `Log_Penitipan_Barang_${new Date().toISOString().slice(0, 10)}`,
  tabKey: 'titipan',
  columns: [
- { key: 'santri', label: 'Santri' },
- { key: 'item', label: 'Barang' },
- { key: 'serial', label: 'Serial Number' },
- { key: 'status', label: 'Status Penyerahan' },
+ { key: 'santri', label: 'Santri', sortable: true },
+ { key: 'item', label: 'Barang', sortable: true },
+ { key: 'serial', label: 'Serial Number', sortable: true },
+ { key: 'status', label: 'Status Penyerahan', sortable: true },
  ],
  data: customTables.titipan || tables.titipan_logs || [
  { santri: 'Muhammad Al-Fatih', item: 'Smartphone Android', serial: 'SN-901823', status: 'Tersimpan di Brankas' },
@@ -1014,14 +1193,14 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  filename: `Log_Perizinan_Santri_${new Date().toISOString().slice(0, 10)}`,
  tabKey: 'perizinan',
  columns: [
- { key: 'permit_number', label: 'No. Izin' },
- { key: 'santri', label: 'Nama Santri' },
- { key: 'kategori', label: 'Kategori' },
- { key: 'tujuan', label: 'Tujuan' },
- { key: 'jadwal_kembali', label: 'Jadwal Kembali' },
- { key: 'kembali_riil', label: 'Waktu Kembali' },
- { key: 'terlambat', label: 'Keterlambatan' },
- { key: 'status', label: 'Status' },
+ { key: 'permit_number', label: 'No. Izin', sortable: true },
+ { key: 'santri', label: 'Nama Santri', sortable: true },
+ { key: 'kategori', label: 'Kategori', sortable: true },
+ { key: 'tujuan', label: 'Tujuan', sortable: true },
+ { key: 'jadwal_kembali', label: 'Jadwal Kembali', sortable: true },
+ { key: 'kembali_riil', label: 'Waktu Kembali', sortable: true },
+ { key: 'terlambat', label: 'Keterlambatan', sortable: true },
+ { key: 'status', label: 'Status', sortable: true },
  ],
  data: (customTables.perizinan || dormitoryPermits || []).map((p) => ({
  permit_number: p.permit_number || '-',
@@ -1151,10 +1330,41 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  reader.readAsText(file)
  }
 
- const handleSimpanFiturAksi = async (label, modalType) => {
- if (savingQuickAction) return
+ const handleSimpanFiturAksi = (label, modalType) => {
+ if (savingQuickAction || savingQuickActionRef.current) return
+ const studentId = selectedStudentId || dbStudents[0]?.id
+ const studentObj = dbStudents.find((s) => String(s.id) === String(studentId))
+ const studentName = studentObj?.full_name || studentObj?.nama_lengkap || 'Santri Terpilih'
+
+ let summary = `Simpan catatan ${label} untuk ${studentName}.`
+ if (modalType === 'poin') {
+ const selectedCat = disciplineCategories.find((c) => String(c.id) === String(poinForm.category_id))
+ const rawPointVal = poinForm.points !== '' && poinForm.points !== null && poinForm.points !== undefined
+ ? Number(poinForm.points)
+ : Number(selectedCat?.point_weight || 0)
+
+ if (!rawPointVal || Number.isNaN(rawPointVal)) {
+ Swal.fire('Bobot Poin Kosong', 'Pilih kategori dari daftar master atau isi bobot poin terlebih dahulu.', 'warning')
+ return
+ }
+ const signed = poinForm.type === 'violation' ? `-${Math.abs(rawPointVal)}` : `+${Math.abs(rawPointVal)}`
+ summary = `${poinForm.type === 'violation' ? 'Pelanggaran' : 'Prestasi'} (${signed} Poin) untuk ${studentName}`
+ } else if (modalType === 'setoran') {
+ summary = `Setoran ${setoranForm.type} Juz ${setoranForm.juz} (Ayat ${setoranForm.ayat_start}–${setoranForm.ayat_end}) untuk ${studentName}`
+ } else if (modalType === 'tasmi') {
+ summary = `Ujian ${tasmiForm.type?.replace(/_/g, ' ')} (Nilai: ${tasmiForm.score}) untuk ${studentName}`
+ } else if (modalType === 'sholat') {
+ summary = `Presensi Sholat ${sholatForm.prayer_name} (${sholatForm.attendance_status?.replace(/_/g, ' ')}) untuk ${studentName}`
+ }
+
+ setPendingSaveConfirm({ label, modalType, studentName, summary })
+ }
+
+ const executeSimpanFiturAksi = async (label, modalType) => {
+ if (savingQuickAction || savingQuickActionRef.current) return
  const studentId = selectedStudentId || dbStudents[0]?.id
 
+ savingQuickActionRef.current = true
  setSavingQuickAction(true)
  try {
  if (modalType === 'sholat') {
@@ -1200,10 +1410,22 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  notes: tasmiForm.notes,
  })
  } else if (modalType === 'poin') {
+ const selectedCat = disciplineCategories.find((c) => String(c.id) === String(poinForm.category_id))
+ const rawPointVal = poinForm.points !== '' && poinForm.points !== null && poinForm.points !== undefined
+ ? Number(poinForm.points)
+ : Number(selectedCat?.point_weight || 0)
+
+ if (!rawPointVal || Number.isNaN(rawPointVal)) {
+ Swal.fire('Bobot Poin Kosong', 'Pilih kategori dari daftar master atau isi bobot poin terlebih dahulu.', 'warning')
+ savingQuickActionRef.current = false
+ setSavingQuickAction(false)
+ return
+ }
+
  const finalPoints =
  poinForm.type === 'violation'
- ? -Math.abs(Number(poinForm.points) || 10)
- : Math.abs(Number(poinForm.points) || 10)
+ ? -Math.abs(rawPointVal)
+ : Math.abs(rawPointVal)
 
  await api.post('/musyrif/point-transactions', {
  student_id: studentId,
@@ -1224,8 +1446,9 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  await api.post('/musyrif/deposits', {
  student_id: studentId,
  item_type: titipanForm.item_type,
- item_name: titipanForm.item_name || '-',
+ item_name: titipanForm.item_name?.trim() || titipanForm.item_type,
  serial_number: titipanForm.serial_number,
+ notes: titipanForm.notes || undefined,
  deposited_at: new Date().toISOString(),
  })
  }
@@ -1247,6 +1470,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  text: err?.response?.data?.message || `Gagal menyimpan data ${label} santri. Silakan coba lagi.`,
  })
  } finally {
+ savingQuickActionRef.current = false
  setSavingQuickAction(false)
  }
  }
@@ -1318,27 +1542,27 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  const santriColumns = [
  {
  key: 'name',
- label: 'Nama Santri Binaan',
+ label: 'Nama Santri Binaan', sortable: true,
  render: (row) => <span className="font-extrabold text-slate-900 dark:text-white text-xs">{row.name || row.santri || row.full_name}</span>,
  },
  {
  key: 'room',
- label: 'Kamar Asrama',
+ label: 'Kamar Asrama', sortable: true,
  render: (row) => <AppBadge variant="info">{row.room || row.kamar || '-'}</AppBadge>,
  },
  {
  key: 'worship',
- label: 'Kedisiplinan Shalat',
+ label: 'Kedisiplinan Shalat', sortable: true,
  render: (row) => <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs">{row.worship || '-'}</span>,
  },
  {
  key: 'tahfizh',
- label: 'Capaian Hafalan',
+ label: 'Capaian Hafalan', sortable: true,
  render: (row) => <span className="font-bold text-[#0E5C44] dark:text-[#3FBF75] text-xs">{row.tahfizh || row.capaian || '-'}</span>,
  },
  {
  key: 'status',
- label: 'Status',
+ label: 'Status', sortable: true,
  render: (row) => (
  <AppBadge variant={row.status === 'Baik' || row.status === 'Hadir' ? 'success' : 'warning'} dot>
  {row.status || '-'}
@@ -1350,7 +1574,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  const mutabaahColumns = [
  {
  key: 'santri',
- label: 'Santri & Asrama',
+ label: 'Santri & Asrama', sortable: true,
  render: (row) => (
  <div className="flex items-center gap-2.5">
  <div className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 font-extrabold text-xs flex items-center justify-center shrink-0 shadow-2xs">
@@ -1371,8 +1595,41 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  },
  {
  key: 'kegiatan',
- label: 'Kegiatan / Shalat',
+ label: 'Kegiatan / Shalat', sortable: true,
  render: (row) => {
+ if (Array.isArray(row.agenda_items) && row.agenda_items.length > 0) {
+ return (
+ <div className="space-y-1.5 max-w-md">
+ <div className="flex flex-wrap gap-1.5">
+ {row.agenda_items.map((item, idx) => (
+ <span
+ key={item.id || idx}
+ className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-bold border ${
+ item.is_sunnah
+ ? 'bg-purple-50 text-purple-800 border-purple-200/80 dark:bg-purple-950/60 dark:text-purple-200 dark:border-purple-800/60'
+ : 'bg-emerald-50 text-emerald-800 border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/60'
+ }`}
+ title={`${item.kegiatan} • ${item.status}${item.jam && item.jam !== '-' ? ` (${item.jam})` : ''}`}
+ >
+ <span
+ className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+ item.is_hadir ? 'bg-emerald-500' : 'bg-rose-500'
+ }`}
+ />
+ <span>{item.kegiatan}</span>
+ {item.jam && item.jam !== '-' && (
+ <span className="text-[10px] opacity-70 font-semibold">{item.jam}</span>
+ )}
+ </span>
+ ))}
+ </div>
+ <span className="inline-block text-[10px] text-slate-500 dark:text-slate-400 font-semibold">
+ {row.agenda_items.length} agenda tercatat • {row.kategori || 'Sholat Wajib'}
+ </span>
+ </div>
+ )
+ }
+
  const isSunnah = (row.kategori && row.kategori.toLowerCase().includes('sunnah')) || false
  return (
  <div className="space-y-0.5">
@@ -1394,7 +1651,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  },
  {
  key: 'waktu',
- label: 'Waktu & Tanggal',
+ label: 'Waktu & Tanggal', sortable: true,
  render: (row) => (
  <div className="text-slate-600 dark:text-slate-300 text-xs font-semibold">
  <div>{row.waktu || row.tanggal || '-'}</div>
@@ -1406,12 +1663,21 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  },
  {
  key: 'status',
- label: 'Status Check-in',
- render: (row) => (
- <AppBadge variant={row.status === 'Hadir' || row.status === 'Lengkap' ? 'success' : 'info'} dot>
+ label: 'Status Check-in', sortable: true,
+ render: (row) => {
+ const statusStr = String(row.status || '')
+ const variant =
+ statusStr.startsWith('Hadir') || statusStr === 'Lengkap'
+ ? 'success'
+ : statusStr.startsWith('Sebagian')
+ ? 'warning'
+ : 'info'
+ return (
+ <AppBadge variant={variant} dot>
  {row.status || '-'}
  </AppBadge>
- ),
+ )
+ },
  },
  {
  key: 'aksi',
@@ -1710,6 +1976,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  icon={Upload1}
  label="Import Data CSV"
  showLabel
+ className="!h-9 !rounded-xl !px-4 !text-xs !font-bold shadow-xs"
  onClick={handleImportClick}
  />
  <SquircleActionButton
@@ -1717,6 +1984,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  icon={Download1}
  label="Export CSV"
  showLabel
+ className="!h-9 !rounded-xl !px-4 !text-xs !font-bold shadow-xs"
  onClick={handleExportCSV}
  />
  <SquircleActionButton
@@ -1724,6 +1992,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  icon={Printer}
  label="Cetak / PDF"
  showLabel
+ className="!h-9 !rounded-xl !px-4 !text-xs !font-bold shadow-xs"
  onClick={() => setIsPrintModalOpen(true)}
  />
  </div>
@@ -1742,7 +2011,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  >
  {/* TAB 1: PRESENSI & MUTABAAH */}
  {activeTab === 'aktivitas' && (
- <section className="space-y-6">
+ <section className="master-data-section space-y-6">
  {/* CARD 1: KEDISIPLINAN SHALAT (HORIZONTAL WIDE CARD) */}
  <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433]">
  <div className="bg-emerald-500/10 border-b border-emerald-200/80 dark:border-emerald-800/60 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
@@ -2008,14 +2277,14 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  : 'Semua Riwayat'
  } | Musyrif: ${context?.musyrif_name || 'Musyrif Asrama'}`,
  columns: [
- { key: 'santri', label: 'Nama Santri' },
- { key: 'nis', label: 'NIS' },
- { key: 'kelas', label: 'Kamar / Asrama' },
- { key: 'kegiatan', label: 'Kegiatan / Sholat' },
- { key: 'kategori', label: 'Kategori' },
- { key: 'waktu', label: 'Waktu Presensi' },
- { key: 'metode', label: 'Metode' },
- { key: 'status', label: 'Status' },
+ { key: 'santri', label: 'Nama Santri', sortable: true },
+ { key: 'nis', label: 'NIS', sortable: true },
+ { key: 'kelas', label: 'Kamar / Asrama', sortable: true },
+ { key: 'kegiatan', label: 'Kegiatan / Sholat', sortable: true },
+ { key: 'kategori', label: 'Kategori', sortable: true },
+ { key: 'waktu', label: 'Waktu Presensi', sortable: true },
+ { key: 'metode', label: 'Metode', sortable: true },
+ { key: 'status', label: 'Status', sortable: true },
  ],
  data: printData,
  })
@@ -2034,14 +2303,14 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  return
  }
  const cols = [
- { key: 'santri', label: 'Nama Santri' },
- { key: 'nis', label: 'NIS' },
- { key: 'kelas', label: 'Kamar / Asrama' },
- { key: 'kegiatan', label: 'Kegiatan / Sholat' },
- { key: 'kategori', label: 'Kategori' },
- { key: 'waktu', label: 'Waktu Presensi' },
- { key: 'metode', label: 'Metode' },
- { key: 'status', label: 'Status' },
+ { key: 'santri', label: 'Nama Santri', sortable: true },
+ { key: 'nis', label: 'NIS', sortable: true },
+ { key: 'kelas', label: 'Kamar / Asrama', sortable: true },
+ { key: 'kegiatan', label: 'Kegiatan / Sholat', sortable: true },
+ { key: 'kategori', label: 'Kategori', sortable: true },
+ { key: 'waktu', label: 'Waktu Presensi', sortable: true },
+ { key: 'metode', label: 'Metode', sortable: true },
+ { key: 'status', label: 'Status', sortable: true },
  ]
  const headers = ['No', ...cols.map((c) => c.label)]
  const rows = [headers.join(',')]
@@ -2074,11 +2343,11 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </span>
  <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-emerald-200/70 dark:border-emerald-800/60 shadow-2xs">
  {[
- { key: 'all', label: 'Semua' },
- { key: 'today', label: 'Hari Ini' },
- { key: 'week', label: 'Mingguan' },
- { key: 'month', label: 'Bulanan' },
- { key: 'semester', label: 'Semester' },
+ { key: 'all', label: 'Semua', sortable: true },
+ { key: 'today', label: 'Hari Ini', sortable: true },
+ { key: 'week', label: 'Mingguan', sortable: true },
+ { key: 'month', label: 'Bulanan', sortable: true },
+ { key: 'semester', label: 'Semester', sortable: true },
  ].map((tab) => {
  const isActive = mutabaahPeriodFilter === tab.key
  return (
@@ -2105,9 +2374,12 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  <AppDataTable
  embedded={true}
+ className="emerald-theme"
  title=""
  data={filteredMutabaahLogs}
  columns={mutabaahColumns}
+ searchable={true}
+ searchPlaceholder="Cari santri, kamar, atau agenda..."
  clientPagination={true}
  clientPageSize={10}
  emptyMessage="Belum ada data mutaba'ah untuk periode ini."
@@ -2118,8 +2390,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  {/* TAB 2: LOG UJIAN TASMI' */}
  {activeTab === 'tasmi' && (
- <section className="space-y-4">
- <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433] space-y-4">
+ <section className="master-data-section space-y-4">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433]">
  <div className="bg-emerald-500/10 border-b border-emerald-200/80 dark:border-emerald-800/60 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
  <div className="flex items-center gap-3">
  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-purple-600 text-white shadow-sm">
@@ -2138,14 +2410,19 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </div>
  <AppDataTable
  embedded={true}
+ className="emerald-theme"
  title=""
  data={tables.tasmi_logs || []}
  columns={[
- { key: 'santri', label: 'Nama Santri' },
- { key: 'jenis', label: 'Kategori Ujian' },
- { key: 'nilai', label: 'Nilai / Tajwid' },
- { key: 'penguji', label: 'Musyrif Penguji' },
+ { key: 'santri', label: 'Nama Santri', sortable: true },
+ { key: 'jenis', label: 'Kategori Ujian', sortable: true },
+ { key: 'nilai', label: 'Nilai / Tajwid', sortable: true },
+ { key: 'penguji', label: 'Musyrif Penguji', sortable: true },
  ]}
+ searchable={true}
+ searchPlaceholder="Cari santri atau kategori tasmi'..."
+ clientPagination={true}
+ clientPageSize={10}
  emptyMessage="Belum ada catatan ujian tasmi' bulan ini."
  />
  </div>
@@ -2154,8 +2431,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  {/* TAB 3: KEDISIPLINAN & POIN */}
  {activeTab === 'poin' && (
- <section className="space-y-4">
- <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433] space-y-4">
+ <section className="master-data-section space-y-4">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433]">
  <div className="bg-emerald-500/10 border-b border-emerald-200/80 dark:border-emerald-800/60 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
  <div className="flex items-center gap-3">
  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white shadow-sm">
@@ -2174,14 +2451,19 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </div>
  <AppDataTable
  embedded={true}
+ className="emerald-theme"
  title=""
  data={tables.poin_logs || []}
  columns={[
- { key: 'santri', label: 'Santri' },
- { key: 'kategori', label: 'Kategori' },
- { key: 'poin', label: 'Poin' },
- { key: 'tindakan', label: 'Tindakan Musyrif' },
+ { key: 'santri', label: 'Santri', sortable: true },
+ { key: 'kategori', label: 'Kategori', sortable: true },
+ { key: 'poin', label: 'Poin', sortable: true },
+ { key: 'tindakan', label: 'Tindakan Musyrif', sortable: true },
  ]}
+ searchable={true}
+ searchPlaceholder="Cari santri atau kategori poin..."
+ clientPagination={true}
+ clientPageSize={10}
  emptyMessage="Belum ada catatan poin kedisiplinan."
  />
  </div>
@@ -2190,8 +2472,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  {/* TAB 4: KLINIK KESEHATAN */}
  {activeTab === 'klinik' && (
- <section className="space-y-4">
- <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433] space-y-4">
+ <section className="master-data-section space-y-4">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433]">
  <div className="bg-emerald-500/10 border-b border-emerald-200/80 dark:border-emerald-800/60 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
  <div className="flex items-center gap-3">
  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-rose-600 text-white shadow-sm">
@@ -2210,14 +2492,19 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </div>
  <AppDataTable
  embedded={true}
+ className="emerald-theme"
  title=""
  data={tables.klinik_logs || []}
  columns={[
- { key: 'santri', label: 'Santri' },
- { key: 'keluhan', label: 'Keluhan / Gejala' },
- { key: 'obat', label: 'Obat Diberikan' },
- { key: 'status', label: 'Rekomendasi' },
+ { key: 'santri', label: 'Santri', sortable: true },
+ { key: 'keluhan', label: 'Keluhan / Gejala', sortable: true },
+ { key: 'obat', label: 'Obat Diberikan', sortable: true },
+ { key: 'status', label: 'Rekomendasi', sortable: true },
  ]}
+ searchable={true}
+ searchPlaceholder="Cari santri, keluhan, atau obat..."
+ clientPagination={true}
+ clientPageSize={10}
  emptyMessage="Tidak ada santri yang tercatat sakit hari ini."
  />
  </div>
@@ -2226,8 +2513,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  {/* TAB 5: PENITIPAN HP/LAPTOP */}
  {activeTab === 'titipan' && (
- <section className="space-y-4">
- <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433] space-y-4">
+ <section className="master-data-section space-y-4">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433]">
  <div className="bg-emerald-500/10 border-b border-emerald-200/80 dark:border-emerald-800/60 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
  <div className="flex items-center gap-3">
  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sky-600 text-white shadow-sm">
@@ -2242,17 +2529,35 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </div>
  <SquircleActionButton variant="view" icon={Plus} label="Catat Barang Titipan" showLabel onClick={() => setQuickActionModal('titipan')} />
  </div>
- <div className="p-4 sm:p-6 pt-0">
- <div className="rounded-xl border-2 border-[#b6f6d9] bg-emerald-50/40 dark:bg-slate-900/60 p-4 dark:border-emerald-800/60 text-xs text-emerald-950 dark:text-emerald-200">
- 📱 <strong>Logistik Asrama:</strong> Melacak status barang (`deposited` / `retrieved`) lengkap dengan serial number dan waktu penyerahan.
+ <div className="p-4 sm:p-5 pb-0">
+ <div className="rounded-xl border-2 border-[#b6f6d9] bg-emerald-50/40 dark:bg-slate-900/60 p-3.5 dark:border-emerald-800/60 text-xs text-emerald-950 dark:text-emerald-200">
+ 📱 <strong>Logistik Asrama:</strong> Melacak status barang (<code>Dititipkan</code> / <code>Sudah Diambil</code>) lengkap dengan nama barang, kategori, dan serial number.
  </div>
  </div>
+ <AppDataTable
+ embedded={true}
+ className="emerald-theme"
+ title=""
+ data={tables.titipan_logs || []}
+ columns={[
+ { key: 'santri', label: 'Santri', sortable: true },
+ { key: 'jenis', label: 'Jenis', sortable: true },
+ { key: 'item', label: 'Nama / Detail Barang', sortable: true },
+ { key: 'serial', label: 'Merk / SN', sortable: true },
+ { key: 'status', label: 'Status', sortable: true },
+ ]}
+ searchable={true}
+ searchPlaceholder="Cari santri, nama barang, atau SN..."
+ clientPagination={true}
+ clientPageSize={10}
+ emptyMessage="Belum ada barang titipan yang tercatat."
+ />
  </div>
  </section>
  )}
  {/* TAB 6: PERIZINAN & ABSENSI KEMBALI (BOARDING PASS) */}
  {activeTab === 'perizinan' && (
- <section className="space-y-5">
+ <section className="master-data-section space-y-5">
  {/* Master Stats Grid - 6 Key Boarding KPIs */}
  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
  <KpiStatCard
@@ -2345,6 +2650,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  icon={RefreshCw}
  label="Refresh Data"
  loading={loadingPermits}
+ className="!size-9 !rounded-xl shadow-xs"
  onClick={() => fetchDormitoryPermits()}
  />
  <SquircleActionButton
@@ -2352,6 +2658,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  icon={ShieldAlert}
  label="Fast-Track Darurat"
  showLabel
+ className="!h-9 !rounded-xl !px-4 !text-xs !font-bold shadow-xs"
  onClick={() => setQuickActionModal('perizinan_darurat')}
  />
  <SquircleActionButton
@@ -2359,6 +2666,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  icon={Calendar}
  label="Kepulangan Massal"
  showLabel
+ className="!h-9 !rounded-xl !px-4 !text-xs !font-bold shadow-xs"
  onClick={() => setQuickActionModal('kepulangan_massal')}
  />
  <SquircleActionButton
@@ -2366,14 +2674,15 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  icon={Plus}
  label="Terbitkan Izin"
  showLabel
+ className="!h-9 !rounded-xl !px-4 !text-xs !font-bold shadow-xs"
  onClick={() => setQuickActionModal('perizinan_baru')}
  />
  </div>
  </div>
 
  {/* Filter & Search Bar */}
- <div className="px-5 sm:px-6 py-3.5 bg-white dark:bg-[#1B2433] border-b border-emerald-200/80 dark:border-emerald-800/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
- <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
+ <div className="px-5 sm:px-6 py-3.5 bg-white dark:bg-[#1B2433] border-b border-emerald-200/80 dark:border-emerald-800/60 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 text-xs">
+ <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto">
  {[
  { id: 'all', label: 'Semua Status' },
  { id: 'active', label: 'Sedang di Luar' },
@@ -2386,10 +2695,10 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  key={btn.id}
  type="button"
  onClick={() => setPermitFilterStatus(btn.id)}
- className={`px-3 py-1.5 rounded-xl font-black transition whitespace-nowrap cursor-pointer text-xs ${
+ className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all whitespace-nowrap cursor-pointer ${
  permitFilterStatus === btn.id
- ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'
- : 'bg-emerald-50/70 text-slate-600 hover:bg-emerald-100/80 hover:text-emerald-900 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80'
+ ? 'bg-emerald-600 text-white shadow-xs active:scale-95'
+ : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
  }`}
  >
  {btn.label}
@@ -2397,7 +2706,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  ))}
  </div>
 
- <div className="relative w-full sm:w-72">
+ <div className="relative w-full lg:w-72">
  <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
  <input
  type="text"
@@ -2410,194 +2719,204 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </div>
  </div>
 
- {/* Table Container */}
- <div className="overflow-x-auto">
- <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
-                    <tr className="text-emerald-950 dark:text-emerald-200 font-bold uppercase tracking-wider text-[11px]">
-                      <th className="p-3">Santri &amp; Perizinan</th>
-                      <th className="p-3">Jadwal Keberangkatan</th>
-                      <th className="p-3">Realisasi &amp; Penjemput</th>
-                      <th className="p-3">Status Kehadiran</th>
-                      <th className="p-3 text-right select-none w-28">Aksi</th>
-                    </tr>
-                  </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 font-medium bg-white dark:bg-[#1B2433]">
- {loadingPermits ? (
- <tr>
- <td colSpan={5} className="p-8 text-center text-slate-500">
- <RefreshCw className="w-5 h-5 animate-spin mx-auto mb-2 text-indigo-600" />
- Memuat data perizinan santri dari PostgreSQL...
- </td>
- </tr>
- ) : dormitoryPermits.length === 0 ? (
- <tr>
- <td colSpan={5} className="p-8 text-center text-slate-500">
- Belum ada data perizinan santri yang sesuai kriteria.
- </td>
- </tr>
- ) : (
- dormitoryPermits.map((p) => {
- const isCurrentlyOut = p.status === 'active' || p.status === 'approved'
- const isLate = p.status === 'late' || p.late_minutes > 0
- const isReturned = p.status === 'returned'
-
- return (
- <tr key={p.id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition">
-                        <td className="p-3">
-                          <div className="font-bold text-slate-900 dark:text-white">
-                            {p.student?.full_name || p.student?.name || 'Santri Asrama'}
-                          </div>
-                          <div className="text-[10px] text-slate-500 font-mono mt-0.5">
-                            NIS: {p.student?.nis || '-'} • Kamar: {p.student?.kamar || p.dormitory_room || 'Asrama'}
-                          </div>
-                          <div className="text-[10px] text-slate-500 capitalize mt-1 flex items-center gap-1.5 flex-wrap">
-                            <span className="font-mono font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-[10px]">
-                              {p.permit_number}
-                            </span>
-                            <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
-                              p.permit_type === 'sakit_berobat' || p.presence_status === 'berobat'
-                                ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                                : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'
-                            }`}>
-                              {p.permit_type?.replace(/_/g, ' ')}
-                            </span>
-                            {p.is_emergency && (
-                              <span className="px-1.5 py-0.5 rounded text-[9px] font-black bg-rose-600 text-white animate-pulse">
-                                🚨 DARURAT
-                              </span>
-                            )}
-                          </div>
-                          {p.medical_complaint && (
-                            <div className="text-[10px] text-rose-600 dark:text-rose-400 font-semibold truncate max-w-[200px] mt-0.5">
-                              🩺 {p.medical_complaint}
-                            </div>
-                          )}
-                        </td>
-
-                        <td className="p-3">
-                          <div className="text-slate-800 dark:text-slate-200">
-                            Berangkat: {p.scheduled_departure_at ? new Date(p.scheduled_departure_at).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : '-'}
-                          </div>
-                          <div className={`font-bold mt-0.5 ${p.deadline_status === 'overdue' ? 'text-rose-600 dark:text-rose-400' : 'text-indigo-600 dark:text-indigo-400'}`}>
-                            Batas: {p.scheduled_return_at ? new Date(p.scheduled_return_at).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : '-'}
-                            {p.extension_count > 0 && <span className="ml-1 text-[9px] text-indigo-500 font-normal">({p.extension_count}x perpanjangan)</span>}
-                          </div>
-                          <div className="text-[10px] text-slate-500 truncate max-w-xs mt-0.5">
-                            Tujuan: {p.medical_destination || p.destination || '-'}
-                          </div>
-                        </td>
-
-                        <td className="p-3">
-                          {p.actual_return_at ? (
-                            <div>
-                              <div className="font-bold text-slate-800 dark:text-slate-200">
-                                {new Date(p.actual_return_at).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })}
-                              </div>
-                              {isLate ? (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-2 py-0.5 rounded-full border border-rose-200 dark:border-rose-900 mt-0.5">
-                                  <ShieldAlert className="w-3 h-3" /> Terlambat +{p.late_minutes} Menit
-                                </span>
-                              ) : (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-900 mt-0.5">
-                                  <CheckCircle2 className="w-3 h-3" /> Tepat Waktu
-                                </span>
-                              )}
-                            </div>
-                          ) : (
-                            <div>
-                              <span className={`font-bold flex items-center gap-1 ${p.deadline_status === 'overdue' ? 'text-rose-600' : 'text-amber-600 dark:text-amber-400'}`}>
-                                <Clock className="w-3.5 h-3.5" /> {p.presence_status === 'berobat' ? 'Sedang Berobat' : 'Sedang di Luar'}
-                              </span>
-                              {p.deadline_status === 'overdue' && (
-                                <span className="inline-block mt-0.5 px-2 py-0.5 text-[9px] font-black rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">
-                                  ⚠️ Melewati Batas Jam!
-                                </span>
-                              )}
-                            </div>
-                          )}
-                          <div className="mt-1 text-[10px] text-slate-500">
-                            Wali: <span className="font-semibold text-slate-700 dark:text-slate-300">{p.pickup_person_name || 'Mandiri / Wali'}</span> {p.pickup_person_phone ? `(${p.pickup_person_phone})` : ''}
-                          </div>
-                        </td>
-
-                        <td className="p-3">
-                          <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold ${
-                            p.presence_status === 'berobat'
-                              ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                              : p.presence_status === 'di_luar'
-                              ? 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300'
-                              : p.presence_status === 'pulang'
-                              ? 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300'
-                              : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                          }`}>
-                            ● {p.presence_status === 'berobat' ? 'Sedang Berobat' : p.presence_status === 'di_luar' ? 'Sedang di Luar' : p.presence_status === 'pulang' ? 'Pulang ke Rumah' : 'Di Pondok'}
-                          </span>
-                          {isReturned && (
-                            <div className="mt-1">
-                              <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800">
-                                Kembali di Pondok
-                              </span>
-                            </div>
-                          )}
-                        </td>
-
-                        <td className="p-3 text-right">
-                          <div className="flex items-center justify-end gap-1.5 flex-wrap">
-                            {(p.status === 'disetujui' && (p.presence_status === 'di_pondok' || !p.actual_departure_at)) && (
-                              <button
-                                type="button"
-                                onClick={() => handleCheckoutGate(p)}
-                                className="px-2.5 py-1 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 font-bold text-xs shadow-sm inline-flex items-center gap-1 transition active:scale-95 cursor-pointer"
-                              >
-                                <LogOut className="w-3 h-3 text-teal-600" /> Keluar
-                              </button>
-                            )}
-
-                            {p.extension_status === 'requested' && (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setSelectedPermitForReview(p)
-                                  setReviewExtensionForm({
-                                    action: 'approve',
-                                    new_scheduled_return_at: p.extension_requested_return_at ? new Date(p.extension_requested_return_at).toISOString().slice(0, 16) : '',
-                                    admin_notes: '',
-                                  })
-                                }}
-                                className="px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs shadow-sm inline-flex items-center gap-1 transition active:scale-95 cursor-pointer animate-pulse"
-                              >
-                                <Clock className="w-3 h-3 text-amber-600" /> Perpanjangan
-                              </button>
-                            )}
-
-                            {isCurrentlyOut && (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setSelectedPermitForReturn(p)
-                                  const now = new Date()
-                                  const localIso = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
-                                  setReturnForm({
-                                    actual_return_time: localIso,
-                                    return_condition: 'Sehat & Rapih',
-                                    notes: '',
-                                  })
-                                }}
-                                className="px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-300 font-bold text-xs shadow-sm inline-flex items-center gap-1 transition active:scale-95 cursor-pointer"
-                              >
-                                <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Kembali
-                              </button>
-                            )}
-                          </div>
-                        </td>
- </tr>
- )
- })
- )}
- </tbody>
- </table>
+ {/* Table Container (Standard AppDataTable Emerald) */}
+ <AppDataTable
+ embedded={true}
+ className="emerald-theme"
+ title=""
+ data={dormitoryPermits}
+ loading={loadingPermits}
+ searchable={true}
+ searchPlaceholder="Cari nama santri, nomor izin, atau tujuan..."
+ clientPagination={true}
+ clientPageSize={10}
+ emptyMessage="Belum ada data perizinan santri yang sesuai kriteria."
+ columns={[
+ {
+ key: 'santri',
+ label: 'Santri & Perizinan',
+ sortable: true,
+ render: (p) => (
+ <div>
+ <div className="font-bold text-slate-900 dark:text-white">
+ {p.student?.full_name || p.student?.name || 'Santri Asrama'}
  </div>
+ <div className="text-[10px] text-slate-500 font-mono mt-0.5">
+ NIS: {p.student?.nis || '-'} • Kamar: {p.student?.kamar || p.dormitory_room || 'Asrama'}
+ </div>
+ <div className="text-[10px] text-slate-500 capitalize mt-1 flex items-center gap-1.5 flex-wrap">
+ <span className="font-mono font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-[10px]">
+ {p.permit_number}
+ </span>
+ <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
+ p.permit_type === 'sakit_berobat' || p.presence_status === 'berobat'
+ ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+ : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'
+ }`}>
+ {p.permit_type?.replace(/_/g, ' ')}
+ </span>
+ {p.is_emergency && (
+ <span className="px-1.5 py-0.5 rounded text-[9px] font-black bg-rose-600 text-white animate-pulse">
+ 🚨 DARURAT
+ </span>
+ )}
+ </div>
+ {p.medical_complaint && (
+ <div className="text-[10px] text-rose-600 dark:text-rose-400 font-semibold truncate max-w-[200px] mt-0.5">
+ 🩺 {p.medical_complaint}
+ </div>
+ )}
+ </div>
+ ),
+ },
+ {
+ key: 'jadwal',
+ label: 'Jadwal Keberangkatan',
+ sortable: true,
+ render: (p) => (
+ <div>
+ <div className="text-slate-800 dark:text-slate-200">
+ Berangkat: {p.scheduled_departure_at ? new Date(p.scheduled_departure_at).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : '-'}
+ </div>
+ <div className={`font-bold mt-0.5 ${p.deadline_status === 'overdue' ? 'text-rose-600 dark:text-rose-400' : 'text-indigo-600 dark:text-indigo-400'}`}>
+ Batas: {p.scheduled_return_at ? new Date(p.scheduled_return_at).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : '-'}
+ {p.extension_count > 0 && <span className="ml-1 text-[9px] text-indigo-500 font-normal">({p.extension_count}x perpanjangan)</span>}
+ </div>
+ <div className="text-[10px] text-slate-500 truncate max-w-xs mt-0.5">
+ Tujuan: {p.medical_destination || p.destination || '-'}
+ </div>
+ </div>
+ ),
+ },
+ {
+ key: 'realisasi',
+ label: 'Realisasi & Penjemput',
+ render: (p) => {
+ const isLate = p.status === 'late' || p.late_minutes > 0
+ return (
+ <div>
+ {p.actual_return_at ? (
+ <div>
+ <div className="font-bold text-slate-800 dark:text-slate-200">
+ {new Date(p.actual_return_at).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })}
+ </div>
+ {isLate ? (
+ <span className="inline-flex items-center gap-1 text-[10px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-2 py-0.5 rounded-full border border-rose-200 dark:border-rose-900 mt-0.5">
+ <ShieldAlert className="w-3 h-3" /> Terlambat +{p.late_minutes} Menit
+ </span>
+ ) : (
+ <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-900 mt-0.5">
+ <CheckCircle2 className="w-3 h-3" /> Tepat Waktu
+ </span>
+ )}
+ </div>
+ ) : (
+ <div>
+ <span className={`font-bold flex items-center gap-1 ${p.deadline_status === 'overdue' ? 'text-rose-600' : 'text-amber-600 dark:text-amber-400'}`}>
+ <Clock className="w-3.5 h-3.5" /> {p.presence_status === 'berobat' ? 'Sedang Berobat' : 'Sedang di Luar'}
+ </span>
+ {p.deadline_status === 'overdue' && (
+ <span className="inline-block mt-0.5 px-2 py-0.5 text-[9px] font-black rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">
+ ⚠️ Melewati Batas Jam!
+ </span>
+ )}
+ </div>
+ )}
+ <div className="mt-1 text-[10px] text-slate-500">
+ Wali: <span className="font-semibold text-slate-700 dark:text-slate-300">{p.pickup_person_name || 'Mandiri / Wali'}</span> {p.pickup_person_phone ? `(${p.pickup_person_phone})` : ''}
+ </div>
+ </div>
+ )
+ },
+ },
+ {
+ key: 'status',
+ label: 'Status Kehadiran',
+ sortable: true,
+ render: (p) => {
+ const isReturned = p.status === 'returned'
+ return (
+ <div>
+ <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold ${
+ p.presence_status === 'berobat'
+ ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+ : p.presence_status === 'di_luar'
+ ? 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300'
+ : p.presence_status === 'pulang'
+ ? 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300'
+ : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ }`}>
+ ● {p.presence_status === 'berobat' ? 'Sedang Berobat' : p.presence_status === 'di_luar' ? 'Sedang di Luar' : p.presence_status === 'pulang' ? 'Pulang ke Rumah' : 'Di Pondok'}
+ </span>
+ {isReturned && (
+ <div className="mt-1">
+ <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800">
+ Kembali di Pondok
+ </span>
+ </div>
+ )}
+ </div>
+ )
+ },
+ },
+ {
+ key: 'aksi',
+ label: 'Aksi',
+ render: (p) => {
+ const isCurrentlyOut = p.status === 'active' || p.status === 'approved'
+ return (
+ <div className="flex items-center justify-end gap-1.5 flex-wrap">
+ {(p.status === 'disetujui' && (p.presence_status === 'di_pondok' || !p.actual_departure_at)) && (
+ <button
+ type="button"
+ onClick={() => handleCheckoutGate(p)}
+ className="px-2.5 py-1 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 font-bold text-xs shadow-sm inline-flex items-center gap-1 transition active:scale-95 cursor-pointer"
+ >
+ <LogOut className="w-3 h-3 text-teal-600" /> Keluar
+ </button>
+ )}
+
+ {p.extension_status === 'requested' && (
+ <button
+ type="button"
+ onClick={() => {
+ setSelectedPermitForReview(p)
+ setReviewExtensionForm({
+ action: 'approve',
+ new_scheduled_return_at: p.extension_requested_return_at ? new Date(p.extension_requested_return_at).toISOString().slice(0, 16) : '',
+ admin_notes: '',
+ })
+ }}
+ className="px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs shadow-sm inline-flex items-center gap-1 transition active:scale-95 cursor-pointer animate-pulse"
+ >
+ <Clock className="w-3 h-3 text-amber-600" /> Perpanjangan
+ </button>
+ )}
+
+ {isCurrentlyOut && (
+ <button
+ type="button"
+ onClick={() => {
+ setSelectedPermitForReturn(p)
+ const now = new Date()
+ const localIso = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
+ setReturnForm({
+ actual_return_time: localIso,
+ return_condition: 'Sehat & Rapih',
+ notes: '',
+ })
+ }}
+ className="px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-300 font-bold text-xs shadow-sm inline-flex items-center gap-1 transition active:scale-95 cursor-pointer"
+ >
+ <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Kembali
+ </button>
+ )}
+ </div>
+ )
+ },
+ },
+ ]}
+ />
  </div>
  </section>
  )}
@@ -2749,19 +3068,65 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <form onSubmit={handleCreatePermit} className="flex flex-col flex-1 overflow-hidden">
  <DialogBody className="p-5 sm:p-6 pb-28 space-y-4 text-xs overflow-y-auto">
  <div>
- <label className="font-extrabold block mb-1.5 text-slate-700 dark:text-slate-300">Pilih Santri Binaan *</label>
+ <div className="flex items-center justify-between mb-1.5">
+ <label className="font-extrabold text-slate-700 dark:text-slate-300">
+ Pilih Santri Binaan * <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">(Bisa lebih dari 1)</span>
+ </label>
+ {(newPermitForm.student_ids?.length > 0) && (
+ <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
+ {newPermitForm.student_ids.length} santri dipilih
+ </span>
+ )}
+ </div>
  <HeroUiFilterSelect
  id="select-permit-student"
- value={newPermitForm.student_id}
- onChange={(val) => setNewPermitForm({ ...newPermitForm, student_id: val })}
- placeholder="Cari & Pilih Santri..."
+ value=""
+ onChange={(val) => {
+ if (!val) return
+ setNewPermitForm((prev) => {
+ const curr = Array.isArray(prev.student_ids) ? prev.student_ids : []
+ if (curr.includes(String(val))) return prev
+ return { ...prev, student_id: '', student_ids: [...curr, String(val)] }
+ })
+ }}
+ placeholder="Cari & Tambah Santri (klik untuk menambah ke daftar)..."
  searchable={true}
- options={dbStudents.map((s) => ({
+ options={dbStudents
+ .filter((s) => !(newPermitForm.student_ids || []).includes(String(s.id)))
+ .map((s) => ({
  value: String(s.id),
  label: `${s.full_name || s.name} (${s.nisn || s.nis || 'Santri'})`,
  subtext: `Kamar: ${s.kamar || s.room_name || 'Asrama'}`,
  }))}
  />
+ {(newPermitForm.student_ids?.length > 0) && (
+ <div className="mt-2 flex flex-wrap gap-1.5">
+ {newPermitForm.student_ids.map((sid) => {
+ const stObj = dbStudents.find((s) => String(s.id) === String(sid))
+ return (
+ <span
+ key={sid}
+ className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-900 dark:border-emerald-700/80 dark:bg-emerald-950/50 dark:text-emerald-200"
+ >
+ <span>{stObj?.full_name || stObj?.name || 'Santri'}</span>
+ <button
+ type="button"
+ onClick={() =>
+ setNewPermitForm((prev) => ({
+ ...prev,
+ student_ids: (prev.student_ids || []).filter((id) => String(id) !== String(sid)),
+ }))
+ }
+ className="rounded-full p-0.5 text-emerald-700 hover:bg-rose-100 hover:text-rose-700 dark:text-emerald-300 cursor-pointer"
+ title="Hapus dari daftar"
+ >
+ <X className="w-3 h-3" />
+ </button>
+ </span>
+ )
+ })}
+ </div>
+ )}
  </div>
 
  <div className="grid grid-cols-2 gap-3">
@@ -2772,56 +3137,128 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  value={newPermitForm.permit_type}
  onChange={(val) => setNewPermitForm({ ...newPermitForm, permit_type: val })}
  options={[
+ { value: 'kegiatan_luar', label: 'Kegiatan di Luar (Terbimbing)' },
  { value: 'pesiar_mingguan', label: 'Pesiar Mingguan (Ahad)' },
  { value: 'libur_semester', label: 'Libur Semester' },
  { value: 'izin_khusus', label: 'Izin Khusus / Keluarga' },
- { value: 'sakit', label: 'Izin Sakit / Rujukan Luar' },
+ { value: 'sakit_berobat', label: 'Izin Sakit / Rujukan Luar' },
  ]}
  />
  </div>
 
  <div>
- <label className="font-extrabold block mb-1.5 text-slate-700 dark:text-slate-300">Alamat Tujuan *</label>
+ <label className="font-extrabold block mb-1.5 text-slate-700 dark:text-slate-300">
+ {newPermitForm.permit_type === 'kegiatan_luar' ? 'Nama / Lokasi Kegiatan *' : 'Alamat Tujuan *'}
+ </label>
  <input
  type="text"
  required
- placeholder="Contoh: Rumah Orang Tua di Padang"
+ placeholder={newPermitForm.permit_type === 'kegiatan_luar' ? 'Contoh: Khutbah Jumat di Masjid Raya / Lomba Tahfizh' : 'Contoh: Rumah Orang Tua di Padang'}
  value={newPermitForm.destination}
  onChange={(e) => setNewPermitForm({ ...newPermitForm, destination: e.target.value })}
- className="w-full h-9 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 px-3 py-2 dark:bg-slate-800 text-xs font-semibold focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none transition"
- />
- </div>
- </div>
-
- <div className="grid grid-cols-2 gap-3">
- <div>
- <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Jadwal Keluar *</label>
- <input
- type="datetime-local"
- required
- value={newPermitForm.scheduled_departure_at}
- onChange={(e) => setNewPermitForm({ ...newPermitForm, scheduled_departure_at: e.target.value })}
- className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 px-3 py-2 dark:bg-slate-800 text-xs font-semibold focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none transition"
- />
- </div>
-
- <div>
- <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Batas Wajib Kembali *</label>
- <input
- type="datetime-local"
- required
- value={newPermitForm.scheduled_return_at}
- onChange={(e) => setNewPermitForm({ ...newPermitForm, scheduled_return_at: e.target.value })}
  className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 px-3 py-2 dark:bg-slate-800 text-xs font-semibold focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none transition"
  />
  </div>
  </div>
 
- <div className="grid grid-cols-2 gap-3">
+ {/* Penanggung Jawab (Sesuai Hak Akses Role) */}
  <div>
- <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Nama Penjemput</label>
+ <label className="font-extrabold block mb-1.5 text-slate-700 dark:text-slate-300">
+ Penanggung Jawab / Pembimbing{' '}
+ <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+ ({picOptionsState.mode === 'all_units'
+ ? 'Semua Unit'
+ : picOptionsState.mode === 'unit_only'
+ ? 'Guru / Musyrif Unit Ini'
+ : 'Terkunci Sesuai Akun Anda'})
+ </span>
+ </label>
+ {picOptionsState.can_select ? (
+ <HeroUiFilterSelect
+ id="select-permit-pic"
+ value={String(newPermitForm.pic_employee_id || '')}
+ onChange={(val) => {
+ const chosen = picOptionsState.options.find((o) => String(o.id) === String(val))
+ setNewPermitForm({
+ ...newPermitForm,
+ pic_employee_id: val,
+ pic_name: chosen?.full_name || '',
+ })
+ }}
+ placeholder="Pilih Guru / Musyrif Penanggung Jawab..."
+ searchable={true}
+ options={picOptionsState.options.map((emp) => ({
+ value: String(emp.id),
+ label: emp.full_name,
+ subtext: [emp.niy ? `NIY: ${emp.niy}` : null, emp.jabatan, emp.unit_name].filter(Boolean).join(' · ') || 'Pegawai Aktif',
+ }))}
+ />
+ ) : (
  <input
  type="text"
+ readOnly
+ value={picOptionsState.default_employee?.full_name || newPermitForm.pic_name || 'Musyrif / Guru'}
+ className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-100 dark:bg-slate-800/80 px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-not-allowed outline-none"
+ />
+ )}
+ </div>
+
+ {/* Tanggal & Jam Pergi / Pulang */}
+ <div className="grid grid-cols-2 gap-3">
+ <div>
+ <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Tanggal Pergi *</label>
+ <input
+ type="date"
+ required
+ value={newPermitForm.departure_date}
+ onChange={(e) => setNewPermitForm({ ...newPermitForm, departure_date: e.target.value })}
+ className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 px-3 py-2 dark:bg-slate-800 text-xs font-semibold focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none transition"
+ />
+ </div>
+
+ <div>
+ <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Jam Pergi *</label>
+ <input
+ type="time"
+ required
+ value={newPermitForm.departure_time}
+ onChange={(e) => setNewPermitForm({ ...newPermitForm, departure_time: e.target.value })}
+ className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 px-3 py-2 dark:bg-slate-800 text-xs font-semibold focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none transition"
+ />
+ </div>
+ </div>
+
+ <div className="grid grid-cols-2 gap-3">
+ <div>
+ <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Tanggal Pulang *</label>
+ <input
+ type="date"
+ required
+ value={newPermitForm.return_date}
+ onChange={(e) => setNewPermitForm({ ...newPermitForm, return_date: e.target.value })}
+ className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 px-3 py-2 dark:bg-slate-800 text-xs font-semibold focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none transition"
+ />
+ </div>
+
+ <div>
+ <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Jam Pulang *</label>
+ <input
+ type="time"
+ required
+ value={newPermitForm.return_time}
+ onChange={(e) => setNewPermitForm({ ...newPermitForm, return_time: e.target.value })}
+ className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 px-3 py-2 dark:bg-slate-800 text-xs font-semibold focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none transition"
+ />
+ </div>
+ </div>
+
+ {newPermitForm.permit_type !== 'kegiatan_luar' && (
+ <div className="grid grid-cols-2 gap-3">
+ <div>
+ <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Nama Penjemput *</label>
+ <input
+ type="text"
+ required
  placeholder="Nama Ayah/Ibu/Wali"
  value={newPermitForm.pickup_person_name}
  onChange={(e) => setNewPermitForm({ ...newPermitForm, pickup_person_name: e.target.value })}
@@ -2830,9 +3267,10 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </div>
 
  <div>
- <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">No. HP Penjemput</label>
+ <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">No. HP Penjemput *</label>
  <input
  type="tel"
+ required
  placeholder="08xxxxxxxxxx"
  value={newPermitForm.pickup_person_phone}
  onChange={(e) => setNewPermitForm({ ...newPermitForm, pickup_person_phone: e.target.value })}
@@ -2840,6 +3278,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  />
  </div>
  </div>
+ )}
 
  <div>
  <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Alasan / Keterangan Tambahan</label>
@@ -3163,6 +3602,41 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </div>
  )}
 
+ {/* Camera Error / Browser Notice Box */}
+ {cameraErrorInfo && (
+ <div
+ className={`rounded-xl border p-3 text-xs space-y-1.5 ${
+ cameraErrorInfo.actionType === 'notice'
+ ? 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-700/80 dark:bg-amber-950/40 dark:text-amber-200'
+ : 'border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-700/80 dark:bg-rose-950/40 dark:text-rose-200'
+ }`}
+ >
+ <div className="flex items-center justify-between gap-2">
+ <p className="font-extrabold flex items-center gap-1.5">
+ <AlertTriangle className="w-4 h-4 shrink-0" />
+ <span>{cameraErrorInfo.title}</span>
+ </p>
+ {cameraErrorInfo.actionType !== 'notice' && (
+ <button
+ type="button"
+ onClick={startCamera}
+ className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] shrink-0 transition"
+ >
+ Coba Nyalakan Ulang
+ </button>
+ )}
+ </div>
+ <p className="font-medium opacity-90">{cameraErrorInfo.message}</p>
+ {Array.isArray(cameraErrorInfo.instructions) && cameraErrorInfo.instructions.length > 0 && (
+ <ul className="list-disc pl-4 space-y-0.5 opacity-90">
+ {cameraErrorInfo.instructions.map((step, idx) => (
+ <li key={idx}>{step}</li>
+ ))}
+ </ul>
+ )}
+ </div>
+ )}
+
  <div className="flex gap-2">
  <input
  type="text"
@@ -3173,22 +3647,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  />
  <button
  type="button"
- onClick={async () => {
- if (!qrInput.trim()) return
- const targetStudent = dbStudents.find((s) => s.nis?.includes(qrInput) || s.full_name?.toLowerCase().includes(qrInput.toLowerCase())) || dbStudents[0]
- if (targetStudent) {
- await api.post('/musyrif/worship-attendance', {
- student_id: targetStudent.id,
- prayer_name: sholatForm.prayer_name,
- attendance_status: 'hadir_berjamaah',
- notes: 'Scan QR Code Kartu Santri',
- }).catch(() => null)
- setScanHistory((prev) => [{ name: targetStudent.full_name || targetStudent.nama_lengkap, time: new Date().toLocaleTimeString('id-ID'), status: 'Hadir Berjamaah' }, ...prev])
- setScanStatusMsg(`✅ Scan Berhasil: ${targetStudent.full_name || targetStudent.nama_lengkap}`)
- setQrInput('')
- }
- }}
- className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold font-bold transition shadow-sm"
+ onClick={() => submitQrToken(qrInput)}
+ className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition shadow-sm"
  >
  Scan QR
  </button>
@@ -4208,7 +4668,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  ...prev,
  type: val,
  category_id: '',
- points: val === 'violation' ? -10 : 10,
+ points: '',
+ notes: '',
  }))
  }}
  options={[
@@ -4218,34 +4679,49 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  />
  </div>
 
- {/* PILIHAN ATURAN TATA TERTIB TU (JIKA PELANGGARAN) */}
- {poinForm.type === 'violation' && (
+ {/* PILIHAN KATEGORI DINAMIS DARI BANK POIN (PELANGGARAN MAUPUN PRESTASI) */}
  <div>
  <div className="flex items-center justify-between mb-1">
  <label className="font-bold text-slate-700 dark:text-slate-300 text-xs">
- Pilih Pasal Pelanggaran (Tata Tertib TU)
+ {poinForm.type === 'achievement'
+ ? 'Pilih Kategori Prestasi / Kebaikan (Bank Poin)'
+ : 'Pilih Pasal Pelanggaran (Tata Tertib TU)'}
  </label>
- {disciplineCategories.length > 0 && (
- <span className="text-[10.5px] font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-200/80 dark:border-emerald-800/60">
- {disciplineCategories.length} Pasal Tersedia
+ <span
+ className={`text-[10.5px] font-extrabold px-2 py-0.5 rounded-md border ${
+ poinForm.type === 'achievement'
+ ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200/80 dark:border-emerald-800/60'
+ : 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 border-rose-200/80 dark:border-rose-800/60'
+ }`}
+ >
+ {filteredDisciplineCategories.length} Kategori Tersedia
  </span>
- )}
  </div>
  <HeroUiFilterSelect
  id="select-poin-category"
  searchable={true}
  size="md"
- placeholder={loadingDisciplineCategories ? 'Memuat 122 pasal tata tertib...' : 'Cari & Pilih Pelanggaran Tata Tertib TU...'}
+ placeholder={
+ loadingDisciplineCategories
+ ? 'Memuat daftar kategori dari database...'
+ : poinForm.type === 'achievement'
+ ? 'Cari & Pilih Prestasi / Kebaikan...'
+ : 'Cari & Pilih Pelanggaran Tata Tertib TU...'
+ }
  value={poinForm.category_id}
  onChange={(val) => {
- const cat = disciplineCategories.find((c) => String(c.id) === String(val))
+ const cat = filteredDisciplineCategories.find((c) => String(c.id) === String(val))
  if (cat) {
- const weight = Number(cat.point_weight || 10)
+ const weight = Number(cat.point_weight || 0)
+ const signedWeight = poinForm.type === 'achievement' ? Math.abs(weight) : -Math.abs(weight)
+ const extraInfo = cat.direct_consequence
+ ? ` ${poinForm.type === 'achievement' ? 'Apresiasi' : 'Konsekuensi'}: ${cat.direct_consequence}`
+ : ''
  setPoinForm((prev) => ({
  ...prev,
  category_id: cat.id,
- points: -Math.abs(weight),
- notes: prev.notes || `[${cat.code || 'Pasal'}] ${cat.name || ''}.${cat.direct_consequence ? ` Konsekuensi: ${cat.direct_consequence}` : ''}`.trim(),
+ points: signedWeight,
+ notes: `[${cat.code || (poinForm.type === 'achievement' ? 'Prestasi' : 'Pasal')}] ${cat.name || ''}.${extraInfo}`.trim(),
  }))
  } else {
  setPoinForm((prev) => ({ ...prev, category_id: '' }))
@@ -4254,20 +4730,35 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  options={[
  {
  value: '',
- label: '-- Input Mandiri / Kustom (Di Luar Daftar Tata Tertib) --',
- subtext: 'Pilih ini jika pelanggaran tidak tercantum di pasal baku TU',
+ label: '-- Input Mandiri / Kustom (Di Luar Daftar Master) --',
+ subtext:
+ poinForm.type === 'achievement'
+ ? 'Pilih ini jika prestasi tidak tercantum di daftar bank poin'
+ : 'Pilih ini jika pelanggaran tidak tercantum di pasal baku TU',
  },
- ...disciplineCategories.map((c) => ({
+ ...filteredDisciplineCategories.map((c) => {
+ const isAchievement = poinForm.type === 'achievement'
+ const sign = isAchievement ? '+' : '-'
+ const absWeight = Math.abs(Number(c.point_weight || 0))
+ return {
  value: String(c.id),
- label: `[${c.code || 'Pasal'}] ${c.name} (-${c.point_weight} Poin)`,
- subtext: `Bobot: -${c.point_weight} Poin${c.direct_consequence ? ` • Sanksi: ${c.direct_consequence}` : ''}`,
- badge: c.cluster ? String(c.cluster).replace('_', ' ').toUpperCase() : (c.level ? `Tingkat ${c.level}` : 'Pelanggaran'),
- badgeColor: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
- })),
+ label: `[${c.code || (isAchievement ? 'Prestasi' : 'Pasal')}] ${c.name} (${sign}${absWeight} Poin)`,
+ subtext: `Bobot: ${sign}${absWeight} Poin${c.direct_consequence ? ` • ${isAchievement ? 'Apresiasi' : 'Sanksi'}: ${c.direct_consequence}` : ''}`,
+ badge: c.cluster
+ ? String(c.cluster).replace(/_/g, ' ').toUpperCase()
+ : c.level
+ ? `Tingkat ${c.level}`
+ : isAchievement
+ ? 'Prestasi'
+ : 'Pelanggaran',
+ badgeColor: isAchievement
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
+ }
+ }),
  ]}
  />
  </div>
- )}
 
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
  <div>
@@ -4429,7 +4920,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  <DialogBody className="p-4 sm:p-6 pb-28 flex-1 overflow-y-auto min-h-0 space-y-4 text-xs">
  {renderStudentSelectOption()}
- <div className="grid grid-cols-2 gap-3">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
  <div>
  <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">Jenis Barang</label>
  <HeroUiFilterSelect
@@ -4441,17 +4932,46 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  { value: 'smartphone', label: 'Smartphone / HP' },
  { value: 'laptop', label: 'Laptop / Notebook' },
  { value: 'tablet', label: 'Tablet / iPad' },
+ { value: 'elektronik_lain', label: 'Barang Lainnya / Custom' },
  ]}
  />
  </div>
  <div>
- <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">Merk / Serial Number</label>
+ <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">
+ Nama Barang / Kategori Custom <span className="text-rose-500">*</span>
+ </label>
+ <input
+ type="text"
+ value={titipanForm.item_name}
+ onChange={(e) => setTitipanForm({ ...titipanForm, item_name: e.target.value })}
+ placeholder={
+ titipanForm.item_type === 'elektronik_lain'
+ ? 'Contoh: Powerbank / Jam Tangan / Uang Tunai / Kunci'
+ : 'Contoh: iPhone 13 / Asus VivoBook / iPad Air'
+ }
+ className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 px-3 bg-white dark:bg-slate-900 text-xs font-semibold outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
+ />
+ </div>
+ </div>
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+ <div>
+ <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">Merk / Serial Number (Opsional)</label>
  <input
  type="text"
  value={titipanForm.serial_number}
  onChange={(e) => setTitipanForm({ ...titipanForm, serial_number: e.target.value })}
  placeholder="Samsung A54 / SN123"
- className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 p-2.5 dark:bg-slate-800 text-xs font-semibold outline-none transition"
+ className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 px-3 bg-white dark:bg-slate-900 text-xs font-semibold outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
+ />
+ </div>
+ <div>
+ <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">Catatan Tambahan (Opsional)</label>
+ <input
+ type="text"
+ value={titipanForm.notes || ''}
+ onChange={(e) => setTitipanForm({ ...titipanForm, notes: e.target.value })}
+ placeholder="Kondisi barang / waktu pengambilan..."
+ className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 px-3 bg-white dark:bg-slate-900 text-xs font-semibold outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
  />
  </div>
  </div>
@@ -4924,10 +5444,10 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </div>
  <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-slate-800 border border-emerald-200/80 dark:border-emerald-700/80 shadow-2xs">
  {[
- { key: 'today', label: 'Hari Ini' },
- { key: 'week', label: 'Mingguan' },
- { key: 'month', label: 'Bulanan' },
- { key: 'semester', label: 'Semester' },
+ { key: 'today', label: 'Hari Ini', sortable: true },
+ { key: 'week', label: 'Mingguan', sortable: true },
+ { key: 'month', label: 'Bulanan', sortable: true },
+ { key: 'semester', label: 'Semester', sortable: true },
  ].map((tab) => {
  const isActive = modalBreakdownPeriod === tab.key
  return (
@@ -5202,8 +5722,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  : 'Semester'
  } | Musyrif: ${selectedMutabaahDetail.verifikator || context?.musyrif_name || 'Musyrif Asrama'}`,
  columns: [
- { key: 'item', label: 'Item Informasi / Sholat' },
- { key: 'nilai', label: 'Keterangan Data & Status' },
+ { key: 'item', label: 'Item Informasi / Sholat', sortable: true },
+ { key: 'nilai', label: 'Keterangan Data & Status', sortable: true },
  ],
  data: [
  { item: 'Nama Santri', nilai: selectedMutabaahDetail.santri },
@@ -5269,6 +5789,84 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  className="hidden"
  accept=".csv,.xlsx,.xls"
  />
+
+ {/* 🟢 HEROUI SAVE CONFIRMATION MODAL (z-[70]) */}
+ <AnimatePresence>
+ {pendingSaveConfirm && (
+ <Backdrop
+ isOpen={Boolean(pendingSaveConfirm)}
+ onOpenChange={(open) => {
+ if (!open && !savingQuickAction) setPendingSaveConfirm(null)
+ }}
+ className="z-[70] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md"
+ >
+ <motion.div
+ initial={{ opacity: 0, scale: 0.92, y: 16 }}
+ animate={{ opacity: 1, scale: 1, y: 0 }}
+ exit={{ opacity: 0, scale: 0.92, y: 16 }}
+ transition={{ type: 'spring', damping: 26, stiffness: 360 }}
+ className="w-full max-w-md flex items-center justify-center"
+ >
+ <Dialog
+ showCloseButton={false}
+ className="w-full max-w-md rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-0 shadow-2xl shadow-emerald-950/20 overflow-hidden"
+ >
+ <div className="h-1.5 bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600" />
+ <div className="p-5 sm:p-6 space-y-4">
+ <div className="flex items-start gap-3.5">
+ <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/25 border border-emerald-400/40">
+ <CheckCircle2 className="w-6 h-6" />
+ </div>
+ <div className="flex-1 min-w-0">
+ <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 mb-1">
+ <Sparkles className="w-3 h-3" /> Konfirmasi Simpan Data
+ </span>
+ <DialogTitle className="text-base font-extrabold text-slate-900 dark:text-white text-left">
+ Simpan {pendingSaveConfirm.label}?
+ </DialogTitle>
+ <DialogDescription className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 text-left">
+ Pastikan data yang akan dicatat ke sistem keasramaan sudah benar.
+ </DialogDescription>
+ </div>
+ </div>
+
+ <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/60 dark:bg-emerald-950/30 p-3.5 text-xs space-y-1">
+ <div className="font-extrabold text-emerald-950 dark:text-emerald-200">
+ {pendingSaveConfirm.studentName}
+ </div>
+ <div className="text-emerald-800/90 dark:text-emerald-300/90 font-semibold">
+ {pendingSaveConfirm.summary}
+ </div>
+ </div>
+ </div>
+
+ <div className="px-5 py-3.5 bg-slate-100/90 dark:bg-slate-900/80 border-t border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-end gap-2.5">
+ <button
+ type="button"
+ disabled={savingQuickAction}
+ onClick={() => setPendingSaveConfirm(null)}
+ className="h-9.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 rounded-xl font-black transition active:scale-95 text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+ >
+ <X className="w-4 h-4" /> Batal
+ </button>
+ <button
+ type="button"
+ disabled={savingQuickAction}
+ onClick={async () => {
+ const target = pendingSaveConfirm
+ setPendingSaveConfirm(null)
+ await executeSimpanFiturAksi(target.label, target.modalType)
+ }}
+ className="h-9.5 px-5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black border-2 border-emerald-600 shadow-md shadow-emerald-600/20 active:scale-95 transition text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+ >
+ <Check className="w-4 h-4" /> Ya, Simpan Data
+ </button>
+ </div>
+ </Dialog>
+ </motion.div>
+ </Backdrop>
+ )}
+ </AnimatePresence>
  </div>
  </PageContainer>
  )

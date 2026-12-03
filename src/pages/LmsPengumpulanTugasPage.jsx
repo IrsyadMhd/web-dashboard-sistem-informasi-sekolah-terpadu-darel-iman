@@ -820,7 +820,7 @@ export default function LmsPengumpulanTugasPage({ embedded = false, hideBreadcru
   const pengumpulanColumns = useMemo(() => [
     {
       key: 'siswa_penugasan',
-      label: 'Siswa & Penugasan',
+      label: 'Siswa & Penugasan', sortable: true,
       render: (item) => (
         <div>
           <PersonIdentityCell
@@ -839,7 +839,7 @@ export default function LmsPengumpulanTugasPage({ embedded = false, hideBreadcru
     },
     {
       key: 'file_link',
-      label: 'Berkas / Tautan',
+      label: 'Berkas / Tautan', sortable: true,
       render: (item) => (
         <div className="flex flex-col gap-1 text-xs">
           {item?.file || item?.file_path ? (
@@ -878,7 +878,7 @@ export default function LmsPengumpulanTugasPage({ embedded = false, hideBreadcru
     },
     {
       key: 'waktu_status',
-      label: 'Waktu & Status',
+      label: 'Waktu & Status', sortable: true,
       render: (item) => (
         <div className="space-y-1">
           <div className="text-xs text-slate-600 dark:text-slate-300">
@@ -890,7 +890,7 @@ export default function LmsPengumpulanTugasPage({ embedded = false, hideBreadcru
     },
     {
       key: 'nilai_catatan',
-      label: 'Nilai & Catatan',
+      label: 'Nilai & Catatan', sortable: true,
       render: (item) => (
         <div>
           {item?.nilai !== null && item?.nilai !== undefined ? (

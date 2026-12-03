@@ -153,7 +153,7 @@ const getTujuanText = (row) => {
 const getTujuanBadge = (row) => {
  const text = getTujuanText(row)
  if (text.includes('Pindahan Masuk')) return <Badge color="sky" size="sm">{text}</Badge>
- if (text.includes('Pindahan Keluar')) return <Badge color="gray" size="sm">{text}</Badge>
+ if (text.includes('Pindahan Keluar')) return <Badge color="error" size="sm">{text}</Badge>
  const lower = text.toLowerCase()
  if (lower.includes('ptn') || lower.includes('universitas') || lower.includes('kuliah') || lower.includes('tinggi')) {
  return <Badge color="purple" size="sm">{text}</Badge>
@@ -167,7 +167,7 @@ const getTujuanBadge = (row) => {
  if (lower.includes('pesantren') || lower.includes('ponpes')) {
  return <Badge color="violet" size="sm">{text}</Badge>
  }
- return <Badge color="gray" size="sm">{text}</Badge>
+ return <Badge color="blue" size="sm">{text}</Badge>
 }
 
 export default function LaporanAlumniPage() {

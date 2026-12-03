@@ -1,4 +1,4 @@
-import CustomSelect from "../../components/ui/CustomSelect"
+import CustomSelect from '../../components/ui/CustomSelect'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -51,9 +51,12 @@ import { kelasService } from '../../services/kelasService'
 import AppBreadcrumb from '../../components/app/AppBreadcrumb'
 import AppSkeleton from '../../components/app/AppSkeleton'
 import AppEmptyState from '../../components/app/AppEmptyState'
-import { useToast } from '../../components/app'
+import { useToast, KpiStatCard, IconButton } from '../../components/app'
+import { SmartScrollFab } from '../../components/common'
+import AppSearch from '../../components/app/AppSearch'
+import HeroUiFilterSelect from '../../components/ui/HeroUiFilterSelect'
 import ActionDropdown from '../../components/app/ActionDropdown'
-import { SquircleActionButton, PrintOptionModal } from '../../components/master-data'
+import { PrintOptionModal } from '../../components/master-data'
 import { downloadPdfTable, printCleanTable } from '../../utils/printHelper'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -765,386 +768,390 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  </div>
  </div>
 
- {/* Modern KPI Metric Grid */}
+ {/* HeroUI Standard KPI Metric Grid */}
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 sm:gap-4">
- <ModernKpiCard
+ <KpiStatCard
  icon={Users}
- label="Rekapitulasi Siswa"
+ title="Rekapitulasi Siswa"
  value={metrics.recapTotal}
- subtext="Periode Bulan Ini"
- tag="Rekap Matriks"
+ description="Periode Bulan Ini"
+ badge="Rekap Matriks"
  tone="blue"
- active={activeTab === 'rekap'}
  onClick={() => handleTabChange('rekap')}
+ ctaText="Buka Tab"
  />
- <ModernKpiCard
+ <KpiStatCard
  icon={BookOpen}
- label="Sesi Pelajaran"
+ title="Sesi Pelajaran"
  value={metrics.sessionTotal}
- subtext="Matpel & Guru"
- tag="Sesi Mapel"
+ description="Matpel & Guru"
+ badge="Sesi Mapel"
  tone="emerald"
- active={activeTab === 'sesi-pelajaran'}
  onClick={() => handleTabChange('sesi-pelajaran')}
+ ctaText="Buka Tab"
  />
- <ModernKpiCard
+ <KpiStatCard
  icon={FileCheck2}
- label="Verifikasi Izin"
+ title="Verifikasi Izin"
  value={metrics.permPending}
- subtext="Menunggu Persetujuan"
- tag="Perlu Approval"
+ description="Menunggu Persetujuan"
+ badge="Perlu Approval"
  tone="amber"
- active={activeTab === 'verifikasi'}
  onClick={() => handleTabChange('verifikasi')}
+ ctaText="Buka Tab"
  />
- <ModernKpiCard
+ <KpiStatCard
  icon={FileEdit}
- label="Koreksi Presensi"
+ title="Koreksi Presensi"
  value={metrics.corrPending}
- subtext="Pengajuan Siswa"
- tag="Koreksi Data"
+ description="Pengajuan Siswa"
+ badge="Koreksi Data"
  tone="purple"
- active={activeTab === 'koreksi'}
  onClick={() => handleTabChange('koreksi')}
+ ctaText="Buka Tab"
  />
- <ModernKpiCard
+ <KpiStatCard
  icon={ShieldAlert}
- label="Tindak Lanjut"
+ title="Tindak Lanjut"
  value={metrics.followUpOpen}
- subtext="Penanganan Siswa Alpa"
- tag="Perlu Tindakan"
+ description="Penanganan Siswa Alpa"
+ badge="Perlu Tindakan"
  tone="rose"
- active={activeTab === 'tindak-lanjut'}
  onClick={() => handleTabChange('tindak-lanjut')}
+ ctaText="Buka Tab"
  />
  </div>
 
  {/* Main Master Datatable Container Card (Canonical Emerald Datatable) */}
  <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
- {/* Workspace Navigation Tabs Toolbar Header (Admin Dashboard Standard) */}
- <div className="relative z-30 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border-b border-emerald-200/90 dark:border-emerald-800/60 px-4 py-3 sm:px-6">
- <nav role="tablist" className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full" aria-label="Modul Presensi Siswa">
- {/* Tab 1: Rekapitulasi Matriks */}
- <button
- type="button"
- role="tab"
- aria-selected={activeTab === 'rekap'}
- onClick={() => handleTabChange('rekap')}
- className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer whitespace-nowrap shadow-2xs ${
-   activeTab === 'rekap'
-     ? 'bg-emerald-600 text-white shadow-xs'
-     : 'bg-white dark:bg-[#1B2433] text-slate-700 dark:text-slate-300 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:text-emerald-700'
- }`}
- >
- <Users className="size-4 shrink-0" />
- <span>Rekap Matriks</span>
- <span className={`px-1.5 py-0.2 rounded-md text-[10px] font-extrabold ${
-   activeTab === 'rekap' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
- }`}>
- {metrics.recapTotal}
- </span>
- </button>
-
- {/* Tab 2: Sesi Pelajaran */}
- <button
- type="button"
- role="tab"
- aria-selected={activeTab === 'sesi-pelajaran'}
- onClick={() => handleTabChange('sesi-pelajaran')}
- className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer whitespace-nowrap shadow-2xs ${
-   activeTab === 'sesi-pelajaran'
-     ? 'bg-emerald-600 text-white shadow-xs'
-     : 'bg-white dark:bg-[#1B2433] text-slate-700 dark:text-slate-300 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:text-emerald-700'
- }`}
- >
- <BookOpen className="size-4 shrink-0" />
- <span>Sesi Pelajaran</span>
- <span className={`px-1.5 py-0.2 rounded-md text-[10px] font-extrabold ${
-   activeTab === 'sesi-pelajaran' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
- }`}>
- {metrics.sessionTotal}
- </span>
- </button>
-
- {/* Tab 3: Verifikasi Izin / Sakit */}
- <button
- type="button"
- role="tab"
- aria-selected={activeTab === 'verifikasi'}
- onClick={() => handleTabChange('verifikasi')}
- className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer whitespace-nowrap shadow-2xs ${
-   activeTab === 'verifikasi'
-     ? 'bg-amber-600 text-white shadow-xs'
-     : 'bg-white dark:bg-[#1B2433] text-slate-700 dark:text-slate-300 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:text-amber-700'
- }`}
- >
- <FileCheck2 className="size-4 shrink-0" />
- <span>Verifikasi Izin</span>
- <span className={`px-1.5 py-0.2 rounded-md text-[10px] font-extrabold ${
-   activeTab === 'verifikasi' ? 'bg-white/20 text-white' : 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300'
- }`}>
- {metrics.permPending}
- </span>
- </button>
-
- {/* Tab 4: Koreksi Presensi */}
- <button
- type="button"
- role="tab"
- aria-selected={activeTab === 'koreksi'}
- onClick={() => handleTabChange('koreksi')}
- className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer whitespace-nowrap shadow-2xs ${
-   activeTab === 'koreksi'
-     ? 'bg-purple-600 text-white shadow-xs'
-     : 'bg-white dark:bg-[#1B2433] text-slate-700 dark:text-slate-300 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-purple-50 dark:hover:bg-purple-950/40 hover:text-purple-700'
- }`}
- >
- <FileEdit className="size-4 shrink-0" />
- <span>Koreksi Presensi</span>
- <span className={`px-1.5 py-0.2 rounded-md text-[10px] font-extrabold ${
-   activeTab === 'koreksi' ? 'bg-white/20 text-white' : 'bg-purple-100 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300'
- }`}>
- {metrics.corrPending}
- </span>
- </button>
-
- {/* Tab 5: Tindak Lanjut Siswa */}
- <button
- type="button"
- role="tab"
- aria-selected={activeTab === 'tindak-lanjut'}
- onClick={() => handleTabChange('tindak-lanjut')}
- className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer whitespace-nowrap shadow-2xs ${
-   activeTab === 'tindak-lanjut'
-     ? 'bg-rose-600 text-white shadow-xs'
-     : 'bg-white dark:bg-[#1B2433] text-slate-700 dark:text-slate-300 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-rose-50 dark:hover:bg-rose-950/40 hover:text-rose-700'
- }`}
- >
- <ShieldAlert className="size-4 shrink-0" />
- <span>Tindak Lanjut</span>
- <span className={`px-1.5 py-0.2 rounded-md text-[10px] font-extrabold ${
-   activeTab === 'tindak-lanjut' ? 'bg-white/20 text-white' : 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300'
- }`}>
- {metrics.followUpOpen}
- </span>
- </button>
+ {/* Workspace Navigation Tabs Toolbar Header (HeroUI Segmented Tabs Standard) */}
+ <div className="relative z-30 bg-emerald-50/70 dark:bg-emerald-950/30 border-b border-emerald-200/90 dark:border-emerald-800/60 px-4 py-3 sm:px-6">
+ <nav role="tablist" className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs max-w-full" aria-label="Modul Presensi Siswa">
+ {[
+   { id: 'rekap', label: 'Rekap Matriks', icon: Users, count: metrics.recapTotal },
+   { id: 'sesi-pelajaran', label: 'Sesi Pelajaran', icon: BookOpen, count: metrics.sessionTotal },
+   { id: 'verifikasi', label: 'Verifikasi Izin', icon: FileCheck2, count: metrics.permPending },
+   { id: 'koreksi', label: 'Koreksi Presensi', icon: FileEdit, count: metrics.corrPending },
+   { id: 'tindak-lanjut', label: 'Tindak Lanjut', icon: ShieldAlert, count: metrics.followUpOpen },
+ ].map(({ id, label: tabLabel, icon: TabIcon, count }) => {
+   const isActive = activeTab === id
+   return (
+     <button
+       key={id}
+       type="button"
+       role="tab"
+       aria-selected={isActive}
+       onClick={() => handleTabChange(id)}
+       className={`rounded-lg px-3 py-1.5 text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+         isActive
+           ? 'bg-emerald-600 text-white shadow-xs active:scale-95'
+           : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
+       }`}
+     >
+       <TabIcon className="size-4 shrink-0" />
+       <span>{tabLabel}</span>
+       <span className={`px-1.5 py-0.2 rounded-md text-[10px] font-black ${
+         isActive
+           ? 'bg-white text-emerald-800'
+           : 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
+       }`}>
+         {count}
+       </span>
+     </button>
+   )
+ })}
  </nav>
  </div>
 
- {/* Standard Toolbar Structure (2-Baris Gold Standard) */}
- <div className="space-y-3.5 p-4 sm:p-6 md:p-8 bg-slate-50/50 dark:bg-slate-900/50 border-b border-emerald-500/15 dark:from-emerald-950/20 dark:via-teal-950/10 dark:to-emerald-950/20">
- {/* Baris 1: Tab Title + Soft Pastel Squircle Action Buttons with Floating Tooltips */}
- <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
- <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
- {activeTab === 'rekap' && <><Users size={18} className="text-blue-600" /> Matriks Rekapitulasi Presensi Siswa</>}
- {activeTab === 'sesi-pelajaran' && <><BookOpen size={18} className="text-emerald-600" /> Presensi Sesi Kelas Per Mata Pelajaran & Guru</>}
- {activeTab === 'verifikasi' && <><FileCheck2 size={18} className="text-amber-600" /> Daftar Pengajuan Izin & Sakit Siswa</>}
- {activeTab === 'koreksi' && <><FileEdit size={18} className="text-purple-600" /> Permohonan Koreksi Presensi Guru</>}
- {activeTab === 'tindak-lanjut' && <><ShieldAlert size={18} className="text-rose-600" /> Catatan Penanganan & Tindak Lanjut Siswa</>}
- </h2>
+ {/* Card Header (Row 1): Title / Description on Left, IconButton Actions on Right (EmployeesPage Benchmark) */}
+ <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent px-4 py-4 sm:px-6 md:px-8 print:hidden">
+  <div className="flex min-w-0 flex-1 items-center gap-3.5">
+   <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 border-0">
+    {activeTab === 'rekap' && <Users className="size-5 text-white" strokeWidth={2.2} />}
+    {activeTab === 'sesi-pelajaran' && <BookOpen className="size-5 text-white" strokeWidth={2.2} />}
+    {activeTab === 'verifikasi' && <FileCheck2 className="size-5 text-white" strokeWidth={2.2} />}
+    {activeTab === 'koreksi' && <FileEdit className="size-5 text-white" strokeWidth={2.2} />}
+    {activeTab === 'tindak-lanjut' && <ShieldAlert className="size-5 text-white" strokeWidth={2.2} />}
+   </div>
+   <div className="min-w-0 flex-1">
+    <div className="flex items-center gap-2.5 flex-wrap">
+     <h2 className="text-base font-bold leading-tight text-slate-900 dark:text-white">
+      {activeTab === 'rekap' && 'Matriks Rekapitulasi Presensi Siswa'}
+      {activeTab === 'sesi-pelajaran' && 'Presensi Sesi Kelas Per Mata Pelajaran & Guru'}
+      {activeTab === 'verifikasi' && 'Daftar Pengajuan Izin & Sakit Siswa'}
+      {activeTab === 'koreksi' && 'Permohonan Koreksi Presensi Guru'}
+      {activeTab === 'tindak-lanjut' && 'Catatan Penanganan & Tindak Lanjut Siswa'}
+     </h2>
+     <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold shrink-0 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
+      {Number(filteredList.length).toLocaleString('id-ID')} data
+     </span>
+    </div>
+    <p className="mt-0.5 text-xs leading-normal text-slate-500 dark:text-slate-400">
+     {activeTab === 'rekap' && 'Rekapitulasi kehadiran, sakit, izin, alpa, dan keterlambatan siswa per periode.'}
+     {activeTab === 'sesi-pelajaran' && 'Monitoring sesi kelas aktif, guru pengajar, rombel, dan ringkasan kehadiran siswa.'}
+     {activeTab === 'verifikasi' && 'Verifikasi pengajuan izin dan sakit siswa beserta lampiran dokumen pendukung.'}
+     {activeTab === 'koreksi' && 'Validasi permohonan koreksi presensi yang diajukan oleh guru mata pelajaran.'}
+     {activeTab === 'tindak-lanjut' && 'Log penanganan pembinaan dan tindak lanjut siswa dengan ketidakhadiran berulang.'}
+    </p>
+   </div>
+  </div>
 
- <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap">
- {/* Import Button (.csv, .xlsx, .xls) */}
- <SquircleActionButton
- variant="import"
- label="Import Data (.csv, .xlsx, .xls)"
- onClick={() => toastInfo('Import Data Presensi', 'Membuka dialog pengunggahan berkas masal...')}
- />
-
- {/* Export Button */}
- <SquircleActionButton
- variant="export"
- label="Ekspor Data (Excel/CSV)"
- onClick={handleExport}
- />
-
- {/* Cetak Laporan Button */}
- <SquircleActionButton
- variant="view"
- icon={Printer}
- label="Cetak Laporan"
- onClick={() => setPrintOptionModalOpen(true)}
- />
-
- {/* Refresh Segarkan Data Button */}
- <SquircleActionButton
- variant="ghost"
- icon={RefreshCcw}
- label="Segarkan Data (Real DB)"
- onClick={loadData}
- />
-
- {/* Action Plus Button */}
- {activeTab === 'tindak-lanjut' && (
- <SquircleActionButton
- variant="primary"
- icon={Plus}
- label="Tambah Catatan Tindak Lanjut"
- onClick={() => setFollowUpCreateModalOpen(true)}
- />
- )}
+  <div className="flex items-center gap-2.5 flex-nowrap shrink-0 overflow-x-auto py-1 self-start sm:self-auto">
+   <IconButton
+    icon={Upload1}
+    variant="import"
+    size="md"
+    onClick={() => toastInfo('Import Data Presensi', 'Membuka dialog pengunggahan berkas masal...')}
+    tooltip="Impor Data (.csv, .xls, .xlsx)"
+    aria-label="Impor Data Presensi"
+   />
+   <IconButton
+    icon={Download1}
+    variant="export"
+    size="md"
+    onClick={handleExport}
+    tooltip="Ekspor Data (Excel/CSV)"
+    aria-label="Ekspor Data Presensi"
+   />
+   <IconButton
+    icon={RefreshCcw}
+    variant="view"
+    size="md"
+    className="!bg-sky-600 hover:!bg-sky-700 !text-white !border-0 shadow-xs"
+    onClick={loadData}
+    tooltip="Segarkan Data Real-Time"
+    aria-label="Segarkan Data Real-Time"
+   />
+   <IconButton
+    icon={Printer}
+    variant="print"
+    size="md"
+    onClick={() => setPrintOptionModalOpen(true)}
+    tooltip="Cetak Data Laporan (Print)"
+    aria-label="Cetak Data Laporan"
+   />
+   {activeTab === 'tindak-lanjut' && (
+    <IconButton
+     icon={Plus}
+     variant="primary"
+     size="md"
+     onClick={() => setFollowUpCreateModalOpen(true)}
+     tooltip="Tambah Catatan Tindak Lanjut"
+     aria-label="Tambah Catatan Tindak Lanjut"
+    />
+   )}
+  </div>
  </div>
- </div>
 
- {/* Baris 2: Search Input + Dynamic Dropdown Filters (Database Driven) + perPage Selector */}
- <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
- <div className="relative flex-1 max-w-md">
- <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
- <Input
- type="text"
- placeholder={
- activeTab === 'rekap'
- ? 'Cari NISN atau nama siswa...'
- : activeTab === 'sesi-pelajaran'
- ? 'Cari mata pelajaran, guru, atau rombel...'
- : activeTab === 'verifikasi'
- ? 'Cari nama siswa atau jenis izin...'
- : activeTab === 'koreksi'
- ? 'Cari nama siswa atau matpel...'
- : 'Cari nama siswa atau bentuk tindakan...'
- }
- value={search}
- onChange={(e) => {
- setSearch(e.target.value)
- setCurrentPage(1)
- }}
- className="pl-9 text-xs"
- />
- </div>
+ {/* Toolbar: Row 2 Full-width AppSearch + Row 3 HeroUiFilterSelect Controls (EmployeesPage Benchmark) */}
+ <div className="flex flex-col gap-3.5 px-4 py-3 sm:px-6 md:px-8 border-b border-emerald-200/80 bg-gradient-to-r from-emerald-50/50 via-teal-50/30 to-emerald-50/50 dark:border-emerald-800/60 dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-900 print:hidden">
+  {/* Row 2: Full-width Search Input */}
+  <div className="w-full min-w-0">
+   <AppSearch
+    value={search}
+    onChange={(e) => {
+     setSearch(e.target.value)
+     setCurrentPage(1)
+    }}
+    placeholder={
+     activeTab === 'rekap'
+      ? 'Cari NISN atau nama siswa...'
+      : activeTab === 'sesi-pelajaran'
+       ? 'Cari mata pelajaran, guru, atau rombel...'
+       : activeTab === 'verifikasi'
+        ? 'Cari nama siswa atau jenis izin...'
+        : activeTab === 'koreksi'
+         ? 'Cari nama siswa atau matpel...'
+         : 'Cari nama siswa atau bentuk tindakan...'
+    }
+    size="sm"
+   />
+  </div>
 
- <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
- {/* Filter Tab 1: Month */}
- {activeTab === 'rekap' && (
- <div className="flex items-center gap-2 w-full sm:w-auto">
- <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1">
- <Calendar size={14} /> Periode:
- </label>
- <input
- type="month"
- value={selectedMonth}
- onChange={(e) => setSelectedMonth(e.target.value)}
- className="w-full sm:w-auto min-w-[140px] rounded-2xl border-2 border-[#b6f6d9] bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
- />
- </div>
- )}
+  {/* Row 3: Filter Controls */}
+  <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-2.5 w-full pt-0.5">
+   {/* Filter Tab 1: Month */}
+   {activeTab === 'rekap' && (
+    <div className="flex items-center gap-2 w-full sm:w-auto">
+     <label className="text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1 shrink-0">
+      <Calendar size={14} className="text-emerald-600" /> Periode:
+     </label>
+     <input
+      type="month"
+      value={selectedMonth}
+      onChange={(e) => setSelectedMonth(e.target.value)}
+      className="h-9 w-full sm:w-auto min-w-[155px] rounded-xl border-2 border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 text-xs font-bold text-slate-800 shadow-xs focus:border-emerald-500 focus:outline-none dark:bg-slate-900 dark:text-slate-200"
+     />
+    </div>
+   )}
 
- {/* Filter Tab 2: Sesi Pelajaran (Mata Pelajaran, Guru, Rombel, Tanggal) */}
- {activeTab === 'sesi-pelajaran' && (
- <>
- {/* Dropdown Mata Pelajaran dari Database */}
- <CustomSelect
- value={selectedSubjectId}
- onChange={(e) => setSelectedSubjectId(e.target.value)}
- className="w-full sm:w-auto min-w-[140px] rounded-2xl border border-emerald-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200 truncate"
- >
- <option value="">Semua Mata Pelajaran</option>
- {subjectOptions.map((subj) => (
- <option key={subj.id} value={subj.id}>
- {subj.name || subj.nama_matpel || subj.code}
- </option>
- ))}
- </CustomSelect>
+   {/* Filter Tab 2: Sesi Pelajaran (Mata Pelajaran, Guru, Rombel, Tanggal) */}
+   {activeTab === 'sesi-pelajaran' && (
+    <>
+     <HeroUiFilterSelect
+      value={selectedSubjectId}
+      onChange={(val) => { setSelectedSubjectId(val); setCurrentPage(1) }}
+      options={[
+       { value: '', label: 'Semua Mata Pelajaran' },
+       ...subjectOptions.map((subj) => ({
+        value: String(subj.id),
+        label: subj.name || subj.nama_matpel || subj.code,
+       })),
+      ]}
+      placeholder="Semua Mata Pelajaran"
+      icon={BookOpen}
+      ariaLabel="Filter mata pelajaran"
+      size="sm"
+      searchable
+      className="w-full sm:w-auto min-w-[180px]"
+     />
 
- {/* Dropdown Guru Pengajar dari Database */}
- <CustomSelect
- value={selectedTeacherId}
- onChange={(e) => setSelectedTeacherId(e.target.value)}
- className="w-full sm:w-auto min-w-[140px] rounded-2xl border border-emerald-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200 truncate"
- >
- <option value="">Semua Guru Pengajar</option>
- {teacherOptions.map((t) => (
- <option key={t.id} value={t.id}>
- {t.nama_lengkap || t.full_name || t.name} ({t.nip || 'NIP'})
- </option>
- ))}
- </CustomSelect>
+     <HeroUiFilterSelect
+      value={selectedTeacherId}
+      onChange={(val) => { setSelectedTeacherId(val); setCurrentPage(1) }}
+      options={[
+       { value: '', label: 'Semua Guru Pengajar' },
+       ...teacherOptions.map((t) => ({
+        value: String(t.id),
+        label: `${t.nama_lengkap || t.full_name || t.name} (${t.niy || t.nip || '-'})`,
+       })),
+      ]}
+      placeholder="Semua Guru Pengajar"
+      icon={UserRound}
+      ariaLabel="Filter guru pengajar"
+      size="sm"
+      searchable
+      className="w-full sm:w-auto min-w-[180px]"
+     />
 
- {/* Dropdown Rombel / Kelas */}
- <CustomSelect
- value={selectedClassId}
- onChange={(e) => setSelectedClassId(e.target.value)}
- className="w-full sm:w-auto min-w-[140px] rounded-2xl border border-emerald-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
- >
- <option value="">Semua Rombel</option>
- {classOptions.map((c) => (
- <option key={c.id} value={c.id}>
- {c.nama_kelas || c.name}
- </option>
- ))}
- </CustomSelect>
+     <HeroUiFilterSelect
+      value={selectedClassId}
+      onChange={(val) => { setSelectedClassId(val); setCurrentPage(1) }}
+      options={[
+       { value: '', label: 'Semua Rombel' },
+       ...classOptions.map((c) => ({
+        value: String(c.id),
+        label: c.nama_kelas || c.name,
+       })),
+      ]}
+      placeholder="Semua Rombel"
+      icon={GraduationCap}
+      ariaLabel="Filter rombel"
+      size="sm"
+      searchable
+      className="w-full sm:w-auto min-w-[150px]"
+     />
 
- {/* Date Filter */}
- <DatePicker
- value={selectedSessionDate}
- onChange={(e) => setSelectedSessionDate(e.target.value)}
- className="w-full sm:w-auto min-w-[140px]"
- inputClassName="h-8 text-xs font-semibold"
- />
- </>
- )}
+     <DatePicker
+      value={selectedSessionDate}
+      onChange={(e) => { setSelectedSessionDate(e.target.value); setCurrentPage(1) }}
+      className="w-full sm:w-auto min-w-[155px]"
+      inputClassName="h-9 rounded-xl border-2 border-emerald-200/80 dark:border-emerald-800/60 text-xs font-bold"
+     />
+    </>
+   )}
 
- {/* Filter Tab 3: Status Izin */}
- {activeTab === 'verifikasi' && (
- <CustomSelect
- value={permStatusFilter}
- onChange={(e) => setPermStatusFilter(e.target.value)}
- className="w-full sm:w-auto min-w-[140px] rounded-2xl border border-emerald-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
- >
- <option value="pending">Menunggu Verifikasi (Pending)</option>
- <option value="submitted">Submitted (Legacy)</option>
- <option value="approved">Disetujui (Approved)</option>
- <option value="rejected">Ditolak (Rejected)</option>
- <option value="all">Semua Status</option>
- </CustomSelect>
- )}
+   {/* Filter Tab 3: Status Izin */}
+   {activeTab === 'verifikasi' && (
+    <HeroUiFilterSelect
+     value={permStatusFilter}
+     onChange={(val) => { setPermStatusFilter(val); setCurrentPage(1) }}
+     options={[
+      { value: 'pending', label: 'Menunggu Verifikasi (Pending)' },
+      { value: 'submitted', label: 'Submitted (Legacy)' },
+      { value: 'approved', label: 'Disetujui (Approved)' },
+      { value: 'rejected', label: 'Ditolak (Rejected)' },
+      { value: 'all', label: 'Semua Status' },
+     ]}
+     placeholder="Status Verifikasi"
+     icon={Filter}
+     ariaLabel="Filter status izin"
+     size="sm"
+     className="w-full sm:w-auto min-w-[200px]"
+    />
+   )}
 
- {/* Filter Tab 4: Status Koreksi */}
- {activeTab === 'koreksi' && (
- <CustomSelect
- value={corrStatusFilter}
- onChange={(e) => setCorrStatusFilter(e.target.value)}
- className="w-full sm:w-auto min-w-[140px] rounded-2xl border border-emerald-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
- >
- <option value="submitted">Menunggu Persetujuan</option>
- <option value="approved">Disetujui (Approved)</option>
- <option value="rejected">Ditolak (Rejected)</option>
- <option value="all">Semua Status</option>
- </CustomSelect>
- )}
+   {/* Filter Tab 4: Status Koreksi */}
+   {activeTab === 'koreksi' && (
+    <HeroUiFilterSelect
+     value={corrStatusFilter}
+     onChange={(val) => { setCorrStatusFilter(val); setCurrentPage(1) }}
+     options={[
+      { value: 'submitted', label: 'Menunggu Persetujuan' },
+      { value: 'approved', label: 'Disetujui (Approved)' },
+      { value: 'rejected', label: 'Ditolak (Rejected)' },
+      { value: 'all', label: 'Semua Status' },
+     ]}
+     placeholder="Status Koreksi"
+     icon={Filter}
+     ariaLabel="Filter status koreksi"
+     size="sm"
+     className="w-full sm:w-auto min-w-[190px]"
+    />
+   )}
 
- {/* Filter Tab 5: Status Tindak Lanjut */}
- {activeTab === 'tindak-lanjut' && (
- <CustomSelect
- value={followUpStatusFilter}
- onChange={(e) => setFollowUpStatusFilter(e.target.value)}
- className="w-full sm:w-auto min-w-[140px] rounded-2xl border border-emerald-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
- >
- <option value="all">Semua Status Tindakan</option>
- <option value="new">Belum Ditangani (New)</option>
- <option value="in_progress">Dalam Proses</option>
- <option value="resolved">Selesai (Resolved)</option>
- <option value="closed">Closed (Ditutup)</option>
- </CustomSelect>
- )}
+   {/* Filter Tab 5: Status Tindak Lanjut */}
+   {activeTab === 'tindak-lanjut' && (
+    <HeroUiFilterSelect
+     value={followUpStatusFilter}
+     onChange={(val) => { setFollowUpStatusFilter(val); setCurrentPage(1) }}
+     options={[
+      { value: 'all', label: 'Semua Status Tindakan' },
+      { value: 'new', label: 'Belum Ditangani (New)' },
+      { value: 'in_progress', label: 'Dalam Proses' },
+      { value: 'resolved', label: 'Selesai (Resolved)' },
+      { value: 'closed', label: 'Closed (Ditutup)' },
+     ]}
+     placeholder="Status Tindakan"
+     icon={Filter}
+     ariaLabel="Filter status tindak lanjut"
+     size="sm"
+     className="w-full sm:w-auto min-w-[190px]"
+    />
+   )}
 
- <span className="text-xs font-medium text-slate-500">Tampilkan:</span>
- <CustomSelect
- value={perPage}
- onChange={(e) => {
- setPerPage(Number(e.target.value))
- setCurrentPage(1)
- }}
- className="rounded-2xl border border-emerald-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 shadow-sm dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
- >
- <option value={5}>5</option>
- <option value={10}>10</option>
- <option value={15}>15</option>
- <option value={25}>25</option>
- <option value={50}>50</option>
- <option value={100}>100</option>
- </CustomSelect>
- </div>
- </div>
+   {/* Baris per Halaman */}
+   <div className="flex items-center gap-2 shrink-0 sm:ml-auto">
+    <span className="text-xs font-bold text-slate-600 dark:text-slate-300">Tampilkan:</span>
+    <HeroUiFilterSelect
+     value={String(perPage)}
+     onChange={(val) => {
+      setPerPage(Number(val))
+      setCurrentPage(1)
+     }}
+     options={[
+      { value: '5', label: '5 baris' },
+      { value: '10', label: '10 baris' },
+      { value: '15', label: '15 baris' },
+      { value: '25', label: '25 baris' },
+      { value: '50', label: '50 baris' },
+      { value: '100', label: '100 baris' },
+     ]}
+     ariaLabel="Jumlah baris per halaman"
+     size="sm"
+     className="w-[115px]"
+    />
+   </div>
+
+   {(search || selectedSubjectId || selectedTeacherId || selectedClassId || selectedSessionDate) && (
+    <Button
+     variant="ghost"
+     appearance="outline"
+     size="xs"
+     onClick={() => {
+      setSearch('')
+      setSelectedSubjectId('')
+      setSelectedTeacherId('')
+      setSelectedClassId('')
+      setSelectedSessionDate('')
+      setCurrentPage(1)
+     }}
+     className="h-9 px-3 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 dark:border-rose-800/60 dark:text-rose-400 dark:hover:bg-rose-950/30 font-bold text-xs shrink-0"
+    >
+     Reset Filter
+    </Button>
+   )}
+  </div>
  </div>
 
  {/* Content Table Body (px-4 sm:px-6 md:px-8) */}
@@ -1160,22 +1167,21 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  />
  </div>
  ) : (
- <div className="overflow-x-auto px-4 sm:px-6 md:px-8 py-2">
+ <div className="app-data-table__viewport min-w-0 w-full overflow-x-auto">
  {/* Tab 1: Rekapitulasi Presensi */}
  {activeTab === 'rekap' && (
- <TableRoot fullBleed={false}>
- <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
- <TableRow>
- <TableHead className="w-12 text-center">#</TableHead>
- <TableHead>
+ <TableRoot fullBleed={true} className="w-full border-collapse min-w-full rounded-none border-x-0 border-y border-emerald-200/80 dark:border-emerald-800/60">
+ <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-emerald-950 dark:text-emerald-200">
+ <TableRow className="hover:bg-transparent border-b border-emerald-200/80 dark:border-emerald-800/60 bg-transparent">
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4 pl-5 sm:pl-6 md:pl-8">
  <div className="flex items-center gap-1">Siswa <ArrowBothDirectionHorizontal2 className="size-3.5" /></div>
  </TableHead>
- <TableHead className="text-center">Hadir (H)</TableHead>
- <TableHead className="text-center">Sakit (S)</TableHead>
- <TableHead className="text-center">Izin (I)</TableHead>
- <TableHead className="text-center">Alpa (A)</TableHead>
- <TableHead className="text-center">Terlambat (T)</TableHead>
- <TableHead className="text-center">Persentase Kehadiran</TableHead>
+ <TableHead className="text-center whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Hadir (H)</TableHead>
+ <TableHead className="text-center whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Sakit (S)</TableHead>
+ <TableHead className="text-center whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Izin (I)</TableHead>
+ <TableHead className="text-center whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Alpa (A)</TableHead>
+ <TableHead className="text-center whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Terlambat (T)</TableHead>
+ <TableHead className="text-center whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4 pr-5 sm:pr-6 md:pr-8">Persentase Kehadiran</TableHead>
  </TableRow>
  </TableHeader>
  <TableBody>
@@ -1190,9 +1196,8 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  const percentage = Math.round(((hadir + terlambat) / totalDays) * 100)
 
  return (
- <TableRow key={item.student_id || item.id || idx} className="hover:scale-[1.001] transition-all hover:bg-slate-50/90 dark:hover:bg-slate-800/60">
- <TableCell className="text-center font-medium text-slate-500">{rowNum}</TableCell>
- <TableCell>
+ <TableRow key={item.student_id || item.id || idx} className="border-b border-emerald-200/80 dark:border-emerald-800/60 transition-all duration-200 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 hover:shadow-xs">
+ <TableCell className="py-3.5 px-4 pl-5 sm:pl-6 md:pl-8">
  <div className="flex items-center gap-3">
  <Avatar size="sm">
  <AvatarFallback className="bg-blue-100 text-blue-700 font-bold dark:bg-blue-900 dark:text-blue-300">
@@ -1236,17 +1241,16 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
 
  {/* Tab 2: Sesi Pelajaran (Presensi Per Matpel & Guru) */}
  {activeTab === 'sesi-pelajaran' && (
- <TableRoot fullBleed={false}>
- <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
- <TableRow>
- <TableHead className="w-12 text-center">#</TableHead>
- <TableHead>Mata Pelajaran</TableHead>
- <TableHead>Guru Pengajar</TableHead>
- <TableHead>Rombel / Kelas</TableHead>
- <TableHead className="text-center">Tanggal & Pertemuan</TableHead>
- <TableHead className="text-center">Ringkasan Kehadiran</TableHead>
- <TableHead className="text-center">Status Sesi</TableHead>
- <TableHead className="text-right w-24">Aksi</TableHead>
+ <TableRoot fullBleed={true} className="w-full border-collapse min-w-full rounded-none border-x-0 border-y border-emerald-200/80 dark:border-emerald-800/60">
+ <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-emerald-950 dark:text-emerald-200">
+ <TableRow className="hover:bg-transparent border-b border-emerald-200/80 dark:border-emerald-800/60 bg-transparent">
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4 pl-5 sm:pl-6 md:pl-8">Mata Pelajaran</TableHead>
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Guru Pengajar</TableHead>
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Rombel / Kelas</TableHead>
+ <TableHead className="text-center whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Tanggal & Pertemuan</TableHead>
+ <TableHead className="text-center whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Ringkasan Kehadiran</TableHead>
+ <TableHead className="text-center whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Status Sesi</TableHead>
+ <TableHead className="text-right w-24 whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4 pr-5 sm:pr-6 md:pr-8"></TableHead>
  </TableRow>
  </TableHeader>
  <TableBody>
@@ -1266,10 +1270,9 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  setSelectedItem(item)
  setSessionDetailModalOpen(true)
  }}
- className="cursor-pointer hover:scale-[1.001] transition-all hover:bg-slate-50/90 dark:hover:bg-slate-800/60"
+ className="cursor-pointer border-b border-emerald-200/80 dark:border-emerald-800/60 transition-all duration-200 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 hover:shadow-xs"
  >
- <TableCell className="text-center font-medium text-slate-500">{rowNum}</TableCell>
- <TableCell>
+ <TableCell className="py-3.5 px-4 pl-5 sm:pl-6 md:pl-8">
  <div className="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
  <BookOpen size={14} className="text-emerald-600" /> {subjectName}
  </div>
@@ -1296,14 +1299,14 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  <TableCell className="text-center">
  {getStatusBadge(item.status)}
  </TableCell>
- <TableCell className="text-right" onClick={(e) => e.stopPropagation()}>
+ <TableCell className="text-right py-3.5 px-4 pr-5 sm:pr-6 md:pr-8" onClick={(e) => e.stopPropagation()}>
  <div className="flex items-center justify-end">
  <div className="group relative inline-flex">
  <button
  type="button"
  title="Lihat Detail Absen Sesi"
  aria-label="Lihat Detail Absen Sesi"
- className="flex size-8 items-center justify-center rounded-lg bg-indigo-100/90 text-indigo-600 hover:text-white dark:bg-indigo-950/60 dark:text-indigo-300 dark: dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer border border-emerald-600 h-9 px-4 text-sm font-medium"
+ className="flex size-8 items-center justify-center rounded-xl bg-indigo-100/90 text-indigo-600 hover:bg-indigo-600 hover:text-white dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md cursor-pointer"
  onClick={(e) => {
  e.stopPropagation()
  setSelectedItem(item)
@@ -1328,16 +1331,15 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
 
  {/* Tab 3: Verifikasi Izin / Sakit */}
  {activeTab === 'verifikasi' && (
- <TableRoot fullBleed={false}>
- <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
- <TableRow>
- <TableHead className="w-12 text-center">#</TableHead>
- <TableHead>Siswa & Kelas</TableHead>
- <TableHead>Jenis Izin</TableHead>
- <TableHead>Tanggal Mulai - Selesai</TableHead>
- <TableHead>Alasan / Keterangan</TableHead>
- <TableHead className="text-center">Status Verifikasi</TableHead>
- <TableHead className="text-right w-24">Aksi</TableHead>
+ <TableRoot fullBleed={true} className="w-full border-collapse min-w-full rounded-none border-x-0 border-y border-emerald-200/80 dark:border-emerald-800/60">
+ <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-emerald-950 dark:text-emerald-200">
+ <TableRow className="hover:bg-transparent border-b border-emerald-200/80 dark:border-emerald-800/60 bg-transparent">
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4 pl-5 sm:pl-6 md:pl-8">Siswa & Kelas</TableHead>
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Jenis Izin</TableHead>
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Tanggal Mulai - Selesai</TableHead>
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Alasan / Keterangan</TableHead>
+ <TableHead className="text-center whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Status Verifikasi</TableHead>
+ <TableHead className="text-right w-24 whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4 pr-5 sm:pr-6 md:pr-8"></TableHead>
  </TableRow>
  </TableHeader>
  <TableBody>
@@ -1350,10 +1352,9 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  <TableRow
  key={item.id || idx}
  onClick={() => handleOpenPermReview(item, 'approved')}
- className="cursor-pointer hover:scale-[1.001] transition-all hover:bg-slate-50/90 dark:hover:bg-slate-800/60"
+ className="cursor-pointer border-b border-emerald-200/80 dark:border-emerald-800/60 transition-all duration-200 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 hover:shadow-xs"
  >
- <TableCell className="text-center font-medium text-slate-500">{rowNum}</TableCell>
- <TableCell>
+ <TableCell className="py-3.5 px-4 pl-5 sm:pl-6 md:pl-8">
  <div className="font-extrabold text-slate-900 dark:text-white">{studentName}</div>
  <div className="text-xs font-medium text-slate-500">Kelas: {className}</div>
  </TableCell>
@@ -1362,7 +1363,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  {(item.permission_type || item.jenis || 'Izin').toUpperCase()}
  </Badge>
  </TableCell>
- <TableCell className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+ <TableCell className="whitespace-nowrap text-xs font-semibold text-slate-700 dark:text-slate-300">
  {item.start_date || item.tanggal} s/d {item.end_date || item.tanggal}
  </TableCell>
  <TableCell className="max-w-md truncate text-xs text-slate-600 dark:text-slate-400">
@@ -1423,17 +1424,16 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
 
  {/* Tab 4: Koreksi Presensi */}
  {activeTab === 'koreksi' && (
- <TableRoot fullBleed={false}>
- <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
- <TableRow>
- <TableHead className="w-12 text-center">#</TableHead>
- <TableHead>Siswa</TableHead>
- <TableHead>Mata Pelajaran & Tanggal</TableHead>
- <TableHead>Status Awal</TableHead>
- <TableHead>Usulan Koreksi</TableHead>
- <TableHead>Alasan Koreksi</TableHead>
- <TableHead className="text-center">Status Koreksi</TableHead>
- <TableHead className="text-right w-24">Aksi</TableHead>
+ <TableRoot fullBleed={true} className="w-full border-collapse min-w-full rounded-none border-x-0 border-y border-emerald-200/80 dark:border-emerald-800/60">
+ <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-emerald-950 dark:text-emerald-200">
+ <TableRow className="hover:bg-transparent border-b border-emerald-200/80 dark:border-emerald-800/60 bg-transparent">
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4 pl-5 sm:pl-6 md:pl-8">Siswa</TableHead>
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Mata Pelajaran & Tanggal</TableHead>
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Status Awal</TableHead>
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Usulan Koreksi</TableHead>
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Alasan Koreksi</TableHead>
+ <TableHead className="text-center whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Status Koreksi</TableHead>
+ <TableHead className="text-right w-24 whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4 pr-5 sm:pr-6 md:pr-8"></TableHead>
  </TableRow>
  </TableHeader>
  <TableBody>
@@ -1445,10 +1445,9 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  <TableRow
  key={item.id || idx}
  onClick={() => handleOpenCorrReview(item, 'approved')}
- className="cursor-pointer hover:scale-[1.001] transition-all hover:bg-slate-50/90 dark:hover:bg-slate-800/60"
+ className="cursor-pointer border-b border-emerald-200/80 dark:border-emerald-800/60 transition-all duration-200 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 hover:shadow-xs"
  >
- <TableCell className="text-center font-medium text-white">{rowNum}</TableCell>
- <TableCell>
+ <TableCell className="py-3.5 px-4 pl-5 sm:pl-6 md:pl-8">
  <div className="font-extrabold text-slate-900 dark:text-white">{studentName}</div>
  <div className="text-xs font-medium text-slate-500">Guru: {item.requested_by_name || '-'}</div>
  </TableCell>
@@ -1457,7 +1456,20 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  <div className="text-xs text-slate-400">{item.attendance_date || item.tanggal}</div>
  </TableCell>
  <TableCell>
- <Badge color="gray" size="sm">{item.original_status || 'ALPHA'}</Badge>
+ <Badge
+ color={
+ String(item.original_status || 'ALPHA').toUpperCase() === 'HADIR'
+ ? 'success'
+ : String(item.original_status || '').toUpperCase() === 'SAKIT'
+ ? 'blue'
+ : String(item.original_status || '').toUpperCase() === 'IZIN'
+ ? 'warning'
+ : 'error'
+ }
+ size="sm"
+ >
+ {item.original_status || 'ALPHA'}
+ </Badge>
  </TableCell>
  <TableCell>
  <Badge color="success" size="sm">{item.requested_status || 'HADIR'}</Badge>
@@ -1520,15 +1532,14 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
 
  {/* Tab 5: Tindak Lanjut Siswa */}
  {activeTab === 'tindak-lanjut' && (
- <TableRoot fullBleed={false}>
- <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
- <TableRow>
- <TableHead className="w-12 text-center">#</TableHead>
- <TableHead>Siswa & Rombel</TableHead>
- <TableHead>Bentuk Tindak Lanjut</TableHead>
- <TableHead>Tanggal Penanganan</TableHead>
- <TableHead>Catatan / Rekomendasi</TableHead>
- <TableHead className="text-center">Status Penanganan</TableHead>
+ <TableRoot fullBleed={true} className="w-full border-collapse min-w-full rounded-none border-x-0 border-y border-emerald-200/80 dark:border-emerald-800/60">
+ <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-emerald-950 dark:text-emerald-200">
+ <TableRow className="hover:bg-transparent border-b border-emerald-200/80 dark:border-emerald-800/60 bg-transparent">
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4 pl-5 sm:pl-6 md:pl-8">Siswa & Rombel</TableHead>
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Bentuk Tindak Lanjut</TableHead>
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Tanggal Penanganan</TableHead>
+ <TableHead className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4">Catatan / Rekomendasi</TableHead>
+ <TableHead className="text-center whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-emerald-950 dark:text-emerald-200 bg-transparent py-3.5 px-4 pr-5 sm:pr-6 md:pr-8">Status Penanganan</TableHead>
  </TableRow>
  </TableHeader>
  <TableBody>
@@ -1538,9 +1549,8 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  const className = item.student?.kelas?.nama_kelas || item.class_name || '-'
 
  return (
- <TableRow key={item.id || idx} className="hover:scale-[1.001] transition-all hover:bg-slate-50/90 dark:hover:bg-slate-800/60">
- <TableCell className="text-center font-medium text-white">{rowNum}</TableCell>
- <TableCell>
+ <TableRow key={item.id || idx} className="border-b border-emerald-200/80 dark:border-emerald-800/60 transition-all duration-200 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 hover:shadow-xs">
+ <TableCell className="py-3.5 px-4 pl-5 sm:pl-6 md:pl-8">
  <div className="font-extrabold text-slate-900 dark:text-white">{studentName}</div>
  <div className="text-xs font-medium text-slate-500">Kelas: {className}</div>
  </TableCell>
@@ -1869,6 +1879,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  onDownload={handleDownloadPdfTable}
  title="Data Presensi Siswa"
  />
+ <SmartScrollFab targetId="tabel-verifikasi-izin" downTooltip="Langsung ke Tabel Presensi" />
   </div>
  )
 }

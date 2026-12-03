@@ -166,6 +166,7 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
     const filteredMaterials = useMemo(() => {
         return safeMaterials.filter((m) => {
             const title = m.judul || m.title || ''
+            const topik = m.topik || ''
             const content = m.konten || m.catatan || m.ringkasan || m.isi || ''
             const subject = m.subject?.name || m.subject?.nama_mapel || m.mata_pelajaran || ''
             const type = String(m.tipe_materi || m.tipe || m.jenis_materi || '').toLowerCase()
@@ -174,6 +175,7 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
             const searchMatch =
                 !search ||
                 title.toLowerCase().includes(search.toLowerCase()) ||
+                topik.toLowerCase().includes(search.toLowerCase()) ||
                 content.toLowerCase().includes(search.toLowerCase()) ||
                 subject.toLowerCase().includes(search.toLowerCase()) ||
                 modul.toLowerCase().includes(search.toLowerCase())
@@ -374,7 +376,7 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
                                     <div className="flex items-center justify-between gap-2">
                                         <div className="flex items-center gap-2.5">
                                             <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl shadow-md ${tTheme.iconBg}`}>
-                                                <TypeIcon className="h-5 w-5 text-emerald-600" />
+                                                <TypeIcon className="h-5 w-5 text-white" />
                                             </div>
                                             <div>
                                                 <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${tTheme.badge}`}>
@@ -391,12 +393,17 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
                                         )}
                                     </div>
 
-                                    {/* Subject Badge */}
-                                    <div className="mt-3.5">
+                                    {/* Subject & Topik/Bab Badge */}
+                                    <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
                                         <span className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-extrabold uppercase tracking-wide ${sColor.pill}`}>
                                             <span className={`h-2 w-2 rounded-full ${sColor.dot}`} />
                                             {subjectName}
                                         </span>
+                                        {item.topik && (
+                                            <span className="inline-flex items-center rounded-lg border border-teal-200/80 dark:border-teal-800/60 bg-teal-50 dark:bg-teal-950/60 px-2 py-0.5 text-[10px] font-bold text-teal-800 dark:text-teal-300">
+                                                {item.topik}
+                                            </span>
+                                        )}
                                     </div>
 
                                     {/* Title */}

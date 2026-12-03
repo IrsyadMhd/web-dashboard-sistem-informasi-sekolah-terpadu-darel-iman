@@ -283,4 +283,14 @@ export const lmsPresensiService = {
     const response = await api.get(`/lesson-attendance/sessions/${id}/scan-logs`, { params })
     return response.data
   },
+
+  getKbmLiveStatus: async (params = {}) => {
+    const response = await api.get('/lesson-attendance/kbm-live-status', { params })
+    return response.data
+  },
+
+  assignSubstitute: async (scheduleId, payload) => {
+    const response = await api.post(`/lesson-attendance/schedules/${scheduleId}/assign-substitute`, payload)
+    return response.data
+  },
 }

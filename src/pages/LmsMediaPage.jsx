@@ -1076,7 +1076,7 @@ export default function LmsMediaPage({ embedded = false, hideBreadcrumb = false,
     },
     {
       key: 'urutan',
-      label: 'Urutan',
+      label: 'Urutan', sortable: true,
       width: '8%',
       align: 'center',
       render: (item) => (
@@ -1087,7 +1087,7 @@ export default function LmsMediaPage({ embedded = false, hideBreadcrumb = false,
     },
     {
       key: 'nama_media',
-      label: 'Nama Media / Lampiran',
+      label: 'Nama Media / Lampiran', sortable: true,
       render: (item) => (
         <div>
           <div className="font-extrabold text-slate-900 dark:text-white line-clamp-1">{item?.judul || item?.nama_media}</div>
@@ -1111,13 +1111,13 @@ export default function LmsMediaPage({ embedded = false, hideBreadcrumb = false,
     },
     {
       key: 'tipe_media',
-      label: 'Tipe Media',
+      label: 'Tipe Media', sortable: true,
       align: 'center',
       render: (item) => getTipeBadge(item?.tipe_media),
     },
     {
       key: 'materi',
-      label: 'Materi Pembelajaran',
+      label: 'Materi Pembelajaran', sortable: true,
       render: (item) => (
         <div>
           <div className="font-semibold text-slate-800 dark:text-slate-200 line-clamp-1">{item?.materi?.judul_materi || '-'}</div>
@@ -1129,7 +1129,7 @@ export default function LmsMediaPage({ embedded = false, hideBreadcrumb = false,
     },
     {
       key: 'ukuran_durasi',
-      label: 'Ukuran / Durasi',
+      label: 'Ukuran / Durasi', sortable: true,
       align: 'center',
       render: (item) => (
         <div className="text-xs font-medium text-slate-500 dark:text-slate-400">

@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, Component, useEffect } from 'react'
 import { Navigate, Outlet, createBrowserRouter, useSearchParams, useLocation, RouterProvider } from 'react-router-dom'
+import PortalGateRouteGuard from '../components/portal/PortalGateRouteGuard'
 
 const DashboardLayout = lazy(() => import('../layouts/DashboardLayout'))
 const DashboardPage = lazy(() => import('../pages/DashboardPage'))
@@ -116,6 +117,7 @@ const AcademicLmsContainerPage = lazy(() => import('../pages/AcademicLmsContaine
 const NewsManagementPage = lazy(() => import('../pages/NewsManagementPage'))
 const BantuanPage = lazy(() => import('../pages/BantuanPage'))
 const StudentBillsManagementPage = lazy(() => import('../pages/finance/StudentBillsManagementPage'))
+const WalletGovernancePage = lazy(() => import('../pages/finance/WalletGovernancePage'))
 
 const FoundationDashboardPage = lazy(() => import('../pages/foundation/FoundationDashboardPage').then(m => ({ default: m.FoundationDashboardPage })))
 const FoundationUnitsPage = lazy(() => import('../pages/foundation/FoundationUnitsPage').then(m => ({ default: m.FoundationUnitsPage })))
@@ -539,9 +541,11 @@ const router = createBrowserRouter([
             <DashboardLayout />
           </BungkusLazy>
         ),
-        children: [{ element: <RouteRole allow={['Orang Tua', 'Orangtua', 'Wali Murid', 'orang_tua', 'parent']} />, children: [
-          { index: true, element: <BungkusLazy><ParentPortalPage /></BungkusLazy> },
-        ] }],
+        children: [{
+          element: <RouteRole allow={['Orang Tua', 'Orangtua', 'Wali Murid', 'orang_tua', 'parent']} />, children: [
+            { index: true, element: <BungkusLazy><ParentPortalPage /></BungkusLazy> },
+          ]
+        }],
       },
       {
         path: '/portal-siswa',
@@ -550,24 +554,26 @@ const router = createBrowserRouter([
             <DashboardLayout />
           </BungkusLazy>
         ),
-        children: [{ element: <RouteRole allow={['Siswa', 'siswa', 'student', 'Orang Tua', 'Orangtua', 'Wali Murid', 'orang_tua', 'parent']} />, children: [
-          { index: true, element: <BungkusLazy><StudentPortalPage section="ringkasan" /></BungkusLazy> },
-          { path: 'profil', element: <BungkusLazy><StudentPortalPage section="profile" /></BungkusLazy> },
-          { path: 'informasi-sekolah', element: <BungkusLazy><StudentPortalPage section="announcements" /></BungkusLazy> },
-          { path: 'jadwal', element: <BungkusLazy><StudentPortalPage section="schedules" /></BungkusLazy> },
-          { path: 'materi', element: <BungkusLazy><StudentPortalPage section="materials" /></BungkusLazy> },
-          { path: 'tugas', element: <BungkusLazy><StudentPortalPage section="assignments" /></BungkusLazy> },
-          { path: 'tahfizh', element: <BungkusLazy><StudentPortalPage section="tahfizh" /></BungkusLazy> },
-          { path: 'nilai', element: <BungkusLazy><StudentPortalPage section="grades" /></BungkusLazy> },
-          { path: 'komentar-guru', element: <BungkusLazy><StudentPortalPage section="student-notes" /></BungkusLazy> },
-          { path: 'tata-tertib', element: <BungkusLazy><StudentPortalPage section="discipline" /></BungkusLazy> },
-          { path: 'mutabaah', element: <BungkusLazy><StudentPortalPage section="mutabaah" /></BungkusLazy> },
-          { path: 'absensi', element: <BungkusLazy><StudentPortalPage section="attendance" /></BungkusLazy> },
-          { path: 'kisi-kisi', element: <BungkusLazy><StudentPortalPage section="kisi" /></BungkusLazy> },
-          { path: 'ujian-cbt', element: <BungkusLazy><StudentPortalPage section="ujian" /></BungkusLazy> },
-          { path: 'hasil', element: <BungkusLazy><StudentPortalPage section="hasil" /></BungkusLazy> },
-          { path: 'tagihan', element: <BungkusLazy><StudentPortalPage section="bills" /></BungkusLazy> },
-        ] }],
+        children: [{
+          element: <RouteRole allow={['Siswa', 'siswa', 'student', 'Orang Tua', 'Orangtua', 'Wali Murid', 'orang_tua', 'parent']} />, children: [
+            { index: true, element: <BungkusLazy><StudentPortalPage section="ringkasan" /></BungkusLazy> },
+            { path: 'profil', element: <BungkusLazy><StudentPortalPage section="profile" /></BungkusLazy> },
+            { path: 'informasi-sekolah', element: <BungkusLazy><StudentPortalPage section="announcements" /></BungkusLazy> },
+            { path: 'jadwal', element: <BungkusLazy><StudentPortalPage section="schedules" /></BungkusLazy> },
+            { path: 'materi', element: <BungkusLazy><StudentPortalPage section="materials" /></BungkusLazy> },
+            { path: 'tugas', element: <BungkusLazy><StudentPortalPage section="assignments" /></BungkusLazy> },
+            { path: 'tahfizh', element: <BungkusLazy><StudentPortalPage section="tahfizh" /></BungkusLazy> },
+            { path: 'nilai', element: <BungkusLazy><StudentPortalPage section="grades" /></BungkusLazy> },
+            { path: 'komentar-guru', element: <BungkusLazy><StudentPortalPage section="student-notes" /></BungkusLazy> },
+            { path: 'tata-tertib', element: <BungkusLazy><StudentPortalPage section="discipline" /></BungkusLazy> },
+            { path: 'mutabaah', element: <BungkusLazy><StudentPortalPage section="mutabaah" /></BungkusLazy> },
+            { path: 'absensi', element: <BungkusLazy><StudentPortalPage section="attendance" /></BungkusLazy> },
+            { path: 'kisi-kisi', element: <BungkusLazy><StudentPortalPage section="kisi" /></BungkusLazy> },
+            { path: 'ujian-cbt', element: <BungkusLazy><StudentPortalPage section="ujian" /></BungkusLazy> },
+            { path: 'hasil', element: <BungkusLazy><StudentPortalPage section="hasil" /></BungkusLazy> },
+            { path: 'tagihan', element: <BungkusLazy><StudentPortalPage section="bills" /></BungkusLazy> },
+          ]
+        }],
       },
       {
         path: '/portal',
@@ -580,9 +586,11 @@ const router = createBrowserRouter([
             <DashboardLayout />
           </BungkusLazy>
         ),
-        children: [{ element: <RouteRole allow={['Orang Tua', 'Orangtua', 'Wali Murid', 'orang_tua', 'parent']} />, children: [
-          { index: true, element: <BungkusLazy><ParentPortalPage /></BungkusLazy> },
-        ] }],
+        children: [{
+          element: <RouteRole allow={['Orang Tua', 'Orangtua', 'Wali Murid', 'orang_tua', 'parent']} />, children: [
+            { index: true, element: <BungkusLazy><ParentPortalPage /></BungkusLazy> },
+          ]
+        }],
       },
       {
         path: '/portal/siswa',
@@ -591,9 +599,11 @@ const router = createBrowserRouter([
             <DashboardLayout />
           </BungkusLazy>
         ),
-        children: [{ element: <RouteRole allow={['Siswa', 'siswa', 'student']} />, children: [
-          { index: true, element: <BungkusLazy><StudentPortalPage section="ringkasan" /></BungkusLazy> },
-        ] }],
+        children: [{
+          element: <RouteRole allow={['Siswa', 'siswa', 'student']} />, children: [
+            { index: true, element: <BungkusLazy><StudentPortalPage section="ringkasan" /></BungkusLazy> },
+          ]
+        }],
       },
       {
         path: '/portal/alumni',
@@ -602,9 +612,11 @@ const router = createBrowserRouter([
             <DashboardLayout />
           </BungkusLazy>
         ),
-        children: [{ element: <RouteRole allow={['Alumni', 'Super Admin', 'SuperAdmin']} />, children: [
-          { index: true, element: <BungkusLazy><AlumniPortalPage /></BungkusLazy> },
-        ] }],
+        children: [{
+          element: <RouteRole allow={['Alumni', 'Super Admin', 'SuperAdmin']} />, children: [
+            { index: true, element: <BungkusLazy><AlumniPortalPage /></BungkusLazy> },
+          ]
+        }],
       },
       {
         path: '/portal-alumni',
@@ -613,9 +625,11 @@ const router = createBrowserRouter([
             <DashboardLayout />
           </BungkusLazy>
         ),
-        children: [{ element: <RouteRole allow={['Alumni', 'Super Admin', 'SuperAdmin']} />, children: [
-          { index: true, element: <BungkusLazy><AlumniPortalPage /></BungkusLazy> },
-        ] }],
+        children: [{
+          element: <RouteRole allow={['Alumni', 'Super Admin', 'SuperAdmin']} />, children: [
+            { index: true, element: <BungkusLazy><AlumniPortalPage /></BungkusLazy> },
+          ]
+        }],
       },
       {
         path: '/musyrif',
@@ -653,7 +667,7 @@ const router = createBrowserRouter([
           { index: true, element: <AbsensiIndex /> },
           { path: 'dashboard-guru', element: <Navigate to="/portal-guru" replace /> },
           { path: 'kbm', element: <Navigate to="/dashboard/absensi-pembelajaran" replace /> },
-          { path: 'gerbang', element: <Navigate to="/dashboard/absensi-gerbang" replace /> },
+          { path: 'gerbang', element: <Navigate to="/dashboard/rekap-absensi-gerbang" replace /> },
           { path: 'ibadah', element: <Navigate to="/dashboard/absensi-ibadah" replace /> },
           { path: 'ibadah-siswa', element: <Navigate to="/dashboard/absensi-ibadah-siswa" replace /> },
           { path: 'jadwal-mengajar', element: <Navigate to="/portal-guru/workspace?tab=jadwal" replace /> },
@@ -680,16 +694,20 @@ const router = createBrowserRouter([
           { path: 'koreksi', element: <BungkusLazy><AttendanceCorrectionPage /></BungkusLazy> },
           { path: 'tindak-lanjut', element: <BungkusLazy><AttendanceFollowUpListPage /></BungkusLazy> },
           { path: 'tindak-lanjut/tambah', element: <BungkusLazy><AttendanceFollowUpListPage /></BungkusLazy> },
-          { element: <RouteRole allow={['Siswa', 'siswa', 'student']} />, children: [
-            { element: <PermissionElement any={['student_attendance.view_own']} />, children: [
-              { path: 'kehadiran-saya', element: <BungkusLazy><StudentAttendancePage /></BungkusLazy> },
-              { path: 'riwayat-saya', element: <BungkusLazy><StudentAttendanceHistoryPage /></BungkusLazy> },
-            ] },
-            { path: 'pengajuan-izin', element: <Navigate to="/portal-siswa" replace /> },
-            { path: 'pengajuan-izin/tambah', element: <Navigate to="/portal-siswa" replace /> },
-            { path: 'pengajuan-izin/:id', element: <Navigate to="/portal-siswa" replace /> },
-            { path: 'pengajuan-izin/:id/edit', element: <Navigate to="/portal-siswa" replace /> },
-          ] },
+          {
+            element: <RouteRole allow={['Siswa', 'siswa', 'student']} />, children: [
+              {
+                element: <PermissionElement any={['student_attendance.view_own']} />, children: [
+                  { path: 'kehadiran-saya', element: <BungkusLazy><StudentAttendancePage /></BungkusLazy> },
+                  { path: 'riwayat-saya', element: <BungkusLazy><StudentAttendanceHistoryPage /></BungkusLazy> },
+                ]
+              },
+              { path: 'pengajuan-izin', element: <Navigate to="/portal-siswa" replace /> },
+              { path: 'pengajuan-izin/tambah', element: <Navigate to="/portal-siswa" replace /> },
+              { path: 'pengajuan-izin/:id', element: <Navigate to="/portal-siswa" replace /> },
+              { path: 'pengajuan-izin/:id/edit', element: <Navigate to="/portal-siswa" replace /> },
+            ]
+          },
           { path: 'laporan', element: <BungkusLazy><AttendanceReportPage /></BungkusLazy> },
           { path: 'rekap-data', element: <Navigate to="/absensi/laporan" replace /> },
           // Fail closed for unknown attendance URLs. Rendering the generic
@@ -729,111 +747,113 @@ const router = createBrowserRouter([
               </BungkusLazy>
             ),
           },
-           {
-             path: 'yayasan/laporan/prestasi',
-             element: (
-               <PermissionElement
-                 roles={[...ROLES.KEPALA_SEKOLAH, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.WAKA_KESISWAAN, ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN]}
-                 any={['kesiswaan.rekap_prestasi', 'kesiswaan.prestasi_rekapitulasi', 'report.prestasi.view', 'report.view', 'foundation.report.view', 'dashboard.pemantauan.lihat']}
-               >
-                 <BungkusLazy>
-                   <FoundationLaporanPrestasiPage />
-                 </BungkusLazy>
-               </PermissionElement>
-             ),
-           },
-           {
-             path: 'yayasan',
-             element: (
-               <PermissionElement
-                 any={[
-                   'foundation.dashboard.view',
-                   'foundation.unit.view',
-                   'foundation.employee.view',
-                   'foundation.student.view',
-                   'foundation.report.view',
-                 ]}
-                 roles={[
-                   'Yayasan',
-                   'Ketua Yayasan',
-                   'Pengurus Yayasan',
-                   'Sekretaris Yayasan',
-                   'Bendahara Yayasan',
-                   'ketua_yayasan',
-                   'pengurus_yayasan',
-                   'sekretaris_yayasan',
-                   'bendahara_yayasan',
-                 ]}
-               />
-             ),
-             children: [
-               { index: true, element: <BungkusLazy><FoundationDashboardPage /></BungkusLazy> },
-               { path: 'unit-pendidikan', element: (
+          {
+            path: 'yayasan/laporan/prestasi',
+            element: (
+              <PermissionElement
+                roles={[...ROLES.KEPALA_SEKOLAH, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.WAKA_KESISWAAN, ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN]}
+                any={['kesiswaan.rekap_prestasi', 'kesiswaan.prestasi_rekapitulasi', 'report.prestasi.view', 'report.view', 'foundation.report.view', 'dashboard.pemantauan.lihat']}
+              >
+                <BungkusLazy>
+                  <FoundationLaporanPrestasiPage />
+                </BungkusLazy>
+              </PermissionElement>
+            ),
+          },
+          {
+            path: 'yayasan',
+            element: (
+              <PermissionElement
+                any={[
+                  'foundation.dashboard.view',
+                  'foundation.unit.view',
+                  'foundation.employee.view',
+                  'foundation.student.view',
+                  'foundation.report.view',
+                ]}
+                roles={[
+                  'Yayasan',
+                  'Ketua Yayasan',
+                  'Pengurus Yayasan',
+                  'Sekretaris Yayasan',
+                  'Bendahara Yayasan',
+                  'ketua_yayasan',
+                  'pengurus_yayasan',
+                  'sekretaris_yayasan',
+                  'bendahara_yayasan',
+                ]}
+              />
+            ),
+            children: [
+              { index: true, element: <BungkusLazy><FoundationDashboardPage /></BungkusLazy> },
+              {
+                path: 'unit-pendidikan', element: (
                   <PermissionElement any={['unit.view', 'unit.view_all', 'foundation.unit.view']} deniedRoles={['Kepala Sekolah', 'kepala_sekolah', 'KepalaSekolah', 'kepsek', 'Divisi Pendidikan', 'divisi_pendidikan', 'DivisiPendidikan', 'Kepala Bidang Pendidikan']}>
                     <BungkusLazy><FoundationUnitsPage /></BungkusLazy>
                   </PermissionElement>
-                ) },
-               { path: 'unit-pendidikan/:id', element: <BungkusLazy><FoundationUnitDetailPage /></BungkusLazy> },
-               { path: 'struktur-organisasi', element: <BungkusLazy><FoundationOrgStructurePage /></BungkusLazy> },
-               { path: 'pegawai-guru', element: <BungkusLazy><FoundationEmployeesPage /></BungkusLazy> },
-               { path: 'pegawai-guru/:id', element: <BungkusLazy><FoundationEmployeesPage /></BungkusLazy> },
-               { path: 'siswa', element: <BungkusLazy><FoundationStudentsPage /></BungkusLazy> },
-               { path: 'siswa/:id', element: <BungkusLazy><FoundationStudentsPage /></BungkusLazy> },
-               { path: 'siswa-baru', element: <BungkusLazy><FoundationNewStudentsPage /></BungkusLazy> },
-               { path: 'mutasi-siswa', element: <BungkusLazy><FoundationMutationsPage /></BungkusLazy> },
-               { path: 'kelulusan-alumni', element: <BungkusLazy><FoundationGraduationAlumniPage /></BungkusLazy> },
-               { path: 'informasi-sekolah', element: <BungkusLazy><FoundationInformationPage /></BungkusLazy> },
-               { path: 'berita-informasi', element: <PermissionElement roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH, ...ROLES.WAKA, ...ROLES.TATA_USAHA]} deniedRoles={ROLES.GURU} any={['foundation.information.view', 'sekolah.informasi_sekolah', 'sistem.master_data']}><BungkusLazy><NewsManagementPage /></BungkusLazy></PermissionElement> },
-               { path: 'laporan', element: <BungkusLazy><FoundationReportsPage /></BungkusLazy> },
-               { path: 'laporan/sdm', element: <BungkusLazy><FoundationLaporanSdmPage /></BungkusLazy> },
-               { path: 'laporan/siswa', element: <BungkusLazy><FoundationLaporanSiswaPage /></BungkusLazy> },
-               { path: 'laporan/tahfizh', element: <BungkusLazy><LaporanTahfizhPage /></BungkusLazy> },
-               { path: 'laporan/mutasi', element: <BungkusLazy><FoundationLaporanMutasiPage /></BungkusLazy> },
-               { path: 'laporan/kelulusan', element: <BungkusLazy><FoundationLaporanKelulusanPage /></BungkusLazy> },
-               { path: 'laporan/alumni', element: <BungkusLazy><FoundationLaporanAlumniPage /></BungkusLazy> },
-               { path: 'laporan/lintas-unit', element: <BungkusLazy><FoundationLaporanLintasUnitPage /></BungkusLazy> },
-               { path: 'laporan/prestasi', element: <BungkusLazy><FoundationLaporanPrestasiPage /></BungkusLazy> },
-               { path: 'notifikasi', element: <BungkusLazy><FoundationNotificationsPage /></BungkusLazy> },
-               { path: 'profil', element: <BungkusLazy><FoundationProfilePage /></BungkusLazy> },
-             ],
-           },
-            { path: 'guru', element: <Navigate to="/portal-guru/workspace" replace /> },
-            { path: 'kepala-sekolah', element: <PermissionElement roles={[...ROLES.KEPALA_SEKOLAH, ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN]} any={['dashboard.kepala-sekolah.view', 'dashboard.kepala_sekolah.view', 'kepala_sekolah.dashboard']}><BungkusLazy><KepalaSekolahDashboardPage /></BungkusLazy></PermissionElement> },
-           { path: 'wali-kelas', element: <PermissionElement any={['dashboard.guru.view']}><BungkusLazy><WaliKelasDashboardPage /></BungkusLazy></PermissionElement> },
-           {
-             path: 'divisi-pendidikan',
-             element: (
-               <PermissionElement
-                 roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH]}
-                 any={['dashboard.divisi-pendidikan.view', 'foundation.dashboard.view', 'dashboard.kepala-sekolah.view', 'divisi.monitoring']}
-               >
-                 <BungkusLazy>
-                   <DivisiPendidikanDashboardPage />
-                 </BungkusLazy>
-               </PermissionElement>
-             ),
-           },
-           {
-             path: 'divisi-pendidikan/workspace',
-             element: (
-               <PermissionElement
-                 roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH]}
-                 any={['dashboard.divisi-pendidikan.view', 'foundation.dashboard.view', 'dashboard.kepala-sekolah.view', 'divisi.monitoring']}
-               >
-                 <BungkusLazy>
-                   <DivisiPendidikanWorkspacePage />
-                 </BungkusLazy>
-               </PermissionElement>
-             ),
-           },
-           { path: 'waka-kurikulum', element: <PermissionElement any={['dashboard.waka-kurikulum.view']}><BungkusLazy><WakaKurikulumDashboardPage /></BungkusLazy></PermissionElement> },
-           { path: 'waka-kesiswaan', element: <PermissionElement any={['dashboard.waka-kesiswaan.view']}><BungkusLazy><WakaKesiswaanDashboardPage /></BungkusLazy></PermissionElement> },
-           { path: 'tata-usaha', element: <PermissionElement any={['dashboard.tata-usaha.view']}><BungkusLazy><TataUsahaDashboardPage /></BungkusLazy></PermissionElement> },
-           { path: 'guru-tahfizh', element: <PermissionElement roles={['Guru Tahfizh', 'guru_tahfizh', 'Musyrif', 'musyrif', 'Musyrifah', 'musyrifah', 'Musyrif / Musyrifah', ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.KEPALA_SEKOLAH]} deniedRoles={['Yayasan', 'Ketua Yayasan', 'ketua_yayasan', 'sekretaris_yayasan', 'bendahara_yayasan', 'pengurus_yayasan', 'Pengurus Yayasan', 'Pengurus', 'Tata Usaha', 'TU', 'tu', 'tata_usaha', 'Operator', 'operator', 'Orang Tua', 'orang_tua', 'Siswa', 'siswa']} any={['dashboard.guru-tahfizh.view', 'dashboard.kepala-sekolah.view']}><BungkusLazy><GuruTahfizhDashboardPage /></BungkusLazy></PermissionElement> },
-           { path: 'guru-bk', element: <PermissionElement any={['dashboard.guru-bk.view']}><BungkusLazy><GuruBkDashboardPage /></BungkusLazy></PermissionElement> },
-           { path: 'operator', element: <PermissionElement any={['dashboard.operator.view']}><BungkusLazy><OperatorDashboardPage /></BungkusLazy></PermissionElement> },
-            { path: 'musyrif', element: <PermissionElement any={['dashboard.musyrif.view', 'dashboard.guru-tahfizh.view', 'dormitory.view']} deniedRoles={['Yayasan', 'Ketua Yayasan', 'ketua_yayasan', 'sekretaris_yayasan', 'bendahara_yayasan', 'pengurus_yayasan', 'Pengurus Yayasan', 'Pengurus', 'Kepala Sekolah', 'kepala_sekolah', 'KepalaSekolah', 'kepsek', 'Tata Usaha', 'TU', 'tu', 'tata_usaha', 'Operator', 'operator']}><BungkusLazy><MusyrifDashboardPage /></BungkusLazy></PermissionElement> },
-           { path: 'asrama/izin', element: <PermissionElement any={['dashboard.guru-tahfizh.view', 'dashboard.musyrif.view', 'dormitory.view', 'asrama.activity.view', 'dormitory.permission.approve', 'dormitory.manage']} deniedRoles={['Yayasan', 'Ketua Yayasan', 'ketua_yayasan', 'sekretaris_yayasan', 'bendahara_yayasan', 'pengurus_yayasan', 'Pengurus Yayasan', 'Pengurus', 'Kepala Sekolah', 'kepala_sekolah', 'KepalaSekolah', 'kepsek', 'Tata Usaha', 'TU', 'tu', 'tata_usaha', 'Operator', 'operator']}><BungkusLazy><MusyrifDashboardPage defaultTab="perizinan" /></BungkusLazy></PermissionElement> },
+                )
+              },
+              { path: 'unit-pendidikan/:id', element: <BungkusLazy><FoundationUnitDetailPage /></BungkusLazy> },
+              { path: 'struktur-organisasi', element: <BungkusLazy><FoundationOrgStructurePage /></BungkusLazy> },
+              { path: 'pegawai-guru', element: <BungkusLazy><FoundationEmployeesPage /></BungkusLazy> },
+              { path: 'pegawai-guru/:id', element: <BungkusLazy><FoundationEmployeesPage /></BungkusLazy> },
+              { path: 'siswa', element: <BungkusLazy><FoundationStudentsPage /></BungkusLazy> },
+              { path: 'siswa/:id', element: <BungkusLazy><FoundationStudentsPage /></BungkusLazy> },
+              { path: 'siswa-baru', element: <BungkusLazy><FoundationNewStudentsPage /></BungkusLazy> },
+              { path: 'mutasi-siswa', element: <BungkusLazy><FoundationMutationsPage /></BungkusLazy> },
+              { path: 'kelulusan-alumni', element: <BungkusLazy><FoundationGraduationAlumniPage /></BungkusLazy> },
+              { path: 'informasi-sekolah', element: <BungkusLazy><FoundationInformationPage /></BungkusLazy> },
+              { path: 'berita-informasi', element: <PermissionElement roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH, ...ROLES.WAKA, ...ROLES.TATA_USAHA]} deniedRoles={ROLES.GURU} any={['foundation.information.view', 'sekolah.informasi_sekolah', 'sistem.master_data']}><BungkusLazy><NewsManagementPage /></BungkusLazy></PermissionElement> },
+              { path: 'laporan', element: <BungkusLazy><FoundationReportsPage /></BungkusLazy> },
+              { path: 'laporan/sdm', element: <BungkusLazy><FoundationLaporanSdmPage /></BungkusLazy> },
+              { path: 'laporan/siswa', element: <BungkusLazy><FoundationLaporanSiswaPage /></BungkusLazy> },
+              { path: 'laporan/tahfizh', element: <BungkusLazy><LaporanTahfizhPage /></BungkusLazy> },
+              { path: 'laporan/mutasi', element: <BungkusLazy><FoundationLaporanMutasiPage /></BungkusLazy> },
+              { path: 'laporan/kelulusan', element: <BungkusLazy><FoundationLaporanKelulusanPage /></BungkusLazy> },
+              { path: 'laporan/alumni', element: <BungkusLazy><FoundationLaporanAlumniPage /></BungkusLazy> },
+              { path: 'laporan/lintas-unit', element: <BungkusLazy><FoundationLaporanLintasUnitPage /></BungkusLazy> },
+              { path: 'laporan/prestasi', element: <BungkusLazy><FoundationLaporanPrestasiPage /></BungkusLazy> },
+              { path: 'notifikasi', element: <BungkusLazy><FoundationNotificationsPage /></BungkusLazy> },
+              { path: 'profil', element: <BungkusLazy><FoundationProfilePage /></BungkusLazy> },
+            ],
+          },
+          { path: 'guru', element: <Navigate to="/portal-guru/workspace" replace /> },
+          { path: 'kepala-sekolah', element: <PermissionElement roles={[...ROLES.KEPALA_SEKOLAH, ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN]} any={['dashboard.kepala-sekolah.view', 'dashboard.kepala_sekolah.view', 'kepala_sekolah.dashboard']}><BungkusLazy><KepalaSekolahDashboardPage /></BungkusLazy></PermissionElement> },
+          { path: 'wali-kelas', element: <PermissionElement any={['dashboard.guru.view']}><BungkusLazy><WaliKelasDashboardPage /></BungkusLazy></PermissionElement> },
+          {
+            path: 'divisi-pendidikan',
+            element: (
+              <PermissionElement
+                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH]}
+                any={['dashboard.divisi-pendidikan.view', 'foundation.dashboard.view', 'dashboard.kepala-sekolah.view', 'divisi.monitoring']}
+              >
+                <BungkusLazy>
+                  <DivisiPendidikanDashboardPage />
+                </BungkusLazy>
+              </PermissionElement>
+            ),
+          },
+          {
+            path: 'divisi-pendidikan/workspace',
+            element: (
+              <PermissionElement
+                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH]}
+                any={['dashboard.divisi-pendidikan.view', 'foundation.dashboard.view', 'dashboard.kepala-sekolah.view', 'divisi.monitoring']}
+              >
+                <BungkusLazy>
+                  <DivisiPendidikanWorkspacePage />
+                </BungkusLazy>
+              </PermissionElement>
+            ),
+          },
+          { path: 'waka-kurikulum', element: <PermissionElement any={['dashboard.waka-kurikulum.view']}><BungkusLazy><WakaKurikulumDashboardPage /></BungkusLazy></PermissionElement> },
+          { path: 'waka-kesiswaan', element: <PermissionElement any={['dashboard.waka-kesiswaan.view']}><BungkusLazy><WakaKesiswaanDashboardPage /></BungkusLazy></PermissionElement> },
+          { path: 'tata-usaha', element: <PermissionElement any={['dashboard.tata-usaha.view']}><BungkusLazy><TataUsahaDashboardPage /></BungkusLazy></PermissionElement> },
+          { path: 'guru-tahfizh', element: <PermissionElement roles={['Guru Tahfizh', 'guru_tahfizh', 'Musyrif', 'musyrif', 'Musyrifah', 'musyrifah', 'Musyrif / Musyrifah', ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.KEPALA_SEKOLAH]} deniedRoles={['Yayasan', 'Ketua Yayasan', 'ketua_yayasan', 'sekretaris_yayasan', 'bendahara_yayasan', 'pengurus_yayasan', 'Pengurus Yayasan', 'Pengurus', 'Tata Usaha', 'TU', 'tu', 'tata_usaha', 'Operator', 'operator', 'Orang Tua', 'orang_tua', 'Siswa', 'siswa']} any={['dashboard.guru-tahfizh.view', 'dashboard.kepala-sekolah.view']}><BungkusLazy><GuruTahfizhDashboardPage /></BungkusLazy></PermissionElement> },
+          { path: 'guru-bk', element: <PermissionElement any={['dashboard.guru-bk.view']}><BungkusLazy><GuruBkDashboardPage /></BungkusLazy></PermissionElement> },
+          { path: 'operator', element: <PermissionElement any={['dashboard.operator.view']}><BungkusLazy><OperatorDashboardPage /></BungkusLazy></PermissionElement> },
+          { path: 'musyrif', element: <PermissionElement any={['dashboard.musyrif.view', 'dashboard.guru-tahfizh.view', 'dormitory.view']} deniedRoles={['Yayasan', 'Ketua Yayasan', 'ketua_yayasan', 'sekretaris_yayasan', 'bendahara_yayasan', 'pengurus_yayasan', 'Pengurus Yayasan', 'Pengurus', 'Kepala Sekolah', 'kepala_sekolah', 'KepalaSekolah', 'kepsek', 'Tata Usaha', 'TU', 'tu', 'tata_usaha', 'Operator', 'operator']}><BungkusLazy><MusyrifDashboardPage /></BungkusLazy></PermissionElement> },
+          { path: 'asrama/izin', element: <PermissionElement any={['dashboard.guru-tahfizh.view', 'dashboard.musyrif.view', 'dormitory.view', 'asrama.activity.view', 'dormitory.permission.approve', 'dormitory.manage']} deniedRoles={['Yayasan', 'Ketua Yayasan', 'ketua_yayasan', 'sekretaris_yayasan', 'bendahara_yayasan', 'pengurus_yayasan', 'Pengurus Yayasan', 'Pengurus', 'Kepala Sekolah', 'kepala_sekolah', 'KepalaSekolah', 'kepsek', 'Tata Usaha', 'TU', 'tu', 'tata_usaha', 'Operator', 'operator']}><BungkusLazy><MusyrifDashboardPage defaultTab="perizinan" /></BungkusLazy></PermissionElement> },
           { path: 'chat-pegawai', element: <PermissionElement any={['chat.conversation.view', 'chat.manage']}><BungkusLazy><EmployeeChatPage /></BungkusLazy></PermissionElement> },
           { path: 'berita-informasi', element: <PermissionElement roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH, ...ROLES.WAKA, ...ROLES.TATA_USAHA]} deniedRoles={ROLES.GURU} any={['foundation.information.view', 'sekolah.informasi_sekolah', 'sistem.master_data']}><BungkusLazy><NewsManagementPage /></BungkusLazy></PermissionElement> },
           { path: 'akademik', element: <PermissionElement deniedRoles={ROLES.GURU} any={['academic.view', 'academic.manage']}><Navigate to="/dashboard/akademik/dashboard" replace /></PermissionElement> },
@@ -1121,14 +1141,20 @@ const router = createBrowserRouter([
             path: 'master-quran-surah',
             element: (
               <PermissionElement
-                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.GURU, ...ROLES.MUSYRIF, ...ROLES.SISWA]}
-                any={['sistem.master_data', 'equran.view', 'tahfizh.view', 'teacher.tahfizh.view', 'student.portal.view', 'teacher.dashboard.view', 'dashboard.view']}
+                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.GURU, ...ROLES.MUSYRIF, ...ROLES.SISWA, ...ROLES.ORANG_TUA]}
+                any={['sistem.master_data', 'equran.view', 'tahfizh.view', 'teacher.tahfizh.view', 'student.portal.view', 'parent.portal.view', 'teacher.dashboard.view', 'dashboard.view']}
               >
-                <BungkusLazy>
-                  <MasterQuranSurahPage />
-                </BungkusLazy>
+                <PortalGateRouteGuard>
+                  <BungkusLazy>
+                    <MasterQuranSurahPage />
+                  </BungkusLazy>
+                </PortalGateRouteGuard>
               </PermissionElement>
             ),
+          },
+          {
+            path: 'tahfizh/quran',
+            element: <Navigate to="/dashboard/master-quran-surah" replace />,
           },
           {
             path: 'master-jadwal-sholat',
@@ -1227,14 +1253,20 @@ const router = createBrowserRouter([
             path: 'master-doa',
             element: (
               <PermissionElement
-                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.GURU, ...ROLES.MUSYRIF, ...ROLES.SISWA]}
-                any={['sistem.master_data', 'equran.view', 'tahfizh.view', 'teacher.tahfizh.view', 'student.portal.view', 'teacher.dashboard.view', 'dashboard.view']}
+                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.GURU, ...ROLES.MUSYRIF, ...ROLES.SISWA, ...ROLES.ORANG_TUA]}
+                any={['sistem.master_data', 'equran.view', 'tahfizh.view', 'teacher.tahfizh.view', 'student.portal.view', 'parent.portal.view', 'teacher.dashboard.view', 'dashboard.view']}
               >
-                <BungkusLazy>
-                  <MasterDoaPage />
-                </BungkusLazy>
+                <PortalGateRouteGuard>
+                  <BungkusLazy>
+                    <MasterDoaPage />
+                  </BungkusLazy>
+                </PortalGateRouteGuard>
               </PermissionElement>
             ),
+          },
+          {
+            path: 'tahfizh/doa',
+            element: <Navigate to="/dashboard/master-doa" replace />,
           },
           {
             path: 'poin-penilaian-doa',
@@ -1327,21 +1359,9 @@ const router = createBrowserRouter([
             ),
           },
           {
-            // § 2 Absensi Digital — TU & Kepsek
+            // § 2 Absensi Digital — digabung ke halaman Rekap & Scanner Presensi Gerbang
             path: 'absensi-gerbang',
-            element: (
-              <PermissionElement
-                deniedRoles={ROLES.GURU}
-                roles={[
-                  ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN,
-                  ...ROLES.KEPALA_SEKOLAH,
-                  ...ROLES.TATA_USAHA,
-                ]}
-                any={['gate_attendance.view', 'kehadiran.siswa.absensi_digital']}
-              >
-                <BungkusLazy><GateAttendancePage /></BungkusLazy>
-              </PermissionElement>
-            ),
+            element: <Navigate to="/dashboard/rekap-absensi-gerbang" replace />,
           },
           {
             // Absensi Ibadah — TU + Musyrif/Musyrifah + Kepsek
@@ -1520,9 +1540,14 @@ const router = createBrowserRouter([
           {
             path: 'lms/capaian-pembelajaran',
             element: (
-              <BungkusLazy>
-                <MasterCapaianPembelajaranPage />
-              </BungkusLazy>
+              <PermissionElement
+                any={['academic.cp.manage', 'academic.curriculum.manage', 'sistem.master_data']}
+                roles={ROLES.DIVISI}
+              >
+                <BungkusLazy>
+                  <MasterCapaianPembelajaranPage />
+                </BungkusLazy>
+              </PermissionElement>
             ),
           },
           {
@@ -1777,13 +1802,7 @@ const router = createBrowserRouter([
           },
           {
             path: 'mutabaah/target-evaluasi',
-            element: (
-              <PermissionElement deniedRoles={[...ROLES.ORANG_TUA, ...ROLES.SISWA]}>
-                <BungkusLazy>
-                  <MutabaahTargetEvaluationPage />
-                </BungkusLazy>
-              </PermissionElement>
-            ),
+            element: <Navigate to="/dashboard/mutabaah" replace />,
           },
           {
             path: 'mutabaah/rincian-agenda',
@@ -1869,6 +1888,30 @@ const router = createBrowserRouter([
           {
             path: 'finance/bills',
             element: <Navigate to="/dashboard/keuangan/tagihan-siswa" replace />,
+          },
+          {
+            path: 'keuangan/dompet-belanja',
+            element: (
+              <PermissionElement
+                roles={[
+                  ...ROLES.SUPER_ADMIN,
+                  ...ROLES.ADMIN,
+                  ...ROLES.YAYASAN,
+                  ...ROLES.KEPALA_SEKOLAH,
+                  ...ROLES.TATA_USAHA,
+                  'Wali Kelas',
+                  'wali_kelas',
+                  'Guru',
+                  'guru',
+                  'Operator',
+                  'operator',
+                ]}
+              >
+                <BungkusLazy>
+                  <WalletGovernancePage />
+                </BungkusLazy>
+              </PermissionElement>
+            ),
           },
           {
             path: 'parents',
@@ -2058,7 +2101,7 @@ const router = createBrowserRouter([
               </PermissionElement>
             ),
           },
-          { path: 'rekap-absensi-gerbang', element: <PermissionElement deniedRoles={ROLES.GURU} roles={['Tata Usaha', 'TU', 'tata_usaha', 'Operator', 'operator', 'Admin', 'Super Admin', 'Kepala Sekolah', 'kepala_sekolah', 'KepalaSekolah', 'kepsek', 'Divisi Pendidikan', 'divisi_pendidikan', 'DivisiPendidikan', 'Kepala Bidang Pendidikan', ...ROLES.WAKA]} any={['report.attendance.view', 'attendance.view', 'attendance.manage', 'kehadiran.siswa.monitoring']}><BungkusLazy><RekapAbsensiGerbangPage /></BungkusLazy></PermissionElement> },
+          { path: 'rekap-absensi-gerbang', element: <PermissionElement deniedRoles={ROLES.GURU} roles={['Tata Usaha', 'TU', 'tata_usaha', 'Operator', 'operator', 'Admin', 'Super Admin', 'Kepala Sekolah', 'kepala_sekolah', 'KepalaSekolah', 'kepsek', 'Divisi Pendidikan', 'divisi_pendidikan', 'DivisiPendidikan', 'Kepala Bidang Pendidikan', ...ROLES.WAKA]} any={['report.attendance.view', 'attendance.view', 'attendance.manage', 'kehadiran.siswa.monitoring', 'gate_attendance.view', 'gate_attendance.scan', 'kehadiran.siswa.absensi_digital']}><BungkusLazy><RekapAbsensiGerbangPage /></BungkusLazy></PermissionElement> },
           { path: 'rekap-absensi-ibadah', element: <PermissionElement roles={['Tata Usaha', 'TU', 'tata_usaha', 'Operator', 'operator', 'Admin', 'Super Admin', 'Kepala Sekolah', 'kepala_sekolah', 'KepalaSekolah', 'kepsek', 'Divisi Pendidikan', 'divisi_pendidikan', 'DivisiPendidikan', 'Kepala Bidang Pendidikan', ...ROLES.WAKA]} any={['report.attendance.view', 'attendance.view', 'attendance.manage', 'kehadiran.siswa.monitoring']}><BungkusLazy><RekapAbsensiIbadahPage /></BungkusLazy></PermissionElement> },
           {
             path: 'profil-akun',

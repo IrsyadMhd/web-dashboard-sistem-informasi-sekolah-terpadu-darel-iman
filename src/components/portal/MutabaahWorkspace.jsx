@@ -75,7 +75,8 @@ const formatDayName = (val) => {
  }
 }
 
-const isHomeActivity = (item, isBoardingProgram = false) => {
+const isHomeActivity = (item, isBoardingProgram = false, isFullHomeCalendar = false) => {
+ if (isFullHomeCalendar) return true
  // Jika santri berada di program boarding / asrama, ATAU item berscope boarding, ATAU dinilai musyrif:
  // Seluruh kegiatan 24 jam adalah tanggung jawab asrama / pesantren!
  if (isBoardingProgram || item.scope === 'boarding' || item.responsible_role === 'musyrif') {
@@ -91,10 +92,11 @@ const isHomeActivity = (item, isBoardingProgram = false) => {
  return Boolean(item.can_parent_edit)
 }
 
-const isSchoolOrBoarding = (item, isBoardingProgram = false) => {
+const isSchoolOrBoarding = (item, isBoardingProgram = false, isFullHomeCalendar = false) => {
+ if (isFullHomeCalendar) return false
  if (isBoardingProgram || item.scope === 'boarding' || item.scope === 'school') return true
  if (item.responsible_role === 'teacher' || item.responsible_role === 'musyrif') return true
- return !isHomeActivity(item, isBoardingProgram)
+ return !isHomeActivity(item, isBoardingProgram, isFullHomeCalendar)
 }
 
 const STATUS_PILLS = [
@@ -232,9 +234,16 @@ export default function MutabaahWorkspace({
  const res = await api.get(`/parent/mutabaah/${studentId}`, {
  params: { date: newDate },
  })
- const todayData = res.data?.data?.today || res.data?.data || null
- if (todayData) {
- setData(todayData)
+ const rootData = res.data?.data || null
+ const todayObj = rootData?.today || null
+ if (rootData) {
+ setData({
+ ...(todayObj || {}),
+ program: rootData.program ?? todayObj?.program,
+ care_location: rootData.care_location ?? todayObj?.care_location,
+ calendar_context: rootData.calendar_context ?? todayObj?.calendar_context,
+ details: todayObj?.details ?? rootData.details ?? [],
+ })
  }
  if (recapPeriod !== 'daily') {
  loadHistoryForPeriod(recapPeriod, newDate)
@@ -280,16 +289,30 @@ export default function MutabaahWorkspace({
  return false
  }, [data, recapData, student])
 
+ const isFullHomeCalendar = useMemo(() => {
+ return Boolean(data?.calendar_context?.is_full_home || recapData?.calendar_context?.is_full_home)
+ }, [data, recapData])
+
+ const calendarReason = data?.calendar_context?.reason || recapData?.calendar_context?.reason || ''
+
+ useEffect(() => {
+ if (isFullHomeCalendar && activeTab === 'school') {
+ setActiveTab('home')
+ } else if (isBoarding && !isFullHomeCalendar && activeTab === 'home') {
+ setActiveTab('all')
+ }
+ }, [isBoarding, isFullHomeCalendar, activeTab])
+
  const detailsList = useMemo(() => data?.details || [], [data])
 
  const homeActivities = useMemo(
- () => detailsList.filter((item) => isHomeActivity(item, isBoarding)),
- [detailsList, isBoarding]
+ () => detailsList.filter((item) => isHomeActivity(item, isBoarding, isFullHomeCalendar)),
+ [detailsList, isBoarding, isFullHomeCalendar]
  )
 
  const schoolActivities = useMemo(
- () => detailsList.filter((item) => isSchoolOrBoarding(item, isBoarding)),
- [detailsList, isBoarding]
+ () => detailsList.filter((item) => isSchoolOrBoarding(item, isBoarding, isFullHomeCalendar)),
+ [detailsList, isBoarding, isFullHomeCalendar]
  )
 
  const displayedList = useMemo(() => {
@@ -599,7 +622,7 @@ export default function MutabaahWorkspace({
  'inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs sm:text-sm font-black text-white shadow-lg transition-all cursor-pointer',
  saving
  ? 'bg-slate-400 opacity-70 cursor-not-allowed'
- : 'bg-white dark:bg-[#1B2433] shadow-violet-600/30 hover:scale-[1.02]'
+ : 'bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 shadow-emerald-600/25 hover:scale-[1.02]'
  )}
  >
  {saving ? (
@@ -679,8 +702,8 @@ export default function MutabaahWorkspace({
  className={cn(
  'inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer',
  isActive
- ? 'bg-white dark:bg-[#1B2433] shadow-xs'
- : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+ ? 'bg-emerald-600 text-white font-black shadow-xs'
+ : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-400 dark:hover:text-slate-100'
  )}
  >
  <Icon className="h-3.5 w-3.5" />
@@ -851,7 +874,7 @@ export default function MutabaahWorkspace({
                   Semua ({detailsList.length})
                 </button>
 
-                {!isBoarding && (
+                {(!isBoarding || isFullHomeCalendar) && (
                   <button
                     type="button"
                     role="tab"
@@ -869,27 +892,51 @@ export default function MutabaahWorkspace({
                   </button>
                 )}
 
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === 'school'}
-                  onClick={() => setActiveTab('school')}
-                  className={cn(
-                    'inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer select-none',
-                    activeTab === 'school'
-                      ? 'bg-emerald-600 text-white shadow-sm font-bold opacity-100'
-                      : 'text-slate-600 dark:text-slate-300 opacity-70 hover:opacity-100 hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40 hover:text-emerald-900 dark:hover:text-emerald-200'
-                  )}
-                >
-                  {isBoarding ? <Building2 className="h-3.5 w-3.5" /> : <School className="h-3.5 w-3.5" />}
-                  <span>
-                    {isBoarding
-                      ? `Asrama & Sekolah (${schoolActivities.length})`
-                      : `Di Sekolah (${schoolActivities.length})`}
-                  </span>
-                </button>
+                {!isFullHomeCalendar && (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'school'}
+                    onClick={() => setActiveTab('school')}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer select-none',
+                      activeTab === 'school'
+                        ? 'bg-emerald-600 text-white shadow-sm font-bold opacity-100'
+                        : 'text-slate-600 dark:text-slate-300 opacity-70 hover:opacity-100 hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40 hover:text-emerald-900 dark:hover:text-emerald-200'
+                    )}
+                  >
+                    {isBoarding ? <Building2 className="h-3.5 w-3.5" /> : <School className="h-3.5 w-3.5" />}
+                    <span>
+                      {isBoarding
+                        ? `Asrama & Sekolah (${schoolActivities.length})`
+                        : `Di Sekolah (${schoolActivities.length})`}
+                    </span>
+                  </button>
+                )}
               </div>
             </div>
+
+            {isFullHomeCalendar && (
+              <div className="mt-3 rounded-xl border border-emerald-300 bg-emerald-50/80 px-4 py-2.5 text-xs dark:border-emerald-700/70 dark:bg-emerald-950/40">
+                <p className="font-black text-emerald-900 dark:text-emerald-200">
+                  Mode Mutabaah Di Rumah (Otomatis Sesuai Kalender Akademik)
+                </p>
+                <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 mt-0.5">
+                  {calendarReason || 'Hari libur sesuai kalender akademik — seluruh aktivitas harian diisi dan dipantau dari rumah.'}
+                </p>
+              </div>
+            )}
+
+            {!isFullHomeCalendar && ['unit_event', 'foundation_event'].includes(data?.calendar_context?.source_type) && calendarReason && (
+              <div className="mt-3 rounded-xl border border-sky-300 bg-sky-50/80 px-4 py-2.5 text-xs dark:border-sky-700/70 dark:bg-sky-950/40">
+                <p className="font-black text-sky-900 dark:text-sky-200">
+                  Kegiatan Terbimbing Hari Ini
+                </p>
+                <p className="text-[11px] font-semibold text-sky-700 dark:text-sky-300 mt-0.5">
+                  {calendarReason} — Aktivitas siswa tetap dipantau dan diisi oleh {isBoarding ? 'Musyrif / Pembina Asrama' : 'Guru Pembimbing / Sekolah'}.
+                </p>
+              </div>
+            )}
 
  {/* Grid Aktivitas Harian */}
  <div className="mt-5 grid gap-3.5 md:grid-cols-2">
@@ -1033,7 +1080,7 @@ export default function MutabaahWorkspace({
  'rounded-xl px-2.5 py-1 text-[10.5px] font-bold transition-all cursor-pointer',
  isActive
  ? activeClass
- : 'border border-emerald-200/80 dark:border-emerald-800/60 bg-white text-slate-600 hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-violet-50/40 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:border-emerald-700'
+ : 'border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 text-slate-700 hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-emerald-100/80 dark:bg-emerald-950/60 dark:text-emerald-300'
  )}
  >
  {label}
@@ -1088,7 +1135,7 @@ export default function MutabaahWorkspace({
  'inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-xs sm:text-sm font-black text-white shadow-lg transition-all cursor-pointer',
  saving
  ? 'bg-slate-400 opacity-70 cursor-not-allowed'
- : 'bg-white dark:bg-[#1B2433] shadow-violet-600/30 hover:scale-[1.02]'
+ : 'bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 shadow-emerald-600/25 hover:scale-[1.02]'
  )}
  >
  {saving ? (

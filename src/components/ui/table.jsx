@@ -1,5 +1,6 @@
 import * as React from 'react'
 import PropTypes from 'prop-types'
+import { ChevronsUpDown } from 'lucide-react'
 import { cn } from '../../lib/utils'
 
 /**
@@ -78,7 +79,7 @@ export const TableRow = React.forwardRef(({ className, ...props }, ref) => (
 ))
 TableRow.displayName = 'TableRow'
 
-export const TableHead = React.forwardRef(({ className, ...props }, ref) => (
+export const TableHead = React.forwardRef(({ className, children, sortKey, activeSortKey, sortDir, onSort, ...props }, ref) => (
   <th
     ref={ref}
     data-slot="table-head"
@@ -87,7 +88,27 @@ export const TableHead = React.forwardRef(({ className, ...props }, ref) => (
       className
     )}
     {...props}
-  />
+  >
+    {typeof onSort === 'function' && sortKey ? (
+      <button
+        type="button"
+        onClick={() => onSort(sortKey)}
+        className="inline-flex items-center gap-1.5 transition-all duration-150 active:scale-95 cursor-pointer uppercase tracking-wider font-extrabold text-emerald-950 hover:text-emerald-800 dark:text-emerald-200 dark:hover:text-white"
+      >
+        <span>{children}</span>
+        <ChevronsUpDown
+          className={cn(
+            'h-3.5 w-3.5 shrink-0 transition-transform duration-200 print:hidden',
+            activeSortKey === sortKey
+              ? cn('text-emerald-700 dark:text-emerald-300', sortDir === 'desc' && 'rotate-180')
+              : 'text-emerald-700/60 dark:text-emerald-400/60'
+          )}
+        />
+      </button>
+    ) : (
+      children
+    )}
+  </th>
 ))
 TableHead.displayName = 'TableHead'
 

@@ -112,6 +112,34 @@ export default function ParentBillsWorkspace({
 
   const safeBills = useMemo(() => (Array.isArray(bills) ? bills : []), [bills])
 
+  const currentPeriodKey = useMemo(() => {
+    const now = new Date()
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
+  }, [])
+
+  const currentMonthLabel = useMemo(
+    () => new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' }).format(new Date()),
+    []
+  )
+
+  const isCurrentMonthBill = (b) => {
+    const bulan = String(b?.metadata?.bulan_tagihan || '').trim()
+    if (bulan) return bulan === currentPeriodKey
+    const due = String(b?.due_date || '').trim()
+    if (due) return due.startsWith(currentPeriodKey)
+    return false
+  }
+
+  const currentPaidBills = useMemo(
+    () => safeBills.filter((b) => String(b?.status || '').toUpperCase() === 'PAID' && isCurrentMonthBill(b)),
+    [safeBills, currentPeriodKey]
+  )
+
+  const currentUnpaidBills = useMemo(
+    () => safeBills.filter((b) => String(b?.status || 'UNPAID').toUpperCase() !== 'PAID' && isCurrentMonthBill(b)),
+    [safeBills, currentPeriodKey]
+  )
+
   const stats = useMemo(() => {
     let totalNominal = 0
     let paidNominal = 0
@@ -359,7 +387,7 @@ export default function ParentBillsWorkspace({
                   <div><span className="text-slate-500">Nama Anak:</span> <strong className="text-slate-900 dark:text-white">{resolvedName}</strong></div>
                   <div><span className="text-slate-500">NIS:</span> <strong className="font-mono text-slate-900 dark:text-white">{resolvedNis}</strong></div>
                   <div><span className="text-slate-500">Unit Pendidikan:</span> <strong className="text-slate-900 dark:text-white">{resolvedUnit}</strong></div>
-                  <div><span className="text-slate-500">Status Pemeriksaan SIPDEI:</span> <strong className="text-slate-900 dark:text-white">{normalizedSipdeiStatus}{sipdeiMeta?.status_code ? ` (HTTP ${sipdeiMeta.status_code})` : ''}</strong></div>
+                  <div><span className="text-slate-500">Status Pemeriksaan SIPDEI:</span> <strong className="text-slate-900 dark:text-white">{isUnavailable ? 'Ada gangguan di SIPDEI' : `${normalizedSipdeiStatus}${sipdeiMeta?.status_code ? ` (HTTP ${sipdeiMeta.status_code})` : ''}`}</strong></div>
                 </div>
 
                 <div className="pt-2 flex flex-wrap items-center gap-2.5">
@@ -398,17 +426,33 @@ export default function ParentBillsWorkspace({
         />
         <KpiStatCard
           icon={CheckCircle2}
-          title="Sudah Terbayar"
-          value={formatRupiah(stats.paidNominal)}
-          description={`${stats.paidCount} tagihan lunas terverifikasi`}
+          title={`Sudah Lunas (${currentMonthLabel})`}
+          value={currentPaidBills.length > 0 ? `${currentPaidBills.length} Tagihan Lunas` : 'Belum Ada'}
+          description={
+            currentPaidBills.length > 0
+              ? currentPaidBills
+                  .slice(0, 3)
+                  .map((b) => b.title || b.fee_category?.name || 'SPP')
+                  .join(', ') + (currentPaidBills.length > 3 ? ` +${currentPaidBills.length - 3} lainnya` : '')
+              : `Belum ada tagihan & SPP lunas di bulan ${currentMonthLabel}`
+          }
           tone="emerald"
+          onClick={() => setFilterStatus('paid')}
         />
         <KpiStatCard
           icon={Clock}
-          title="Sisa Menunggu Bayar"
-          value={formatRupiah(stats.unpaidNominal)}
-          description={`${stats.unpaidCount} tagihan menunggu pembayaran`}
+          title={`Belum Lunas (${currentMonthLabel})`}
+          value={currentUnpaidBills.length > 0 ? `${currentUnpaidBills.length} Belum Bayar` : 'Lunas'}
+          description={
+            currentUnpaidBills.length > 0
+              ? currentUnpaidBills
+                  .slice(0, 3)
+                  .map((b) => b.title || b.fee_category?.name || 'SPP')
+                  .join(', ') + (currentUnpaidBills.length > 3 ? ` +${currentUnpaidBills.length - 3} lainnya` : '')
+              : `Tidak ada tagihan belum bayar di bulan ${currentMonthLabel}`
+          }
           tone="amber"
+          onClick={() => setFilterStatus('unpaid')}
         />
       </div>
 

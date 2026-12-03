@@ -337,17 +337,17 @@ export default function OperatorDashboardPage() {
  },
  {
  key: 'module',
- label: 'Modul',
+ label: 'Modul', sortable: true,
  render: (row) => <AppBadge variant="info">{row.module || 'System'}</AppBadge>,
  },
  {
  key: 'user',
- label: 'Pengguna',
+ label: 'Pengguna', sortable: true,
  render: (row) => <span className="font-semibold text-slate-700 dark:text-slate-300 text-xs">{row.user || 'Admin'}</span>,
  },
  {
  key: 'timestamp',
- label: 'Waktu',
+ label: 'Waktu', sortable: true,
  render: (row) => <span className="text-xs text-slate-500 font-medium font-mono">{row.timestamp}</span>,
  },
  ]

@@ -1,5 +1,7 @@
 import React from 'react'
-import { AlertCircle, Receipt, MessageCircle, RefreshCw } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { AlertCircle, Receipt, MessageCircle, RefreshCw, BookOpen, HeartHandshake } from 'lucide-react'
+import { isNisMissingGate, isUnpaidGate } from '../../utils/portalGate'
 
 const GATE_MESSAGES = {
   CHILD_NIS_NOT_FOUND: {
@@ -30,8 +32,11 @@ const GATE_MESSAGES = {
 }
 
 export default function PortalGateLockBanner({ gate, onOpenBills, onOpenChat, onRefresh }) {
+  const navigate = useNavigate()
   if (!gate || (gate.allowed !== false && !gate.gate_blocked)) return null
 
+  const nisMissing = isNisMissingGate(gate)
+  const unpaid = isUnpaidGate(gate)
   const code = gate.gate_code || 'CHILD_PAYMENT_UNPAID'
   const info = GATE_MESSAGES[code] || {
     title: 'Akses Fitur Operasional Dibatasi',
@@ -73,7 +78,7 @@ export default function PortalGateLockBanner({ gate, onOpenBills, onOpenChat, on
       </div>
 
       <div className="flex flex-wrap items-center gap-2.5 pt-1">
-        {typeof onOpenBills === 'function' && (
+        {!nisMissing && typeof onOpenBills === 'function' && (
           <button
             type="button"
             onClick={onOpenBills}
@@ -82,6 +87,26 @@ export default function PortalGateLockBanner({ gate, onOpenBills, onOpenChat, on
             <Receipt className="h-4 w-4" />
             <span>Buka Menu Pembayaran</span>
           </button>
+        )}
+        {unpaid && (
+          <>
+            <button
+              type="button"
+              onClick={() => navigate('/dashboard/master-quran-surah')}
+              className="inline-flex items-center gap-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 text-xs font-extrabold shadow-xs transition cursor-pointer"
+            >
+              <BookOpen className="h-4 w-4" />
+              <span>Al-Qur&apos;an (114 Surah)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/dashboard/master-doa')}
+              className="inline-flex items-center gap-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 text-xs font-extrabold shadow-xs transition cursor-pointer"
+            >
+              <HeartHandshake className="h-4 w-4" />
+              <span>Doa &amp; Dzikir Harian</span>
+            </button>
+          </>
         )}
         {typeof onOpenChat === 'function' && (
           <button

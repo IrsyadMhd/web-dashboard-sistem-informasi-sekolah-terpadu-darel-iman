@@ -723,7 +723,7 @@ export default function MasterJenisUnitPendidikanPage() {
   const columns = [
     {
       key: 'nama_jenis',
-      label: 'Identitas Jenis Unit',
+      label: 'Identitas Jenis Unit', sortable: true,
       className: 'w-[34%]',
       render: (row) => (
         <div className="flex min-w-0 items-center gap-3">
@@ -779,7 +779,7 @@ export default function MasterJenisUnitPendidikanPage() {
     },
     {
       key: 'jenjang',
-      label: 'Jenjang & Lingkup',
+      label: 'Jenjang & Lingkup', sortable: true,
       className: 'w-[24%]',
       render: (row) => (
         <span className="inline-flex rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 px-2.5 py-1 text-[10px] font-black text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
@@ -789,7 +789,7 @@ export default function MasterJenisUnitPendidikanPage() {
     },
     {
       key: 'visual_urutan',
-      label: 'Visual & Urutan',
+      label: 'Visual & Urutan', sortable: true,
       className: 'w-[22%]',
       render: (row) => {
         const badgeColor = row.warna_badge || '#10B981'
@@ -807,7 +807,7 @@ export default function MasterJenisUnitPendidikanPage() {
     },
     {
       key: 'status',
-      label: 'Status',
+      label: 'Status', sortable: true,
       className: 'w-[12%] text-center',
       render: (row) =>
         row.is_deleted ? (

@@ -872,12 +872,37 @@ export default function KelolaAlumniPage() {
  })
  }, [alumniList, search, selectedUnit, statusLanjutanFilter, tahunLulusFilter, categoryTab])
 
- // Pagination Math
- const totalPages = Math.ceil(filteredList.length / perPage) || 1
+ // Sorting & Pagination Math
+ const [alumniSortKey, setAlumniSortKey] = useState('')
+ const [alumniSortDir, setAlumniSortDir] = useState('asc')
+ const handleAlumniSort = (key) => {
+  if (alumniSortKey === key) {
+   setAlumniSortDir((prev) => (prev === 'asc' ? 'desc' : 'asc'))
+  } else {
+   setAlumniSortKey(key)
+   setAlumniSortDir('asc')
+  }
+ }
+ const sortedAlumniList = useMemo(() => {
+  if (!alumniSortKey) return filteredList
+  const dir = alumniSortDir === 'asc' ? 1 : -1
+  return [...filteredList].sort((a, b) => {
+   const getVal = (row) => {
+    const meta = row.metadata || {}
+    if (alumniSortKey === 'nama') return row.name || row.nama || ''
+    if (alumniSortKey === 'unit') return row.education_unit?.name || row.unit?.name || ''
+    if (alumniSortKey === 'tahun') return meta.tahun_lulus || row.tahun_lulus || meta.tahun_mutasi || ''
+    if (alumniSortKey === 'tujuan') return meta.perguruan_tinggi || meta.tujuan_kelulusan || meta.status_lanjutan || ''
+    return ''
+   }
+   return String(getVal(a)).localeCompare(String(getVal(b)), 'id', { numeric: true }) * dir
+  })
+ }, [filteredList, alumniSortKey, alumniSortDir])
+ const totalPages = Math.ceil(sortedAlumniList.length / perPage) || 1
  const paginatedList = useMemo(() => {
  const start = (page - 1) * perPage
- return filteredList.slice(start, start + perPage)
- }, [filteredList, page, perPage])
+ return sortedAlumniList.slice(start, start + perPage)
+ }, [sortedAlumniList, page, perPage])
 
  // Data Grafik 1: Perbandingan Perpindahan per Tahun (Murni Agregasi Dinamis Aktual)
  const perpindahanChartData = useMemo(() => {
@@ -1464,40 +1489,36 @@ export default function KelolaAlumniPage() {
  />
  </div>
 
- {/* === 3 Detail KPI Card: Pindah Unit, Pindah Keluar, Tujuan Tamat === */}
+ {/* === 3 Detail KPI Card: Pindah Unit, Pindah Keluar, Tujuan Tamat (HeroUI Standard) === */}
  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 mb-6">
 
  {/* Card A: Pindah Unit — Mutasi Internal */}
  <div
  onClick={() => { setCategoryTab('mutasi'); setPage(1); handleOpenCardModal('pindah_unit'); }}
- className="group relative overflow-hidden cursor-pointer rounded-xl border-2 border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] p-5 shadow-sm hover:shadow-md hover:border-emerald-300 dark:hover:border-emerald-700/80 transition-all duration-200 dark:border-emerald-800/60 dark:from-amber-950/40 dark:via-orange-950/20 dark:to-slate-900"
+ className="group relative overflow-hidden cursor-pointer rounded-[22px] border-2 border-amber-300/80 bg-gradient-to-b from-amber-50/90 via-amber-50/30 to-white dark:border-amber-700/70 dark:from-amber-950/40 dark:via-amber-950/15 dark:to-[#1B2433] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
  >
- {/* Ambient glow */}
-
- {/* Header */}
- <div className="flex items-center justify-between mb-3">
- <div className="flex items-center gap-2">
- <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] shadow-sm border border-emerald-200/80 dark:border-emerald-800/60">
- <ArrowRightLeft className="h-4.5 w-4.5" />
- </div>
  <div>
- <p className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Pindah Unit</p>
- <p className="text-[10px] text-amber-600/70 dark:text-amber-500/70">Mutasi Internal Antar Unit</p>
+ <div className="flex items-center justify-between gap-2 mb-3">
+ <div className="flex items-center gap-3 min-w-0">
+ <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-md shadow-amber-500/20 border border-white/30">
+ <ArrowRightLeft className="size-5" strokeWidth={2.2} />
+ </div>
+ <div className="min-w-0">
+ <p className="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">Pindah Unit</p>
+ <p className="text-[11px] font-medium text-amber-700/80 dark:text-amber-400/80 truncate">Mutasi Internal Antar Unit</p>
  </div>
  </div>
- <span className="rounded-lg bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-700 dark:bg-amber-900/60 dark:text-amber-300">
+ <span className="rounded-full bg-amber-100 border border-amber-300/80 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-800 dark:bg-amber-900/60 dark:border-amber-700/80 dark:text-amber-200 shrink-0">
  Internal
  </span>
  </div>
 
- {/* Big Number */}
- <p className="text-4xl font-black text-amber-700 dark:text-amber-300 tabular-nums">
+ <p className="text-3xl sm:text-4xl font-black text-amber-800 dark:text-amber-300 tabular-nums tracking-tight">
  {counts.pindah_unit}
  </p>
- <p className="mt-0.5 text-xs font-semibold text-amber-600/80 dark:text-amber-400/80">siswa berpindah unit di dalam yayasan</p>
+ <p className="mt-0.5 text-xs font-semibold text-amber-700/80 dark:text-amber-400/80">siswa berpindah unit di dalam yayasan</p>
 
- {/* Mini breakdown: unit paling banyak tujuan */}
- <div className="mt-3 pt-3 border-t border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60 space-y-1">
+ <div className="mt-3 pt-3 border-t border-amber-200/80 dark:border-amber-800/50 space-y-1">
  {counts.pindah_unit > 0 ? (
  <>
  {(() => {
@@ -1511,54 +1532,53 @@ export default function KelolaAlumniPage() {
  .slice(0, 3)
  .map(([unit, cnt]) => (
  <div key={unit} className="flex items-center justify-between">
- <span className="text-[10px] font-semibold text-amber-800/80 dark:text-amber-300/80 truncate max-w-[70%]">{unit}</span>
- <span className="text-[10px] font-extrabold text-amber-700 dark:text-amber-400">{cnt} siswa</span>
+ <span className="text-[11px] font-semibold text-amber-900/80 dark:text-amber-200/80 truncate max-w-[70%]">{unit}</span>
+ <span className="text-[11px] font-extrabold text-amber-800 dark:text-amber-300">{cnt} siswa</span>
  </div>
  ))
  })()}
  </>
  ) : (
- <p className="text-[10px] text-amber-500/60 italic">Belum ada data mutasi internal</p>
+ <p className="text-[11px] text-amber-600/70 italic">Belum ada data mutasi internal</p>
  )}
  </div>
+ </div>
 
- {/* Click CTA */}
- <p className="mt-2 text-[10px] font-bold text-amber-600/60 dark:text-amber-500/60 flex items-center gap-1">
- <Eye className="h-3 w-3" /> Klik untuk detail lengkap
- </p>
+ <div className="mt-3 pt-2.5 border-t border-amber-200/70 dark:border-amber-800/50 flex items-center justify-between text-[11px] font-extrabold text-amber-700 dark:text-amber-300">
+ <span>Mutasi Internal</span>
+ <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+ <Eye className="size-3.5" /> Detail →
+ </span>
+ </div>
  </div>
 
  {/* Card B: Pindah Keluar — Mutasi ke Sekolah Lain */}
  <div
  onClick={() => { setCategoryTab('mutasi'); setPage(1); handleOpenCardModal('pindah_keluar'); }}
- className="group relative overflow-hidden cursor-pointer rounded-xl border-2 border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] p-5 shadow-sm hover:shadow-md hover:border-emerald-300 dark:hover:border-emerald-700/80 transition-all duration-200 dark:border-emerald-800/60 dark:from-rose-950/40 dark:via-pink-950/20 dark:to-slate-900"
+ className="group relative overflow-hidden cursor-pointer rounded-[22px] border-2 border-rose-300/80 bg-gradient-to-b from-rose-50/90 via-rose-50/30 to-white dark:border-rose-700/70 dark:from-rose-950/40 dark:via-rose-950/15 dark:to-[#1B2433] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
  >
- {/* Ambient glow */}
-
- {/* Header */}
- <div className="flex items-center justify-between mb-3">
- <div className="flex items-center gap-2">
- <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] shadow-sm border border-emerald-200/80 dark:border-emerald-800/60">
- <UserX className="h-4.5 w-4.5" />
- </div>
  <div>
- <p className="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400">Pindah Keluar</p>
- <p className="text-[10px] text-rose-600/70 dark:text-rose-500/70">Mutasi ke Sekolah Lain</p>
+ <div className="flex items-center justify-between gap-2 mb-3">
+ <div className="flex items-center gap-3 min-w-0">
+ <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 text-white shadow-md shadow-rose-500/20 border border-white/30">
+ <UserX className="size-5" strokeWidth={2.2} />
+ </div>
+ <div className="min-w-0">
+ <p className="text-[10px] font-extrabold uppercase tracking-wider text-rose-800 dark:text-rose-300">Pindah Keluar</p>
+ <p className="text-[11px] font-medium text-rose-700/80 dark:text-rose-400/80 truncate">Mutasi ke Sekolah Lain</p>
  </div>
  </div>
- <span className="rounded-lg bg-rose-100 px-2 py-0.5 text-[10px] font-extrabold text-rose-700 dark:bg-rose-900/60 dark:text-rose-300">
+ <span className="rounded-full bg-rose-100 border border-rose-300/80 px-2.5 py-0.5 text-[10px] font-extrabold text-rose-800 dark:bg-rose-900/60 dark:border-rose-700/80 dark:text-rose-200 shrink-0">
  Eksternal
  </span>
  </div>
 
- {/* Big Number */}
- <p className="text-4xl font-black text-rose-700 dark:text-rose-300 tabular-nums">
+ <p className="text-3xl sm:text-4xl font-black text-rose-800 dark:text-rose-300 tabular-nums tracking-tight">
  {counts.pindah_keluar}
  </p>
- <p className="mt-0.5 text-xs font-semibold text-rose-600/80 dark:text-rose-400/80">siswa pindah keluar ke sekolah lain</p>
+ <p className="mt-0.5 text-xs font-semibold text-rose-700/80 dark:text-rose-400/80">siswa pindah keluar ke sekolah lain</p>
 
- {/* Mini breakdown: sekolah tujuan */}
- <div className="mt-3 pt-3 border-t border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60 space-y-1">
+ <div className="mt-3 pt-3 border-t border-rose-200/80 dark:border-rose-800/50 space-y-1">
  {counts.pindah_keluar > 0 ? (
  <>
  {(() => {
@@ -1572,47 +1592,47 @@ export default function KelolaAlumniPage() {
  .slice(0, 3)
  .map(([sekolah, cnt]) => (
  <div key={sekolah} className="flex items-center justify-between">
- <span className="text-[10px] font-semibold text-rose-800/80 dark:text-rose-300/80 truncate max-w-[70%]">{sekolah}</span>
- <span className="text-[10px] font-extrabold text-rose-700 dark:text-rose-400">{cnt} siswa</span>
+ <span className="text-[11px] font-semibold text-rose-900/80 dark:text-rose-200/80 truncate max-w-[70%]">{sekolah}</span>
+ <span className="text-[11px] font-extrabold text-rose-800 dark:text-rose-300">{cnt} siswa</span>
  </div>
  ))
  })()}
  </>
  ) : (
- <p className="text-[10px] text-rose-500/60 italic">Belum ada data mutasi keluar</p>
+ <p className="text-[11px] text-rose-600/70 italic">Belum ada data mutasi keluar</p>
  )}
  </div>
+ </div>
 
- {/* Click CTA */}
- <p className="mt-2 text-[10px] font-bold text-rose-600/60 dark:text-rose-500/60 flex items-center gap-1">
- <Eye className="h-3 w-3" /> Klik untuk detail lengkap
- </p>
+ <div className="mt-3 pt-2.5 border-t border-rose-200/70 dark:border-rose-800/50 flex items-center justify-between text-[11px] font-extrabold text-rose-700 dark:text-rose-300">
+ <span>Mutasi Eksternal</span>
+ <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+ <Eye className="size-3.5" /> Detail →
+ </span>
+ </div>
  </div>
 
  {/* Card C: Tujuan Siswa Tamat / Alumni Lulus */}
  <div
  onClick={() => { setCategoryTab('alumni'); setPage(1); handleOpenCardModal('lanjut_studi'); }}
- className="group relative overflow-hidden cursor-pointer rounded-xl border-2 border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] p-5 shadow-sm hover:shadow-md hover:border-emerald-300 dark:hover:border-emerald-700/80 transition-all duration-200 dark:border-emerald-800/60 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900"
+ className="group relative overflow-hidden cursor-pointer rounded-[22px] border-2 border-emerald-300 bg-gradient-to-b from-[#E6F8F3] via-[#E6F8F3]/30 to-white dark:border-emerald-700/80 dark:from-emerald-950/40 dark:via-emerald-950/15 dark:to-[#1B2433] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
  >
- {/* Ambient glow */}
-
- {/* Header */}
- <div className="flex items-center justify-between mb-3">
- <div className="flex items-center gap-2">
- <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 shadow-xs dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 shadow-sm">
- <GraduationCap className="h-4.5 w-4.5" />
- </div>
  <div>
- <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Tujuan Tamat</p>
- <p className="text-[10px] text-emerald-600/70 dark:text-emerald-500/70">Distribusi Studi Lanjut Alumni</p>
+ <div className="flex items-center justify-between gap-2 mb-3">
+ <div className="flex items-center gap-3 min-w-0">
+ <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 border border-white/30">
+ <GraduationCap className="size-5" strokeWidth={2.2} />
+ </div>
+ <div className="min-w-0">
+ <p className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">Tujuan Tamat</p>
+ <p className="text-[11px] font-medium text-emerald-700/80 dark:text-emerald-400/80 truncate">Distribusi Studi Lanjut Alumni</p>
  </div>
  </div>
- <span className="rounded-lg bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300">
+ <span className="rounded-full bg-emerald-100 border border-emerald-300/80 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-900/60 dark:border-emerald-700/80 dark:text-emerald-200 shrink-0">
  {tujuanStats.total} Alumni
  </span>
  </div>
 
- {/* Breakdown distribusi tujuan */}
  <div className="space-y-2">
  {[
  { label: 'Kuliah / PTN / PTS', count: tujuanStats.kuliah, color: 'bg-blue-500', textColor: 'text-blue-700 dark:text-blue-300' },
@@ -1625,10 +1645,10 @@ export default function KelolaAlumniPage() {
  return (
  <div key={label}>
  <div className="flex items-center justify-between mb-0.5">
- <span className={`text-[10px] font-semibold ${textColor} truncate max-w-[60%]`}>{label}</span>
- <span className={`text-[10px] font-extrabold ${textColor}`}>{count} <span className="font-semibold opacity-70">siswa</span></span>
+ <span className={`text-[11px] font-semibold ${textColor} truncate max-w-[60%]`}>{label}</span>
+ <span className={`text-[11px] font-extrabold ${textColor}`}>{count} <span className="font-semibold opacity-70">siswa</span></span>
  </div>
- <div className="h-1.5 w-full rounded-full bg-emerald-50 dark:bg-emerald-950/40 overflow-hidden">
+ <div className="h-1.5 w-full rounded-full bg-emerald-100/80 dark:bg-emerald-950/50 overflow-hidden">
  <div
  className={`h-full rounded-full transition-all duration-500 ${color}`}
  style={{ width: `${pct}%` }}
@@ -1638,11 +1658,14 @@ export default function KelolaAlumniPage() {
  )
  })}
  </div>
+ </div>
 
- {/* Click CTA */}
- <p className="mt-3 text-[10px] font-bold text-emerald-600/60 dark:text-emerald-500/60 flex items-center gap-1">
- <Eye className="h-3 w-3" /> Klik untuk detail lengkap
- </p>
+ <div className="mt-3 pt-2.5 border-t border-emerald-200/80 dark:border-emerald-800/50 flex items-center justify-between text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300">
+ <span>Tracer Alumni</span>
+ <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+ <Eye className="size-3.5" /> Detail →
+ </span>
+ </div>
  </div>
 
  </div>
@@ -1745,9 +1768,9 @@ export default function KelolaAlumniPage() {
  {/* Ambient Backlight Glow */}
 
  {/* Card Header (Hero UI Structured) */}
- <div className="relative z-10 p-5 sm:p-6 bg-white dark:bg-[#1B2433] border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+ <div className="relative z-10 p-5 sm:p-6 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border-b border-emerald-200/80 dark:border-emerald-800/60 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
  <div className="flex items-start gap-3.5 min-w-0 flex-1">
- <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] shadow-md shadow-xs mt-0.5 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-md shadow-amber-500/20 mt-0.5">
  <ArrowRightLeft className="size-5.5" strokeWidth={2.3} />
  </div>
  <div className="min-w-0 flex-1">
@@ -1845,15 +1868,15 @@ export default function KelolaAlumniPage() {
  </div>
 
  {/* Card 2: Grafik Total Alumni Menurut Tahun (Hero UI Style) */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] shadow-sm transition-all duration-300 hover:shadow-xl hover:shadow-sm flex flex-col justify-between">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] flex flex-col justify-between">
  {/* Top Accent Gradient Stripe */}
 
  {/* Ambient Backlight Glow */}
 
  {/* Card Header (Hero UI Structured) */}
- <div className="relative z-10 p-5 sm:p-6 bg-slate-50/50 dark:bg-slate-900/50 border-b border-emerald-200/80 dark:border-emerald-800/60 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+ <div className="relative z-10 p-5 sm:p-6 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border-b border-emerald-200/80 dark:border-emerald-800/60 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
  <div className="flex items-start gap-3.5 min-w-0 flex-1">
- <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-md shadow-xs mt-0.5">
+ <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 mt-0.5">
  <GraduationCap className="size-5.5" strokeWidth={2.3} />
  </div>
  <div className="min-w-0 flex-1">
@@ -2079,10 +2102,10 @@ export default function KelolaAlumniPage() {
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
  <tr className="border-b border-emerald-200/80 dark:border-emerald-800/60 bg-transparent text-emerald-950 dark:text-emerald-200">
  <th className="w-[6%] bg-transparent px-2 py-3.5 text-center font-extrabold text-xs uppercase tracking-wider">No</th>
- <th className="w-[34%] bg-transparent px-3 py-3.5 font-extrabold text-xs uppercase tracking-wider">Identitas Siswa / Alumni</th>
- <th className="hidden w-[18%] bg-transparent px-3 py-3.5 font-extrabold text-xs uppercase tracking-wider sm:table-cell">Unit Asal</th>
- <th className="hidden w-[12%] bg-transparent px-3 py-3.5 font-extrabold text-xs uppercase tracking-wider md:table-cell">Tahun Lulus</th>
- <th className="hidden w-[20%] bg-transparent px-3 py-3.5 font-extrabold text-xs uppercase tracking-wider lg:table-cell">Tujuan Lanjut Sekolah / PTN</th>
+ <th onClick={() => handleAlumniSort('nama')} className="w-[34%] bg-transparent px-3 py-3.5 font-extrabold text-xs uppercase tracking-wider cursor-pointer hover:text-emerald-700 select-none">Identitas Siswa / Alumni ↕</th>
+ <th onClick={() => handleAlumniSort('unit')} className="hidden w-[18%] bg-transparent px-3 py-3.5 font-extrabold text-xs uppercase tracking-wider sm:table-cell cursor-pointer hover:text-emerald-700 select-none">Unit Asal ↕</th>
+ <th onClick={() => handleAlumniSort('tahun')} className="hidden w-[12%] bg-transparent px-3 py-3.5 font-extrabold text-xs uppercase tracking-wider md:table-cell cursor-pointer hover:text-emerald-700 select-none">Tahun Lulus ↕</th>
+ <th onClick={() => handleAlumniSort('tujuan')} className="hidden w-[20%] bg-transparent px-3 py-3.5 font-extrabold text-xs uppercase tracking-wider lg:table-cell cursor-pointer hover:text-emerald-700 select-none">Tujuan Lanjut Sekolah / PTN ↕</th>
  <th className="w-[10%] bg-transparent px-2 py-3.5 text-center font-extrabold text-xs uppercase tracking-wider"></th>
  </tr>
  </thead>
@@ -2348,11 +2371,12 @@ export default function KelolaAlumniPage() {
  <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="primary"
+                    appearance="outline"
                     size="sm"
                     onClick={handleSearchStudents}
                     pending={searchingStudents}
-                    className="h-9 text-xs px-3 font-bold gap-1.5 shadow-xs"
+                    className="h-10 text-xs px-3.5 font-bold gap-1.5 rounded-xl shadow-xs"
                   >
                     <Search className="w-3.5 h-3.5" />
                     Cari
@@ -2362,7 +2386,7 @@ export default function KelolaAlumniPage() {
                     variant="primary"
                     size="sm"
                     onClick={handleOpenStudentTableModal}
-                    className="h-9 text-xs px-3 font-bold gap-1.5 shadow-xs"
+                    className="h-10 text-xs px-3.5 font-bold gap-1.5 rounded-xl shadow-xs"
                   >
                     <School className="w-3.5 h-3.5" />
                     Buka DataTable Siswa

@@ -3,7 +3,6 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import {
 	LayoutDashboard,
 	FileSpreadsheet,
-	Target,
 	CalendarDays,
 	FileCode2,
 	BookmarkPlus,
@@ -38,13 +37,8 @@ export function MutabaahSubNav() {
 			  ]
 			: []),
 		{
-			id: '/dashboard/mutabaah/target-evaluasi',
-			label: 'Target & Evaluasi',
-			icon: Target,
-		},
-		{
 			id: '/dashboard/mutabaah/rincian-agenda',
-			label: 'Agenda TU',
+			label: 'Item Agenda',
 			icon: CalendarDays,
 		},
 		{

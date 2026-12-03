@@ -1,4 +1,5 @@
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
+import { SmartScrollFab } from "../components/common"
 import AppModal from '../components/app/AppModal'
 import ActionDropdown from '../components/app/ActionDropdown'
 import {
@@ -1809,9 +1810,9 @@ export default function RekapAbsensiGerbangPage() {
  </motion.div>
 
  {/* 3-Column Equal Grid: Filter Laporan, Grafik Kehadiran, & Distribusi */}
- <motion.div variants={itemVariants} initial="hidden" animate="visible" className="relative z-30 grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+ <motion.div variants={itemVariants} initial="hidden" animate="visible" className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
  {/* Col 1: Filter Laporan */}
- <article className="relative z-40 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] space-y-4 flex flex-col justify-between h-full">
+ <article className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] space-y-4 flex flex-col justify-between h-full">
  <div>
                   <div className="flex items-center justify-between gap-2 mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -2953,6 +2954,7 @@ export default function RekapAbsensiGerbangPage() {
  </div>
  </AppModal>
 
+ <SmartScrollFab targetId="tabel-rekap-gerbang" downTooltip="Langsung ke Tabel Rekap" />
  </PageContainer>
  )
 }

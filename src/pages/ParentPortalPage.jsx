@@ -13,6 +13,7 @@ import {
 import AppBreadcrumb from '../components/app/AppBreadcrumb'
 import AppTabs from '../components/app/AppTabs'
 import PortalGateLockBanner from '../components/portal/PortalGateLockBanner'
+import { isGateLocked, isPortalTabAllowed } from '../utils/portalGate'
 import {
   AlertCircle,
   Award,
@@ -34,6 +35,7 @@ import {
   Info,
   Languages,
   Loader2,
+  Lock,
   Megaphone,
   MessageCircle,
   Moon,
@@ -45,7 +47,8 @@ import {
   TrendingUp,
   UserCheck,
   UserRound,
-  Users
+  Users,
+  Wallet
 } from 'lucide-react'
 
 import {
@@ -69,6 +72,7 @@ import ExamGridsWorkspace from '../components/portal/ExamGridsWorkspace'
 import CbtExamsWorkspace from '../components/portal/CbtExamsWorkspace'
 import ExamResultsWorkspace from '../components/portal/ExamResultsWorkspace'
 import ParentBillsWorkspace from '../components/portal/ParentBillsWorkspace'
+import StudentWalletWorkspace from '../components/portal/StudentWalletWorkspace'
 import ChatGuruWorkspace from '../components/portal/ChatGuruWorkspace'
 import AcademicCalendarModal from '../components/calendar/AcademicCalendarModal'
 
@@ -106,6 +110,7 @@ const menu = [
   ['student-notes', 'Buku Penghubung', BookOpenCheck, 'bg-cyan-100/90 text-cyan-600 border-emerald-200/80 hover:bg-cyan-200'],
   ['discipline', 'Tata Tertib & Poin', ShieldAlert, 'bg-rose-100/90 text-rose-600 border-emerald-200/80 hover:bg-rose-200'],
   ['bills', 'Tagihan & SPP', Receipt, 'bg-emerald-100/90 text-emerald-600 border-emerald-200/90 hover:bg-emerald-200'],
+  ['wallet', 'Dompet & Saldo', Wallet, 'bg-teal-100/90 text-teal-700 border-emerald-200/90 hover:bg-teal-200'],
   ['mutabaah', 'Mutabaah', HeartHandshake, 'bg-amber-100/90 text-amber-600 border-emerald-200/80 hover:bg-amber-200'],
   ['attendance', 'Absensi', CalendarCheck, 'bg-orange-100/90 text-orange-600 border-emerald-200/90 hover:bg-orange-200'],
   ['kisi', 'Kisi-kisi', FileText, 'bg-yellow-100/90 text-yellow-700 border-emerald-200/80 hover:bg-yellow-200'],
@@ -183,6 +188,7 @@ export default function ParentPortalPage() {
   const selectChild = (id) => {
     setViewAllChildren(false)
     setChildId(id)
+    setChildGate(null)
     setRecords([])
     setDashboard(null)
     setTodayTimeline({ activities: [], loading: true, error: null })
@@ -354,8 +360,8 @@ export default function ParentPortalPage() {
         setRecords([])
         const res = await api.get('/portal/academic-calendar', { params: childId ? { child_id: childId } : {} }).catch(() => ({ data: { data: [] } }))
         setRecords(unwrap(res))
-      } else if (active === 'bahasa') {
-        // BahasaWorkspace memuat /vocabulary/submissions dan /vocabulary/banks secara mandiri
+      } else if (active === 'bahasa' || active === 'wallet') {
+        // BahasaWorkspace & StudentWalletWorkspace memuat data API secara mandiri
         setRecords([])
       } else {
         setRecords([])
@@ -497,6 +503,11 @@ export default function ParentPortalPage() {
     load()
   }
 
+  const effectiveGate = childGate || activeChild?.portal_gate || dashboard?.portal_gate || null
+  const isActiveTabLocked = Boolean(
+    effectiveGate && isGateLocked(effectiveGate) && !isPortalTabAllowed(active, effectiveGate)
+  )
+
   return (
     <div className="portal-page min-w-0 space-y-6 pb-12 text-slate-800 dark:text-slate-100">
       {/* BREADCRUMB NAV */}
@@ -601,43 +612,96 @@ export default function ParentPortalPage() {
           </div>
         </div>
 
-        {/* CARDS ANAK: UKURAN COMPACT RINGKAS */}
-        <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        {/* CARDS ANAK: UKURAN COMPACT RINGKAS DENGAN WARNA PER UNIT & SALDO */}
+        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
           {children.map((c) => {
             const isSelected = !viewAllChildren && String(c.id) === String(childId)
             const isPonpes = c.is_pesantren || c.unit_name?.toLowerCase().includes('pesantren') || c.unit_code === 'PONPES'
+            const uName = String(c.unit_name || c.unit_code || '').toLowerCase()
+            const unitTheme = isPonpes || uName.includes('ponpes') || uName.includes('pesantren')
+              ? {
+                  card: 'bg-purple-50/75 border-purple-200/90 hover:bg-purple-100/70 hover:border-purple-300 dark:bg-purple-950/30 dark:border-purple-800/70',
+                  selected: 'bg-purple-100/90 border-purple-500 ring-2 ring-purple-500/30 shadow-md dark:bg-purple-950/50 dark:border-purple-500',
+                  avatar: isSelected ? 'bg-purple-700 text-white border-purple-600' : 'bg-purple-100 text-purple-800 border-purple-300 dark:bg-purple-900 dark:text-purple-200',
+                  title: 'text-purple-950 dark:text-purple-100',
+                  unitPill: 'bg-purple-100 text-purple-800 dark:bg-purple-900/70 dark:text-purple-200',
+                }
+              : uName.includes('sma')
+                ? {
+                    card: 'bg-violet-50/75 border-violet-200/90 hover:bg-violet-100/70 hover:border-violet-300 dark:bg-violet-950/30 dark:border-violet-800/70',
+                    selected: 'bg-violet-100/90 border-violet-500 ring-2 ring-violet-500/30 shadow-md dark:bg-violet-950/50 dark:border-violet-500',
+                    avatar: isSelected ? 'bg-violet-700 text-white border-violet-600' : 'bg-violet-100 text-violet-800 border-violet-300 dark:bg-violet-900 dark:text-violet-200',
+                    title: 'text-violet-950 dark:text-violet-100',
+                    unitPill: 'bg-violet-100 text-violet-800 dark:bg-violet-900/70 dark:text-violet-200',
+                  }
+                : uName.includes('smp')
+                  ? {
+                      card: 'bg-sky-50/75 border-sky-200/90 hover:bg-sky-100/70 hover:border-sky-300 dark:bg-sky-950/30 dark:border-sky-800/70',
+                      selected: 'bg-sky-100/90 border-sky-500 ring-2 ring-sky-500/30 shadow-md dark:bg-sky-950/50 dark:border-sky-500',
+                      avatar: isSelected ? 'bg-sky-700 text-white border-sky-600' : 'bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-900 dark:text-sky-200',
+                      title: 'text-sky-950 dark:text-sky-100',
+                      unitPill: 'bg-sky-100 text-sky-800 dark:bg-sky-900/70 dark:text-sky-200',
+                    }
+                  : uName.includes('taud') || uName.includes('tk') || uName.includes('paud')
+                    ? {
+                        card: 'bg-amber-50/75 border-amber-200/90 hover:bg-amber-100/70 hover:border-amber-300 dark:bg-amber-950/30 dark:border-amber-800/70',
+                        selected: 'bg-amber-100/90 border-amber-500 ring-2 ring-amber-500/30 shadow-md dark:bg-amber-950/50 dark:border-amber-500',
+                        avatar: isSelected ? 'bg-amber-700 text-white border-amber-600' : 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-900 dark:text-amber-200',
+                        title: 'text-amber-950 dark:text-amber-100',
+                        unitPill: 'bg-amber-100 text-amber-800 dark:bg-amber-900/70 dark:text-amber-200',
+                      }
+                    : uName.includes('mit') || uName.includes('kuttab') || uName.includes('madrasah')
+                      ? {
+                          card: 'bg-teal-50/75 border-teal-200/90 hover:bg-teal-100/70 hover:border-teal-300 dark:bg-teal-950/30 dark:border-teal-800/70',
+                          selected: 'bg-teal-100/90 border-teal-500 ring-2 ring-teal-500/30 shadow-md dark:bg-teal-950/50 dark:border-teal-500',
+                          avatar: isSelected ? 'bg-teal-700 text-white border-teal-600' : 'bg-teal-100 text-teal-800 border-teal-300 dark:bg-teal-900 dark:text-teal-200',
+                          title: 'text-teal-950 dark:text-teal-100',
+                          unitPill: 'bg-teal-100 text-teal-800 dark:bg-teal-900/70 dark:text-teal-200',
+                        }
+                      : {
+                          card: 'bg-emerald-50/75 border-emerald-200/90 hover:bg-emerald-100/70 hover:border-emerald-300 dark:bg-emerald-950/30 dark:border-emerald-800/70',
+                          selected: 'bg-emerald-100/90 border-emerald-500 ring-2 ring-emerald-500/30 shadow-md dark:bg-emerald-950/50 dark:border-emerald-500',
+                          avatar: isSelected ? 'bg-emerald-700 text-white border-emerald-600' : 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-900 dark:text-emerald-200',
+                          title: 'text-emerald-950 dark:text-emerald-100',
+                          unitPill: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-200',
+                        }
+            const formattedSaldo = new Intl.NumberFormat('id-ID', {
+              style: 'currency',
+              currency: 'IDR',
+              minimumFractionDigits: 0,
+              maximumFractionDigits: 0,
+            }).format(Number(c.wallet_balance || 0))
+
             return (
               <div
                 key={c.id}
                 onClick={() => selectChild(c.id)}
-                className={`group relative cursor-pointer overflow-hidden rounded-xl p-2.5 transition-all duration-200 border ${isSelected
-                    ? 'bg-emerald-50/90 text-slate-900 shadow-md border-emerald-500 ring-2 ring-emerald-500/30 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-100'
-                    : 'bg-slate-50/70 text-slate-700 border-emerald-200/80 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300 dark:bg-slate-800/60 dark:border-emerald-700/80 dark:text-slate-300 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300'
-                  }`}
+                className={`group relative cursor-pointer overflow-hidden rounded-xl p-2.5 transition-all duration-200 border ${isSelected ? unitTheme.selected : unitTheme.card}`}
               >
                 <div className="flex items-center gap-2">
-                  <Avatar className={`h-8 w-8 shrink-0 border ${isSelected ? 'border-emerald-600' : 'border-emerald-300 dark:border-emerald-600'}`}>
-                    <AvatarFallback className={`${isSelected ? 'bg-emerald-700 text-white' : 'bg-slate-200 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300'} font-black text-xs`}>
+                  <Avatar className={`h-8 w-8 shrink-0 border ${unitTheme.avatar}`}>
+                    <AvatarFallback className={`${unitTheme.avatar} font-black text-xs`}>
                       {c.full_name?.charAt(0) || c.name?.charAt(0) || '-'}
                     </AvatarFallback>
                   </Avatar>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1">
-                      <h3 className={`truncate text-xs font-extrabold ${isSelected ? 'text-emerald-950 dark:text-emerald-200' : 'text-slate-800 dark:text-slate-200'}`}>
+                      <h3 className={`truncate text-xs font-extrabold ${unitTheme.title}`}>
                         {c.full_name}
                       </h3>
                     </div>
 
-                    <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate">
+                    <p className="text-[10px] font-semibold text-slate-600 dark:text-slate-400 truncate">
                       {c.unit_name ? `${c.unit_name} · ` : ''}{c.kelas?.nama_kelas || '-'}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-2 flex items-center justify-between border-t border-emerald-200/60 pt-1.5 dark:border-emerald-700/80/60 text-[9px] font-bold">
-                  <span className="text-emerald-700 dark:text-emerald-400 truncate">
-                    Tahfizh: {c.tahfizh_summary || (c.tahfizh_target_pct != null ? `${c.tahfizh_target_pct}%` : '-')}
+                <div className="mt-2 flex items-center justify-between gap-1 border-t border-black/5 pt-1.5 dark:border-white/10 text-[9px] font-bold">
+                  <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300 truncate">
+                    <Wallet className="h-2.5 w-2.5 shrink-0" />
+                    {formattedSaldo}
                   </span>
                   <span className="text-sky-700 dark:text-sky-400 shrink-0">
                     Rapor: {c.gpa != null ? c.gpa : '-'}
@@ -645,7 +709,7 @@ export default function ParentPortalPage() {
                 </div>
 
                 {isPonpes && (
-                  <span className="absolute top-1 right-1 rounded-md bg-amber-100 px-1 py-0.2 text-[8px] font-black uppercase text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60">
+                  <span className={`absolute top-1 right-1 rounded-md px-1 py-0.2 text-[8px] font-black uppercase border border-purple-200/80 dark:border-purple-800/60 ${unitTheme.unitPill}`}>
                     Ponpes
                   </span>
                 )}
@@ -678,8 +742,11 @@ export default function ParentPortalPage() {
 
           {/* 16 SOFT PASTEL SQUIRCLE ICON BUTTONS GRID */}
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            {menu.map(([id, label, Icon, colorClass]) => {
+            {menu
+              .filter(([id]) => id !== 'ujian' || Boolean(activeChild?.cbt_enabled ?? dashboard?.cbt_enabled ?? dashboard?.student?.cbt_enabled))
+              .map(([id, label, Icon, colorClass]) => {
               const isActive = active === id
+              const isLocked = Boolean(effectiveGate && isGateLocked(effectiveGate) && !isPortalTabAllowed(id, effectiveGate))
               return (
                 <button
                   key={id}
@@ -688,13 +755,18 @@ export default function ParentPortalPage() {
                   className={`group relative flex h-11 w-11 items-center justify-center rounded-xl border shadow-xs transition-all duration-200 cursor-pointer ${isActive
                       ? 'ring-2 ring-emerald-500 scale-105 shadow-md ' + colorClass
                       : colorClass + ' hover:scale-105 hover:shadow-md'
-                    }`}
-                  title={label}
+                    } ${isLocked ? 'opacity-65' : ''}`}
+                  title={isLocked ? `${label} (Terkunci)` : label}
                 >
                   <Icon className="h-5 w-5 transition-transform duration-200 group-hover:rotate-6" />
+                  {isLocked && (
+                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-white shadow-xs">
+                      <Lock className="h-2.5 w-2.5" />
+                    </span>
+                  )}
                   {/* Floating Hover Tooltip */}
                   <span className="absolute bottom-full mb-2 hidden group-hover:flex items-center rounded-lg bg-slate-900 px-2.5 py-1 text-[10px] font-bold text-white shadow-lg whitespace-nowrap z-30 pointer-events-none">
-                    {label}
+                    {isLocked ? `${label} (Terkunci)` : label}
                   </span>
                 </button>
               )
@@ -826,6 +898,13 @@ export default function ParentPortalPage() {
         <div className="flex min-h-64 items-center justify-center">
           <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
         </div>
+      ) : isActiveTabLocked ? (
+        <PortalGateLockBanner
+          gate={effectiveGate}
+          onOpenBills={() => selectTab('bills')}
+          onOpenChat={() => selectTab('chat')}
+          onRefresh={() => load()}
+        />
       ) : (
         <section className="space-y-6">
           {/* TAB RINGKASAN DASHBOARD ANAK AKTIF */}
@@ -2357,8 +2436,7 @@ export default function ParentPortalPage() {
             <SchoolInformationWorkspace studentId={childId} student={activeChild} embedded />
           )}
 
-          {!(activeChild?.portal_gate?.allowed === false || childGate?.allowed === false || childGate?.gate_blocked) && (
-            <>
+          <>
               {active === 'schedules' && (
                 <ClassScheduleWorkspace schedules={records} loading={loading} activeChild={activeChild} />
               )}
@@ -2384,6 +2462,7 @@ export default function ParentPortalPage() {
                   target={dashboard?.tahfizh_target}
                   achievement={tahfizhAchievement}
                   pendingHomeMurajaah={dashboard?.pending_home_murajaah}
+                  calendarContext={dashboard?.calendar_context || (activeChild?.is_holiday ? { is_full_home: true, is_holiday: true } : null)}
                   loading={loading}
                   student={activeChild}
                   onMurajaahSubmitted={load}
@@ -2451,7 +2530,6 @@ export default function ParentPortalPage() {
                 <ExamResultsWorkspace resultsData={resultsData} reports={reportsRecords} loading={loading} student={activeChild} />
               )}
             </>
-          )}
 
           {active === 'bills' && (
             <ParentBillsWorkspace
@@ -2466,18 +2544,8 @@ export default function ParentPortalPage() {
             />
           )}
 
-          {(activeChild?.portal_gate?.allowed === false || childGate?.allowed === false || childGate?.gate_blocked) && ['schedules', 'materials', 'assignments', 'tahfizh', 'bahasa', 'grades', 'student-notes', 'discipline', 'mutabaah', 'attendance', 'kisi', 'ujian', 'hasil'].includes(active) && (
-            <PortalGateLockBanner
-              gate={childGate || activeChild?.portal_gate}
-              onOpenBills={() => selectTab('bills')}
-              onOpenChat={() => selectTab('chat')}
-              onRefresh={() => {
-                api.get('/portal/access-status', { headers: { 'X-Child-Id': childId } })
-                  .then((res) => { if (res.data?.data) setChildGate(res.data.data) })
-                  .catch(() => { })
-                load()
-              }}
-            />
+          {active === 'wallet' && (
+            <StudentWalletWorkspace studentId={childId} student={activeChild} />
           )}
 
           {/* CHAT GURU & MUSYRIF WORKSPACE (INTEGRATED FOR ACTIVE CHILD'UNIT) */}

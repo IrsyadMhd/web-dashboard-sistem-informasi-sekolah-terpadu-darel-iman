@@ -2,7 +2,7 @@ import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import {
   KpiStatCard
 } from '../components/app'
-import CustomSelect from "../components/ui/CustomSelect"
+import HeroUiFilterSelect from '../components/ui/HeroUiFilterSelect'
 import AppModal from '../components/app/AppModal'
 import {
   useState,
@@ -30,7 +30,11 @@ import {
   Clock,
   Upload,
   Plus,
-  Trash2
+  Trash2,
+  Building2,
+  Calendar,
+  GraduationCap,
+  CheckCircle2
 } from 'lucide-react'
 import CsvImportModal from '../components/master-data/CsvImportModal'
 import ActionDropdown from '../components/app/ActionDropdown'
@@ -853,13 +857,13 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
     () => [
       {
         key: 'urutan',
-        label: 'Urutan',
+        label: 'Urutan', sortable: true,
         className: 'w-20 text-center font-bold text-slate-500 dark:text-slate-400',
         render: (item) => `#${item.urutan ?? '-'}`
       },
       {
         key: 'kode_tp',
-        label: 'Kode TP',
+        label: 'Kode TP', sortable: true,
         className: 'w-36 font-semibold',
         render: (item) => (
           <span className="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-bold border border-emerald-200/60 dark:border-emerald-800/60">
@@ -869,7 +873,7 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
       },
       {
         key: 'capaian_pembelajaran',
-        label: 'Capaian Pembelajaran',
+        label: 'Capaian Pembelajaran', sortable: true,
         className: 'hidden md:table-cell min-w-[200px]',
         render: (item) => (
           <div>
@@ -884,7 +888,7 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
       },
       {
         key: 'deskripsi_tp',
-        label: 'Deskripsi TP',
+        label: 'Deskripsi TP', sortable: true,
         className: 'min-w-[240px]',
         render: (item) => (
           <p className="text-slate-800 dark:text-slate-200 font-medium leading-relaxed">
@@ -894,7 +898,7 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
       },
       {
         key: 'alokasi_waktu_jp',
-        label: 'Alokasi',
+        label: 'Alokasi', sortable: true,
         className: 'hidden lg:table-cell text-center w-28 font-semibold',
         render: (item) => (
           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-xs">
@@ -905,7 +909,7 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
       },
       {
         key: 'status',
-        label: 'Status',
+        label: 'Status', sortable: true,
         className: 'hidden sm:table-cell text-center w-28',
         render: (item) => <MasterStatusBadge active={item.status} />
       }
@@ -936,13 +940,20 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
     [handleOpenModal]
   )
 
- return (
- <PageContainer maxW="7xl">
- {!(embedded || hideBreadcrumb) && (
- <AppBreadcrumb items={[{ label: 'Master Data', href: '/dashboard' }, { label: 'Tujuan Pembelajaran' }]} />
- )}
- <MasterDataPage className="tp-master-page" hideBreadcrumb={embedded || hideBreadcrumb}>
- <motion.div initial="hidden" animate="visible" variants={containerVariants} className="space-y-6">
+  return (
+    <PageContainer maxW="7xl">
+      <MasterDataPage className="tp-master-page" hideBreadcrumb={true}>
+        <motion.div initial="hidden" animate="visible" variants={containerVariants} className="space-y-6">
+          {!(embedded || hideBreadcrumb) && (
+            <div className="print:hidden">
+              <AppBreadcrumb
+                items={[
+                  { label: 'LMS & Akademik', href: '/dashboard' },
+                  { label: 'Tujuan Pembelajaran' },
+                ]}
+              />
+            </div>
+          )}
  <PrintOptionModal
  isOpen={isPrintModalOpen}
  onClose={() => setIsPrintModalOpen(false)}
@@ -1061,35 +1072,45 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
                 </span>
 
                 {cpOptions && cpOptions.length > 0 && (
-                  <CustomSelect
-                    value={selectedCpFilter}
-                    onChange={(e) => {
-                      setSelectedCpFilter(e.target.value)
-                      setPage(1)
-                    }}
-                    className="h-9 w-full sm:w-auto min-w-[160px] rounded-[14px] border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 text-xs font-semibold dark:border-emerald-700/80 dark:bg-[#111827] dark:text-slate-100"
-                  >
-                    <option value="">-- Semua Capaian (CP) --</option>
-                    {cpOptions.map((cp) => (
-                      <option key={cp.id} value={cp.id}>
-                        {cp.kode_cp ? `${cp.kode_cp} - ${cp.nama_cp}` : cp.nama_cp}
-                      </option>
-                    ))}
-                  </CustomSelect>
+                  <div className="w-full sm:w-auto min-w-[210px]">
+                    <HeroUiFilterSelect
+                      size="sm"
+                      searchable
+                      icon={BookOpen}
+                      value={selectedCpFilter}
+                      onChange={(val) => {
+                        setSelectedCpFilter(val)
+                        setPage(1)
+                      }}
+                      placeholder="Semua Capaian (CP)"
+                      options={[
+                        { value: '', label: 'Semua Capaian (CP)' },
+                        ...cpOptions.map((cp) => ({
+                          value: String(cp.id),
+                          label: cp.kode_cp ? `${cp.kode_cp} - ${cp.nama_cp}` : cp.nama_cp,
+                        })),
+                      ]}
+                    />
+                  </div>
                 )}
 
-                <CustomSelect
-                  value={selectedStatusFilter}
-                  onChange={(e) => {
-                    setSelectedStatusFilter(e.target.value)
-                    setPage(1)
-                  }}
-                  className="h-9 w-full sm:w-auto min-w-[140px] rounded-[14px] border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 text-xs font-semibold dark:border-emerald-700/80 dark:bg-[#111827] dark:text-slate-100"
-                >
-                  <option value="">-- Semua Status --</option>
-                  <option value="true">Aktif</option>
-                  <option value="false">Nonaktif</option>
-                </CustomSelect>
+                <div className="w-full sm:w-auto min-w-[150px]">
+                  <HeroUiFilterSelect
+                    size="sm"
+                    icon={CheckCircle2}
+                    value={selectedStatusFilter}
+                    onChange={(val) => {
+                      setSelectedStatusFilter(val)
+                      setPage(1)
+                    }}
+                    placeholder="Semua Status"
+                    options={[
+                      { value: '', label: 'Semua Status' },
+                      { value: 'true', label: 'Aktif' },
+                      { value: 'false', label: 'Nonaktif' },
+                    ]}
+                  />
+                </div>
 
                 <button
                   type="button"
@@ -1099,10 +1120,10 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
                     setSelectedStatusFilter('')
                     setPage(1)
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 h-9 w-full sm:w-auto sm:ml-auto rounded-[14px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] text-emerald-700 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 h-9 w-full sm:w-auto sm:ml-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer"
                   title="Reset Filter"
                 >
-                  <RefreshCw className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <RefreshCw className="w-3.5 h-3.5" />
                   <span>Reset</span>
                 </button>
               </div>
@@ -1160,185 +1181,197 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
         }
       >
         <form id="tujuan-pembelajaran-form" onSubmit={handleSubmitForm} className="space-y-4">
- {/* Field 1: Unit Pendidikan */}
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
- 1. Unit Pendidikan <span className="text-rose-500">*</span>
- </label>
- <CustomSelect
- value={formData.unit_pendidikan_id}
- onChange={(e) => setFormData({ ...formData, unit_pendidikan_id: e.target.value })}
- className="w-full px-4 py-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#059669] dark:text-slate-100"
- required
- >
- <option value="">-- Pilih Unit Pendidikan --</option>
- {availableUnitsForModal.map((u) => (
- <option key={u.id} value={u.id}>
- {u.name || u.code}
- </option>
- ))}
- </CustomSelect>
- </div>
+          {/* Field 1: Unit Pendidikan */}
+          <div>
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              1. Unit Pendidikan <span className="text-rose-500">*</span>
+            </label>
+            <HeroUiFilterSelect
+              size="md"
+              searchable
+              icon={Building2}
+              value={formData.unit_pendidikan_id ? String(formData.unit_pendidikan_id) : ''}
+              onChange={(val) => setFormData({ ...formData, unit_pendidikan_id: val })}
+              placeholder="-- Pilih Unit Pendidikan --"
+              options={[
+                { value: '', label: '-- Pilih Unit Pendidikan --' },
+                ...availableUnitsForModal.map((u) => ({
+                  value: String(u.id),
+                  label: u.name || u.code,
+                })),
+              ]}
+            />
+          </div>
 
- {/* Field 2: Tahun Ajaran */}
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
- 2. Tahun Ajaran <span className="text-rose-500">*</span>
- </label>
- <CustomSelect
- value={formData.tahun_ajaran_id}
- onChange={(e) => setFormData({ ...formData, tahun_ajaran_id: e.target.value })}
- className="w-full px-4 py-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#059669] dark:text-slate-100"
- required
- >
- <option value="">-- Pilih Tahun Ajaran --</option>
- {tahunAjarans.map((t) => (
- <option key={t.id} value={t.id}>
- {t.tahun || t.name}
- </option>
- ))}
- </CustomSelect>
- </div>
+          {/* Field 2: Tahun Ajaran */}
+          <div>
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              2. Tahun Ajaran <span className="text-rose-500">*</span>
+            </label>
+            <HeroUiFilterSelect
+              size="md"
+              searchable
+              icon={Calendar}
+              value={formData.tahun_ajaran_id ? String(formData.tahun_ajaran_id) : ''}
+              onChange={(val) => setFormData({ ...formData, tahun_ajaran_id: val })}
+              placeholder="-- Pilih Tahun Ajaran --"
+              options={[
+                { value: '', label: '-- Pilih Tahun Ajaran --' },
+                ...tahunAjarans.map((t) => ({
+                  value: String(t.id),
+                  label: t.tahun || t.name,
+                })),
+              ]}
+            />
+          </div>
 
- {/* Field 3: Kurikulum */}
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
- 3. Kurikulum <span className="text-rose-500">*</span>
- </label>
- <CustomSelect
- value={formData.kurikulum_id}
- onChange={(e) => setFormData({ ...formData, kurikulum_id: e.target.value })}
- className="w-full px-4 py-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#059669] dark:text-slate-100"
- required
- >
- <option value="">-- Pilih Kurikulum --</option>
- {availableKurikulumsForModal.map((k) => (
- <option key={k.id} value={k.id}>
- {k.nama_kurikulum || k.kode_kurikulum} {k.jenjang ? `(${k.jenjang})` : ''}
- </option>
- ))}
- </CustomSelect>
- </div>
+          {/* Field 3: Kurikulum */}
+          <div>
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              3. Kurikulum <span className="text-rose-500">*</span>
+            </label>
+            <HeroUiFilterSelect
+              size="md"
+              searchable
+              icon={Layers}
+              value={formData.kurikulum_id ? String(formData.kurikulum_id) : ''}
+              onChange={(val) => setFormData({ ...formData, kurikulum_id: val })}
+              placeholder="-- Pilih Kurikulum --"
+              options={[
+                { value: '', label: '-- Pilih Kurikulum --' },
+                ...availableKurikulumsForModal.map((k) => ({
+                  value: String(k.id),
+                  label: `${k.nama_kurikulum || k.kode_kurikulum}${k.jenjang ? ` (${k.jenjang})` : ''}`,
+                })),
+              ]}
+            />
+          </div>
 
- {/* Field 4: Mata Pelajaran */}
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
- 4. Mata Pelajaran <span className="text-rose-500">*</span>
- </label>
- <CustomSelect
- value={formData.mata_pelajaran_id}
- onChange={(e) => setFormData({ ...formData, mata_pelajaran_id: e.target.value })}
- className="w-full px-4 py-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#059669] dark:text-slate-100"
- required
- >
- <option value="">-- Pilih Mata Pelajaran --</option>
- {availableSubjectsForModal.map((s) => (
- <option key={s.id} value={s.id}>
- {s.nama_mapel || s.name} {s.kode_mapel || s.code ? `[${s.kode_mapel || s.code}]` : ''}
- </option>
- ))}
- </CustomSelect>
- </div>
+          {/* Field 4: Mata Pelajaran */}
+          <div>
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              4. Mata Pelajaran <span className="text-rose-500">*</span>
+            </label>
+            <HeroUiFilterSelect
+              size="md"
+              searchable
+              icon={GraduationCap}
+              value={formData.mata_pelajaran_id ? String(formData.mata_pelajaran_id) : ''}
+              onChange={(val) => setFormData({ ...formData, mata_pelajaran_id: val })}
+              placeholder="-- Pilih Mata Pelajaran --"
+              options={[
+                { value: '', label: '-- Pilih Mata Pelajaran --' },
+                ...availableSubjectsForModal.map((s) => ({
+                  value: String(s.id),
+                  label: `${s.nama_mapel || s.name}${s.kode_mapel || s.code ? ` [${s.kode_mapel || s.code}]` : ''}`,
+                })),
+              ]}
+            />
+          </div>
 
- {/* Field 5: Dropdown CP (Database, Dependent Dropdown) */}
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 flex items-center justify-between">
- <span>
- 5. Capaian Pembelajaran (CP) <span className="text-rose-500">*</span>
- </span>
- {loadingCp && <span className="text-emerald-600 text-xs font-normal animate-pulse">Memuat CP DB...</span>}
- </label>
- <CustomSelect
- value={formData.cp_id}
- onChange={(e) => setFormData({ ...formData, cp_id: e.target.value })}
- className="w-full px-4 py-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#059669] dark:text-slate-100"
- required
- >
- <option value="">-- Pilih CP (Ambil Data DB Status Aktif) --</option>
- {cpOptions.map((cp) => (
- <option key={cp.id} value={cp.id}>
- [{cp.kode_cp}] {cp.nama_cp}
- </option>
- ))}
- </CustomSelect>
- {cpOptions.length === 0 && !loadingCp && (
- <p className="text-xs text-amber-600 dark:text-amber-400 mt-1">
- * Belum ada CP Aktif di database untuk kriteria Unit/Tahun/Kurikulum/Mapel ini.
- </p>
- )}
- </div>
+          {/* Field 5: Dropdown CP (Database, Dependent Dropdown) */}
+          <div>
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+              <span>
+                5. Capaian Pembelajaran (CP) <span className="text-rose-500">*</span>
+              </span>
+              {loadingCp && <span className="text-emerald-600 text-xs font-normal animate-pulse">Memuat CP DB...</span>}
+            </label>
+            <HeroUiFilterSelect
+              size="md"
+              searchable
+              icon={BookOpen}
+              value={formData.cp_id ? String(formData.cp_id) : ''}
+              onChange={(val) => setFormData({ ...formData, cp_id: val })}
+              placeholder="-- Pilih CP (Ambil Data DB Status Aktif) --"
+              options={[
+                { value: '', label: '-- Pilih CP (Ambil Data DB Status Aktif) --' },
+                ...cpOptions.map((cp) => ({
+                  value: String(cp.id),
+                  label: `[${cp.kode_cp}] ${cp.nama_cp}`,
+                })),
+              ]}
+            />
+            {cpOptions.length === 0 && !loadingCp && (
+              <p className="text-xs text-amber-600 dark:text-amber-400 mt-1">
+                * Belum ada CP Aktif di database untuk kriteria Unit/Tahun/Kurikulum/Mapel ini.
+              </p>
+            )}
+          </div>
 
- {/* Field 6: Kode TP (Auto Generate) */}
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
- 6. Kode TP <span className="text-emerald-600 font-semibold">(Auto Generate)</span>
- </label>
- <input
- type="text"
- readOnly
- value={formData.kode_tp}
- className="w-full px-4 py-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 bg-emerald-50 dark:bg-emerald-950/40 text-sm font-mono font-bold text-[#059669] dark:text-[#10B981] cursor-not-allowed"
- />
- </div>
+          {/* Field 6: Kode TP (Auto Generate) */}
+          <div>
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              6. Kode TP <span className="text-emerald-600 font-semibold">(Auto Generate)</span>
+            </label>
+            <input
+              type="text"
+              readOnly
+              value={formData.kode_tp}
+              className="w-full h-10 px-3.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50 dark:bg-emerald-950/40 text-xs font-mono font-bold text-[#059669] dark:text-[#10B981] cursor-not-allowed shadow-xs"
+            />
+          </div>
 
- {/* Field 7: Alokasi JP */}
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
- 7. Alokasi Waktu (JP)
- </label>
- <input
- type="number"
- min={1}
- value={formData.alokasi_waktu_jp}
- onChange={(e) => setFormData({ ...formData, alokasi_waktu_jp: parseInt(e.target.value) || 1 })}
- className="w-full px-4 py-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#059669] dark:text-slate-100"
- />
- </div>
+          {/* Field 7: Alokasi JP */}
+          <div>
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              7. Alokasi Waktu (JP)
+            </label>
+            <input
+              type="number"
+              min={1}
+              value={formData.alokasi_waktu_jp}
+              onChange={(e) => setFormData({ ...formData, alokasi_waktu_jp: parseInt(e.target.value) || 1 })}
+              className="w-full h-10 px-3.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none shadow-xs transition-all"
+            />
+          </div>
 
- {/* Field 8: Deskripsi TP */}
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
- 8. Deskripsi TP <span className="text-rose-500">*</span>
- </label>
- <textarea
- rows={3}
- placeholder="Masukkan uraian spesifik indikator Tujuan Pembelajaran..."
- value={formData.deskripsi_tp}
- onChange={(e) => setFormData({ ...formData, deskripsi_tp: e.target.value })}
- className="w-full px-4 py-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#059669] dark:text-slate-100"
- required
- />
- </div>
+          {/* Field 8: Deskripsi TP */}
+          <div>
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              8. Deskripsi TP <span className="text-rose-500">*</span>
+            </label>
+            <textarea
+              rows={3}
+              placeholder="Masukkan uraian spesifik indikator Tujuan Pembelajaran..."
+              value={formData.deskripsi_tp}
+              onChange={(e) => setFormData({ ...formData, deskripsi_tp: e.target.value })}
+              className="w-full p-3.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none leading-relaxed shadow-xs transition-all"
+              required
+            />
+          </div>
 
- {/* Field 9 & 10: Urutan & Status */}
- <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
- 9. Urutan
- </label>
- <input
- type="number"
- min={1}
- value={formData.urutan}
- onChange={(e) => setFormData({ ...formData, urutan: parseInt(e.target.value) || 1 })}
- className="w-full px-4 py-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#059669] dark:text-slate-100"
- />
- </div>
+          {/* Field 9 & 10: Urutan & Status */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                9. Urutan
+              </label>
+              <input
+                type="number"
+                min={1}
+                value={formData.urutan}
+                onChange={(e) => setFormData({ ...formData, urutan: parseInt(e.target.value) || 1 })}
+                className="w-full h-10 px-3.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none shadow-xs transition-all"
+              />
+            </div>
 
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
- 10. Status
- </label>
- <CustomSelect
- value={formData.status ? 'true' : 'false'}
- onChange={(e) => setFormData({ ...formData, status: e.target.value === 'true' })}
- className="w-full px-4 py-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#059669] dark:text-slate-100"
- >
- <option value="true">Aktif</option>
- <option value="false">Nonaktif</option>
- </CustomSelect>
- </div>
- </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                10. Status
+              </label>
+              <HeroUiFilterSelect
+                size="md"
+                icon={CheckCircle2}
+                value={formData.status ? 'true' : 'false'}
+                onChange={(val) => setFormData({ ...formData, status: val === 'true' })}
+                options={[
+                  { value: 'true', label: 'Aktif' },
+                  { value: 'false', label: 'Nonaktif' },
+                ]}
+              />
+            </div>
+          </div>
 
         </form>
       </AppModal>

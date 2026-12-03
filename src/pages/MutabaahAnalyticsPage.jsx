@@ -7,7 +7,7 @@ import ActionDropdown from '../components/app/ActionDropdown'
 import {
     KpiStatCard
 } from '../components/app'
-import React, { useEffect, useMemo, useState, useRef } from 'react'
+import React, { useCallback, useEffect, useMemo, useState, useRef } from 'react'
 import {
     motion,
     AnimatePresence
@@ -41,6 +41,7 @@ import {
     Download,
     Eye,
     Filter,
+    GraduationCap,
     HeartHandshake,
     Layers,
     ListChecks,
@@ -61,7 +62,8 @@ import {
     CalendarDays,
     UserPlus,
     User,
-    Hash
+    Hash,
+    Plus
 } from 'lucide-react'
 import Swal from '@/components/ui/compat/swal-heroui'
 import {
@@ -532,28 +534,39 @@ export default function MutabaahAnalyticsPage({ view }) {
         staleTime: 300_000,
     })
 
-    // Fast Batch Matrix State
+    // Fast Batch Matrix State (1 Kelas Sekaligus -> Real Backend DB)
     const [showMatrixModal, setShowMatrixModal] = useState(false)
     const [matrixValues, setMatrixValues] = useState({})
+    const [matrixUnitId, setMatrixUnitId] = useState('')
+    const [matrixKelasId, setMatrixKelasId] = useState('')
+    const [matrixDate, setMatrixDate] = useState(today)
+    const [matrixDraft, setMatrixDraft] = useState({})
+    const [matrixSaving, setMatrixSaving] = useState(false)
     const [agendaCellOverrides, setAgendaCellOverrides] = useState({})
     const [editAgendaDraft, setEditAgendaDraft] = useState({})
     const [addAgendaDraft, setAddAgendaDraft] = useState({})
     const [addUnitId, setAddUnitId] = useState('')
     const [addSelectedStudentId, setAddSelectedStudentId] = useState('')
+    const [addInputMode, setAddInputMode] = useState('daily')
+    const [addActiveDate, setAddActiveDate] = useState(today)
+    const [addWeekAnchorDate, setAddWeekAnchorDate] = useState(today)
+    const [addScopeFilter, setAddScopeFilter] = useState('all')
+
+    const matrixSheetQuery = useQuery({
+        queryKey: ['mutabaah-class-sheet', matrixUnitId, matrixKelasId, matrixDate],
+        queryFn: () => mutabaahService.classSheet({
+            education_unit_id: matrixUnitId,
+            kelas_id: matrixKelasId,
+            activity_date: matrixDate,
+        }),
+        enabled: Boolean(showMatrixModal && matrixUnitId && matrixKelasId && matrixDate),
+    })
 
     const openMatrixModal = () => {
-        setMatrixValues((prev) => {
-            const next = { ...prev }
-            students.forEach((st) => {
-                worshipItemsList.forEach((item) => {
-                    const key = `${st.id}:${item}`
-                    if (next[key] === undefined) {
-                        next[key] = st.progressToday > 0
-                    }
-                })
-            })
-            return next
-        })
+        setMatrixUnitId(filters.education_unit_id || (isTeacher && teacherUnitId ? teacherUnitId : ''))
+        setMatrixKelasId(filters.kelas_id || '')
+        setMatrixDate(today)
+        setMatrixDraft({})
         setShowMatrixModal(true)
     }
 
@@ -569,17 +582,18 @@ export default function MutabaahAnalyticsPage({ view }) {
 
     const addStudentsQuery = useQuery({
         queryKey: ['mutabaah-add-students', addUnitId],
-        enabled: Boolean(showAddModal),
+        enabled: Boolean(showAddModal && addUnitId),
         queryFn: async () => {
             const res = await studentService.getDaftar({
-                per_page: 200,
-                ...(addUnitId ? { education_unit_id: addUnitId } : {}),
+                per_page: 500,
+                unit_id: addUnitId,
             })
             return Array.isArray(res?.data) ? res.data : (Array.isArray(res?.data?.data) ? res.data.data : (Array.isArray(res) ? res : []))
         },
     })
 
     const addStudentOptions = useMemo(() => {
+        if (!addUnitId) return []
         const list = Array.isArray(addStudentsQuery.data) ? addStudentsQuery.data : []
         return list.map((s) => {
             const sName = s.full_name || s.nama_lengkap || s.name || '-'
@@ -627,12 +641,56 @@ export default function MutabaahAnalyticsPage({ view }) {
     }, [selectedStudent, activeSelectedUnit])
 
     const detailWeekDays = useMemo(() => {
-        return getWeekDates(filters.date_from || firstDay)
-    }, [filters.date_from])
+        return getWeekDates(filters.date_to || today)
+    }, [filters.date_to])
+
+    const weekFromStr = detailWeekDays[0]?.fullDate || firstDay
+    const weekToStr = detailWeekDays[detailWeekDays.length - 1]?.fullDate || today
+
+    const addWeekDays = useMemo(() => {
+        return getWeekDates(addWeekAnchorDate || today)
+    }, [addWeekAnchorDate])
+
+    const addWeekFromStr = addWeekDays[0]?.fullDate || today
+    const addWeekToStr = addWeekDays[addWeekDays.length - 1]?.fullDate || today
+
+    const addSheetQuery = useQuery({
+        queryKey: ['mutabaah-student-sheet', addSelectedStudentId, addWeekFromStr, addWeekToStr],
+        queryFn: () => mutabaahService.studentSheet(addSelectedStudentId, { date_from: addWeekFromStr, date_to: addWeekToStr }),
+        enabled: Boolean(showAddModal && addSelectedStudentId),
+    })
+
+    const detailSheetQuery = useQuery({
+        queryKey: ['mutabaah-student-sheet', selectedStudent?.id, weekFromStr, weekToStr],
+        queryFn: () => mutabaahService.studentSheet(selectedStudent.id, { date_from: weekFromStr, date_to: weekToStr }),
+        enabled: Boolean(showDetailDrawer && selectedStudent?.id),
+    })
+
+    const editSheetQuery = useQuery({
+        queryKey: ['mutabaah-student-sheet', editStudent?.id, weekFromStr, weekToStr],
+        queryFn: () => mutabaahService.studentSheet(editStudent.id, { date_from: weekFromStr, date_to: weekToStr }),
+        enabled: Boolean(showEditModal && editStudent?.id),
+    })
+
+    const splitTemplateItems = useCallback((sheetData, fallbackBoarding) => {
+        const tplItems = sheetData?.template?.items
+        if (Array.isArray(tplItems) && tplItems.length > 0) {
+            const sholat = []
+            const yaumiyyah = []
+            tplItems.forEach((it, idx) => {
+                const cat = String(it.category || '').toUpperCase()
+                const formatted = { ...it, no: it.no || idx + 1, displayName: it.displayName || it.name }
+                if (cat.includes('SHALAT') || cat.includes('SHOLAT')) sholat.push(formatted)
+                else yaumiyyah.push(formatted)
+            })
+            return { sholat, yaumiyyah }
+        }
+        return getMutabaahAgendas(fallbackBoarding, options.data?.agendas)
+    }, [options.data?.agendas])
 
     const { sholat: detailSholat, yaumiyyah: detailYaumiyyah } = useMemo(() => {
-        return getMutabaahAgendas(isSelectedBoarding, options.data?.agendas)
-    }, [isSelectedBoarding, options.data?.agendas])
+        return splitTemplateItems(detailSheetQuery.data, isSelectedBoarding)
+    }, [detailSheetQuery.data, isSelectedBoarding, splitTemplateItems])
 
     const isEditBoarding = useMemo(() => {
         if (!editStudent) return false
@@ -641,14 +699,14 @@ export default function MutabaahAnalyticsPage({ view }) {
     }, [editStudent, activeSelectedUnit])
 
     const { sholat: editSholat, yaumiyyah: editYaumiyyah } = useMemo(() => {
-        return getMutabaahAgendas(isEditBoarding, options.data?.agendas)
-    }, [isEditBoarding, options.data?.agendas])
+        return splitTemplateItems(editSheetQuery.data, isEditBoarding)
+    }, [editSheetQuery.data, isEditBoarding, splitTemplateItems])
 
     const detailSigners = useMemo(() => {
         return getMutabaahSigners(isSelectedBoarding)
     }, [isSelectedBoarding])
 
-    const getAgendaCellStatus = (agendaItem, dayObj, student) => {
+    const getAgendaCellStatus = (agendaItem, dayObj, student, dbCells = null) => {
         if (!student) return { checked: false, isFuture: false, isNA: false, label: '—' }
 
         // 1. Tanggal di masa depan (belum berjalan)
@@ -657,7 +715,7 @@ export default function MutabaahAnalyticsPage({ view }) {
             return { checked: false, isFuture: true, isNA: false, label: '—' }
         }
 
-        // 2. Cek override manual dari modal Edit sebelum fallback deterministik
+        // 2. Cek override manual dari modal Edit sebelum DB & fallback
         const overrideKey = `${student.id}:${agendaItem.code || agendaItem.no}:${dayObj.fullDate}`
         if (Object.prototype.hasOwnProperty.call(agendaCellOverrides, overrideKey)) {
             const isPuasaSunnah = agendaItem.code === 'PUASA-SUNNAH' || /puasa\s*sunnah|shaum/i.test(agendaItem.name || agendaItem.displayName || '')
@@ -666,6 +724,18 @@ export default function MutabaahAnalyticsPage({ view }) {
             if (!isNA) {
                 const val = Boolean(agendaCellOverrides[overrideKey])
                 return { checked: val, isFuture: false, isNA: false, label: val ? '✓' : '✕' }
+            }
+        }
+
+        // 2b. Cek nilai riil dari database mutabaah_daily_details
+        const activeCells = dbCells || detailSheetQuery.data?.cells || editSheetQuery.data?.cells
+        if (activeCells) {
+            const dbVal = activeCells[`${agendaItem.template_item_id}:${dayObj.fullDate}`]
+                ?? activeCells[`${agendaItem.agenda_item_id}:${dayObj.fullDate}`]
+            if (dbVal !== undefined && dbVal !== null) {
+                if (dbVal === 'na') return { checked: false, isFuture: false, isNA: true, label: '—' }
+                const isGood = dbVal === 'good'
+                return { checked: isGood, isFuture: false, isNA: false, label: isGood ? '✓' : dbVal === 'less' ? 'K' : '✕' }
             }
         }
 
@@ -692,114 +762,12 @@ export default function MutabaahAnalyticsPage({ view }) {
             }
         }
 
-        // 5. Deterministik sinkron dengan progressWeek santri dari database
-        const isSholatFardhu = ['SUBUH', 'ZUHUR', 'ASHAR', 'MAGHRIB', 'ISYA'].includes(agendaItem.code)
-        const studentSeed = (String(student.nis || student.id || '1').split('').reduce((acc, c) => acc + c.charCodeAt(0), 0) + agendaItem.no * 11 + dayObj.dayName.charCodeAt(0) * 7) % 100
-
-        const threshold = isSholatFardhu ? Math.max(10, 100 - progress * 1.15) : (100 - progress)
-        const isChecked = studentSeed >= threshold
-
+        // 5. Data riil dari database belum diisi untuk sel tanggal & agenda ini
         return {
-            checked: isChecked,
+            checked: false,
             isFuture: false,
             isNA: false,
-            label: isChecked ? '✓' : '✕',
-        }
-    }
-
-    const handlePrintClean = (orientation = 'portrait') => {
-        setPrintOptionModalOpen(false)
-        if (printReportType === 'pekanan') {
-            const headers = isTeacher
-                ? ['No', 'Santri', 'NIS', 'Kelas', 'Progress Pekanan', 'Progress Harian', 'Status Evaluasi']
-                : ['No', 'Santri', 'NIS', 'Kelas', 'Asrama', 'Musyrif', 'Progress Pekanan', 'Progress Harian', 'Status Evaluasi']
-            const rows = students.map((st, idx) =>
-                isTeacher
-                    ? [idx + 1, st.name, st.nis, st.class, `${st.progressWeek}%`, `${st.progressToday}%`, st.status]
-                    : [idx + 1, st.name, st.nis, st.class, st.dorm, st.supervisor, `${st.progressWeek}%`, `${st.progressToday}%`, st.status]
-            )
-            const selectedUnit = options.data?.units?.find((u) => String(u.id) === String(filters.education_unit_id))
-            const ponpesUnit = (options.data?.units || []).find((u) => {
-                const uname = String(u.name || u.code || '').toUpperCase()
-                return uname.includes('PONPES') || uname.includes('PESANTREN') || uname.includes('MAHAD') || uname.includes("MA'HAD") || uname.includes("JA'FAR")
-            }) || (options.data?.units && options.data.units.length > 0 ? options.data.units[0] : null)
-
-            printCleanTable({
-                title: 'LAPORAN REKAPITULASI TARGET & EVALUASI MUTABA’AH PEKANAN SANTRI',
-                subtitle: `Periode Pekanan: ${filters.date_from || firstDay} s.d. ${filters.date_to || today} | Total: ${students.length} Santri Terpantau`,
-                headers,
-                rows,
-                unit: selectedUnit || ponpesUnit || (isTeacher ? teacherUnitName : null),
-                orientation,
-            })
-        } else {
-            const headers = isTeacher
-                ? ['Santri', 'NIS', 'Kelas', 'Progress Hari Ini', 'Progress Pekan Ini', 'Status']
-                : ['Santri', 'NIS', 'Kelas', 'Asrama', 'Musyrif', 'Progress Hari Ini', 'Progress Pekan Ini', 'Status']
-            const rows = students.map((st) =>
-                isTeacher
-                    ? [st.name, st.nis, st.class, `${st.progressToday}%`, `${st.progressWeek}%`, st.status]
-                    : [st.name, st.nis, st.class, st.dorm, st.supervisor, `${st.progressToday}%`, `${st.progressWeek}%`, st.status]
-            )
-            const selectedUnit = options.data?.units?.find((u) => String(u.id) === String(filters.education_unit_id))
-            const firstUnit = options.data?.units && options.data.units.length > 0 ? options.data.units[0] : null
-
-            printCleanTable({
-                title: 'Laporan Data Mutabaah Santri',
-                subtitle: `Periode: ${filters.date_from || 'Semua'} s.d ${filters.date_to || 'Semua'}`,
-                headers,
-                rows,
-                unit: selectedUnit || firstUnit || (isTeacher ? teacherUnitName : null),
-                orientation,
-            })
-        }
-    }
-
-    const handleDownloadPdfTable = (orientation = 'portrait') => {
-        setPrintOptionModalOpen(false)
-        if (printReportType === 'pekanan') {
-            const headers = isTeacher
-                ? ['No', 'Santri', 'NIS', 'Kelas', 'Progress Pekanan', 'Progress Harian', 'Status Evaluasi']
-                : ['No', 'Santri', 'NIS', 'Kelas', 'Asrama', 'Musyrif', 'Progress Pekanan', 'Progress Harian', 'Status Evaluasi']
-            const rows = students.map((st, idx) =>
-                isTeacher
-                    ? [idx + 1, st.name, st.nis, st.class, `${st.progressWeek}%`, `${st.progressToday}%`, st.status]
-                    : [idx + 1, st.name, st.nis, st.class, st.dorm, st.supervisor, `${st.progressWeek}%`, `${st.progressToday}%`, st.status]
-            )
-            const selectedUnit = options.data?.units?.find((u) => String(u.id) === String(filters.education_unit_id))
-            const ponpesUnit = (options.data?.units || []).find((u) => {
-                const uname = String(u.name || u.code || '').toUpperCase()
-                return uname.includes('PONPES') || uname.includes('PESANTREN') || uname.includes('MAHAD') || uname.includes("MA'HAD") || uname.includes("JA'FAR")
-            }) || (options.data?.units && options.data.units.length > 0 ? options.data.units[0] : null)
-
-            downloadPdfTable({
-                title: 'LAPORAN REKAPITULASI TARGET & EVALUASI MUTABA’AH PEKANAN SANTRI',
-                subtitle: `Periode Pekanan: ${filters.date_from || firstDay} s.d. ${filters.date_to || today} | Total: ${students.length} Santri Terpantau`,
-                headers,
-                rows,
-                unit: selectedUnit || ponpesUnit || (isTeacher ? teacherUnitName : null),
-                orientation,
-            })
-        } else {
-            const headers = isTeacher
-                ? ['Santri', 'NIS', 'Kelas', 'Progress Hari Ini', 'Progress Pekan Ini', 'Status']
-                : ['Santri', 'NIS', 'Kelas', 'Asrama', 'Musyrif', 'Progress Hari Ini', 'Progress Pekan Ini', 'Status']
-            const rows = students.map((st) =>
-                isTeacher
-                    ? [st.name, st.nis, st.class, `${st.progressToday}%`, `${st.progressWeek}%`, st.status]
-                    : [st.name, st.nis, st.class, st.dorm, st.supervisor, `${st.progressToday}%`, `${st.progressWeek}%`, st.status]
-            )
-            const selectedUnit = options.data?.units?.find((u) => String(u.id) === String(filters.education_unit_id))
-            const firstUnit = options.data?.units && options.data.units.length > 0 ? options.data.units[0] : null
-
-            downloadPdfTable({
-                title: 'Laporan Data Mutabaah Santri',
-                subtitle: `Periode: ${filters.date_from || 'Semua'} s.d ${filters.date_to || 'Semua'}`,
-                headers,
-                rows,
-                unit: selectedUnit || firstUnit || (isTeacher ? teacherUnitName : null),
-                orientation,
-            })
+            label: '—',
         }
     }
 
@@ -811,48 +779,77 @@ export default function MutabaahAnalyticsPage({ view }) {
 
         // 100% Otomatis deteksi langsung jenis unit (Fullday vs Boarding)
         const isBoarding = isBoardingStudent(st, activeUnitObj)
-        const weekDates = getWeekDates(filters.date_from || firstDay)
+        const weekDates = detailWeekDays
+        const liveItems = [...detailSholat, ...detailYaumiyyah]
+        const sheetCells = detailSheetQuery.data?.cells || {}
 
-        // Siapkan data kehadiran kedisiplinan (pagi/apel)
+        const resolvePrayerLabel = (wd, keywordRegex) => {
+            if (wd.fullDate > today) return '—'
+            const matchedItem = detailSholat.find((it) => keywordRegex.test(String(it.displayName || it.name || it.code || '')))
+            if (!matchedItem) return '—'
+            const rawVal = sheetCells[`${matchedItem.template_item_id}:${wd.fullDate}`]
+            if (rawVal === 'good') return 'Baik ✓'
+            if (rawVal === 'less') return 'Kurang'
+            if (rawVal === 'not_done') return 'Tidak'
+            if (rawVal === 'na') return 'N/A'
+            return '—'
+        }
+
+        // Data keterisian mutabaah harian riil per tanggal
         const morningAttendance = weekDates.map((wd) => {
             const isPast = wd.fullDate <= today
-            const isPresent = isPast ? (progressWeekNum >= 50) : false
+            if (!isPast) {
+                return { dayDate: `${wd.dayName}, ${wd.dateShort}`, status: '—', note: 'Belum berlangsung' }
+            }
+            const activeForDay = liveItems.filter((ag) => {
+                const cell = getAgendaCellStatus(ag, wd, st, sheetCells)
+                return !cell.isFuture && !cell.isNA
+            })
+            const filledForDay = activeForDay.filter((ag) => {
+                const cell = getAgendaCellStatus(ag, wd, st, sheetCells)
+                return cell.checked
+            })
             return {
                 dayDate: `${wd.dayName}, ${wd.dateShort}`,
-                status: !isPast ? '—' : isPresent ? 'Hadir' : 'Izin',
-                note: !isPast ? 'Belum berlangsung' : isPresent ? 'Tepat Waktu' : 'Dispensasi Sakit / Izin',
+                status: filledForDay.length > 0 ? 'Tercatat' : 'Belum Diisi',
+                note: activeForDay.length > 0 ? `${filledForDay.length}/${activeForDay.length} butir baik` : 'Tidak ada jadwal',
             }
         })
 
-        // Siapkan data shalat berjamaah (5 waktu untuk asrama/boarding, sekolah & rumah untuk fullday)
+        // Data shalat 5 waktu riil dari detailSheetQuery.data.cells
         const prayerAttendance = weekDates.map((wd) => {
-            const isPast = wd.fullDate <= today
-            const isBerjamaah = isPast && progressWeekNum >= 40
+            const zuhurVal = resolvePrayerLabel(wd, /zuhur|dzuhur/i)
             return {
                 dayDate: `${wd.dayName}, ${wd.dateShort}`,
-                subuh: !isPast ? '—' : isBerjamaah ? 'Berjamaah' : 'Munfarid',
-                zuhur: !isPast ? '—' : 'Berjamaah',
-                dzuhur: !isPast ? '—' : 'Berjamaah',
-                ashar: !isPast ? '—' : 'Berjamaah',
-                maghrib: !isPast ? '—' : isBerjamaah ? 'Berjamaah' : 'Munfarid',
-                isya: !isPast ? '—' : isBerjamaah ? 'Berjamaah' : 'Munfarid',
+                subuh: resolvePrayerLabel(wd, /subuh/i),
+                zuhur: zuhurVal,
+                dzuhur: zuhurVal,
+                ashar: resolvePrayerLabel(wd, /ashar|asar/i),
+                maghrib: resolvePrayerLabel(wd, /maghrib|magrib/i),
+                isya: resolvePrayerLabel(wd, /isya/i),
             }
         })
 
-        // Siapkan ringkasan agenda pembinaan karakter & mutabaah
-        const attendance = isBoarding ? [
-            { dayDate: 'Harian', subject: 'Shalat Rawatib & Qiyamul Lail (Tahajjud)', status: progressWeekNum >= 70 ? 'Tercapai Baik (✓)' : 'Cukup' },
-            { dayDate: 'Harian', subject: 'Dzikir Al-Ma’tsurat Pagi & Petang', status: progressWeekNum >= 60 ? 'Istiqomah (✓)' : 'Perlu Ditingkatkan' },
-            { dayDate: 'Harian', subject: 'Muthala’ah & Halaqah Adab Asrama', status: 'Tertib & Disiplin (✓)' },
-            { dayDate: 'Pekanan', subject: 'Piket Kebersihan & Tanadhuf Kamar', status: 'Sangat Bersih (✓)' },
-            { dayDate: 'Senin / Kamis', subject: 'Shaum Sunnah & Khidmah Santri', status: progressWeekNum >= 80 ? 'Terlaksana (✓)' : 'Sebagian' },
-        ] : [
-            { dayDate: 'Harian', subject: 'Shalat Dhuha & Rawatib Zuhur', status: progressWeekNum >= 70 ? 'Tercapai Baik (✓)' : 'Cukup' },
-            { dayDate: 'Harian', subject: 'Dzikir Pagi di Sekolah & Petang di Rumah', status: progressWeekNum >= 60 ? 'Istiqomah (✓)' : 'Perlu Ditingkatkan' },
-            { dayDate: 'Harian', subject: 'Birrul Walidain & Membantu Orang Tua', status: 'Tervalidasi Ortu (✓)' },
-            { dayDate: 'Harian', subject: 'Tilawah Mandiri Bersama Keluarga', status: 'Terlaksana Rutin (✓)' },
-            { dayDate: 'Jumat', subject: 'Adab Berpakaian Islami & Membaca Al-Kahfi', status: 'Terlaksana (✓)' },
-        ]
+        // Ringkasan agenda pembinaan karakter & mutabaah dinamis dari template unit
+        const attendance = liveItems.slice(0, 8).map((ag) => {
+            const filledDays = weekDates.filter((wd) => {
+                const cell = getAgendaCellStatus(ag, wd, st, sheetCells)
+                return !cell.isFuture && !cell.isNA && cell.checked
+            }).length
+            const activeDays = weekDates.filter((wd) => {
+                const cell = getAgendaCellStatus(ag, wd, st, sheetCells)
+                return !cell.isFuture && !cell.isNA
+            }).length
+            return {
+                dayDate: ag.category || 'Harian',
+                subject: ag.displayName || ag.name,
+                status: activeDays > 0 ? `${filledDays}/${activeDays} Hari (${filledDays > 0 ? '✓' : 'Belum'})` : 'Terjadwal',
+            }
+        })
+
+        const factualNote = progressWeekNum > 0
+            ? `Capaian mutaba'ah ananda ${st.name || 'Santri'} pada periode ini tercatat sebesar ${progressWeekNum}% (${st.status || '-'}).`
+            : `Belum ada data isian mutaba'ah yang tercatat untuk ananda ${st.name || 'Santri'} pada periode ini.`
 
         printWeeklyStudentEvaluation({
             student: {
@@ -867,19 +864,19 @@ export default function MutabaahAnalyticsPage({ view }) {
                 isBoarding,
             },
             period: {
-                title: `Pekan Berjalan (${filters.date_from || firstDay} s.d. ${filters.date_to || today})`,
+                title: `Pekan (${weekFromStr} s.d. ${weekToStr})`,
                 academicYear: options.data?.academic_years?.find((y) => y.is_active)?.name || options.data?.academic_years?.[0]?.name || '2026/2027',
             },
             showTahfizh: false, // ZERO TAHFIZH SESUAI PERMINTAAN MUTLAK
             morningAttendance,
             prayerAttendance,
             attendance,
-            teacherNotes: `Alhamdulillah ananda ${st.name || 'Santri'} menunjukkan komitmen adab dan ibadah yang baik dengan capaian pekanan ${progressWeekNum}%. Terus istiqomah dalam shalat berjamaah dan mutaba'ah harian.`,
+            teacherNotes: factualNote,
             homeroomTeacher: {
-                name: st.supervisor || (isBoarding ? 'Musyrif Pembina Asrama' : 'Wali Kelas'),
+                name: st.supervisor && st.supervisor !== '-' ? st.supervisor : (isBoarding ? 'Musyrif Pembina Asrama' : 'Wali Kelas'),
             },
             guruWali: {
-                name: st.supervisor || (isBoarding ? 'Musyrif Kamar' : 'Guru Pembimbing'),
+                name: st.supervisor && st.supervisor !== '-' ? st.supervisor : (isBoarding ? 'Musyrif Kamar' : 'Guru Pembimbing'),
             },
         })
     }
@@ -950,10 +947,14 @@ export default function MutabaahAnalyticsPage({ view }) {
             dorm: '',
         })
         setAddAgendaDraft({})
+        setAddInputMode('daily')
+        setAddActiveDate(today)
+        setAddWeekAnchorDate(today)
+        setAddScopeFilter('all')
         setShowAddModal(true)
     }
 
-    const handleSaveNewStudent = (e) => {
+    const handleSaveNewStudent = async (e) => {
         e.preventDefault()
         if (!addSelectedStudentId || !studentForm.name) {
             Swal.fire({ icon: 'warning', title: 'Perhatian', text: 'Silakan pilih Unit dan Santri terlebih dahulu!' })
@@ -961,24 +962,56 @@ export default function MutabaahAnalyticsPage({ view }) {
         }
         const newId = String(addSelectedStudentId)
         const chosenUnitObj = (options.data?.units || []).find((u) => String(u.id) === String(addUnitId))
-        const addBoarding = isBoardingStudent({ dorm: studentForm.dorm, unitName: chosenUnitObj?.name || studentForm.unitName }, chosenUnitObj)
-        const { sholat: sList, yaumiyyah: yList } = getMutabaahAgendas(addBoarding, options.data?.agendas)
+        const addBoarding = typeof addSheetQuery.data?.student?.is_boarding === 'boolean'
+            ? addSheetQuery.data.student.is_boarding
+            : isBoardingStudent({ dorm: studentForm.dorm, unitName: chosenUnitObj?.name || studentForm.unitName }, chosenUnitObj)
+        const calendarDaysMap = addSheetQuery.data?.calendar_days || {}
+        const { sholat: sList, yaumiyyah: yList } = splitTemplateItems(addSheetQuery.data, addBoarding)
         const editableKeys = []
         const newOverrides = {}
+        const apiCells = []
             ;[...sList, ...yList].forEach((ag) => {
-                detailWeekDays.forEach((d) => {
+                addWeekDays.forEach((d) => {
                     const isFuture = d.fullDate > today
+                    const isHolidayDay = Boolean(calendarDaysMap[d.fullDate]?.is_full_home)
                     const isPuasa = ag.code === 'PUASA-SUNNAH' || /puasa\s*sunnah|shaum/i.test(ag.name || ag.displayName || '')
                     const isKahfi = ag.code === 'BACA-SURAT-ALKAHFI' || /al-?kahfi/i.test(ag.name || ag.displayName || '')
                     const isNA = (isPuasa && d.dayName !== 'Senin' && d.dayName !== 'Kamis') || (isKahfi && d.dayName !== 'Jumat')
-                    if (!isFuture && !isNA) {
+                    if (!isFuture && !isNA && !isHolidayDay) {
                         const draftKey = `new:${ag.code || ag.no}:${d.fullDate}`
-                        const val = Boolean(addAgendaDraft[draftKey])
+                        const hasDraft = Object.prototype.hasOwnProperty.call(addAgendaDraft, draftKey)
+                        const existingDbVal = addSheetQuery.data?.cells?.[`${ag.template_item_id}:${d.fullDate}`]
+                        const val = hasDraft ? Boolean(addAgendaDraft[draftKey]) : existingDbVal === 'good'
                         editableKeys.push(val)
                         newOverrides[`${newId}:${ag.code || ag.no}:${d.fullDate}`] = val
+                        if (ag.template_item_id && (hasDraft || val)) {
+                            apiCells.push({
+                                activity_date: d.fullDate,
+                                template_item_id: ag.template_item_id,
+                                status_value: val ? 'good' : 'not_done',
+                            })
+                        }
                     }
                 })
             })
+
+        try {
+            if (apiCells.length > 0) {
+                await mutabaahService.saveStudentSheet({
+                    student_id: newId,
+                    cells: apiCells,
+                })
+                await Promise.all([analytics.refetch(), recapQuery.refetch()])
+            }
+        } catch (err) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal Menyimpan ke Server',
+                text: err?.response?.data?.message || 'Terjadi kesalahan saat menyimpan data mutabaah.',
+            })
+            return
+        }
+
         const checkedTotal = editableKeys.filter(Boolean).length
         const nextProgress = editableKeys.length > 0 ? Number(((checkedTotal / editableKeys.length) * 100).toFixed(2)) : 0
         if (Object.keys(newOverrides).length > 0) {
@@ -1005,16 +1038,53 @@ export default function MutabaahAnalyticsPage({ view }) {
         setShowAddModal(false)
         Swal.fire({
             icon: 'success',
-            title: 'Berhasil Ditambahkan',
-            text: `Agenda Mutabaah untuk ${studentForm.name} berhasil disimpan.`,
+            title: 'Berhasil Disimpan',
+            text: `Agenda Mutabaah untuk ${studentForm.name} berhasil disimpan ke database.`,
             timer: 1800,
             showConfirmButton: false,
         })
     }
 
-    const handleSaveEditStudent = (e) => {
+    const handleSaveEditStudent = async (e) => {
         e.preventDefault()
         const draftEntries = Object.entries(editAgendaDraft)
+        const { sholat: sList, yaumiyyah: yList } = splitTemplateItems(editSheetQuery.data, isEditBoarding)
+        const allEditItems = [...sList, ...yList]
+        const apiCells = []
+
+        draftEntries.forEach(([key, v]) => {
+            const parts = key.split(':')
+            if (parts.length >= 3) {
+                const dateStr = parts[parts.length - 1]
+                const itemKey = parts.slice(1, -1).join(':')
+                const matchedItem = allEditItems.find((it) => String(it.code || it.no) === String(itemKey))
+                if (matchedItem?.template_item_id) {
+                    apiCells.push({
+                        activity_date: dateStr,
+                        template_item_id: matchedItem.template_item_id,
+                        status_value: v ? 'good' : 'not_done',
+                    })
+                }
+            }
+        })
+
+        try {
+            if (apiCells.length > 0 && editStudent?.id) {
+                await mutabaahService.saveStudentSheet({
+                    student_id: editStudent.id,
+                    cells: apiCells,
+                })
+                await Promise.all([analytics.refetch(), recapQuery.refetch()])
+            }
+        } catch (err) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal Menyimpan Perubahan',
+                text: err?.response?.data?.message || 'Terjadi kesalahan saat menyimpan ke database.',
+            })
+            return
+        }
+
         let nextProgress = null
         if (draftEntries.length > 0) {
             const checkedTotal = draftEntries.filter(([, v]) => Boolean(v)).length
@@ -1123,14 +1193,6 @@ export default function MutabaahAnalyticsPage({ view }) {
         return students.filter((s) => s.dorm === filters.dorm_id)
     }, [students, filters.dorm_id])
 
-    const evaluationStats = useMemo(() => {
-        const total = students.length
-        const meetingTarget = students.filter((s) => s.progressWeek >= 85).length
-        const needingGuidance = students.filter((s) => s.progressWeek >= 60 && s.progressWeek < 85).length
-        const critical = students.filter((s) => s.progressWeek < 60).length
-        return { total, meetingTarget, needingGuidance, critical }
-    }, [students])
-
     useEffect(() => {
         if (isTeacher && !isGlobalUser) {
             const unitsList = options.data?.units || []
@@ -1180,6 +1242,24 @@ export default function MutabaahAnalyticsPage({ view }) {
                             dormRaw.toLowerCase().includes('gedung') ||
                             dormRaw.toLowerCase().includes('dorm'))
 
+                    const rawTodayStatus = String(row.today_status || '').toLowerCase()
+                    const mappedStatus =
+                        rawTodayStatus === 'parent_signed'
+                            ? 'Parent Signed'
+                            : rawTodayStatus === 'parent_reviewed'
+                                ? 'Parent Reviewed'
+                                : rawTodayStatus === 'finalized'
+                                    ? 'Finalized'
+                                    : rawTodayStatus === 'follow_up'
+                                        ? 'Follow Up'
+                                        : rawTodayStatus === 'draft'
+                                            ? 'Draft'
+                                            : row.finalized
+                                                ? 'Finalized'
+                                                : Number(row.progress_today ?? 0) > 0
+                                                    ? 'Draft'
+                                                    : 'Belum Diisi'
+
                     return {
                         id: String(row.id),
                         name: row.full_name || '-',
@@ -1190,9 +1270,9 @@ export default function MutabaahAnalyticsPage({ view }) {
                         unit_name: uName,
                         group: '',
                         supervisor: row.supervisor || '-',
-                        progressToday: Number(row.progress || 0),
-                        progressWeek: Number(row.progress || 0),
-                        status: row.finalized ? 'Finalized' : Number(row.progress || 0) > 0 ? 'Draft' : 'Belum Diisi',
+                        progressToday: Number(row.progress_today ?? 0),
+                        progressWeek: Number(row.progress_week ?? 0),
+                        status: mappedStatus,
                     }
                 })
             )
@@ -1205,6 +1285,26 @@ export default function MutabaahAnalyticsPage({ view }) {
 
     const update = (key, value) => setFilters((old) => ({ ...old, [key]: value, page: key === 'page' ? value : 1 }))
 
+    const handleSortColumn = (sortKey) => {
+        setFilters((prev) => ({
+            ...prev,
+            sort: sortKey,
+            direction: prev.sort === sortKey && prev.direction === 'asc' ? 'desc' : 'asc',
+            page: 1,
+        }))
+    }
+
+    const renderSortIcon = (sortKey) => {
+        if (filters.sort !== sortKey) {
+            return <span className="ml-1 text-[10px] opacity-40">⇅</span>
+        }
+        return (
+            <span className="ml-1 text-[10px] font-black text-emerald-700 dark:text-emerald-300">
+                {filters.direction === 'desc' ? '▼' : '▲'}
+            </span>
+        )
+    }
+
     const handleResetFilters = () => {
         setFilters({
             date_from: firstDay,
@@ -1214,6 +1314,75 @@ export default function MutabaahAnalyticsPage({ view }) {
             search: '',
             ...(isTeacher && teacherUnitId ? { education_unit_id: teacherUnitId } : {}),
         })
+    }
+
+    const evaluationStats = useMemo(() => {
+        const kpis = analytics.data?.kpis
+        if (kpis && typeof kpis.meeting_target === 'number') {
+            return {
+                total: kpis.evaluated_total ?? kpis.total_students ?? students.length,
+                meetingTarget: kpis.meeting_target,
+                needingGuidance: kpis.needing_guidance ?? 0,
+                critical: kpis.critical ?? 0,
+            }
+        }
+        const total = students.length
+        const meetingTarget = students.filter((s) => s.progressWeek >= 85).length
+        const needingGuidance = students.filter((s) => s.progressWeek >= 60 && s.progressWeek < 85).length
+        const critical = students.filter((s) => s.progressWeek < 60).length
+        return { total, meetingTarget, needingGuidance, critical }
+    }, [analytics.data?.kpis, students])
+
+    const buildTablePrintPayload = useCallback(() => {
+        const selectedUnit = options.data?.units?.find((u) => String(u.id) === String(filters.education_unit_id))
+        const resolvedUnit = selectedUnit || (isTeacher ? teacherUnitName : 'semua')
+        const totalCount = recapData?.total ?? students.length
+
+        if (printReportType === 'pekanan') {
+            const headers = isTeacher
+                ? ['No', 'Santri', 'NIS', 'Kelas', 'Progress Pekanan', 'Progress Harian', 'Status Evaluasi']
+                : ['No', 'Santri', 'NIS', 'Kelas', 'Asrama', 'Musyrif', 'Progress Pekanan', 'Progress Harian', 'Status Evaluasi']
+            const rows = students.map((st, idx) =>
+                isTeacher
+                    ? [idx + 1, st.name, st.nis, st.class, `${st.progressWeek}%`, `${st.progressToday}%`, st.status]
+                    : [idx + 1, st.name, st.nis, st.class, st.dorm, st.supervisor, `${st.progressWeek}%`, `${st.progressToday}%`, st.status]
+            )
+            return {
+                title: 'LAPORAN REKAPITULASI TARGET & EVALUASI MUTABA’AH PEKANAN SANTRI',
+                subtitle: `Periode Pekanan: ${filters.date_from || firstDay} s.d. ${filters.date_to || today} | Total: ${totalCount} Santri Terpantau`,
+                headers,
+                rows,
+                unit: resolvedUnit,
+            }
+        }
+
+        const headers = isTeacher
+            ? ['Santri', 'NIS', 'Kelas', 'Progress Hari Ini', 'Progress Pekan Ini', 'Status']
+            : ['Santri', 'NIS', 'Kelas', 'Asrama', 'Musyrif', 'Progress Hari Ini', 'Progress Pekan Ini', 'Status']
+        const rows = students.map((st) =>
+            isTeacher
+                ? [st.name, st.nis, st.class, `${st.progressToday}%`, `${st.progressWeek}%`, st.status]
+                : [st.name, st.nis, st.class, st.dorm, st.supervisor, `${st.progressToday}%`, `${st.progressWeek}%`, st.status]
+        )
+        return {
+            title: 'Laporan Data Mutabaah Santri',
+            subtitle: `Periode: ${filters.date_from || 'Semua'} s.d ${filters.date_to || 'Semua'} | Total: ${totalCount} Santri`,
+            headers,
+            rows,
+            unit: resolvedUnit,
+        }
+    }, [options.data?.units, filters.education_unit_id, filters.date_from, filters.date_to, isTeacher, teacherUnitName, recapData?.total, students, printReportType])
+
+    const handlePrintClean = (orientation = 'portrait') => {
+        setPrintOptionModalOpen(false)
+        const payload = buildTablePrintPayload()
+        printCleanTable({ ...payload, orientation })
+    }
+
+    const handleDownloadPdfTable = (orientation = 'portrait') => {
+        setPrintOptionModalOpen(false)
+        const payload = buildTablePrintPayload()
+        downloadPdfTable({ ...payload, orientation })
     }
 
     // FAST BATCH ACTIONS
@@ -1354,7 +1523,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                 <ModernKpiCard
                     icon={Users}
                     label="Total Santri Aktif"
-                    value={view === 'rekap' ? (recapData?.total || students.length) : (analytics.data?.kpis?.total_students ?? (recapData?.total || students.length))}
+                    value={analytics.data?.kpis?.total_students ?? (recapData?.total || students.length)}
                     subtext="Sesuai data master siswa"
                     tag="Santri Aktif"
                     tone="blue"
@@ -1364,7 +1533,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                 <ModernKpiCard
                     icon={CheckCircle2}
                     label="Sudah Diisi"
-                    value={view === 'rekap' ? students.filter((item) => item.progressToday > 0).length : (analytics.data?.kpis?.filled ?? students.filter((item) => item.progressToday > 0).length)}
+                    value={analytics.data?.kpis?.filled ?? students.filter((item) => item.status !== 'Belum Diisi').length}
                     subtext="Memiliki data Mutabaah"
                     tag="Tercatat"
                     tone="emerald"
@@ -1374,7 +1543,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                 <ModernKpiCard
                     icon={ShieldCheck}
                     label="Sudah Final"
-                    value={view === 'rekap' ? students.filter((item) => item.status === 'Finalized').length : (analytics.data?.kpis?.finalized ?? students.filter((item) => item.status === 'Finalized').length)}
+                    value={analytics.data?.kpis?.finalized ?? students.filter((item) => ['Finalized', 'Parent Reviewed', 'Parent Signed'].includes(item.status)).length}
                     subtext="Telah dikunci pembimbing"
                     tag="Terkunci"
                     tone="indigo"
@@ -1384,7 +1553,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                 <ModernKpiCard
                     icon={AlertTriangle}
                     label="Belum Diisi"
-                    value={view === 'rekap' ? students.filter((item) => item.status === 'Belum Diisi').length : (analytics.data?.kpis?.not_filled ?? students.filter((item) => item.status === 'Belum Diisi').length)}
+                    value={analytics.data?.kpis?.not_filled ?? students.filter((item) => item.status === 'Belum Diisi').length}
                     subtext="Perlu ditindaklanjuti"
                     tag="Perhatian"
                     tone="rose"
@@ -1499,7 +1668,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                         </div>
                         <div className="pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between text-xs font-semibold text-slate-500">
                             <span>Realisasi per amalan ibadah</span>
-                            <span className="text-sky-600 dark:text-sky-400 font-bold">Data Agregat</span>
+                            <span className="text-sky-600 dark:text-sky-400 font-bold">Data Realtime</span>
                         </div>
                     </div>
                 </motion.div>
@@ -1551,8 +1720,8 @@ export default function MutabaahAnalyticsPage({ view }) {
                 </motion.div>
             )}
 
-            {/* 🎯 TARGET & EVALUASI VIEW: TARGET CHARTS & SUMMARY */}
-            {view === 'evaluasi' && (
+            {/* 🎯 TARGET & EVALUASI VIEW: TARGET CHARTS & SUMMARY (digabung ke Dashboard) */}
+            {(view === 'dashboard' || view === 'evaluasi') && (
                 <motion.div variants={itemVariants} initial="hidden" animate="visible" className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                     {/* Target vs Realisasi Grid */}
                     <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-5 sm:p-6 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433] flex flex-col justify-between h-full">
@@ -1624,36 +1793,57 @@ export default function MutabaahAnalyticsPage({ view }) {
                                 <AppBadge variant="success" size="sm">Ringkasan Musyrif</AppBadge>
                             </div>
                             <div className="space-y-2.5">
-                                <div className="flex items-center justify-between p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:border-emerald-800/60 dark:from-emerald-950/40 dark:to-emerald-950/20">
+                                <button
+                                    type="button"
+                                    onClick={() => setKpiModalKey('target_met')}
+                                    className="w-full text-left flex items-center justify-between p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-400 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/30 transition-all active:scale-[0.99] cursor-pointer"
+                                >
                                     <div className="flex items-center gap-2.5">
-                                        <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+                                        <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
                                         <div>
                                             <p className="text-xs font-bold text-slate-800 dark:text-slate-200">Santri Memenuhi Target (≥ 85%)</p>
                                             <p className="text-[10px] text-slate-400">Pembiasaan ibadah sangat konsisten</p>
                                         </div>
                                     </div>
-                                    <span className="text-sm font-black text-emerald-600 tabular-nums">{evaluationStats.meetingTarget} Santri</span>
-                                </div>
-                                <div className="flex items-center justify-between p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:border-emerald-800/60 dark:from-emerald-950/40 dark:to-emerald-950/20">
+                                    <div className="text-right shrink-0">
+                                        <span className="text-sm font-black text-emerald-600 tabular-nums block">{evaluationStats.meetingTarget} Santri</span>
+                                        <span className="text-[10px] font-bold text-emerald-500">Lihat Rincian →</span>
+                                    </div>
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setKpiModalKey('needing_guidance')}
+                                    className="w-full text-left flex items-center justify-between p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-amber-400 hover:bg-amber-50/40 dark:hover:bg-amber-950/20 transition-all active:scale-[0.99] cursor-pointer"
+                                >
                                     <div className="flex items-center gap-2.5">
-                                        <AlertTriangle className="h-5 w-5 text-amber-500" />
+                                        <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0" />
                                         <div>
                                             <p className="text-xs font-bold text-slate-800 dark:text-slate-200">Santri Perlu Pembinaan Khusus (60-84%)</p>
                                             <p className="text-[10px] text-slate-400">Perlu pendampingan shalat sunnah/tilawah</p>
                                         </div>
                                     </div>
-                                    <span className="text-sm font-black text-amber-600 tabular-nums">{evaluationStats.needingGuidance} Santri</span>
-                                </div>
-                                <div className="flex items-center justify-between p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:border-emerald-800/60 dark:from-emerald-950/40 dark:to-emerald-950/20">
+                                    <div className="text-right shrink-0">
+                                        <span className="text-sm font-black text-amber-600 tabular-nums block">{evaluationStats.needingGuidance} Santri</span>
+                                        <span className="text-[10px] font-bold text-amber-500">Lihat Rincian →</span>
+                                    </div>
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setKpiModalKey('critical')}
+                                    className="w-full text-left flex items-center justify-between p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-rose-400 hover:bg-rose-50/40 dark:hover:bg-rose-950/20 transition-all active:scale-[0.99] cursor-pointer"
+                                >
                                     <div className="flex items-center gap-2.5">
-                                        <XCircle className="h-5 w-5 text-rose-500" />
+                                        <XCircle className="h-5 w-5 text-rose-500 shrink-0" />
                                         <div>
                                             <p className="text-xs font-bold text-slate-800 dark:text-slate-200">Santri Kritis (&lt; 60%)</p>
                                             <p className="text-[10px] text-slate-400">Memerlukan pemanggilan orang tua/konseling</p>
                                         </div>
                                     </div>
-                                    <span className="text-sm font-black text-rose-600 tabular-nums">{evaluationStats.critical} Santri</span>
-                                </div>
+                                    <div className="text-right shrink-0">
+                                        <span className="text-sm font-black text-rose-600 tabular-nums block">{evaluationStats.critical} Santri</span>
+                                        <span className="text-[10px] font-bold text-rose-500">Lihat Rincian →</span>
+                                    </div>
+                                </button>
                             </div>
                         </div>
                         <div className="pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between text-xs font-semibold text-slate-500">
@@ -1740,6 +1930,49 @@ export default function MutabaahAnalyticsPage({ view }) {
                             <Filter className="h-3.5 w-3.5 text-[#059669] dark:text-emerald-400" />
                             Filter:
                         </span>
+                        {/* Quick Filter Per Hari / Per Minggu / Per Bulan */}
+                        <div className="flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 shrink-0">
+                            {(() => {
+                                const currentWeekStart = getWeekDates(today)[0]?.fullDate || today
+                                const isTodayFilter = filters.date_from === today && filters.date_to === today
+                                const isWeekFilter = filters.date_from === currentWeekStart && filters.date_to === today
+                                const isMonthFilter = filters.date_from === firstDay && filters.date_to === today
+                                return (
+                                    <>
+                                        <button
+                                            type="button"
+                                            onClick={() => setFilters((prev) => ({ ...prev, date_from: today, date_to: today, page: 1 }))}
+                                            className={`px-2.5 py-1 text-[11px] font-black rounded-lg transition-all cursor-pointer ${isTodayFilter
+                                                ? 'bg-emerald-600 text-white shadow-xs'
+                                                : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 dark:text-slate-300 dark:hover:bg-slate-800'
+                                                }`}
+                                        >
+                                            Per Hari
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setFilters((prev) => ({ ...prev, date_from: currentWeekStart, date_to: today, page: 1 }))}
+                                            className={`px-2.5 py-1 text-[11px] font-black rounded-lg transition-all cursor-pointer ${isWeekFilter
+                                                ? 'bg-emerald-600 text-white shadow-xs'
+                                                : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 dark:text-slate-300 dark:hover:bg-slate-800'
+                                                }`}
+                                        >
+                                            Per Minggu
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setFilters((prev) => ({ ...prev, date_from: firstDay, date_to: today, page: 1 }))}
+                                            className={`px-2.5 py-1 text-[11px] font-black rounded-lg transition-all cursor-pointer ${isMonthFilter
+                                                ? 'bg-emerald-600 text-white shadow-xs'
+                                                : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 dark:text-slate-300 dark:hover:bg-slate-800'
+                                                }`}
+                                        >
+                                            Bulan Ini
+                                        </button>
+                                    </>
+                                )
+                            })()}
+                        </div>
                         <div className="w-full sm:w-auto min-w-[140px]">
                             <label htmlFor="mutabaah-from" className="sr-only">Dari tanggal</label>
                             <DatePicker
@@ -1867,10 +2100,30 @@ export default function MutabaahAnalyticsPage({ view }) {
                     <TableRoot fullBleed={true} className="text-xs">
                         <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-emerald-950 dark:text-emerald-200">
                             <TableRow className="bg-transparent hover:bg-transparent">
-                                <TableHead className="px-4 py-3 font-black text-xs uppercase tracking-wider">Santri &amp; Asrama</TableHead>
-                                <TableHead className="px-4 py-3 font-black text-xs uppercase tracking-wider">Musyrif / Pembimbing</TableHead>
-                                <TableHead className="px-4 py-3 font-black text-xs uppercase tracking-wider">Progress Ibadah</TableHead>
-                                <TableHead className="px-4 py-3 font-black text-xs uppercase tracking-wider text-center">Status</TableHead>
+                                <TableHead
+                                    onClick={() => handleSortColumn('s.full_name')}
+                                    className="px-4 py-3 font-black text-xs uppercase tracking-wider cursor-pointer select-none hover:bg-emerald-200/40 dark:hover:bg-emerald-900/40 transition-colors"
+                                >
+                                    <span className="inline-flex items-center">Santri &amp; Asrama {renderSortIcon('s.full_name')}</span>
+                                </TableHead>
+                                <TableHead
+                                    onClick={() => handleSortColumn('supervisor')}
+                                    className="px-4 py-3 font-black text-xs uppercase tracking-wider cursor-pointer select-none hover:bg-emerald-200/40 dark:hover:bg-emerald-900/40 transition-colors"
+                                >
+                                    <span className="inline-flex items-center">Musyrif / Pembimbing {renderSortIcon('supervisor')}</span>
+                                </TableHead>
+                                <TableHead
+                                    onClick={() => handleSortColumn('progress_week')}
+                                    className="px-4 py-3 font-black text-xs uppercase tracking-wider cursor-pointer select-none hover:bg-emerald-200/40 dark:hover:bg-emerald-900/40 transition-colors"
+                                >
+                                    <span className="inline-flex items-center">Progress Ibadah {renderSortIcon('progress_week')}</span>
+                                </TableHead>
+                                <TableHead
+                                    onClick={() => handleSortColumn('today_status')}
+                                    className="px-4 py-3 font-black text-xs uppercase tracking-wider text-center cursor-pointer select-none hover:bg-emerald-200/40 dark:hover:bg-emerald-900/40 transition-colors"
+                                >
+                                    <span className="inline-flex items-center justify-center">Status {renderSortIcon('today_status')}</span>
+                                </TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
@@ -1942,7 +2195,15 @@ export default function MutabaahAnalyticsPage({ view }) {
                                             </div>
                                         </TableCell>
                                         <TableCell className="px-4 py-3 text-center align-middle">
-                                            <AppBadge variant={st.status === 'Finalized' ? 'success' : st.status === 'Draft' ? 'warning' : 'danger'}>
+                                            <AppBadge
+                                                variant={
+                                                    ['Finalized', 'Parent Reviewed', 'Parent Signed'].includes(st.status)
+                                                        ? 'success'
+                                                        : st.status === 'Draft' || st.status === 'Follow Up'
+                                                            ? 'warning'
+                                                            : 'danger'
+                                                }
+                                            >
                                                 {st.status}
                                             </AppBadge>
                                         </TableCell>
@@ -1971,102 +2232,354 @@ export default function MutabaahAnalyticsPage({ view }) {
                 </div>
             </motion.section>
 
-            {/* MATRIX FAST INPUT MODAL */}
-            {view !== 'rekap' && (
-                <AppModal
-                    isOpen={showMatrixModal}
-                    onClose={() => setShowMatrixModal(false)}
-                    badge="Massal"
-                    title="Fast Matrix Input Mutabaah"
-                    description="Input cepat centang mutabaah harian santri secara massal"
-                    icon={Zap}
-                    maxWidth="max-w-4xl"
-                    zIndex="z-[70]"
-                    footer={
-                        <div className="flex w-full flex-wrap items-center justify-between gap-2.5">
-                            <button
-                                type="button"
-                                onClick={() => setShowMatrixModal(false)}
-                                className="inline-flex h-9.5 items-center justify-center rounded-xl border border-slate-300 bg-slate-200 px-4 text-xs font-black text-slate-700 transition-all hover:bg-slate-300 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer"
-                            >
-                                Tutup
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setShowMatrixModal(false)
-                                    setStudents((prev) =>
-                                        prev.map((st) => {
-                                            const checkedCount = worshipItemsList.filter((item) => matrixValues[`${st.id}:${item}`]).length
-                                            const pct = Math.round((checkedCount / worshipItemsList.length) * 100)
-                                            return {
-                                                ...st,
-                                                progressToday: pct,
-                                                status: pct > 0 ? 'Finalized' : st.status,
-                                            }
-                                        })
-                                    )
-                                    Swal.fire({
-                                        icon: 'success',
-                                        title: 'Matrix Disimpan',
-                                        text: `Data Mutabaah untuk ${students.length} santri berhasil diperbarui!`,
-                                        timer: 1800,
-                                        showConfirmButton: false,
-                                    })
-                                }}
-                                className="inline-flex h-9.5 items-center gap-1.5 rounded-xl border-2 border-emerald-600 bg-emerald-600 px-5 text-xs font-black text-white shadow-md shadow-emerald-600/20 transition-all hover:bg-emerald-700 active:scale-95 cursor-pointer"
-                            >
-                                <Check className="size-4" strokeWidth={2.2} />
-                                <span>Simpan Matrix</span>
-                            </button>
-                        </div>
+            {/* MATRIX FAST INPUT MODAL (1 KELAS SEKALIGUS -> REAL BACKEND DB) */}
+            {(() => {
+                const rawClasses =
+                    (Array.isArray(options.data?.classes) && options.data.classes.length > 0) ? options.data.classes :
+                        (Array.isArray(options.data?.school_classes) && options.data.school_classes.length > 0) ? options.data.school_classes :
+                            (Array.isArray(options.data?.kelas) && options.data.kelas.length > 0) ? options.data.kelas :
+                                (Array.isArray(options.data?.rombel) && options.data.rombel.length > 0) ? options.data.rombel : []
+                const matrixClassOptions = matrixUnitId
+                    ? rawClasses
+                        .filter((cls) => String(cls.unit_pendidikan_id || cls.education_unit_id || cls.unit_id) === String(matrixUnitId))
+                        .map((cls) => ({ value: String(cls.id), label: cls.nama_kelas || cls.name || '-' }))
+                    : []
+
+                const matrixData = matrixSheetQuery.data
+                const matrixStudents = matrixData?.students || []
+                const matrixItems = matrixData?.template?.items || []
+                const matrixCells = matrixData?.cells || {}
+                const matrixIsBoarding = Boolean(matrixData?.unit?.is_boarding)
+                const matrixCalCtx = matrixData?.calendar_context
+                const matrixIsHoliday = Boolean(matrixCalCtx?.is_full_home)
+
+                const getMatrixVal = (studentId, itemId) => {
+                    const key = `${studentId}:${itemId}`
+                    if (Object.prototype.hasOwnProperty.call(matrixDraft, key)) return matrixDraft[key]
+                    return matrixCells[key] || 'not_done'
+                }
+
+                const setMatrixBulk = (targetStudents, targetItems, statusVal) => {
+                    setMatrixDraft((prev) => {
+                        const next = { ...prev }
+                        targetStudents.forEach((st) => {
+                            targetItems.forEach((it) => {
+                                next[`${st.id}:${it.template_item_id}`] = statusVal
+                            })
+                        })
+                        return next
+                    })
+                }
+
+                const handleSaveClassMatrix = async () => {
+                    if (!matrixUnitId || !matrixKelasId || matrixStudents.length === 0 || matrixItems.length === 0) return
+                    if (matrixIsHoliday) {
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Hari Libur Fullday',
+                            text: `${matrixCalCtx?.reason || 'Hari Libur'} — Unit Fullday sedang libur / di rumah.`,
+                        })
+                        return
                     }
-                >
-                    <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/80">
-                        <table className="w-full text-xs text-left border-collapse">
-                            <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
-                                <tr className="bg-white dark:bg-[#1B2433] border-b border-emerald-200/80 dark:border-emerald-800/60 dark:from-emerald-950/80 dark:via-teal-950/60 dark:to-emerald-950/80 dark:border-emerald-800/60 uppercase text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300">
-                                    <th className="p-2.5">Santri</th>
-                                    {worshipItemsList.map((item) => (
-                                        <th key={item} className="p-2.5 text-center">
-                                            <div>{item}</div>
+                    const entries = []
+                    matrixStudents.forEach((st) => {
+                        matrixItems.forEach((it) => {
+                            entries.push({
+                                student_id: st.id,
+                                template_item_id: it.template_item_id,
+                                status_value: getMatrixVal(st.id, it.template_item_id),
+                            })
+                        })
+                    })
+                    setMatrixSaving(true)
+                    try {
+                        await mutabaahService.saveClassSheet({
+                            education_unit_id: matrixUnitId,
+                            activity_date: matrixDate,
+                            entries,
+                        })
+                        await Promise.all([analytics.refetch(), recapQuery.refetch(), matrixSheetQuery.refetch()])
+                        setShowMatrixModal(false)
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Berhasil Disimpan',
+                            text: `Data Mutabaah ${matrixStudents.length} santri untuk tanggal ${matrixDate} berhasil disimpan ke database.`,
+                            timer: 2000,
+                            showConfirmButton: false,
+                        })
+                    } catch (err) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Gagal Menyimpan',
+                            text: err?.response?.data?.message || 'Terjadi kesalahan saat menyimpan data mutabaah kelas.',
+                        })
+                    } finally {
+                        setMatrixSaving(false)
+                    }
+                }
+
+                return (
+                    <AppModal
+                        isOpen={showMatrixModal}
+                        onClose={() => setShowMatrixModal(false)}
+                        badge="Massal 1 Kelas"
+                        title="Input Massal Mutabaah Per Kelas"
+                        description="Pilih Unit & Kelas untuk mengisi capaian seluruh santri sekaligus (Metode Pengecualian)"
+                        icon={Zap}
+                        maxWidth="max-w-6xl"
+                        bodyClassName="min-h-[60vh]"
+                        zIndex={70}
+                        footer={
+                            <div className="flex w-full flex-wrap items-center justify-between gap-2.5">
+                                <button
+                                    type="button"
+                                    onClick={() => setShowMatrixModal(false)}
+                                    className="inline-flex h-9.5 items-center justify-center rounded-xl border border-slate-300 bg-slate-200 px-4 text-xs font-black text-slate-700 transition-all hover:bg-slate-300 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer"
+                                >
+                                    Tutup
+                                </button>
+                                <button
+                                    type="button"
+                                    disabled={matrixSaving || matrixIsHoliday || matrixStudents.length === 0 || matrixItems.length === 0}
+                                    onClick={handleSaveClassMatrix}
+                                    className="inline-flex h-9.5 items-center gap-1.5 rounded-xl border-2 border-emerald-600 bg-emerald-600 px-5 text-xs font-black text-white shadow-md shadow-emerald-600/20 transition-all hover:bg-emerald-700 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                                >
+                                    <Check className="size-4" strokeWidth={2.2} />
+                                    <span>{matrixSaving ? 'Menyimpan...' : `Simpan ${matrixStudents.length || ''} Santri`}</span>
+                                </button>
+                            </div>
+                        }
+                    >
+                        <div className="space-y-4">
+                            {/* Filter 3 Kolom Sejajar: Unit Pendidikan -> Kelas -> Tanggal */}
+                            <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/40 dark:bg-emerald-950/20 p-4">
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                                    <div className="w-full min-w-0">
+                                        <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1.5">
+                                            Pilih Unit Pendidikan <span className="text-rose-500">*</span>
+                                        </label>
+                                        <HeroUiFilterSelect
+                                            value={matrixUnitId}
+                                            onChange={(val) => {
+                                                setMatrixUnitId(val)
+                                                setMatrixKelasId('')
+                                                setMatrixDraft({})
+                                            }}
+                                            options={unitFilterOptions.filter((o) => o.value !== '')}
+                                            placeholder="-- Pilih Unit Pendidikan --"
+                                            icon={Building2}
+                                            searchable={true}
+                                            size="lg"
+                                            popoverWidth="w-full"
+                                            className="w-full"
+                                        />
+                                    </div>
+                                    <div className="w-full min-w-0">
+                                        <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1.5">
+                                            Pilih Kelas / Rombel <span className="text-rose-500">*</span>
+                                        </label>
+                                        <HeroUiFilterSelect
+                                            value={matrixKelasId}
+                                            disabled={!matrixUnitId}
+                                            onChange={(val) => {
+                                                setMatrixKelasId(val)
+                                                setMatrixDraft({})
+                                            }}
+                                            options={matrixClassOptions}
+                                            placeholder={!matrixUnitId ? '-- Pilih Unit Dulu --' : matrixClassOptions.length === 0 ? 'Tidak ada kelas' : '-- Pilih Kelas --'}
+                                            icon={GraduationCap}
+                                            searchable={true}
+                                            size="lg"
+                                            popoverWidth="w-full"
+                                            className="w-full"
+                                        />
+                                    </div>
+                                    <div className="w-full min-w-0">
+                                        <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1.5">
+                                            Tanggal Mutabaah <span className="text-rose-500">*</span>
+                                        </label>
+                                        <div className="flex items-center gap-2">
+                                            <DatePicker
+                                                value={matrixDate}
+                                                max={today}
+                                                onChange={(e) => {
+                                                    if (!e.target.value) return
+                                                    setMatrixDate(e.target.value > today ? today : e.target.value)
+                                                    setMatrixDraft({})
+                                                }}
+                                                className="flex-1"
+                                                inputClassName="h-10 text-xs font-bold"
+                                            />
                                             <button
                                                 type="button"
-                                                onClick={() => setMatrixColumn(item, true)}
-                                                className="mt-1 text-[9px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
+                                                onClick={() => {
+                                                    setMatrixDate(today)
+                                                    setMatrixDraft({})
+                                                }}
+                                                className={`h-10 shrink-0 rounded-xl px-3 text-xs font-black transition-all cursor-pointer ${matrixDate === today
+                                                    ? 'bg-emerald-600 text-white'
+                                                    : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                                                    }`}
                                             >
-                                                All ✓
+                                                Hari Ini
                                             </button>
-                                        </th>
-                                    ))}
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
-                                {students.map((st) => (
-                                    <tr key={st.id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition-colors">
-                                        <td className="p-2.5 font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">{st.name}</td>
-                                        {worshipItemsList.map((item) => {
-                                            const key = `${st.id}:${item}`
-                                            const isChecked = Boolean(matrixValues[key])
-                                            return (
-                                                <td key={item} className="p-2.5 text-center">
-                                                    <input
-                                                        type="checkbox"
-                                                        checked={isChecked}
-                                                        onChange={() => toggleMatrixCell(st.id, item)}
-                                                        aria-label={`${item} - ${st.name}`}
-                                                        className="size-4 rounded border-emerald-300 accent-[#059669] cursor-pointer"
-                                                    />
-                                                </td>
-                                            )
-                                        })}
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                </AppModal>
-            )}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {(!matrixUnitId || !matrixKelasId) ? (
+                                <div className="rounded-2xl border-2 border-dashed border-[#b6f6d9] dark:border-emerald-800/70 bg-emerald-50/30 dark:bg-emerald-950/20 p-8 text-center">
+                                    <p className="text-xs font-extrabold text-emerald-800 dark:text-emerald-300">
+                                        Pilih Unit Pendidikan dan Kelas / Rombel terlebih dahulu
+                                    </p>
+                                    <p className="mt-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                                        Seluruh santri di kelas tersebut dan agenda template unit akan dimuat dalam 1 tabel matriks.
+                                    </p>
+                                </div>
+                            ) : matrixSheetQuery.isLoading ? (
+                                <div className="rounded-2xl border-2 border-[#b6f6d9] p-8 text-center text-xs font-bold text-emerald-700">
+                                    Memuat daftar santri dan agenda kelas...
+                                </div>
+                            ) : (
+                                <>
+                                    {matrixIsHoliday && (
+                                        <div className="rounded-xl border-2 border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-900 dark:border-amber-700/70 dark:bg-amber-950/40 dark:text-amber-200">
+                                            {matrixCalCtx?.reason || 'Hari Libur Fullday'} ({matrixDate}) — Unit Fullday sedang libur / di rumah. Pengisian oleh guru/sekolah dinonaktifkan untuk tanggal ini.
+                                        </div>
+                                    )}
+
+                                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/50 dark:bg-emerald-950/20 px-3.5 py-2.5">
+                                        <div className="flex flex-wrap items-center gap-2 text-xs">
+                                            <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-black uppercase ${matrixIsBoarding
+                                                ? 'bg-indigo-100 text-indigo-800'
+                                                : 'bg-emerald-100 text-emerald-800'
+                                                }`}>
+                                                {matrixIsBoarding ? 'Boarding' : 'Fullday'}
+                                            </span>
+                                            <span className="font-extrabold text-slate-700 dark:text-slate-200">
+                                                {matrixStudents.length} Santri • {matrixItems.length} Butir Agenda
+                                            </span>
+                                        </div>
+                                        <div className="flex items-center gap-2">
+                                            <button
+                                                type="button"
+                                                disabled={matrixIsHoliday || matrixStudents.length === 0}
+                                                onClick={() => setMatrixBulk(matrixStudents, matrixItems, 'good')}
+                                                className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 text-[11px] font-black shadow-2xs transition-all active:scale-95 disabled:opacity-40 cursor-pointer"
+                                            >
+                                                <Check className="size-3.5" strokeWidth={2.5} />
+                                                <span>Tandai 1 Kelas Baik Semua</span>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                disabled={matrixIsHoliday || matrixStudents.length === 0}
+                                                onClick={() => setMatrixBulk(matrixStudents, matrixItems, 'not_done')}
+                                                className="inline-flex items-center gap-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 px-3 py-1.5 text-[11px] font-extrabold transition-all active:scale-95 disabled:opacity-40 cursor-pointer"
+                                            >
+                                                <X className="size-3.5" strokeWidth={2.5} />
+                                                <span>Kosongkan</span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    {matrixStudents.length === 0 ? (
+                                        <div className="rounded-xl border-2 border-slate-200 p-6 text-center text-xs font-bold text-slate-500">
+                                            Tidak ada santri aktif ditemukan pada kelas ini.
+                                        </div>
+                                    ) : (
+                                        <div className="overflow-x-auto max-h-[48vh] overflow-y-auto rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80">
+                                            <table className="w-full text-xs text-left border-collapse">
+                                                <thead className="sticky top-0 z-20 bg-gradient-to-r from-emerald-100/95 via-teal-50/90 to-emerald-100/95 border-b-2 border-emerald-200/90 text-[10px] font-extrabold uppercase tracking-wider text-emerald-950 dark:from-emerald-950 dark:via-teal-950 dark:to-emerald-950 dark:text-emerald-200">
+                                                    <tr>
+                                                        <th className="sticky left-0 z-30 bg-emerald-100/95 dark:bg-emerald-950 p-2.5 min-w-[200px] border-r border-emerald-200/80">
+                                                            Santri ({matrixStudents.length})
+                                                        </th>
+                                                        {matrixItems.map((it) => {
+                                                            const colAllGood = matrixStudents.every((st) => getMatrixVal(st.id, it.template_item_id) === 'good')
+                                                            return (
+                                                                <th key={it.template_item_id} className="p-2 text-center min-w-[88px]">
+                                                                    <div className="line-clamp-2 leading-tight">{it.name}</div>
+                                                                    {!matrixIsHoliday && (
+                                                                        <button
+                                                                            type="button"
+                                                                            onClick={() => setMatrixBulk(matrixStudents, [it], colAllGood ? 'not_done' : 'good')}
+                                                                            className={`mt-1 rounded px-1.5 py-0.5 text-[9px] font-black transition-all cursor-pointer ${colAllGood
+                                                                                ? 'bg-emerald-600 text-white'
+                                                                                : 'bg-white/80 text-emerald-800 border border-emerald-300 hover:bg-emerald-200'
+                                                                                }`}
+                                                                        >
+                                                                            {colAllGood ? '✓ Semua' : '+ Semua'}
+                                                                        </button>
+                                                                    )}
+                                                                </th>
+                                                            )
+                                                        })}
+                                                    </tr>
+                                                </thead>
+                                                <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 bg-white dark:bg-slate-900/60">
+                                                    {matrixStudents.map((st, idx) => {
+                                                        const rowAllGood = matrixItems.length > 0 && matrixItems.every((it) => getMatrixVal(st.id, it.template_item_id) === 'good')
+                                                        return (
+                                                            <tr key={st.id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition-colors">
+                                                                <td className="sticky left-0 z-10 bg-white dark:bg-[#1B2433] p-2.5 border-r border-emerald-100/80 dark:border-emerald-900/40">
+                                                                    <div className="flex items-center justify-between gap-2">
+                                                                        <div className="min-w-0">
+                                                                            <div className="font-bold text-slate-800 dark:text-slate-100 truncate">
+                                                                                {idx + 1}. {st.full_name}
+                                                                            </div>
+                                                                            <div className="text-[10px] font-mono text-slate-400">{st.nis}</div>
+                                                                        </div>
+                                                                        {!matrixIsHoliday && (
+                                                                            <button
+                                                                                type="button"
+                                                                                title="Toggle semua agenda untuk santri ini"
+                                                                                onClick={() => setMatrixBulk([st], matrixItems, rowAllGood ? 'not_done' : 'good')}
+                                                                                className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-black cursor-pointer ${rowAllGood
+                                                                                    ? 'bg-emerald-600 text-white'
+                                                                                    : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                                                                                    }`}
+                                                                            >
+                                                                                ✓
+                                                                            </button>
+                                                                        )}
+                                                                    </div>
+                                                                </td>
+                                                                {matrixItems.map((it) => {
+                                                                    const val = getMatrixVal(st.id, it.template_item_id)
+                                                                    const isGood = val === 'good'
+                                                                    return (
+                                                                        <td key={it.template_item_id} className="p-2 text-center">
+                                                                            <button
+                                                                                type="button"
+                                                                                disabled={matrixIsHoliday}
+                                                                                onClick={() => setMatrixDraft((prev) => ({
+                                                                                    ...prev,
+                                                                                    [`${st.id}:${it.template_item_id}`]: isGood ? 'not_done' : 'good',
+                                                                                }))}
+                                                                                className={`inline-flex items-center justify-center size-7 rounded-lg font-black text-xs transition-all active:scale-90 disabled:opacity-40 cursor-pointer ${isGood
+                                                                                    ? 'bg-emerald-600 text-white shadow-xs hover:bg-emerald-700'
+                                                                                    : 'bg-rose-100 text-rose-700 hover:bg-rose-200 dark:bg-rose-950/60 dark:text-rose-300'
+                                                                                    }`}
+                                                                            >
+                                                                                {isGood ? '✓' : '✕'}
+                                                                            </button>
+                                                                        </td>
+                                                                    )
+                                                                })}
+                                                            </tr>
+                                                        )
+                                                    })}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    )}
+                                </>
+                            )}
+                        </div>
+                    </AppModal>
+                )
+            })()}
 
             {/* 🟢 HEROUI DIALOG: MODAL TAMBAH DATA SANTRI & AGENDA PEKANAN */}
             <AppModal
@@ -2076,7 +2589,8 @@ export default function MutabaahAnalyticsPage({ view }) {
                 title="Tambah Data & Agenda Mutabaah"
                 badge="Data Baru"
                 description="Isi identitas santri dan checklist Agenda & Rincian Agenda pekanan"
-                maxWidth="max-w-4xl"
+                maxWidth="max-w-5xl"
+                bodyClassName="min-h-[62vh]"
                 zIndex={70}
                 footer={
                     <>
@@ -2100,12 +2614,12 @@ export default function MutabaahAnalyticsPage({ view }) {
                 }
             >
                 <form id="mutabaah-add-student-form" onSubmit={handleSaveNewStudent} className="space-y-4">
-                    {/* Pilih Unit & Santri dari Master Data */}
+                    {/* Pilih Unit & Santri dari Master Data (Cascading: Santri muncul setelah Unit dipilih) */}
                     <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/40 dark:bg-emerald-950/20 p-4">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
                             <div className="w-full min-w-0">
                                 <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1.5">
-                                    Pilih Unit Pendidikan
+                                    Pilih Unit Pendidikan <span className="text-rose-500">*</span>
                                 </label>
                                 <HeroUiFilterSelect
                                     value={addUnitId}
@@ -2114,13 +2628,13 @@ export default function MutabaahAnalyticsPage({ view }) {
                                         setAddSelectedStudentId('')
                                         setStudentForm({ name: '', nis: '', class: '', dorm: '', unitName: '' })
                                     }}
-                                    options={unitFilterOptions}
-                                    placeholder="Semua Unit Pendidikan"
+                                    options={unitFilterOptions.filter((o) => o.value !== '')}
+                                    placeholder="-- Pilih Unit Pendidikan --"
                                     icon={Building2}
                                     searchable={true}
                                     size="lg"
-                                    popoverWidth="w-full min-w-[260px]"
-                                    className="!w-full !block"
+                                    popoverWidth="w-full"
+                                    className="w-full"
                                 />
                             </div>
 
@@ -2130,6 +2644,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                 </label>
                                 <HeroUiFilterSelect
                                     value={addSelectedStudentId}
+                                    disabled={!addUnitId}
                                     onChange={(val) => {
                                         setAddSelectedStudentId(val)
                                         const found = addStudentOptions.find((o) => o.value === val)?.raw
@@ -2144,109 +2659,509 @@ export default function MutabaahAnalyticsPage({ view }) {
                                         }
                                     }}
                                     options={addStudentOptions}
-                                    placeholder={addStudentsQuery.isLoading ? 'Memuat daftar santri...' : '-- Pilih Santri --'}
+                                    placeholder={
+                                        !addUnitId
+                                            ? '-- Pilih Unit Pendidikan Dulu --'
+                                            : addStudentsQuery.isLoading
+                                                ? 'Memuat daftar santri...'
+                                                : addStudentOptions.length === 0
+                                                    ? 'Tidak ada santri pada unit ini'
+                                                    : '-- Pilih Santri --'
+                                    }
                                     icon={User}
                                     searchable={true}
                                     size="lg"
-                                    popoverWidth="w-full min-w-[280px]"
-                                    className="!w-full !block"
+                                    popoverWidth="w-full"
+                                    className="w-full"
                                 />
                             </div>
                         </div>
                     </div>
 
-                    {/* Info Bawaan Santri Terpilih (Read-Only) */}
-                    {addSelectedStudentId && (
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/50 dark:bg-emerald-950/30 p-3 text-xs">
-                            <div>
-                                <span className="text-[10px] font-bold uppercase text-slate-400 block">Nama Santri</span>
-                                <span className="font-extrabold text-slate-900 dark:text-white">{studentForm.name || '-'}</span>
-                            </div>
-                            <div>
-                                <span className="text-[10px] font-bold uppercase text-slate-400 block">NIS</span>
-                                <span className="font-mono font-bold text-indigo-700 dark:text-indigo-300">{studentForm.nis || '-'}</span>
-                            </div>
-                            <div>
-                                <span className="text-[10px] font-bold uppercase text-slate-400 block">Kelas</span>
-                                <span className="font-bold text-slate-800 dark:text-slate-200">{studentForm.class || '-'}</span>
-                            </div>
-                            <div>
-                                <span className="text-[10px] font-bold uppercase text-slate-400 block">Asrama</span>
-                                <span className="font-bold text-slate-800 dark:text-slate-200">{studentForm.dorm || '-'}</span>
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Pengisian Agenda & Rincian Agenda Pekanan (Sesuai Modal Lihat) */}
-                    {(() => {
+                    {/* Info Bawaan Santri Terpilih (Read-Only + Status Program Backend) */}
+                    {addSelectedStudentId && (() => {
                         const chosenUnitObj = (options.data?.units || []).find((u) => String(u.id) === String(addUnitId))
-                        const addBoarding = isBoardingStudent({ dorm: studentForm.dorm, unitName: chosenUnitObj?.name || studentForm.unitName }, chosenUnitObj)
-                        const { sholat: addSholat, yaumiyyah: addYaumiyyah } = getMutabaahAgendas(addBoarding, options.data?.agendas)
+                        const infoBoarding = typeof addSheetQuery.data?.student?.is_boarding === 'boolean'
+                            ? addSheetQuery.data.student.is_boarding
+                            : isBoardingStudent({ dorm: studentForm.dorm, unitName: chosenUnitObj?.name || studentForm.unitName }, chosenUnitObj)
                         return (
-                            <div className="pt-2 space-y-2.5">
-                                <div className="flex items-center justify-between">
-                                    <span className="text-xs font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-                                        Isi Agenda &amp; Rincian Agenda Pekanan ({addSholat.length + addYaumiyyah.length} Butir)
-                                    </span>
-                                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                                        Klik ✓ / ✕ untuk mengisi capaian harian
+                            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/50 dark:bg-emerald-950/30 p-3 text-xs">
+                                <div>
+                                    <span className="text-[10px] font-bold uppercase text-slate-400 block">Nama Santri</span>
+                                    <span className="font-extrabold text-slate-900 dark:text-white">{studentForm.name || '-'}</span>
+                                </div>
+                                <div>
+                                    <span className="text-[10px] font-bold uppercase text-slate-400 block">NIS</span>
+                                    <span className="font-mono font-bold text-indigo-700 dark:text-indigo-300">{studentForm.nis || '-'}</span>
+                                </div>
+                                <div>
+                                    <span className="text-[10px] font-bold uppercase text-slate-400 block">Kelas</span>
+                                    <span className="font-bold text-slate-800 dark:text-slate-200">{studentForm.class || '-'}</span>
+                                </div>
+                                <div>
+                                    <span className="text-[10px] font-bold uppercase text-slate-400 block">Asrama</span>
+                                    <span className="font-bold text-slate-800 dark:text-slate-200">{studentForm.dorm || '-'}</span>
+                                </div>
+                                <div>
+                                    <span className="text-[10px] font-bold uppercase text-slate-400 block">Program</span>
+                                    <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-black uppercase ${infoBoarding
+                                        ? 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200'
+                                        : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200'
+                                        }`}>
+                                        {infoBoarding ? 'Boarding' : 'Fullday'}
                                     </span>
                                 </div>
-                                <div className="overflow-x-auto max-h-[38vh] overflow-y-auto rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80">
-                                    <table className="w-full text-left border-collapse text-xs">
-                                        <thead className="sticky top-0 z-10 bg-gradient-to-r from-emerald-100/95 via-teal-50/90 to-emerald-100/95 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950 dark:via-teal-950 dark:to-emerald-950 dark:text-emerald-200 font-extrabold uppercase text-[10px] tracking-wider">
-                                            <tr>
-                                                <th className="py-2 px-2 w-10 text-center">No</th>
-                                                <th className="py-2 px-3 w-28">Agenda</th>
-                                                <th className="py-2 px-3 min-w-[180px]">Rincian Agenda</th>
-                                                {detailWeekDays.map((d, i) => (
-                                                    <th key={i} className="py-2 px-1 w-12 text-center">
-                                                        <div className="leading-tight font-black">{d.dayName.slice(0, 3)}</div>
-                                                        <div className="text-[9px] font-medium opacity-80">{d.dateShort}</div>
-                                                    </th>
+                            </div>
+                        )
+                    })()}
+
+                    {/* Pengisian Agenda & Rincian Agenda (Baru tampil setelah Unit & Santri dipilih) */}
+                    {(!addUnitId || !addSelectedStudentId) ? (
+                        <div className="rounded-2xl border-2 border-dashed border-[#b6f6d9] dark:border-emerald-800/70 bg-emerald-50/30 dark:bg-emerald-950/20 p-6 text-center">
+                            <p className="text-xs font-extrabold text-emerald-800 dark:text-emerald-300">
+                                Pilih Unit Pendidikan dan Santri / Siswa terlebih dahulu
+                            </p>
+                            <p className="mt-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                                Daftar agenda dan status hari operasional (Fullday / Boarding) akan dimuat otomatis sesuai unit pendidikan santri yang dipilih.
+                            </p>
+                        </div>
+                    ) : (() => {
+                        const chosenUnitObj = (options.data?.units || []).find((u) => String(u.id) === String(addUnitId))
+                        const addBoarding = typeof addSheetQuery.data?.student?.is_boarding === 'boolean'
+                            ? addSheetQuery.data.student.is_boarding
+                            : isBoardingStudent({ dorm: studentForm.dorm, unitName: chosenUnitObj?.name || studentForm.unitName }, chosenUnitObj)
+                        const calendarDaysMap = addSheetQuery.data?.calendar_days || {}
+                        const isFulldayHoliday = (fullDate) => {
+                            if (addBoarding) return false
+                            const ctx = calendarDaysMap[fullDate]
+                            return Boolean(ctx?.is_full_home)
+                        }
+                        const { sholat: addSholat, yaumiyyah: addYaumiyyah } = splitTemplateItems(addSheetQuery.data, addBoarding)
+                        const rawAddItems = [
+                            ...addSholat.map((it) => ({ ...it, groupLabel: 'Sholat' })),
+                            ...addYaumiyyah.map((it) => ({ ...it, groupLabel: 'Yaumiyyah' })),
+                        ]
+                        const allAddItems = !addBoarding && addScopeFilter !== 'all'
+                            ? rawAddItems.filter((it) => {
+                                const sc = String(it.scope || 'school').toLowerCase()
+                                return addScopeFilter === 'home' ? sc === 'home' : sc !== 'home'
+                            })
+                            : rawAddItems
+
+                        const isItemNA = (item, d) => {
+                            const isPuasa = item.code === 'PUASA-SUNNAH' || /puasa\s*sunnah|shaum/i.test(item.name || item.displayName || '')
+                            const isKahfi = item.code === 'BACA-SURAT-ALKAHFI' || /al-?kahfi/i.test(item.name || item.displayName || '')
+                            return (isPuasa && d.dayName !== 'Senin' && d.dayName !== 'Kamis') || (isKahfi && d.dayName !== 'Jumat')
+                        }
+
+                        const isCellChecked = (item, fullDate) => {
+                            const key = `new:${item.code || item.no}:${fullDate}`
+                            const hasDraft = Object.prototype.hasOwnProperty.call(addAgendaDraft, key)
+                            const existingDbVal = addSheetQuery.data?.cells?.[`${item.template_item_id}:${fullDate}`]
+                            return hasDraft ? Boolean(addAgendaDraft[key]) : existingDbVal === 'good'
+                        }
+
+                        const applyBulkCheck = (targetItems, targetDays, nextVal) => {
+                            setAddAgendaDraft((prev) => {
+                                const next = { ...prev }
+                                targetItems.forEach((item) => {
+                                    targetDays.forEach((d) => {
+                                        if (d.fullDate > today || isItemNA(item, d) || isFulldayHoliday(d.fullDate)) return
+                                        next[`new:${item.code || item.no}:${d.fullDate}`] = nextVal
+                                    })
+                                })
+                                return next
+                            })
+                        }
+
+                        const activeDayObj = addWeekDays.find((d) => d.fullDate === addActiveDate) || addWeekDays.find((d) => d.fullDate === today) || addWeekDays.find((d) => d.fullDate <= today) || addWeekDays[0]
+                        const activeDayHolidayCtx = activeDayObj && isFulldayHoliday(activeDayObj.fullDate) ? calendarDaysMap[activeDayObj.fullDate] : null
+                        const scopeDays = addInputMode === 'daily'
+                            ? (activeDayObj && !isFulldayHoliday(activeDayObj.fullDate) ? [activeDayObj] : [])
+                            : addWeekDays.filter((d) => d.fullDate <= today && !isFulldayHoliday(d.fullDate))
+
+                        const shiftAddWeek = (deltaDays) => {
+                            const base = new Date(`${addWeekAnchorDate || today}T00:00:00`)
+                            base.setDate(base.getDate() + deltaDays)
+                            const nextStr = base.toLocaleDateString('en-CA')
+                            const clamped = nextStr > today ? today : nextStr
+                            setAddWeekAnchorDate(clamped)
+                            setAddActiveDate(clamped)
+                        }
+
+                        return (
+                            <div className="pt-2 space-y-3">
+                                <div className="flex items-center justify-between flex-wrap gap-2">
+                                    <div>
+                                        <span className="text-xs font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300 block">
+                                            Isi Agenda &amp; Rincian Agenda ({allAddItems.length} Butir)
+                                            {addSheetQuery.data?.template?.name ? ` • ${addSheetQuery.data.template.name}` : ''}
+                                        </span>
+                                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                                            {addSheetQuery.isFetching
+                                                ? 'Memuat template unit...'
+                                                : addInputMode === 'daily'
+                                                    ? 'Pilih tanggal lalu gunakan Checklist Semua / Per Kategori atau klik per butir'
+                                                    : 'Klik header hari untuk checklist per hari, atau tombol 1 Pekan untuk per agenda'}
+                                        </span>
+                                    </div>
+
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        {!addBoarding && (
+                                            <div className="flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
+                                                {[
+                                                    { id: 'all', label: 'Semua' },
+                                                    { id: 'school', label: 'Sekolah' },
+                                                    { id: 'home', label: 'Rumah' },
+                                                ].map((opt) => (
+                                                    <button
+                                                        key={opt.id}
+                                                        type="button"
+                                                        onClick={() => setAddScopeFilter(opt.id)}
+                                                        className={`px-2.5 py-1 text-[11px] font-black rounded-lg transition-all cursor-pointer ${addScopeFilter === opt.id
+                                                            ? 'bg-teal-600 text-white shadow-2xs'
+                                                            : 'text-slate-600 hover:text-teal-700 hover:bg-teal-50 dark:text-slate-300'
+                                                            }`}
+                                                    >
+                                                        {opt.label}
+                                                    </button>
                                                 ))}
-                                            </tr>
-                                        </thead>
-                                        <tbody className="divide-y divide-emerald-100/80 dark:divide-slate-800/80 bg-white dark:bg-slate-900/60">
-                                            {[
-                                                ...addSholat.map((it) => ({ ...it, groupLabel: 'Sholat' })),
-                                                ...addYaumiyyah.map((it) => ({ ...it, groupLabel: 'Yaumiyyah' })),
-                                            ].map((item) => (
-                                                <tr key={`add-${item.groupLabel}-${item.no}`} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
-                                                    <td className="py-1.5 px-2 text-center font-bold text-slate-500">{item.no}</td>
-                                                    <td className="py-1.5 px-3 font-extrabold text-[10px] uppercase text-emerald-700 dark:text-emerald-300">{item.groupLabel}</td>
-                                                    <td className="py-1.5 px-3 font-semibold text-slate-800 dark:text-slate-200">{item.displayName}</td>
-                                                    {detailWeekDays.map((d, dayIdx) => {
-                                                        const isFuture = d.fullDate > today
-                                                        const isPuasa = item.code === 'PUASA-SUNNAH' || /puasa\s*sunnah|shaum/i.test(item.name || item.displayName || '')
-                                                        const isKahfi = item.code === 'BACA-SURAT-ALKAHFI' || /al-?kahfi/i.test(item.name || item.displayName || '')
-                                                        const isNA = (isPuasa && d.dayName !== 'Senin' && d.dayName !== 'Kamis') || (isKahfi && d.dayName !== 'Jumat')
-                                                        const key = `new:${item.code || item.no}:${d.fullDate}`
-                                                        const isChecked = Boolean(addAgendaDraft[key])
+                                            </div>
+                                        )}
+
+                                        {/* Segmented Mode Switcher: Per Hari vs Pekanan */}
+                                        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
+                                            <button
+                                                type="button"
+                                                onClick={() => setAddInputMode('daily')}
+                                                className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all cursor-pointer active:scale-95 ${addInputMode === 'daily'
+                                                    ? 'bg-emerald-600 text-white shadow-xs'
+                                                    : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
+                                                    }`}
+                                            >
+                                                Per Hari
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => setAddInputMode('weekly')}
+                                                className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all cursor-pointer active:scale-95 ${addInputMode === 'weekly'
+                                                    ? 'bg-emerald-600 text-white shadow-xs'
+                                                    : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
+                                                    }`}
+                                            >
+                                                Pekanan (7 Hari)
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Toolbar Aksi Cepat (Checklist Semua / Per Kategori / Reset) */}
+                                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/50 dark:bg-emerald-950/20 px-3 py-2">
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            onClick={() => applyBulkCheck(allAddItems, scopeDays, true)}
+                                            className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 text-[11px] font-black shadow-2xs transition-all active:scale-95 cursor-pointer"
+                                        >
+                                            <Check className="size-3" strokeWidth={2.5} />
+                                            <span>{addInputMode === 'daily' ? 'Checklist Semua Hari Ini' : 'Checklist Semua Pekanan'}</span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => applyBulkCheck(addSholat, scopeDays, true)}
+                                            className="inline-flex items-center gap-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200 px-2.5 py-1 text-[11px] font-extrabold transition-all active:scale-95 cursor-pointer"
+                                        >
+                                            <span>✓ Semua Sholat</span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => applyBulkCheck(addYaumiyyah, scopeDays, true)}
+                                            className="inline-flex items-center gap-1 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-800 dark:bg-teal-900/60 dark:text-teal-200 px-2.5 py-1 text-[11px] font-extrabold transition-all active:scale-95 cursor-pointer"
+                                        >
+                                            <span>✓ Semua Yaumiyyah</span>
+                                        </button>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => applyBulkCheck(allAddItems, scopeDays, false)}
+                                        className="inline-flex items-center gap-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 px-2.5 py-1 text-[11px] font-extrabold transition-all active:scale-95 cursor-pointer"
+                                    >
+                                        <X className="size-3" strokeWidth={2.5} />
+                                        <span>Kosongkan</span>
+                                    </button>
+                                </div>
+
+                                {addInputMode === 'daily' ? (
+                                    <>
+                                        {/* Filter Tanggal & Pemilih Hari Cepat dalam Pekan */}
+                                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900/60 p-2">
+                                            <div className="flex items-center gap-2">
+                                                <span className="text-[11px] font-extrabold text-slate-600 dark:text-slate-300">Pilih Tanggal:</span>
+                                                <DatePicker
+                                                    value={addActiveDate}
+                                                    max={today}
+                                                    onChange={(e) => {
+                                                        const val = e.target.value
+                                                        if (!val) return
+                                                        const clamped = val > today ? today : val
+                                                        setAddActiveDate(clamped)
+                                                        setAddWeekAnchorDate(clamped)
+                                                    }}
+                                                    className="w-[145px]"
+                                                    inputClassName="h-8 text-xs font-bold"
+                                                />
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setAddActiveDate(today)
+                                                        setAddWeekAnchorDate(today)
+                                                    }}
+                                                    className={`rounded-lg px-2.5 py-1 text-[11px] font-black transition-all cursor-pointer ${addActiveDate === today
+                                                        ? 'bg-emerald-600 text-white shadow-2xs'
+                                                        : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                                                        }`}
+                                                >
+                                                    Hari Ini
+                                                </button>
+                                            </div>
+                                            <div className="flex items-center gap-1">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => shiftAddWeek(-7)}
+                                                    className="rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
+                                                >
+                                                    ‹ Pekan Lalu
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    disabled={addWeekToStr >= today}
+                                                    onClick={() => shiftAddWeek(7)}
+                                                    className="rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 disabled:opacity-40 cursor-pointer"
+                                                >
+                                                    Pekan Depan ›
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-7 gap-1.5">
+                                            {addWeekDays.map((d) => {
+                                                const isFuture = d.fullDate > today
+                                                const isSelected = activeDayObj?.fullDate === d.fullDate
+                                                return (
+                                                    <button
+                                                        key={d.fullDate}
+                                                        type="button"
+                                                        disabled={isFuture}
+                                                        onClick={() => setAddActiveDate(d.fullDate)}
+                                                        className={`flex flex-col items-center justify-center rounded-xl border-2 py-1.5 px-1 text-center transition-all ${isFuture
+                                                            ? 'border-slate-200 bg-slate-100 text-slate-400 opacity-50 cursor-not-allowed dark:border-slate-800 dark:bg-slate-900'
+                                                            : isSelected
+                                                                ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm cursor-pointer'
+                                                                : 'border-[#b6f6d9] bg-white hover:bg-emerald-50 text-slate-700 cursor-pointer dark:border-emerald-800/70 dark:bg-slate-900 dark:text-slate-200'
+                                                            }`}
+                                                    >
+                                                        <span className="text-[10px] font-black uppercase">{d.dayName.slice(0, 3)}</span>
+                                                        <span className="text-[10px] font-semibold opacity-90">{d.dateShort}</span>
+                                                    </button>
+                                                )
+                                            })}
+                                        </div>
+
+                                        {/* Tabel Per Hari (Fokus 1 Tanggal) */}
+                                        {activeDayHolidayCtx && (
+                                            <div className="rounded-xl border-2 border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-900 dark:border-amber-700/70 dark:bg-amber-950/40 dark:text-amber-200">
+                                                {activeDayHolidayCtx.reason || 'Hari Libur Fullday'} ({activeDayObj?.fullDate}) — Unit Fullday sedang libur / di rumah. Pengisian oleh guru/sekolah dinonaktifkan untuk tanggal ini.
+                                            </div>
+                                        )}
+                                        <div className="overflow-x-auto max-h-[52vh] overflow-y-auto rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80">
+                                            <table className="w-full text-left border-collapse text-xs">
+                                                <thead className="sticky top-0 z-10 bg-gradient-to-r from-emerald-100/95 via-teal-50/90 to-emerald-100/95 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950 dark:via-teal-950 dark:to-emerald-950 dark:text-emerald-200 font-extrabold uppercase text-[10px] tracking-wider">
+                                                    <tr>
+                                                        <th className="py-2 px-2 w-10 text-center">No</th>
+                                                        <th className="py-2 px-3 w-28">Agenda</th>
+                                                        <th className="py-2 px-3">Rincian Agenda</th>
+                                                        <th className="py-2 px-3 w-36 text-center">
+                                                            Status ({activeDayObj?.dayName?.slice(0, 3)} {activeDayObj?.dateShort})
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody className="divide-y divide-emerald-100/80 dark:divide-slate-800/80 bg-white dark:bg-slate-900/60">
+                                                    {allAddItems.map((item) => {
+                                                        const d = activeDayObj
+                                                        const isHolidayDay = d ? isFulldayHoliday(d.fullDate) : false
+                                                        const isNA = !d || d.fullDate > today || isItemNA(item, d)
+                                                        const checked = d ? isCellChecked(item, d.fullDate) : false
+                                                        const key = d ? `new:${item.code || item.no}:${d.fullDate}` : ''
                                                         return (
-                                                            <td key={dayIdx} className="py-1 px-1 text-center">
-                                                                {isFuture || isNA ? (
-                                                                    <span className="text-xs font-mono text-slate-300 dark:text-slate-600 select-none">—</span>
-                                                                ) : (
-                                                                    <button
-                                                                        type="button"
-                                                                        onClick={() => setAddAgendaDraft((prev) => ({ ...prev, [key]: !isChecked }))}
-                                                                        className={`inline-flex items-center justify-center size-6 rounded-lg font-black text-xs transition-all active:scale-90 cursor-pointer ${isChecked
-                                                                            ? 'bg-emerald-600 text-white shadow-xs hover:bg-emerald-700'
-                                                                            : 'bg-rose-100 text-rose-700 hover:bg-rose-200 dark:bg-rose-950/60 dark:text-rose-300'
-                                                                            }`}
-                                                                    >
-                                                                        {isChecked ? '✓' : '✕'}
-                                                                    </button>
-                                                                )}
-                                                            </td>
+                                                            <tr key={`add-daily-${item.groupLabel}-${item.no}`} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
+                                                                <td className="py-1.5 px-2 text-center font-bold text-slate-500">{item.no}</td>
+                                                                <td className="py-1.5 px-3 font-extrabold text-[10px] uppercase text-emerald-700 dark:text-emerald-300">{item.groupLabel}</td>
+                                                                <td className="py-1.5 px-3 font-semibold text-slate-800 dark:text-slate-200">
+                                                                    <div className="flex items-center gap-2 flex-wrap">
+                                                                        <span>{item.displayName}</span>
+                                                                        <span className={`inline-flex items-center rounded px-1.5 py-0.5 text-[9px] font-black uppercase ${item.scope === 'home'
+                                                                            ? 'bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300'
+                                                                            : item.scope === 'dorm'
+                                                                                ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300'
+                                                                                : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300'
+                                                                            }`}>
+                                                                            {item.scope === 'home' ? 'Rumah' : item.scope === 'dorm' ? 'Asrama' : 'Sekolah'}
+                                                                        </span>
+                                                                    </div>
+                                                                </td>
+                                                                <td className="py-1.5 px-3 text-center">
+                                                                    {isHolidayDay ? (
+                                                                        <span className="inline-flex items-center rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-black text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">
+                                                                            Libur Fullday
+                                                                        </span>
+                                                                    ) : isNA ? (
+                                                                        <span className="text-[11px] font-semibold text-slate-400">Tidak Terjadwal</span>
+                                                                    ) : (
+                                                                        <button
+                                                                            type="button"
+                                                                            onClick={() => setAddAgendaDraft((prev) => ({ ...prev, [key]: !checked }))}
+                                                                            className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1 font-black text-[11px] transition-all active:scale-95 cursor-pointer ${checked
+                                                                                ? 'bg-emerald-600 text-white shadow-xs hover:bg-emerald-700'
+                                                                                : 'bg-rose-100 text-rose-700 hover:bg-rose-200 dark:bg-rose-950/60 dark:text-rose-300'
+                                                                                }`}
+                                                                        >
+                                                                            <span>{checked ? '✓ Baik' : '✕ Belum'}</span>
+                                                                        </button>
+                                                                    )}
+                                                                </td>
+                                                            </tr>
                                                         )
                                                     })}
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
-                                </div>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </>
+                                ) : (
+                                    <div className="space-y-2">
+                                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900/60 p-2">
+                                            <span className="text-[11px] font-extrabold text-emerald-800 dark:text-emerald-300">
+                                                Rentang Pekan: {addWeekFromStr} s.d. {addWeekToStr}
+                                            </span>
+                                            <div className="flex items-center gap-1.5">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => shiftAddWeek(-7)}
+                                                    className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
+                                                >
+                                                    ‹ Pekan Lalu
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setAddWeekAnchorDate(today)
+                                                        setAddActiveDate(today)
+                                                    }}
+                                                    className="rounded-lg bg-emerald-600 text-white px-2.5 py-1 text-[11px] font-black hover:bg-emerald-700 cursor-pointer"
+                                                >
+                                                    Minggu Ini
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    disabled={addWeekToStr >= today}
+                                                    onClick={() => shiftAddWeek(7)}
+                                                    className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 disabled:opacity-40 cursor-pointer"
+                                                >
+                                                    Pekan Depan ›
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div className="overflow-x-auto max-h-[54vh] overflow-y-auto rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80">
+                                            <table className="w-full text-left border-collapse text-xs">
+                                                <thead className="sticky top-0 z-10 bg-gradient-to-r from-emerald-100/95 via-teal-50/90 to-emerald-100/95 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950 dark:via-teal-950 dark:to-emerald-950 dark:text-emerald-200 font-extrabold uppercase text-[10px] tracking-wider">
+                                                    <tr>
+                                                        <th className="py-2 px-2 w-10 text-center">No</th>
+                                                        <th className="py-2 px-3 w-24">Agenda</th>
+                                                        <th className="py-2 px-3 min-w-[190px]">Rincian Agenda</th>
+                                                        {addWeekDays.map((d, i) => {
+                                                            const isFuture = d.fullDate > today
+                                                            const applicableItems = allAddItems.filter((it) => !isItemNA(it, d))
+                                                            const allCheckedDay = applicableItems.length > 0 && applicableItems.every((it) => isCellChecked(it, d.fullDate))
+                                                            return (
+                                                                <th key={i} className="py-1.5 px-1 w-14 text-center">
+                                                                    <div className="leading-tight font-black">{d.dayName.slice(0, 3)}</div>
+                                                                    <div className="text-[9px] font-medium opacity-80">{d.dateShort}</div>
+                                                                    {!isFuture && (
+                                                                        <button
+                                                                            type="button"
+                                                                            title={`Toggle semua agenda hari ${d.dayName}`}
+                                                                            onClick={() => applyBulkCheck(allAddItems, [d], !allCheckedDay)}
+                                                                            className={`mt-1 inline-flex items-center justify-center rounded px-1.5 py-0.5 text-[9px] font-black transition-all cursor-pointer ${allCheckedDay
+                                                                                ? 'bg-emerald-600 text-white'
+                                                                                : 'bg-white/80 text-emerald-800 border border-emerald-300 hover:bg-emerald-200'
+                                                                                }`}
+                                                                        >
+                                                                            ✓
+                                                                        </button>
+                                                                    )}
+                                                                </th>
+                                                            )
+                                                        })}
+                                                    </tr>
+                                                </thead>
+                                                <tbody className="divide-y divide-emerald-100/80 dark:divide-slate-800/80 bg-white dark:bg-slate-900/60">
+                                                    {allAddItems.map((item) => {
+                                                        const activeDaysForItem = addWeekDays.filter((d) => d.fullDate <= today && !isItemNA(item, d))
+                                                        const allCheckedItem = activeDaysForItem.length > 0 && activeDaysForItem.every((d) => isCellChecked(item, d.fullDate))
+                                                        return (
+                                                            <tr key={`add-${item.groupLabel}-${item.no}`} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
+                                                                <td className="py-1.5 px-2 text-center font-bold text-slate-500">{item.no}</td>
+                                                                <td className="py-1.5 px-3 font-extrabold text-[10px] uppercase text-emerald-700 dark:text-emerald-300">{item.groupLabel}</td>
+                                                                <td className="py-1.5 px-3 font-semibold text-slate-800 dark:text-slate-200">
+                                                                    <div className="flex items-center justify-between gap-2">
+                                                                        <span>{item.displayName}</span>
+                                                                        <button
+                                                                            type="button"
+                                                                            title={`Checklist 1 pekan untuk ${item.displayName}`}
+                                                                            onClick={() => applyBulkCheck([item], activeDaysForItem, !allCheckedItem)}
+                                                                            className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-black transition-all cursor-pointer ${allCheckedItem
+                                                                                ? 'bg-emerald-600 text-white'
+                                                                                : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200 dark:bg-emerald-900/50 dark:text-emerald-200'
+                                                                                }`}
+                                                                        >
+                                                                            {allCheckedItem ? '✓ Pekan' : '+ Pekan'}
+                                                                        </button>
+                                                                    </div>
+                                                                </td>
+                                                                {addWeekDays.map((d, dayIdx) => {
+                                                                    const isFuture = d.fullDate > today
+                                                                    const isHolidayDay = isFulldayHoliday(d.fullDate)
+                                                                    const isNA = isItemNA(item, d)
+                                                                    const key = `new:${item.code || item.no}:${d.fullDate}`
+                                                                    const isChecked = isCellChecked(item, d.fullDate)
+                                                                    return (
+                                                                        <td key={dayIdx} className="py-1 px-1 text-center">
+                                                                            {isHolidayDay ? (
+                                                                                <span className="text-[9px] font-black text-amber-600 dark:text-amber-300 select-none">Libur</span>
+                                                                            ) : isFuture || isNA ? (
+                                                                                <span className="text-xs font-mono text-slate-300 dark:text-slate-600 select-none">—</span>
+                                                                            ) : (
+                                                                                <button
+                                                                                    type="button"
+                                                                                    onClick={() => setAddAgendaDraft((prev) => ({ ...prev, [key]: !isChecked }))}
+                                                                                    className={`inline-flex items-center justify-center size-6 rounded-lg font-black text-xs transition-all active:scale-90 cursor-pointer ${isChecked
+                                                                                        ? 'bg-emerald-600 text-white shadow-xs hover:bg-emerald-700'
+                                                                                        : 'bg-rose-100 text-rose-700 hover:bg-rose-200 dark:bg-rose-950/60 dark:text-rose-300'
+                                                                                        }`}
+                                                                                >
+                                                                                    {isChecked ? '✓' : '✕'}
+                                                                                </button>
+                                                                            )}
+                                                                        </td>
+                                                                    )
+                                                                })}
+                                                            </tr>
+                                                        )
+                                                    })}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                )}
                             </div>
                         )
                     })()}
@@ -2383,7 +3298,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                 badge={isSelectedBoarding ? 'Lembar Mutabaah Pesantren / Boarding' : 'Lembar Mutabaah Fullday School'}
                 description={
                     selectedStudent
-                        ? `NIS: ${selectedStudent.nis || '-'} • Kelas: ${selectedStudent.class || '-'}${selectedStudent.dorm && selectedStudent.dorm !== '-' ? ` • Asrama: ${selectedStudent.dorm}` : ''} • Periode: ${filters.date_from || firstDay} s.d. ${filters.date_to || today}`
+                        ? `NIS: ${selectedStudent.nis || '-'} • Kelas: ${selectedStudent.class || '-'}${selectedStudent.dorm && selectedStudent.dorm !== '-' ? ` • Asrama: ${selectedStudent.dorm}` : ''} • Pekan: ${weekFromStr} s.d. ${weekToStr}`
                         : ''
                 }
                 maxWidth="max-w-4xl"
@@ -2571,14 +3486,14 @@ export default function MutabaahAnalyticsPage({ view }) {
 
                                     {/* BARIS PARAF DUA TINGKAT SESUAI FORMAT FISIK */}
                                     <tr className="bg-slate-100/90 dark:bg-slate-800/90 font-bold border-t-2 border-emerald-200/80 dark:border-emerald-800/60">
-                                        <td colSpan={3} rowSpan={2} className="py-2 px-3 text-center uppercase tracking-wider font-extrabold text-slate-700 dark:text-slate-300 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 align-middle text-xs">
+                                        <td colSpan={3} rowSpan={2} className="py-2 px-3 text-center uppercase tracking-wider font-extrabold text-slate-700 dark:text-slate-300 border border-emerald-200/80 dark:border-emerald-800/60 align-middle text-xs">
                                             Paraf Verifikasi Harian
                                         </td>
                                         {detailWeekDays.map((_, dayIdx) => (
-                                            <td key={`paraf-header-${dayIdx}`} className="py-1 px-1 text-center border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-900 text-[9px] font-black">
+                                            <td key={`paraf-header-${dayIdx}`} className="py-1 px-0.5 text-center border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-900 text-[8px] font-black leading-tight">
                                                 <div className="grid grid-cols-2 divide-x divide-slate-300 dark:divide-slate-700 text-slate-600 dark:text-slate-300">
-                                                    <span>{detailSigners.left}</span>
-                                                    <span>{detailSigners.right}</span>
+                                                    <span className="truncate px-0.5" title={detailSigners.left}>{detailSigners.left}</span>
+                                                    <span className="truncate px-0.5" title={detailSigners.right}>{detailSigners.right}</span>
                                                 </div>
                                             </td>
                                         ))}
@@ -2586,21 +3501,35 @@ export default function MutabaahAnalyticsPage({ view }) {
                                     <tr className="bg-white dark:bg-slate-900">
                                         {detailWeekDays.map((d, dayIdx) => {
                                             const isFuture = d.fullDate > today
-                                            const progress = Number(selectedStudent?.progressWeek || 0)
-                                            const isFilled = progress > 0 && selectedStudent?.status !== 'Belum Diisi' && !isFuture
+                                            const daySig = detailSheetQuery.data?.daily_signatures?.[d.fullDate] || { left: false, right: false }
+                                            const leftChecked = !isFuture && Boolean(daySig.left)
+                                            const rightChecked = !isFuture && Boolean(daySig.right)
                                             return (
-                                                <td key={`paraf-dots-${dayIdx}`} className="py-2 px-1 text-center border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 text-[10px] font-mono tracking-tighter">
-                                                    {isFilled ? (
-                                                        <div className="grid grid-cols-2 divide-x divide-emerald-100/80 dark:divide-slate-800 text-emerald-600 dark:text-emerald-400 font-bold text-[9px]">
-                                                            <span>✓</span>
-                                                            <span>✓</span>
+                                                <td key={`paraf-dots-${dayIdx}`} className="py-1.5 px-0.5 text-center border border-emerald-200/80 dark:border-emerald-800/60">
+                                                    <div className="grid grid-cols-2 divide-x divide-emerald-100/80 dark:divide-slate-800 items-center justify-items-center">
+                                                        <div className="flex items-center justify-center py-0.5">
+                                                            <span
+                                                                aria-label={`${detailSigners.left} ${leftChecked ? 'Sudah diparaf' : 'Belum diparaf'}`}
+                                                                className={`inline-flex size-4 items-center justify-center rounded border transition-colors ${leftChecked
+                                                                    ? 'bg-emerald-600 border-emerald-600 text-white shadow-2xs'
+                                                                    : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-transparent'
+                                                                    }`}
+                                                            >
+                                                                {leftChecked && <Check className="size-3 stroke-[3]" />}
+                                                            </span>
                                                         </div>
-                                                    ) : (
-                                                        <div className="grid grid-cols-2 divide-x divide-emerald-100/80 dark:divide-slate-800 text-slate-400">
-                                                            <span>.......</span>
-                                                            <span>.......</span>
+                                                        <div className="flex items-center justify-center py-0.5">
+                                                            <span
+                                                                aria-label={`${detailSigners.right} ${rightChecked ? 'Sudah diparaf' : 'Belum diparaf'}`}
+                                                                className={`inline-flex size-4 items-center justify-center rounded border transition-colors ${rightChecked
+                                                                    ? 'bg-emerald-600 border-emerald-600 text-white shadow-2xs'
+                                                                    : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-transparent'
+                                                                    }`}
+                                                            >
+                                                                {rightChecked && <Check className="size-3 stroke-[3]" />}
+                                                            </span>
                                                         </div>
-                                                    )}
+                                                    </div>
                                                 </td>
                                             )
                                         })}
@@ -2640,51 +3569,50 @@ export default function MutabaahAnalyticsPage({ view }) {
                 )}
             </AppModal>
             {/* Modal: HeroUI Opsi Cetak & Unduh PDF / Clean Print */}
-            <PrintOptionModal
-                isOpen={printOptionModalOpen}
-                onClose={() => setPrintOptionModalOpen(false)}
-                onPrint={handlePrintClean}
-                onDownload={handleDownloadPdfTable}
-                onExportExcel={handleExportCsv}
-                title={printReportType === 'pekanan' ? 'Rekap Evaluasi Pekanan Mutabaah' : 'Data Mutabaah Santri'}
-                subtitle={
-                    printReportType === 'pekanan'
-                        ? `Periode Pekanan: ${filters.date_from || firstDay} s.d. ${filters.date_to || today}`
-                        : `Periode: ${filters.date_from || 'Semua'} s.d ${filters.date_to || 'Semua'}`
-                }
-                reportTypes={[
-                    {
-                        id: 'pekanan',
-                        label: 'Rekap Evaluasi Pekanan',
-                        description: 'Laporan rekapitulasi capaian target mingguan dan status evaluasi santri.',
-                    },
-                    {
-                        id: 'tabel',
-                        label: 'Data Log Tabel Santri',
-                        description: 'Laporan ringkasan data mutabaah umum santri sesuai filter tabel aktif.',
-                    },
-                ]}
-                selectedReportType={printReportType}
-                onReportTypeChange={(type) => setPrintReportType(type)}
-                previewHeaders={
-                    printReportType === 'pekanan'
-                        ? ['No', 'Santri', 'NIS', 'Kelas', 'Progress Pekanan', 'Progress Harian', 'Status']
-                        : ['Santri', 'NIS', 'Kelas', 'Hari Ini', 'Pekan Ini', 'Status']
-                }
-                previewRows={students.slice(0, 5).map((st, idx) =>
-                    printReportType === 'pekanan'
-                        ? [idx + 1, st.name, st.nis, st.class, `${st.progressWeek}%`, `${st.progressToday}%`, st.status]
-                        : [st.name, st.nis, st.class, `${st.progressToday}%`, `${st.progressWeek}%`, st.status]
-                )}
-            />
+            {(() => {
+                const printPreview = buildTablePrintPayload()
+                return (
+                    <PrintOptionModal
+                        isOpen={printOptionModalOpen}
+                        onClose={() => setPrintOptionModalOpen(false)}
+                        onPrint={handlePrintClean}
+                        onDownload={handleDownloadPdfTable}
+                        onExportExcel={handleExportCsv}
+                        activeUnit={printPreview.unit}
+                        title={printReportType === 'pekanan' ? 'Rekap Evaluasi Pekanan Mutabaah' : 'Data Mutabaah Santri'}
+                        subtitle={printPreview.subtitle}
+                        reportTypes={[
+                            {
+                                id: 'pekanan',
+                                label: 'Rekap Evaluasi Pekanan',
+                                description: 'Laporan rekapitulasi capaian target mingguan dan status evaluasi santri.',
+                            },
+                            {
+                                id: 'tabel',
+                                label: 'Data Log Tabel Santri',
+                                description: 'Laporan ringkasan data mutabaah umum santri sesuai filter tabel aktif.',
+                            },
+                        ]}
+                        selectedReportType={printReportType}
+                        onReportTypeChange={(type) => setPrintReportType(type)}
+                        previewHeaders={printPreview.headers}
+                        previewRows={printPreview.rows.slice(0, 5)}
+                    />
+                )
+            })()}
 
             {/* ── KPI Quick View Pop-up Modal (10/page + Pagination) ── */}
             {(() => {
                 const filterByKpi = (list) => {
-                    if (kpiModalKey === 'filled' || kpiModalKey === 'good') return list.filter((s) => Number(s.progressToday || 0) >= (kpiModalKey === 'good' ? 75 : 1))
-                    if (kpiModalKey === 'finalized' || kpiModalKey === 'parent_signature') return list.filter((s) => s.status === 'Finalized')
-                    if (kpiModalKey === 'not_filled' || kpiModalKey === 'not_done') return list.filter((s) => s.status === 'Belum Diisi' || Number(s.progressToday || 0) === 0)
+                    if (kpiModalKey === 'filled') return list.filter((s) => s.status !== 'Belum Diisi')
+                    if (kpiModalKey === 'good') return list.filter((s) => Number(s.progressToday || 0) >= 75)
+                    if (kpiModalKey === 'finalized' || kpiModalKey === 'parent_signature') return list.filter((s) => ['Finalized', 'Parent Reviewed', 'Parent Signed'].includes(s.status))
+                    if (kpiModalKey === 'not_filled') return list.filter((s) => s.status === 'Belum Diisi')
+                    if (kpiModalKey === 'not_done') return list.filter((s) => Number(s.progressToday || 0) === 0)
                     if (kpiModalKey === 'less') return list.filter((s) => Number(s.progressToday || 0) > 0 && Number(s.progressToday || 0) < 75)
+                    if (kpiModalKey === 'target_met') return list.filter((s) => Number(s.progressWeek || 0) >= 85)
+                    if (kpiModalKey === 'needing_guidance') return list.filter((s) => Number(s.progressWeek || 0) >= 60 && Number(s.progressWeek || 0) < 85)
+                    if (kpiModalKey === 'critical') return list.filter((s) => Number(s.progressWeek || 0) < 60)
                     return list
                 }
                 const metaMap = {
@@ -2696,6 +3624,9 @@ export default function MutabaahAnalyticsPage({ view }) {
                     less: { title: 'Rincian Santri Capaian Kurang (< 75%)', icon: AlertTriangle },
                     not_done: { title: 'Rincian Santri Belum Dikerjakan (0%)', icon: XCircle },
                     parent_signature: { title: 'Rincian Mutabaah Terverifikasi / Final', icon: ShieldCheck },
+                    target_met: { title: 'Rincian Santri Memenuhi Target (≥ 85%)', icon: CheckCircle2 },
+                    needing_guidance: { title: 'Rincian Santri Perlu Pembinaan Khusus (60-84%)', icon: AlertTriangle },
+                    critical: { title: 'Rincian Santri Kritis (< 60%)', icon: XCircle },
                 }
                 const meta = kpiModalKey ? metaMap[kpiModalKey] : null
                 return (
@@ -2706,18 +3637,44 @@ export default function MutabaahAnalyticsPage({ view }) {
                         title={meta?.title || 'Rincian Data Mutabaah Santri'}
                         rows={filterByKpi(students)}
                         fetchRows={async () => {
-                            const res = await mutabaahService.recapAnalytics({ ...activeFilters, per_page: 200, page: 1 })
+                            const isEvalCategory = ['target_met', 'needing_guidance', 'critical'].includes(kpiModalKey)
+                            const res = await mutabaahService.recapAnalytics({
+                                ...activeFilters,
+                                per_page: 100,
+                                page: 1,
+                                ...(isEvalCategory ? { evaluation_category: kpiModalKey } : {}),
+                            })
                             const raw = Array.isArray(res?.rows?.data) ? res.rows.data : (Array.isArray(res?.data?.rows?.data) ? res.data.rows.data : [])
-                            const mapped = raw.map((row) => ({
-                                id: String(row.id),
-                                name: row.full_name || '-',
-                                nis: row.nis || '-',
-                                class: row.class_name || '-',
-                                unitName: row.unit_name || '-',
-                                supervisor: row.supervisor || '-',
-                                progressToday: Number(row.progress || 0),
-                                status: row.finalized ? 'Finalized' : Number(row.progress || 0) > 0 ? 'Draft' : 'Belum Diisi',
-                            }))
+                            const mapped = raw.map((row) => {
+                                const rawTodayStatus = String(row.today_status || '').toLowerCase()
+                                const mappedStatus =
+                                    rawTodayStatus === 'parent_signed'
+                                        ? 'Parent Signed'
+                                        : rawTodayStatus === 'parent_reviewed'
+                                            ? 'Parent Reviewed'
+                                            : rawTodayStatus === 'finalized'
+                                                ? 'Finalized'
+                                                : rawTodayStatus === 'follow_up'
+                                                    ? 'Follow Up'
+                                                    : rawTodayStatus === 'draft'
+                                                        ? 'Draft'
+                                                        : row.finalized
+                                                            ? 'Finalized'
+                                                            : Number(row.progress_today ?? 0) > 0
+                                                                ? 'Draft'
+                                                                : 'Belum Diisi'
+                                return {
+                                    id: String(row.id),
+                                    name: row.full_name || '-',
+                                    nis: row.nis || '-',
+                                    class: row.class_name || '-',
+                                    unitName: row.unit_name || '-',
+                                    supervisor: row.supervisor || '-',
+                                    progressToday: Number(row.progress_today ?? 0),
+                                    progressWeek: Number(row.progress_week ?? row.progress ?? 0),
+                                    status: mappedStatus,
+                                }
+                            })
                             return filterByKpi(mapped)
                         }}
                         searchPlaceholder="Cari nama santri, NIS, kelas, unit, atau pembimbing..."
@@ -2753,9 +3710,14 @@ export default function MutabaahAnalyticsPage({ view }) {
                                 render: (s) => <div className="font-medium text-slate-700 dark:text-slate-300">{s.supervisor || '-'}</div>,
                             },
                             {
-                                header: 'Capaian',
+                                header: 'Capaian (Hari / Pekan)',
                                 align: 'center',
-                                render: (s) => <span className="font-black text-emerald-700 dark:text-emerald-300 tabular-nums">{s.progressToday ?? 0}%</span>,
+                                render: (s) => (
+                                    <div className="tabular-nums">
+                                        <span className="font-black text-emerald-700 dark:text-emerald-300">{s.progressToday ?? 0}%</span>
+                                        <span className="text-[10px] text-slate-400 block">Pekan: {s.progressWeek ?? 0}%</span>
+                                    </div>
+                                ),
                             },
                             {
                                 header: 'Status',

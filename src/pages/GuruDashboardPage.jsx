@@ -355,7 +355,7 @@ export default function GuruDashboardPage() {
  const scheduleColumns = [
  {
  key: 'time',
- label: 'Waktu Pertemuan',
+ label: 'Waktu Pertemuan', sortable: true,
  render: (row) => (
  <span className="font-extrabold text-slate-900 dark:text-white text-xs">
  {row.time_start || row.jam_mulai || '-'} - {row.time_end || row.jam_selesai || '-'}
@@ -364,7 +364,7 @@ export default function GuruDashboardPage() {
  },
  {
  key: 'subject',
- label: 'Mata Pelajaran',
+ label: 'Mata Pelajaran', sortable: true,
  render: (row) => (
  <div className="min-w-0">
  <p className="font-extrabold text-[#059669] dark:text-[#10B981] text-xs truncate">
@@ -376,7 +376,7 @@ export default function GuruDashboardPage() {
  },
  {
  key: 'kelas',
- label: 'Kelas / Rombel',
+ label: 'Kelas / Rombel', sortable: true,
  render: (row) => <AppBadge variant="info">{row.kelas?.nama_kelas || row.kelas?.kode_kelas || 'Kelas'}</AppBadge>,
  },
 		{
@@ -392,17 +392,17 @@ export default function GuruDashboardPage() {
  const attendanceLogColumns = [
  {
  key: 'date',
- label: 'Tanggal',
+ label: 'Tanggal', sortable: true,
  render: (row) => <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs">{row.attendance_date || row.date || (row.created_at ? new Date(row.created_at).toLocaleDateString('id-ID') : '-')}</span>,
  },
  {
  key: 'check_in',
- label: 'Waktu Masuk',
+ label: 'Waktu Masuk', sortable: true,
  render: (row) => <span className="font-bold text-slate-900 dark:text-white text-xs">{row.check_in_time || row.jam_masuk || (row.created_at ? new Date(row.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '-')}</span>,
  },
  {
  key: 'status',
- label: 'Status',
+ label: 'Status', sortable: true,
  render: (row) => <AppBadge variant="success" dot>{row.status || 'Hadir'}</AppBadge>,
  },
  ]
@@ -410,12 +410,12 @@ export default function GuruDashboardPage() {
  const announcementColumns = [
  {
  key: 'judul',
- label: 'Judul Pengumuman',
+ label: 'Judul Pengumuman', sortable: true,
  render: (row) => <span className="font-extrabold text-slate-900 dark:text-white text-xs">{row.judul_pengumuman || row.judul}</span>,
  },
  {
  key: 'created_at',
- label: 'Tanggal',
+ label: 'Tanggal', sortable: true,
  render: (row) => <span className="text-xs text-slate-500 font-medium">{row.created_at ? new Date(row.created_at).toLocaleDateString('id-ID') : '-'}</span>,
  },
  ]

@@ -1,6 +1,7 @@
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import {
-  KpiStatCard
+  KpiStatCard,
+  useToast
 } from '../components/app'
 import React, { useState, useEffect, useMemo, useRef } from 'react'
 import {
@@ -696,6 +697,7 @@ function HeroUiFilterSelect({
 
 export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNavigateToBankSoal }) {
  const navigate = useNavigate()
+ const toast = useToast()
  const user = useAuthStore((s) => s.user)
  const activeUnit = useUnitStore((s) => s.activeUnit)
  const customLabels = usePengaturanStore((s) => s.customLabels)
@@ -810,6 +812,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
  const [rowDetailItem, setRowDetailItem] = useState(null)
  const [showRowDetailModal, setShowRowDetailModal] = useState(false)
  const [distribusiError, setDistribusiError] = useState('')
+ const [savingKisi, setSavingKisi] = useState(false)
  const [formData, setFormData] = useState({
  judul_kisi: '', mata_pelajaran_id: '', cp_id: '', tp_id: '', kurikulum_id: '',
  kelas_id: '', semester_id: '', tahun_ajaran_id: '', guru_id: '',
@@ -835,8 +838,13 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
  }, [options.level_kognitif_options])
 
  const showNotification = (msg, type = 'success') => {
- setToast({ show: true, message: msg, type })
- setTimeout(() => setToast({ show: false, message: '', type: 'success' }), 4000)
+ if (type === 'error') {
+ toast.error('Gagal', msg)
+ } else if (type === 'warning') {
+ toast.warning('Perhatian', msg)
+ } else {
+ toast.success('Berhasil', msg)
+ }
  }
 
  const fetchData = async (page = 1) => {
@@ -982,7 +990,8 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
  }
 
  const handleSubmit = async (e) => {
- e.preventDefault()
+ if (e?.preventDefault) e.preventDefault()
+ if (savingKisi) return
  if (!formData.judul_kisi?.trim()) {
  showNotification('Judul Kisi-kisi Ujian wajib diisi.', 'error')
  return
@@ -995,9 +1004,23 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
  showNotification('Jenis Ujian wajib dipilih.', 'error')
  return
  }
+ if (!formData.jumlah_soal || Number(formData.jumlah_soal) < 1) {
+ showNotification('Jumlah soal minimal 1.', 'error')
+ return
+ }
+ if (!formData.alokasi_waktu_menit || Number(formData.alokasi_waktu_menit) < 5) {
+ showNotification('Alokasi waktu minimal 5 menit.', 'error')
+ return
+ }
  const { pg = 0, isian = 0, esai = 0 } = formData.distribusi_bobot || {}
  const totalBobot = pg + isian + esai
- if (totalBobot > 0 && totalBobot !== 100) { setDistribusiError(`Total bobot harus 100%. Saat ini: ${totalBobot}%`); return }
+ if (totalBobot > 0 && totalBobot !== 100) {
+ const msg = `Total bobot harus 100%. Saat ini: ${totalBobot}%`
+ setDistribusiError(msg)
+ showNotification(msg, 'error')
+ return
+ }
+ setSavingKisi(true)
  try {
  const payload = {
  ...formData,
@@ -1006,7 +1029,12 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
  if (editingItem) { await lmsKisiKisiService.update(editingItem.id, payload); showNotification('Kisi-kisi Ujian berhasil diperbarui.') }
  else { await lmsKisiKisiService.create(payload); showNotification('Kisi-kisi Ujian berhasil dibuat.') }
  setShowModal(false); fetchData(pagination.currentPage); fetchStats()
- } catch (err) { showNotification(err?.response?.data?.message || 'Gagal menyimpan kisi-kisi ujian.', 'error') }
+ } catch (err) {
+ const firstFieldError = err?.response?.data?.errors ? Object.values(err.response.data.errors).flat()[0] : null
+ showNotification(firstFieldError || err?.response?.data?.message || 'Gagal menyimpan kisi-kisi ujian.', 'error')
+ } finally {
+ setSavingKisi(false)
+ }
  }
 
  const handleDelete = (id, item) => {
@@ -1058,7 +1086,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
   const kisiKisiColumns = useMemo(() => [
     {
       key: 'judul_kisi',
-      label: 'Judul & Mata Pelajaran',
+      label: 'Judul & Mata Pelajaran', sortable: true,
       render: (item) => {
         const ujianCount = item?.ujian_count ?? 0
         return (
@@ -1084,7 +1112,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
     },
     {
       key: 'cp_tp',
-      label: 'Capaian (CP / TP)',
+      label: 'Capaian (CP / TP)', sortable: true,
       width: '180px',
       render: (item) => (
         <div>
@@ -1099,7 +1127,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
     },
     {
       key: 'jenis_ujian',
-      label: 'Jenis & Kognitif',
+      label: 'Jenis & Kognitif', sortable: true,
       render: (item) => (
         <div>
           <span className={`inline-block px-2.5 py-0.5 text-xs font-semibold rounded-full border ${getJenisBadgeColor(item?.jenis_ujian)}`}>
@@ -1115,7 +1143,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
     },
     {
       key: 'jumlah_soal',
-      label: 'Soal / Durasi',
+      label: 'Soal / Durasi', sortable: true,
       render: (item) => (
         <div>
           <div className="font-bold text-slate-800 dark:text-white text-sm">{item?.jumlah_soal} Soal</div>
@@ -1125,7 +1153,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
     },
     {
       key: 'kelengkapan',
-      label: 'Kelengkapan Soal',
+      label: 'Kelengkapan Soal', sortable: true,
       width: '140px',
       render: (item) => {
         const bankCount = item?.bank_soal_count ?? 0
@@ -1148,7 +1176,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
     },
     {
       key: 'status',
-      label: 'Status',
+      label: 'Status', sortable: true,
       align: 'center',
       render: (item) => (
         item?.status
@@ -1510,8 +1538,8 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
  footer={
  <>
  <button type="button" onClick={() => setShowModal(false)} className="px-5 py-2.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold rounded-xl hover:bg-slate-200 transition">Batal</button>
- <button type="submit" form="lms-kisi-kisi-form" disabled={!!distribusiError} className="px-5 py-2.5 bg-[#059669] text-white text-sm font-semibold rounded-lg transition shadow-lg shadow-sm disabled:opacity-50 disabled:cursor-not-allowed border border-emerald-200/80 dark:border-emerald-800/60 h-9">
- {editingItem ? 'Simpan Perubahan' : 'Buat Kisi-kisi'}
+ <button type="button" onClick={handleSubmit} disabled={savingKisi} className="inline-flex items-center justify-center px-5 py-2.5 bg-[#059669] hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed border border-emerald-600 h-9.5 cursor-pointer active:scale-95">
+ {savingKisi ? 'Menyimpan...' : (editingItem ? 'Simpan Perubahan' : 'Buat Kisi-kisi')}
  </button>
  </>
  }
@@ -1642,7 +1670,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
  <div>
  <label className={labelCls}>Distribusi Bobot Soal <span className="text-slate-400 font-normal normal-case">(Total harus = 100%)</span></label>
  <div className="grid grid-cols-3 gap-3">
- {[{ key: 'pg', label: 'Pilihan Ganda (%)' }, { key: 'isian', label: 'Isian (%)' }, { key: 'esai', label: 'Esai (%)' }].map(({ key, label }) => (
+ {[{ key: 'pg', label: 'Pilihan Ganda (%)', sortable: true }, { key: 'isian', label: 'Isian (%)', sortable: true }, { key: 'esai', label: 'Esai (%)', sortable: true }].map(({ key, label }) => (
  <div key={key}>
  <label className="block text-[10px] font-semibold text-slate-400 mb-1">{label}</label>
  <input type="number" min="0" max="100" value={formData.distribusi_bobot?.[key] ?? 0} onChange={(e) => handleDistribusiChange(key, e.target.value)}

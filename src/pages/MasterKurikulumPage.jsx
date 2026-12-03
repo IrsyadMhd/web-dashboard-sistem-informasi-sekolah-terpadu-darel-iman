@@ -355,7 +355,8 @@ export default function MasterKurikulumPage({ embedded = false, hidePageHeader =
 
  const canViewAllUnits = useMemo(() => {
  if (!user || userRoles.length === 0) return false
- return userLevel <= ROLE_LEVELS.YAYASAN // Level 1-2: Admin Sistem & Yayasan
+ if (userLevel <= ROLE_LEVELS.YAYASAN) return true
+ return userRoles.some((r) => /divisi[\s_-]*pendidikan|kepala[\s_-]*bidang[\s_-]*pendidikan|bidang[\s_-]*pendidikan/i.test(String(r)))
  }, [user, userRoles, userLevel])
 
  const userPermissions = useMemo(
@@ -663,6 +664,29 @@ export default function MasterKurikulumPage({ embedded = false, hidePageHeader =
  },
  })
 
+ const submitApprovalMutation = useMutation({
+ mutationFn: (item) => masterKurikulumService.submitApproval(item.id),
+ onSuccess: (res) => {
+ queryClient.invalidateQueries({ queryKey: ['master-kurikulum-list'] })
+ pushToast('Diajukan', res?.message || 'Kurikulum diajukan untuk pengesahan.', 'success')
+ },
+ onError: (err) => {
+ pushToast('Gagal Mengajukan', err.response?.data?.message || 'Gagal mengajukan pengesahan kurikulum.', 'error')
+ },
+ })
+
+ const approveMutation = useMutation({
+ mutationFn: (item) => masterKurikulumService.approve(item.id, { decision: 'approved' }),
+ onSuccess: (res) => {
+ queryClient.invalidateQueries({ queryKey: ['master-kurikulum-list'] })
+ queryClient.invalidateQueries({ queryKey: ['master-kurikulum-stats'] })
+ pushToast('Disahkan', res?.message || 'Kurikulum berhasil disahkan.', 'success')
+ },
+ onError: (err) => {
+ pushToast('Gagal Mengesahkan', err.response?.data?.message || 'Gagal mengesahkan kurikulum.', 'error')
+ },
+ })
+
  const hapusMutation = useMutation({
  mutationFn: (id) => masterKurikulumService.hapus(id),
  onSuccess: (res) => {
@@ -796,6 +820,7 @@ export default function MasterKurikulumPage({ embedded = false, hidePageHeader =
 
  const pageActions = (
  <PageToolbarActions
+ showLabel
  onPrint={canExport ? () => setIsPrintModalOpen(true) : undefined}
  onImport={canImport ? () => setIsImportModalOpen(true) : undefined}
  onExport={canExport ? () => setShowExportModal(true) : undefined}
@@ -1107,6 +1132,9 @@ export default function MasterKurikulumPage({ embedded = false, hidePageHeader =
  onEdit={canUpdate ? handleOpenFormEdit : undefined}
  onDelete={canDelete ? handleConfirmDelete : undefined}
  onRestore={canDelete ? handleConfirmRestore : undefined}
+ onSubmitApproval={canUpdate ? (item) => submitApprovalMutation.mutate(item) : undefined}
+ onApprove={canViewAllUnits ? (item) => approveMutation.mutate(item) : undefined}
+ canApprove={canViewAllUnits}
  />
  )}
  />
@@ -1116,7 +1144,10 @@ export default function MasterKurikulumPage({ embedded = false, hidePageHeader =
  {/* ── Form Modal Tambah / Edit ──────────────────────────────────── */}
  <KurikulumFormModal
  isOpen={isFormModalOpen}
- onClose={() => setIsFormModalOpen(false)}
+ onClose={() => {
+ setIsFormModalOpen(false)
+ setSelectedForEdit(null)
+ }}
  onSubmit={handleFormSubmit}
  initialData={selectedForEdit}
  isSubmitting={simpanMutation.isPending || ubahMutation.isPending}

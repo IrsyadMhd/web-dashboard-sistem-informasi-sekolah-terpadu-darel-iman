@@ -30,24 +30,20 @@ export const familyPortalService = {
       formData.append('child_id', childId)
       if (message) formData.append('message', message)
       formData.append('attachment', attachment)
-      return (await api.post(`/portal/chat/${teacherId}`, formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      })).data
+      return (await api.post(`/portal/chat/${teacherId}`, formData)).data
     }
     return (await api.post(`/portal/chat/${teacherId}`, { child_id: childId, message })).data
   },
 
   // Teacher Chat
-  teacherConversations: async () => (await api.get('/teacher/chat/conversations')).data,
+  teacherConversations: async (search = '') => (await api.get('/teacher/chat/conversations', { params: search ? { search } : {} })).data,
   teacherMessages: async (parentUserId, studentId) => (await api.get(`/teacher/chat/parent/${parentUserId}/student/${studentId}`)).data,
   sendTeacherMessage: async (parentUserId, studentId, message, attachment = null) => {
     if (attachment) {
       const formData = new FormData()
       if (message) formData.append('message', message)
       formData.append('attachment', attachment)
-      return (await api.post(`/teacher/chat/parent/${parentUserId}/student/${studentId}`, formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      })).data
+      return (await api.post(`/teacher/chat/parent/${parentUserId}/student/${studentId}`, formData)).data
     }
     return (await api.post(`/teacher/chat/parent/${parentUserId}/student/${studentId}`, { message })).data
   },
@@ -131,7 +127,7 @@ export const familyPortalService = {
       fd.append('attachment', attachment)
       return fd
     })() : { message }
-    const config = attachment ? { headers: { 'Content-Type': 'multipart/form-data' } } : {}
+    const config = {}
 
     try {
       return (await api.post(`/employee/chat/messages/${recipientUserId}`, payload, config)).data

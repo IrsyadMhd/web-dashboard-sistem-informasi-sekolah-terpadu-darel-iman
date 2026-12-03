@@ -39,11 +39,26 @@ export default function HeroUiFilterSelect({
  const updatePosition = useCallback(() => {
  if (!triggerRef.current) return
  const rect = triggerRef.current.getBoundingClientRect()
- const spaceBelow = window.innerHeight - rect.bottom
- const estimatedHeight = 280
- const openTop = effectivePlacement.startsWith('top') || (spaceBelow < estimatedHeight && rect.top > spaceBelow)
+ const dialogHost = containerRef.current?.closest('[role="dialog"], [aria-modal="true"]')
+ const hostRect = dialogHost ? dialogHost.getBoundingClientRect() : null
+ const containerBottom = hostRect ? hostRect.bottom : window.innerHeight
+ const containerTop = hostRect ? hostRect.top : 0
+ const spaceBelow = containerBottom - rect.bottom
+ const spaceAbove = rect.top - containerTop
+ const estimatedHeight = 260
+ const openTop = effectivePlacement.startsWith('top') || (spaceBelow < estimatedHeight && spaceAbove > spaceBelow)
  const maxViewportW = Math.max(200, window.innerWidth - 16)
  const minW = Math.min(Math.max(rect.width, 220), maxViewportW)
+
+ if (hostRect) {
+ setCoords({
+ top: openTop ? null : rect.bottom - hostRect.top + 6,
+ bottom: openTop ? hostRect.bottom - rect.top + 6 : null,
+ left: Math.max(8, rect.left - hostRect.left),
+ width: Math.min(rect.width, Math.max(200, hostRect.width - 16)),
+ openTop,
+ })
+ } else {
  const leftPos = effectiveAlign === 'right' || effectiveAlign === 'end'
  ? Math.max(8, rect.right - minW)
  : Math.min(Math.max(8, rect.left), Math.max(8, window.innerWidth - minW - 8))
@@ -55,6 +70,7 @@ export default function HeroUiFilterSelect({
  width: Math.min(rect.width, maxViewportW),
  openTop,
  })
+ }
  }, [effectiveAlign, effectivePlacement])
 
  useEffect(() => {
@@ -71,6 +87,8 @@ export default function HeroUiFilterSelect({
  window.addEventListener('scroll', updatePosition, true)
  window.addEventListener('resize', updatePosition)
  }
+ const sanitizedPopoverWidth = String(popoverWidth || '').replace(/\bw-full\b/g, '').trim()
+
  return () => {
  document.removeEventListener('mousedown', handleClickOutside)
  window.removeEventListener('scroll', updatePosition, true)
@@ -121,6 +139,8 @@ export default function HeroUiFilterSelect({
  setIsOpen(false)
  setSearch('')
  }
+
+ const sanitizedPopoverWidth = String(popoverWidth || '').replace(/\bw-full\b/g, '').trim()
 
  return (
  <div className={`relative ${isOpen ? 'z-50' : 'z-10'} ${className}`} ref={containerRef} id={id ? `${id}-container` : undefined}>
@@ -181,25 +201,34 @@ export default function HeroUiFilterSelect({
  </div>
  </button>
 
- {typeof document !== 'undefined' && createPortal(
- <AnimatePresence>
- {isOpen && (
- <motion.div
- ref={popoverRef}
- initial={{ opacity: 0, scale: 0.96, y: coords.openTop ? 4 : -4 }}
- animate={{ opacity: 1, scale: 1, y: 0 }}
- exit={{ opacity: 0, scale: 0.96, y: coords.openTop ? 4 : -4 }}
- transition={{ duration: 0.15, ease: 'easeOut' }}
- style={{
- position: 'fixed',
- top: coords.top !== null ? `${coords.top}px` : undefined,
- bottom: coords.bottom !== null ? `${coords.bottom}px` : undefined,
- left: `${coords.left}px`,
- minWidth: `${Math.min(Math.max(coords.width, 200), typeof window !== 'undefined' ? window.innerWidth - 16 : 200)}px`,
- maxWidth: 'calc(100vw - 16px)',
- }}
- className={`z-[9999] ${popoverWidth !== 'w-full' ? popoverWidth : ''} overflow-hidden rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-card-dark shadow-xl shadow-emerald-950/15 p-1.5 shadow-lg dark:shadow-black/60`}
- >
+      {(() => {
+        const dialogHost = typeof document !== 'undefined'
+          ? containerRef.current?.closest('[role="dialog"], [aria-modal="true"]')
+          : null
+        const portalTarget = dialogHost || (typeof document !== 'undefined' ? document.body : null)
+        if (!portalTarget) return null
+
+        return createPortal(
+          <AnimatePresence>
+            {isOpen && (
+              <motion.div
+                ref={popoverRef}
+                onMouseDown={(e) => e.stopPropagation()}
+                onPointerDown={(e) => e.stopPropagation()}
+                initial={{ opacity: 0, scale: 0.96, y: coords.openTop ? 4 : -4 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: coords.openTop ? 4 : -4 }}
+                transition={{ duration: 0.15, ease: 'easeOut' }}
+                style={{
+                  position: dialogHost ? 'absolute' : 'fixed',
+                  top: coords.top !== null ? `${coords.top}px` : undefined,
+                  bottom: coords.bottom !== null ? `${coords.bottom}px` : undefined,
+                  left: `${coords.left}px`,
+                  width: `${Math.min(Math.max(coords.width, 160), typeof window !== 'undefined' ? window.innerWidth - 16 : 220)}px`,
+                  maxWidth: 'calc(100vw - 16px)',
+                }}
+                className={`z-[9999] ${sanitizedPopoverWidth} overflow-hidden rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-card-dark shadow-xl shadow-emerald-950/15 p-1.5 shadow-lg dark:shadow-black/60`}
+              >
  {searchable && normalizedOptions.length > 5 && (
  <div className="p-1.5 border-b border-emerald-100 dark:border-emerald-800/60 mb-1">
  <div className="relative">
@@ -224,6 +253,8 @@ export default function HeroUiFilterSelect({
  ) : (
  filteredOptions.map((opt, idx) => {
  const isSelected = String(opt.value) === String(value)
+ const sanitizedPopoverWidth = String(popoverWidth || '').replace(/\bw-full\b/g, '').trim()
+
  return (
  <button
  key={`${String(opt.value)}-${idx}`}
@@ -263,13 +294,14 @@ export default function HeroUiFilterSelect({
  )
  })
  )}
- </div>
- </motion.div>
- )}
- </AnimatePresence>,
- document.body
- )}
- </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>,
+          portalTarget
+        )
+      })()}
+    </div>
  )
 }
 

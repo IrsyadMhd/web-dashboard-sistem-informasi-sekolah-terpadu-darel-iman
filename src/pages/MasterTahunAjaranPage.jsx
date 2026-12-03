@@ -24,14 +24,19 @@ import {
  Loader2,
  XCircle,
  Info,
+ Layers,
+ PlusCircle,
 } from 'lucide-react'
 import { cn } from '../lib/utils'
 import { useDebounce } from '../hooks/useDebounce'
 import { tahunAjaranService } from '../services/tahunAjaranService'
+import { semesterService } from '../services/semesterService'
 // TahunAjaranTable migrated to canonical AppDataTable columns
 import TahunAjaranFormModal from '../components/tahun-ajaran/TahunAjaranFormModal'
 import TahunAjaranDetailModal from '../components/tahun-ajaran/TahunAjaranDetailModal'
 import TahunAjaranImportModal from '../components/tahun-ajaran/TahunAjaranImportModal'
+import SemesterFormModal from '../components/tahun-ajaran/SemesterFormModal'
+import Swal from '@/components/ui/compat/swal-heroui'
 import PageContainer from '../components/app/PageContainer'
 import {
   HeroUiHeader, useToast, MobileDataCard, KpiStatCard, PageToolbarActions } from '../components/app'
@@ -131,6 +136,17 @@ export default function MasterTahunAjaranPage({
  const [showSaveConfirmModal, setShowSaveConfirmModal] = useState(false)
  const perPage = 15
 
+ // Tab & State Manajemen Semester Resmi (Ganjil / Genap)
+ const [activeSection, setActiveSection] = useState('tahun-ajaran')
+ const [semSearch, setSemSearch] = useState('')
+ const debouncedSemSearch = useDebounce(semSearch, 350)
+ const [semYearFilter, setSemYearFilter] = useState('')
+ const [semStatusFilter, setSemStatusFilter] = useState('')
+ const [semTrashFilter, setSemTrashFilter] = useState('')
+ const [semPage, setSemPage] = useState(1)
+ const [isSemFormOpen, setIsSemFormOpen] = useState(false)
+ const [selectedSemForEdit, setSelectedSemForEdit] = useState(null)
+
  // Query Data
  const query = useQuery({
  queryKey: [
@@ -158,6 +174,211 @@ export default function MasterTahunAjaranPage({
  const stats = query.data?.statistik || {}
 
  const toast = useToast()
+
+ // Query Dropdown Tahun Ajaran & Daftar Semester Resmi
+ const ayDropdownQuery = useQuery({
+   queryKey: ['tahun-ajaran-dropdown'],
+   queryFn: () => tahunAjaranService.getDropdown(),
+ })
+ const academicYearOptions = Array.isArray(ayDropdownQuery.data) ? ayDropdownQuery.data : []
+
+ const semesterQuery = useQuery({
+   queryKey: ['semester-list', semPage, perPage, debouncedSemSearch, semYearFilter, semStatusFilter, semTrashFilter],
+   queryFn: () =>
+     semesterService.getDaftar({
+       page: semPage,
+       per_page: perPage,
+       search: debouncedSemSearch,
+       academic_year_id: semYearFilter,
+       status: semStatusFilter,
+       dengan_sampah: semTrashFilter,
+       order_by: 'start_date',
+       order_dir: 'desc',
+     }),
+ })
+ const semesterList = Array.isArray(semesterQuery.data) ? semesterQuery.data : semesterQuery.data?.data || []
+ const semesterMeta = semesterQuery.data?.meta || {}
+ const semesterStats = semesterQuery.data?.statistik || {}
+
+ const invalidateSemesterQueries = () => {
+   queryClient.invalidateQueries({ queryKey: ['semester-list'] })
+   queryClient.invalidateQueries({ queryKey: ['tahun-ajaran-list'] })
+ }
+
+ const simpanSemMutation = useMutation({
+   mutationFn: semesterService.tambah,
+   onSuccess: (res) => {
+     toast.success(res?.message || 'Semester berhasil ditambahkan.')
+     setIsSemFormOpen(false)
+     setSelectedSemForEdit(null)
+     invalidateSemesterQueries()
+   },
+   onError: (err) => {
+     const msg = err?.response?.data?.message || Object.values(err?.response?.data?.errors || {})?.[0]?.[0] || 'Gagal menambahkan semester.'
+     toast.error(msg)
+   },
+ })
+
+ const ubahSemMutation = useMutation({
+   mutationFn: semesterService.ubah,
+   onSuccess: (res) => {
+     toast.success(res?.message || 'Data semester berhasil diperbarui.')
+     setIsSemFormOpen(false)
+     setSelectedSemForEdit(null)
+     invalidateSemesterQueries()
+   },
+   onError: (err) => {
+     const msg = err?.response?.data?.message || Object.values(err?.response?.data?.errors || {})?.[0]?.[0] || 'Gagal memperbarui semester.'
+     toast.error(msg)
+   },
+ })
+
+ const setAktifSemMutation = useMutation({
+   mutationFn: semesterService.setAktif,
+   onSuccess: (res) => {
+     toast.success(res?.message || 'Semester berhasil diaktifkan.')
+     invalidateSemesterQueries()
+   },
+   onError: (err) => {
+     const msg = err?.response?.data?.message || Object.values(err?.response?.data?.errors || {})?.[0]?.[0] || 'Gagal mengaktifkan semester.'
+     toast.error(msg)
+   },
+ })
+
+ const hapusSemMutation = useMutation({
+   mutationFn: semesterService.hapus,
+   onSuccess: (res) => {
+     toast.success(res?.message || 'Semester berhasil diarsipkan.')
+     invalidateSemesterQueries()
+   },
+   onError: (err) => {
+     const msg = err?.response?.data?.message || Object.values(err?.response?.data?.errors || {})?.[0]?.[0] || 'Gagal mengarsipkan semester.'
+     toast.error(msg)
+   },
+ })
+
+ const pulihkanSemMutation = useMutation({
+   mutationFn: semesterService.pulihkan,
+   onSuccess: (res) => {
+     toast.success(res?.message || 'Semester berhasil dipulihkan.')
+     invalidateSemesterQueries()
+   },
+   onError: (err) => {
+     const msg = err?.response?.data?.message || 'Gagal memulihkan semester.'
+     toast.error(msg)
+   },
+ })
+
+ const handleActivateSemester = async (item) => {
+   const confirm = await Swal.fire({
+     icon: 'question',
+     title: 'Aktifkan Semester?',
+     text: `Jadikan "${item.name}" sebagai semester berjalan utama sistem?`,
+     showCancelButton: true,
+     confirmButtonText: 'Ya, Aktifkan',
+     cancelButtonText: 'Batal',
+   })
+   if (confirm.isConfirmed) {
+     setAktifSemMutation.mutate(item.id)
+   }
+ }
+
+ const handleDeleteSemester = async (item) => {
+   const confirm = await Swal.fire({
+     icon: 'warning',
+     title: 'Arsipkan Semester?',
+     text: `Semester "${item.name}" akan diarsipkan dan dapat dipulihkan kembali.`,
+     showCancelButton: true,
+     confirmButtonText: 'Ya, Arsipkan',
+     cancelButtonText: 'Batal',
+   })
+   if (confirm.isConfirmed) {
+     hapusSemMutation.mutate(item.id)
+   }
+ }
+
+ const semesterColumns = [
+   {
+     key: 'name',
+     label: 'Semester',
+     className: 'w-[28%]',
+     render: (item) => (
+       <div className="flex items-center gap-3 min-w-0">
+         <div className={cn(
+           'flex size-9 shrink-0 items-center justify-center rounded-xl text-xs font-black',
+           item.is_active
+             ? 'bg-emerald-600 text-white shadow-xs'
+             : 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60'
+         )}>
+           {Number(item.sequence) === 2 ? 'S2' : 'S1'}
+         </div>
+         <div className="min-w-0">
+           <strong className="block truncate text-xs font-black text-slate-900 dark:text-white">
+             {item.name}
+           </strong>
+           <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+             Semester {item.tipe_semester || (Number(item.sequence) === 2 ? 'Genap' : 'Ganjil')}
+           </span>
+         </div>
+       </div>
+     ),
+   },
+   {
+     key: 'academic_year',
+     label: 'Tahun Ajaran Induk',
+     className: 'w-[22%]',
+     render: (item) => (
+       <div className="text-xs">
+         <span className="font-extrabold text-slate-900 dark:text-white block">
+           {item.academic_year?.name || '-'}
+         </span>
+         <span className="text-[11px] text-slate-500 dark:text-slate-400">
+           {item.academic_year?.is_active ? 'Tahun Ajaran Aktif' : 'Tahun Ajaran Nonaktif'}
+         </span>
+       </div>
+     ),
+   },
+   {
+     key: 'start_date',
+     label: 'Rentang Tanggal',
+     className: 'w-[26%]',
+     render: (item) => (
+       <div className="inline-flex items-center gap-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-emerald-200/80 dark:border-emerald-800/80 px-3 py-1.5">
+         <Calendar className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+         <span className="text-xs font-extrabold text-slate-900 dark:text-slate-100 tabular-nums">
+           {item.start_date || '-'} s/d {item.end_date || '-'}
+         </span>
+       </div>
+     ),
+   },
+   {
+     key: 'is_active',
+     label: 'Status',
+     className: 'w-[14%] text-center',
+     render: (item) => {
+       if (item.deleted_at) {
+         return (
+           <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-black bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/60 dark:text-rose-400">
+             Arsip
+           </span>
+         )
+       }
+       if (item.is_active) {
+         return (
+           <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-black bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300">
+             <Star className="size-3 text-amber-500 fill-amber-400" />
+             Aktif Utama
+           </span>
+         )
+       }
+       return (
+         <span className="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold bg-slate-100 text-slate-600 border border-emerald-200/80 dark:bg-slate-800 dark:text-slate-300">
+           Tidak Aktif
+         </span>
+       )
+     },
+   },
+ ]
  const notify = (title, message, tone = 'success') => toast(title, message, tone)
 
  const invalidate = () => queryClient.invalidateQueries({ queryKey: ['tahun-ajaran-list'] })
@@ -546,6 +767,56 @@ export default function MasterTahunAjaranPage({
  />
  </div>
 
+ {/* ── SEGMENTED TAB SWITCHER (TAHUN AJARAN & SEMESTER RESMI) ───────────── */}
+ <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+   <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 bg-emerald-50/80 p-1 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/40">
+     <button
+       type="button"
+       onClick={() => setActiveSection('tahun-ajaran')}
+       className={cn(
+         'flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-black transition-all active:scale-95 cursor-pointer',
+         activeSection === 'tahun-ajaran'
+           ? 'bg-emerald-600 text-white shadow-xs'
+           : 'text-slate-600 hover:bg-emerald-100/60 hover:text-emerald-700 dark:text-slate-300 dark:hover:bg-slate-800'
+       )}
+     >
+       <CalendarDays className="size-3.5" />
+       <span>Tahun Ajaran</span>
+       <span className={cn(
+         'rounded-md px-1.5 py-0.2 text-[10px] font-black',
+         activeSection === 'tahun-ajaran'
+           ? 'bg-white text-emerald-800'
+           : 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
+       )}>
+         {meta.total ?? listData.length}
+       </span>
+     </button>
+     <button
+       type="button"
+       onClick={() => setActiveSection('semester')}
+       className={cn(
+         'flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-black transition-all active:scale-95 cursor-pointer',
+         activeSection === 'semester'
+           ? 'bg-emerald-600 text-white shadow-xs'
+           : 'text-slate-600 hover:bg-emerald-100/60 hover:text-emerald-700 dark:text-slate-300 dark:hover:bg-slate-800'
+       )}
+     >
+       <Layers className="size-3.5" />
+       <span>Semester (Ganjil & Genap)</span>
+       <span className={cn(
+         'rounded-md px-1.5 py-0.2 text-[10px] font-black',
+         activeSection === 'semester'
+           ? 'bg-white text-emerald-800'
+           : 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
+       )}>
+         {semesterStats.total ?? semesterMeta.total ?? semesterList.length}
+       </span>
+     </button>
+   </div>
+ </div>
+
+ {activeSection === 'tahun-ajaran' ? (
+ <>
  {/* ── CANONICAL APPDATATABLE EMERALD OUTER CONTAINER ───────────────────── */}
  <div id="tabel-tahun-ajaran" className="scroll-mt-6">
  <AppDataTable
@@ -661,6 +932,176 @@ export default function MasterTahunAjaranPage({
  actionColumnLabel=""
  />
  </div>
+ </>
+ ) : (
+ <div id="tabel-semester" className="scroll-mt-6">
+   <AppDataTable
+     title="Daftar Semester Resmi (Ganjil & Genap)"
+     icon={Layers}
+     iconClassName="bg-emerald-50 border border-emerald-200 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 shadow-sm"
+     description="Pengelolaan Semester Ganjil dan Genap yang terhubung dengan Tahun Ajaran dan AcademicPeriodService."
+     countLabel={`${Number(semesterMeta.total ?? semesterList.length).toLocaleString('id-ID')} semester`}
+     actions={
+       canManage ? (
+         <button
+           type="button"
+           onClick={() => {
+             setSelectedSemForEdit(null)
+             setIsSemFormOpen(true)
+           }}
+           className="inline-flex h-9 items-center gap-1.5 rounded-xl border-2 border-emerald-600 bg-emerald-600 px-3.5 text-xs font-black text-white shadow-sm hover:bg-emerald-700 active:scale-95 transition-all cursor-pointer"
+         >
+           <PlusCircle className="size-3.5" />
+           <span>Tambah Semester</span>
+         </button>
+       ) : null
+     }
+     search={semSearch}
+     onSearchChange={(val) => {
+       setSemSearch(val)
+       setSemPage(1)
+     }}
+     searchPlaceholder="Cari nama semester atau tahun ajaran..."
+     filters={
+       <>
+         <HeroUiFilterSelect
+           ariaLabel="Filter Tahun Ajaran"
+           value={semYearFilter}
+           onChange={(val) => {
+             setSemYearFilter(val)
+             setSemPage(1)
+           }}
+           options={[
+             { value: '', label: 'Semua Tahun Ajaran' },
+             ...academicYearOptions.map((y) => ({
+               value: String(y.id),
+               label: `${y.name}${y.is_active ? ' (Aktif)' : ''}`,
+             })),
+           ]}
+           placeholder="Semua Tahun Ajaran"
+           icon={CalendarDays}
+           size="sm"
+           className="w-full sm:w-auto min-w-[170px]"
+         />
+         <HeroUiFilterSelect
+           ariaLabel="Filter Status Semester"
+           value={semStatusFilter}
+           onChange={(val) => {
+             setSemStatusFilter(val)
+             setSemPage(1)
+           }}
+           options={[
+             { value: '', label: 'Semua Status' },
+             { value: 'true', label: 'Aktif Utama' },
+             { value: 'false', label: 'Tidak Aktif' },
+           ]}
+           placeholder="Semua Status"
+           icon={CheckCircle2}
+           size="sm"
+           className="w-full sm:w-auto min-w-[140px]"
+         />
+         <HeroUiFilterSelect
+           ariaLabel="Filter Cakupan Semester"
+           value={semTrashFilter}
+           onChange={(val) => {
+             setSemTrashFilter(val)
+             setSemPage(1)
+           }}
+           options={[
+             { value: '', label: 'Data Aktif' },
+             { value: 'true', label: 'Termasuk Arsip' },
+           ]}
+           placeholder="Data Aktif"
+           icon={Archive}
+           size="sm"
+           className="w-full sm:w-auto min-w-[140px]"
+         />
+       </>
+     }
+     onResetFilters={() => {
+       setSemSearch('')
+       setSemYearFilter('')
+       setSemStatusFilter('')
+       setSemTrashFilter('')
+       setSemPage(1)
+     }}
+     hasActiveFilters={Boolean(semSearch || semYearFilter || semStatusFilter || semTrashFilter)}
+     isLoading={semesterQuery.isLoading || semesterQuery.isFetching}
+     isError={semesterQuery.isError}
+     errorTitle="Data semester gagal dimuat"
+     errorMessage="Periksa koneksi jaringan atau coba muat ulang."
+     onRetry={semesterQuery.refetch}
+     isEmpty={!semesterQuery.isLoading && !semesterQuery.isError && semesterList.length === 0}
+     emptyTitle="Belum ada data semester"
+     emptyDescription="Tambahkan Semester Ganjil dan Genap untuk Tahun Ajaran yang terdaftar."
+     page={semPage}
+     totalPages={semesterMeta.last_page ?? 1}
+     totalItems={semesterMeta.total ?? semesterList.length}
+     itemsPerPage={perPage}
+     onPageChange={setSemPage}
+     meta={{
+       total: semesterMeta.total ?? semesterList.length,
+       from: semesterMeta.from ?? (semesterList.length ? (semPage - 1) * perPage + 1 : 0),
+       to: semesterMeta.to ?? (semPage - 1) * perPage + semesterList.length,
+       last_page: semesterMeta.last_page ?? 1,
+       current_page: semesterMeta.current_page ?? semPage,
+       per_page: semesterMeta.per_page ?? perPage,
+     }}
+     serverControlled
+     columns={semesterColumns}
+     data={semesterList}
+     onEdit={canManage ? ((item) => {
+       setSelectedSemForEdit(item)
+       setIsSemFormOpen(true)
+     }) : undefined}
+     onDelete={canManage ? handleDeleteSemester : undefined}
+     canEdit={(item) => !item.deleted_at}
+     canDelete={(item) => !item.deleted_at && !item.is_active}
+     extraItems={(item) => {
+       if (item.deleted_at && canManage) {
+         return [
+           {
+             label: 'Pulihkan Semester',
+             icon: <RotateCcw className="size-4 text-emerald-600" />,
+             onClick: () => pulihkanSemMutation.mutate(item.id),
+           },
+         ]
+       }
+       if (!item.is_active && canManage) {
+         return [
+           {
+             label: 'Jadikan Semester Aktif',
+             icon: <CheckCircle2 className="size-4 text-emerald-600" />,
+             onClick: () => handleActivateSemester(item),
+           },
+         ]
+       }
+       return []
+     }}
+     actionColumnLabel=""
+   />
+ </div>
+ )}
+
+ {/* ── FORM MODAL TAMBAH / UBAH SEMESTER ──────────────────────────────── */}
+ <SemesterFormModal
+   isOpen={isSemFormOpen}
+   onClose={() => {
+     setIsSemFormOpen(false)
+     setSelectedSemForEdit(null)
+   }}
+   onSubmit={(payload) => {
+     if (selectedSemForEdit?.id) {
+       ubahSemMutation.mutate({ id: selectedSemForEdit.id, payload })
+     } else {
+       simpanSemMutation.mutate(payload)
+     }
+   }}
+   initialData={selectedSemForEdit}
+   academicYears={academicYearOptions}
+   defaultAcademicYearId={semYearFilter}
+   isSubmitting={simpanSemMutation.isPending || ubahSemMutation.isPending}
+ />
 
  {/* ── FORM MODAL TAMBAH / UBAH TAHUN AJARAN ───────────────────────────── */}
  <TahunAjaranFormModal

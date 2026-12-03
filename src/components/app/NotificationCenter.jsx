@@ -64,7 +64,12 @@ export default function NotificationCenter({
  if (controlled || disabled || (typeof document !== 'undefined' && document.hidden)) return
  try {
  const count = await reportService.notificationUnreadCount()
- const val = Number(count?.data?.unread_count ?? count?.unread_count) || 0
+ const val = Number(
+   count?.data?.total_unread_count ??
+   count?.total_unread_count ??
+   count?.data?.unread_count ??
+   count?.unread_count
+ ) || 0
  setUnreadCount(val)
  } catch {
  // ignore

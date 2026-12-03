@@ -385,6 +385,16 @@ export const divisiPendidikanWorkspaceService = {
     }
   },
 
+  resubmitLaporanUnit: async (id, payload) => {
+    try {
+      const res = await api.put(`/divisi/revisi-laporan/${id}`, payload)
+      return res?.data?.data
+    } catch (e) {
+      console.error('Failed to resubmit laporan unit:', e)
+      throw e
+    }
+  },
+
   deleteLaporanReview: async (id) => {
     try {
       await api.delete(`/divisi/revisi-laporan/${id}`)

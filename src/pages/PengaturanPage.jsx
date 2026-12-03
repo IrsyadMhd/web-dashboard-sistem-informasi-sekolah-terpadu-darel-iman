@@ -73,6 +73,7 @@ import {
 import {
   useAuthStore
 } from '../stores/authStore'
+import { STUDENT_PORTAL_MENU_OPTIONS, DEFAULT_UNLOCKED_MENUS_UNPAID } from '../utils/portalGate'
 import {
   Select,
   SelectContent,
@@ -542,6 +543,7 @@ export default function PengaturanPage() {
  const [saving, setSaving] = useState(false)
  const [showMapboxToken, setShowMapboxToken] = useState(false)
  const [showSipdeiKey, setShowSipdeiKey] = useState(false)
+ const [showSipdeiWebhookSecret, setShowSipdeiWebhookSecret] = useState(false)
  const [statusModal, setStatusModal] = useState({
  isOpen: false,
  type: 'success',
@@ -2344,6 +2346,53 @@ export default function PengaturanPage() {
  </p>
  </div>
 
+ <div className="md:col-span-2">
+ <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+ Webhook Secret SIPDEI (HMAC-SHA256 Signature)
+ </label>
+ <div className="relative flex items-center">
+ <KeyRound className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+ <input
+ type={showSipdeiWebhookSecret ? 'text' : 'password'}
+ value={form.sipdei_webhook_secret || ''}
+ onChange={(e) => update('sipdei_webhook_secret', e.target.value)}
+ placeholder="Masukkan Webhook Secret dari SIPDEI (opsional jika sudah di .env)..."
+ className="h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/50 pl-9 pr-24 font-mono text-xs font-bold text-slate-800 outline-none transition focus:border-emerald-200/80 focus:bg-white dark:border-emerald-800/60 dark:bg-slate-800/80 dark:text-slate-100 dark:focus:border-emerald-200/80"
+ />
+ <div className="absolute right-2 flex items-center gap-1">
+ <button
+ type="button"
+ onClick={() => setShowSipdeiWebhookSecret(!showSipdeiWebhookSecret)}
+ title={showSipdeiWebhookSecret ? 'Sembunyikan Secret' : 'Lihat Secret'}
+ className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 cursor-pointer"
+ >
+ {showSipdeiWebhookSecret ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+ </button>
+ {form.sipdei_webhook_secret && (
+ <button
+ type="button"
+ onClick={() => {
+ navigator.clipboard.writeText(form.sipdei_webhook_secret)
+ setStatusModal({
+ isOpen: true,
+ type: 'success',
+ title: 'Secret Tersalin',
+ message: 'Webhook Secret SIPDEI berhasil disalin ke clipboard.',
+ })
+ }}
+ title="Salin Secret"
+ className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 cursor-pointer"
+ >
+ <Copy className="h-4 w-4" />
+ </button>
+ )}
+ </div>
+ </div>
+ <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+ Kunci verifikasi tanda tangan webhook masuk (<code className="font-mono text-emerald-600">X-Sipdei-Signature</code>) untuk top up saldo belanja. Jika dikosongkan, sistem menggunakan nilai dari <code className="font-mono">.env</code>.
+ </p>
+ </div>
+
  <div>
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  Cache TTL Riwayat Tagihan (Detik)
@@ -2381,6 +2430,136 @@ export default function PengaturanPage() {
  </ul>
  </div>
  </div>
+ </div>
+
+ {/* PENGUNCIAN MENU PORTAL SISWA (PER HALAMAN) */}
+ <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900/70 p-4 sm:p-5 space-y-4">
+   <div className="flex flex-wrap items-start justify-between gap-3 border-b border-emerald-100 dark:border-emerald-900/50 pb-3">
+     <div className="flex items-start gap-2.5">
+       <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+         <Lock className="h-4 w-4" />
+       </div>
+       <div>
+         <h3 className="text-sm font-black text-slate-900 dark:text-white">
+           Penguncian Menu Portal Siswa (Per Halaman)
+         </h3>
+         <p className="text-xs text-slate-500 dark:text-slate-400">
+           Atur penguncian halaman pada menu Siswa (Portal Orang Tua &amp; daftar Pilih Anak tetap terbuka).
+         </p>
+       </div>
+     </div>
+     <button
+       type="button"
+       onClick={() => update('student_portal_gate', {
+         enabled: true,
+         lock_on_nis_not_found: true,
+         lock_on_unpaid: true,
+         unlocked_menus_unpaid: DEFAULT_UNLOCKED_MENUS_UNPAID,
+       })}
+       className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-[11px] font-bold text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 cursor-pointer"
+     >
+       Reset Default
+     </button>
+   </div>
+
+   <div className="grid gap-3 sm:grid-cols-3">
+     {[
+       {
+         key: 'enabled',
+         label: 'Aktifkan Penguncian Siswa',
+         desc: 'Kunci menu siswa sesuai status SIPDEI & SPP.',
+       },
+       {
+         key: 'lock_on_nis_not_found',
+         label: 'Kunci Semua Jika NIS Tidak Ada',
+         desc: 'Kunci seluruh menu siswa jika NIS tidak ada di SIPDEI.',
+       },
+       {
+         key: 'lock_on_unpaid',
+         label: 'Kunci Jika SPP Tertunggak',
+         desc: 'Hanya buka halaman yang dicentang di bawah.',
+       },
+     ].map((opt) => {
+       const gateCfg = form.student_portal_gate || {
+         enabled: true,
+         lock_on_nis_not_found: true,
+         lock_on_unpaid: true,
+         unlocked_menus_unpaid: DEFAULT_UNLOCKED_MENUS_UNPAID,
+       }
+       const checked = Boolean(gateCfg[opt.key])
+       return (
+         <label
+           key={opt.key}
+           className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20 p-3 cursor-pointer"
+         >
+           <input
+             type="checkbox"
+             checked={checked}
+             onChange={(e) => update('student_portal_gate', {
+               ...gateCfg,
+               [opt.key]: e.target.checked,
+             })}
+             className="mt-0.5 h-4 w-4 rounded border-emerald-300 text-emerald-600 focus:ring-emerald-500"
+           />
+           <div className="min-w-0">
+             <span className="block text-xs font-bold text-slate-800 dark:text-slate-100">{opt.label}</span>
+             <span className="block text-[11px] text-slate-500 dark:text-slate-400">{opt.desc}</span>
+           </div>
+         </label>
+       )
+     })}
+   </div>
+
+   <div className="space-y-2">
+     <div className="flex items-center justify-between">
+       <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
+         Buka Kunci Masing-Masing Halaman Siswa (Saat SPP Tertunggak):
+       </p>
+       <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+         {(form.student_portal_gate?.unlocked_menus_unpaid || DEFAULT_UNLOCKED_MENUS_UNPAID).length} halaman dibuka
+       </span>
+     </div>
+     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+       {STUDENT_PORTAL_MENU_OPTIONS.map((item) => {
+         const gateCfg = form.student_portal_gate || {
+           enabled: true,
+           lock_on_nis_not_found: true,
+           lock_on_unpaid: true,
+           unlocked_menus_unpaid: DEFAULT_UNLOCKED_MENUS_UNPAID,
+         }
+         const currentUnlocked = Array.isArray(gateCfg.unlocked_menus_unpaid)
+           ? gateCfg.unlocked_menus_unpaid
+           : DEFAULT_UNLOCKED_MENUS_UNPAID
+         const isUnlocked = currentUnlocked.includes(item.key)
+         return (
+           <label
+             key={item.key}
+             className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer ${
+               isUnlocked
+                 ? 'border-emerald-400 bg-emerald-50 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200'
+                 : 'border-slate-200 bg-slate-50/70 text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-400'
+             }`}
+           >
+             <input
+               type="checkbox"
+               checked={isUnlocked}
+               onChange={(e) => {
+                 const nextMenus = e.target.checked
+                   ? Array.from(new Set([...currentUnlocked, item.key]))
+                   : currentUnlocked.filter((k) => k !== item.key)
+                 update('student_portal_gate', {
+                   ...gateCfg,
+                   unlocked_menus_unpaid: nextMenus,
+                 })
+               }}
+               className="h-3.5 w-3.5 rounded border-emerald-300 text-emerald-600 focus:ring-emerald-500"
+             />
+             <span className="truncate">{item.label}</span>
+           </label>
+         )
+       })}
+     </div>
+   </div>
  </div>
  </div>
  </div>

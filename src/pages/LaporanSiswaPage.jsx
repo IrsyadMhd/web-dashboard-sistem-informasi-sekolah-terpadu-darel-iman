@@ -1864,10 +1864,10 @@ export default function LaporanSiswaPage() {
  <TableRoot fullBleed={true} className="text-xs">
             <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
               <TableRow className="border-b border-emerald-200/80 dark:border-emerald-800/60 bg-transparent text-emerald-950 dark:text-emerald-200 font-bold tracking-wider uppercase text-xs">
-                <TableHead className="w-[40%] py-3.5 px-4">IDENTITAS SISWA & NIS</TableHead>
-                <TableHead className="w-[24%] py-3.5 px-3 text-center">UNIT PENDIDIKAN</TableHead>
-                <TableHead className="w-[22%] py-3.5 px-3 text-center">KELAS / ROMBEL</TableHead>
-                <TableHead className="w-[14%] py-3.5 px-3 text-center">STATUS</TableHead>
+                <TableHead className="w-[40%] py-3.5 px-4" sortKey="nama" activeSortKey={sortKey} sortDir={sortOrder} onSort={handleSort}>IDENTITAS SISWA & NIS</TableHead>
+                <TableHead className="w-[24%] py-3.5 px-3 text-center" sortKey="unit" activeSortKey={sortKey} sortDir={sortOrder} onSort={handleSort}>UNIT PENDIDIKAN</TableHead>
+                <TableHead className="w-[22%] py-3.5 px-3 text-center" sortKey="kelas" activeSortKey={sortKey} sortDir={sortOrder} onSort={handleSort}>KELAS / ROMBEL</TableHead>
+                <TableHead className="w-[14%] py-3.5 px-3 text-center" sortKey="status" activeSortKey={sortKey} sortDir={sortOrder} onSort={handleSort}>STATUS</TableHead>
               </TableRow>
             </TableHeader>
 

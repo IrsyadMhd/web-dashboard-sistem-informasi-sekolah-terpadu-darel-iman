@@ -1,6 +1,7 @@
 import CustomSelect from "../components/ui/CustomSelect"
 import AppModal from "../components/app/AppModal"
 import PortalGateLockBanner from "../components/portal/PortalGateLockBanner"
+import { isGateLocked, isPortalTabAllowed } from "../utils/portalGate"
 import {
   useCallback,
   useEffect,
@@ -32,6 +33,7 @@ import {
   HeartHandshake,
   LayoutDashboard,
   Loader2,
+  Lock,
   Megaphone,
   MessageCircle,
   RefreshCw,
@@ -577,6 +579,9 @@ export default function StudentPortalPage({ section = 'ringkasan' }) {
 
  const exams = useMemo(() => lms?.exams || [], [lms?.exams])
  const blueprints = useMemo(() => exams.filter((exam) => exam.kisi_kisi), [exams])
+ const student = lms?.student || dashboard?.student
+ const isCbtEnabled = Boolean(dashboard?.cbt_enabled ?? dashboard?.student?.cbt_enabled ?? student?.cbt_enabled ?? studentGate?.cbt_enabled)
+ const visibleTabs = useMemo(() => (isCbtEnabled ? tabs : tabs.filter((t) => t.id !== 'ujian')), [isCbtEnabled])
 
  const start = async (exam) => {
  setStartingId(exam.id); setError('')
@@ -633,7 +638,6 @@ const KpiCardPastelStyles = {
   },
 }
 
- const student = lms?.student || dashboard?.student
  const dashboardCards = [
  ['profile', 'Profil & Biodata', student?.full_name || 'Profil siswa', 'Data identitas dan kelas aktif', UserRound, 'emerald'],
  ['announcements', 'Informasi Sekolah', dashboard?.announcements?.length || 0, 'informasi terbaru', Megaphone, 'blue'],
@@ -646,7 +650,7 @@ const KpiCardPastelStyles = {
  ['mutabaah', 'Mutabaah', dashboard?.kpi?.mutabaah_status || 'Belum diisi', 'status hari ini', HeartHandshake, 'amber'],
  ['attendance', 'Absensi', dashboard?.attendance_today || 'Belum diinput', 'kehadiran hari ini', CalendarCheck, 'emerald'],
  ['kisi', 'Kisi-kisi', blueprints.length, 'kisi-kisi tersedia', BookOpenCheck, 'purple'],
- ['ujian', 'Ujian CBT', lms?.summary?.available || 0, 'siap dikerjakan', FileCheck2, 'rose'],
+ ...(isCbtEnabled ? [['ujian', 'Ujian CBT', lms?.summary?.available || 0, 'siap dikerjakan', FileCheck2, 'rose']] : []),
  ['hasil', 'Hasil', exams.filter((exam) => exam.latest_result).length, 'hasil ujian tersedia', Award, 'cyan'],
  ]
 
@@ -718,13 +722,14 @@ const KpiCardPastelStyles = {
  </div>
  </div>
  <Badge color="primary" size="sm" className="hidden sm:inline-flex font-bold uppercase tracking-wider text-[10px]">
- {tabs.length} Menu Modul
+ {visibleTabs.length} Menu Modul
  </Badge>
  </div>
  {/* TOMBOL BUTTON GRID WITH HEROUI PASTEL ACCENTS */}
  <div className="flex flex-wrap items-center gap-2.5 pt-1">
- {tabs.map(({ id, label, icon: Icon, pastelColor }) => {
+ {visibleTabs.map(({ id, label, icon: Icon, pastelColor }) => {
  const isActive = activeTab === id
+ const tabLocked = !isPortalTabAllowed(id, studentGate)
  return (
  <div key={id} className="group relative inline-flex">
  <Button
@@ -734,8 +739,11 @@ const KpiCardPastelStyles = {
  size="xs"
  onClick={() => selectTab(id)}
  prefixIcon={<Icon className="h-4 w-4 shrink-0 transition-transform duration-200" />}
+ suffixIcon={tabLocked ? <Lock className="h-3 w-3 shrink-0 text-rose-600" /> : undefined}
  className={`cursor-pointer transition-all duration-200 font-bold ${
- isActive
+ tabLocked
+ ? 'bg-slate-100 text-slate-500 border-slate-200 dark:bg-slate-800/70 dark:text-slate-400 dark:border-slate-700'
+ : isActive
  ? '!bg-white dark:bg-[#1B2433] !from-emerald-600 !to-teal-600 ! shadow-sm ring-2 ring-emerald-500/40 scale-[1.02]'
  : `${pastelColor} border-transparent`
  }`}
@@ -777,6 +785,16 @@ const KpiCardPastelStyles = {
  </div>
  )}
 
+ {!panelLoading && isGateLocked(studentGate) && !isPortalTabAllowed(activeTab, studentGate) && (
+ <PortalGateLockBanner
+ gate={studentGate}
+ onOpenBills={() => selectTab('bills')}
+ onRefresh={load}
+ />
+ )}
+
+ {isPortalTabAllowed(activeTab, studentGate) && (
+ <>
  {activeTab === 'ringkasan' && (
  <section className="space-y-5">
  <Card className="p-5 border border-emerald-200/80 bg-white shadow-xs dark:border-emerald-800/60 dark:bg-slate-900 rounded-xl">
@@ -868,14 +886,6 @@ const KpiCardPastelStyles = {
  </section>
  )}
 
- {!panelLoading && studentGate?.allowed === false && !['profile', 'announcements', 'bills'].includes(activeTab) && (
- <PortalGateLockBanner
- gate={studentGate}
- onOpenBills={() => selectTab('bills')}
- onRefresh={load}
- />
- )}
-
  {!panelLoading && activeTab === 'profile' && (
  <StudentProfileWorkspace student={portalRecords} dashboard={dashboard || {}} onNavigate={selectTab} readOnly />
  )}
@@ -890,8 +900,6 @@ const KpiCardPastelStyles = {
  </div>
  )}
 
- {studentGate?.allowed !== false && (
- <>
  {!panelLoading && activeTab === 'schedules' && (
  <ClassScheduleWorkspace schedules={portalRecords} loading={panelLoading} />
  )}
@@ -962,8 +970,6 @@ const KpiCardPastelStyles = {
  {!panelLoading && activeTab === 'hasil' && (
  <ExamResultsWorkspace resultsData={resultsData} reports={reportsRecords} loading={panelLoading} />
  )}
- </>
- )}
 
  {!panelLoading && activeTab === 'bills' && (
  <ParentBillsWorkspace
@@ -977,6 +983,8 @@ const KpiCardPastelStyles = {
  })
  }}
  />
+ )}
+ </>
  )}
  </div>
  )

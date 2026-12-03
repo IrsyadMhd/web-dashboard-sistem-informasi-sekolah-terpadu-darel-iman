@@ -24,6 +24,8 @@ import {
  BookOpenCheck,
  RotateCw,
  Info,
+ HeartPulse,
+ Smartphone,
 } from 'lucide-react'
 import {
  Card as HeroCard,
@@ -168,6 +170,32 @@ export default function TeacherCommentsWorkspace({
  const [submitting, setSubmitting] = useState(false)
  const [submitError, setSubmitError] = useState('')
  const [agreedSignature, setAgreedSignature] = useState(false)
+ const [clinicLogs, setClinicLogs] = useState([])
+ const [dormitoryDeposits, setDormitoryDeposits] = useState([])
+ const [dormitoryPermits, setDormitoryPermits] = useState([])
+
+ // Fetch Log Kesehatan, Penitipan Barang & Perizinan dari /portal/student-notes
+ useEffect(() => {
+ if (Array.isArray(comments?.clinic_logs) || Array.isArray(comments?.dormitory_deposits) || Array.isArray(comments?.dormitory_permits)) {
+ setClinicLogs(comments.clinic_logs || [])
+ setDormitoryDeposits(comments.dormitory_deposits || [])
+ setDormitoryPermits(comments.dormitory_permits || [])
+ return
+ }
+ let mounted = true
+ const params = childId ? { child_id: childId } : {}
+ api.get('/portal/student-notes', { params })
+ .then((res) => {
+ if (!mounted) return
+ setClinicLogs(Array.isArray(res?.data?.clinic_logs) ? res.data.clinic_logs : [])
+ setDormitoryDeposits(Array.isArray(res?.data?.dormitory_deposits) ? res.data.dormitory_deposits : [])
+ setDormitoryPermits(Array.isArray(res?.data?.dormitory_permits) ? res.data.dormitory_permits : [])
+ })
+ .catch(() => {})
+ return () => {
+ mounted = false
+ }
+ }, [childId, comments])
 
  // Debounced search (350ms)
  useEffect(() => {
@@ -217,6 +245,9 @@ export default function TeacherCommentsWorkspace({
  { id: 'all', label: 'Semua Catatan', count: safeComments.length },
  { id: 'unsigned', label: 'Menunggu Tanggapan', count: stats.unsignedCount },
  { id: 'signed', label: 'Sudah Ditandatangani', count: stats.signedCount },
+ { id: 'clinic', label: 'Log Kesehatan & Klinik', count: clinicLogs.length },
+ { id: 'deposit', label: 'Penitipan Barang', count: dormitoryDeposits.length },
+ { id: 'permit', label: 'Perizinan Santri', count: dormitoryPermits.length },
  ]
 
  availableCategories.forEach((cat) => {
@@ -228,7 +259,31 @@ export default function TeacherCommentsWorkspace({
  })
 
  return tabs
- }, [safeComments, stats, availableCategories])
+ }, [safeComments, stats, availableCategories, clinicLogs.length, dormitoryDeposits.length, dormitoryPermits.length])
+
+ const filteredDormitoryPermits = useMemo(() => {
+ const q = search.trim().toLowerCase()
+ if (!q) return dormitoryPermits
+ return dormitoryPermits.filter((p) =>
+ `${p.permit_number || ''} ${p.permit_type_label || ''} ${p.destination || ''} ${p.guardian_name || ''} ${p.status_label || ''} ${p.notes || ''}`.toLowerCase().includes(q)
+ )
+ }, [dormitoryPermits, search])
+
+ const filteredClinicLogs = useMemo(() => {
+ const q = search.trim().toLowerCase()
+ if (!q) return clinicLogs
+ return clinicLogs.filter((c) =>
+ `${c.symptoms || ''} ${c.medicine_given || ''} ${c.status_label || ''} ${c.handled_by || ''}`.toLowerCase().includes(q)
+ )
+ }, [clinicLogs, search])
+
+ const filteredDormitoryDeposits = useMemo(() => {
+ const q = search.trim().toLowerCase()
+ if (!q) return dormitoryDeposits
+ return dormitoryDeposits.filter((d) =>
+ `${d.item_name || ''} ${d.item_type_label || ''} ${d.serial_number || ''} ${d.status_label || ''} ${d.notes || ''}`.toLowerCase().includes(q)
+ )
+ }, [dormitoryDeposits, search])
 
  // Filtered comments
  const filteredComments = useMemo(() => {
@@ -502,7 +557,142 @@ export default function TeacherCommentsWorkspace({
  </div>
  </div>
 
- {/* 4. COMMENTS LIST CARDS USING HERO UI CARDS */}
+ {/* 4. COMMENTS LIST CARDS OR CLINIC / DEPOSIT LISTS */}
+ {selectedStatus === 'clinic' ? (
+ <div className="space-y-3">
+ {filteredClinicLogs.length === 0 ? (
+ <div className="py-12 text-center rounded-[22px] border-2 border-dashed border-rose-300 dark:border-rose-800/60 bg-rose-50/30 dark:bg-slate-900/40 p-8">
+ <HeartPulse className="h-10 w-10 mx-auto text-rose-500 mb-2" />
+ <h4 className="text-sm font-black text-slate-800 dark:text-white">Belum Ada Log Kesehatan & Klinik</h4>
+ <p className="text-xs text-slate-500 mt-1">Catatan santri sakit, obat yang diberikan, dan istirahat UKS akan tampil di sini.</p>
+ </div>
+ ) : (
+ filteredClinicLogs.map((log, idx) => (
+ <div
+ key={log.id || idx}
+ className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 border-l-4 border-l-rose-500 bg-white dark:bg-[#1B2433] p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+ >
+ <div className="flex items-start gap-3">
+ <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-950/80 dark:text-rose-300">
+ <HeartPulse className="w-5 h-5" />
+ </div>
+ <div className="space-y-1 text-xs">
+ <div className="flex flex-wrap items-center gap-2">
+ <span className="font-extrabold text-slate-900 dark:text-white text-sm">
+ Keluhan: {log.symptoms || '-'}
+ </span>
+ <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+ {log.status_label || log.status}
+ </span>
+ </div>
+ <p className="text-slate-600 dark:text-slate-300 font-semibold">
+ Obat Diberikan: <span className="text-slate-900 dark:text-white">{log.medicine_given || '-'}</span>
+ </p>
+ <p className="text-[11px] text-slate-500 dark:text-slate-400">
+ Ditangani: {log.handled_by || 'Musyrif / Petugas UKS'} • {log.date_label || '-'}
+ </p>
+ </div>
+ </div>
+ </div>
+ ))
+ )}
+ </div>
+ ) : selectedStatus === 'deposit' ? (
+ <div className="space-y-3">
+ {filteredDormitoryDeposits.length === 0 ? (
+ <div className="py-12 text-center rounded-[22px] border-2 border-dashed border-sky-300 dark:border-sky-800/60 bg-sky-50/30 dark:bg-slate-900/40 p-8">
+ <Smartphone className="h-10 w-10 mx-auto text-sky-500 mb-2" />
+ <h4 className="text-sm font-black text-slate-800 dark:text-white">Belum Ada Data Penitipan Barang</h4>
+ <p className="text-xs text-slate-500 mt-1">Riwayat penitipan HP, laptop, atau barang lainnya di asrama akan tampil di sini.</p>
+ </div>
+ ) : (
+ filteredDormitoryDeposits.map((dep, idx) => (
+ <div
+ key={dep.id || idx}
+ className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 border-l-4 border-l-sky-500 bg-white dark:bg-[#1B2433] p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+ >
+ <div className="flex items-start gap-3">
+ <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-600 dark:bg-sky-950/80 dark:text-sky-300">
+ <Smartphone className="w-5 h-5" />
+ </div>
+ <div className="space-y-1 text-xs">
+ <div className="flex flex-wrap items-center gap-2">
+ <span className="font-extrabold text-slate-900 dark:text-white text-sm">
+ {dep.item_name}
+ </span>
+ <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">
+ {dep.item_type_label}
+ </span>
+ <span className={cn(
+ 'px-2 py-0.5 rounded-full text-[10px] font-black',
+ dep.status === 'retrieved'
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ : 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300'
+ )}>
+ {dep.status_label}
+ </span>
+ </div>
+ <p className="text-slate-600 dark:text-slate-300 font-semibold">
+ Merk / Serial: <span className="text-slate-900 dark:text-white">{dep.serial_number || '-'}</span>
+ {dep.notes ? ` • Catatan: ${dep.notes}` : ''}
+ </p>
+ <p className="text-[11px] text-slate-500 dark:text-slate-400">
+ Dititipkan: {dep.deposited_at || '-'}{dep.retrieved_at ? ` • Diambil: ${dep.retrieved_at}` : ''}
+ </p>
+ </div>
+ </div>
+ </div>
+ ))
+ )}
+ </div>
+ ) : selectedStatus === 'permit' ? (
+ <div className="space-y-3">
+ {filteredDormitoryPermits.length === 0 ? (
+ <div className="py-12 text-center rounded-[22px] border-2 border-dashed border-indigo-300 dark:border-indigo-800/60 bg-indigo-50/30 dark:bg-slate-900/40 p-8">
+ <Calendar className="h-10 w-10 mx-auto text-indigo-500 mb-2" />
+ <h4 className="text-sm font-black text-slate-800 dark:text-white">Belum Ada Surat Izin Santri</h4>
+ <p className="text-xs text-slate-500 mt-1">Riwayat perizinan keluar/pulang atau kegiatan luar asrama akan tampil di sini.</p>
+ </div>
+ ) : (
+ filteredDormitoryPermits.map((p, idx) => (
+ <div
+ key={p.id || idx}
+ className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 border-l-4 border-l-indigo-500 bg-white dark:bg-[#1B2433] p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+ >
+ <div className="flex items-start gap-3">
+ <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-950/80 dark:text-indigo-300">
+ <Calendar className="w-5 h-5" />
+ </div>
+ <div className="space-y-1 text-xs">
+ <div className="flex flex-wrap items-center gap-2">
+ <span className="font-extrabold text-slate-900 dark:text-white text-sm">
+ {p.permit_type_label} — {p.destination}
+ </span>
+ <span className="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+ {p.permit_number}
+ </span>
+ <span className={cn(
+ 'px-2 py-0.5 rounded-full text-[10px] font-black',
+ p.is_emergency
+ ? 'bg-rose-600 text-white'
+ : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ )}>
+ {p.is_emergency ? 'DARURAT • ' : ''}{p.presence_label} ({p.status_label})
+ </span>
+ </div>
+ <p className="text-slate-600 dark:text-slate-300 font-semibold">
+ Berangkat: <span className="text-slate-900 dark:text-white">{p.scheduled_departure_at}</span> • Batas Kembali: <span className="text-indigo-600 dark:text-indigo-400">{p.scheduled_return_at}</span>
+ </p>
+ <p className="text-[11px] text-slate-500 dark:text-slate-400">
+ Penanggung Jawab / Penjemput: {p.guardian_name}{p.notes ? ` • Catatan: ${p.notes}` : ''}
+ </p>
+ </div>
+ </div>
+ </div>
+ ))
+ )}
+ </div>
+ ) : (
  <div className="space-y-4">
  {filteredComments.map((item, idx) => {
  const theme = getCategoryTheme(item.category || item.kategori)
@@ -542,7 +732,6 @@ export default function TeacherCommentsWorkspace({
 
  <div className="flex flex-wrap items-center gap-2">
  <span
- className={cn('font-black text-xs inline-flex items-center gap-1.5 border', theme.badge)}
   className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-extrabold bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80">
  <span className={cn('h-1.5 w-1.5 rounded-full inline-block mr-1', theme.dot)} />
  {item.category || item.kategori || '-'}
@@ -675,6 +864,7 @@ export default function TeacherCommentsWorkspace({
  </div>
  )}
  </div>
+ )}
 
  {/* 5. HERO UI MODAL FOR TANGGAPI & DETAIL MODAL */}
  {activeModalItem && (() => {

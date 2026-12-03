@@ -172,3 +172,64 @@ export const AUDIENCE_OPTIONS = [
  { value: 'Guru & Tenaga Pendidik', label: 'Khusus Guru & Tenaga Pendidik' },
  { value: 'Staf & Operasional', label: 'Khusus Staf & Operasional' },
 ]
+
+export const PROGRAM_TYPE_OPTIONS = [
+ { value: 'all', label: 'Semua Program (Fullday & Boarding)' },
+ { value: 'fullday', label: 'Khusus Program Fullday' },
+ { value: 'boarding', label: 'Khusus Program Boarding / Asrama' },
+]
+
+export const EVENT_KIND_OPTIONS = [
+ { value: 'school_agenda', label: 'Agenda Kegiatan Sekolah', isRuleChange: false },
+ { value: 'academic_agenda', label: 'Agenda Akademik (KBM / Ujian / Rapor)', isRuleChange: false },
+ { value: 'boarding_agenda', label: 'Agenda Kepesantrenan / Boarding', isRuleChange: false },
+ { value: 'ramadan_agenda', label: 'Agenda Ramadan / Khusus', isRuleChange: false },
+ { value: 'special_event', label: 'Acara Khusus / Peringatan', isRuleChange: false },
+ { value: 'national_holiday', label: 'Libur Nasional / Cuti Bersama (Aturan)', isRuleChange: true },
+ { value: 'semester_holiday', label: 'Libur Semester / Sekolah (Aturan)', isRuleChange: true },
+]
+
+export const APPROVAL_STATUS_META = {
+ approved: {
+ label: 'Disetujui',
+ badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-700',
+ },
+ pending_approval: {
+ label: 'Menunggu Persetujuan',
+ badgeClass: 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-700',
+ },
+ rejected: {
+ label: 'Ditolak',
+ badgeClass: 'bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-950/80 dark:text-rose-300 dark:border-rose-700',
+ },
+ draft: {
+ label: 'Draft',
+ badgeClass: 'bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+ },
+ archived: {
+ label: 'Diarsipkan',
+ badgeClass: 'bg-slate-100 text-slate-500 border-slate-300 dark:bg-slate-900 dark:text-slate-400 dark:border-slate-700',
+ },
+}
+
+export const OPERATIONAL_DAY_DIMENSIONS = [
+ { key: 'is_instructional_day', label: 'Hari KBM / Pembelajaran' },
+ { key: 'is_school_operational_day', label: 'Operasional Sekolah Fullday' },
+ { key: 'is_boarding_operational_day', label: 'Operasional Asrama / Boarding' },
+ { key: 'is_effective_day', label: 'Hari Efektif Kalender' },
+]
+
+export function mapCategoryToEventKind(category) {
+ switch (category) {
+ case 'libur_sekolah':
+ return 'national_holiday'
+ case 'libur_semester':
+ return 'semester_holiday'
+ case 'mulai_kbm':
+ case 'ujian':
+ case 'terima_rapor':
+ return 'academic_agenda'
+ default:
+ return 'school_agenda'
+ }
+}

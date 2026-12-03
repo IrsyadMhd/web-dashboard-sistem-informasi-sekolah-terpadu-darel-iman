@@ -1194,7 +1194,7 @@ export default function LmsRaporPage({ tabNav = null }) {
  case 'direvisi':
  return <Badge color="warning" size="sm">DIREVISI</Badge>
  default:
- return <Badge color="gray" size="sm">DRAFT</Badge>
+ return <Badge color="warning" size="sm">DRAFT</Badge>
  }
  }
 

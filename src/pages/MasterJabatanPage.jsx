@@ -817,7 +817,7 @@ export default function MasterJabatanPage() {
   const columns = [
     {
       key: 'nama_jabatan',
-      label: 'Identitas Jabatan',
+      label: 'Identitas Jabatan', sortable: true,
       className: 'w-[32%]',
       render: (row) => {
         const isTrashed = row.terhapus
@@ -874,7 +874,7 @@ export default function MasterJabatanPage() {
     },
     {
       key: 'level_jabatan',
-      label: 'Unit & Level',
+      label: 'Unit & Level', sortable: true,
       className: 'w-[26%]',
       render: (row) => (
         <div className="space-y-1">
@@ -896,7 +896,7 @@ export default function MasterJabatanPage() {
     },
     {
       key: 'atasan_langsung',
-      label: 'Atasan Langsung',
+      label: 'Atasan Langsung', sortable: true,
       className: 'w-[22%]',
       render: (row) =>
         row.atasan_langsung ? (
@@ -910,7 +910,7 @@ export default function MasterJabatanPage() {
     },
     {
       key: 'status',
-      label: 'Akses & Status',
+      label: 'Akses & Status', sortable: true,
       className: 'w-[14%] text-center',
       render: (row) => (
         <div className="flex flex-col items-center gap-1.5">

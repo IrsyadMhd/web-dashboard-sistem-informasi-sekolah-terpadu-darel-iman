@@ -206,7 +206,7 @@ export function StudentFormModal({
  </div>
 
  <DialogFooter>
- <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
+ <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting} className="bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 font-black rounded-xl border border-slate-300">
  <LuX className="h-4 w-4 mr-1.5" /> Batal
  </Button>
  <Button type="submit" disabled={isSubmitting}>

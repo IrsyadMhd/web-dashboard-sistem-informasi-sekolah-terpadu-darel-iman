@@ -400,7 +400,7 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
 
  // 1. HANDLER CETAK TABLE IN-PLACE
  const handlePrintClean = () => {
- const headers = ['NO', 'GURU', 'UNIT PENDIDIKAN', 'JUMLAH MAPEL', 'DAFTAR MATA PELAJARAN & KELAS', 'STATUS PRESENSI', 'ONLINE']
+ const headers = ['NO', 'GURU', 'UNIT PENDIDIKAN', 'JUMLAH MAPEL', 'DAFTAR MATA PELAJARAN & KELAS', 'STATUS PRESENSI']
  const rowsToPrint = groupedTeacherRows.map((r, i) => [
  i + 1,
  r.teacher?.name || '-',
@@ -408,7 +408,6 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  `${r.schedules.length} Mapel`,
  r.schedules.map((s) => `${s.subject} (${s.class})`).join(', '),
  label(r.attendance_status),
- label(r.online_status),
  ])
 
  printCleanTable({
@@ -423,7 +422,7 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
 
  // 2. HANDLER UNDUH PDF
  const handleDownloadPdf = () => {
- const headers = ['NO', 'GURU', 'UNIT PENDIDIKAN', 'JUMLAH MAPEL', 'DAFTAR MATA PELAJARAN & KELAS', 'STATUS PRESENSI', 'ONLINE']
+ const headers = ['NO', 'GURU', 'UNIT PENDIDIKAN', 'JUMLAH MAPEL', 'DAFTAR MATA PELAJARAN & KELAS', 'STATUS PRESENSI']
  const rowsToPrint = groupedTeacherRows.map((r, i) => [
  i + 1,
  r.teacher?.name || '-',
@@ -431,7 +430,6 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  `${r.schedules.length} Mapel`,
  r.schedules.map((s) => `${s.subject} (${s.class})`).join(', '),
  label(r.attendance_status),
- label(r.online_status),
  ])
 
  downloadPdfTable({
@@ -658,12 +656,12 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  key={id}
  type="button"
  onClick={() => handlePeriodTabChange(id)}
- className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${activePeriod === id
- ? 'bg-emerald-600 shadow-sm dark:bg-emerald-500'
- : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+ className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer ${activePeriod === id
+ ? 'bg-emerald-600 text-white shadow-sm dark:bg-emerald-500 dark:text-white'
+ : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:text-white'
  }`}
  >
- <Icon className="h-3.5 w-3.5" />
+ <Icon className={`h-3.5 w-3.5 ${activePeriod === id ? 'text-white' : ''}`} />
  <span>{labelText}</span>
  </button>
  ))}

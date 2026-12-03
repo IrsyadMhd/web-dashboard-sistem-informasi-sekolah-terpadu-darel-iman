@@ -2681,7 +2681,7 @@ export default function TahfizhPage() {
                                 {isSelected ? (
                                   <Badge color="success" size="sm">Sedang Input</Badge>
                                 ) : (
-                                  <Badge color="gray" size="sm">Tersimpan</Badge>
+                                  <Badge color="blue" size="sm">Tersimpan</Badge>
                                 )}
                               </TableCell>
                             </TableRow>

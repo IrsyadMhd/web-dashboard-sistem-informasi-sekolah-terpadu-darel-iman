@@ -65,11 +65,11 @@ import {
 } from '@/components/ui/table'
 
 const columns = [
- { key: 'siswa', label: 'Siswa', render: (row) => row.siswa?.full_name || row.student?.full_name || '-', export: (row) => row.siswa?.full_name || row.student?.full_name },
- { key: 'tugas', label: 'Tugas', render: (row) => row.penugasan?.judul || row.assignment?.title || '-', export: (row) => row.penugasan?.judul || row.assignment?.title },
- { key: 'submitted_at', label: 'Dikumpulkan', render: (row) => row.dikumpulkan_pada || row.submitted_at || '-' },
- { key: 'status', label: 'Status' },
- { key: 'nilai', label: 'Nilai', render: (row) => row.nilai ?? row.score ?? '-' },
+ { key: 'siswa', label: 'Siswa', sortable: true, render: (row) => row.siswa?.full_name || row.student?.full_name || '-', export: (row) => row.siswa?.full_name || row.student?.full_name },
+ { key: 'tugas', label: 'Tugas', sortable: true, render: (row) => row.penugasan?.judul || row.assignment?.title || '-', export: (row) => row.penugasan?.judul || row.assignment?.title },
+ { key: 'submitted_at', label: 'Dikumpulkan', sortable: true, render: (row) => row.dikumpulkan_pada || row.submitted_at || '-' },
+ { key: 'status', label: 'Status', sortable: true },
+ { key: 'nilai', label: 'Nilai', sortable: true, render: (row) => row.nilai ?? row.score ?? '-' },
 ]
 
 const firstNumber = (object, keys) => {

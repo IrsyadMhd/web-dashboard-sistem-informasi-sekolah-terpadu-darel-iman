@@ -36,6 +36,7 @@ import {
   Unlock,
   Eye,
   Info,
+  PenLine,
 } from 'lucide-react'
 import {
   Card as HeroCard,
@@ -207,10 +208,16 @@ export default function TahfizhWorkspace({
   target = null,
   achievement = null,
   pendingHomeMurajaah = null,
+  calendarContext = null,
   loading = false,
   student = null,
   onMurajaahSubmitted = () => { },
 }) {
+  const isHolidayToday = Boolean(
+    calendarContext?.is_full_home ||
+    calendarContext?.is_holiday ||
+    student?.is_holiday
+  )
   const [activeCategory, setActiveCategory] = useState('all')
   const [searchQuery, setSearchQuery] = useState('')
 
@@ -220,6 +227,51 @@ export default function TahfizhWorkspace({
 
   // State Modal Detail Setoran
   const [selectedLogDetail, setSelectedLogDetail] = useState(null)
+
+  // State Modal Tanda Tangan Orang Tua pada Setoran Tahfizh
+  const [signingLog, setSigningLog] = useState(null)
+  const [signNoteParent, setSignNoteParent] = useState('')
+  const [submittingSign, setSubmittingSign] = useState(false)
+  const [signFeedback, setSignFeedback] = useState(null)
+  const [signedOverrides, setSignedOverrides] = useState({})
+
+  const openSignModal = (logItem) => {
+    const raw = logItem?.rawLog || logItem
+    if (!raw?.id) return
+    setSigningLog(raw)
+    setSignNoteParent(raw.notes_parent || '')
+    setSignFeedback(null)
+  }
+
+  const handleSubmitParentSign = async (e) => {
+    e?.preventDefault()
+    if (!signingLog?.id || submittingSign) return
+    setSubmittingSign(true)
+    setSignFeedback(null)
+    try {
+      const payload = {
+        notes_parent: signNoteParent.trim() || null,
+      }
+      if (student?.id) {
+        payload.student_id = student.id
+      }
+      const res = await api.post(`/portal/tahfizh/${signingLog.id}/sign`, payload)
+      const updated = res.data?.data
+      if (updated?.id) {
+        setSignedOverrides((prev) => ({ ...prev, [updated.id]: updated }))
+      }
+      setSigningLog(null)
+      setSignNoteParent('')
+      onMurajaahSubmitted?.()
+    } catch (err) {
+      setSignFeedback({
+        type: 'error',
+        message: err?.response?.data?.message || 'Gagal menyimpan tanda tangan orang tua.',
+      })
+    } finally {
+      setSubmittingSign(false)
+    }
+  }
 
   // State Modal Setoran Muroja'ah di Rumah
   const [isMurajaahModalOpen, setIsMurajaahModalOpen] = useState(false)
@@ -237,6 +289,7 @@ export default function TahfizhWorkspace({
 
   // Form State
   const [selectedSurah, setSelectedSurah] = useState(null)
+  const [selectedEndSurah, setSelectedEndSurah] = useState(null)
   const [ayatStart, setAyatStart] = useState('')
   const [ayatEnd, setAyatEnd] = useState('')
   const [recordDate, setRecordDate] = useState('')
@@ -288,6 +341,12 @@ export default function TahfizhWorkspace({
     if (logs && logs.data && Array.isArray(logs.data.data)) return logs.data.data
     return []
   }, [logs])
+
+  const parsedLogs = useMemo(() => {
+    return safeLogs
+      .map((log) => parseLogInfo(log, surahList))
+      .filter(Boolean)
+  }, [safeLogs, surahList])
 
   // Kumpulan data KHUSUS MURAJA'AH saja (bukan Ziyadah atau Tilawah)
   const murajaahRecords = useMemo(() => {
@@ -454,6 +513,34 @@ export default function TahfizhWorkspace({
     )
   }
 
+  // Daftar surah yang pernah disetorkan ananda (dari setoran awal hingga setoran terakhir)
+  const memorizedSurahOptions = useMemo(() => {
+    const map = new Map()
+    const chronological = [...(parsedLogs || [])].sort((a, b) =>
+      String(a.recordDate || '').localeCompare(String(b.recordDate || ''))
+    )
+    chronological.forEach((item) => {
+      if (!item?.surahNum) return
+      const key = Number(item.surahNum)
+      if (!map.has(key)) {
+        map.set(key, {
+          nomor: key,
+          nama_latin: item.surahName || `Surah #${key}`,
+          minAyat: item.aStart || 1,
+          maxAyat: item.aEnd || item.aStart || 1,
+          firstDate: item.recordDate,
+          lastDate: item.recordDate,
+        })
+      } else {
+        const existing = map.get(key)
+        existing.minAyat = Math.min(existing.minAyat, item.aStart || existing.minAyat)
+        existing.maxAyat = Math.max(existing.maxAyat, item.aEnd || existing.maxAyat)
+        existing.lastDate = item.recordDate || existing.lastDate
+      }
+    })
+    return Array.from(map.values())
+  }, [parsedLogs])
+
   // Buka Modal dari tombol Header: Hanya untuk tugas ustadz atau riwayat murojaah ananda
   const handleOpenGeneralMurajaah = () => {
     if (pendingHomeMurajaah && pendingHomeMurajaah.status !== 'submitted_by_parent') {
@@ -464,6 +551,38 @@ export default function TahfizhWorkspace({
       openMurajaahModalWithRecord(murajaahRecords[0], false)
       return
     }
+  }
+
+  // Buka Modal Lapor Murajaah Mandiri / Libur (pilih bebas dari awal s/d akhir setoran ananda)
+  const openHomeRangeMurajaahModal = () => {
+    setIsMurajaahLockedByTeacher(false)
+    setActiveSourceRecord(null)
+    setSubmitFeedback(null)
+
+    const now = new Date()
+    setRecordDate(now.toISOString().split('T')[0])
+    setRecordTime(`${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`)
+    setNotesParent('')
+
+    const firstMem = memorizedSurahOptions[0]
+    const lastMem = memorizedSurahOptions[memorizedSurahOptions.length - 1]
+    const defaultStartSurah =
+      (firstMem && surahList.find((s) => Number(s.nomor) === Number(firstMem.nomor))) ||
+      (firstMem ? { nomor: firstMem.nomor, nama_latin: firstMem.nama_latin, jumlah_ayat: null } : surahList[0] || null)
+    const defaultEndSurah =
+      (lastMem && surahList.find((s) => Number(s.nomor) === Number(lastMem.nomor))) ||
+      defaultStartSurah
+
+    setSelectedSurah(defaultStartSurah)
+    setSelectedEndSurah(defaultEndSurah)
+    setAyatStart(String(firstMem?.minAyat || 1))
+    setAyatEnd(String(lastMem?.maxAyat || defaultEndSurah?.jumlah_ayat || 10))
+    setMurajaahLembar('1')
+
+    if (defaultStartSurah?.nomor) {
+      void loadSurahVerses(defaultStartSurah.nomor)
+    }
+    setIsMurajaahModalOpen(true)
   }
 
   // Ganti target hafalan yang sedang dimuroja'ahkan (hanya dari daftar riwayat muroja'ah)
@@ -487,6 +606,8 @@ export default function TahfizhWorkspace({
 
     const startNum = parseInt(ayatStart, 10)
     const endNum = parseInt(ayatEnd, 10)
+    const endSurahObj = selectedEndSurah || selectedSurah
+    const isCrossSurah = endSurahObj && Number(endSurahObj.nomor) !== Number(selectedSurah.nomor)
 
     if (isNaN(startNum) || startNum < 1) {
       setSubmitFeedback({
@@ -495,17 +616,19 @@ export default function TahfizhWorkspace({
       })
       return
     }
-    if (isNaN(endNum) || endNum < startNum) {
+    if (isNaN(endNum) || (!isCrossSurah && endNum < startNum) || (isCrossSurah && endNum < 1)) {
       setSubmitFeedback({
         type: 'error',
-        message: 'Nomor ayat akhir harus lebih besar atau sama dengan ayat awal.',
+        message: isCrossSurah
+          ? 'Nomor ayat akhir minimal 1.'
+          : 'Nomor ayat akhir harus lebih besar atau sama dengan ayat awal.',
       })
       return
     }
-    if (selectedSurah.jumlah_ayat && endNum > selectedSurah.jumlah_ayat) {
+    if (endSurahObj?.jumlah_ayat && endNum > endSurahObj.jumlah_ayat) {
       setSubmitFeedback({
         type: 'error',
-        message: `Surah ${selectedSurah.nama_latin} hanya memiliki ${selectedSurah.jumlah_ayat} ayat. Ayat akhir tidak boleh melebihi batas surah.`,
+        message: `Surah ${endSurahObj.nama_latin} hanya memiliki ${endSurahObj.jumlah_ayat} ayat. Ayat akhir tidak boleh melebihi batas surah.`,
       })
       return
     }
@@ -523,9 +646,11 @@ export default function TahfizhWorkspace({
     setSubmitFeedback(null)
 
     try {
+      const sourceId = activeSourceRecord?.rawLog?.id || activeSourceRecord?.id || undefined
       const payload = {
         student_id: studentId,
         surah_number: Number(selectedSurah.nomor),
+        end_surah_number: endSurahObj?.nomor ? Number(endSurahObj.nomor) : Number(selectedSurah.nomor),
         ayat_start: startNum,
         ayat_end: endNum,
         record_date: recordDate,
@@ -535,22 +660,30 @@ export default function TahfizhWorkspace({
             ? parseFloat(murajaahLembar)
             : endNum >= startNum
               ? Math.max(0.5, Math.round(((endNum - startNum + 1) / 15) * 10) / 10)
-              : null,
+              : 1,
         notes_parent: notesParent.trim() || undefined,
+        report_mode: sourceId ? 'teacher_task' : 'home_range',
+        source_log_id: sourceId,
       }
 
       const res = await api.post('/portal/tahfizh/murajaah', payload)
+      if (res.data?.data) {
+        setActiveSourceRecord((prev) => (
+          prev
+            ? { ...prev, rawLog: res.data.data }
+            : { id: res.data.data.id, rawLog: res.data.data }
+        ))
+      }
       setSubmitFeedback({
         type: 'success',
         message: res.data?.message || 'Alhamdulillah, laporan pengulangan hafalan di rumah berhasil dikirim ke Ustadz.',
       })
 
       setTimeout(() => {
-        setIsMurajaahModalOpen(false)
         if (typeof onMurajaahSubmitted === 'function') {
           onMurajaahSubmitted()
         }
-      }, 1300)
+      }, 600)
     } catch (err) {
       const errMsg =
         err.response?.data?.message ||
@@ -628,6 +761,16 @@ export default function TahfizhWorkspace({
                 {pendingHomeMurajaah && pendingHomeMurajaah.status !== 'submitted_by_parent'
                   ? 'Ulangi Tugas Muroja\'ah'
                   : 'Muroja\'ah Hafalan Ananda'}
+              </HeroButton>
+            )}
+            {isHolidayToday && (memorizedSurahOptions.length > 0 || surahList.length > 0) && (
+              <HeroButton
+                size="md"
+                onPress={openHomeRangeMurajaahModal}
+                className="inline-flex items-center gap-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white dark:bg-teal-600 dark:text-white px-4 py-2.5 text-xs sm:text-sm font-black shadow-lg shadow-sm transition-all hover:scale-[1.02] cursor-pointer"
+              >
+                <BookOpen className="h-4 w-4" />
+                Lapor Murajaah Mandiri
               </HeroButton>
             )}
 
@@ -904,9 +1047,12 @@ export default function TahfizhWorkspace({
               String(item.status).toLowerCase() === 'pending_approval' ||
               String(item.murajaah_status).toLowerCase() === 'submitted_by_parent'
 
+            const signedOverride = item.id ? signedOverrides[item.id] : null
+            const parentSignatureName = signedOverride?.signature_parent || item.signature_parent || null
+            const parentNotesText = signedOverride?.notes_parent ?? item.notes_parent ?? null
+
             const isSubmittedByParent =
               Boolean(item.metadata?.submitted_by_parent) ||
-              Boolean(item.signature_parent) ||
               Boolean(item.notes_parent && !item.teacher_id)
 
             return (
@@ -1006,6 +1152,13 @@ export default function TahfizhWorkspace({
                 </div>
 
                 <div className="shrink-0 flex items-center gap-2.5">
+                  {(item.metadata?.origin === 'parent_home_report' ||
+                    item.metadata?.report_mode === 'home_range' ||
+                    Boolean(item.metadata?.submitted_by_parent)) && (
+                    <span className="inline-flex items-center justify-center rounded-xl bg-teal-50 text-teal-800 border border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800/60 px-2.5 py-1 text-[11px] font-extrabold">
+                      Evaluasi di Rumah
+                    </span>
+                  )}
                   {nilaiVal ? (
                     <span className="inline-flex items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-600 dark:text-white px-3 py-1 text-xs font-black shadow-xs">
                       {nilaiVal}
@@ -1031,6 +1184,27 @@ export default function TahfizhWorkspace({
                   >
                     <Eye className="h-4 w-4" />
                   </HeroButton>
+
+                  {/* Status / Tombol Tanda Tangan Orang Tua */}
+                  {parentSignatureName ? (
+                    <span
+                      title={`Ditandatangani oleh ${parentSignatureName}${parentNotesText ? `: "${parentNotesText}"` : ''}`}
+                      className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 px-2.5 py-1 text-[11px] font-bold"
+                    >
+                      <FileCheck2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                      Ditandatangani
+                    </span>
+                  ) : item.id ? (
+                    <HeroButton
+                      size="sm"
+                      variant="flat"
+                      onPress={() => openSignModal(item)}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/60 font-bold text-xs cursor-pointer shadow-2xs"
+                    >
+                      <PenLine className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
+                      Tandatangani
+                    </HeroButton>
+                  ) : null}
 
                   {/* Tombol Ulangi Muroja'ah: HANYA TAMPIL UNTUK DATA MURAJAAH SAJA */}
                   {isMuraj && parsed && (
@@ -1081,6 +1255,11 @@ export default function TahfizhWorkspace({
       {/* 7. HERO UI MODAL: DETAIL RINCIAN SETORAN SISWA */}
       {selectedLogDetail && (() => {
         const item = selectedLogDetail
+        const raw = item.rawLog || item
+        const detailOverride = raw?.id ? signedOverrides[raw.id] : null
+        const detailParentSign = detailOverride?.signature_parent || raw?.signature_parent || null
+        const detailParentNotes = detailOverride?.notes_parent ?? raw?.notes_parent ?? null
+        const detailParentSignedAt = detailOverride?.metadata?.parent_signed_at || raw?.metadata?.parent_signed_at || null
         const isDetailMuraj = isMurajaahRecord(item)
         const surahTitle = item.surahName || item.hafalan_surah_name || item.surah || item.nama_surah || item.tilawah_text || 'Setoran Hafalan'
         const aStart = item.aStart ?? (item.hafalan_ayah_start ?? item.ayat_start ?? item.ayat_mulai)
@@ -1107,22 +1286,37 @@ export default function TahfizhWorkspace({
                 >
                   Tutup
                 </button>
-                {isDetailMuraj && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const target = selectedLogDetail
-                      setSelectedLogDetail(null)
-                      setTimeout(() => {
-                        openMurajaahModalWithRecord(target, false)
-                      }, 200)
-                    }}
-                    className="inline-flex h-9.5 items-center gap-2 rounded-xl border-2 border-emerald-600 bg-emerald-600 px-5 text-xs font-black text-white shadow-md shadow-emerald-600/20 hover:bg-emerald-700 active:scale-95 cursor-pointer"
-                  >
-                    <RotateCw className="h-3.5 w-3.5" />
-                    Ulangi (Muroja'ah)
-                  </button>
-                )}
+                <div className="flex items-center gap-2">
+                  {!detailParentSign && raw?.id && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedLogDetail(null)
+                        setTimeout(() => openSignModal(raw), 180)
+                      }}
+                      className="inline-flex h-9.5 items-center gap-2 rounded-xl border-2 border-sky-600 bg-sky-600 px-4 text-xs font-black text-white shadow-md shadow-sky-600/20 hover:bg-sky-700 active:scale-95 cursor-pointer"
+                    >
+                      <PenLine className="h-3.5 w-3.5" />
+                      Tanggapi & Tandatangani
+                    </button>
+                  )}
+                  {isDetailMuraj && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const target = selectedLogDetail
+                        setSelectedLogDetail(null)
+                        setTimeout(() => {
+                          openMurajaahModalWithRecord(target, false)
+                        }, 200)
+                      }}
+                      className="inline-flex h-9.5 items-center gap-2 rounded-xl border-2 border-emerald-600 bg-emerald-600 px-5 text-xs font-black text-white shadow-md shadow-emerald-600/20 hover:bg-emerald-700 active:scale-95 cursor-pointer"
+                    >
+                      <RotateCw className="h-3.5 w-3.5" />
+                      Ulangi (Muroja'ah)
+                    </button>
+                  )}
+                </div>
               </div>
             }
           >
@@ -1193,10 +1387,109 @@ export default function TahfizhWorkspace({
                   )}
                 </div>
               )}
+              {/* Status Tanda Tangan & Tanggapan Orang Tua */}
+              <div className={cn(
+                'rounded-xl border-2 p-3.5 text-xs space-y-1.5',
+                detailParentSign
+                  ? 'border-[#b6f6d9] bg-emerald-50/70 dark:border-emerald-700/80 dark:bg-emerald-950/30'
+                  : 'border-amber-200 bg-amber-50/70 dark:border-amber-800/60 dark:bg-amber-950/30'
+              )}>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-black text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                    <FileCheck2 className={cn('h-4 w-4', detailParentSign ? 'text-emerald-600' : 'text-amber-600')} />
+                    Tanda Tangan Orang Tua / Wali
+                  </span>
+                  <span className={cn(
+                    'rounded-full px-2.5 py-0.5 text-[10px] font-black',
+                    detailParentSign ? 'bg-emerald-600 text-white' : 'bg-amber-200 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200'
+                  )}>
+                    {detailParentSign ? 'Sudah Ditandatangani' : 'Menunggu TTD Ortu'}
+                  </span>
+                </div>
+                {detailParentSign && (
+                  <p className="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300">
+                    Ditandatangani oleh: <b>{detailParentSign}</b>
+                    {detailParentSignedAt ? ` · ${formatDate(detailParentSignedAt)}` : ''}
+                  </p>
+                )}
+                {detailParentNotes && (
+                  <p className="text-xs italic text-slate-700 dark:text-slate-300">
+                    Catatan Ortu: "{detailParentNotes}"
+                  </p>
+                )}
+              </div>
             </div>
           </AppModal>
         )
       })()}
+
+      {/* 7B. MODAL TANDA TANGAN & TANGGAPAN ORANG TUA */}
+      <AppModal
+        isOpen={Boolean(signingLog)}
+        onClose={() => { if (!submittingSign) setSigningLog(null) }}
+        disableBackdropClose={submittingSign}
+        title="Tanggapi & Tandatangani Tahfizh"
+        badge="Sinergi Guru & Orang Tua"
+        description={signingLog ? `${signingLog.hafalan_surah_name || signingLog.tilawah_text || 'Setoran Tahfizh'}${signingLog.hafalan_ayah_start ? ` · Ayat ${signingLog.hafalan_ayah_start}–${signingLog.hafalan_ayah_end}` : ''}` : ''}
+        icon={PenLine}
+        maxWidth="max-w-lg"
+        zIndex="z-[75]"
+        footer={
+          <div className="flex w-full items-center justify-end gap-2.5">
+            <button
+              type="button"
+              disabled={submittingSign}
+              onClick={() => setSigningLog(null)}
+              className="inline-flex h-9.5 items-center justify-center rounded-xl border border-slate-300 bg-slate-200 px-4 text-xs font-black text-slate-700 transition-all hover:bg-slate-300 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
+            >
+              Batal
+            </button>
+            <button
+              type="button"
+              disabled={submittingSign}
+              onClick={handleSubmitParentSign}
+              className="inline-flex h-9.5 items-center gap-2 rounded-xl border-2 border-emerald-600 bg-emerald-600 px-5 text-xs font-black text-white shadow-md shadow-emerald-600/20 hover:bg-emerald-700 active:scale-95 disabled:opacity-60 cursor-pointer"
+            >
+              {submittingSign ? (
+                <>
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" /> Menyimpan...
+                </>
+              ) : (
+                <>
+                  <Send className="h-3.5 w-3.5" /> Setujui & Tandatangani
+                </>
+              )}
+            </button>
+          </div>
+        }
+      >
+        <div className="space-y-3.5">
+          {signFeedback?.type === 'error' && (
+            <div className="rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs font-semibold text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200">
+              {signFeedback.message}
+            </div>
+          )}
+          <div className="space-y-1.5">
+            <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
+              Catatan / Tanggapan Orang Tua untuk Ustadz/Guru (Opsional)
+            </label>
+            <textarea
+              rows={3}
+              value={signNoteParent}
+              onChange={(e) => setSignNoteParent(e.target.value)}
+              disabled={submittingSign}
+              placeholder="Contoh: Alhamdulillah sudah kami simak ulang bersama di rumah ba'da Maghrib."
+              className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 p-3.5 text-xs font-medium text-slate-800 dark:text-slate-100 leading-relaxed focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
+            />
+          </div>
+          <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-3 text-xs text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200 flex items-start gap-2">
+            <Info className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+            <p>
+              Tanda tangan Anda dan catatan ini akan langsung terlihat oleh Guru Pembina Tahfizh di lembar kegiatan santri.
+            </p>
+          </div>
+        </div>
+      </AppModal>
 
       {/* 8. HERO UI MODAL: FORM PENGULANGAN (MUROJA'AH) DI RUMAH DENGAN MUSHAF VIEWER & KUNCI GURU */}
       <AppModal
@@ -1418,6 +1711,87 @@ export default function TahfizhWorkspace({
 
               {/* 2. FORMULIR PENGULANGAN ORANG TUA */}
               <form onSubmit={handleSubmitMurajaah} className="space-y-4">
+                {!isMurajaahLockedByTeacher && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/40 dark:bg-emerald-950/20 p-3">
+                    <div className="space-y-1">
+                      <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                        Surah Awal (Dari Setoran Ananda)
+                      </label>
+                      <select
+                        value={selectedSurah?.nomor ? String(selectedSurah.nomor) : ''}
+                        onChange={(e) => {
+                          const num = Number(e.target.value)
+                          const found = surahList.find((s) => Number(s.nomor) === num)
+                            || memorizedSurahOptions.find((m) => Number(m.nomor) === num)
+                          if (found) {
+                            setSelectedSurah(found)
+                            const mem = memorizedSurahOptions.find((m) => Number(m.nomor) === num)
+                            if (mem) setAyatStart(String(mem.minAyat || 1))
+                            void loadSurahVerses(num)
+                          }
+                        }}
+                        disabled={submittingMurajaah}
+                        className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                      >
+                        {memorizedSurahOptions.length > 0 && (
+                          <optgroup label="Riwayat Setoran Ananda (Awal s/d Akhir)">
+                            {memorizedSurahOptions.map((m) => (
+                              <option key={`mem-start-${m.nomor}`} value={String(m.nomor)}>
+                                {m.nomor}. {m.nama_latin} (Ayat {m.minAyat}–{m.maxAyat})
+                              </option>
+                            ))}
+                          </optgroup>
+                        )}
+                        <optgroup label="Semua Surah Al-Qur'an">
+                          {surahList.map((s) => (
+                            <option key={`all-start-${s.nomor}`} value={String(s.nomor)}>
+                              {s.nomor}. {s.nama_latin} ({s.jumlah_ayat} ayat)
+                            </option>
+                          ))}
+                        </optgroup>
+                      </select>
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                        Surah Akhir (Sampai Setoran)
+                      </label>
+                      <select
+                        value={(selectedEndSurah || selectedSurah)?.nomor ? String((selectedEndSurah || selectedSurah).nomor) : ''}
+                        onChange={(e) => {
+                          const num = Number(e.target.value)
+                          const found = surahList.find((s) => Number(s.nomor) === num)
+                            || memorizedSurahOptions.find((m) => Number(m.nomor) === num)
+                          if (found) {
+                            setSelectedEndSurah(found)
+                            const mem = memorizedSurahOptions.find((m) => Number(m.nomor) === num)
+                            setAyatEnd(String(mem?.maxAyat || found.jumlah_ayat || 1))
+                          }
+                        }}
+                        disabled={submittingMurajaah}
+                        className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                      >
+                        {memorizedSurahOptions.length > 0 && (
+                          <optgroup label="Riwayat Setoran Ananda (Awal s/d Akhir)">
+                            {memorizedSurahOptions.map((m) => (
+                              <option key={`mem-end-${m.nomor}`} value={String(m.nomor)}>
+                                {m.nomor}. {m.nama_latin} (Ayat {m.minAyat}–{m.maxAyat})
+                              </option>
+                            ))}
+                          </optgroup>
+                        )}
+                        <optgroup label="Semua Surah Al-Qur'an">
+                          {surahList.map((s) => (
+                            <option key={`all-end-${s.nomor}`} value={String(s.nomor)}>
+                              {s.nomor}. {s.nama_latin} ({s.jumlah_ayat} ayat)
+                            </option>
+                          ))}
+                        </optgroup>
+                      </select>
+                    </div>
+                  </div>
+                )}
+
                 {/* Rentang Ayat yang Diulang Kali Ini */}
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
@@ -1448,8 +1822,12 @@ export default function TahfizhWorkspace({
                     </label>
                     <input
                       type="number"
-                      min={ayatStart ? Number(ayatStart) : 1}
-                      max={selectedSurah?.jumlah_ayat || undefined}
+                      min={
+                        selectedEndSurah && selectedSurah && Number(selectedEndSurah.nomor) !== Number(selectedSurah.nomor)
+                          ? 1
+                          : (ayatStart ? Number(ayatStart) : 1)
+                      }
+                      max={(selectedEndSurah || selectedSurah)?.jumlah_ayat || undefined}
                       value={ayatEnd}
                       onChange={(e) => setAyatEnd(e.target.value)}
                       disabled={isMurajaahLockedByTeacher || submittingMurajaah}
@@ -1466,11 +1844,13 @@ export default function TahfizhWorkspace({
 
                 {/* Summary Tag */}
                 <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:bg-slate-800/80 dark:text-slate-300">
-                  <span>Jumlah ayat yang dimuroja'ah:</span>
+                  <span>Target pengulangan:</span>
                   <span className="font-bold text-emerald-700 dark:text-emerald-400">
-                    {Number(ayatEnd) >= Number(ayatStart)
-                      ? `${Number(ayatEnd) - Number(ayatStart) + 1} Ayat`
-                      : 'Rentang tidak valid'}
+                    {selectedEndSurah && selectedSurah && Number(selectedEndSurah.nomor) !== Number(selectedSurah.nomor)
+                      ? `${selectedSurah.nama_latin} (${ayatStart || 1}) s/d ${selectedEndSurah.nama_latin} (${ayatEnd || 1})`
+                      : Number(ayatEnd) >= Number(ayatStart)
+                        ? `${Number(ayatEnd) - Number(ayatStart) + 1} Ayat`
+                        : 'Rentang tidak valid'}
                   </span>
                 </div>
 
@@ -1544,35 +1924,73 @@ export default function TahfizhWorkspace({
 
                 {/* Action Buttons */}
                 <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60">
-                  <HeroButton
-                    size="sm"
-                    isDisabled={submittingMurajaah}
-                    onPress={() => setIsMurajaahModalOpen(false)}
-                    className="rounded-xl px-4 py-2 text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-300 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 cursor-pointer"
-                  >
-                    Batal
-                  </HeroButton>
-                  <HeroButton
-                    size="sm"
-                    type="submit"
-                    isDisabled={submittingMurajaah}
-                    className={cn(
-                      'inline-flex items-center gap-2 rounded-xl px-5 py-2 text-xs font-black text-white shadow-md transition-all cursor-pointer',
-                      submittingMurajaah
-                        ? 'bg-slate-400 opacity-70 cursor-not-allowed'
-                        : 'bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-600 dark:text-white shadow-sm hover:scale-[1.02]'
-                    )}
-                  >
-                    {submittingMurajaah ? (
+                  {(() => {
+                    const srcRaw = activeSourceRecord?.rawLog || activeSourceRecord
+                    const mSt = String(srcRaw?.murajaah_status || '').toLowerCase()
+                    const st = String(srcRaw?.status || '').toLowerCase()
+                    const isVerifiedByGuru = mSt === 'approved' || ((st === 'approved' || st === 'verified') && Boolean(srcRaw?.metadata?.submitted_by_parent))
+                    const isAlreadySent = submitFeedback?.type === 'success' || st === 'pending_approval' || mSt === 'submitted_by_parent'
+
+                    if (isVerifiedByGuru) {
+                      return (
+                        <button
+                          type="button"
+                          disabled
+                          className="inline-flex items-center gap-2 rounded-xl bg-emerald-600/90 px-5 py-2 text-xs font-black text-white shadow-sm opacity-90 cursor-default"
+                        >
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          Verifikasi Berhasil
+                        </button>
+                      )
+                    }
+
+                    if (isAlreadySent) {
+                      return (
+                        <button
+                          type="button"
+                          disabled
+                          className="inline-flex items-center gap-2 rounded-xl bg-sky-600/90 px-5 py-2 text-xs font-black text-white shadow-sm opacity-90 cursor-default"
+                        >
+                          <Clock className="h-3.5 w-3.5" />
+                          Verifikasi Telah Dikirim
+                        </button>
+                      )
+                    }
+
+                    return (
                       <>
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" /> Menyimpan...
+                        <HeroButton
+                          size="sm"
+                          isDisabled={submittingMurajaah}
+                          onPress={() => setIsMurajaahModalOpen(false)}
+                          className="rounded-xl px-4 py-2 text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-300 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 cursor-pointer"
+                        >
+                          Batal
+                        </HeroButton>
+                        <HeroButton
+                          size="sm"
+                          type="submit"
+                          isDisabled={submittingMurajaah}
+                          className={cn(
+                            'inline-flex items-center gap-2 rounded-xl px-5 py-2 text-xs font-black text-white shadow-md transition-all cursor-pointer',
+                            submittingMurajaah
+                              ? 'bg-slate-400 opacity-70 cursor-not-allowed'
+                              : 'bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-600 dark:text-white shadow-sm hover:scale-[1.02]'
+                          )}
+                        >
+                          {submittingMurajaah ? (
+                            <>
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" /> Menyimpan...
+                            </>
+                          ) : (
+                            <>
+                              <Send className="h-3.5 w-3.5" /> Simpan & Ajukan Verifikasi
+                            </>
+                          )}
+                        </HeroButton>
                       </>
-                    ) : (
-                      <>
-                        <Send className="h-3.5 w-3.5" /> Simpan & Ajukan Verifikasi
-                      </>
-                    )}
-                  </HeroButton>
+                    )
+                  })()}
                 </div>
               </form>
             </div>

@@ -184,33 +184,38 @@ export default function FloatingChatWidget() {
  {isOpen && (
  <div
  className={`fixed right-3 sm:right-6 z-40 transition-all duration-300 transform origin-bottom-right flex flex-col overflow-hidden ${isMinimized
- ? 'bottom-6 w-auto max-w-[200px] h-12 px-3.5 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] shadow-2xl shadow-sm cursor-pointer hover:scale-105 active:scale-95'
- : 'bottom-20 w-[96vw] max-w-[940px] h-[640px] max-h-[calc(100vh-6.5rem)] rounded-xl border border-emerald-200/80 dark:border-emerald-800/90 bg-white dark:bg-slate-900 shadow-2xl shadow-slate-950/25'
+ ? 'bottom-6 w-auto max-w-[220px] h-12 rounded-full border-2 border-emerald-400 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-2xl shadow-emerald-950/25 cursor-pointer hover:scale-105 active:scale-95'
+ : 'bottom-20 w-[96vw] max-w-[940px] h-[640px] max-h-[calc(100vh-6.5rem)] rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] shadow-2xl shadow-emerald-950/20'
  }`}
  onClick={isMinimized ? () => setIsMinimized(false) : undefined}
  >
+ {/* Top Accent Line */}
+ {!isMinimized && (
+ <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600 shrink-0" />
+ )}
+
  {/* Header Pop-Up */}
- <div className="flex flex-col bg-white dark:bg-[#1B2433] shadow-md select-none shrink-0">
- <div className={`flex items-center justify-between gap-2 px-3.5 ${isMinimized ? 'h-12 py-0' : 'py-3'}`}>
+ <div className="flex flex-col bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-md select-none shrink-0">
+ <div className={`flex items-center justify-between gap-2 px-4 ${isMinimized ? 'h-12 py-0' : 'py-3'}`}>
  <div className="flex items-center gap-2.5 min-w-0">
- <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-white/15 backdrop-blur">
- <MessageSquare className="h-4 w-4 text-emerald-100" />
+ <div className="relative flex size-9 shrink-0 items-center justify-center rounded-xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
+ <MessageSquare className="h-4 w-4 text-white" />
  {unreadCount > 0 && (
- <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-black text-white ring-2 ring-[#059669]">
+ <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-black text-white ring-2 ring-emerald-700">
  {unreadCount}
  </span>
  )}
  </div>
  {!isMinimized && (
  <div className="min-w-0">
- <h3 className=" text-xs font-black tracking-wide text-white">
+ <h3 className="text-xs sm:text-sm font-black tracking-wide text-white">
  {widgetMode === 'employee'
  ? 'Chat Antar Pegawai'
  : isTeacher
  ? 'Komunikasi Orang Tua'
  : 'Chat Guru & Wali Kelas'}
  </h3>
- <p className="truncate text-[10px] text-emerald-100/80 font-medium">
+ <p className="truncate text-[10px] text-emerald-100 font-medium">
  {isParent
  ? activeChild
  ? `Anak: ${activeChild.full_name}`
@@ -222,13 +227,13 @@ export default function FloatingChatWidget() {
  </div>
 
  {/* Actions: Child Switcher & Control Buttons */}
- <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
+ <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
  {!isMinimized && isParent && children.length > 1 && widgetMode === 'parent' && (
  <div className="relative">
  <CustomSelect
  value={childId}
  onChange={(e) => setChildId(e.target.value)}
- className="h-7 appearance-none rounded-lg border border-emerald-200/20 bg-white/10 pl-2 pr-6 text-[10px] font-bold outline-none backdrop-blur hover:bg-white/20 [&>option]:text-slate-900"
+ className="h-8 appearance-none rounded-xl border border-white/25 bg-white/15 pl-2.5 pr-6 text-[11px] font-bold text-white outline-none backdrop-blur hover:bg-white/25 [&>option]:text-slate-900"
  >
  {children.map((c) => (
  <option key={c.id} value={c.id}>
@@ -236,14 +241,14 @@ export default function FloatingChatWidget() {
  </option>
  ))}
  </CustomSelect>
- <ChevronDown className="pointer-events-none absolute right-1.5 top-2 h-3 w-3 text-white/80" />
+ <ChevronDown className="pointer-events-none absolute right-1.5 top-2.5 h-3 w-3 text-white/90" />
  </div>
  )}
 
  <button
  type="button"
  onClick={() => setIsMinimized((prev) => !prev)}
- className="rounded-lg p-1 /80 hover:bg-white/20 hover:text-white transition cursor-pointer"
+ className="flex size-8 items-center justify-center rounded-xl bg-white/20 text-white border border-white/25 hover:bg-white/30 transition active:scale-95 cursor-pointer"
  title={isMinimized ? 'Perbesar' : 'Kecilkan'}
  >
  {isMinimized ? <Maximize2 className="h-4 w-4" /> : <Minus className="h-4 w-4" />}
@@ -255,23 +260,24 @@ export default function FloatingChatWidget() {
  setIsOpen(false)
  setIsMinimized(false)
  }}
- className="rounded-lg p-1 /80 hover:bg-white/20 hover:text-white transition cursor-pointer"
+ className="flex size-8 items-center justify-center rounded-xl bg-white/20 text-white border border-white/25 hover:bg-rose-500 hover:text-white transition active:scale-95 cursor-pointer"
  title="Tutup Chat"
  >
  <X className="h-4 w-4" />
  </button>
  </div>
  </div>
+ </div>
 
- {/* Mode Switcher Tabs inside Header for dual roles / employees */}
+ {/* Mode Switcher Tabs inside Sub-header Strip */}
  {!isMinimized && (isTeacher || isSuperAdmin || isEmployee || isParent) && (
- <div className="flex border-t border-emerald-200/10 bg-black/10 px-2 py-1 text-xs font-bold">
+ <div className="flex items-center gap-1.5 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/90 dark:bg-emerald-950/40 px-3.5 py-2 text-xs font-black shrink-0">
  <button
  type="button"
  onClick={() => setWidgetMode('employee')}
- className={`flex-1 py-1 text-center rounded-md transition cursor-pointer ${widgetMode === 'employee'
- ? 'bg-white/20 shadow-xs font-black'
- : 'text-white/70 hover:text-white'
+ className={`flex-1 py-1.5 px-3 text-center rounded-lg transition-all cursor-pointer ${widgetMode === 'employee'
+ ? 'bg-emerald-600 text-white shadow-xs'
+ : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
  }`}
  >
  Chat Pegawai
@@ -279,16 +285,15 @@ export default function FloatingChatWidget() {
  <button
  type="button"
  onClick={() => setWidgetMode(isParent && !isTeacher && !isEmployee ? 'parent' : 'teacher')}
- className={`flex-1 py-1 text-center rounded-md transition cursor-pointer ${widgetMode !== 'employee'
- ? 'bg-white/20 shadow-xs font-black'
- : 'text-white/70 hover:text-white'
+ className={`flex-1 py-1.5 px-3 text-center rounded-lg transition-all cursor-pointer ${widgetMode !== 'employee'
+ ? 'bg-emerald-600 text-white shadow-xs'
+ : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
  }`}
  >
  {isParent && !isTeacher && !isEmployee ? 'Chat Guru' : 'Chat Orang Tua'}
  </button>
  </div>
  )}
- </div>
 
  {/* Body Content Chat Workspace */}
  {!isMinimized && (

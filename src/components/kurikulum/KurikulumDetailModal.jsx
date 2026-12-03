@@ -11,9 +11,9 @@ import {
  Clock,
  FileText,
  ShieldAlert,
+ ListChecks,
 } from 'lucide-react'
 import AppModal from '../app/AppModal'
-import { Button } from '@/components/ui/button'
 
 export default function KurikulumDetailModal({ isOpen, onClose, data }) {
  if (!isOpen || !data) return null
@@ -27,18 +27,17 @@ export default function KurikulumDetailModal({ isOpen, onClose, data }) {
  title={data.nama_kurikulum}
  subtitle={`Kode: ${data.kode_kurikulum}`}
  icon={<BookOpen className="h-5 w-5" />}
- maxWidth="max-w-xl"
+ maxWidth="max-w-2xl"
  footer={
  <div className="flex w-full justify-end">
- <Button
+ <button
  type="button"
- variant="ghost"
- appearance="outline"
- size="sm"
  onClick={onClose}
+ className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
  >
- Tutup
- </Button>
+ <X className="size-4" strokeWidth={2} />
+ <span>Tutup</span>
+ </button>
  </div>
  }
  >
@@ -70,12 +69,18 @@ export default function KurikulumDetailModal({ isOpen, onClose, data }) {
  </div>
  </div>
 
- <div className="flex items-center gap-2">
+ <div className="flex items-center gap-2 flex-wrap">
  <span className="px-3 py-1 rounded-lg font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60">
  {data.jenis_kurikulum}
  </span>
  <span className="px-2.5 py-1 rounded-lg font-bold bg-slate-100 text-slate-700 uppercase border border-emerald-200/80 dark:border-emerald-800/60">
  {data.jenjang}
+ </span>
+ <span className="px-2.5 py-1 rounded-lg font-bold bg-sky-50 text-sky-800 uppercase border border-sky-200">
+ {data.program_type || 'fullday'}
+ </span>
+ <span className="px-2.5 py-1 rounded-lg font-black bg-slate-100 text-slate-700 uppercase border border-slate-200">
+ {data.approval_status === 'approved' ? 'Disahkan' : data.approval_status === 'submitted' ? 'Diajukan' : (data.approval_status || 'Draft')}
  </span>
  </div>
  </div>
@@ -119,6 +124,46 @@ export default function KurikulumDetailModal({ isOpen, onClose, data }) {
  </div>
  <p className="font-bold text-slate-800 dark:text-slate-200 text-xs">{data.tanggal_selesai || 'Sampai Sekarang'}</p>
  </div>
+ </div>
+
+ {/* Rincian Mata Pelajaran */}
+ <div className="p-4 rounded-2xl bg-emerald-50/30 dark:bg-slate-900/40 border-2 border-[#b6f6d9] dark:border-emerald-700/80 space-y-3">
+ <div className="flex items-center justify-between gap-2">
+ <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200 font-black uppercase tracking-wider text-[10px]">
+ <ListChecks className="w-4 h-4 text-emerald-600" />
+ <span>Rincian Mata Pelajaran</span>
+ </div>
+ <span className="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white text-[10px] font-black">
+ {Array.isArray(data.subjects) ? data.subjects.length : (data.subjects_count ?? 0)} Mapel
+ </span>
+ </div>
+
+ {Array.isArray(data.subjects) && data.subjects.length > 0 ? (
+ <div className="max-h-48 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2 pr-1">
+ {data.subjects.map((subject) => (
+ <div
+ key={subject.id}
+ className="p-2.5 rounded-xl bg-white dark:bg-[#182232] border-2 border-[#b6f6d9] dark:border-emerald-700/70 flex flex-col gap-0.5"
+ >
+ <span className="font-extrabold text-slate-900 dark:text-white text-xs truncate">
+ {subject.nama_mapel}
+ </span>
+ <div className="flex items-center gap-1.5 text-[10px] font-bold">
+ {subject.kode_mapel && (
+ <span className="font-mono text-emerald-700 dark:text-emerald-300">{subject.kode_mapel}</span>
+ )}
+ {subject.kelompok_mapel && (
+ <span className="text-slate-500 dark:text-slate-400">• {subject.kelompok_mapel}</span>
+ )}
+ </div>
+ </div>
+ ))}
+ </div>
+ ) : (
+ <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+ Belum ada mata pelajaran yang ditautkan ke kurikulum ini.
+ </p>
+ )}
  </div>
 
  {/* Deskripsi */}
