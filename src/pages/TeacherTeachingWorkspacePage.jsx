@@ -7809,7 +7809,7 @@ export default function TeacherTeachingWorkspacePage() {
                       const isApprovingThis = approvingPermissionId !== null && String(approvingPermissionId) === String(perm?.id)
 
                       const statusColorMap = {
-                        'Belum Dicatat': 'bg-slate-100 border-emerald-300 text-slate-700 dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300',
+                        'Belum Dicatat': 'bg-slate-600 border-slate-600 text-white dark:bg-slate-700 dark:border-slate-600 dark:text-white',
                         Hadir: 'bg-emerald-50 border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300',
                         Terlambat: 'bg-amber-50 border-emerald-200/80 dark:border-emerald-800/60 text-amber-800 dark:bg-amber-950/60 dark:border-emerald-800/60 dark:text-amber-300',
                         Izin: 'bg-sky-50 border-emerald-200/80 dark:border-emerald-800/60 text-sky-800 dark:bg-sky-950/60 dark:border-emerald-800/60 dark:text-sky-300',
@@ -7985,7 +7985,7 @@ export default function TeacherTeachingWorkspacePage() {
 
                           // Color configuration per status
                           const statusColorMap = {
-                            'Belum Dicatat': 'bg-slate-100 border-emerald-300 text-slate-700 dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300',
+                            'Belum Dicatat': 'bg-slate-600 border-slate-600 text-white dark:bg-slate-700 dark:border-slate-600 dark:text-white',
                             Hadir: 'bg-emerald-50 border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300',
                             Terlambat: 'bg-amber-50 border-emerald-200/80 dark:border-emerald-800/60 text-amber-800 dark:bg-amber-950/60 dark:border-emerald-800/60 dark:text-amber-300',
                             Izin: 'bg-sky-50 border-emerald-200/80 dark:border-emerald-800/60 text-sky-800 dark:bg-sky-950/60 dark:border-emerald-800/60 dark:text-sky-300',
@@ -8074,7 +8074,7 @@ export default function TeacherTeachingWorkspacePage() {
                                     onClick={() => toggleStudentChecklist(student, status !== 'Hadir')}
                                     className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition ${status === 'Hadir'
                                       ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200 dark:bg-emerald-900/60 dark:text-emerald-300'
-                                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                      : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-2xs'
                                       }`}
                                     title={status === 'Hadir' ? 'Batalkan (Set Belum Dicatat)' : 'Tandai Hadir Cepat'}
                                   >
@@ -12635,9 +12635,9 @@ export default function TeacherTeachingWorkspacePage() {
                   disabled={isSavingAttendance || isModalInactive}
                   onClick={handleSaveAttendance}
                   title={isModalInactive ? `Presensi tidak aktif (${modalSchStatus.label})` : 'Simpan Presensi Pembelajaran'}
-                  className={`group inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-black text-white shadow-md transition-all active:scale-95 ${isModalInactive
+                  className={`group inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-black shadow-md transition-all active:scale-95 ${isModalInactive
                     ? 'bg-slate-300 dark:bg-slate-800 text-slate-500 cursor-not-allowed shadow-none'
-                    : 'bg-white dark:bg-card-dark shadow-sm hover:from-emerald-600 hover:to-teal-800 cursor-pointer disabled:opacity-50'
+                    : 'bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-emerald-600 shadow-emerald-600/20 cursor-pointer disabled:opacity-50'
                     }`}
                 >
                   <span className="flex size-5 items-center justify-center rounded-lg bg-white/20">
