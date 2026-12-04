@@ -1189,7 +1189,7 @@ export default function TeacherTeachingWorkspacePage() {
 
   // Import Modal & Parser State
   const [showImportModal, setShowImportModal] = useState(false)
-  const [importTarget, setImportTarget] = useState('presensi') // 'presensi' or 'penilaian'
+  const [importTarget, setImportTarget] = useState('presensi') // 'presensi' | 'penilaian' | 'penugasan'
   const [importFile, setImportFile] = useState(null)
   const [isImporting, setIsImporting] = useState(false)
   const [importError, setImportError] = useState('')
@@ -4564,6 +4564,41 @@ export default function TeacherTeachingWorkspacePage() {
       return
     }
 
+    if (activeTab === 'penugasan') {
+      if (filteredAssignments.length === 0) {
+        addToast('warning', 'Tidak Ada Data', 'Tidak ada data penugasan untuk diekspor.')
+        return
+      }
+      const assignmentCols = [
+        { label: 'No', accessor: (_, idx) => idx + 1 },
+        { label: 'Judul Tugas', accessor: (t) => t.judul || t.title || '-' },
+        { label: 'Mata Pelajaran', accessor: (t) => t.subject?.nama_mapel || t.subject?.name || '-' },
+        { label: 'Jenis', accessor: (t) => (t.jenis_tugas === 'quiz' ? 'Kuis CBT' : 'Tugas') },
+        { label: 'Batas Waktu', accessor: (t) => t.deadline || t.due_date || '-' },
+        { label: 'Bobot', accessor: (t) => `${t.bobot || 100} Poin` },
+        { label: 'Pengumpulan', accessor: (t) => `${t.submissions_count || t.total_pengumpulan || 0} Siswa` },
+      ]
+
+      if (exportFormat === 'pdf') {
+        downloadPdfTable({
+          title: `Rekapitulasi Penugasan & Evaluasi - ${selectedClassName}`,
+          subtitle: `Total: ${filteredAssignments.length} Tugas | Guru Pengampu: ${teacherName}`,
+          data: filteredAssignments,
+          columns: assignmentCols.map((c) => ({ header: c.label, accessor: c.accessor })),
+          filename: `rekap_penugasan_${selectedClassName.replace(/\s+/g, '_')}_${new Date().toISOString().slice(0, 10)}.pdf`,
+        })
+      } else {
+        exportToSpreadsheet(
+          assignmentCols,
+          filteredAssignments,
+          `rekap_penugasan_${selectedClassName.replace(/\s+/g, '_')}`,
+          exportFormat
+        )
+      }
+      addToast('success', 'Export Selesai', `Daftar penugasan rombel ${selectedClassName} (${exportFormat.toUpperCase()}) berhasil diunduh.`)
+      return
+    }
+
     if (activeTab === 'penilaian') {
       if (students.length === 0) {
         addToast('warning', 'Tidak Ada Data', 'Tidak ada data siswa rombel untuk diekspor.')
@@ -4633,7 +4668,26 @@ export default function TeacherTeachingWorkspacePage() {
   }
 
   const handleDownloadImportTemplate = (targetType) => {
-    if (targetType === 'penilaian') {
+    if (targetType === 'penugasan') {
+      const templateCols = [
+        { label: 'Judul Tugas', key: 'judul' },
+        { label: 'Instruksi', key: 'instruksi' },
+        { label: 'Jenis Tugas (tugas/quiz)', key: 'jenis_tugas' },
+        { label: 'Deadline (YYYY-MM-DD)', key: 'deadline' },
+        { label: 'Bobot Poin (0-100)', key: 'bobot' },
+      ]
+      const defaultDeadline = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10)
+      const sampleRows = [
+        {
+          judul: 'Latihan Pemahaman Materi Bab 1',
+          instruksi: 'Kerjakan soal latihan pada buku paket halaman 12–14 dan unggah hasilnya.',
+          jenis_tugas: 'tugas',
+          deadline: defaultDeadline,
+          bobot: 100,
+        },
+      ]
+      exportToSpreadsheet(templateCols, sampleRows, `template_import_tugas_${selectedClassName.replace(/\s+/g, '_')}`, 'xlsx')
+    } else if (targetType === 'penilaian') {
       const templateCols = [
         { label: 'NIS', key: 'nis' },
         { label: 'NISN', key: 'nisn' },
@@ -4749,6 +4803,40 @@ export default function TeacherTeachingWorkspacePage() {
         })
         setGradesData(nextGrades)
         addToast('success', 'Import Nilai Berhasil', `Berhasil memproses nilai untuk ${parsedCount} siswa rombel ${selectedClassName}.`)
+      } else if (importTarget === 'penugasan') {
+        const classId = getCurrentClassId()
+        const subjectId = getCurrentSubjectId()
+        if (!classId || !subjectId) {
+          throw new Error('Pilih rombel dan mata pelajaran terlebih dahulu sebelum mengimpor tugas.')
+        }
+        const defaultDeadline = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10)
+        for (const line of lines.slice(1)) {
+          const cols = line.split(',').map((c) => c.replace(/^"|"$/g, '').trim())
+          const judul = cols[0]
+          if (!judul) continue
+          const instruksi = cols[1] || 'Kerjakan tugas sesuai arahan guru.'
+          const jenisTugas = (cols[2] || 'tugas').toLowerCase() === 'quiz' ? 'quiz' : 'tugas'
+          const deadline = cols[3] || defaultDeadline
+          const bobot = cols[4] && !isNaN(Number(cols[4])) ? Number(cols[4]) : 100
+
+          const fd = new FormData()
+          fd.append('class_id', classId)
+          fd.append('subject_id', subjectId)
+          fd.append('judul', judul)
+          fd.append('instruksi', instruksi)
+          fd.append('deskripsi', instruksi)
+          fd.append('tipe_tugas', 'both')
+          fd.append('jenis_tugas', jenisTugas)
+          fd.append('jenis_soal', jenisTugas === 'quiz' ? 'objektif' : 'essay')
+          fd.append('deadline', deadline)
+          fd.append('bobot', String(bobot))
+          await api.post('/teacher/assignments', fd, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+          })
+          parsedCount++
+        }
+        await fetchAssignments()
+        addToast('success', 'Import Tugas Berhasil', `Berhasil mengimpor ${parsedCount} penugasan baru ke rombel ${selectedClassName}.`)
       } else {
         // Import Presensi
         const nextAtt = { ...attendanceData }
@@ -7240,7 +7328,7 @@ export default function TeacherTeachingWorkspacePage() {
                   <button
                     type="button"
                     onClick={markAllStudentsPresent}
-                    className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-emerald-50/80 px-3 py-1.5 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-emerald-600 bg-emerald-600 px-3.5 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-700 active:scale-95"
                   >
                     <CheckSquare className="h-3.5 w-3.5" /> Tandai Semua Hadir
                   </button>
@@ -7248,19 +7336,19 @@ export default function TeacherTeachingWorkspacePage() {
                     type="button"
                     onClick={handlePrintAttendanceRoster}
                     disabled={!students || students.length === 0}
-                    className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-xs transition hover:bg-slate-50 disabled:opacity-50 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-200 px-3.5 text-xs font-bold text-slate-700 shadow-xs transition hover:bg-slate-300 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                     title="Cetak Presensi Pembelajaran"
                   >
-                    <Printer className="h-3.5 w-3.5 text-slate-500" /> Cetak
+                    <Printer className="h-3.5 w-3.5" /> Cetak
                   </button>
                   <button
                     type="button"
                     onClick={handleDownloadAttendancePdf}
                     disabled={!students || students.length === 0}
-                    className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-xs transition hover:bg-slate-50 disabled:opacity-50 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-sky-600 bg-sky-600 px-3.5 text-xs font-bold text-white shadow-xs transition hover:bg-sky-700 disabled:opacity-50 active:scale-95"
                     title="Unduh PDF Presensi"
                   >
-                    <Download className="h-3.5 w-3.5 text-slate-500" /> Unduh PDF
+                    <Download className="h-3.5 w-3.5" /> Unduh PDF
                   </button>
                 </div>
               </div>
@@ -8505,8 +8593,29 @@ export default function TeacherTeachingWorkspacePage() {
                   </button>
                   <button
                     type="button"
+                    onClick={() => {
+                      setImportTarget('penugasan')
+                      setImportFile(null)
+                      setImportError('')
+                      setShowImportModal(true)
+                    }}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-amber-500 bg-amber-500 px-3 text-xs font-bold text-white shadow-xs transition hover:bg-amber-600 cursor-pointer active:scale-95"
+                    title="Import daftar penugasan dari file CSV/Excel"
+                  >
+                    <Upload className="h-3.5 w-3.5" /> Import Tugas
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowExportModal(true)}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-sky-600 bg-sky-600 px-3 text-xs font-bold text-white shadow-xs transition hover:bg-sky-700 cursor-pointer active:scale-95"
+                    title="Export daftar penugasan ke Excel, CSV, atau PDF"
+                  >
+                    <Download className="h-3.5 w-3.5" /> Export Tugas
+                  </button>
+                  <button
+                    type="button"
                     onClick={handleOpenCreateQuiz}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-[#1B2433] px-3.5 py-1.5 text-xs font-bold shadow-sm transition hover:from-violet-700 hover:to-indigo-700 cursor-pointer active:scale-95 border border-emerald-200/80 dark:border-emerald-800/60"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-violet-600 bg-violet-600 px-3.5 text-xs font-bold text-white shadow-xs transition hover:bg-violet-700 cursor-pointer active:scale-95"
                     title="Buat kuis interaktif baru dengan format soal ujian CBT"
                   >
                     <Zap className="h-3.5 w-3.5" /> Buat Kuis CBT
@@ -12672,7 +12781,7 @@ export default function TeacherTeachingWorkspacePage() {
                   <button
                     type="button"
                     onClick={markAllStudentsPresent}
-                    className="px-3 py-1 bg-emerald-600 text-white font-bold text-xs rounded-lg shadow-sm transition border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+                    className="inline-flex h-9 items-center rounded-xl border border-emerald-600 bg-emerald-600 px-3.5 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-700 active:scale-95"
                   >
                     Tandai Semua Hadir
                   </button>
@@ -12766,7 +12875,7 @@ export default function TeacherTeachingWorkspacePage() {
                               <td className="p-3 text-center">
                                 <div className="flex items-center justify-center gap-1">
                                   {[
-                                    { id: 'Belum Dicatat', tone: 'bg-slate-500' },
+                                    { id: 'Belum Dicatat', tone: 'bg-slate-600 text-white' },
                                     { id: 'Hadir', tone: 'bg-emerald-600 text-white' },
                                     { id: 'Terlambat', tone: 'bg-amber-500 text-white' },
                                     { id: 'Izin', tone: 'bg-blue-600 text-white' },
@@ -15014,7 +15123,7 @@ export default function TeacherTeachingWorkspacePage() {
         }}
         zIndex={50}
         maxWidth="max-w-xl"
-        title={`Import Data ${importTarget === 'penilaian' ? 'Buku Nilai' : 'Presensi Siswa'}`}
+        title={`Import Data ${importTarget === 'penilaian' ? 'Buku Nilai' : importTarget === 'penugasan' ? 'Daftar Penugasan' : 'Presensi Siswa'}`}
         description={`Rombel: ${selectedClassName}`}
         icon={Upload}
         bodyClassName="p-6 space-y-4"
