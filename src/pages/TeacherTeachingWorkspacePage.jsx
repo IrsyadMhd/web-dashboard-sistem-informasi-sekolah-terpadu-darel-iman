@@ -1,4 +1,5 @@
 import CustomSelect from "../components/ui/CustomSelect"
+import * as XLSX from 'xlsx'
 import React, { useEffect, useState, useRef, useMemo, useCallback } from 'react'
 import {
   motion,
@@ -4492,6 +4493,23 @@ export default function TeacherTeachingWorkspacePage() {
   }
 
   const exportToSpreadsheet = (columns, rows, filename, format) => {
+    const datedFilename = `${filename}_${new Date().toISOString().slice(0, 10)}`
+    if (format === 'xlsx' || format === 'xls') {
+      const sheetRows = rows.map((row, idx) => {
+        const obj = {}
+        columns.forEach((col) => {
+          const header = col.label || col.header
+          obj[header] = typeof col.accessor === 'function' ? col.accessor(row, idx) : (row[col.key] ?? '')
+        })
+        return obj
+      })
+      const ws = XLSX.utils.json_to_sheet(sheetRows)
+      const wb = XLSX.utils.book_new()
+      XLSX.utils.book_append_sheet(wb, ws, 'Data')
+      XLSX.writeFile(wb, `${datedFilename}.${format}`, { bookType: format === 'xls' ? 'biff8' : 'xlsx' })
+      return
+    }
+
     const escape = (val) => `"${String(val ?? '').replaceAll('"', '""')}"`
     const headerLine = columns.map((col) => escape(col.label || col.header)).join(',')
     const dataLines = rows.map((row, idx) =>
@@ -4499,21 +4517,11 @@ export default function TeacherTeachingWorkspacePage() {
     )
     const fileContent = `\uFEFF${[headerLine, ...dataLines].join('\r\n')}`
 
-    let mimeType = 'text/csv;charset=utf-8;'
-    let ext = '.csv'
-    if (format === 'xlsx') {
-      mimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-      ext = '.xlsx'
-    } else if (format === 'xls') {
-      mimeType = 'application/vnd.ms-excel'
-      ext = '.xls'
-    }
-
-    const blob = new Blob([fileContent], { type: mimeType })
+    const blob = new Blob([fileContent], { type: 'text/csv;charset=utf-8;' })
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = `${filename}_${new Date().toISOString().slice(0, 10)}${ext}`
+    link.download = `${datedFilename}.csv`
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
@@ -4565,7 +4573,8 @@ export default function TeacherTeachingWorkspacePage() {
     }
 
     if (activeTab === 'penugasan') {
-      if (filteredAssignments.length === 0) {
+      const targetAssignments = filteredAssignments.length > 0 ? filteredAssignments : assignments
+      if (targetAssignments.length === 0) {
         addToast('warning', 'Tidak Ada Data', 'Tidak ada data penugasan untuk diekspor.')
         return
       }
@@ -4582,15 +4591,15 @@ export default function TeacherTeachingWorkspacePage() {
       if (exportFormat === 'pdf') {
         downloadPdfTable({
           title: `Rekapitulasi Penugasan & Evaluasi - ${selectedClassName}`,
-          subtitle: `Total: ${filteredAssignments.length} Tugas | Guru Pengampu: ${teacherName}`,
-          data: filteredAssignments,
+          subtitle: `Total: ${targetAssignments.length} Tugas | Guru Pengampu: ${teacherName}`,
+          data: targetAssignments,
           columns: assignmentCols.map((c) => ({ header: c.label, accessor: c.accessor })),
           filename: `rekap_penugasan_${selectedClassName.replace(/\s+/g, '_')}_${new Date().toISOString().slice(0, 10)}.pdf`,
         })
       } else {
         exportToSpreadsheet(
           assignmentCols,
-          filteredAssignments,
+          targetAssignments,
           `rekap_penugasan_${selectedClassName.replace(/\s+/g, '_')}`,
           exportFormat
         )
@@ -4736,10 +4745,15 @@ export default function TeacherTeachingWorkspacePage() {
     try {
       setIsImporting(true)
       setImportError('')
-      const text = await importFile.text()
-      const lines = text.split(/\r\n|\n|\r/).map((l) => l.trim()).filter(Boolean)
+      const buffer = await importFile.arrayBuffer()
+      const workbook = XLSX.read(buffer, { type: 'array' })
+      const firstSheet = workbook.Sheets[workbook.SheetNames[0]]
+      const rawRows = firstSheet ? XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' }) : []
+      const dataRows = rawRows
+        .map((row) => (Array.isArray(row) ? row.map((c) => String(c ?? '').trim()) : []))
+        .filter((row) => row.some((cell) => cell !== ''))
 
-      if (lines.length <= 1) {
+      if (dataRows.length <= 1) {
         throw new Error('Berkas tidak memiliki data baris untuk diimpor.')
       }
 
@@ -4747,8 +4761,7 @@ export default function TeacherTeachingWorkspacePage() {
       if (importTarget === 'penilaian') {
         const nextGrades = { ...gradesData }
         // Format baris: NIS, NISN, Nama, Nilai Tugas, [Nilai Kuis], Nilai UTS, Nilai UAS
-        lines.slice(1).forEach((line) => {
-          const cols = line.split(',').map((c) => c.replace(/^"|"$/g, '').trim())
+        dataRows.slice(1).forEach((cols) => {
           if (cols.length >= 4) {
             const rawNis = cols[0]
             const rawNisn = cols[1]
@@ -4810,8 +4823,7 @@ export default function TeacherTeachingWorkspacePage() {
           throw new Error('Pilih rombel dan mata pelajaran terlebih dahulu sebelum mengimpor tugas.')
         }
         const defaultDeadline = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10)
-        for (const line of lines.slice(1)) {
-          const cols = line.split(',').map((c) => c.replace(/^"|"$/g, '').trim())
+        for (const cols of dataRows.slice(1)) {
           const judul = cols[0]
           if (!judul) continue
           const instruksi = cols[1] || 'Kerjakan tugas sesuai arahan guru.'
@@ -4841,8 +4853,7 @@ export default function TeacherTeachingWorkspacePage() {
         // Import Presensi
         const nextAtt = { ...attendanceData }
         const validStatuses = ['hadir', 'izin', 'sakit', 'alpha', 'terlambat']
-        lines.slice(1).forEach((line) => {
-          const cols = line.split(',').map((c) => c.replace(/^"|"$/g, '').trim())
+        dataRows.slice(1).forEach((cols) => {
           if (cols.length >= 3) {
             const rawNis = cols[0]
             const rawNisn = cols[1]
