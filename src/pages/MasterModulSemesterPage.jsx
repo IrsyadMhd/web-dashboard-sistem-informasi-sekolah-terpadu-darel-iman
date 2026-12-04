@@ -1264,7 +1264,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
  const currIdx = tabs.indexOf(activeTab)
  if (currIdx < tabs.length - 1) setActiveTab(tabs[currIdx + 1])
  }}
- className="group inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#1B2433] px-4.5 py-2.5 text-xs font-black shadow-md shadow-sm hover:from-emerald-600 hover:to-teal-800 active:scale-95 transition-all cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60"
+ className="group inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4.5 py-2.5 text-xs font-black shadow-sm active:scale-95 transition-all cursor-pointer"
  >
  <span>Lanjut</span>
  &rarr;
@@ -1274,7 +1274,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
  type="submit"
  form="master-modul-semester-form"
  disabled={simpanMutation.isPending || totalBobotPenilaian !== 100}
- className="group inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#1B2433] px-5 py-2.5 text-xs font-black shadow-md shadow-sm hover:from-emerald-600 hover:to-teal-800 active:scale-95 disabled:opacity-50 transition-all cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60"
+ className="group inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 text-xs font-black shadow-sm active:scale-95 disabled:opacity-50 transition-all cursor-pointer"
  >
  <span className="flex size-5 items-center justify-center rounded-lg bg-white/20">
  {simpanMutation.isPending ? (

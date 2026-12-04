@@ -1643,7 +1643,7 @@ export default function ExamSchedulePage() {
  <button
  type="button"
  onClick={openAddCategoryModal}
- className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-emerald-50 dark:text-slate-900 dark: px-4 py-2.5 text-xs font-black shadow-sm hover:from-emerald-700 hover:to-teal-800 cursor-pointer transition-all active:scale-95 text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 text-xs font-black shadow-sm cursor-pointer transition-all active:scale-95 text-white h-9"
  >
  <Plus className="h-4 w-4" />
  <span>Tambah Kategori Ujian</span>
@@ -1740,7 +1740,7 @@ export default function ExamSchedulePage() {
  type="submit"
  form="exam-schedule-form"
  disabled={saveScheduleMutation.isPending}
- className="h-9 rounded-lg bg-emerald-600 dark:bg-slate-100 dark:text-slate-900 dark: px-5 text-xs font-bold shadow-sm hover:from-emerald-700 transition-all cursor-pointer disabled:opacity-50 text-white border border-emerald-200/80 dark:border-emerald-800/60 text-sm font-medium"
+ className="h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 text-xs font-bold shadow-sm transition-all cursor-pointer disabled:opacity-50 text-white"
  >
  {saveScheduleMutation.isPending ? 'Menyimpan...' : 'Simpan Jadwal Ujian'}
  </button>
@@ -1939,7 +1939,7 @@ export default function ExamSchedulePage() {
  type="submit"
  form="exam-category-form"
  disabled={saveCategoryMutation.isPending}
- className="h-9 rounded-lg bg-emerald-600 dark:bg-slate-100 dark:text-slate-900 dark: px-5 text-xs font-bold shadow-sm hover:from-emerald-700 transition-all cursor-pointer disabled:opacity-50 text-white border border-emerald-200/80 dark:border-emerald-800/60 text-sm font-medium"
+ className="h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 text-xs font-bold shadow-sm transition-all cursor-pointer disabled:opacity-50 text-white"
  >
  {saveCategoryMutation.isPending ? 'Menyimpan...' : 'Simpan Kategori'}
  </button>

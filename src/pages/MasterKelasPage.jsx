@@ -2786,7 +2786,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  setIsDetailModalOpen(false)
  openSiswaModal(detailKelas)
  }}
- className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-card-dark hover:from-sky-700 hover:to-blue-700 shadow-sm transition-all hover:scale-[1.02] active:scale-95 border border-emerald-200/80 dark:border-emerald-800/60"
+ className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition-all hover:scale-[1.02] active:scale-95"
  >
  <Users className="h-4 w-4" />
  <span>Kelola & Lihat Siswa</span>
@@ -2899,7 +2899,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <button
  type="button"
  onClick={openBatchMoveDialog}
- className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold bg-white dark:bg-card-dark hover:from-purple-700 hover:to-indigo-700 rounded-xl shadow-sm transition-all hover:scale-[1.02] active:scale-95"
+ className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-sm transition-all hover:scale-[1.02] active:scale-95"
  >
  <ArrowRightLeft className="h-3.5 w-3.5" />
  <span>Pindahkan ({selectedStudentIds.length}) Siswa</span>

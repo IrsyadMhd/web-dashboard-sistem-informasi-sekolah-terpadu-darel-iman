@@ -3188,7 +3188,7 @@ export default function KepalaSekolahDashboardPage() {
  <button
  type="submit"
  disabled={!chatInputText.trim() || chatSending}
- className="flex h-9 px-4 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-slate-100 dark:text-slate-900 dark: hover:from-emerald-700 hover:to-teal-700 disabled:opacity-50 text-xs font-black shadow-sm shadow-sm transition-all cursor-pointer active:scale-95 shrink-0 text-white border border-emerald-600 text-sm font-medium"
+ className="flex h-9 px-4 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-xs font-black shadow-sm transition-all cursor-pointer active:scale-95 shrink-0 text-white border border-emerald-600"
  >
  {chatSending ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
  <span>Kirim</span>

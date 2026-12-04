@@ -761,7 +761,7 @@ export default function ParentBillsWorkspace({
                 <button
                   type="button"
                   onClick={openPaymentModal}
-                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 dark:bg-slate-100 dark:text-slate-900 dark: px-4 py-2 text-xs font-black shadow-lg shadow-sm hover:from-emerald-600 hover:to-teal-600 transition active:scale-95 cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2 text-xs font-black shadow-sm transition active:scale-95 cursor-pointer text-white h-9"
                 >
                   <CreditCard className="h-4 w-4" />
                   <span>Bayar via Virtual Account</span>

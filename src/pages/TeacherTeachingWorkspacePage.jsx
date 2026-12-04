@@ -1,4 +1,5 @@
 import CustomSelect from "../components/ui/CustomSelect"
+import * as XLSX from 'xlsx'
 import React, { useEffect, useState, useRef, useMemo, useCallback } from 'react'
 import {
   motion,
@@ -1189,12 +1190,13 @@ export default function TeacherTeachingWorkspacePage() {
 
   // Import Modal & Parser State
   const [showImportModal, setShowImportModal] = useState(false)
-  const [importTarget, setImportTarget] = useState('presensi') // 'presensi' or 'penilaian'
+  const [importTarget, setImportTarget] = useState('presensi') // 'presensi' | 'penilaian' | 'penugasan'
   const [importFile, setImportFile] = useState(null)
   const [isImporting, setIsImporting] = useState(false)
   const [importError, setImportError] = useState('')
   const [importSuccessCount, setImportSuccessCount] = useState(0)
   const importFileInputRef = useRef(null)
+  const soalImportInputRef = useRef(null)
 
   const [showDetailModal, setShowDetailModal] = useState(false)
   // Submissions Modal State (Periksa Jawaban & Nilai Tugas)
@@ -4301,6 +4303,139 @@ export default function TeacherTeachingWorkspacePage() {
     setCbtFinishedScore(null)
   }
 
+  const handleDownloadSoalTemplate = () => {
+    const cols = [
+      { label: 'Tipe (pg/esai/benar_salah/menjodohkan)', key: 'tipe' },
+      { label: 'Pertanyaan', key: 'pertanyaan' },
+      { label: 'Opsi A', key: 'opsi_a' },
+      { label: 'Opsi B', key: 'opsi_b' },
+      { label: 'Opsi C', key: 'opsi_c' },
+      { label: 'Opsi D', key: 'opsi_d' },
+      { label: 'Opsi E', key: 'opsi_e' },
+      { label: 'Kunci Jawaban', key: 'kunci_jawaban' },
+      { label: 'Poin', key: 'poin' },
+      { label: 'Tingkat Kesulitan (mudah/sedang/sulit)', key: 'tingkat_kesulitan' },
+      { label: 'Indikator', key: 'indikator' },
+      { label: 'Pembahasan', key: 'pembahasan' },
+    ]
+    const sampleRows = [
+      {
+        tipe: 'pg',
+        pertanyaan: 'Apa hukum bacaan nun sukun bertemu huruf ba?',
+        opsi_a: 'Izhar',
+        opsi_b: 'Idgham',
+        opsi_c: 'Iqlab',
+        opsi_d: 'Ikhfa',
+        opsi_e: '',
+        kunci_jawaban: 'C',
+        poin: 10,
+        tingkat_kesulitan: 'mudah',
+        indikator: 'Mengidentifikasi hukum tajwid',
+        pembahasan: 'Nun sukun bertemu ba dibaca Iqlab.',
+      },
+      {
+        tipe: 'esai',
+        pertanyaan: 'Jelaskan pengertian ikhlas dalam beramal!',
+        opsi_a: '',
+        opsi_b: '',
+        opsi_c: '',
+        opsi_d: '',
+        opsi_e: '',
+        kunci_jawaban: 'Melakukan amal ibadah semata-mata mengharap ridha Allah SWT.',
+        poin: 20,
+        tingkat_kesulitan: 'sedang',
+        indikator: 'Memahami makna ikhlas',
+        pembahasan: '',
+      },
+    ]
+    exportToSpreadsheet(cols, sampleRows, 'template_butir_soal', 'xlsx')
+    addToast('success', 'Template Soal Diunduh', 'Isi butir soal pada template Excel lalu klik Import Soal.')
+  }
+
+  const handleExportSoalList = () => {
+    if (soalList.length === 0) {
+      addToast('warning', 'Soal Kosong', 'Belum ada butir soal untuk diekspor.')
+      return
+    }
+    const cols = [
+      { label: 'No', accessor: (_, idx) => idx + 1 },
+      { label: 'Tipe', accessor: (s) => s.tipe || 'pg' },
+      { label: 'Pertanyaan', accessor: (s) => s.pertanyaan || '' },
+      { label: 'Opsi A', accessor: (s) => s.opsi_a || '' },
+      { label: 'Opsi B', accessor: (s) => s.opsi_b || '' },
+      { label: 'Opsi C', accessor: (s) => s.opsi_c || '' },
+      { label: 'Opsi D', accessor: (s) => s.opsi_d || '' },
+      { label: 'Opsi E', accessor: (s) => s.opsi_e || '' },
+      { label: 'Kunci Jawaban', accessor: (s) => s.kunci_jawaban || '' },
+      { label: 'Poin', accessor: (s) => s.poin ?? 10 },
+      { label: 'Tingkat Kesulitan', accessor: (s) => s.tingkat_kesulitan || 'sedang' },
+      { label: 'Indikator', accessor: (s) => s.indikator || '' },
+      { label: 'Pembahasan', accessor: (s) => s.pembahasan || '' },
+    ]
+    const safeTitle = (tugasForm.judul || 'butir_soal').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 40)
+    exportToSpreadsheet(cols, soalList, `soal_${safeTitle}`, 'xlsx')
+    addToast('success', 'Export Soal Berhasil', `${soalList.length} butir soal berhasil diekspor ke Excel.`)
+  }
+
+  const handleImportSoalFile = async (e) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    try {
+      const buffer = await file.arrayBuffer()
+      const workbook = XLSX.read(buffer, { type: 'array' })
+      const firstSheet = workbook.Sheets[workbook.SheetNames[0]]
+      const rawRows = firstSheet ? XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' }) : []
+      const dataRows = rawRows
+        .map((row) => (Array.isArray(row) ? row.map((c) => String(c ?? '').trim()) : []))
+        .filter((row) => row.some((cell) => cell !== ''))
+
+      if (dataRows.length <= 1) {
+        addToast('warning', 'Berkas Kosong', 'Tidak ada baris soal pada berkas yang dipilih.')
+        return
+      }
+
+      const header = dataRows[0].map((h) => h.toLowerCase())
+      const hasNoCol = header[0] === 'no' || header[0] === 'nomor'
+      const offset = hasNoCol ? 1 : 0
+
+      const imported = []
+      dataRows.slice(1).forEach((cols, idx) => {
+        const rawTipe = (cols[offset] || 'pg').toLowerCase()
+        const tipe = ['pg', 'esai', 'benar_salah', 'menjodohkan'].includes(rawTipe) ? rawTipe : 'pg'
+        const pertanyaan = cols[offset + 1] || ''
+        if (!pertanyaan) return
+        imported.push({
+          id: Date.now() + idx,
+          tipe,
+          pertanyaan,
+          opsi_a: cols[offset + 2] || '',
+          opsi_b: cols[offset + 3] || '',
+          opsi_c: cols[offset + 4] || '',
+          opsi_d: cols[offset + 5] || '',
+          opsi_e: cols[offset + 6] || '',
+          kunci_jawaban: cols[offset + 7] || (tipe === 'pg' ? 'A' : ''),
+          poin: cols[offset + 8] && !isNaN(Number(cols[offset + 8])) ? Number(cols[offset + 8]) : 10,
+          tingkat_kesulitan: ['mudah', 'sedang', 'sulit'].includes((cols[offset + 9] || '').toLowerCase())
+            ? cols[offset + 9].toLowerCase()
+            : 'sedang',
+          indikator: cols[offset + 10] || '',
+          pembahasan: cols[offset + 11] || '',
+          matchingPairs: [{ kiri: '', kanan: '' }],
+        })
+      })
+
+      if (imported.length === 0) {
+        addToast('warning', 'Tidak Ada Soal Valid', 'Pastikan kolom Pertanyaan terisi sesuai template.')
+        return
+      }
+      setSoalList((prev) => [...prev, ...imported])
+      addToast('success', 'Import Soal Berhasil', `${imported.length} butir soal ditambahkan ke daftar soal.`)
+    } catch (err) {
+      addToast('error', 'Gagal Import Soal', err?.message || 'Format berkas tidak dapat dibaca.')
+    }
+  }
+
   const handleSaveTugas = async (e) => {
     e.preventDefault()
     const classId = tugasForm.class_id || getCurrentClassId()
@@ -4492,6 +4627,23 @@ export default function TeacherTeachingWorkspacePage() {
   }
 
   const exportToSpreadsheet = (columns, rows, filename, format) => {
+    const datedFilename = `${filename}_${new Date().toISOString().slice(0, 10)}`
+    if (format === 'xlsx' || format === 'xls') {
+      const sheetRows = rows.map((row, idx) => {
+        const obj = {}
+        columns.forEach((col) => {
+          const header = col.label || col.header
+          obj[header] = typeof col.accessor === 'function' ? col.accessor(row, idx) : (row[col.key] ?? '')
+        })
+        return obj
+      })
+      const ws = XLSX.utils.json_to_sheet(sheetRows)
+      const wb = XLSX.utils.book_new()
+      XLSX.utils.book_append_sheet(wb, ws, 'Data')
+      XLSX.writeFile(wb, `${datedFilename}.${format}`, { bookType: format === 'xls' ? 'biff8' : 'xlsx' })
+      return
+    }
+
     const escape = (val) => `"${String(val ?? '').replaceAll('"', '""')}"`
     const headerLine = columns.map((col) => escape(col.label || col.header)).join(',')
     const dataLines = rows.map((row, idx) =>
@@ -4499,21 +4651,11 @@ export default function TeacherTeachingWorkspacePage() {
     )
     const fileContent = `\uFEFF${[headerLine, ...dataLines].join('\r\n')}`
 
-    let mimeType = 'text/csv;charset=utf-8;'
-    let ext = '.csv'
-    if (format === 'xlsx') {
-      mimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-      ext = '.xlsx'
-    } else if (format === 'xls') {
-      mimeType = 'application/vnd.ms-excel'
-      ext = '.xls'
-    }
-
-    const blob = new Blob([fileContent], { type: mimeType })
+    const blob = new Blob([fileContent], { type: 'text/csv;charset=utf-8;' })
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = `${filename}_${new Date().toISOString().slice(0, 10)}${ext}`
+    link.download = `${datedFilename}.csv`
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
@@ -4561,6 +4703,42 @@ export default function TeacherTeachingWorkspacePage() {
         )
       }
       addToast('success', 'Export Selesai', `File log absensi guru (${exportFormat.toUpperCase()}) berhasil diunduh.`)
+      return
+    }
+
+    if (activeTab === 'penugasan') {
+      const targetAssignments = filteredAssignments.length > 0 ? filteredAssignments : assignments
+      if (targetAssignments.length === 0) {
+        addToast('warning', 'Tidak Ada Data', 'Tidak ada data penugasan untuk diekspor.')
+        return
+      }
+      const assignmentCols = [
+        { label: 'No', accessor: (_, idx) => idx + 1 },
+        { label: 'Judul Tugas', accessor: (t) => t.judul || t.title || '-' },
+        { label: 'Mata Pelajaran', accessor: (t) => t.subject?.nama_mapel || t.subject?.name || '-' },
+        { label: 'Jenis', accessor: (t) => (t.jenis_tugas === 'quiz' ? 'Kuis CBT' : 'Tugas') },
+        { label: 'Batas Waktu', accessor: (t) => t.deadline || t.due_date || '-' },
+        { label: 'Bobot', accessor: (t) => `${t.bobot || 100} Poin` },
+        { label: 'Pengumpulan', accessor: (t) => `${t.submissions_count || t.total_pengumpulan || 0} Siswa` },
+      ]
+
+      if (exportFormat === 'pdf') {
+        downloadPdfTable({
+          title: `Rekapitulasi Penugasan & Evaluasi - ${selectedClassName}`,
+          subtitle: `Total: ${targetAssignments.length} Tugas | Guru Pengampu: ${teacherName}`,
+          data: targetAssignments,
+          columns: assignmentCols.map((c) => ({ header: c.label, accessor: c.accessor })),
+          filename: `rekap_penugasan_${selectedClassName.replace(/\s+/g, '_')}_${new Date().toISOString().slice(0, 10)}.pdf`,
+        })
+      } else {
+        exportToSpreadsheet(
+          assignmentCols,
+          targetAssignments,
+          `rekap_penugasan_${selectedClassName.replace(/\s+/g, '_')}`,
+          exportFormat
+        )
+      }
+      addToast('success', 'Export Selesai', `Daftar penugasan rombel ${selectedClassName} (${exportFormat.toUpperCase()}) berhasil diunduh.`)
       return
     }
 
@@ -4633,7 +4811,26 @@ export default function TeacherTeachingWorkspacePage() {
   }
 
   const handleDownloadImportTemplate = (targetType) => {
-    if (targetType === 'penilaian') {
+    if (targetType === 'penugasan') {
+      const templateCols = [
+        { label: 'Judul Tugas', key: 'judul' },
+        { label: 'Instruksi', key: 'instruksi' },
+        { label: 'Jenis Tugas (tugas/quiz)', key: 'jenis_tugas' },
+        { label: 'Deadline (YYYY-MM-DD)', key: 'deadline' },
+        { label: 'Bobot Poin (0-100)', key: 'bobot' },
+      ]
+      const defaultDeadline = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10)
+      const sampleRows = [
+        {
+          judul: 'Latihan Pemahaman Materi Bab 1',
+          instruksi: 'Kerjakan soal latihan pada buku paket halaman 12–14 dan unggah hasilnya.',
+          jenis_tugas: 'tugas',
+          deadline: defaultDeadline,
+          bobot: 100,
+        },
+      ]
+      exportToSpreadsheet(templateCols, sampleRows, `template_import_tugas_${selectedClassName.replace(/\s+/g, '_')}`, 'xlsx')
+    } else if (targetType === 'penilaian') {
       const templateCols = [
         { label: 'NIS', key: 'nis' },
         { label: 'NISN', key: 'nisn' },
@@ -4682,10 +4879,15 @@ export default function TeacherTeachingWorkspacePage() {
     try {
       setIsImporting(true)
       setImportError('')
-      const text = await importFile.text()
-      const lines = text.split(/\r\n|\n|\r/).map((l) => l.trim()).filter(Boolean)
+      const buffer = await importFile.arrayBuffer()
+      const workbook = XLSX.read(buffer, { type: 'array' })
+      const firstSheet = workbook.Sheets[workbook.SheetNames[0]]
+      const rawRows = firstSheet ? XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' }) : []
+      const dataRows = rawRows
+        .map((row) => (Array.isArray(row) ? row.map((c) => String(c ?? '').trim()) : []))
+        .filter((row) => row.some((cell) => cell !== ''))
 
-      if (lines.length <= 1) {
+      if (dataRows.length <= 1) {
         throw new Error('Berkas tidak memiliki data baris untuk diimpor.')
       }
 
@@ -4693,8 +4895,7 @@ export default function TeacherTeachingWorkspacePage() {
       if (importTarget === 'penilaian') {
         const nextGrades = { ...gradesData }
         // Format baris: NIS, NISN, Nama, Nilai Tugas, [Nilai Kuis], Nilai UTS, Nilai UAS
-        lines.slice(1).forEach((line) => {
-          const cols = line.split(',').map((c) => c.replace(/^"|"$/g, '').trim())
+        dataRows.slice(1).forEach((cols) => {
           if (cols.length >= 4) {
             const rawNis = cols[0]
             const rawNisn = cols[1]
@@ -4749,12 +4950,44 @@ export default function TeacherTeachingWorkspacePage() {
         })
         setGradesData(nextGrades)
         addToast('success', 'Import Nilai Berhasil', `Berhasil memproses nilai untuk ${parsedCount} siswa rombel ${selectedClassName}.`)
+      } else if (importTarget === 'penugasan') {
+        const classId = getCurrentClassId()
+        const subjectId = getCurrentSubjectId()
+        if (!classId || !subjectId) {
+          throw new Error('Pilih rombel dan mata pelajaran terlebih dahulu sebelum mengimpor tugas.')
+        }
+        const defaultDeadline = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10)
+        for (const cols of dataRows.slice(1)) {
+          const judul = cols[0]
+          if (!judul) continue
+          const instruksi = cols[1] || 'Kerjakan tugas sesuai arahan guru.'
+          const jenisTugas = (cols[2] || 'tugas').toLowerCase() === 'quiz' ? 'quiz' : 'tugas'
+          const deadline = cols[3] || defaultDeadline
+          const bobot = cols[4] && !isNaN(Number(cols[4])) ? Number(cols[4]) : 100
+
+          const fd = new FormData()
+          fd.append('class_id', classId)
+          fd.append('subject_id', subjectId)
+          fd.append('judul', judul)
+          fd.append('instruksi', instruksi)
+          fd.append('deskripsi', instruksi)
+          fd.append('tipe_tugas', 'both')
+          fd.append('jenis_tugas', jenisTugas)
+          fd.append('jenis_soal', jenisTugas === 'quiz' ? 'objektif' : 'essay')
+          fd.append('deadline', deadline)
+          fd.append('bobot', String(bobot))
+          await api.post('/teacher/assignments', fd, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+          })
+          parsedCount++
+        }
+        await fetchAssignments()
+        addToast('success', 'Import Tugas Berhasil', `Berhasil mengimpor ${parsedCount} penugasan baru ke rombel ${selectedClassName}.`)
       } else {
         // Import Presensi
         const nextAtt = { ...attendanceData }
         const validStatuses = ['hadir', 'izin', 'sakit', 'alpha', 'terlambat']
-        lines.slice(1).forEach((line) => {
-          const cols = line.split(',').map((c) => c.replace(/^"|"$/g, '').trim())
+        dataRows.slice(1).forEach((cols) => {
           if (cols.length >= 3) {
             const rawNis = cols[0]
             const rawNisn = cols[1]
@@ -7240,7 +7473,7 @@ export default function TeacherTeachingWorkspacePage() {
                   <button
                     type="button"
                     onClick={markAllStudentsPresent}
-                    className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-emerald-50/80 px-3 py-1.5 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-emerald-600 bg-emerald-600 px-3.5 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-700 active:scale-95"
                   >
                     <CheckSquare className="h-3.5 w-3.5" /> Tandai Semua Hadir
                   </button>
@@ -7248,19 +7481,19 @@ export default function TeacherTeachingWorkspacePage() {
                     type="button"
                     onClick={handlePrintAttendanceRoster}
                     disabled={!students || students.length === 0}
-                    className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-xs transition hover:bg-slate-50 disabled:opacity-50 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-200 px-3.5 text-xs font-bold text-slate-700 shadow-xs transition hover:bg-slate-300 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                     title="Cetak Presensi Pembelajaran"
                   >
-                    <Printer className="h-3.5 w-3.5 text-slate-500" /> Cetak
+                    <Printer className="h-3.5 w-3.5" /> Cetak
                   </button>
                   <button
                     type="button"
                     onClick={handleDownloadAttendancePdf}
                     disabled={!students || students.length === 0}
-                    className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-xs transition hover:bg-slate-50 disabled:opacity-50 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-sky-600 bg-sky-600 px-3.5 text-xs font-bold text-white shadow-xs transition hover:bg-sky-700 disabled:opacity-50 active:scale-95"
                     title="Unduh PDF Presensi"
                   >
-                    <Download className="h-3.5 w-3.5 text-slate-500" /> Unduh PDF
+                    <Download className="h-3.5 w-3.5" /> Unduh PDF
                   </button>
                 </div>
               </div>
@@ -7576,7 +7809,7 @@ export default function TeacherTeachingWorkspacePage() {
                       const isApprovingThis = approvingPermissionId !== null && String(approvingPermissionId) === String(perm?.id)
 
                       const statusColorMap = {
-                        'Belum Dicatat': 'bg-slate-100 border-emerald-300 text-slate-700 dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300',
+                        'Belum Dicatat': 'bg-slate-600 border-slate-600 text-white dark:bg-slate-700 dark:border-slate-600 dark:text-white',
                         Hadir: 'bg-emerald-50 border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300',
                         Terlambat: 'bg-amber-50 border-emerald-200/80 dark:border-emerald-800/60 text-amber-800 dark:bg-amber-950/60 dark:border-emerald-800/60 dark:text-amber-300',
                         Izin: 'bg-sky-50 border-emerald-200/80 dark:border-emerald-800/60 text-sky-800 dark:bg-sky-950/60 dark:border-emerald-800/60 dark:text-sky-300',
@@ -7752,7 +7985,7 @@ export default function TeacherTeachingWorkspacePage() {
 
                           // Color configuration per status
                           const statusColorMap = {
-                            'Belum Dicatat': 'bg-slate-100 border-emerald-300 text-slate-700 dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300',
+                            'Belum Dicatat': 'bg-slate-600 border-slate-600 text-white dark:bg-slate-700 dark:border-slate-600 dark:text-white',
                             Hadir: 'bg-emerald-50 border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300',
                             Terlambat: 'bg-amber-50 border-emerald-200/80 dark:border-emerald-800/60 text-amber-800 dark:bg-amber-950/60 dark:border-emerald-800/60 dark:text-amber-300',
                             Izin: 'bg-sky-50 border-emerald-200/80 dark:border-emerald-800/60 text-sky-800 dark:bg-sky-950/60 dark:border-emerald-800/60 dark:text-sky-300',
@@ -7841,7 +8074,7 @@ export default function TeacherTeachingWorkspacePage() {
                                     onClick={() => toggleStudentChecklist(student, status !== 'Hadir')}
                                     className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition ${status === 'Hadir'
                                       ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200 dark:bg-emerald-900/60 dark:text-emerald-300'
-                                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                      : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-2xs'
                                       }`}
                                     title={status === 'Hadir' ? 'Batalkan (Set Belum Dicatat)' : 'Tandai Hadir Cepat'}
                                   >
@@ -8505,8 +8738,29 @@ export default function TeacherTeachingWorkspacePage() {
                   </button>
                   <button
                     type="button"
+                    onClick={() => {
+                      setImportTarget('penugasan')
+                      setImportFile(null)
+                      setImportError('')
+                      setShowImportModal(true)
+                    }}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-amber-500 bg-amber-500 px-3 text-xs font-bold text-white shadow-xs transition hover:bg-amber-600 cursor-pointer active:scale-95"
+                    title="Import daftar penugasan dari file CSV/Excel"
+                  >
+                    <Upload className="h-3.5 w-3.5" /> Import Tugas
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowExportModal(true)}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-sky-600 bg-sky-600 px-3 text-xs font-bold text-white shadow-xs transition hover:bg-sky-700 cursor-pointer active:scale-95"
+                    title="Export daftar penugasan ke Excel, CSV, atau PDF"
+                  >
+                    <Download className="h-3.5 w-3.5" /> Export Tugas
+                  </button>
+                  <button
+                    type="button"
                     onClick={handleOpenCreateQuiz}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-[#1B2433] px-3.5 py-1.5 text-xs font-bold shadow-sm transition hover:from-violet-700 hover:to-indigo-700 cursor-pointer active:scale-95 border border-emerald-200/80 dark:border-emerald-800/60"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-violet-600 bg-violet-600 px-3.5 text-xs font-bold text-white shadow-xs transition hover:bg-violet-700 cursor-pointer active:scale-95"
                     title="Buat kuis interaktif baru dengan format soal ujian CBT"
                   >
                     <Zap className="h-3.5 w-3.5" /> Buat Kuis CBT
@@ -12381,9 +12635,9 @@ export default function TeacherTeachingWorkspacePage() {
                   disabled={isSavingAttendance || isModalInactive}
                   onClick={handleSaveAttendance}
                   title={isModalInactive ? `Presensi tidak aktif (${modalSchStatus.label})` : 'Simpan Presensi Pembelajaran'}
-                  className={`group inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-black text-white shadow-md transition-all active:scale-95 ${isModalInactive
+                  className={`group inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-black shadow-md transition-all active:scale-95 ${isModalInactive
                     ? 'bg-slate-300 dark:bg-slate-800 text-slate-500 cursor-not-allowed shadow-none'
-                    : 'bg-white dark:bg-card-dark shadow-sm hover:from-emerald-600 hover:to-teal-800 cursor-pointer disabled:opacity-50'
+                    : 'bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-emerald-600 shadow-emerald-600/20 cursor-pointer disabled:opacity-50'
                     }`}
                 >
                   <span className="flex size-5 items-center justify-center rounded-lg bg-white/20">
@@ -12672,7 +12926,7 @@ export default function TeacherTeachingWorkspacePage() {
                   <button
                     type="button"
                     onClick={markAllStudentsPresent}
-                    className="px-3 py-1 bg-emerald-600 text-white font-bold text-xs rounded-lg shadow-sm transition border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+                    className="inline-flex h-9 items-center rounded-xl border border-emerald-600 bg-emerald-600 px-3.5 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-700 active:scale-95"
                   >
                     Tandai Semua Hadir
                   </button>
@@ -12766,7 +13020,7 @@ export default function TeacherTeachingWorkspacePage() {
                               <td className="p-3 text-center">
                                 <div className="flex items-center justify-center gap-1">
                                   {[
-                                    { id: 'Belum Dicatat', tone: 'bg-slate-500' },
+                                    { id: 'Belum Dicatat', tone: 'bg-slate-600 text-white' },
                                     { id: 'Hadir', tone: 'bg-emerald-600 text-white' },
                                     { id: 'Terlambat', tone: 'bg-amber-500 text-white' },
                                     { id: 'Izin', tone: 'bg-blue-600 text-white' },
@@ -13345,20 +13599,54 @@ export default function TeacherTeachingWorkspacePage() {
                 {/* ── BANK-SOAL STYLE FORM ── */}
                 <div id="soalFormSection" className="rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 dark:border-emerald-700/80 overflow-hidden">
                   {/* Header */}
-                  <div className="px-4 py-3 bg-white dark:bg-card-dark dark:from-[#059669]/20 dark:to-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-700/80 flex items-center justify-between">
+                  <div className="px-4 py-3 bg-white dark:bg-card-dark dark:from-[#059669]/20 dark:to-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-700/80 flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <h4 className="font-bold text-sm text-slate-800 dark:text-white flex items-center gap-2">
                         <span className="w-6 h-6 rounded-lg bg-[#059669] text-white flex items-center justify-center text-[10px] font-black">S</span>
                         Form Butir Soal
                       </h4>
-                      <p className="text-[10px] text-slate-400 mt-0.5">Tambahkan soal satu per satu. Soal tersimpan setelah terbitkan tugas.</p>
+                      <p className="text-[10px] text-slate-400 mt-0.5">Tambahkan soal satu per satu atau import dari Excel/CSV.</p>
                     </div>
-                    {editingSoalIdx !== null && (
-                      <button type="button" onClick={resetSoalForm}
-                        className="text-[10px] font-bold text-amber-700 bg-amber-50 dark:bg-amber-950/40 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-1 rounded-lg hover:bg-amber-100 transition">
-                        ✕ Batal Edit Soal #{editingSoalIdx + 1}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={handleDownloadSoalTemplate}
+                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-300 bg-slate-200 px-2.5 text-[10px] font-bold text-slate-700 transition hover:bg-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                        title="Unduh Template Excel Butir Soal"
+                      >
+                        <FileSpreadsheet className="h-3.5 w-3.5" /> Template
                       </button>
-                    )}
+                      <button
+                        type="button"
+                        onClick={() => soalImportInputRef.current?.click()}
+                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-amber-500 bg-amber-500 px-2.5 text-[10px] font-bold text-white shadow-2xs transition hover:bg-amber-600"
+                        title="Import Butir Soal dari Excel/CSV"
+                      >
+                        <Upload className="h-3.5 w-3.5" /> Import Soal
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleExportSoalList}
+                        disabled={soalList.length === 0}
+                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-sky-600 bg-sky-600 px-2.5 text-[10px] font-bold text-white shadow-2xs transition hover:bg-sky-700 disabled:opacity-50"
+                        title="Export Daftar Butir Soal ke Excel"
+                      >
+                        <Download className="h-3.5 w-3.5" /> Export Soal
+                      </button>
+                      <input
+                        ref={soalImportInputRef}
+                        type="file"
+                        accept=".csv,.xlsx,.xls"
+                        className="hidden"
+                        onChange={handleImportSoalFile}
+                      />
+                      {editingSoalIdx !== null && (
+                        <button type="button" onClick={resetSoalForm}
+                          className="text-[10px] font-bold text-amber-700 bg-amber-50 dark:bg-amber-950/40 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-1 rounded-lg hover:bg-amber-100 transition">
+                          ✕ Batal Edit Soal #{editingSoalIdx + 1}
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   <div className="p-4 space-y-4">
@@ -15014,7 +15302,7 @@ export default function TeacherTeachingWorkspacePage() {
         }}
         zIndex={50}
         maxWidth="max-w-xl"
-        title={`Import Data ${importTarget === 'penilaian' ? 'Buku Nilai' : 'Presensi Siswa'}`}
+        title={`Import Data ${importTarget === 'penilaian' ? 'Buku Nilai' : importTarget === 'penugasan' ? 'Daftar Penugasan' : 'Presensi Siswa'}`}
         description={`Rombel: ${selectedClassName}`}
         icon={Upload}
         bodyClassName="p-6 space-y-4"

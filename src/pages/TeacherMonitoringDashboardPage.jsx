@@ -712,7 +712,7 @@ export default function TeacherMonitoringDashboardPage() {
  {/* Tombol Workspace KBM Utama */}
  <Link
  to="/portal-guru/workspace"
- className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-card-dark px-4 py-2 text-xs font-black shadow-sm hover:from-emerald-700 hover:to-teal-800 transition cursor-pointer"
+ className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-black shadow-sm transition cursor-pointer"
  >
  <Sparkles className="size-4" />
  <span>Workspace KBM</span>

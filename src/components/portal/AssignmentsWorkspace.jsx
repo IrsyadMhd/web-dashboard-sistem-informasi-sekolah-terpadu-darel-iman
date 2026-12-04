@@ -1282,7 +1282,7 @@ export default function AssignmentsWorkspace({
  <button
  type="submit"
  disabled={submitting}
- className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 dark:bg-slate-100 dark:text-slate-900 dark: px-5 py-2.5 text-xs font-black shadow-sm hover:from-emerald-700 hover:to-teal-700 transition disabled:opacity-50 text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 text-xs font-black shadow-sm transition disabled:opacity-50 text-white h-9"
  >
  {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
  <span>Kirim Tugas Sekarang</span>

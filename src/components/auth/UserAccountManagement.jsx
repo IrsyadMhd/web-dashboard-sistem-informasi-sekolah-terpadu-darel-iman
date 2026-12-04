@@ -1833,7 +1833,7 @@ export default function UserAccountManagement({
  setIsSyncing(true)
  syncEntitiesMutation.mutate()
  }}
- className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-white dark:bg-[#1B2433] hover:from-emerald-100 hover:to-teal-100 text-emerald-800 dark:from-emerald-950/60 dark:to-teal-950/60 dark:border-emerald-700 dark:text-emerald-300 px-3.5 py-2 text-xs font-black transition-all shadow-xs hover:shadow-md cursor-pointer hover:scale-[1.02] active:scale-95 disabled:opacity-50"
+ className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-600 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 text-xs font-black transition-all shadow-xs hover:shadow-md cursor-pointer hover:scale-[1.02] active:scale-95 disabled:opacity-50"
  title="Tarik & perbarui akun login otomatis untuk seluruh pegawai, siswa, dan orang tua baru yang belum punya akun"
  >
  {isSyncing ? (
@@ -1854,7 +1854,7 @@ export default function UserAccountManagement({
  setOverwriteExisting(false)
  setIsImportModalOpen(true)
  }}
- className="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-200 bg-white dark:bg-[#1B2433] hover:from-sky-100 hover:to-blue-100 text-sky-700 dark:from-sky-950/50 dark:to-blue-950/50 dark:border-sky-800 dark:text-sky-300 px-3.5 py-2 text-xs font-bold transition-all shadow-xs hover:shadow-md cursor-pointer hover:scale-[1.02] active:scale-95"
+ className="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-600 bg-sky-600 hover:bg-sky-700 text-white px-3.5 py-2 text-xs font-bold transition-all shadow-xs hover:shadow-md cursor-pointer hover:scale-[1.02] active:scale-95"
  >
  <Upload className="size-3.5" />
  <span>Import Akun</span>
@@ -1865,7 +1865,7 @@ export default function UserAccountManagement({
  <button
  type="button"
  onClick={() => setPrintModalOpen(true)}
- className="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-200 bg-white dark:bg-[#1B2433] hover:from-sky-100 hover:to-blue-100 text-sky-700 dark:from-sky-950/50 dark:to-blue-950/50 dark:border-sky-800 dark:text-sky-300 px-3.5 py-2 text-xs font-bold transition-all shadow-xs hover:shadow-md cursor-pointer hover:scale-[1.02] active:scale-95"
+ className="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-600 bg-sky-600 hover:bg-sky-700 text-white px-3.5 py-2 text-xs font-bold transition-all shadow-xs hover:shadow-md cursor-pointer hover:scale-[1.02] active:scale-95"
  >
  <Printer className="size-3.5" />
  <span>Cetak Kredensial</span>
