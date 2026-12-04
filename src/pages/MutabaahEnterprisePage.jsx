@@ -1,4 +1,5 @@
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
+import { Dialog } from "../components/ui/dialog"
 import AppModal from "../components/app/AppModal"
 import AppDataTable from "../components/app/AppDataTable"
 import { PageToolbarActions } from "../components/app/PageToolbarActions"
@@ -1257,22 +1258,15 @@ function CrudDrawer({ config, state, resource, options, close, onSwitchEdit, sav
  ) : null}
  </AppModal>
 
- <AnimatePresence>
+ <Dialog
+ open={Boolean(confirmPayload)}
+ onOpenChange={(open) => {
+ if (!open) setConfirmPayload(null)
+ }}
+ showCloseButton={false}
+ className="max-w-md"
+ >
  {confirmPayload && (
- <motion.div
- initial={{ opacity: 0 }}
- animate={{ opacity: 1 }}
- exit={{ opacity: 0 }}
- className="fixed inset-0 z-[85] flex items-center justify-center bg-slate-950/70 backdrop-blur-md p-4"
- >
- <motion.div
- initial={{ opacity: 0, scale: 0.94, y: 12 }}
- animate={{ opacity: 1, scale: 1, y: 0 }}
- exit={{ opacity: 0, scale: 0.94, y: 12 }}
- transition={{ type: 'spring', stiffness: 320, damping: 26 }}
- className="w-full max-w-md overflow-hidden rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] shadow-2xl shadow-emerald-950/20"
- >
- <div className={`h-1.5 ${isEditMode ? 'bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500' : 'bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600'}`} />
  <div className="p-6">
  <div className="flex items-start gap-3.5">
  <div className={`flex size-12 shrink-0 items-center justify-center rounded-2xl border shadow-md ${isEditMode ? 'bg-amber-500 border-amber-400 text-white' : 'bg-emerald-600 border-emerald-500 text-white'}`}>
@@ -1316,10 +1310,8 @@ function CrudDrawer({ config, state, resource, options, close, onSwitchEdit, sav
  </button>
  </div>
  </div>
- </motion.div>
- </motion.div>
  )}
- </AnimatePresence>
+ </Dialog>
  </>
  )
 }
