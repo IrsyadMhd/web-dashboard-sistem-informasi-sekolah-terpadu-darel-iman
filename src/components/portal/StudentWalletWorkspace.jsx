@@ -593,20 +593,39 @@ export default function StudentWalletWorkspace({ studentId, student }) {
                 {transactions.map((tx) => {
                   const isCredit = String(tx.direction || tx.type || '').toLowerCase().includes('credit') ||
                     String(tx.type || '').toUpperCase() === 'TOPUP'
+                  const txDate = tx.transacted_at || tx.created_at
+                  const txItems = Array.isArray(tx.items) ? tx.items : []
                   return (
-                    <div key={tx.id} className="flex items-center justify-between gap-3 py-3">
-                      <div className="flex items-center gap-3">
-                        <div className={`flex size-9 items-center justify-center rounded-xl ${isCredit ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
+                    <div key={tx.id} className="flex items-start justify-between gap-3 py-3">
+                      <div className="flex items-start gap-3 min-w-0">
+                        <div className={`mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl ${isCredit ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
                           {isCredit ? <ArrowDownLeft className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <p className="text-xs font-bold text-slate-900 dark:text-white">
                             {tx.description || tx.merchant_name || tx.type || 'Transaksi Dompet'}
                           </p>
-                          <p className="text-[11px] text-slate-500">{formatDateTime(tx.created_at)}</p>
+                          <p className="text-[11px] text-slate-500">
+                            {formatDateTime(txDate)}
+                            {tx.cashier_name ? ` • Kasir: ${tx.cashier_name}` : ''}
+                          </p>
+                          {txItems.length > 0 && (
+                            <div className="mt-1.5 rounded-lg border border-emerald-200/70 bg-emerald-50/40 px-2.5 py-1.5 text-[11px] text-slate-700 dark:border-emerald-800/50 dark:bg-slate-900/60 dark:text-slate-300 space-y-0.5">
+                              {txItems.map((it, idx) => (
+                                <div key={`${tx.id}-item-${idx}`} className="flex items-center justify-between gap-3">
+                                  <span className="truncate">
+                                    • {it.name || it.product_name || 'Item'} ({it.qty ?? it.quantity ?? 1}x)
+                                  </span>
+                                  <span className="shrink-0 font-bold tabular-nums">
+                                    {formatRupiah(it.subtotal ?? (Number(it.qty ?? it.quantity ?? 1) * Number(it.price ?? 0)))}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
                         </div>
                       </div>
-                      <span className={`text-xs font-black tabular-nums ${isCredit ? 'text-emerald-600' : 'text-rose-600'}`}>
+                      <span className={`shrink-0 text-xs font-black tabular-nums ${isCredit ? 'text-emerald-600' : 'text-rose-600'}`}>
                         {isCredit ? '+' : '-'}{formatRupiah(tx.amount)}
                       </span>
                     </div>
