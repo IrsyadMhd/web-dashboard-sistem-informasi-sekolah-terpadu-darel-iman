@@ -1196,6 +1196,7 @@ export default function TeacherTeachingWorkspacePage() {
   const [importError, setImportError] = useState('')
   const [importSuccessCount, setImportSuccessCount] = useState(0)
   const importFileInputRef = useRef(null)
+  const soalImportInputRef = useRef(null)
 
   const [showDetailModal, setShowDetailModal] = useState(false)
   // Submissions Modal State (Periksa Jawaban & Nilai Tugas)
@@ -4300,6 +4301,139 @@ export default function TeacherTeachingWorkspacePage() {
     setCbtAnswers({})
     setCbtDoubtful({})
     setCbtFinishedScore(null)
+  }
+
+  const handleDownloadSoalTemplate = () => {
+    const cols = [
+      { label: 'Tipe (pg/esai/benar_salah/menjodohkan)', key: 'tipe' },
+      { label: 'Pertanyaan', key: 'pertanyaan' },
+      { label: 'Opsi A', key: 'opsi_a' },
+      { label: 'Opsi B', key: 'opsi_b' },
+      { label: 'Opsi C', key: 'opsi_c' },
+      { label: 'Opsi D', key: 'opsi_d' },
+      { label: 'Opsi E', key: 'opsi_e' },
+      { label: 'Kunci Jawaban', key: 'kunci_jawaban' },
+      { label: 'Poin', key: 'poin' },
+      { label: 'Tingkat Kesulitan (mudah/sedang/sulit)', key: 'tingkat_kesulitan' },
+      { label: 'Indikator', key: 'indikator' },
+      { label: 'Pembahasan', key: 'pembahasan' },
+    ]
+    const sampleRows = [
+      {
+        tipe: 'pg',
+        pertanyaan: 'Apa hukum bacaan nun sukun bertemu huruf ba?',
+        opsi_a: 'Izhar',
+        opsi_b: 'Idgham',
+        opsi_c: 'Iqlab',
+        opsi_d: 'Ikhfa',
+        opsi_e: '',
+        kunci_jawaban: 'C',
+        poin: 10,
+        tingkat_kesulitan: 'mudah',
+        indikator: 'Mengidentifikasi hukum tajwid',
+        pembahasan: 'Nun sukun bertemu ba dibaca Iqlab.',
+      },
+      {
+        tipe: 'esai',
+        pertanyaan: 'Jelaskan pengertian ikhlas dalam beramal!',
+        opsi_a: '',
+        opsi_b: '',
+        opsi_c: '',
+        opsi_d: '',
+        opsi_e: '',
+        kunci_jawaban: 'Melakukan amal ibadah semata-mata mengharap ridha Allah SWT.',
+        poin: 20,
+        tingkat_kesulitan: 'sedang',
+        indikator: 'Memahami makna ikhlas',
+        pembahasan: '',
+      },
+    ]
+    exportToSpreadsheet(cols, sampleRows, 'template_butir_soal', 'xlsx')
+    addToast('success', 'Template Soal Diunduh', 'Isi butir soal pada template Excel lalu klik Import Soal.')
+  }
+
+  const handleExportSoalList = () => {
+    if (soalList.length === 0) {
+      addToast('warning', 'Soal Kosong', 'Belum ada butir soal untuk diekspor.')
+      return
+    }
+    const cols = [
+      { label: 'No', accessor: (_, idx) => idx + 1 },
+      { label: 'Tipe', accessor: (s) => s.tipe || 'pg' },
+      { label: 'Pertanyaan', accessor: (s) => s.pertanyaan || '' },
+      { label: 'Opsi A', accessor: (s) => s.opsi_a || '' },
+      { label: 'Opsi B', accessor: (s) => s.opsi_b || '' },
+      { label: 'Opsi C', accessor: (s) => s.opsi_c || '' },
+      { label: 'Opsi D', accessor: (s) => s.opsi_d || '' },
+      { label: 'Opsi E', accessor: (s) => s.opsi_e || '' },
+      { label: 'Kunci Jawaban', accessor: (s) => s.kunci_jawaban || '' },
+      { label: 'Poin', accessor: (s) => s.poin ?? 10 },
+      { label: 'Tingkat Kesulitan', accessor: (s) => s.tingkat_kesulitan || 'sedang' },
+      { label: 'Indikator', accessor: (s) => s.indikator || '' },
+      { label: 'Pembahasan', accessor: (s) => s.pembahasan || '' },
+    ]
+    const safeTitle = (tugasForm.judul || 'butir_soal').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 40)
+    exportToSpreadsheet(cols, soalList, `soal_${safeTitle}`, 'xlsx')
+    addToast('success', 'Export Soal Berhasil', `${soalList.length} butir soal berhasil diekspor ke Excel.`)
+  }
+
+  const handleImportSoalFile = async (e) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    try {
+      const buffer = await file.arrayBuffer()
+      const workbook = XLSX.read(buffer, { type: 'array' })
+      const firstSheet = workbook.Sheets[workbook.SheetNames[0]]
+      const rawRows = firstSheet ? XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' }) : []
+      const dataRows = rawRows
+        .map((row) => (Array.isArray(row) ? row.map((c) => String(c ?? '').trim()) : []))
+        .filter((row) => row.some((cell) => cell !== ''))
+
+      if (dataRows.length <= 1) {
+        addToast('warning', 'Berkas Kosong', 'Tidak ada baris soal pada berkas yang dipilih.')
+        return
+      }
+
+      const header = dataRows[0].map((h) => h.toLowerCase())
+      const hasNoCol = header[0] === 'no' || header[0] === 'nomor'
+      const offset = hasNoCol ? 1 : 0
+
+      const imported = []
+      dataRows.slice(1).forEach((cols, idx) => {
+        const rawTipe = (cols[offset] || 'pg').toLowerCase()
+        const tipe = ['pg', 'esai', 'benar_salah', 'menjodohkan'].includes(rawTipe) ? rawTipe : 'pg'
+        const pertanyaan = cols[offset + 1] || ''
+        if (!pertanyaan) return
+        imported.push({
+          id: Date.now() + idx,
+          tipe,
+          pertanyaan,
+          opsi_a: cols[offset + 2] || '',
+          opsi_b: cols[offset + 3] || '',
+          opsi_c: cols[offset + 4] || '',
+          opsi_d: cols[offset + 5] || '',
+          opsi_e: cols[offset + 6] || '',
+          kunci_jawaban: cols[offset + 7] || (tipe === 'pg' ? 'A' : ''),
+          poin: cols[offset + 8] && !isNaN(Number(cols[offset + 8])) ? Number(cols[offset + 8]) : 10,
+          tingkat_kesulitan: ['mudah', 'sedang', 'sulit'].includes((cols[offset + 9] || '').toLowerCase())
+            ? cols[offset + 9].toLowerCase()
+            : 'sedang',
+          indikator: cols[offset + 10] || '',
+          pembahasan: cols[offset + 11] || '',
+          matchingPairs: [{ kiri: '', kanan: '' }],
+        })
+      })
+
+      if (imported.length === 0) {
+        addToast('warning', 'Tidak Ada Soal Valid', 'Pastikan kolom Pertanyaan terisi sesuai template.')
+        return
+      }
+      setSoalList((prev) => [...prev, ...imported])
+      addToast('success', 'Import Soal Berhasil', `${imported.length} butir soal ditambahkan ke daftar soal.`)
+    } catch (err) {
+      addToast('error', 'Gagal Import Soal', err?.message || 'Format berkas tidak dapat dibaca.')
+    }
   }
 
   const handleSaveTugas = async (e) => {
@@ -13465,20 +13599,54 @@ export default function TeacherTeachingWorkspacePage() {
                 {/* ── BANK-SOAL STYLE FORM ── */}
                 <div id="soalFormSection" className="rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 dark:border-emerald-700/80 overflow-hidden">
                   {/* Header */}
-                  <div className="px-4 py-3 bg-white dark:bg-card-dark dark:from-[#059669]/20 dark:to-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-700/80 flex items-center justify-between">
+                  <div className="px-4 py-3 bg-white dark:bg-card-dark dark:from-[#059669]/20 dark:to-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-700/80 flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <h4 className="font-bold text-sm text-slate-800 dark:text-white flex items-center gap-2">
                         <span className="w-6 h-6 rounded-lg bg-[#059669] text-white flex items-center justify-center text-[10px] font-black">S</span>
                         Form Butir Soal
                       </h4>
-                      <p className="text-[10px] text-slate-400 mt-0.5">Tambahkan soal satu per satu. Soal tersimpan setelah terbitkan tugas.</p>
+                      <p className="text-[10px] text-slate-400 mt-0.5">Tambahkan soal satu per satu atau import dari Excel/CSV.</p>
                     </div>
-                    {editingSoalIdx !== null && (
-                      <button type="button" onClick={resetSoalForm}
-                        className="text-[10px] font-bold text-amber-700 bg-amber-50 dark:bg-amber-950/40 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-1 rounded-lg hover:bg-amber-100 transition">
-                        ✕ Batal Edit Soal #{editingSoalIdx + 1}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={handleDownloadSoalTemplate}
+                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-300 bg-slate-200 px-2.5 text-[10px] font-bold text-slate-700 transition hover:bg-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                        title="Unduh Template Excel Butir Soal"
+                      >
+                        <FileSpreadsheet className="h-3.5 w-3.5" /> Template
                       </button>
-                    )}
+                      <button
+                        type="button"
+                        onClick={() => soalImportInputRef.current?.click()}
+                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-amber-500 bg-amber-500 px-2.5 text-[10px] font-bold text-white shadow-2xs transition hover:bg-amber-600"
+                        title="Import Butir Soal dari Excel/CSV"
+                      >
+                        <Upload className="h-3.5 w-3.5" /> Import Soal
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleExportSoalList}
+                        disabled={soalList.length === 0}
+                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-sky-600 bg-sky-600 px-2.5 text-[10px] font-bold text-white shadow-2xs transition hover:bg-sky-700 disabled:opacity-50"
+                        title="Export Daftar Butir Soal ke Excel"
+                      >
+                        <Download className="h-3.5 w-3.5" /> Export Soal
+                      </button>
+                      <input
+                        ref={soalImportInputRef}
+                        type="file"
+                        accept=".csv,.xlsx,.xls"
+                        className="hidden"
+                        onChange={handleImportSoalFile}
+                      />
+                      {editingSoalIdx !== null && (
+                        <button type="button" onClick={resetSoalForm}
+                          className="text-[10px] font-bold text-amber-700 bg-amber-50 dark:bg-amber-950/40 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-1 rounded-lg hover:bg-amber-100 transition">
+                          ✕ Batal Edit Soal #{editingSoalIdx + 1}
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   <div className="p-4 space-y-4">
