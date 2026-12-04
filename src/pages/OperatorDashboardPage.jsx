@@ -493,7 +493,7 @@ export default function OperatorDashboardPage() {
  <button
  type="button"
  onClick={() => navigate('/dashboard/notifications')}
- className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white dark:bg-emerald-50 dark:text-slate-900 dark:hover:bg-white hover:from-emerald-700 hover:to-teal-700 shadow-sm transition cursor-pointer"
+ className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer"
  >
  <Activity className="size-3.5" />
  <span>Audit Notifikasi</span>

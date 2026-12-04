@@ -542,7 +542,7 @@ export default function InteractiveMapPicker({
  type="button"
  onClick={handleSearchFromFormAddress}
  disabled={isSearching}
- className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-slate-100 dark:text-slate-900 dark: hover:from-emerald-700 hover:to-teal-700 px-3 py-1.5 text-xs font-bold shadow-xs cursor-pointer transition disabled:opacity-50 text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 text-xs font-bold shadow-xs cursor-pointer transition disabled:opacity-50 text-white h-9"
  title="Arahkan pin peta ke alamat yang telah Anda ketik di atas"
  >
  {isSearching ? (

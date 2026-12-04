@@ -412,7 +412,7 @@ export default function DeleteApprovalPage() {
  type="button"
  onClick={fetchRequests}
  disabled={loading}
- className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] px-3.5 py-2 text-xs font-black text-emerald-900 hover:from-emerald-200 hover:to-teal-200 dark:border-emerald-800/60 dark:bg-[#1B2433] dark:text-emerald-200 shadow-2xs transition-all cursor-pointer"
+ className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 text-xs font-black text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 dark:text-emerald-200 shadow-2xs transition-all cursor-pointer"
  >
  <RefreshCw className={`h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 ${loading ? 'animate-spin' : ''}`} />
  <span>Segarkan Data</span>

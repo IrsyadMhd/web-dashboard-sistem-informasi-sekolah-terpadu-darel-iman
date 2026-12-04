@@ -697,7 +697,7 @@ export default function BantuanPage() {
  type="submit"
  form="support-ticket-form"
  disabled={isSubmittingTicket}
- className="group inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#1B2433] px-5 py-2.5 text-xs font-black shadow-sm hover:from-emerald-600 hover:to-teal-800 active:scale-95 disabled:opacity-50 transition-all cursor-pointer"
+ className="group inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 text-xs font-black shadow-sm active:scale-95 disabled:opacity-50 transition-all cursor-pointer"
  >
  <span className="flex size-5 items-center justify-center rounded-lg bg-white/20">
  {isSubmittingTicket ? (

@@ -1530,7 +1530,7 @@ export default function GuruDashboardPage() {
  <Button
  type="submit"
  disabled={pelanggaranSaving}
- className="rounded-xl px-5 py-2 text-xs font-extrabold bg-white dark:bg-[#1B2433] hover:from-rose-700 hover:to-red-700 shadow-sm active:scale-95"
+ className="rounded-xl px-5 py-2 text-xs font-extrabold bg-rose-600 hover:bg-rose-700 text-white shadow-sm active:scale-95"
  >
  <ShieldAlert className="size-4 mr-1.5" />
  {pelanggaranSaving ? 'Menyimpan...' : 'Simpan Pelanggaran'}

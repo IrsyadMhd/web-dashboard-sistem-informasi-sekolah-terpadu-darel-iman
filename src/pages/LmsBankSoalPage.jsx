@@ -3102,7 +3102,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                         <button
                           type="button"
                           onClick={() => resetSingleQuestionForm(modalSessionQuestions.length + 1)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white hover:from-emerald-700 hover:to-teal-800 text-xs font-bold shadow-xs transition active:scale-95 cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition active:scale-95 cursor-pointer"
                           title="Siapkan form untuk mengisi soal baru berikutnya"
                         >
                           <Plus className="w-3.5 h-3.5" />

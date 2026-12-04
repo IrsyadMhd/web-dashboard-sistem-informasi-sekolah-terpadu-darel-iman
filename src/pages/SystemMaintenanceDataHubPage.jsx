@@ -769,7 +769,7 @@ export default function SystemMaintenanceDataHubPage() {
  <button
  type="button"
  onClick={() => setResetModal({ isOpen: true, confirmText: '', scope: 'all_except_superadmin', processing: false, result: null })}
- className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#1B2433] px-5 py-3 text-xs font-black shadow-lg shadow-sm hover:from-rose-700 hover:to-red-800 transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60"
+ className="inline-flex items-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white px-5 py-3 text-xs font-black shadow-sm transition cursor-pointer border border-rose-600"
  >
  <Trash2 className="size-4" />
  <span>Buka Panel Konfirmasi Reset Database</span>

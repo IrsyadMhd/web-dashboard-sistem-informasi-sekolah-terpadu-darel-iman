@@ -2601,7 +2601,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
  <button
  type="submit"
  disabled={gradingLoading}
- className="px-5 py-1.5 rounded-lg bg-emerald-600 dark:bg-slate-100 dark:text-slate-900 dark: hover:from-emerald-700 hover:to-teal-700 text-xs font-black flex items-center gap-1.5 shadow-sm transition-all cursor-pointer disabled:opacity-50 text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="px-5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-black flex items-center gap-1.5 shadow-sm transition-all cursor-pointer disabled:opacity-50 text-white h-9"
  >
  {gradingLoading && <RefreshCw size={12} className="animate-spin" />}
  <span>Simpan Nilai</span>

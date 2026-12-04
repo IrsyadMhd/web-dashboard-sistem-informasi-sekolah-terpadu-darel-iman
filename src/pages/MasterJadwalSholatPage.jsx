@@ -1305,7 +1305,7 @@ export default function MasterJadwalSholatPage() {
  type="button"
  onClick={handleRunTest}
  disabled={loadingTest}
- className="flex-1 bg-emerald-600 dark:bg-slate-100 dark:text-slate-900 dark: hover:from-emerald-700 hover:to-teal-700 font-bold py-2.5 px-4 rounded-lg shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 text-xs cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="flex-1 bg-emerald-600 hover:bg-emerald-700 font-bold py-2.5 px-4 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 text-xs cursor-pointer text-white h-9"
  >
  <Play className={`w-3.5 h-3.5 ${loadingTest ? 'animate-spin' : ''}`} />
  {loadingTest ? 'Memuat Data...' : 'Lihat Data API'}
@@ -1316,7 +1316,7 @@ export default function MasterJadwalSholatPage() {
  type="button"
  onClick={() => setIsConfirmSaveOpen(true)}
  disabled={savingDb}
- className="bg-white dark:bg-[#1B2433] hover:from-teal-700 hover:to-cyan-700 font-bold py-2.5 px-4 rounded-xl shadow-sm transition-all flex items-center gap-2 disabled:opacity-50 text-xs cursor-pointer"
+ className="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm transition-all flex items-center gap-2 disabled:opacity-50 text-xs cursor-pointer h-9"
  title="Simpan Jadwal Sholat ke Database Master"
  >
  <Save className={`w-3.5 h-3.5 ${savingDb ? 'animate-spin' : ''}`} />
