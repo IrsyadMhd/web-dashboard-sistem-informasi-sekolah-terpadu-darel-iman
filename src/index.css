@@ -4848,6 +4848,10 @@ body {
   text-align: center;
 }
 
+.employee-id-card--vertical.employee-id-card--back .employee-id-card__brand {
+  top: 28px;
+}
+
 .employee-id-card--vertical .employee-id-card__logo {
   grid-row: auto;
   width: 44px;

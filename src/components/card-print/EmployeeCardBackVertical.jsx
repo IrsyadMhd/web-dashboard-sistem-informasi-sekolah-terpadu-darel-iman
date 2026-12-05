@@ -57,7 +57,7 @@ export default function EmployeeCardBackVertical({
  return (
  <article
  id={isPrint ? undefined : 'printable-employee-card'}
- className={`employee-id-card employee-id-card--vertical employee-id-card--${template} employee-id-card--frame-${frameStyle} ${isPrint ? 'employee-card-print-canvas--vertical' : ''
+ className={`employee-id-card employee-id-card--vertical employee-id-card--back employee-id-card--${template} employee-id-card--frame-${frameStyle} ${isPrint ? 'employee-card-print-canvas--vertical' : ''
  }`}
  >
  {showPattern && <div className="employee-id-card__pattern" aria-hidden="true" />}
