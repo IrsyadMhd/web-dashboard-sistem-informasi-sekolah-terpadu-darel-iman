@@ -68,6 +68,11 @@ export default function EmployeeCardBackVertical({
  src={logoUrl}
  alt={`Logo ${schoolName}`}
  onError={(e) => {
+ if (!e.currentTarget.dataset.fallbackTried && !e.currentTarget.src.endsWith('/logo.png')) {
+ e.currentTarget.dataset.fallbackTried = '1'
+ e.currentTarget.src = '/logo.png'
+ return
+ }
  e.currentTarget.style.display = 'none'
  if (e.currentTarget.nextElementSibling) {
  e.currentTarget.nextElementSibling.style.display = 'inline-block'
@@ -81,6 +86,8 @@ export default function EmployeeCardBackVertical({
  <small>{appName}</small>
  <em>{backTitle || 'KETENTUAN KARTU PEGAWAI'}</em>
  </header>
+
+ <span className="employee-id-card__label">SISI BELAKANG</span>
 
  {/* Main Content Area */}
  <div className="absolute top-[168px] left-[20px] right-[20px] bottom-[46px] flex flex-col justify-between items-center text-center text-slate-800 dark:text-slate-100 z-10 space-y-1.5">

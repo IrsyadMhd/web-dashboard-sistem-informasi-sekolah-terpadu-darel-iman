@@ -72,6 +72,11 @@ export default function EmployeeCardBackHorizontal({
  src={logoUrl}
  alt={`Logo ${schoolName}`}
  onError={(e) => {
+ if (!e.currentTarget.dataset.fallbackTried && !e.currentTarget.src.endsWith('/logo.png')) {
+ e.currentTarget.dataset.fallbackTried = '1'
+ e.currentTarget.src = '/logo.png'
+ return
+ }
  e.currentTarget.style.display = 'none'
  if (e.currentTarget.nextElementSibling) {
  e.currentTarget.nextElementSibling.style.display = 'inline-block'
