@@ -59,13 +59,9 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
           display: none !important;
         }
         #printable-id-card-root {
-          display: flex !important;
-          flex-direction: column !important;
-          align-items: center !important;
-          justify-content: center !important;
-          gap: 0 !important;
+          display: block !important;
           width: 100% !important;
-          height: 100% !important;
+          height: auto !important;
           margin: 0 !important;
           padding: 0 !important;
           background: #ffffff !important;
