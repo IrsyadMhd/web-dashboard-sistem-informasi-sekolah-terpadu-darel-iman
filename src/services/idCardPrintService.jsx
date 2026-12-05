@@ -73,6 +73,9 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
           print-color-adjust: exact !important;
           color-adjust: exact !important;
         }
+        #printable-id-card-root header.employee-id-card__brand {
+          display: grid !important;
+        }
         .print-card-container {
           display: flex !important;
           justify-content: center !important;

@@ -6296,7 +6296,7 @@ body[data-auth-popup-open] .auth-impersonating-banner {
   }
 
   /* Sembunyikan SEMUA elemen navigasi, banner role, sidebar, topbar, filter, tombol, backdrop, & kartu mobile */
-  header:not(.print-letterhead),
+  header:not(.print-letterhead):not(.employee-id-card__brand),
   nav,
   aside,
   .sidebar,
