@@ -746,7 +746,7 @@ export default function EmployeesPage() {
  const [showIdCardModal, setShowIdCardModal] = useState(null)
  const [selectedIdCardTemplate, setSelectedIdCardTemplate] = useState('green')
  const [idCardOrientation, setIdCardOrientation] = useState(() => localStorage.getItem('employee-id-card-orientation') || 'vertical')
- const [isDragModeEnabled, setIsDragModeEnabled] = useState(true)
+ const [isDragModeEnabled, setIsDragModeEnabled] = useState(false)
  const [idCardLayoutConfig, setIdCardLayoutConfig] = useState({})
  const [idCardFrameStyle, setIdCardFrameStyle] = useState('standard')
  const [idCardPhotoShape, setIdCardPhotoShape] = useState('rounded')
@@ -3634,7 +3634,7 @@ onClick={() => handleExportDataFormat('xlsx')}
           {showIdCardModal && (
  <div className="employee-id-preview">
  {/* Card View Box with Orientation & Front/Back Switch */}
- <div className="flex flex-col items-center gap-3 w-full max-w-full overflow-x-auto pb-2">
+ <div className="flex flex-col items-center gap-3">
  <div className="flex flex-wrap items-center justify-center gap-2">
  {/* Orientation Switch */}
  <div className="flex items-center gap-1 rounded-xl bg-slate-200/80 p-1 dark:bg-slate-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 shadow-2xs">
