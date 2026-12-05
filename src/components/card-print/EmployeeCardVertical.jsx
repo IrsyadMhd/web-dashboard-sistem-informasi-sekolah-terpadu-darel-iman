@@ -21,6 +21,7 @@ export default function EmployeeCardVertical({
  headerMotto,
  footerMotto,
  customLogo = '',
+ unitLabel,
  onElementMove,
 }) {
  const [activeDragKey, setActiveDragKey] = useState(null)
@@ -43,7 +44,7 @@ export default function EmployeeCardVertical({
  ) ||
  pengaturan?.school_name ||
  'Yayasan Pendidikan Islam'
- const appName = pengaturan?.application_name || 'ISLAMIC SCHOOL'
+ const appName = unitLabel || employee?.unit_name || employee?.unit?.name || pengaturan?.application_name || 'ISLAMIC SCHOOL'
  const logoUrl = customLogo || '/logo.png'
  const activeHeaderMotto = headerMotto || pengaturan?.motto || 'Berilmu, Berakhlak, Beramal'
  const activeFooterMotto = footerMotto || pengaturan?.card_footer_motto || 'Generasi Beriman, Berilmu,\nBerakhlak Mulia'

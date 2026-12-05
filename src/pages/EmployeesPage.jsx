@@ -762,6 +762,7 @@ export default function EmployeesPage() {
  const [idCardBackShowQr, setIdCardBackShowQr] = useState(true)
  const [idCardPrintSides, setIdCardPrintSides] = useState('both') // 'both' | 'front' | 'back'
  const [idCardCustomLogo, setIdCardCustomLogo] = useState(() => localStorage.getItem('employee-id-card-custom-logo') || '')
+ const [idCardUnitLabel, setIdCardUnitLabel] = useState('')
  const idCardLogoInputRef = useRef(null)
 
  const handleIdCardLogoUpload = (e) => {
@@ -1029,6 +1030,7 @@ export default function EmployeesPage() {
  if (showIdCardModal) {
  const defaultAddr = getEmployeeUnitAddress(showIdCardModal, unitsList, pengaturan)
  setIdCardBackAddress(defaultAddr)
+ setIdCardUnitLabel(showIdCardModal?.unit_name || showIdCardModal?.unit?.name || '')
 
  // Terbitkan token QR resmi otomatis jika ID Card pegawai belum memiliki qr_token
  if (showIdCardModal.id && !showIdCardModal.qr_token) {
@@ -3626,6 +3628,7 @@ onClick={() => handleExportDataFormat('xlsx')}
                         backAddress: idCardBackAddress,
                         backShowQr: idCardBackShowQr,
                         customLogo: idCardCustomLogo,
+                        unitLabel: idCardUnitLabel,
                       })
                     }}
                     className="h-9.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black inline-flex items-center gap-2 transition-all active:scale-95 cursor-pointer shadow-xs"
@@ -3655,6 +3658,7 @@ onClick={() => handleExportDataFormat('xlsx')}
                         backAddress: idCardBackAddress,
                         backShowQr: idCardBackShowQr,
                         customLogo: idCardCustomLogo,
+                        unitLabel: idCardUnitLabel,
                       })
                     }}
                     className="h-9.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center gap-2 transition-all active:scale-95 cursor-pointer border-2 border-emerald-600 shadow-md shadow-emerald-600/20"
@@ -3759,6 +3763,7 @@ onClick={() => handleExportDataFormat('xlsx')}
  backAddress={idCardBackAddress}
  backShowQr={idCardBackShowQr}
  customLogo={idCardCustomLogo}
+ unitLabel={idCardUnitLabel}
  onElementMove={handleElementMove}
  />
  </div>
@@ -3986,6 +3991,20 @@ onClick={() => handleExportDataFormat('xlsx')}
 
  {/* Tagline & Motto Customizer */}
  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3 dark:border-emerald-800/60 dark:bg-slate-800/60 space-y-2">
+ <div className="space-y-1">
+ <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Nama Unit di Kartu (Khusus Kartu)</label>
+ <input
+ type="text"
+ value={idCardUnitLabel}
+ onChange={(e) => setIdCardUnitLabel(e.target.value)}
+ placeholder={showIdCardModal?.unit_name || 'Nama Unit Pendidikan'}
+ className="w-full rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 px-2.5 py-1 text-xs focus:border-emerald-500 focus:outline-none dark:bg-slate-900 dark:text-white font-medium"
+ />
+ <p className="text-[10px] text-slate-500 dark:text-slate-400">
+ Hanya mengubah tampilan kartu ini, tidak mengubah Master Unit Pendidikan.
+ </p>
+ </div>
+
  <div className="space-y-1">
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Tagline Sub-Header</label>
  <input

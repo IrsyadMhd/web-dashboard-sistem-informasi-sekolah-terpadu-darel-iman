@@ -73,8 +73,11 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
           print-color-adjust: exact !important;
           color-adjust: exact !important;
         }
-        #printable-id-card-root header.employee-id-card__brand {
+        #printable-id-card-root .employee-id-card--horizontal header.employee-id-card__brand {
           display: grid !important;
+        }
+        #printable-id-card-root .employee-id-card--vertical header.employee-id-card__brand {
+          display: flex !important;
         }
         .print-card-container {
           display: flex !important;
@@ -233,6 +236,7 @@ export function printStudentIdCard({
   backAddress,
   backShowQr = true,
   customLogo = '',
+  unitLabel,
 }) {
   if (!data) return
 
@@ -264,6 +268,7 @@ export function printStudentIdCard({
     headerMotto,
     footerMotto,
     customLogo,
+    unitLabel,
     isPrint: true,
   }
 
@@ -388,6 +393,7 @@ export function printEmployeeIdCard({
   backAddress,
   backShowQr = true,
   customLogo = '',
+  unitLabel,
 }) {
   const empData = employee || data
   if (!empData) return
@@ -418,6 +424,7 @@ export function printEmployeeIdCard({
     headerMotto,
     footerMotto,
     customLogo,
+    unitLabel,
     isPrint: true,
   }
 
