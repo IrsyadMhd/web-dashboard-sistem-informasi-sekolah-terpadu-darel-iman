@@ -232,6 +232,7 @@ export function printStudentIdCard({
   backRules,
   backAddress,
   backShowQr = true,
+  customLogo = '',
 }) {
   if (!data) return
 
@@ -262,6 +263,7 @@ export function printStudentIdCard({
     showWave,
     headerMotto,
     footerMotto,
+    customLogo,
     isPrint: true,
   }
 
@@ -385,6 +387,7 @@ export function printEmployeeIdCard({
   backRules,
   backAddress,
   backShowQr = true,
+  customLogo = '',
 }) {
   const empData = employee || data
   if (!empData) return
@@ -414,6 +417,7 @@ export function printEmployeeIdCard({
     showWave,
     headerMotto,
     footerMotto,
+    customLogo,
     isPrint: true,
   }
 

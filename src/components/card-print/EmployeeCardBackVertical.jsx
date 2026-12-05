@@ -17,6 +17,7 @@ export default function EmployeeCardBackVertical({
  backRules,
  backAddress,
  backShowQr = true,
+ customLogo = '',
 }) {
  const storePengaturan = usePengaturanStore((state) => state.pengaturan)
  if (!employee) return null
@@ -37,7 +38,7 @@ export default function EmployeeCardBackVertical({
  'YAYASAN DAR EL-IMAN'
 
  const appName = pengaturan?.application_name || 'ISLAMIC SCHOOL'
- const logoUrl = getCardLogoUrl(pengaturan, employee)
+ const logoUrl = customLogo || '/logo.png'
 
  const defaultBackRules =
  pengaturan?.card_rules_employee ||

@@ -17,6 +17,7 @@ export default function EmployeeCardBackHorizontal({
  backRules,
  backAddress,
  backShowQr = true,
+ customLogo = '',
 }) {
  const storePengaturan = usePengaturanStore((state) => state.pengaturan)
  if (!employee) return null
@@ -40,7 +41,7 @@ export default function EmployeeCardBackHorizontal({
  'Yayasan'
 
  const appName = pengaturan?.application_name || pengaturan?.app_name || 'Dareliman Edu'
- const logoUrl = getCardLogoUrl(pengaturan, employee)
+ const logoUrl = customLogo || '/logo.png'
 
  const defaultBackRules = `1. Kartu ini adalah milik resmi ${schoolName}.\n2. Wajib dibawa & dikenakan selama jam kerja.\n3. Apabila menemukan kartu ini, harap mengembalikan ke kantor yayasan.\n4. QR Code digunakan untuk absensi & verifikasi Dareliman Edu.`
  const resolvedRulesText = backRules

@@ -761,6 +761,39 @@ export default function EmployeesPage() {
  const [idCardBackAddress, setIdCardBackAddress] = useState('')
  const [idCardBackShowQr, setIdCardBackShowQr] = useState(true)
  const [idCardPrintSides, setIdCardPrintSides] = useState('both') // 'both' | 'front' | 'back'
+ const [idCardCustomLogo, setIdCardCustomLogo] = useState(() => localStorage.getItem('employee-id-card-custom-logo') || '')
+ const idCardLogoInputRef = useRef(null)
+
+ const handleIdCardLogoUpload = (e) => {
+ const file = e.target.files?.[0]
+ if (!file) return
+ if (!file.type.startsWith('image/')) {
+ notify('File logo harus berupa gambar (PNG, JPG, SVG, WEBP).', 'error')
+ return
+ }
+ if (file.size > 2 * 1024 * 1024) {
+ notify('Ukuran file logo maksimal 2 MB.', 'error')
+ return
+ }
+ const reader = new FileReader()
+ reader.onload = () => {
+ const dataUrl = typeof reader.result === 'string' ? reader.result : ''
+ if (dataUrl) {
+ setIdCardCustomLogo(dataUrl)
+ localStorage.setItem('employee-id-card-custom-logo', dataUrl)
+ notify('Logo kartu pegawai berhasil diperbarui.', 'success')
+ }
+ }
+ reader.readAsDataURL(file)
+ e.target.value = ''
+ }
+
+ const handleResetIdCardLogo = () => {
+ setIdCardCustomLogo('')
+ localStorage.removeItem('employee-id-card-custom-logo')
+ if (idCardLogoInputRef.current) idCardLogoInputRef.current.value = ''
+ notify('Logo kartu dikembalikan ke default.', 'success')
+ }
 
  const handleElementMove = useCallback((key, pos) => {
  setIdCardLayoutConfig((prev) => ({
@@ -3592,6 +3625,7 @@ onClick={() => handleExportDataFormat('xlsx')}
                         backRules: idCardBackRules,
                         backAddress: idCardBackAddress,
                         backShowQr: idCardBackShowQr,
+                        customLogo: idCardCustomLogo,
                       })
                     }}
                     className="h-9.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black inline-flex items-center gap-2 transition-all active:scale-95 cursor-pointer shadow-xs"
@@ -3620,6 +3654,7 @@ onClick={() => handleExportDataFormat('xlsx')}
                         backRules: idCardBackRules,
                         backAddress: idCardBackAddress,
                         backShowQr: idCardBackShowQr,
+                        customLogo: idCardCustomLogo,
                       })
                     }}
                     className="h-9.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center gap-2 transition-all active:scale-95 cursor-pointer border-2 border-emerald-600 shadow-md shadow-emerald-600/20"
@@ -3723,6 +3758,7 @@ onClick={() => handleExportDataFormat('xlsx')}
  backRules={idCardBackRules}
  backAddress={idCardBackAddress}
  backShowQr={idCardBackShowQr}
+ customLogo={idCardCustomLogo}
  onElementMove={handleElementMove}
  />
  </div>
@@ -3827,6 +3863,51 @@ onClick={() => handleExportDataFormat('xlsx')}
  </button>
  </div>
  )}
+ </div>
+
+ {/* Upload Logo Kartu (Lokal / Tanpa Database) */}
+ <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 p-3 space-y-2">
+ <div className="flex items-center justify-between gap-2">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <img
+ src={idCardCustomLogo || '/logo.png'}
+ alt="Preview Logo Kartu"
+ className="h-9 w-9 object-contain shrink-0"
+ />
+ <div className="min-w-0">
+ <h4 className="text-xs font-bold text-slate-800 dark:text-slate-100">Logo Kartu Pegawai</h4>
+ <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+ {idCardCustomLogo ? 'Logo custom aktif (lokal)' : 'Menggunakan logo default (/logo.png)'}
+ </p>
+ </div>
+ </div>
+ <div className="flex items-center gap-1.5 shrink-0">
+ <input
+ ref={idCardLogoInputRef}
+ type="file"
+ accept="image/*"
+ onChange={handleIdCardLogoUpload}
+ className="hidden"
+ />
+ <button
+ type="button"
+ onClick={() => idCardLogoInputRef.current?.click()}
+ className="h-8 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold inline-flex items-center gap-1 transition-all active:scale-95 cursor-pointer"
+ >
+ <FaUpload className="size-3" /> Upload
+ </button>
+ {idCardCustomLogo && (
+ <button
+ type="button"
+ onClick={handleResetIdCardLogo}
+ className="h-8 px-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 text-[11px] font-bold cursor-pointer"
+ title="Kembalikan ke logo default"
+ >
+ Reset
+ </button>
+ )}
+ </div>
+ </div>
  </div>
 
  {/* Frame & Shape Customizer */}

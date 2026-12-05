@@ -24,6 +24,7 @@ export default function EmployeeIdCard({
  backRules,
  backAddress,
  backShowQr = true,
+ customLogo = '',
  onElementMove,
 }) {
  const cardProps = {
@@ -45,6 +46,7 @@ export default function EmployeeIdCard({
  backRules,
  backAddress,
  backShowQr,
+ customLogo,
  onElementMove,
  }
 

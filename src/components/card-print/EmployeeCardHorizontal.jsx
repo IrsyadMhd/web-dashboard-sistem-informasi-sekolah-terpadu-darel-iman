@@ -20,6 +20,7 @@ export default function EmployeeCardHorizontal({
  showWave = true,
  headerMotto,
  footerMotto,
+ customLogo = '',
  onElementMove,
 }) {
  const [activeDragKey, setActiveDragKey] = useState(null)
@@ -43,7 +44,7 @@ export default function EmployeeCardHorizontal({
  pengaturan?.school_name ||
  'Yayasan Pendidikan Islam'
  const appName = pengaturan?.application_name || 'ISLAMIC SCHOOL'
- const logoUrl = getCardLogoUrl(pengaturan, employee)
+ const logoUrl = customLogo || '/logo.png'
  const activeHeaderMotto = headerMotto || pengaturan?.motto || 'Berilmu, Berakhlak, Beramal'
  const activeFooterMotto = footerMotto || pengaturan?.card_footer_motto || 'Generasi Beriman, Berilmu,\nBerakhlak Mulia'
  const namaLengkap = `${employee.gelar_depan ? `${employee.gelar_depan} ` : ''}${employee.nama_lengkap || ''}${employee.gelar_belakang ? `, ${employee.gelar_belakang}` : ''}`
@@ -149,24 +150,6 @@ export default function EmployeeCardHorizontal({
  <small>{appName}</small>
  <em>{activeHeaderMotto}</em>
  </header>
-
- <span
- className={`employee-id-card__label ${isEditing ? 'employee-id-draggable' : ''} ${activeDragKey === 'label' ? 'is-dragging' : ''}`}
- style={getStyle('label')}
- onMouseDown={(e) => {
- if (isEditing) {
- e.preventDefault()
- handleStartDrag('label', e.clientX, e.clientY)
- }
- }}
- onTouchStart={(e) => {
- if (isEditing && e.touches[0]) {
- handleStartDrag('label', e.touches[0].clientX, e.touches[0].clientY)
- }
- }}
- >
- KARTU PEGAWAI
- </span>
 
  <div
  className={`employee-id-card__photo employee-id-card__photo--${photoShape} ${isEditing ? 'employee-id-draggable' : ''} ${activeDragKey === 'photo' ? 'is-dragging' : ''
