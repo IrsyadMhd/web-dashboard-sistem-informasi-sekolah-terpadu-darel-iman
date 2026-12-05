@@ -57,6 +57,7 @@ export default function EmployeeCardBackHorizontal({
 
  return (
  <article
+ id={isPrint ? undefined : 'printable-employee-card'}
  className={`employee-id-card employee-id-card--horizontal employee-id-card--${template} employee-id-card--frame-${frameStyle} ${
  isPrint ? 'employee-card-print-canvas--horizontal' : ''
  }`}
@@ -116,7 +117,7 @@ export default function EmployeeCardBackHorizontal({
  value={qrPayload || employee.niy || employee.email || 'DARELIMAN-EDU'}
  size={76}
  level="M"
- marginSize={2}
+ marginSize={4}
  bgColor="#ffffff"
  fgColor="#0f172a"
  />
