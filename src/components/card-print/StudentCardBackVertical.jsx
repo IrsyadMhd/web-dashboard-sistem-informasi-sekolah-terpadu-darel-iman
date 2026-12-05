@@ -189,14 +189,14 @@ export default function StudentCardBackVertical({
 
  <div className="relative z-10 flex w-full items-center justify-center text-center text-xs">
  <div className="min-w-0">
- <p className="text-[8px] font-semibold text-emerald-50 leading-tight">
- {backAddress ? backAddress.split('\n')[0] : (pengaturan?.address || '-')}
+ {(backAddress || [pengaturan?.address || '-', [pengaturan?.phone ? `Telp: ${pengaturan.phone}` : '', pengaturan?.website ? `Website: ${pengaturan.website}` : ''].filter(Boolean).join(' | ')].filter(Boolean).join('\n'))
+ .split('\n')
+ .filter(Boolean)
+ .map((line, idx) => (
+ <p key={idx} className={`${idx === 0 ? 'text-[8px] font-semibold text-emerald-50' : 'text-[7.5px] font-medium text-emerald-100'} leading-tight`}>
+ {line}
  </p>
- <p className="text-[7.5px] font-medium text-emerald-100 leading-tight">
- {backAddress && backAddress.includes('\n')
- ? backAddress.split('\n').slice(1).join(' | ')
- : `${pengaturan?.phone ? `Telp: ${pengaturan.phone}` : ''}${pengaturan?.website ? ` | Website: ${pengaturan.website}` : ''}`}
- </p>
+ ))}
  </div>
  </div>
  </footer>

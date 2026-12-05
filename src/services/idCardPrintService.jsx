@@ -79,7 +79,7 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
         #printable-id-card-root .employee-id-card--vertical header.employee-id-card__brand {
           display: flex !important;
         }
-        #printable-id-card-root article.employee-id-card > footer {
+        #printable-id-card-root article > footer {
           display: flex !important;
         }
         .print-card-container {
