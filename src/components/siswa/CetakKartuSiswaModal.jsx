@@ -15,7 +15,7 @@ import {
 } from 'react-icons/fa'
 import { QRCodeSVG } from 'qrcode.react'
 import { toPng } from 'html-to-image'
-import { BookOpen, CalendarDays, Camera, Droplets, IdCard, LoaderCircle, RotateCcw, School, Search, ShieldCheck, UserRound } from 'lucide-react'
+import { BookOpen, CalendarDays, Camera, Droplets, IdCard, LoaderCircle, RotateCcw, School, Search, ShieldCheck, Upload, UserRound } from 'lucide-react'
 import { studentService } from '../../services/studentService'
 import { usePengaturanStore } from '../../stores/pengaturanStore'
 import PersonAvatar from '../ui/PersonAvatar'
@@ -178,6 +178,40 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  )
  const [backShowQr, setBackShowQr] = useState(true)
  const [printSides, setPrintSides] = useState('both') // 'both' | 'front' | 'back'
+ const [customLogo, setCustomLogo] = useState(() => localStorage.getItem('student-id-card-custom-logo') || '')
+ const [unitLabel, setUnitLabel] = useState('')
+ const logoInputRef = useRef(null)
+
+ const handleLogoUpload = (e) => {
+ const file = e.target.files?.[0]
+ if (!file) return
+ if (!file.type.startsWith('image/')) {
+ setToast({ tone: 'danger', title: 'Format Tidak Didukung', message: 'File logo harus berupa gambar (PNG, JPG, SVG, WEBP).' })
+ return
+ }
+ if (file.size > 2 * 1024 * 1024) {
+ setToast({ tone: 'danger', title: 'Ukuran Terlalu Besar', message: 'Ukuran file logo maksimal 2 MB.' })
+ return
+ }
+ const reader = new FileReader()
+ reader.onload = () => {
+ const dataUrl = typeof reader.result === 'string' ? reader.result : ''
+ if (dataUrl) {
+ setCustomLogo(dataUrl)
+ localStorage.setItem('student-id-card-custom-logo', dataUrl)
+ setToast({ tone: 'success', title: 'Logo Diperbarui', message: 'Logo kartu siswa berhasil diperbarui.' })
+ }
+ }
+ reader.readAsDataURL(file)
+ e.target.value = ''
+ }
+
+ const handleResetLogo = () => {
+ setCustomLogo('')
+ localStorage.removeItem('student-id-card-custom-logo')
+ if (logoInputRef.current) logoInputRef.current.value = ''
+ setToast({ tone: 'success', title: 'Logo Default', message: 'Logo kartu dikembalikan ke default (/logo.png).' })
+ }
 
  // Additional Front Style States (Matching Employee Settings)
  const [frameStyle, setFrameStyle] = useState('standard') // 'standard' | 'rounded' | 'double' | 'glow'
@@ -192,8 +226,19 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  )
 
  useEffect(() => {
- if (pengaturan?.card_rules_student && !backRules) {
- setBackRules(pengaturan.card_rules_student)
+ const initialUnit = data?.unit && data.unit !== '-' ? data.unit : ''
+ setUnitLabel(initialUnit)
+ if (!backRules) {
+ const foundationLabel =
+ pengaturan?.school_name ||
+ pengaturan?.institution_name ||
+ pengaturan?.nama_yayasan ||
+ 'YAYASAN DAR EL - IMAN'
+ const unitOrAppLabel = initialUnit || pengaturan?.application_name || 'Islamic School'
+ setBackRules(
+ pengaturan?.card_rules_student ||
+ `1. Kartu ini adalah kartu identitas resmi siswa ${foundationLabel}.\n2. Wajib dibawa & dikenakan selama jam KBM sekolah.\n3. Apabila menemukan kartu ini, harap mengembalikan ke piket sekolah.\n4. QR Code digunakan untuk absensi gerbang & verifikasi ${unitOrAppLabel}.`
+ )
  }
  if (!backAddress) {
  setBackAddress(getStudentUnitAddress(data, pengaturan))
@@ -371,6 +416,8 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  backRules,
  backAddress,
  backShowQr,
+ customLogo,
+ unitLabel,
  })
  }
 
@@ -398,6 +445,8 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  backRules,
  backAddress,
  backShowQr,
+ customLogo,
+ unitLabel,
  })
  }
 
@@ -613,8 +662,66 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  </div>
  </div>
 
+ {/* Logo Kartu Siswa (Lokal / Tanpa Database) */}
+ <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 p-3 space-y-2">
+ <div className="flex items-center justify-between gap-2">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <img
+ src={customLogo || '/logo.png'}
+ alt="Preview Logo Kartu"
+ className="h-9 w-9 object-contain shrink-0"
+ />
+ <div className="min-w-0">
+ <h4 className="text-xs font-bold text-slate-800 dark:text-slate-100">Logo Kartu Siswa</h4>
+ <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+ {customLogo ? 'Logo custom aktif (lokal)' : 'Menggunakan logo default (/logo.png)'}
+ </p>
+ </div>
+ </div>
+ <div className="flex items-center gap-1.5 shrink-0">
+ <input
+ ref={logoInputRef}
+ type="file"
+ accept="image/*"
+ onChange={handleLogoUpload}
+ className="hidden"
+ />
+ <button
+ type="button"
+ onClick={() => logoInputRef.current?.click()}
+ className="h-8 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold inline-flex items-center gap-1 transition-all active:scale-95 cursor-pointer"
+ >
+ <Upload className="size-3" /> Upload
+ </button>
+ {customLogo && (
+ <button
+ type="button"
+ onClick={handleResetLogo}
+ className="h-8 px-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 text-[11px] font-bold cursor-pointer"
+ title="Kembalikan ke logo default"
+ >
+ Reset
+ </button>
+ )}
+ </div>
+ </div>
+ </div>
+
  {/* Tagline & Motto Customizer */}
  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3 space-y-2">
+ <div className="space-y-1">
+ <label className="block text-xs font-semibold text-slate-700">Nama Unit di Kartu (Khusus Kartu)</label>
+ <input
+ type="text"
+ value={unitLabel}
+ onChange={(e) => setUnitLabel(e.target.value)}
+ placeholder={data?.unit && data.unit !== '-' ? data.unit : 'Nama Unit Pendidikan'}
+ className="w-full rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 px-2.5 py-1 text-xs focus:border-emerald-500 focus:outline-none font-medium"
+ />
+ <p className="text-[10px] text-slate-500">
+ Hanya mengubah tampilan kartu ini, tidak mengubah Master Unit Pendidikan.
+ </p>
+ </div>
  <div className="space-y-1">
  <label className="block text-xs font-semibold text-slate-700">Tagline Sub-Header</label>
  <input
@@ -894,6 +1001,8 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  backRules={backRules}
  backAddress={backAddress}
  backShowQr={backShowQr}
+ customLogo={customLogo}
+ unitLabel={unitLabel}
  />
  </div>
  </div>

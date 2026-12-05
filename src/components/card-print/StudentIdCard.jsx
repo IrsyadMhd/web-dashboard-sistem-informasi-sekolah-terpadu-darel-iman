@@ -22,6 +22,8 @@ export default function StudentIdCard({
  headerMotto,
  footerMotto,
  backShowQr = true,
+ customLogo = '',
+ unitLabel,
 }) {
  const orientation = config.orientation || 'horizontal'
 
@@ -43,6 +45,8 @@ export default function StudentIdCard({
  backRules,
  backAddress,
  backShowQr,
+ customLogo,
+ unitLabel,
  }
 
  if (cardSide === 'back') {

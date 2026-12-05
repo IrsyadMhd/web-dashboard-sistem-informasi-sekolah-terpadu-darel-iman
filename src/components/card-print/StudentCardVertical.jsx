@@ -32,6 +32,8 @@ export default function StudentCardVertical({
  showWave = true,
  headerMotto,
  footerMotto,
+ customLogo = '',
+ unitLabel,
 }) {
  const instanceId = useId().replace(/:/g, '')
  const headerGradId = `headerGradV_${instanceId}`
@@ -65,8 +67,9 @@ export default function StudentCardVertical({
  ) ||
  pengaturan?.school_name ||
  'Yayasan Pendidikan Islam'
- const logo = getCardLogoUrl(pengaturan, data)
+ const logo = customLogo || '/logo.png'
  const brandTitle = sekolah.replace(/^YAYASAN\s*/i, '').replace(/\s*-\s*/g, '-').trim()
+ const unitDisplayName = unitLabel || (typeof data?.unit === 'object' ? data.unit?.name : data?.unit) || pengaturan?.application_name || 'Islamic School'
  const activeHeaderMotto = headerMotto || pengaturan?.motto || 'Berilmu, Berakhlak, Beramal'
  const activeFooterMotto = footerMotto || pengaturan?.card_footer_motto || 'Sekolah Unggulan\nBerbasis Al-Qur\'an'
 
@@ -115,7 +118,7 @@ export default function StudentCardVertical({
 
  {/* Top Header Arc Banner SVG */}
  {showWave && (
- <div className="absolute top-0 left-0 right-0 h-[140px] z-10 text-white flex flex-col justify-between p-3.5">
+ <div className="absolute top-0 left-0 right-0 h-[142px] z-10 text-white flex flex-col items-center pt-2 px-3.5 text-center">
  <svg
  viewBox="0 0 340 140"
  className="absolute inset-0 w-full h-full z-0 pointer-events-none"
@@ -134,19 +137,21 @@ export default function StudentCardVertical({
  />
  </svg>
 
- {/* Header Left Branding */}
- <div className="relative z-10 flex items-center">
+ {/* Header Centered Branding */}
+ <div className="relative z-10 flex flex-col items-center text-center">
  {showLogo && (
- <div
- className="w-11 h-11 rounded-full bg-white flex items-center justify-center p-0.5 overflow-hidden shrink-0 shadow-md mr-2"
- style={{ border: `2px solid ${accentColor}` }}
- >
+ <div className="w-9 h-9 bg-transparent flex items-center justify-center shrink-0 mb-1">
  {logo ? (
  <img
  src={logo}
  alt="Logo situs"
  className="h-full w-full object-contain"
  onError={(e) => {
+ if (!e.currentTarget.dataset.fallbackUsed) {
+ e.currentTarget.dataset.fallbackUsed = '1'
+ e.currentTarget.src = '/logo.png'
+ return
+ }
  e.currentTarget.style.display = 'none'
  if (e.currentTarget.nextElementSibling) {
  e.currentTarget.nextElementSibling.style.display = 'flex'
@@ -155,41 +160,23 @@ export default function StudentCardVertical({
  />
  ) : null}
  <span
- className="items-center justify-center font-black text-xs uppercase"
- style={{ display: logo ? 'none' : 'flex', color: primaryColor }}
+ className="items-center justify-center font-black text-xs uppercase text-white"
+ style={{ display: logo ? 'none' : 'flex' }}
  >
  <FaGraduationCap className="text-xl" />
  </span>
  </div>
  )}
- <div className="flex flex-col min-w-0 text-white">
- <span className="text-[7.5px] font-black uppercase tracking-[0.2em] text-emerald-100/90 leading-none">
- YAYASAN
- </span>
- <h3 className="text-sm font-black uppercase tracking-tight text-white leading-none my-0.5">
- {brandTitle}
+ <div className="flex flex-col items-center min-w-0 text-white">
+ <h3 className="text-[13px] font-black uppercase tracking-tight text-white leading-none">
+ {sekolah}
  </h3>
- <span className="text-[8px] font-semibold text-emerald-100/90 tracking-wide leading-none">
- Islamic School
+ <span className="text-[8px] font-bold text-emerald-100/95 tracking-wide leading-tight mt-0.5">
+ {unitDisplayName}
  </span>
- </div>
- </div>
-
- {/* Header Right Tab & Motto */}
- <div className="absolute top-0 right-4 px-3.5 py-1 z-20 flex items-center justify-center">
- <svg className="absolute inset-0 w-full h-full z-0 pointer-events-none" preserveAspectRatio="none" viewBox="0 0 110 24">
- <path d="M 0 0 L 110 0 L 110 14 C 110 20, 102 24, 94 24 L 16 24 C 8 24, 0 20, 0 14 Z" fill={primaryColor} />
- </svg>
- <span className="relative z-10 text-white text-[9px] font-black uppercase tracking-widest">
- KARTU PELAJAR
- </span>
- </div>
- <div className="absolute top-[28px] right-4 text-right z-20">
- <p className="text-[8.5px] font-bold italic text-emerald-100/90">
+ <p className="text-[7px] font-semibold italic text-emerald-100/85 mt-0.5 leading-none">
  {activeHeaderMotto}
  </p>
- <div className="flex justify-end mt-0.5">
- <Sparkles className="h-3 w-3" style={{ color: accentColor }} />
  </div>
  </div>
  </div>
@@ -197,7 +184,7 @@ export default function StudentCardVertical({
 
  {/* Student Photo Box (Overlapping top header arc) */}
  {showPhoto && (
- <div className="absolute top-[66px] left-1/2 -translate-x-1/2 w-[126px] h-[140px] z-20 bg-white p-1 rounded-xl border-2 border-emerald-200/80 shadow-md flex items-center justify-center">
+ <div className="absolute top-[94px] left-1/2 -translate-x-1/2 w-[100px] h-[108px] z-20 bg-white p-1 rounded-xl border-2 border-emerald-200/80 shadow-md flex items-center justify-center">
  <div
  className={`w-full h-full overflow-hidden ${photoShapeClass} bg-emerald-50 flex items-center justify-center`}
  style={{ backgroundColor: data.foto ? undefined : primaryColor }}
