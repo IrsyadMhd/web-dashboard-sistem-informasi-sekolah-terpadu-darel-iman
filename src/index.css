@@ -4548,9 +4548,6 @@ body {
   display: grid;
   grid-template-columns: minmax(360px, 1.2fr) minmax(340px, 1fr);
   gap: 20px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  max-height: calc(100dvh - 180px);
   align-items: start;
   padding: 16px 20px;
   background:

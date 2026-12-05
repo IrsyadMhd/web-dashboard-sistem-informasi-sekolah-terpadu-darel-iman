@@ -3546,7 +3546,7 @@ onClick={() => handleExportDataFormat('xlsx')}
           badge="Kartu Identitas"
           description={showIdCardModal ? `Pratinjau dan kustomisasi layout ID Card untuk ${showIdCardModal.nama_lengkap}` : ''}
           maxWidth="max-w-4xl"
-          bodyClassName="p-4 overflow-hidden"
+          bodyClassName="p-4 overflow-y-auto"
           footer={
             showIdCardModal ? (
               <div className="flex flex-wrap items-center justify-between gap-2 w-full">
