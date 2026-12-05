@@ -139,11 +139,6 @@ export default function EmployeeCardBackHorizontal({
  </span>
  ))}
  </b>
- <span>
- TAHUN AJARAN
- <br />
- {employee?.academic_year || employee?.tahun_ajaran || pengaturan?.tahun_ajaran_aktif || '2026/2027'}
- </span>
  </footer>
  </article>
  )
