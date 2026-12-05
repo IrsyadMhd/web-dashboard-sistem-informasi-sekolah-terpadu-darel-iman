@@ -101,8 +101,7 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
           page-break-inside: avoid !important;
           break-inside: avoid !important;
           border: none !important;
-          border-radius: 0 !important;
-          background: #ffffff !important;
+          background: transparent !important;
           -webkit-print-color-adjust: exact !important;
           print-color-adjust: exact !important;
           box-shadow: none !important;
@@ -130,8 +129,6 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
           transform: scale(0.599074) !important;
           transform-origin: top left !important;
           box-shadow: none !important;
-          border: none !important;
-          border-radius: 0 !important;
         }
         .print-card-box--vertical {
           width: 54.0mm !important;
@@ -146,8 +143,7 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
           page-break-inside: avoid !important;
           break-inside: avoid !important;
           border: none !important;
-          border-radius: 0 !important;
-          background: #ffffff !important;
+          background: transparent !important;
           -webkit-print-color-adjust: exact !important;
           print-color-adjust: exact !important;
           box-shadow: none !important;
@@ -175,8 +171,6 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
           transform: scale(0.61845) !important;
           transform-origin: top left !important;
           box-shadow: none !important;
-          border: none !important;
-          border-radius: 0 !important;
         }
         .print-page-break {
           page-break-after: always !important;

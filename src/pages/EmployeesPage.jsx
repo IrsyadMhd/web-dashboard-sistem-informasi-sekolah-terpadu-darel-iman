@@ -746,7 +746,7 @@ export default function EmployeesPage() {
  const [showIdCardModal, setShowIdCardModal] = useState(null)
  const [selectedIdCardTemplate, setSelectedIdCardTemplate] = useState('green')
  const [idCardOrientation, setIdCardOrientation] = useState(() => localStorage.getItem('employee-id-card-orientation') || 'vertical')
- const [isDragModeEnabled, setIsDragModeEnabled] = useState(false)
+ const [isDragModeEnabled, setIsDragModeEnabled] = useState(true)
  const [idCardLayoutConfig, setIdCardLayoutConfig] = useState({})
  const [idCardFrameStyle, setIdCardFrameStyle] = useState('standard')
  const [idCardPhotoShape, setIdCardPhotoShape] = useState('rounded')
@@ -3634,7 +3634,7 @@ onClick={() => handleExportDataFormat('xlsx')}
           {showIdCardModal && (
  <div className="employee-id-preview">
  {/* Card View Box with Orientation & Front/Back Switch */}
- <div className="flex flex-col items-center gap-3">
+ <div className="flex flex-col items-center gap-3 w-full max-w-full overflow-x-auto pb-2">
  <div className="flex flex-wrap items-center justify-center gap-2">
  {/* Orientation Switch */}
  <div className="flex items-center gap-1 rounded-xl bg-slate-200/80 p-1 dark:bg-slate-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 shadow-2xs">
@@ -3687,6 +3687,19 @@ onClick={() => handleExportDataFormat('xlsx')}
  🃏 Sisi Belakang
  </button>
  </div>
+
+ {/* Quick Drag Mode Toggle */}
+ <button
+ type="button"
+ onClick={() => setIsDragModeEnabled((v) => !v)}
+ className={`px-3 py-1.5 text-xs font-extrabold rounded-xl border transition-all cursor-pointer shadow-2xs ${
+ isDragModeEnabled
+ ? 'bg-amber-500 text-white border-amber-500'
+ : 'bg-slate-200/80 text-slate-700 border-emerald-200/80 dark:bg-slate-800 dark:text-slate-300'
+ }`}
+ >
+ ✋ {isDragModeEnabled ? 'Mode Geser: Aktif' : 'Mode Geser: Mati'}
+ </button>
  </div>
 
  <EmployeeIdCard
