@@ -106,6 +106,19 @@ export default function StudentWalletWorkspace({ studentId, student }) {
     loadWalletData(false)
   }, [loadWalletData])
 
+  // Refresh instan saat ada broadcast WebSocket dompet/notifikasi
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const onRealtime = (e) => {
+      const mod = e?.detail?.module
+      if (mod === 'wallet' || mod === 'notification') {
+        loadWalletData(true)
+      }
+    }
+    window.addEventListener('simsit:realtime', onRealtime)
+    return () => window.removeEventListener('simsit:realtime', onRealtime)
+  }, [loadWalletData])
+
   const activeTopup = summary?.active_topup || null
   const limits = summary?.limits || {}
   const spentToday = Number(limits.spent_today || 0)
