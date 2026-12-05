@@ -6364,9 +6364,9 @@ body[data-auth-popup-open] .auth-impersonating-banner {
   /* Sembunyikan chrome UI, sidebar, topbar, & footer modal saat mencetak */
   .sidebar,
   .topbar,
-  header,
+  header:not(.print-letterhead):not(.employee-id-card__brand),
   nav,
-  footer,
+  footer:not(#printable-id-card-root footer),
   button,
   .no-print,
   .print\:hidden,
@@ -6491,7 +6491,7 @@ body[data-auth-popup-open] .auth-impersonating-banner {
   }
 
   /* Styling badge saat dicetak */
-  span[class*="rounded-"] {
+  span[class*="rounded-"]:not(#printable-id-card-root span) {
     border: 1px solid #94a3b8 !important;
     background: #f8fafc !important;
     color: #0f172a !important;

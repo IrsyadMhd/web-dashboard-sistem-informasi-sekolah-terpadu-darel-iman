@@ -32,8 +32,8 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
   if (!styleEl) {
     styleEl = document.createElement('style')
     styleEl.id = 'printable-id-card-global-style'
-    document.head.appendChild(styleEl)
   }
+  document.head.appendChild(styleEl)
   const isHoriz = orientation === 'horizontal'
   const pageSize = isHoriz ? '85.6mm 54.0mm' : '54.0mm 85.6mm'
   styleEl.innerHTML = `
@@ -77,6 +77,9 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
           display: grid !important;
         }
         #printable-id-card-root .employee-id-card--vertical header.employee-id-card__brand {
+          display: flex !important;
+        }
+        #printable-id-card-root article.employee-id-card > footer {
           display: flex !important;
         }
         .print-card-container {
