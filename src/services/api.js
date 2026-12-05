@@ -50,6 +50,9 @@ export const resolveApiBaseUrl = () => {
     : 'http://localhost:8000/api'
 }
 
+export const resolveBackendOrigin = () =>
+  resolveApiBaseUrl().replace(/\/api(\/v1)?\/?$/, '')
+
 export const api = axios.create({
   baseURL: resolveApiBaseUrl(),
   headers: {

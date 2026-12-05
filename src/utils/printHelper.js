@@ -11,7 +11,7 @@
  *              Izin Operasional / NPSN        [JENIS UNIT]
  */
 
-import { api } from '../services/api'
+import { api, resolveBackendOrigin } from '../services/api'
 import { globalToast as toast } from '../components/app/ToastProvider'
 import {
   isBoardingStudent,
@@ -25,9 +25,9 @@ import {
 // ============================================================================
 export function getBackendOrigin() {
   try {
-    const rawApiUrl = import.meta.env?.VITE_API_BASE_URL || import.meta.env?.VITE_BACKEND_URL || api?.defaults?.baseURL
-    if (rawApiUrl && typeof rawApiUrl === 'string' && (rawApiUrl.startsWith('http://') || rawApiUrl.startsWith('https://'))) {
-      return new URL(rawApiUrl).origin
+    const resolved = resolveBackendOrigin()
+    if (resolved && (resolved.startsWith('http://') || resolved.startsWith('https://'))) {
+      return new URL(resolved).origin
     }
   } catch (_) {}
   if (typeof window !== 'undefined' && window.location?.origin) {

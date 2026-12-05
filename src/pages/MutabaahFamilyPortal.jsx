@@ -1,4 +1,5 @@
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
+import { resolveApiBaseUrl } from "../services/api"
 import HeroUiFilterSelect from "../components/ui/HeroUiFilterSelect"
 import AppModal from "../components/app/AppModal"
 import { useDebounce } from '../hooks/useDebounce'
@@ -1302,8 +1303,8 @@ export default function MutabaahFamilyPortal({ mode }) {
   <button
  type="button"
  onClick={() => {
- const base = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || '/api').replace(/\/api(\/v1)?\/?$/, '')
- window.open(`${base}/api/parent/mutabaah/${studentId}/weekly-pdf?range=${reportRange}&date=${date}&date_from=${reportDateFrom}&date_to=${reportDateTo}&scope=all`, '_blank')
+ const apiBase = resolveApiBaseUrl()
+ window.open(`${apiBase}/parent/mutabaah/${studentId}/weekly-pdf?range=${reportRange}&date=${date}&date_from=${reportDateFrom}&date_to=${reportDateTo}&scope=all`, '_blank')
  }}
  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white h-9.5 px-5 text-xs font-black border-2 border-emerald-600 shadow-md shadow-emerald-600/20 cursor-pointer"
  >
