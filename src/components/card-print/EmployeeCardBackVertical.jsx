@@ -90,8 +90,6 @@ export default function EmployeeCardBackVertical({
  <em>{backTitle || 'KETENTUAN KARTU PEGAWAI'}</em>
  </header>
 
- <span className="employee-id-card__label">SISI BELAKANG</span>
-
  {/* Main Content Area */}
  <div className="absolute top-[168px] left-[20px] right-[20px] bottom-[46px] flex flex-col justify-between items-center text-center text-slate-800 dark:text-slate-100 z-10 space-y-1.5">
  {/* Rules List */}

@@ -4829,7 +4829,7 @@ body {
   top: 0;
   left: -5%;
   width: 110%;
-  height: 162px;
+  height: 164px;
   border-bottom: 5px solid #f6c143;
   border-radius: 0 0 48% 48%;
   background: linear-gradient(125deg, var(--id-accent-dark), var(--id-accent));
@@ -4838,7 +4838,7 @@ body {
 .employee-id-card--vertical .employee-id-card__brand {
   position: absolute;
   z-index: 2;
-  top: 14px;
+  top: 22px;
   left: 20px;
   display: flex;
   flex-direction: column;
@@ -4897,10 +4897,10 @@ body {
 .employee-id-card--vertical .employee-id-card__photo {
   position: absolute;
   z-index: 3;
-  top: 112px;
+  top: 118px;
   left: 50%;
-  width: 116px;
-  height: 116px;
+  width: 112px;
+  height: 112px;
   margin: 0;
   transform: translateX(-50%);
   border: 5px solid #fff;

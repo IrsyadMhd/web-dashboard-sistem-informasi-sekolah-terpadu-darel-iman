@@ -94,8 +94,6 @@ export default function EmployeeCardBackHorizontal({
  <em>{backTitle || 'KETENTUAN KARTU PEGAWAI'}</em>
  </header>
 
- <span className="employee-id-card__label">SISI BELAKANG</span>
-
  {/* Main Content Area */}
  <div className="absolute top-[90px] left-[24px] right-[24px] bottom-[56px] flex gap-4 items-start text-slate-800 dark:text-slate-100 z-10">
  {/* Rules List */}
