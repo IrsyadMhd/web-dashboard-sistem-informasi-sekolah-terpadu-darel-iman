@@ -5002,6 +5002,8 @@ body {
 .employee-id-card--vertical > footer {
   min-height: 49px;
   padding: 8px 22px;
+  justify-content: center;
+  text-align: center;
 }
 
 .employee-id-card--horizontal {

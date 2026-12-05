@@ -1030,7 +1030,20 @@ export default function EmployeesPage() {
  if (showIdCardModal) {
  const defaultAddr = getEmployeeUnitAddress(showIdCardModal, unitsList, pengaturan)
  setIdCardBackAddress(defaultAddr)
- setIdCardUnitLabel(showIdCardModal?.unit_name || showIdCardModal?.unit?.name || '')
+ const initialUnitLabel = showIdCardModal?.unit_name || showIdCardModal?.unit?.name || ''
+ setIdCardUnitLabel(initialUnitLabel)
+ if (!idCardBackRules) {
+ const foundationLabel =
+ pengaturan?.school_name ||
+ pengaturan?.institution_name ||
+ pengaturan?.nama_yayasan ||
+ 'YAYASAN DAR EL - IMAN'
+ const unitOrAppLabel = initialUnitLabel || pengaturan?.application_name || 'Dareliman Edu'
+ setIdCardBackRules(
+ pengaturan?.card_rules_employee ||
+ `1. Kartu ini adalah milik resmi ${foundationLabel}.\n2. Wajib dibawa & dikenakan selama jam kerja.\n3. Apabila menemukan kartu ini, harap mengembalikan ke kantor yayasan.\n4. QR Code digunakan untuk absensi & verifikasi ${unitOrAppLabel}.`
+ )
+ }
 
  // Terbitkan token QR resmi otomatis jika ID Card pegawai belum memiliki qr_token
  if (showIdCardModal.id && !showIdCardModal.qr_token) {

@@ -44,7 +44,7 @@ export default function EmployeeCardBackHorizontal({
  const appName = unitLabel || employee?.unit_name || employee?.unit?.name || pengaturan?.application_name || pengaturan?.app_name || 'Dareliman Edu'
  const logoUrl = customLogo || '/logo.png'
 
- const defaultBackRules = `1. Kartu ini adalah milik resmi ${schoolName}.\n2. Wajib dibawa & dikenakan selama jam kerja.\n3. Apabila menemukan kartu ini, harap mengembalikan ke kantor yayasan.\n4. QR Code digunakan untuk absensi & verifikasi Dareliman Edu.`
+ const defaultBackRules = `1. Kartu ini adalah milik resmi ${schoolName}.\n2. Wajib dibawa & dikenakan selama jam kerja.\n3. Apabila menemukan kartu ini, harap mengembalikan ke kantor yayasan.\n4. QR Code digunakan untuk absensi & verifikasi ${appName}.`
  const resolvedRulesText = backRules
  ? backRules.replace(/Yayasan\s+Dar\s*el-?Iman/gi, schoolName)
  : defaultBackRules
@@ -123,9 +123,6 @@ export default function EmployeeCardBackHorizontal({
  bgColor="#ffffff"
  fgColor="#0f172a"
  />
- <span className="mt-1 text-[8.5px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-tighter">
- Verifikasi Dareliman Edu
- </span>
  </div>
  )}
  </div>

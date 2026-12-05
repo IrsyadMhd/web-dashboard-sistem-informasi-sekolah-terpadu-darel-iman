@@ -43,7 +43,7 @@ export default function EmployeeCardBackVertical({
 
  const defaultBackRules =
  pengaturan?.card_rules_employee ||
- `1. Kartu ini adalah milik resmi ${schoolName}.\n2. Wajib dibawa & dikenakan selama jam kerja.\n3. Apabila menemukan kartu ini, harap mengembalikan ke kantor yayasan.\n4. QR Code digunakan untuk absensi & verifikasi Dareliman Edu.`
+ `1. Kartu ini adalah milik resmi ${schoolName}.\n2. Wajib dibawa & dikenakan selama jam kerja.\n3. Apabila menemukan kartu ini, harap mengembalikan ke kantor yayasan.\n4. QR Code digunakan untuk absensi & verifikasi ${appName}.`
  const resolvedRulesText = backRules
  ? backRules.replace(/Yayasan\s+Dar\s*el-?Iman/gi, schoolName)
  : defaultBackRules
@@ -119,9 +119,6 @@ export default function EmployeeCardBackVertical({
  bgColor="#ffffff"
  fgColor="#0f172a"
  />
- <span className="mt-0.5 text-[8px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-tighter">
- Verifikasi Dareliman Edu
- </span>
  </div>
  )}
  </div>
