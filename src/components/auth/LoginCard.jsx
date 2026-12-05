@@ -7,6 +7,7 @@ import {
  FiX,
  FiUser,
  FiCameraOff,
+ FiLogIn,
 } from 'react-icons/fi'
 import { FaMosque } from 'react-icons/fa6'
 import { BsQrCode } from 'react-icons/bs'
@@ -329,7 +330,7 @@ export default function LoginCard({ onNavigate, onLoginSuccess }) {
  const namaAplikasi = (!rawApp || rawApp === 'Sistem Manajemen Sekolah Terpadu' || rawApp === 'Dareliman Edu') ? 'Dareliman Edu' : rawApp
 
  return (
- <div className="w-full max-w-md mx-auto bg-white dark:bg-slate-900 rounded-xl shadow-xl overflow-hidden border border-emerald-200/80 dark:border-emerald-800/60 transition-all duration-300">
+ <div className="w-full max-w-md mx-auto bg-white dark:bg-slate-900 rounded-3xl shadow-xl overflow-hidden border border-emerald-200/80 dark:border-emerald-800/60 transition-all duration-300">
 				{/* Top Header Banner */}
 				<div className="bg-gradient-to-br from-[#059669] via-emerald-800 to-emerald-950 px-6 py-6 sm:px-8 sm:py-7 text-white text-center relative overflow-hidden border-b border-emerald-600/30">
 					{/* Ambient Decorative Glows */}
@@ -527,7 +528,10 @@ export default function LoginCard({ onNavigate, onLoginSuccess }) {
  {(loading || successNotice) ? (
  <span>{successNotice ? 'Berhasil! Mengalihkan Sesi...' : 'Memverifikasi Hak Akses...'}</span>
  ) : (
- 'Masuk ke Sistem'
+ <>
+ <FiLogIn className="w-4 h-4" />
+ <span>Masuk ke Sistem</span>
+ </>
  )}
  </Button>
  </form>
@@ -546,7 +550,7 @@ export default function LoginCard({ onNavigate, onLoginSuccess }) {
  }}
  className="w-full h-9 px-3.5 bg-white hover:bg-emerald-50/60 text-slate-700 border border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700 rounded-lg text-sm font-medium inline-flex items-center justify-center gap-2 transition-all shadow-2xs cursor-pointer"
  >
- <BsQrCode className="w-4 h-4 text-white" />
+ <BsQrCode className="w-4 h-4 text-emerald-600" />
  <span>Scan QR ID Card Pegawai / Kartu Siswa</span>
  </button>
  </div>
