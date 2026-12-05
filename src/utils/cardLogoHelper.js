@@ -13,7 +13,7 @@ export function getCardLogoUrl(pengaturan = {}, data = {}) {
     data?.raw?.unit?.logo_url ||
     ''
 
-  if (!rawUrl) return ''
+  if (!rawUrl) return '/logo.png'
 
   if (typeof rawUrl === 'string') {
     if (rawUrl.startsWith('data:image')) return rawUrl

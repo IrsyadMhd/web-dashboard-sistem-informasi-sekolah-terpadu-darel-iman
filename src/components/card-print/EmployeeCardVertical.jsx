@@ -131,6 +131,11 @@ export default function EmployeeCardVertical({
  src={logoUrl}
  alt={`Logo ${schoolName}`}
  onError={(e) => {
+ if (!e.currentTarget.dataset.fallbackUsed) {
+ e.currentTarget.dataset.fallbackUsed = '1'
+ e.currentTarget.src = '/logo.png'
+ return
+ }
  e.currentTarget.style.display = 'none'
  if (e.currentTarget.nextElementSibling) {
  e.currentTarget.nextElementSibling.style.display = 'inline-block'
@@ -144,6 +149,24 @@ export default function EmployeeCardVertical({
  <small>{appName}</small>
  <em>{activeHeaderMotto}</em>
  </header>
+
+ <span
+ className={`employee-id-card__label ${isEditing ? 'employee-id-draggable' : ''} ${activeDragKey === 'label' ? 'is-dragging' : ''}`}
+ style={getStyle('label')}
+ onMouseDown={(e) => {
+ if (isEditing) {
+ e.preventDefault()
+ handleStartDrag('label', e.clientX, e.clientY)
+ }
+ }}
+ onTouchStart={(e) => {
+ if (isEditing && e.touches[0]) {
+ handleStartDrag('label', e.touches[0].clientX, e.touches[0].clientY)
+ }
+ }}
+ >
+ KARTU PEGAWAI
+ </span>
 
  <div
  className={`employee-id-card__photo employee-id-card__photo--${photoShape} ${isEditing ? 'employee-id-draggable' : ''} ${activeDragKey === 'photo' ? 'is-dragging' : ''
