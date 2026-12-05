@@ -164,7 +164,7 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
           min-height: 530px !important;
           max-width: none !important;
           max-height: none !important;
-          transform: scale(0.61845) !important;
+          transform: scale(0.6104) !important;
           transform-origin: top left !important;
           box-shadow: none !important;
         }
