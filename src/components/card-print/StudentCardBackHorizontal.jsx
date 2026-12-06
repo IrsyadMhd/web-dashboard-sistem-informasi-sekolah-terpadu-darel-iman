@@ -19,6 +19,8 @@ export default function StudentCardBackHorizontal({
  backRules,
  backAddress,
  backShowQr = true,
+ customLogo = '',
+ unitLabel,
 }) {
  const instanceId = useId().replace(/:/g, '')
  const headerGradId = `headerGradBackH_${instanceId}`
@@ -44,11 +46,12 @@ export default function StudentCardBackHorizontal({
  pengaturan?.school_name ||
  'YAYASAN DAR EL-IMAN'
  const brandTitle = schoolName.replace(/^YAYASAN\s*/i, '').replace(/\s*-\s*/g, '-').trim()
- const logoUrl = getCardLogoUrl(pengaturan, data)
+ const logoUrl = customLogo || '/logo.png'
+ const unitDisplayName = unitLabel || (typeof data?.unit === 'object' ? data.unit?.name : data?.unit) || pengaturan?.application_name || 'Islamic School'
 
  const defaultBackRules =
  pengaturan?.card_rules_student ||
- `1. Kartu ini adalah kartu identitas resmi siswa ${schoolName}.\n2. Wajib dibawa & dikenakan selama jam KBM sekolah.\n3. Apabila menemukan kartu ini, harap mengembalikan ke piket sekolah.\n4. QR Code digunakan untuk absensi gerbang & verifikasi Dareliman Edu.`
+ `1. Kartu ini adalah kartu identitas resmi siswa ${schoolName}.\n2. Wajib dibawa & dikenakan selama jam KBM sekolah.\n3. Apabila menemukan kartu ini, harap mengembalikan ke piket sekolah.\n4. QR Code digunakan untuk absensi gerbang & verifikasi ${unitDisplayName}.`
  const resolvedRulesText = backRules
  ? backRules.replace(/Yayasan\s+Dar\s*el-?Iman/gi, schoolName)
  : defaultBackRules
@@ -58,6 +61,7 @@ export default function StudentCardBackHorizontal({
 
  return (
  <article
+ id={isPrint ? undefined : 'printable-student-card'}
  className={`${cardClass} relative block overflow-hidden bg-white text-slate-900 font-sans box-border`}
  >
  {/* Pattern background */}
@@ -93,16 +97,18 @@ export default function StudentCardBackHorizontal({
  </svg>
 
  <div className="relative z-10 flex items-center gap-3">
- <div
- className="w-10 h-10 rounded-full bg-white flex items-center justify-center p-0.5 overflow-hidden shrink-0 shadow-md"
- style={{ border: `2px solid ${accentColor}` }}
- >
+ <div className="w-10 h-10 bg-transparent flex items-center justify-center shrink-0">
  {logoUrl ? (
  <img
  src={logoUrl}
  alt="Logo"
  className="h-full w-full object-contain"
  onError={(e) => {
+ if (!e.currentTarget.dataset.fallbackUsed) {
+ e.currentTarget.dataset.fallbackUsed = '1'
+ e.currentTarget.src = '/logo.png'
+ return
+ }
  e.currentTarget.style.display = 'none'
  if (e.currentTarget.nextElementSibling) {
  e.currentTarget.nextElementSibling.style.display = 'flex'
@@ -111,8 +117,8 @@ export default function StudentCardBackHorizontal({
  />
  ) : null}
  <span
- className="items-center justify-center font-black text-xs uppercase"
- style={{ display: logoUrl ? 'none' : 'flex', color: primaryColor }}
+ className="items-center justify-center font-black text-xs uppercase text-white"
+ style={{ display: logoUrl ? 'none' : 'flex' }}
  >
  <FaGraduationCap className="text-xl" />
  </span>
@@ -125,7 +131,7 @@ export default function StudentCardBackHorizontal({
  {brandTitle}
  </h3>
  <span className="text-[8.5px] font-bold text-emerald-100/90 tracking-wide leading-none">
- Dareliman Edu
+ {unitDisplayName}
  </span>
  </div>
  </div>
@@ -168,7 +174,7 @@ export default function StudentCardBackHorizontal({
 
  {/* QR Verification Box */}
  {backShowQr && (
- <div className="flex flex-col items-center justify-center p-2 rounded-xl bg-white shadow-md border border-emerald-200/80 dark:border-emerald-800/60 text-center w-[116px] shrink-0">
+ <div className="flex flex-col items-center justify-center p-2 rounded-xl bg-white shadow-md border border-emerald-200/80 dark:border-emerald-800/60 text-center w-[104px] shrink-0">
  <QRCodeSVG
  value={qrToken || data.nis || data.nisn || 'DARELIMAN-VERIFY'}
  size={84}
@@ -177,9 +183,6 @@ export default function StudentCardBackHorizontal({
  bgColor="#ffffff"
  fgColor="#0f172a"
  />
- <span className="mt-1 text-[7.5px] font-black text-slate-600 uppercase tracking-wider">
- VERIFIKASI DARELIMAN EDU
- </span>
  </div>
  )}
  </div>
@@ -195,24 +198,16 @@ export default function StudentCardBackHorizontal({
  <line x1="0" y1="1.5" x2="560" y2="1.5" stroke={accentColor} strokeWidth="3" />
  </svg>
 
- <div className="relative z-10 grid grid-cols-[1fr_auto] w-full items-center divide-x divide-emerald-200/80/20 text-xs">
- <div className="pr-2.5 min-w-0">
- <p className="text-[8px] font-semibold text-emerald-50 leading-tight">
- {pengaturan?.address || '-'}
+ <div className="relative z-10 flex w-full items-center text-xs">
+ <div className="min-w-0">
+ {(backAddress || [pengaturan?.address || '-', [pengaturan?.phone ? `Telp: ${pengaturan.phone}` : '', pengaturan?.website ? `Website: ${pengaturan.website}` : ''].filter(Boolean).join(' | ')].filter(Boolean).join('\n'))
+ .split('\n')
+ .filter(Boolean)
+ .map((line, idx) => (
+ <p key={idx} className={`${idx === 0 ? 'text-[8px] font-semibold text-emerald-50' : 'text-[7.5px] font-medium text-emerald-100'} leading-tight`}>
+ {line}
  </p>
- <p className="text-[7.5px] font-medium text-emerald-100 leading-tight">
- {pengaturan?.phone ? `Telp: ${pengaturan.phone}` : ''}
- {pengaturan?.website ? ` | Website: ${pengaturan.website}` : ''}
- </p>
- </div>
-
- <div className="pl-2.5 text-right min-w-0 shrink-0">
- <span className="text-[7.5px] font-black text-emerald-100 uppercase block leading-none">
- TAHUN AJARAN
- </span>
- <span className="text-[9.5px] font-black text-white block mt-0.5 leading-none">
- {data?.academic_year || data?.tahun_ajaran || data?.tahun_ajaran_berjalan || pengaturan?.tahun_ajaran_aktif || '2026/2027'}
- </span>
+ ))}
  </div>
  </div>
  </footer>

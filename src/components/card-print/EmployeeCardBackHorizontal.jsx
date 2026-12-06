@@ -17,6 +17,8 @@ export default function EmployeeCardBackHorizontal({
  backRules,
  backAddress,
  backShowQr = true,
+ customLogo = '',
+ unitLabel,
 }) {
  const storePengaturan = usePengaturanStore((state) => state.pengaturan)
  if (!employee) return null
@@ -39,10 +41,10 @@ export default function EmployeeCardBackHorizontal({
  pengaturan?.institution_name ||
  'Yayasan'
 
- const appName = pengaturan?.application_name || pengaturan?.app_name || 'Dareliman Edu'
- const logoUrl = getCardLogoUrl(pengaturan, employee)
+ const appName = unitLabel || employee?.unit_name || employee?.unit?.name || pengaturan?.application_name || pengaturan?.app_name || 'Dareliman Edu'
+ const logoUrl = customLogo || '/logo.png'
 
- const defaultBackRules = `1. Kartu ini adalah milik resmi ${schoolName}.\n2. Wajib dibawa & dikenakan selama jam kerja.\n3. Apabila menemukan kartu ini, harap mengembalikan ke kantor yayasan.\n4. QR Code digunakan untuk absensi & verifikasi Dareliman Edu.`
+ const defaultBackRules = `1. Kartu ini adalah milik resmi ${schoolName}.\n2. Wajib dibawa & dikenakan selama jam kerja.\n3. Apabila menemukan kartu ini, harap mengembalikan ke kantor yayasan.\n4. QR Code digunakan untuk absensi & verifikasi ${appName}.`
  const resolvedRulesText = backRules
  ? backRules.replace(/Yayasan\s+Dar\s*el-?Iman/gi, schoolName)
  : defaultBackRules
@@ -57,6 +59,7 @@ export default function EmployeeCardBackHorizontal({
 
  return (
  <article
+ id={isPrint ? undefined : 'printable-employee-card'}
  className={`employee-id-card employee-id-card--horizontal employee-id-card--${template} employee-id-card--frame-${frameStyle} ${
  isPrint ? 'employee-card-print-canvas--horizontal' : ''
  }`}
@@ -72,6 +75,11 @@ export default function EmployeeCardBackHorizontal({
  src={logoUrl}
  alt={`Logo ${schoolName}`}
  onError={(e) => {
+ if (!e.currentTarget.dataset.fallbackTried && !e.currentTarget.src.endsWith('/logo.png')) {
+ e.currentTarget.dataset.fallbackTried = '1'
+ e.currentTarget.src = '/logo.png'
+ return
+ }
  e.currentTarget.style.display = 'none'
  if (e.currentTarget.nextElementSibling) {
  e.currentTarget.nextElementSibling.style.display = 'inline-block'
@@ -85,8 +93,6 @@ export default function EmployeeCardBackHorizontal({
  <small>{appName}</small>
  <em>{backTitle || 'KETENTUAN KARTU PEGAWAI'}</em>
  </header>
-
- <span className="employee-id-card__label">SISI BELAKANG</span>
 
  {/* Main Content Area */}
  <div className="absolute top-[90px] left-[24px] right-[24px] bottom-[56px] flex gap-4 items-start text-slate-800 dark:text-slate-100 z-10">
@@ -111,13 +117,10 @@ export default function EmployeeCardBackHorizontal({
  value={qrPayload || employee.niy || employee.email || 'DARELIMAN-EDU'}
  size={76}
  level="M"
- marginSize={2}
+ marginSize={4}
  bgColor="#ffffff"
  fgColor="#0f172a"
  />
- <span className="mt-1 text-[8.5px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-tighter">
- Verifikasi Dareliman Edu
- </span>
  </div>
  )}
  </div>
@@ -132,11 +135,6 @@ export default function EmployeeCardBackHorizontal({
  </span>
  ))}
  </b>
- <span>
- TAHUN AJARAN
- <br />
- {employee?.academic_year || employee?.tahun_ajaran || pengaturan?.tahun_ajaran_aktif || '2026/2027'}
- </span>
  </footer>
  </article>
  )

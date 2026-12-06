@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { UserRound } from 'lucide-react'
+import { resolveBackendOrigin } from '../../services/api'
 
 const sizeClassMap = {
  xs: 'h-7 w-7 text-xs',
@@ -84,8 +85,7 @@ export function resolveAvatarUrl(src) {
  }
  if (trimmed.startsWith('data:')) return trimmed
 
- const envApiBase = import.meta.env.VITE_API_BASE_URL || (typeof window !== 'undefined' && window.location?.origin ? `${window.location.origin}/api` : 'http://localhost:8000/api')
- let backendOrigin = envApiBase.replace(/\/api\/?$/, '')
+ let backendOrigin = resolveBackendOrigin()
 
  if (typeof window !== 'undefined' && window.location) {
  const currentHost = window.location.hostname || 'localhost'

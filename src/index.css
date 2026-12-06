@@ -4548,8 +4548,7 @@ body {
   display: grid;
   grid-template-columns: minmax(360px, 1.2fr) minmax(340px, 1fr);
   gap: 20px;
-  overflow: hidden;
-  align-items: center;
+  align-items: start;
   padding: 16px 20px;
   background:
     radial-gradient(circle at 20% 10%, rgba(16, 185, 129, .08), transparent 28%),
@@ -4669,13 +4668,14 @@ body {
   width: 42px;
   height: 42px;
   place-items: center;
-  border: 2px solid var(--id-accent);
-  border-radius: 14px 14px 18px 18px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
   color: var(--id-accent);
 }
 
 .employee-id-card__logo svg { width: 25px; height: 25px; }
-.employee-id-card__logo img { width: 100%; height: 100%; border-radius: 11px; object-fit: contain; }
+.employee-id-card__logo img { display: block; width: 100%; height: 100%; padding: 0; border-radius: 0; object-fit: contain; }
 .employee-id-card__logo b { color: var(--id-accent); font-size: 10px; font-weight: 950; }
 .employee-id-card__brand strong { margin-top: 4px; color: var(--id-accent-dark); font-size: 20px; font-weight: 950; line-height: .94; letter-spacing: .02em; }
 .employee-id-card__brand small { margin-top: 5px; color: #475569; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
@@ -4829,7 +4829,7 @@ body {
   top: 0;
   left: -5%;
   width: 110%;
-  height: 154px;
+  height: 164px;
   border-bottom: 5px solid #f6c143;
   border-radius: 0 0 48% 48%;
   background: linear-gradient(125deg, var(--id-accent-dark), var(--id-accent));
@@ -4838,55 +4838,69 @@ body {
 .employee-id-card--vertical .employee-id-card__brand {
   position: absolute;
   z-index: 2;
-  top: 24px;
-  left: 25px;
-  display: grid;
-  grid-template-columns: 55px 1fr;
-  grid-template-rows: auto auto auto;
-  width: 280px;
+  top: 22px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  width: 290px;
   align-items: center;
   padding: 0;
-  text-align: left;
+  text-align: center;
+}
+
+.employee-id-card--vertical.employee-id-card--back .employee-id-card__brand {
+  top: 28px;
 }
 
 .employee-id-card--vertical .employee-id-card__logo {
-  grid-row: 1 / 4;
-  width: 48px;
-  height: 58px;
-  margin-right: 9px;
-  border-color: #fff;
-  background: rgba(255,255,255,.96);
+  grid-row: auto;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 5px;
+  border: none;
+  background: transparent;
 }
 
 .employee-id-card--vertical .employee-id-card__brand strong {
   margin: 0;
   color: #fff;
-  font-size: 17px;
-  line-height: 1;
+  font-size: 16px;
+  line-height: 1.05;
   text-shadow: 0 1px 2px rgba(0,0,0,.16);
 }
 
 .employee-id-card--vertical .employee-id-card__brand small {
   margin: 3px 0 0;
   color: rgba(255,255,255,.95);
-  font-size: 8px;
+  font-size: 8.5px;
+  font-weight: 700;
 }
 
 .employee-id-card--vertical .employee-id-card__brand em {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   color: rgba(255,255,255,.82);
   font-size: 7px;
 }
 
-.employee-id-card--vertical .employee-id-card__label { display: none; }
+.employee-id-card--vertical .employee-id-card__label {
+  top: 10px;
+  right: 12px;
+  z-index: 4;
+  background: var(--id-accent-dark);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+  padding: 4px 10px;
+  font-size: 7.5px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
 
 .employee-id-card--vertical .employee-id-card__photo {
   position: absolute;
   z-index: 3;
-  top: 103px;
+  top: 118px;
   left: 50%;
-  width: 122px;
-  height: 122px;
+  width: 112px;
+  height: 112px;
   margin: 0;
   transform: translateX(-50%);
   border: 5px solid #fff;
@@ -4992,6 +5006,8 @@ body {
 .employee-id-card--vertical > footer {
   min-height: 49px;
   padding: 8px 22px;
+  justify-content: center;
+  text-align: center;
 }
 
 .employee-id-card--horizontal {
@@ -6287,7 +6303,7 @@ body[data-auth-popup-open] .auth-impersonating-banner {
   }
 
   /* Sembunyikan SEMUA elemen navigasi, banner role, sidebar, topbar, filter, tombol, backdrop, & kartu mobile */
-  header:not(.print-letterhead),
+  header:not(.print-letterhead):not(.employee-id-card__brand),
   nav,
   aside,
   .sidebar,
@@ -6348,9 +6364,9 @@ body[data-auth-popup-open] .auth-impersonating-banner {
   /* Sembunyikan chrome UI, sidebar, topbar, & footer modal saat mencetak */
   .sidebar,
   .topbar,
-  header,
+  header:not(.print-letterhead):not(.employee-id-card__brand),
   nav,
-  footer,
+  footer:not(#printable-id-card-root footer),
   button,
   .no-print,
   .print\:hidden,
@@ -6475,7 +6491,7 @@ body[data-auth-popup-open] .auth-impersonating-banner {
   }
 
   /* Styling badge saat dicetak */
-  span[class*="rounded-"] {
+  span[class*="rounded-"]:not(#printable-id-card-root span) {
     border: 1px solid #94a3b8 !important;
     background: #f8fafc !important;
     color: #0f172a !important;

@@ -1,4 +1,5 @@
 import { HeroUiHeader } from '../components/ui/HeroUiHeader'
+import { resolveBackendOrigin } from '../services/api'
 import React, { useState, useEffect, useMemo, useRef } from 'react'
 import {
   Navigate
@@ -1455,13 +1456,7 @@ export default function TahfizhPage() {
       audioRef.current.pause()
     }
 
-    const apiBase = import.meta.env.VITE_API_BASE_URL || ''
-    let backendOrigin = apiBase ? apiBase.replace(/\/api\/?$/, '') : ''
-    if (!backendOrigin && typeof window !== 'undefined') {
-      backendOrigin = window.location.port === '5173'
-        ? `${window.location.protocol}//${window.location.hostname}:8000`
-        : window.location.origin
-    }
+    const backendOrigin = resolveBackendOrigin()
     const fullUrl = typeof url === 'string' && url.startsWith('http')
       ? url
       : `${backendOrigin}${url && !url.startsWith('/') ? '/' : ''}${url || ''}`

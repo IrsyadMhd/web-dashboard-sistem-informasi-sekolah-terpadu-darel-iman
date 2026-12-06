@@ -20,6 +20,8 @@ export default function EmployeeCardVertical({
  showWave = true,
  headerMotto,
  footerMotto,
+ customLogo = '',
+ unitLabel,
  onElementMove,
 }) {
  const [activeDragKey, setActiveDragKey] = useState(null)
@@ -42,8 +44,8 @@ export default function EmployeeCardVertical({
  ) ||
  pengaturan?.school_name ||
  'Yayasan Pendidikan Islam'
- const appName = pengaturan?.application_name || 'ISLAMIC SCHOOL'
- const logoUrl = getCardLogoUrl(pengaturan, employee)
+ const appName = unitLabel || employee?.unit_name || employee?.unit?.name || pengaturan?.application_name || 'ISLAMIC SCHOOL'
+ const logoUrl = customLogo || '/logo.png'
  const activeHeaderMotto = headerMotto || pengaturan?.motto || 'Berilmu, Berakhlak, Beramal'
  const activeFooterMotto = footerMotto || pengaturan?.card_footer_motto || 'Generasi Beriman, Berilmu,\nBerakhlak Mulia'
  const namaLengkap = `${employee.gelar_depan ? `${employee.gelar_depan} ` : ''}${employee.nama_lengkap || ''}${employee.gelar_belakang ? `, ${employee.gelar_belakang}` : ''}`
@@ -131,6 +133,11 @@ export default function EmployeeCardVertical({
  src={logoUrl}
  alt={`Logo ${schoolName}`}
  onError={(e) => {
+ if (!e.currentTarget.dataset.fallbackUsed) {
+ e.currentTarget.dataset.fallbackUsed = '1'
+ e.currentTarget.src = '/logo.png'
+ return
+ }
  e.currentTarget.style.display = 'none'
  if (e.currentTarget.nextElementSibling) {
  e.currentTarget.nextElementSibling.style.display = 'inline-block'
@@ -278,11 +285,6 @@ export default function EmployeeCardVertical({
  </span>
  ))}
  </b>
- <span>
- TAHUN AJARAN
- <br />
- {employee?.academic_year || employee?.tahun_ajaran || pengaturan?.tahun_ajaran_aktif || '2026/2027'}
- </span>
  </footer>
  </article>
  )

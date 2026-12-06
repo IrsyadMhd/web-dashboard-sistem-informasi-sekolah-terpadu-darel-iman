@@ -106,22 +106,67 @@ export default function StudentWalletWorkspace({ studentId, student }) {
     loadWalletData(false)
   }, [loadWalletData])
 
+  // Refresh instan saat ada broadcast WebSocket dompet/notifikasi
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const onRealtime = (e) => {
+      const mod = e?.detail?.module
+      if (mod === 'wallet' || mod === 'notification') {
+        loadWalletData(true)
+      }
+    }
+    window.addEventListener('simsit:realtime', onRealtime)
+    return () => window.removeEventListener('simsit:realtime', onRealtime)
+  }, [loadWalletData])
+
   const activeTopup = summary?.active_topup || null
   const limits = summary?.limits || {}
   const spentToday = Number(limits.spent_today || 0)
   const dailyLimit = Number(limits.effective_daily_limit || 25000)
   const limitPct = dailyLimit > 0 ? Math.min(100, Math.round((spentToday / dailyLimit) * 100)) : 0
 
-  // Auto-polling tiap 10 detik saat ada topup berstatus MENUNGGU
+  // Auto-polling langsung ke status SIPDEI saat ada topup berstatus MENUNGGU / PENDING
   useEffect(() => {
     const status = String(activeTopup?.status || '').toUpperCase()
-    if (status !== 'MENUNGGU') return
-    const timer = setInterval(() => {
+    if (!activeTopup?.id || (status !== 'MENUNGGU' && status !== 'PENDING')) return
+
+    let cancelled = false
+    let inFlight = false
+    const intervalMs = Math.min(60000, Math.max(3000, Number(summary?.poll_interval_ms || 10000)))
+
+    const timer = setInterval(async () => {
+      if (cancelled || inFlight) return
       if (typeof document !== 'undefined' && document.hidden) return
-      loadWalletData(true)
-    }, 10000)
-    return () => clearInterval(timer)
-  }, [activeTopup?.id, activeTopup?.status, loadWalletData])
+      inFlight = true
+      try {
+        const res = await api.get(`/portal/wallet/topup/${activeTopup.id}/status`, {
+          params: { student_id: studentId },
+        })
+        if (cancelled) return
+        const remoteStatus = String(res?.data?.data?.status || '').toUpperCase()
+        if (remoteStatus === 'SUKSES') {
+          await loadWalletData(true)
+          if (!cancelled) {
+            setFeedback({
+              type: 'success',
+              message: 'Top up berhasil diverifikasi dan saldo telah bertambah.',
+            })
+          }
+        } else if (remoteStatus && remoteStatus !== 'MENUNGGU' && remoteStatus !== 'PENDING') {
+          await loadWalletData(true)
+        }
+      } catch {
+        // Silent retry pada siklus berikutnya
+      } finally {
+        inFlight = false
+      }
+    }, intervalMs)
+
+    return () => {
+      cancelled = true
+      clearInterval(timer)
+    }
+  }, [activeTopup?.id, activeTopup?.status, studentId, summary?.poll_interval_ms, loadWalletData])
 
   const effectiveNominal = useMemo(() => {
     if (!isCustomNominal) return selectedNominal

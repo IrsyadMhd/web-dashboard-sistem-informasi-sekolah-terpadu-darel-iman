@@ -31,6 +31,8 @@ export default function StudentCardHorizontal({
  showWave = true,
  headerMotto,
  footerMotto,
+ customLogo = '',
+ unitLabel,
 }) {
  const instanceId = useId().replace(/:/g, '')
  const headerGradId = `headerGradH_${instanceId}`
@@ -64,8 +66,9 @@ export default function StudentCardHorizontal({
  ) ||
  pengaturan?.school_name ||
  'Yayasan Pendidikan Islam'
- const logo = getCardLogoUrl(pengaturan, data)
+ const logo = customLogo || '/logo.png'
  const brandTitle = sekolah.replace(/^YAYASAN\s*/i, '').replace(/\s*-\s*/g, '-').trim()
+ const unitDisplayName = unitLabel || (typeof data?.unit === 'object' ? data.unit?.name : data?.unit) || pengaturan?.application_name || 'Islamic School'
  const activeHeaderMotto = headerMotto || pengaturan?.motto || 'Berilmu, Berakhlak, Beramal'
  const activeFooterMotto = footerMotto || pengaturan?.card_footer_motto || 'Sekolah Unggulan\nBerbasis Al-Qur\'an'
 
@@ -135,16 +138,18 @@ export default function StudentCardHorizontal({
 
  <div className="relative z-10 flex items-center">
  {showLogo && (
- <div
- className="w-12 h-12 rounded-full bg-white flex items-center justify-center p-0.5 overflow-hidden shrink-0 shadow-md mr-2.5"
- style={{ border: `2px solid ${accentColor}` }}
- >
+ <div className="w-12 h-12 bg-transparent flex items-center justify-center shrink-0 mr-2.5">
  {logo ? (
  <img
  src={logo}
  alt="Logo situs"
  className="h-full w-full object-contain"
  onError={(e) => {
+ if (!e.currentTarget.dataset.fallbackUsed) {
+ e.currentTarget.dataset.fallbackUsed = '1'
+ e.currentTarget.src = '/logo.png'
+ return
+ }
  e.currentTarget.style.display = 'none'
  if (e.currentTarget.nextElementSibling) {
  e.currentTarget.nextElementSibling.style.display = 'flex'
@@ -153,8 +158,8 @@ export default function StudentCardHorizontal({
  />
  ) : null}
  <span
- className="items-center justify-center font-black text-xs uppercase"
- style={{ display: logo ? 'none' : 'flex', color: primaryColor }}
+ className="items-center justify-center font-black text-xs uppercase text-white"
+ style={{ display: logo ? 'none' : 'flex' }}
  >
  <FaGraduationCap className="text-2xl" />
  </span>
@@ -168,24 +173,16 @@ export default function StudentCardHorizontal({
  {brandTitle}
  </h3>
  <span className="text-[8px] font-semibold text-emerald-100/90 tracking-wide leading-tight">
- Islamic School
+ {unitDisplayName}
  </span>
  </div>
  </div>
  </div>
  )}
 
- {/* Top Right Header Badge & Motto */}
+ {/* Top Right Header Motto */}
  <div className="absolute top-0 right-0 left-[69%] h-[80px] z-10">
- <div className="absolute top-0 right-5 px-4.5 py-1.5 z-10 flex items-center justify-center">
- <svg className="absolute inset-0 w-full h-full z-0 pointer-events-none" preserveAspectRatio="none" viewBox="0 0 130 30">
- <path d="M 0 0 L 130 0 L 130 18 C 130 26, 122 30, 114 30 L 16 30 C 8 30, 0 26, 0 18 Z" fill={primaryColor} />
- </svg>
- <span className="relative z-10 text-white text-[10px] font-black uppercase tracking-widest">
- KARTU PELAJAR
- </span>
- </div>
- <div className="absolute top-[34px] right-5 text-right z-10">
+ <div className="absolute top-[16px] right-5 text-right z-10">
  <p className="text-[8.5px] font-bold italic" style={{ color: primaryColor }}>
  {activeHeaderMotto}
  </p>

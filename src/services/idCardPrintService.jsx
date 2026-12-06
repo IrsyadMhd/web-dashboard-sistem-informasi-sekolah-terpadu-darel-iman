@@ -32,8 +32,8 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
   if (!styleEl) {
     styleEl = document.createElement('style')
     styleEl.id = 'printable-id-card-global-style'
-    document.head.appendChild(styleEl)
   }
+  document.head.appendChild(styleEl)
   const isHoriz = orientation === 'horizontal'
   const pageSize = isHoriz ? '85.6mm 54.0mm' : '54.0mm 85.6mm'
   styleEl.innerHTML = `
@@ -59,13 +59,9 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
           display: none !important;
         }
         #printable-id-card-root {
-          display: flex !important;
-          flex-direction: column !important;
-          align-items: center !important;
-          justify-content: center !important;
-          gap: 0 !important;
+          display: block !important;
           width: 100% !important;
-          height: 100% !important;
+          height: auto !important;
           margin: 0 !important;
           padding: 0 !important;
           background: #ffffff !important;
@@ -76,6 +72,15 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
           -webkit-print-color-adjust: exact !important;
           print-color-adjust: exact !important;
           color-adjust: exact !important;
+        }
+        #printable-id-card-root .employee-id-card--horizontal header.employee-id-card__brand {
+          display: grid !important;
+        }
+        #printable-id-card-root .employee-id-card--vertical header.employee-id-card__brand {
+          display: flex !important;
+        }
+        #printable-id-card-root article > footer {
+          display: flex !important;
         }
         .print-card-container {
           display: flex !important;
@@ -101,8 +106,7 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
           page-break-inside: avoid !important;
           break-inside: avoid !important;
           border: none !important;
-          border-radius: 0 !important;
-          background: #ffffff !important;
+          background: transparent !important;
           -webkit-print-color-adjust: exact !important;
           print-color-adjust: exact !important;
           box-shadow: none !important;
@@ -130,8 +134,6 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
           transform: scale(0.599074) !important;
           transform-origin: top left !important;
           box-shadow: none !important;
-          border: none !important;
-          border-radius: 0 !important;
         }
         .print-card-box--vertical {
           width: 54.0mm !important;
@@ -146,8 +148,7 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
           page-break-inside: avoid !important;
           break-inside: avoid !important;
           border: none !important;
-          border-radius: 0 !important;
-          background: #ffffff !important;
+          background: transparent !important;
           -webkit-print-color-adjust: exact !important;
           print-color-adjust: exact !important;
           box-shadow: none !important;
@@ -172,11 +173,9 @@ function injectGlobalPrintStyles(orientation = 'horizontal') {
           min-height: 530px !important;
           max-width: none !important;
           max-height: none !important;
-          transform: scale(0.61845) !important;
+          transform: scale(0.6104) !important;
           transform-origin: top left !important;
           box-shadow: none !important;
-          border: none !important;
-          border-radius: 0 !important;
         }
         .print-page-break {
           page-break-after: always !important;
@@ -239,6 +238,8 @@ export function printStudentIdCard({
   backRules,
   backAddress,
   backShowQr = true,
+  customLogo = '',
+  unitLabel,
 }) {
   if (!data) return
 
@@ -269,6 +270,8 @@ export function printStudentIdCard({
     showWave,
     headerMotto,
     footerMotto,
+    customLogo,
+    unitLabel,
     isPrint: true,
   }
 
@@ -392,6 +395,8 @@ export function printEmployeeIdCard({
   backRules,
   backAddress,
   backShowQr = true,
+  customLogo = '',
+  unitLabel,
 }) {
   const empData = employee || data
   if (!empData) return
@@ -421,6 +426,8 @@ export function printEmployeeIdCard({
     showWave,
     headerMotto,
     footerMotto,
+    customLogo,
+    unitLabel,
     isPrint: true,
   }
 

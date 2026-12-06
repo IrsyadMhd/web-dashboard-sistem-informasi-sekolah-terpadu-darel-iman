@@ -19,6 +19,8 @@ export default function StudentCardBackVertical({
  backRules,
  backAddress,
  backShowQr = true,
+ customLogo = '',
+ unitLabel,
 }) {
  const instanceId = useId().replace(/:/g, '')
  const headerGradId = `headerGradBackV_${instanceId}`
@@ -44,11 +46,12 @@ export default function StudentCardBackVertical({
  pengaturan?.school_name ||
  'YAYASAN DAR EL-IMAN'
  const brandTitle = schoolName.replace(/^YAYASAN\s*/i, '').replace(/\s*-\s*/g, '-').trim()
- const logoUrl = getCardLogoUrl(pengaturan, data)
+ const logoUrl = customLogo || '/logo.png'
+ const unitDisplayName = unitLabel || (typeof data?.unit === 'object' ? data.unit?.name : data?.unit) || pengaturan?.application_name || 'Islamic School'
 
  const defaultBackRules =
  pengaturan?.card_rules_student ||
- `1. Kartu ini adalah kartu identitas resmi siswa ${schoolName}.\n2. Wajib dibawa & dikenakan selama jam KBM sekolah.\n3. Apabila menemukan kartu ini, harap mengembalikan ke piket sekolah.\n4. QR Code digunakan untuk absensi gerbang & verifikasi Dareliman Edu.`
+ `1. Kartu ini adalah kartu identitas resmi siswa ${schoolName}.\n2. Wajib dibawa & dikenakan selama jam KBM sekolah.\n3. Apabila menemukan kartu ini, harap mengembalikan ke piket sekolah.\n4. QR Code digunakan untuk absensi gerbang & verifikasi ${unitDisplayName}.`
  const resolvedRulesText = backRules
  ? backRules.replace(/Yayasan\s+Dar\s*el-?Iman/gi, schoolName)
  : defaultBackRules
@@ -58,6 +61,7 @@ export default function StudentCardBackVertical({
 
  return (
  <article
+ id={isPrint ? undefined : 'printable-student-card'}
  className={`${cardClass} relative block overflow-hidden bg-white text-slate-900 font-sans box-border`}
  >
  {/* Pattern background */}
@@ -73,7 +77,7 @@ export default function StudentCardBackVertical({
 
  {/* Top Header Arc Banner SVG */}
  {showWave && (
- <div className="absolute top-0 left-0 right-0 h-[140px] z-10 text-white flex items-center px-4">
+ <div className="absolute top-0 left-0 right-0 h-[140px] z-10 text-white flex flex-col items-center justify-center px-4 text-center">
  <svg
  viewBox="0 0 340 140"
  className="absolute inset-0 w-full h-full z-0 pointer-events-none"
@@ -92,17 +96,19 @@ export default function StudentCardBackVertical({
  />
  </svg>
 
- <div className="relative z-10 flex items-center gap-3">
- <div
- className="w-11 h-11 rounded-full bg-white flex items-center justify-center p-0.5 overflow-hidden shrink-0 shadow-md"
- style={{ border: `2px solid ${accentColor}` }}
- >
+ <div className="relative z-10 flex flex-col items-center text-center">
+ <div className="w-10 h-10 bg-transparent flex items-center justify-center shrink-0 mb-1">
  {logoUrl ? (
  <img
  src={logoUrl}
  alt="Logo"
  className="h-full w-full object-contain"
  onError={(e) => {
+ if (!e.currentTarget.dataset.fallbackUsed) {
+ e.currentTarget.dataset.fallbackUsed = '1'
+ e.currentTarget.src = '/logo.png'
+ return
+ }
  e.currentTarget.style.display = 'none'
  if (e.currentTarget.nextElementSibling) {
  e.currentTarget.nextElementSibling.style.display = 'flex'
@@ -111,24 +117,21 @@ export default function StudentCardBackVertical({
  />
  ) : null}
  <span
- className="items-center justify-center font-black text-xs uppercase"
- style={{ display: logoUrl ? 'none' : 'flex', color: primaryColor }}
+ className="items-center justify-center font-black text-xs uppercase text-white"
+ style={{ display: logoUrl ? 'none' : 'flex' }}
  >
  <FaGraduationCap className="text-xl" />
  </span>
  </div>
- <div className="flex flex-col min-w-0 text-white">
- <span className="text-[7.5px] font-black uppercase tracking-[0.2em] text-emerald-100/90 leading-none">
- YAYASAN
- </span>
- <h3 className="text-sm font-black uppercase tracking-tight text-white leading-none my-0.5">
- {brandTitle}
+ <div className="flex flex-col items-center min-w-0 text-white">
+ <h3 className="text-[13px] font-black uppercase tracking-tight text-white leading-none">
+ {schoolName}
  </h3>
- <span className="text-[9px] font-bold text-emerald-100/90 tracking-wide leading-none">
- Dareliman Edu
+ <span className="text-[8.5px] font-bold text-emerald-100/95 tracking-wide leading-tight mt-0.5">
+ {unitDisplayName}
  </span>
- <span className="text-[8px] font-bold italic text-amber-300 mt-0.5">
- TATA TERTIB SISWA
+ <span className="text-[7.5px] font-bold italic text-amber-300 mt-0.5">
+ {backTitle || 'TATA TERTIB SISWA'}
  </span>
  </div>
  </div>
@@ -160,7 +163,7 @@ export default function StudentCardBackVertical({
 
  {/* QR Verification Box */}
  {backShowQr && (
- <div className="flex flex-col items-center justify-center p-2 rounded-xl bg-white shadow-md border border-emerald-200/80 dark:border-emerald-800/60 text-center w-[110px] mb-1">
+ <div className="flex flex-col items-center justify-center p-2 rounded-xl bg-white shadow-md border border-emerald-200/80 dark:border-emerald-800/60 text-center w-[96px] mb-1">
  <QRCodeSVG
  value={qrToken || data.nis || data.nisn || 'DARELIMAN-VERIFY'}
  size={72}
@@ -169,9 +172,6 @@ export default function StudentCardBackVertical({
  bgColor="#ffffff"
  fgColor="#0f172a"
  />
- <span className="mt-1 text-[7.5px] font-black text-slate-600 uppercase tracking-wider">
- VERIFIKASI DARELIMAN EDU
- </span>
  </div>
  )}
  </div>
@@ -187,24 +187,16 @@ export default function StudentCardBackVertical({
  <line x1="0" y1="1.5" x2="340" y2="1.5" stroke={accentColor} strokeWidth="3" />
  </svg>
 
- <div className="relative z-10 grid grid-cols-[1fr_auto] w-full items-center divide-x divide-emerald-200/80/20 text-xs">
- <div className="pr-2.5 min-w-0">
- <p className="text-[8px] font-semibold text-emerald-50 leading-tight">
- {pengaturan?.address || '-'}
+ <div className="relative z-10 flex w-full items-center justify-center text-center text-xs">
+ <div className="min-w-0">
+ {(backAddress || [pengaturan?.address || '-', [pengaturan?.phone ? `Telp: ${pengaturan.phone}` : '', pengaturan?.website ? `Website: ${pengaturan.website}` : ''].filter(Boolean).join(' | ')].filter(Boolean).join('\n'))
+ .split('\n')
+ .filter(Boolean)
+ .map((line, idx) => (
+ <p key={idx} className={`${idx === 0 ? 'text-[8px] font-semibold text-emerald-50' : 'text-[7.5px] font-medium text-emerald-100'} leading-tight`}>
+ {line}
  </p>
- <p className="text-[7.5px] font-medium text-emerald-100 leading-tight">
- {pengaturan?.phone ? `Telp: ${pengaturan.phone}` : ''}
- {pengaturan?.website ? ` | Website: ${pengaturan.website}` : ''}
- </p>
- </div>
-
- <div className="pl-2.5 text-right min-w-0 shrink-0">
- <span className="text-[7.5px] font-black text-emerald-100 uppercase block leading-none">
- TAHUN AJARAN
- </span>
- <span className="text-[9.5px] font-black text-white block mt-0.5 leading-none">
- {data?.academic_year || data?.tahun_ajaran || data?.tahun_ajaran_berjalan || pengaturan?.tahun_ajaran_aktif || '2026/2027'}
- </span>
+ ))}
  </div>
  </div>
  </footer>

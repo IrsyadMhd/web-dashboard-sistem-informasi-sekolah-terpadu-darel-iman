@@ -761,6 +761,40 @@ export default function EmployeesPage() {
  const [idCardBackAddress, setIdCardBackAddress] = useState('')
  const [idCardBackShowQr, setIdCardBackShowQr] = useState(true)
  const [idCardPrintSides, setIdCardPrintSides] = useState('both') // 'both' | 'front' | 'back'
+ const [idCardCustomLogo, setIdCardCustomLogo] = useState(() => localStorage.getItem('employee-id-card-custom-logo') || '')
+ const [idCardUnitLabel, setIdCardUnitLabel] = useState('')
+ const idCardLogoInputRef = useRef(null)
+
+ const handleIdCardLogoUpload = (e) => {
+ const file = e.target.files?.[0]
+ if (!file) return
+ if (!file.type.startsWith('image/')) {
+ notify('File logo harus berupa gambar (PNG, JPG, SVG, WEBP).', 'error')
+ return
+ }
+ if (file.size > 2 * 1024 * 1024) {
+ notify('Ukuran file logo maksimal 2 MB.', 'error')
+ return
+ }
+ const reader = new FileReader()
+ reader.onload = () => {
+ const dataUrl = typeof reader.result === 'string' ? reader.result : ''
+ if (dataUrl) {
+ setIdCardCustomLogo(dataUrl)
+ localStorage.setItem('employee-id-card-custom-logo', dataUrl)
+ notify('Logo kartu pegawai berhasil diperbarui.', 'success')
+ }
+ }
+ reader.readAsDataURL(file)
+ e.target.value = ''
+ }
+
+ const handleResetIdCardLogo = () => {
+ setIdCardCustomLogo('')
+ localStorage.removeItem('employee-id-card-custom-logo')
+ if (idCardLogoInputRef.current) idCardLogoInputRef.current.value = ''
+ notify('Logo kartu dikembalikan ke default.', 'success')
+ }
 
  const handleElementMove = useCallback((key, pos) => {
  setIdCardLayoutConfig((prev) => ({
@@ -996,6 +1030,20 @@ export default function EmployeesPage() {
  if (showIdCardModal) {
  const defaultAddr = getEmployeeUnitAddress(showIdCardModal, unitsList, pengaturan)
  setIdCardBackAddress(defaultAddr)
+ const initialUnitLabel = showIdCardModal?.unit_name || showIdCardModal?.unit?.name || ''
+ setIdCardUnitLabel(initialUnitLabel)
+ if (!idCardBackRules) {
+ const foundationLabel =
+ pengaturan?.school_name ||
+ pengaturan?.institution_name ||
+ pengaturan?.nama_yayasan ||
+ 'YAYASAN DAR EL - IMAN'
+ const unitOrAppLabel = initialUnitLabel || pengaturan?.application_name || 'Dareliman Edu'
+ setIdCardBackRules(
+ pengaturan?.card_rules_employee ||
+ `1. Kartu ini adalah milik resmi ${foundationLabel}.\n2. Wajib dibawa & dikenakan selama jam kerja.\n3. Apabila menemukan kartu ini, harap mengembalikan ke kantor yayasan.\n4. QR Code digunakan untuk absensi & verifikasi ${unitOrAppLabel}.`
+ )
+ }
 
  // Terbitkan token QR resmi otomatis jika ID Card pegawai belum memiliki qr_token
  if (showIdCardModal.id && !showIdCardModal.qr_token) {
@@ -3546,7 +3594,7 @@ onClick={() => handleExportDataFormat('xlsx')}
           badge="Kartu Identitas"
           description={showIdCardModal ? `Pratinjau dan kustomisasi layout ID Card untuk ${showIdCardModal.nama_lengkap}` : ''}
           maxWidth="max-w-4xl"
-          bodyClassName="p-4 overflow-hidden"
+          bodyClassName="p-4 overflow-y-auto"
           footer={
             showIdCardModal ? (
               <div className="flex flex-wrap items-center justify-between gap-2 w-full">
@@ -3592,6 +3640,8 @@ onClick={() => handleExportDataFormat('xlsx')}
                         backRules: idCardBackRules,
                         backAddress: idCardBackAddress,
                         backShowQr: idCardBackShowQr,
+                        customLogo: idCardCustomLogo,
+                        unitLabel: idCardUnitLabel,
                       })
                     }}
                     className="h-9.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black inline-flex items-center gap-2 transition-all active:scale-95 cursor-pointer shadow-xs"
@@ -3620,6 +3670,8 @@ onClick={() => handleExportDataFormat('xlsx')}
                         backRules: idCardBackRules,
                         backAddress: idCardBackAddress,
                         backShowQr: idCardBackShowQr,
+                        customLogo: idCardCustomLogo,
+                        unitLabel: idCardUnitLabel,
                       })
                     }}
                     className="h-9.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center gap-2 transition-all active:scale-95 cursor-pointer border-2 border-emerald-600 shadow-md shadow-emerald-600/20"
@@ -3687,6 +3739,19 @@ onClick={() => handleExportDataFormat('xlsx')}
  🃏 Sisi Belakang
  </button>
  </div>
+
+ {/* Quick Drag Mode Toggle */}
+ <button
+ type="button"
+ onClick={() => setIsDragModeEnabled((v) => !v)}
+ className={`px-3 py-1.5 text-xs font-extrabold rounded-xl border transition-all cursor-pointer shadow-2xs ${
+ isDragModeEnabled
+ ? 'bg-amber-500 text-white border-amber-500'
+ : 'bg-slate-200/80 text-slate-700 border-emerald-200/80 dark:bg-slate-800 dark:text-slate-300'
+ }`}
+ >
+ ✋ {isDragModeEnabled ? 'Mode Geser: Aktif' : 'Mode Geser: Mati'}
+ </button>
  </div>
 
  <EmployeeIdCard
@@ -3710,6 +3775,8 @@ onClick={() => handleExportDataFormat('xlsx')}
  backRules={idCardBackRules}
  backAddress={idCardBackAddress}
  backShowQr={idCardBackShowQr}
+ customLogo={idCardCustomLogo}
+ unitLabel={idCardUnitLabel}
  onElementMove={handleElementMove}
  />
  </div>
@@ -3816,6 +3883,51 @@ onClick={() => handleExportDataFormat('xlsx')}
  )}
  </div>
 
+ {/* Upload Logo Kartu (Lokal / Tanpa Database) */}
+ <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 p-3 space-y-2">
+ <div className="flex items-center justify-between gap-2">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <img
+ src={idCardCustomLogo || '/logo.png'}
+ alt="Preview Logo Kartu"
+ className="h-9 w-9 object-contain shrink-0"
+ />
+ <div className="min-w-0">
+ <h4 className="text-xs font-bold text-slate-800 dark:text-slate-100">Logo Kartu Pegawai</h4>
+ <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+ {idCardCustomLogo ? 'Logo custom aktif (lokal)' : 'Menggunakan logo default (/logo.png)'}
+ </p>
+ </div>
+ </div>
+ <div className="flex items-center gap-1.5 shrink-0">
+ <input
+ ref={idCardLogoInputRef}
+ type="file"
+ accept="image/*"
+ onChange={handleIdCardLogoUpload}
+ className="hidden"
+ />
+ <button
+ type="button"
+ onClick={() => idCardLogoInputRef.current?.click()}
+ className="h-8 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold inline-flex items-center gap-1 transition-all active:scale-95 cursor-pointer"
+ >
+ <FaUpload className="size-3" /> Upload
+ </button>
+ {idCardCustomLogo && (
+ <button
+ type="button"
+ onClick={handleResetIdCardLogo}
+ className="h-8 px-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 text-[11px] font-bold cursor-pointer"
+ title="Kembalikan ke logo default"
+ >
+ Reset
+ </button>
+ )}
+ </div>
+ </div>
+ </div>
+
  {/* Frame & Shape Customizer */}
  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3 dark:border-emerald-800/60 dark:bg-slate-800/60 space-y-2.5">
  <div className="space-y-1.5">
@@ -3892,6 +4004,20 @@ onClick={() => handleExportDataFormat('xlsx')}
 
  {/* Tagline & Motto Customizer */}
  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3 dark:border-emerald-800/60 dark:bg-slate-800/60 space-y-2">
+ <div className="space-y-1">
+ <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Nama Unit di Kartu (Khusus Kartu)</label>
+ <input
+ type="text"
+ value={idCardUnitLabel}
+ onChange={(e) => setIdCardUnitLabel(e.target.value)}
+ placeholder={showIdCardModal?.unit_name || 'Nama Unit Pendidikan'}
+ className="w-full rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 px-2.5 py-1 text-xs focus:border-emerald-500 focus:outline-none dark:bg-slate-900 dark:text-white font-medium"
+ />
+ <p className="text-[10px] text-slate-500 dark:text-slate-400">
+ Hanya mengubah tampilan kartu ini, tidak mengubah Master Unit Pendidikan.
+ </p>
+ </div>
+
  <div className="space-y-1">
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Tagline Sub-Header</label>
  <input
