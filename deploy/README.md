@@ -1,41 +1,27 @@
-# Panduan Auto-Service & Deploy Staging SIMSIT
+# Panduan Deploy Rutin Frontend (`web-dashboard`)
 
-Folder ini berisi template layanan otomatis untuk VPS Staging agar **Queue Worker**, **Artisan Scheduler**, dan **WebSocket Server** berjalan otomatis tanpa perlu dijalankan manual.
+Script `deploy/deploy-staging.sh` di folder ini **100% khusus frontend React/Vite** (tidak memanggil `php artisan` atau `composer`, karena backend berada di repository terpisah).
 
-## 1. Queue Worker (Supervisor)
-```bash
-sudo cp web-dashboard/deploy/supervisor/simsit-queue.conf /etc/supervisor/conf.d/simsit-queue.conf
-# Sesuaikan path /var/www/simsit di file tersebut jika berbeda
-sudo supervisorctl reread
-sudo supervisorctl update
-sudo supervisorctl status simsit-queue-worker:*
-```
-
-## 2. WebSocket Server (PM2)
-```bash
-pm2 start web-dashboard/deploy/pm2/ecosystem.config.cjs --env staging
-pm2 save
-pm2 startup
-```
-
-## 3. Scheduler Otomatis (Crontab)
-Tambahkan baris dari `web-dashboard/deploy/cron/simsit-scheduler.cron` ke crontab user web server (`www-data`):
-```bash
-crontab -u www-data -e
-```
-
-## 4. Mode Aman SIPDEI di Staging (`.env`)
-Pada `backend/.env` server staging, atur variabel berikut agar staging tidak menyentuh transaksi produksi:
+## 1. Pengaturan `.env` di Server Staging (Cukup 1 Kali)
+Jika frontend (`demoedu`) dan backend (`demoapi`) memakai subdomain terpisah, buat file `.env` di root folder `web-dashboard` server staging:
 ```env
-APP_ENV=staging
-APP_DEBUG=false
-SIPDEI_PROVIDER=simulation
-SIPDEI_PORTAL_SYNC_ENABLED=false
+VITE_API_BASE_URL=https://demoapi.dareliman.sch.id/api
+VITE_BACKEND_URL=https://demoapi.dareliman.sch.id
 ```
 
-## 5. Menjalankan Deploy Staging
+## 2. Menjalankan Update Rutin di Server Staging
 ```bash
-chmod +x web-dashboard/deploy/deploy-staging.sh
-APP_DIR=/var/www/simsit BRANCH=staging API_HEALTH_URL=https://demoapi.dareliman.sch.id/api/health ./web-dashboard/deploy/deploy-staging.sh
+cd /path/ke/web-dashboard
+chmod +x deploy/deploy-staging.sh
+./deploy/deploy-staging.sh
 ```
 
+Atau dengan cek HTTP domain staging setelah build:
+```bash
+SITE_HEALTH_URL="https://demoedu.dareliman.sch.id/masuk" ./deploy/deploy-staging.sh
+```
+
+Untuk deploy **Production** (`main`):
+```bash
+BRANCH=main ./deploy/deploy-staging.sh
+```

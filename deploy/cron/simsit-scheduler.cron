@@ -1,6 +1,0 @@
-# SIMSIT Laravel Scheduler — jalankan setiap menit sebagai user web server (mis. www-data)
-# Pasang dengan: crontab -u www-data -e
-# Sesuaikan /var/www/simsit dengan direktori instalasi VPS Anda.
-
-* * * * * cd /var/www/simsit/backend && php artisan schedule:run >> /dev/null 2>&1
-
