@@ -55,6 +55,88 @@ export async function fetchDocumentIdentity({ unitId = null } = {}) {
   return res?.data?.data || null
 }
 
+let hydrationSeq = 0
+
+/**
+ * Invalidate in-flight hydration requests and clear cached unit identity on logout/account switch.
+ */
+export function resetDocumentIdentityCache() {
+  hydrationSeq += 1
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem('dareliman_education_units_db_cache')
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+/**
+ * Non-blocking, race-condition-safe hydration of active unit identity from
+ * authoritative GET /api/v1/document-identity into printHelper's unit registry.
+ * Never throws, never causes login loops, never writes fake fallback data.
+ */
+export async function hydrateActiveDocumentIdentity({ unitId = null, expectedToken = null } = {}) {
+  const seq = ++hydrationSeq
+  try {
+    const currentToken =
+      typeof window !== 'undefined'
+        ? (localStorage.getItem('school_erp_token') || sessionStorage.getItem('school_erp_token'))
+        : null
+    if (!currentToken) return null
+    if (expectedToken && currentToken !== expectedToken) return null
+
+    const identity = await fetchDocumentIdentity({ unitId })
+
+    // Guard against logout, account switch, or newer hydration request while in-flight
+    const latestToken =
+      typeof window !== 'undefined'
+        ? (localStorage.getItem('school_erp_token') || sessionStorage.getItem('school_erp_token'))
+        : null
+    if (seq !== hydrationSeq || !latestToken || latestToken !== currentToken) {
+      return null
+    }
+
+    const unit = identity?.unit
+    if (unit && unit.id) {
+      const { updateUnitsConfigFromList } = await import('./printHelper')
+      if (seq !== hydrationSeq) return null
+      updateUnitsConfigFromList([
+        {
+          id: unit.id,
+          code: unit.code || '',
+          name: unit.name || '',
+          level: unit.level || '',
+          program_type: unit.program_type || '',
+          logo_url: unit.logo_url || null,
+          address: unit.address || '',
+          phone: unit.phone || '',
+          npsn: unit.npsn || '',
+          metadata: {
+            singkatan: unit.short_name || '',
+            logo_url: unit.logo_url || null,
+            address: unit.address || '',
+            city: unit.city || '',
+            province: unit.province || '',
+            phone: unit.phone || '',
+            email: unit.email || '',
+            npsn: unit.npsn || '',
+            accreditation: unit.accreditation || '',
+            sk_pendirian: unit.sk_pendirian || '',
+            izin_operasional: unit.izin_operasional || '',
+            motto: unit.motto || '',
+          },
+        },
+      ])
+    }
+
+    return identity
+  } catch {
+    // Fail safely without blocking UI or substituting hardcoded identity
+    return null
+  }
+}
+
 /**
  * Build explicit missing-configuration warning list (ZERO fake fallback).
  */

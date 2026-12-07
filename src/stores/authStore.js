@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { authService } from '../services/authService'
+import { hydrateActiveDocumentIdentity, resetDocumentIdentityCache } from '../utils/documentIdentity'
 
 export const SESSION_MAX_LIFETIME_MS = 24 * 60 * 60 * 1000 // 24 Jam (1440 Menit)
 export const PWA_INACTIVITY_MAX_MS = 3 * 24 * 60 * 60 * 1000 // 3 Hari (72 Jam)
@@ -48,6 +49,7 @@ export function clearAuthArtifacts() {
     localStorage.removeItem('school_erp_superadmin_session')
     localStorage.removeItem('school_erp_unit')
     localStorage.removeItem('active_unit')
+    resetDocumentIdentityCache()
   } catch {
     // Ignore storage clear errors
   }
@@ -149,6 +151,11 @@ export const useAuthStore = create((set, get) => ({
         isInitializing: false,
         isAuthenticated: true,
       })
+
+      void hydrateActiveDocumentIdentity({
+        unitId: normalizedUser?.unit?.id || null,
+        expectedToken: token,
+      })
     } catch (err) {
       if (err?.response?.status === 401) {
         clearAuthArtifacts()
@@ -196,6 +203,11 @@ export const useAuthStore = create((set, get) => ({
       lastActivityTime: nowMs,
       isInitializing: false,
       isAuthenticated: true,
+    })
+
+    void hydrateActiveDocumentIdentity({
+      unitId: normalizedUser?.unit?.id || null,
+      expectedToken: token,
     })
   },
 
