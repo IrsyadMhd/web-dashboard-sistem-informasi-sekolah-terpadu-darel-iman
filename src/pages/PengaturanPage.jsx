@@ -1,4 +1,6 @@
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
+import { useQuery } from '@tanstack/react-query'
+import { tahunAjaranService } from '../services/tahunAjaranService'
 import {
   useEffect,
   useMemo,
@@ -500,6 +502,22 @@ export default function PengaturanPage() {
  const saveSettings = usePengaturanStore((state) => state.simpanPengaturan)
  const loadSettings = usePengaturanStore((state) => state.muatPengaturan)
  const previewSettings = usePengaturanStore((state) => state.previewPengaturan)
+
+ // Daftar Tahun Ajaran dinamis dari database (bukan hardcode)
+ const { data: academicYearOptions = [] } = useQuery({
+   queryKey: ['pengaturan-academic-years-dropdown'],
+   queryFn: async () => {
+     const res = await tahunAjaranService.getDropdown()
+     const list = Array.isArray(res?.data) ? res.data : (Array.isArray(res) ? res : [])
+     return list
+       .map((item) => ({
+         id: String(item.name || item.nama || item.label || item.id || '').trim(),
+         label: String(item.name || item.nama || item.label || '').trim(),
+       }))
+       .filter((item) => item.id)
+   },
+   staleTime: 5 * 60 * 1000,
+ })
 
  // Confirmation Modal State
  const [confirmModal, setConfirmModal] = useState({
@@ -2588,7 +2606,7 @@ export default function PengaturanPage() {
 
  <div className="grid gap-5 md:grid-cols-2">
  <Select
- value={form.tahun_ajaran_aktif || '2026/2027'}
+ value={form.tahun_ajaran_aktif || academicYearOptions[0]?.id || ''}
  onChange={(v) => update('tahun_ajaran_aktif', String(v))}
  >
  <SelectLabel>Tahun Ajaran Aktif (Default)</SelectLabel>
@@ -2596,9 +2614,13 @@ export default function PengaturanPage() {
  <SelectValue placeholder="Pilih tahun ajaran..." />
  </SelectTrigger>
  <SelectContent>
- <SelectItem id="2025/2026">2025 / 2026</SelectItem>
- <SelectItem id="2026/2027">2026 / 2027</SelectItem>
- <SelectItem id="2027/2028">2027 / 2028</SelectItem>
+ {academicYearOptions.length > 0 ? (
+ academicYearOptions.map((ay) => (
+ <SelectItem key={ay.id} id={ay.id}>{ay.label}</SelectItem>
+ ))
+ ) : (
+ <SelectItem id={form.tahun_ajaran_aktif || '2026/2027'}>{form.tahun_ajaran_aktif || '2026/2027'}</SelectItem>
+ )}
  </SelectContent>
  </Select>
 
