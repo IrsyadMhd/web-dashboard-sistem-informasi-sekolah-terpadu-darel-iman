@@ -31,7 +31,7 @@ Akses dari HP/LAN: ganti `localhost` dengan IP LAN mesin dev, jalankan `npm run 
 
 ## Docker / Deploy
 
-`Dockerfile` multi-stage: build (node:22-slim, `ARG VITE_API_BASE_URL`, `VITE_WS_URL`, heap 4GB) → `nginx:stable-alpine` dengan `nginx.conf` (SPA fallback, gzip, cache aset 1 tahun, `sw.js`/`index.html` no-cache). Target: Easypanel (amd64 & arm64). Mengubah env produksi = **rebuild** dengan Build Args, bukan restart.
+`Dockerfile` multi-stage: build (node:22-slim, `ARG VITE_API_BASE_URL`, `VITE_BACKEND_URL`, `VITE_WS_URL`, heap 4GB) → `nginx:stable-alpine` dengan `nginx.conf` (SPA fallback, gzip, cache aset 1 tahun, `sw.js`/`index.html` no-cache). Target: Easypanel (amd64 & arm64). Mengubah env produksi = **rebuild** dengan Build Args, bukan restart.
 
 ## Debug
 
