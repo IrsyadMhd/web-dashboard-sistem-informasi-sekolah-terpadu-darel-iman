@@ -1,4 +1,5 @@
 import CustomSelect from "../components/ui/CustomSelect"
+import { getActiveAcademicYear, getActiveSemester, getAcademicSemesterOptions, getCurrentMonthYearLabel } from '../utils/documentIdentity'
 import * as XLSX from 'xlsx'
 import React, { useEffect, useState, useRef, useMemo, useCallback } from 'react'
 import {
@@ -401,11 +402,7 @@ const ATTENDANCE_BULAN_OPTIONS = [
 
 ]
 
-const ATTENDANCE_SEMESTER_OPTIONS = [
-  { value: '1', label: 'Semester 1 (Ganjil) - Juli s/d Desember 2026' },
-  { value: '2', label: 'Semester 2 (Genap) - Januari s/d Juni 2027' },
-
-]
+const ATTENDANCE_SEMESTER_OPTIONS = getAcademicSemesterOptions()
 
 const MODERN_KPI_TONES = {
   emerald: {
@@ -722,7 +719,7 @@ const MateriModalForm = React.memo(function MateriModalForm({
               inputClassName="p-2.5 text-xs font-semibold"
             />
             <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 block">
-              Tahun Ajaran 2026/2027 Aktif
+              Tahun Ajaran {activeAcademicYear} Aktif
             </span>
           </div>
           <div>
@@ -2128,42 +2125,25 @@ export default function TeacherTeachingWorkspacePage() {
         ? notes.map((n) => `${n.title ? n.title + ': ' : ''}${n.content || ''}`).join(' · ')
         : "Belum ada catatan evaluasi khusus guru pada periode ini."
 
-      const weeklyAttendance = [
-        { dayDate: 'Senin, 10 Agustus 2026', time: '07:30 - 08:50', subject: 'Ekonomi', status: 'Hadir' },
-        { dayDate: 'Senin, 10 Agustus 2026', time: '09:05 - 10:25', subject: 'Kimia', status: 'Hadir' },
-        { dayDate: 'Senin, 10 Agustus 2026', time: '10:40 - 12:00', subject: 'PKN', status: 'Hadir' },
-        { dayDate: 'Senin, 10 Agustus 2026', time: '13:00 - 14:30', subject: 'Tahsin dan Tahfidz', status: 'Hadir' },
-
-        { dayDate: 'Selasa, 11 Agustus 2026', time: '07:30 - 08:50', subject: 'Informatika', status: 'Hadir' },
-        { dayDate: 'Selasa, 11 Agustus 2026', time: '09:05 - 10:25', subject: 'Matematika', status: 'Hadir' },
-        { dayDate: 'Selasa, 11 Agustus 2026', time: '10:40 - 12:00', subject: 'Pendidikan Agama Islam', status: 'Hadir' },
-        { dayDate: 'Selasa, 11 Agustus 2026', time: '13:00 - 14:30', subject: 'Tahsin dan Tahfidz', status: 'Hadir' },
-
-        { dayDate: 'Rabu, 12 Agustus 2026', time: '07:30 - 08:30', subject: 'Biologi', status: 'Hadir' },
-        { dayDate: 'Rabu, 12 Agustus 2026', time: '08:30 - 09:30', subject: 'Fisika', status: 'Hadir' },
-        { dayDate: 'Rabu, 12 Agustus 2026', time: '09:45 - 10:45', subject: 'PJOK', status: 'Hadir' },
-        { dayDate: 'Rabu, 12 Agustus 2026', time: '11:00 - 12:00', subject: 'Sosiologi', status: 'Hadir' },
-        { dayDate: 'Rabu, 12 Agustus 2026', time: '13:00 - 14:30', subject: 'Tahsin dan Tahfidz', status: 'Hadir' },
-
-        { dayDate: 'Kamis, 13 Agustus 2026', time: '07:30 - 08:50', subject: 'Bahasa Indonesia', status: 'Hadir' },
-        { dayDate: 'Kamis, 13 Agustus 2026', time: '09:05 - 10:25', subject: 'Bahasa Inggris', status: 'Hadir' },
-        { dayDate: 'Kamis, 13 Agustus 2026', time: '10:40 - 12:00', subject: 'Sejarah', status: 'Hadir' },
-        { dayDate: 'Kamis, 13 Agustus 2026', time: '13:00 - 14:30', subject: 'Tahsin dan Tahfidz', status: 'Hadir' },
-
-        { dayDate: 'Jumat, 14 Agustus 2026', time: '07:30 - 08:50', subject: 'Bahasa Arab (Fiqh)', status: 'Hadir' },
-        { dayDate: 'Jumat, 14 Agustus 2026', time: '09:05 - 10:25', subject: 'Geografi', status: 'Hadir' },
-        { dayDate: 'Jumat, 14 Agustus 2026', time: '10:40 - 11:45', subject: 'Tahsin dan Tahfidz', status: 'Hadir' },
-      ]
+      // Bangun daftar sesi kehadiran mingguan murni dari jadwal & data absensi database (ZERO hardcode)
+      const currentClassId = (selectedClass && selectedClass !== 'all') ? selectedClass : null
+      const matchedSchedules = (allTeacherSchedules || []).filter((sch) => {
+        const schClassId = sch.class_id || sch.kelas_id || sch.kelas?.id || sch.class?.id
+        return !currentClassId || String(schClassId) === String(currentClassId)
+      })
+      const studentAttStatus = attendanceMap?.[targetStudent?.id] || 'Hadir'
+      const weeklyAttendance = matchedSchedules.map((sch) => ({
+        dayDate: getScheduleDay(sch) || '-',
+        time: `${sch.jam_mulai || sch.time_start || '-'} - ${sch.jam_selesai || sch.time_end || '-'}`,
+        subject: getScheduleSubject(sch) || '-',
+        status: studentAttStatus,
+      }))
 
       // Identifikasi wewenang mata pelajaran yang diampu guru yang login
       const mySubjectNames = []
-      const currentClassId = (selectedClass && selectedClass !== 'all') ? selectedClass : null
-
-      allTeacherSchedules.forEach((sch) => {
-        const schClassId = sch.class_id || sch.kelas_id || sch.kelas?.id || sch.class?.id
-        const matchesClass = !currentClassId || String(schClassId) === String(currentClassId)
+      matchedSchedules.forEach((sch) => {
         const name = sch.subject?.name || sch.subject?.nama_mapel || sch.mata_pelajaran?.nama || sch.subject_name
-        if (matchesClass && name && !mySubjectNames.includes(name)) {
+        if (name && !mySubjectNames.includes(name)) {
           mySubjectNames.push(name)
         }
       })
@@ -2180,36 +2160,22 @@ export default function TeacherTeachingWorkspacePage() {
         })
       }
 
-      // Jika role memiliki hak akses penuh (Wali Kelas, TU, Kepala Sekolah, Divisi Pendidikan, Admin, Super Admin, Pengurus Yayasan),
-      // maka seluruh 19 sesi mata pelajaran sepekan akan ditampilkan.
-      // Sebaliknya jika Guru Mapel murni, hanya sesi mata pelajaran yang diampunya yang tampil.
       let finalAttendance = weeklyAttendance
       let activeSubjectScope = ''
       let signerDesignation = 'Wali Kelas / Guru Pengampu'
 
       if (!canViewAllSubjects) {
-        const primarySubject = mySubjectNames[0] || 'Kimia'
+        const primarySubject = mySubjectNames[0] || ''
         activeSubjectScope = primarySubject
-        signerDesignation = `Guru Pengampu Mata Pelajaran ${primarySubject}`
+        signerDesignation = primarySubject ? `Guru Pengampu Mata Pelajaran ${primarySubject}` : 'Guru Pengampu'
 
-        // Filter kehadiran hanya untuk mata pelajaran yang diampu guru
-        const scoped = weeklyAttendance.filter((item) =>
+        finalAttendance = weeklyAttendance.filter((item) =>
           mySubjectNames.some((subj) =>
             String(subj).trim().toLowerCase() === String(item.subject).trim().toLowerCase() ||
             String(item.subject).trim().toLowerCase().includes(String(subj).trim().toLowerCase()) ||
             String(subj).trim().toLowerCase().includes(String(item.subject).trim().toLowerCase())
           )
         )
-
-        if (scoped.length > 0) {
-          finalAttendance = scoped
-        } else {
-          // Fallback sesi terjadwal untuk mata pelajaran guru pengampu
-          finalAttendance = [
-            { dayDate: 'Senin, 10 Agustus 2026', time: '09:05 - 10:25', subject: primarySubject, status: 'Hadir' },
-            { dayDate: 'Kamis, 13 Agustus 2026', time: '10:40 - 12:00', subject: primarySubject, status: 'Hadir' },
-          ]
-        }
       }
 
       // Ambil unit pendidikan aktif secara bertingkat:
@@ -2220,14 +2186,14 @@ export default function TeacherTeachingWorkspacePage() {
       const rawTargetUnit = targetStudent?.education_unit || targetStudent?.kelas?.unit_pendidikan || selectedClassObj?.unit_pendidikan || teacherProfile?.education_unit_data || (typeof targetStudent?.unit === 'object' ? targetStudent.unit : null)
       const eduUnit = (rawTargetUnit && typeof rawTargetUnit === 'object') ? rawTargetUnit : null
 
-      const dynamicUnitName = eduUnit?.name || targetStudent?.unit_name || (typeof teacherProfile?.education_unit === 'string' && teacherProfile.education_unit !== '-' ? teacherProfile.education_unit : '') || sitePengaturan?.school_name || 'Unit Pendidikan Dar el-Iman'
-      const yayasanLogoUrl = sitePengaturan?.logo_url || sitePengaturan?.logo_path || '/assets/logos/yayasan.svg'
+      const dynamicUnitName = eduUnit?.name || targetStudent?.unit_name || (typeof teacherProfile?.education_unit === 'string' && teacherProfile.education_unit !== '-' ? teacherProfile.education_unit : '') || sitePengaturan?.school_name || ''
+      const yayasanLogoUrl = sitePengaturan?.logo_url || sitePengaturan?.logo_path || ''
       const unitLogoUrl = eduUnit?.logo_url || eduUnit?.metadata?.logo_url || targetStudent?.unit_logo || ''
 
       printWeeklyStudentEvaluation({
         student: {
           ...targetStudent,
-          name: targetStudent?.nama_lengkap || targetStudent?.full_name || targetStudent?.name || 'Santri Darel Iman',
+          name: targetStudent?.nama_lengkap || targetStudent?.full_name || targetStudent?.name || 'Siswa',
           nis: targetStudent?.nis || targetStudent?.nisn || targetStudent?.student_id || '-',
           className: targetStudent?.kelas?.nama_kelas || targetStudent?.kelas?.name || selectedClassName || 'Kelas Siswa',
           unitName: dynamicUnitName,
@@ -2237,9 +2203,9 @@ export default function TeacherTeachingWorkspacePage() {
         yayasanLogo: yayasanLogoUrl,
         unitLogo: unitLogoUrl,
         period: {
-          title: 'Pekan ke-6',
-          dateRange: '10 - 14 Agustus 2026',
-          academicYear: selectedAcademicYear || '2026/2027',
+          title: 'Evaluasi Mingguan',
+          dateRange: getCurrentMonthYearLabel(),
+          academicYear: selectedAcademicYear || getActiveAcademicYear(sitePengaturan),
         },
         tahfizh: {
           lastSurah,
@@ -7049,7 +7015,7 @@ export default function TeacherTeachingWorkspacePage() {
                           Agenda Mengajar Harian
                         </span>
                         <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/90 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300">
-                          TA 2026/2027 • Ganjil
+                          TA {activeAcademicYear} • {getActiveSemester(sitePengaturan)}
                         </span>
                       </div>
                       <h2 className="mt-2 text-xl font-black text-slate-900 dark:text-white sm:text-2xl tracking-tight">
@@ -7116,7 +7082,7 @@ export default function TeacherTeachingWorkspacePage() {
                           onPrint={() => {
                             printCleanTable({
                               title: `Jadwal Mengajar Guru - ${teacherName || 'Guru'}`,
-                              subtitle: `Unit / Kelas: ${selectedClassName} | Tahun Ajaran 2026/2027`,
+                              subtitle: `Unit / Kelas: ${selectedClassName} | Tahun Ajaran ${activeAcademicYear}`,
                               headers: ['No', 'Hari', 'Jam Sesi', 'Mata Pelajaran', 'Kelas', 'Ruangan'],
                               rows: sortedSchedules.map((s, idx) => [
                                 idx + 1,
@@ -9091,7 +9057,7 @@ export default function TeacherTeachingWorkspacePage() {
                   onPrint={() => {
                     printCleanTable({
                       title: 'Buku Nilai Harian & Rapor Siswa',
-                      subtitle: `Rombel: ${selectedClassName} | Semester Ganjil 2026/2027`,
+                      subtitle: `Rombel: ${selectedClassName} | Semester ${getActiveSemester(sitePengaturan)} ${activeAcademicYear}`,
                       headers: ['No', 'NIS', 'Nama Siswa', 'Nilai Tugas (20%)', 'Nilai Kuis (20%)', 'Nilai UTS (30%)', 'Nilai UAS (30%)', 'Nilai Akhir', 'Catatan Guru'],
                       rows: students.map((st, idx) => {
                         const row = gradesData[st.id] || {}
@@ -10300,7 +10266,7 @@ export default function TeacherTeachingWorkspacePage() {
                     onPrint={() => {
                       printCleanTable({
                         title: 'Rekapitulasi Catatan Perkembangan Siswa',
-                        subtitle: `Rombel: ${selectedClassName} | Tahun Ajaran 2026/2027`,
+                        subtitle: `Rombel: ${selectedClassName} | Tahun Ajaran ${activeAcademicYear}`,
                         headers: ['No', 'NIS', 'Nama Siswa', 'Kategori', 'Judul Catatan', 'Tanggal', 'Prioritas'],
                         rows: studentNotes.map((n, idx) => [
                           idx + 1,
@@ -10783,7 +10749,7 @@ export default function TeacherTeachingWorkspacePage() {
                             <Lock className="size-3" /> Data Presensi Resmi
                           </span>
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/90 dark:bg-emerald-950/80 px-3 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
-                            Tahun Ajaran {selectedAcademicYear || '2026/2027'}
+                            Tahun Ajaran {selectedAcademicYear || activeAcademicYear}
                           </span>
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/90 dark:bg-emerald-950/80 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/80">
                             Semester {selectedSemester || 'Ganjil'}
@@ -11102,7 +11068,7 @@ export default function TeacherTeachingWorkspacePage() {
                             Master Kalender &amp; Schedule Matrix
                           </span>
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/90 dark:bg-emerald-950/80 px-3 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
-                            Tahun Ajaran {selectedAcademicYear || '2026/2027'}
+                            Tahun Ajaran {selectedAcademicYear || activeAcademicYear}
                           </span>
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/90 dark:bg-emerald-950/80 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/80">
                             Semester {selectedSemester || 'Ganjil'}

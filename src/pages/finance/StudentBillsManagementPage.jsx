@@ -3,6 +3,7 @@ import {
 } from '../../components/ui/close-button'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import CustomSelect from '@/components/ui/CustomSelect'
+import { getCurrentMonthYearLabel } from '../../utils/documentIdentity'
 import { HeroUiHeader } from '../../components/ui/HeroUiHeader'
 import {
   motion,
@@ -345,7 +346,7 @@ export default function StudentBillsManagementPage() {
             student_id: '',
             class_id: classes[0]?.id || '',
             fee_category_id: feeCategories[0]?.id || '',
-            title: 'SPP Bulan September 2026',
+            title: `SPP Bulan ${getCurrentMonthYearLabel()}`,
             amount: feeCategories[0]?.default_amount || '500000',
             due_date: new Date().toISOString().split('T')[0],
         })

@@ -36,7 +36,7 @@ export default function EmployeeCardBackVertical({
  pengaturan?.yayasan
  ) ||
  pengaturan?.school_name ||
- 'YAYASAN DAR EL-IMAN'
+ ''
 
  const appName = unitLabel || employee?.unit_name || employee?.unit?.name || pengaturan?.application_name || 'ISLAMIC SCHOOL'
  const logoUrl = customLogo || '/logo.png'
@@ -51,7 +51,7 @@ export default function EmployeeCardBackVertical({
 
  const defaultBackAddress = pengaturan?.address
  ? `${pengaturan.address}${pengaturan.phone ? `\nTelp: ${pengaturan.phone}` : ''}${pengaturan.website ? ` | Website: ${pengaturan.website}` : ''}`
- : 'Jl. Gajah Mada No. 28 Padang, Sumatera Barat\nTelp: (0751) 123456 | Website: dareliman.or.id'
+ : ''
  const resolvedAddressText = backAddress || defaultBackAddress
 
  return (

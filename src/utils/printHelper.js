@@ -19,6 +19,11 @@ import {
   getMutabaahAgendas,
   getMutabaahSigners,
 } from './mutabaahSheetHelper'
+import {
+  getActiveAcademicYear,
+  getActiveSemester,
+  getIdentityCompletenessWarnings,
+} from './documentIdentity'
 
 // ============================================================================
 // HELPER LOGO & ASSET URL RESOLVER
@@ -657,9 +662,7 @@ export function generateOfficialPrintHeaderHtml({
 
   const isUnit = resolvedUnit.isUnitScope !== false
   const showUnitLogo = isUnit && canRenderUnitLogoForRole(user)
-  const cleanLevel = (resolvedUnit.level || resolvedUnit.code || 'sdit').toLowerCase().replace(/[^a-z]/g, '')
-  const fallbackUnitLogo = resolvePrintAssetUrl(`/assets/logos/${cleanLevel}.svg`) || resolvePrintAssetUrl('/assets/logos/sdit.svg')
-  const unitLogoSrc = resolvedUnit.logoUrl || fallbackUnitLogo
+  const unitLogoSrc = resolvedUnit.logoUrl || ''
 
   let defaultAddress = ''
   try {
@@ -667,24 +670,41 @@ export function generateOfficialPrintHeaderHtml({
     defaultAddress = (savedPengaturan?.address || '').trim()
   } catch (_) { }
 
+  const resolvedAddress = resolvedUnit.address || defaultAddress || ''
   const addressLine = [
-    resolvedUnit.address || defaultAddress || '',
+    resolvedAddress,
     resolvedUnit.phone ? `Telp. ${resolvedUnit.phone}` : '',
   ].filter(Boolean).join(' | ')
 
   const unitHeadline = (resolvedUnit.formalName || resolvedUnit.unitName || resolvedUnit.name || '').trim()
   const showUnitHeadline = Boolean(unitHeadline) && (!foundation || unitHeadline.toUpperCase() !== foundation.toUpperCase())
+  const missingIdentity = getIdentityCompletenessWarnings({
+    foundationName: foundation,
+    systemLogoUrl,
+    isUnitScope: isUnit,
+    unitName: unitHeadline,
+    unitLogoUrl: unitLogoSrc,
+    showUnitLogo,
+    address: resolvedAddress,
+  })
 
   return `
+    ${missingIdentity.length > 0 ? `
+      <div class="print-identity-warning" data-missing-fields="${missingIdentity.join(', ')}" style="margin-bottom:8px;padding:6px 10px;border:1px solid #f59e0b;background:#fffbeb;color:#92400e;font-size:8pt;border-radius:6px;text-align:left;">
+        <strong>Peringatan Konfigurasi Identitas:</strong> Data database belum lengkap (${missingIdentity.join(', ')}). Lengkapi melalui Pengaturan Yayasan / Master Unit Pendidikan.
+      </div>
+    ` : ''}
     <div class="print-official-header">
-      <!-- 1. LOGO KIRI: LOGO YAYASAN / LOGO SISTEM (DARI PENGATURAN) -->
+      <!-- 1. LOGO KIRI: LOGO YAYASAN / LOGO SISTEM (100% DARI DATABASE PENGATURAN) -->
       <div class="print-logo-left-box">
-        <img
-          src="${systemLogoUrl}"
-          alt="Logo Lembaga"
-          class="print-logo-left-img"
-          onerror="this.onerror=null; this.src='/assets/logos/yayasan.svg';"
-        />
+        ${systemLogoUrl ? `
+          <img
+            src="${systemLogoUrl}"
+            alt="Logo Lembaga"
+            class="print-logo-left-img"
+            onerror="this.style.display='none';"
+          />
+        ` : `<div style="width:70px;height:70px;border:1px dashed #cbd5e1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:7pt;color:#64748b;text-align:center;">Logo DB Kosong</div>`}
       </div>
 
       <!-- 2. BAGIAN TENGAH: IDENTITAS RESMI (NAMA YAYASAN, NAMA UNIT LENGKAP, ALAMAT UNIT) -->
@@ -694,15 +714,15 @@ export function generateOfficialPrintHeaderHtml({
         ${addressLine ? `<div class="print-address">${addressLine}</div>` : ''}
       </div>
 
-      <!-- 3. LOGO KANAN: LOGO UNIT PENDIDIKAN (HANYA UNTUK KEPALA SEKOLAH, GURU, TATA USAHA, MUSYRIF/AH) -->
+      <!-- 3. LOGO KANAN: LOGO UNIT PENDIDIKAN (HANYA UNTUK KEPALA SEKOLAH, GURU, TATA USAHA, MUSYRIF/AH — 100% DARI DATABASE) -->
       <div class="print-logo-right-box">
-        ${showUnitLogo ? `
+        ${showUnitLogo && unitLogoSrc ? `
           <div class="print-unit-logo-wrapper">
             <img
               src="${unitLogoSrc}"
               alt="Logo ${resolvedUnit.unitType || 'Unit'}"
               class="print-logo-right-img"
-              onerror="this.onerror=null; this.src='${fallbackUnitLogo || systemLogoUrl}';"
+              onerror="this.style.display='none';"
             />
           </div>
         ` : `<div style="width: 70px; height: 70px;"></div>`}
@@ -2769,9 +2789,9 @@ export function printMatrixSchedule(matrixData) {
   const { kop, kelas, time_slots = [], matrix_rows = [] } = matrixData
   const isBoarding = Boolean(kop.is_boarding)
 
-  const logoYayasan = resolvePrintAssetUrl(kop.logo_yayasan || '/assets/images/logo.png')
-  const showMatrixUnitLogo = canRenderUnitLogoForRole()
-  const logoUnit = showMatrixUnitLogo ? resolvePrintAssetUrl(kop.logo_unit || '/assets/logos/sdit.svg') : ''
+  const logoYayasan = kop.logo_yayasan ? resolvePrintAssetUrl(kop.logo_yayasan) : resolveSystemLogoUrl()
+  const showMatrixUnitLogo = typeof kop.show_unit_logo === 'boolean' ? kop.show_unit_logo : canRenderUnitLogoForRole()
+  const logoUnit = showMatrixUnitLogo && kop.logo_unit ? resolvePrintAssetUrl(kop.logo_unit) : ''
 
   const currentDateStr = new Intl.DateTimeFormat('id-ID', {
     day: 'numeric',
@@ -2986,8 +3006,8 @@ export function printMatrixSchedule(matrixData) {
               ${logoYayasan ? `<img src="${logoYayasan}" class="kop-logo" alt="Logo Yayasan" />` : ''}
             </td>
             <td class="kop-center">
-              <div class="kop-yayasan">${kop.yayasan_nama || 'YAYASAN DAR EL - IMAN'}</div>
-              <div class="kop-unit">${kop.unit_nama || 'UNIT PENDIDIKAN'}</div>
+              ${kop.yayasan_nama ? `<div class="kop-yayasan">${kop.yayasan_nama}</div>` : ''}
+              ${kop.unit_nama ? `<div class="kop-unit">${kop.unit_nama}</div>` : ''}
               <div class="kop-info">
                 ${[kop.unit_alamat || kop.yayasan_alamat, kop.unit_telepon ? `Telp: ${kop.unit_telepon}` : '', kop.unit_email ? `Email: ${kop.unit_email}` : ''].filter(Boolean).join(' | ')}
               </div>
@@ -3014,7 +3034,7 @@ export function printMatrixSchedule(matrixData) {
             <span style="margin-left: 12px;">WALI KELAS : </span><strong>${kelas?.wali_kelas || '-'}${kelas?.wali_kelas_niy ? ` (NIY ${kelas.wali_kelas_niy})` : ''}</strong>
           </div>
           <div>
-            <span>SEMESTER / T.A : </span><strong>${kelas?.semester || 'Ganjil'} ${kelas?.tahun_ajaran || '2026/2027'}</strong>
+            <span>SEMESTER / T.A : </span><strong>${kelas?.semester || getActiveSemester()} ${kelas?.tahun_ajaran || getActiveAcademicYear()}</strong>
             <span style="margin-left: 12px;">SISTEM : </span><strong>${isBoarding ? 'BOARDING' : 'FULL DAY'}</strong>
           </div>
         </div>

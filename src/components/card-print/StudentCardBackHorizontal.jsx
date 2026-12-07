@@ -44,7 +44,7 @@ export default function StudentCardBackHorizontal({
  pengaturan?.yayasan
  ) ||
  pengaturan?.school_name ||
- 'YAYASAN DAR EL-IMAN'
+ ''
  const brandTitle = schoolName.replace(/^YAYASAN\s*/i, '').replace(/\s*-\s*/g, '-').trim()
  const logoUrl = customLogo || '/logo.png'
  const unitDisplayName = unitLabel || (typeof data?.unit === 'object' ? data.unit?.name : data?.unit) || pengaturan?.application_name || 'Islamic School'

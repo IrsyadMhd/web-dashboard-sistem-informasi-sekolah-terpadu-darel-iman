@@ -1,3 +1,4 @@
+import { getActiveAcademicYear, getActiveSemester } from '../utils/documentIdentity'
 import {
   HeroUiHeader,
   AppButton,
@@ -409,7 +410,7 @@ function parseFromApi(item) {
         ...t,
         mapel: t.mapel || t.subject?.name || t.subject?.nama_mapel || t.metadata?.mapel || '',
         kelas: t.kelas || t.classroom?.name || t.classroom?.nama_kelas || t.metadata?.kelas || '',
-        tahun: t.tahun || t.metadata?.tahun || '2026/2027',
+        tahun: t.tahun || t.metadata?.tahun || getActiveAcademicYear(),
         semester: t.semester || t.metadata?.semester || 'Ganjil',
       }))
     })(),
@@ -734,7 +735,7 @@ export default function EmployeesPage() {
   const [page, setPage] = useState(1)
   const [perPage, setPerPage] = useState(10)
 
-  const [selectedAcademicYear, setSelectedAcademicYear] = useState('2026/2027')
+  const [selectedAcademicYear, setSelectedAcademicYear] = useState(() => getActiveAcademicYear())
 
   // Modal Controls
   const [isFormModalOpen, setIsFormModalOpen] = useState(false)
@@ -852,7 +853,7 @@ export default function EmployeesPage() {
   const [statCardSearch, setStatCardSearch] = useState('')
 
   // Quick New Sub-item States inside Detail Modal
-  const [newTeaching, setNewTeaching] = useState({ mapel: '', kelas: '', tahun: '2026/2027', semester: 'Ganjil' })
+  const [newTeaching, setNewTeaching] = useState(() => ({ mapel: '', kelas: '', tahun: getActiveAcademicYear(), semester: getActiveSemester() }))
   const [newCert, setNewCert] = useState({ nama: '', penerbit: '', tahun: '', no_sertifikat: '' })
   const [newDoc, setNewDoc] = useState({ nama: '', file_name: '' })
 
@@ -1040,7 +1041,7 @@ export default function EmployeesPage() {
           pengaturan?.school_name ||
           pengaturan?.institution_name ||
           pengaturan?.nama_yayasan ||
-          'YAYASAN DAR EL - IMAN'
+          ''
         const unitOrAppLabel = initialUnitLabel || pengaturan?.application_name || 'Dareliman Edu'
         setIdCardBackRules(
           pengaturan?.card_rules_employee ||
@@ -1637,7 +1638,7 @@ export default function EmployeesPage() {
     const updatedEmp = { ...detailEmployee, teachings: updatedTeachings }
     setDetailEmployee(updatedEmp)
     updateMutation.mutate({ id: detailEmployee.id, payload: makePayload(updatedEmp) })
-    setNewTeaching({ mapel: '', kelas: '', tahun: '2026/2027', semester: 'Ganjil' })
+    setNewTeaching({ mapel: '', kelas: '', tahun: getActiveAcademicYear(), semester: getActiveSemester() })
   }
 
   // Remove Teaching Assignment from Detail Pegawai

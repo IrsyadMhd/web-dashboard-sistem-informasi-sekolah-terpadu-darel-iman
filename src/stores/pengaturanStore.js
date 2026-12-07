@@ -184,12 +184,12 @@ export const INITIAL_MANUALS = [
 ]
 
 export const defaultPengaturan = {
-  application_name: 'Dareliman Edu',
-  school_name: 'Yayasan Pendidikan Islam',
-  logo_text: 'SIT',
-  logo_url: '/logo.png',
-  favicon_url: '/favicon.ico',
-  footer_text: 'Jl. Pendidikan No. 1, Kota Padang',
+  application_name: '',
+  school_name: '',
+  logo_text: '',
+  logo_url: '',
+  favicon_url: '',
+  footer_text: '',
   address: '',
   phone: '',
   website: '',

@@ -1,5 +1,7 @@
 import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
+import { usePengaturanStore } from '../stores/pengaturanStore'
+import { getActiveAcademicYear, getActiveSemester } from '../utils/documentIdentity'
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import {
   motion,
@@ -208,6 +210,7 @@ const toneStyles = {
  * Rendered for on-screen modal preview (Lihat Rapor Digital & Cetak PDF)
  */
 function OfficialRaporSheet({ digitalData }) {
+ const pengaturan = usePengaturanStore((s) => s.pengaturan)
  if (!digitalData) return null
 
  const school = digitalData.school_info || {}
@@ -215,25 +218,37 @@ function OfficialRaporSheet({ digitalData }) {
  const rapor = digitalData.rapor || {}
  const wali = digitalData.wali_kelas || {}
  const mapelList = digitalData.nilai_mapel || []
+ const foundationName = school.foundation_name || pengaturan?.school_name || ''
+ const unitName = school.name || ''
+ const addressText = school.address || pengaturan?.address || ''
+ const phoneText = school.phone || pengaturan?.phone || ''
+ const activeTa = rapor.tahun_ajaran?.year || rapor.tahun_ajaran?.nama || getActiveAcademicYear(pengaturan)
+ const activeSem = rapor.semester?.nama || getActiveSemester(pengaturan)
 
  return (
  <div className="bg-white text-slate-900 p-6 sm:p-10 rounded-sm border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl font-serif text-xs leading-relaxed space-y-5 max-w-4xl mx-auto my-2">
- {/* 1. KOP SURAT YAYASAN & SEKOLAH */}
+ {/* 1. KOP SURAT YAYASAN & SEKOLAH (100% DARI DATABASE) */}
  <div className="text-center border-b-4 border-double border-emerald-200/80 pb-4 space-y-1">
  <div className="flex items-center justify-center gap-3 mb-1">
  <div className="w-12 h-9 rounded-full bg-emerald-800 text-white font-bold flex items-center justify-center text-lg font-sans shadow-md">
- SIT
+ {pengaturan?.logo_text || 'SIT'}
  </div>
  <div>
- <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 font-sans">YAYASAN DAREL IMAN PADANG</h2>
+ {foundationName && (
+ <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 font-sans">{foundationName}</h2>
+ )}
+ {unitName && (
  <h1 className="text-lg font-semibold uppercase tracking-tight text-slate-900 font-sans">
- {school.name || 'SMP IT DAREL IMAN'}
+ {unitName}
  </h1>
+ )}
  </div>
  </div>
+ {(addressText || phoneText) && (
  <p className="text-xs text-slate-600 font-sans">
- {school.address || 'Jl. Raya Utama Darel Iman, Kota Padang, Sumatera Barat'} | Telp: (0751) 123456
+ {[addressText, phoneText ? `Telp: ${phoneText}` : ''].filter(Boolean).join(' | ')}
  </p>
+ )}
  </div>
 
  {/* 2. JUDUL RAPOR */}
@@ -242,7 +257,7 @@ function OfficialRaporSheet({ digitalData }) {
  LAPORAN HASIL BELAJAR SISWA (RAPOR DIGITAL)
  </h2>
  <p className="text-xs font-sans text-slate-500 font-semibold">
- KURIKULUM MERDEKA / TERPADU • SEMESTER {rapor.semester?.nama || '1'} • TA {rapor.tahun_ajaran?.year || rapor.tahun_ajaran?.nama || '2026/2027'}
+ KURIKULUM MERDEKA / TERPADU • SEMESTER {activeSem} • TA {activeTa}
  </p>
  </div>
 
@@ -266,7 +281,7 @@ function OfficialRaporSheet({ digitalData }) {
  </div>
  <div className="flex">
  <span className="w-28 font-bold text-slate-600">Nama Sekolah</span>
- <span className="font-semibold text-slate-800">: {school.name || 'SMP IT DAREL IMAN'}</span>
+ <span className="font-semibold text-slate-800">: {unitName || '-'}</span>
  </div>
  <div className="flex">
  <span className="w-28 font-bold text-slate-600">Tahun Ajaran</span>
@@ -582,13 +597,13 @@ function printRaporDocument(digitalData) {
  </head>
  <body>
  <div class="header">
- <div class="header-logo">YAYASAN DAREL IMAN PADANG</div>
- <h1>${school.name || 'SMP IT DAREL IMAN'}</h1>
- <p>${school.address || 'Jl. Raya Utama Darel Iman, Kota Padang, Sumatera Barat'}</p>
+ ${(school.foundation_name || usePengaturanStore.getState()?.pengaturan?.school_name) ? `<div class="header-logo">${school.foundation_name || usePengaturanStore.getState()?.pengaturan?.school_name}</div>` : ''}
+ ${school.name ? `<h1>${school.name}</h1>` : ''}
+ ${(school.address || usePengaturanStore.getState()?.pengaturan?.address) ? `<p>${school.address || usePengaturanStore.getState()?.pengaturan?.address}</p>` : ''}
  </div>
 
  <div class="title">LAPORAN HASIL BELAJAR SISWA (RAPOR DIGITAL)</div>
- <div class="subtitle">KURIKULUM MERDEKA • SEMESTER ${rapor.semester?.nama || '1'} • TA ${rapor.tahun_ajaran?.year || rapor.tahun_ajaran?.nama || '2026/2027'}</div>
+ <div class="subtitle">KURIKULUM MERDEKA • SEMESTER ${rapor.semester?.nama || getActiveSemester()} • TA ${rapor.tahun_ajaran?.year || rapor.tahun_ajaran?.nama || getActiveAcademicYear()}</div>
 
  <table class="meta-table">
  <tr>

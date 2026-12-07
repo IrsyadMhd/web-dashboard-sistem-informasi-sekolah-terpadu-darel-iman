@@ -234,7 +234,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  pengaturan?.school_name ||
  pengaturan?.institution_name ||
  pengaturan?.nama_yayasan ||
- 'YAYASAN DAR EL - IMAN'
+ ''
  const unitOrAppLabel = initialUnit || pengaturan?.application_name || 'Islamic School'
  setBackRules(
  pengaturan?.card_rules_student ||

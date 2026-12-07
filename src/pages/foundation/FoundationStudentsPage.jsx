@@ -1,4 +1,5 @@
 import AppPagination from '../../components/app/AppPagination'
+import { getActiveAcademicYear } from '../../utils/documentIdentity'
 import { HeroUiHeader } from "../../components/ui/HeroUiHeader"
 import {
   useCallback,
@@ -240,7 +241,7 @@ export function FoundationStudentsPage() {
  },
  period: {
  title: 'Pekan Berjalan',
- academicYear: '2026/2027',
+ academicYear: getActiveAcademicYear(),
  },
  homeroomTeacher: {
  name: st.kelas?.wali_kelas_nama || 'Wali Kelas',
