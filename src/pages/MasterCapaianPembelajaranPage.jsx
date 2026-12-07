@@ -80,6 +80,7 @@ import {
 } from '../components/master-data'
 import AppDataTable from '../components/app/AppDataTable'
 import MobileDataCard from '../components/app/MobileDataCard'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const containerVariants = {
  hidden: { opacity: 0 },
@@ -451,7 +452,7 @@ export default function MasterCapaianPembelajaranPage({ embedded = false, hideBr
  current_page: 1,
  last_page: 1,
  total: 0,
- per_page: 15,
+ per_page: 10,
  })
  const [isPrintModalOpen, setIsPrintModalOpen] = useState(false)
  const [deleteItem, setDeleteItem] = useState(null)
@@ -695,7 +696,7 @@ export default function MasterCapaianPembelajaranPage({ embedded = false, hideBr
  kurikulum_id: selectedKurikulum,
  mata_pelajaran_id: selectedSubject,
  status: selectedStatus,
- per_page: 15,
+ per_page: 10,
  })
  if (response?.data) {
  setDataCp(response.data)
@@ -1111,7 +1112,6 @@ export default function MasterCapaianPembelajaranPage({ embedded = false, hideBr
             id="tabel-capaian-pembelajaran"
             title="Data Capaian Pembelajaran"
             icon={BookOpen}
-            iconClassName="bg-emerald-50 border border-emerald-200/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm"
             countLabel={`${Number(pagination.total || dataCp.length).toLocaleString('id-ID')} CP`}
             description="Data sesuai filter dan kewenangan pengguna."
             actions={pageActions}
@@ -1262,7 +1262,7 @@ export default function MasterCapaianPembelajaranPage({ embedded = false, hideBr
               setDeleteItem(item)
               setIsDeleteModalOpen(true)
             }}
-            actionColumnLabel="AKSI"
+            actionColumnLabel=""
           />
         </motion.div>
 
@@ -1396,7 +1396,7 @@ export default function MasterCapaianPembelajaranPage({ embedded = false, hideBr
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  Kode CP <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="Contoh: CP-MTK-SD-01"
  value={formData.kode_cp}
@@ -1436,7 +1436,7 @@ export default function MasterCapaianPembelajaranPage({ embedded = false, hideBr
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  Kelas Target
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="Contoh: Kelas 1, TK A"
  value={formData.kelas_target}
@@ -1450,7 +1450,7 @@ export default function MasterCapaianPembelajaranPage({ embedded = false, hideBr
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  Nama Capaian Pembelajaran (CP) <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="Masukkan nama / ringkasan Capaian Pembelajaran..."
  value={formData.nama_cp}
@@ -1464,7 +1464,7 @@ export default function MasterCapaianPembelajaranPage({ embedded = false, hideBr
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  Deskripsi Lengkap CP
  </label>
- <textarea
+ <IconTextarea
  rows={3}
  placeholder="Deskripsi uraian kompetensi elemen CP..."
  value={formData.deskripsi}
@@ -1478,7 +1478,7 @@ export default function MasterCapaianPembelajaranPage({ embedded = false, hideBr
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  Urutan
  </label>
- <input
+ <IconInput
  type="number"
  min={1}
  value={formData.urutan}

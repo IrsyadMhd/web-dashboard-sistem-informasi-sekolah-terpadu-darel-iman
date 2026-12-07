@@ -223,7 +223,7 @@ export function FoundationOrgStructurePage() {
               onClick={handleRefresh}
               aria-label="Muat ulang data"
               title="Muat ulang"
-              className="inline-flex h-9 w-10 items-center justify-center rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 shadow-xs transition cursor-pointer"
+              className="inline-flex h-9 w-10 items-center justify-center rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-slate-200 hover:bg-slate-300 dark:bg-[#1B2433] text-emerald-800 dark:text-emerald-300 dark:hover:bg-emerald-950/50 shadow-xs transition cursor-pointer"
             >
               <RefreshCcw className={`h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} />
             </button>

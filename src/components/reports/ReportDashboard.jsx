@@ -132,7 +132,7 @@ export default function ReportDashboard({
  <div className="report-card__title"><h2>Rincian {breadcrumb || title}</h2><span>{rows.length} data</span></div>
  <div className="report-table-scroll">
  <table>
- <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300"><tr><th>No</th>{columns.map((column) => <th key={column.key}>{column.label}</th>)}<th>Aksi</th></tr></thead>
+ <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300"><tr><th>No</th>{columns.map((column) => <th key={column.key}>{column.label}</th>)}<th></th></tr></thead>
  <tbody>
  {visibleRows.length ? visibleRows.map((row, index) => (
  <tr key={row.id || index}>

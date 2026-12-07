@@ -109,6 +109,8 @@ import {
   CardHeader,
   CardTitle
 } from '@/components/ui/card'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
+import PageContainer from '../components/app/PageContainer'
 
 const baseMenuItems = [
   ['ringkasan', 'Dashboard', Sparkles, 'bg-sky-100/90 text-sky-600 border-emerald-200/80 hover:bg-sky-200'],
@@ -329,7 +331,7 @@ function ExamWorkspace({ session, onClose, onFinished }) {
           </div>
           <div className="mt-4 border-t border-emerald-200/80 pt-4 text-xs text-slate-500 dark:border-emerald-800/60"><ShieldCheck className="mb-2 h-5 w-5 text-emerald-600" />Jawaban disimpan otomatis setiap kali berubah.</div>
         </aside>
-        <section className="min-h-0 overflow-y-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-slate-900 sm:p-7">
+        <section className="min-h-0 overflow-y-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-sm dark:bg-slate-900 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Soal {index + 1} dari {session.soal.length}</span>
@@ -353,8 +355,8 @@ function ExamWorkspace({ session, onClose, onFinished }) {
             <p className="whitespace-pre-wrap text-sm font-semibold leading-7 sm:text-base">{question.pertanyaan}</p>
             {question.tipe_soal === 'pg' && <div className="mt-6 space-y-3">{question.opsi.filter((option) => option.text).map((option) => <button key={option.key} onClick={() => selectAnswer(option.key)} className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left text-sm transition ${answers[question.id]?.value === option.key ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 ring-2 ring-emerald-100 dark:bg-emerald-950/40' : 'border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:border-emerald-700/80'}`}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 font-bold dark:bg-emerald-950/40">{option.key}</span><span className="pt-1">{option.text}</span></button>)}</div>}
             {question.tipe_soal === 'benar_salah' && <div className="mt-6 grid gap-3 sm:grid-cols-2">{['Benar', 'Salah'].map((value) => <button key={value} onClick={() => selectAnswer(value.toLowerCase())} className={`h-14 rounded-xl border font-bold ${answers[question.id]?.value === value.toLowerCase() ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 text-emerald-700 dark:bg-emerald-950' : 'border-emerald-200/80 dark:border-emerald-700/80'}`}>{value}</button>)}</div>}
-            {question.tipe_soal === 'esai' && <textarea rows={8} value={answers[question.id]?.value || ''} onChange={(event) => selectAnswer(event.target.value)} placeholder="Tuliskan jawaban Anda dengan jelas..." className="mt-6 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50 p-4 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-emerald-700/80 dark:bg-slate-800" />}
-            {question.tipe_soal === 'isian' && <input value={answers[question.id]?.value || ''} onChange={(event) => selectAnswer(event.target.value)} placeholder="Tuliskan jawaban singkat..." className="mt-6 h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50 px-4 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-emerald-700/80 dark:bg-slate-800" />}
+            {question.tipe_soal === 'esai' && <IconTextarea rows={8} value={answers[question.id]?.value || ''} onChange={(event) => selectAnswer(event.target.value)} placeholder="Tuliskan jawaban Anda dengan jelas..." className="mt-6 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50 p-4 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-emerald-700/80 dark:bg-slate-800" />}
+            {question.tipe_soal === 'isian' && <IconInput value={answers[question.id]?.value || ''} onChange={(event) => selectAnswer(event.target.value)} placeholder="Tuliskan jawaban singkat..." className="mt-6 h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50 px-4 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-emerald-700/80 dark:bg-slate-800" />}
             {question.tipe_soal === 'menjodohkan' && <MatchingAnswer items={question.pasangan_menjodohkan} value={answers[question.id]?.value || ''} onChange={selectAnswer} />}
           </div> : <Notice>Soal tidak tersedia. Hubungi pengawas ujian.</Notice>}
         </section>
@@ -630,7 +632,7 @@ export default function UnifiedPortalPage() {
   }
 
   return (
-    <div className="portal-page min-w-0 space-y-6 pb-12 text-slate-800 dark:text-slate-100">
+    <PageContainer maxW="7xl" className="portal-page min-w-0 space-y-6 pb-12 text-slate-800 dark:text-slate-100">
       {/* CBT Exam Fullscreen Workspace for Students */}
       {examSession && (
         <ExamWorkspace
@@ -714,7 +716,7 @@ export default function UnifiedPortalPage() {
       {/* 1. CARDS PILIHAN ANAK LINTAS UNIT (HANYA MUNCUL DI MODE ORANG TUA / MULTI-CHILD) */}
       {/* ───────────────────────────────────────────────────────────────────────────── */}
       {isParent && children.length > 0 && (
-        <section className="rounded-xl border border-emerald-200/80 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-slate-900">
+        <section className="rounded-[22px] border-2 border-emerald-300 bg-white p-4 shadow-sm dark:border-emerald-700/80 dark:bg-slate-900">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3 dark:border-emerald-800/60">
             <div className="flex items-center gap-2">
               <Users className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
@@ -778,7 +780,7 @@ export default function UnifiedPortalPage() {
       {/* 2. NAVIGATION PILLS TABS */}
       {/* ───────────────────────────────────────────────────────────────────────────── */}
       <section className="sticky top-16 z-20 -mx-1 overflow-x-auto px-1 py-1 no-scrollbar backdrop-blur-md">
-        <div className="flex items-center gap-1.5 rounded-xl border border-emerald-200/80 bg-white/90 p-1.5 shadow-sm dark:border-emerald-800/60 dark:bg-slate-900/90">
+        <div className="flex items-center gap-1.5 rounded-[22px] border-2 border-emerald-300 bg-white/90 p-1.5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-slate-900/90">
           {menu.map(([id, label, Icon, colorClass]) => {
             const isActive = active === id
             return (
@@ -818,7 +820,7 @@ export default function UnifiedPortalPage() {
             <div className="space-y-6">
               {/* Quick Metrics */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5">
-                <div className="rounded-xl border border-emerald-200/80 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-slate-900">
+                <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-slate-900">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
                     <CalendarCheck className="h-4 w-4 text-emerald-600" />
                     <span>Kehadiran</span>
@@ -831,7 +833,7 @@ export default function UnifiedPortalPage() {
                   <p className="text-[10px] font-bold text-emerald-600">Presensi Bulan Ini</p>
                 </div>
 
-                <div className="rounded-xl border border-emerald-200/80 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-slate-900">
+                <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-slate-900">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
                     <BookOpenCheck className="h-4 w-4 text-sky-600" />
                     <span>Tahfizh</span>
@@ -842,7 +844,7 @@ export default function UnifiedPortalPage() {
                   <p className="text-[10px] font-bold text-sky-600">Capaian Hafalan</p>
                 </div>
 
-                <div className="rounded-xl border border-emerald-200/80 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-slate-900">
+                <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-slate-900">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
                     <Award className="h-4 w-4 text-amber-600" />
                     <span>Rata-Rata Nilai</span>
@@ -853,7 +855,7 @@ export default function UnifiedPortalPage() {
                   <p className="text-[10px] font-bold text-amber-600">Rapor Semester</p>
                 </div>
 
-                <div className="rounded-xl border border-emerald-200/80 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-slate-900">
+                <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-slate-900">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
                     <ClipboardList className="h-4 w-4 text-rose-600" />
                     <span>Tugas LMS</span>
@@ -864,7 +866,7 @@ export default function UnifiedPortalPage() {
                   <p className="text-[10px] font-bold text-rose-600">Perlu Dikerjakan</p>
                 </div>
 
-                <div className="col-span-2 sm:col-span-4 lg:col-span-1 rounded-xl border border-emerald-200/80 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-slate-900">
+                <div className="col-span-2 sm:col-span-4 lg:col-span-1 rounded-[22px] border-2 border-emerald-300 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-slate-900">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
                     <HeartHandshake className="h-4 w-4 text-purple-600" />
                     <span>Mutabaah</span>
@@ -895,7 +897,7 @@ export default function UnifiedPortalPage() {
               )}
 
               {/* Sub-Tabs: Mutabaah vs Informasi Ringkas */}
-              <div className="rounded-xl border border-emerald-200/80 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-slate-900">
+              <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-slate-900">
                 <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3 dark:border-emerald-800/60">
                   <h3 className="text-sm font-black text-slate-900 dark:text-white">
                     Aktivitas & Pemantauan Terkini
@@ -935,7 +937,7 @@ export default function UnifiedPortalPage() {
 
           {/* TAB 3: KALENDER AKADEMIK */}
           {active === 'calendar' && (
-            <div className="rounded-xl border border-emerald-200/80 bg-white p-6 shadow-sm dark:border-emerald-800/60 dark:bg-slate-900">
+            <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-slate-900">
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-base font-black text-slate-900 dark:text-white">Kalender Akademik Sekolah</h2>
@@ -1049,6 +1051,6 @@ export default function UnifiedPortalPage() {
         onClose={() => setIsCalendarModalOpen(false)}
         unitFilter={activeChild?.unit_id || ''}
       />
-    </div>
+    </PageContainer>
   )
 }

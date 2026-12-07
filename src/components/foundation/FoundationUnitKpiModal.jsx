@@ -499,7 +499,7 @@ export function FoundationUnitKpiModal({ type, isOpen, onClose, units = [] }) {
  type="button"
  onClick={fetchData}
  title="Refresh"
- className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white text-emerald-800 transition hover:bg-emerald-50 hover:text-emerald-700 dark:bg-card-dark dark:text-emerald-300 cursor-pointer"
+ className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 text-emerald-800 transition hover:text-emerald-700 dark:bg-card-dark dark:text-emerald-300 cursor-pointer"
  >
  <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
  </button>
@@ -557,7 +557,7 @@ export function FoundationUnitKpiModal({ type, isOpen, onClose, units = [] }) {
  )}
 
  {/* Data Content Table */}
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  {loading ? (
  <div className="p-8 text-center text-xs text-slate-400 animate-pulse">Memuat data KPI...</div>
  ) : error ? (

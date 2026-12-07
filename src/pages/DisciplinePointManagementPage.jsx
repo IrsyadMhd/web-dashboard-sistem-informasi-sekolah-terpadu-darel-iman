@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import {
   motion,
@@ -135,6 +136,7 @@ export default function DisciplinePointManagementPage() {
  // State Transaksi & Pelanggaran
  const [violations, setViolations] = useState([])
  const [pagination, setPagination] = useState({ current_page: 1, last_page: 1, total: 0 })
+ const [violationsPerPage, setViolationsPerPage] = useState(10)
  const [searchInput, setSearchInput] = useState('')
  const debouncedSearch = useDebounce(searchInput, 350)
  const [selectedCluster, setSelectedCluster] = useState('all')
@@ -276,7 +278,7 @@ export default function DisciplinePointManagementPage() {
  setLoading(true)
  const params = {
  page,
- per_page: 15,
+ per_page: nextPerPage === 'all' ? 9999 : Number(nextPerPage) || 10,
  search: debouncedSearch || undefined,
  cluster: selectedCluster !== 'all' ? selectedCluster : undefined,
  level: selectedLevel !== 'all' ? selectedLevel : undefined,
@@ -1177,28 +1179,17 @@ export default function DisciplinePointManagementPage() {
  </table>
  </div>
 
- {/* Pagination */}
- {pagination.total > 15 && (
- <div className="p-4 border-t border-emerald-200/80 dark:border-emerald-800/80 flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300">
- <span>Total: {pagination.total} Pelanggaran</span>
- <div className="flex gap-2">
- <HeroButton
- size="sm"
- variant="bordered"
- disabled={pagination.current_page <= 1}
- onPress={() => fetchViolations(pagination.current_page - 1)}
- >
- Sebelumnya
- </HeroButton>
- <HeroButton
- size="sm"
- variant="bordered"
- disabled={pagination.current_page >= pagination.last_page}
- onPress={() => fetchViolations(pagination.current_page + 1)}
- >
- Selanjutnya
- </HeroButton>
- </div>
+ {/* Pagination (Canonical AppPagination) */}
+ {pagination.total > 0 && (
+ <div className="p-4 border-t border-emerald-200/80 dark:border-emerald-800/60">
+ <AppPagination
+ currentPage={pagination.current_page}
+ totalPages={pagination.last_page}
+ totalItems={pagination.total}
+ itemsPerPage={violationsPerPage}
+ onPageChange={(p) => fetchViolations(p)}
+ onItemsPerPageChange={(val) => { setViolationsPerPage(val); fetchViolations(1, val) }}
+ />
  </div>
  )}
  </div>
@@ -1317,7 +1308,7 @@ export default function DisciplinePointManagementPage() {
  <th className="p-3.5 sm:px-4">Tingkat</th>
  <th className="p-3.5 sm:px-4">Konsekuensi / Apresiasi</th>
  <th className="p-3.5 sm:px-4 text-center">Status</th>
- {isAdmin && <th className="p-3.5 sm:px-4 text-right">Aksi</th>}
+ {isAdmin && <th className="p-3.5 sm:px-4 text-right"></th>}
  </tr>
  </thead>
  <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">

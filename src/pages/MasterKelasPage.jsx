@@ -1,4 +1,5 @@
 import { SmartScrollFab } from '../components/common'
+import { useDebounce } from '@/hooks/useDebounce'
 import {
   useMemo,
   useState,
@@ -120,20 +121,7 @@ import {
   SelectContent as HeroSelectContent,
   SelectItem as HeroSelectItem
 } from '../components/ui/select'
-
-
-
-const UNIT_COLORS = {
- TKIT: { bg: 'bg-emerald-800', text: 'text-white', border: 'border-emerald-700/80' },
- TAUD: { bg: 'bg-emerald-700', text: 'text-white', border: 'border-slate-600' },
- SDIT: { bg: 'bg-blue-600', text: 'text-white', border: 'border-blue-500' },
- MIT: { bg: 'bg-amber-500', text: 'text-white', border: 'border-amber-400' },
- SMPIT: { bg: 'bg-cyan-600', text: 'text-white', border: 'border-cyan-500' },
- SMAIT: { bg: 'bg-purple-600', text: 'text-white', border: 'border-purple-600' },
- MA: { bg: 'bg-purple-700', text: 'text-white', border: 'border-purple-600' },
- PONPES: { bg: 'bg-emerald-900', text: 'text-white', border: 'border-emerald-800/60' },
- Mahad: { bg: 'bg-amber-800', text: 'text-white', border: 'border-amber-700' },
-}
+import { getEducationUnitCategoryStyle } from '../components/app/EducationUnitBadge'
 
 const EMPTY_OPTIONS = []
 const SISWA_MODAL_PAGE_SIZE = 8
@@ -155,13 +143,7 @@ const TINGKAT_DEFAULT_ALL = {
 }
 
 function getUnitBadgeStyle(type) {
- return (
- UNIT_COLORS[type] || {
- bg: 'bg-slate-700',
- text: 'text-white',
- border: 'border-slate-600',
- }
- )
+ return getEducationUnitCategoryStyle(type)
 }
 
 function initialFormState(defaultJenjang = '') {
@@ -753,6 +735,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  const masterTingkat = optionsData?.tingkat || EMPTY_OPTIONS
 
  // Fetch Lista Kelas
+ const debouncedSearch = useDebounce(search, 350)
  const {
  data: classData,
  isLoading,
@@ -763,7 +746,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  'kelas-list',
  page,
  perPage,
- search,
+ debouncedSearch,
  selectedUnitFilter,
  selectedTahunFilter,
  selectedSemesterFilter,
@@ -774,7 +757,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  kelasService.getDaftar({
  page,
  per_page: perPage,
- search: selectedKelasFilter ? selectedKelasFilter : (search || undefined),
+ search: selectedKelasFilter ? selectedKelasFilter : (debouncedSearch || undefined),
  unit_pendidikan_id: selectedUnitFilter || undefined,
  tahun_ajaran_id: selectedTahunFilter || undefined,
  semester_id: selectedSemesterFilter || undefined,
@@ -1431,13 +1414,13 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
       sortable: true,
       className: 'py-3.5 px-4 w-[24%]',
       render: (item) => {
-        const styleUnit = getUnitBadgeStyle(item.jenjang || item.unit_pendidikan?.level)
+        const styleUnit = getUnitBadgeStyle(item.unit_pendidikan?.name || item.jenjang || item.unit_pendidikan?.level)
         return (
           <div className="space-y-1">
             <span className="font-bold text-slate-800 dark:text-slate-200 text-xs block truncate">
               {item.unit_pendidikan?.name || '-'}
             </span>
-            <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-bold ${styleUnit.bg} ${styleUnit.text} ${styleUnit.border}`}>
+            <span className={`inline-flex items-center rounded-lg border px-2 py-0.5 text-[10px] font-bold ${styleUnit.bg} ${styleUnit.text} ${styleUnit.border}`}>
               {item.jenjang || 'Jenjang'} - Tkt {item.tingkat || '-'}
             </span>
           </div>
@@ -2190,7 +2173,6 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <AppDataTable
  title="Daftar Kelas & Rombel"
  icon={School}
- iconClassName="bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 border-2 border-emerald-300 dark:border-emerald-800 shadow-sm"
  countLabel={`${Number(paginationInfo.total).toLocaleString('id-ID')} Kelas`}
  description="Data kelas sesuai periode, unit, kelas, dan status yang dipilih."
  actions={pageActions}
@@ -2314,28 +2296,6 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  />
  </div>
 
- {/* Filter Per Page */}
- <div className="w-full sm:w-36">
- <HeroUiFilterSelect
- ariaLabel="Tampilkan per halaman"
- value={perPage}
- onChange={(val) => {
- setPerPage(Number(val))
- setPage(1)
- }}
- options={[
- { value: 5, label: '5 per hal' },
- { value: 10, label: '10 per hal' },
- { value: 15, label: '15 per hal' },
- { value: 25, label: '25 per hal' },
- { value: 50, label: '50 per hal' },
- { value: 100, label: '100 per hal' },
- ]}
- placeholder="10 per hal"
- icon={Hash}
- />
- </div>
-
  {/* Reset Filter Button */}
  {hasActiveFilters && (
  <Button
@@ -2383,7 +2343,9 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
             },
           ]}
           actionColumnLabel=""
- />
+ 
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
+        />
  </motion.div>
  </motion.div>
 
@@ -2860,11 +2822,11 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  </div>
  </div>
  <div className="flex items-center gap-3 text-xs font-semibold text-slate-700 dark:text-slate-300">
- <div className="bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 text-center shadow-xs">
+ <div className="bg-white dark:bg-slate-900 px-3 py-2 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 dark:border-emerald-700/80 text-center shadow-xs">
  <span className="block text-slate-400 text-[10px]">TERISI / KAPASITAS</span>
  <strong className="text-sm text-slate-900 dark:text-white">{selectedKelasSiswa.jumlah_siswa || filteredSiswaList.length} / {selectedKelasSiswa.kapasitas || 30}</strong>
  </div>
- <div className="bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 text-center shadow-xs">
+ <div className="bg-white dark:bg-slate-900 px-3 py-2 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 dark:border-emerald-700/80 text-center shadow-xs">
  <span className="block text-slate-400 text-[10px]">JENJANG - TINGKAT</span>
  <strong className="text-sm text-emerald-600 dark:text-emerald-400">{selectedKelasSiswa.jenjang || 'SD'} - Tkt {selectedKelasSiswa.tingkat || 1}</strong>
  </div>
@@ -2935,7 +2897,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  </div>
 
  {/* Datatable Siswa */}
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-card-dark">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-card-dark shadow-md shadow-emerald-500/10">
  <TableRoot className="w-full text-left text-xs">
  <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
  <TableRow>
@@ -3222,7 +3184,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
           icon={Trash2}
           title="Hapus Data Kelas"
           badge="Hapus Kelas"
-          description="Tindakan ini akan mengarsipkan data kelas ini (soft delete)."
+          description="Tindakan ini akan mengarsipkan data kelas ini."
           maxWidth="max-w-md"
           footer={
             <div className="flex items-center justify-between w-full">

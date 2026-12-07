@@ -131,10 +131,10 @@ export default function ActivityLoginCard() {
  </div>
 
  {/* Table */}
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <table className="w-full text-left border-collapse min-w-[700px]">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
- <tr className="bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider border-b border-emerald-200/80 dark:border-emerald-800/60">
+ <tr className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider border-b border-emerald-200/80 dark:border-emerald-800/60">
  <th className="py-3 px-4">Waktu</th>
  <th className="py-3 px-4">Status</th>
  <th className="py-3 px-4">Perangkat</th>

@@ -287,7 +287,7 @@ export default function AddressMap({ latitude, longitude, onLocationChange, onAd
  type="button"
  onClick={handleSearch}
  disabled={isSearching}
- className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition disabled:opacity-50 cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition disabled:opacity-50 cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
  >
  {isSearching ? 'Mencari...' : 'Cari'}
  </button>

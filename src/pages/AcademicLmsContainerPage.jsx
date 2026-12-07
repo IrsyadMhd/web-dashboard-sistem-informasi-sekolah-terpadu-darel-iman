@@ -70,7 +70,7 @@ const WorshipAssessmentSettingPage = lazy(() => import('./WorshipAssessmentSetti
 const CONTAINERS = {
  pengaturan: {
  title: 'Pengaturan Akademik',
- description: 'Kelola periode, kurikulum, kelas, mata pelajaran, dan jadwal tanpa mengubah alur CRUD masing-masing modul.',
+ description: 'Kelola periode, kurikulum, kelas, mata pelajaran, dan jadwal tanpa mengubah alur kerja masing-masing modul.',
  hideHeaderCard: false,
  tabs: [
  {

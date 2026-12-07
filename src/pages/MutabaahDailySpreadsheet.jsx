@@ -36,6 +36,7 @@ import {
   printCleanTable
 } from '../utils/printHelper'
 import './MutabaahDailySpreadsheet.css'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const today = () => new Date().toLocaleDateString('en-CA')
 const states = [
@@ -241,7 +242,7 @@ export default function MutabaahDailySpreadsheet() {
  <DatePicker value={date} onChange={(e) => { setAssignmentId(''); setDate(e.target.value) }} />
  </div>
  <label className="assignment-select"><span>Scope Pembimbing</span><CustomSelect value={assignmentId} onChange={(e) => setAssignmentId(e.target.value)}><option value="">Pilih assignment</option>{context?.assignments?.map((a) => <option key={a.id} value={a.id}>{a.unit_name} · {a.kelas_name || a.rombel_name || a.mentoring_group || a.type}</option>)}</CustomSelect></label>
- <label className="search-student"><span>Cari siswa</span><div><Search size={17} /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Nama atau NIS..." /></div></label>
+ <label className="search-student"><span>Cari siswa</span><div><Search size={17} /><IconInput value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Nama atau NIS..." /></div></label>
  <SquircleActionButton variant="secondary" icon={ClipboardCopy} label="Salin Kemarin" onClick={copyPrevious} disabled={!students.length} showLabel />
  <SquircleActionButton variant="neutral" icon={Save} label="Simpan" onClick={() => Swal.fire({ icon: 'success', title: 'Draft tersimpan', text: 'Seluruh perubahan sel telah disimpan otomatis.', timer: 1200, showConfirmButton: false })} disabled={!students.length} showLabel />
  <SquircleActionButton variant="print" icon={Printer} label="Cetak Lembar" onClick={handlePrintSheet} disabled={!students.length} showLabel />
@@ -286,7 +287,7 @@ export default function MutabaahDailySpreadsheet() {
  </div>
  <div className="sheet-scroll" role="region" aria-label="Spreadsheet input mutabaah" onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}>
  <table>
- <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300"><tr><th className="select-col"><input type="checkbox" aria-label="Pilih semua siswa" checked={students.length > 0 && selected.size === students.length} onChange={(e) => setSelected(e.target.checked ? new Set(students.map((s) => s.id)) : new Set())} /></th><th>No</th><th className="student-col">Nama Siswa</th>{displayedItems.map((item) => <th key={item.id} title={item.name}><span className={`scope-badge scope-${item.scope || 'school'}`}>{item.scope === 'home' ? '🏠 Rumah' : item.scope === 'boarding' ? '🕌 Asrama' : '🏫 Sekolah'}</span><span>{item.name}</span><button onClick={() => bulkStatus(item, 'good')}>Semua Baik</button></th>)}<th>Progress</th><th>Status</th><th>Aksi</th></tr></thead>
+ <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300"><tr><th className="select-col"><input type="checkbox" aria-label="Pilih semua siswa" checked={students.length > 0 && selected.size === students.length} onChange={(e) => setSelected(e.target.checked ? new Set(students.map((s) => s.id)) : new Set())} /></th><th>No</th><th className="student-col">Nama Siswa</th>{displayedItems.map((item) => <th key={item.id} title={item.name}><span className={`scope-badge scope-${item.scope || 'school'}`}>{item.scope === 'home' ? '🏠 Rumah' : item.scope === 'boarding' ? '🕌 Asrama' : '🏫 Sekolah'}</span><span>{item.name}</span><button onClick={() => bulkStatus(item, 'good')}>Semua Baik</button></th>)}<th>Progress</th><th>Status</th><th></th></tr></thead>
  <tbody>
  {loading && Array.from({ length: 7 }).map((_, i) => <tr className="skeleton-row" key={i}><td colSpan={virtualColspan}><i /></td></tr>)}
  {!loading && startRow > 0 && <tr className="virtual-spacer"><td colSpan={virtualColspan} style={{ height: startRow * rowHeight }} /></tr>}
@@ -316,7 +317,7 @@ export default function MutabaahDailySpreadsheet() {
  <header><div><span>Detail Mutaba’ah</span><h2>{drawer.name}</h2><p>{drawer.nis} · {drawer.class_name || '-'}</p></div><button onClick={() => setDrawer(null)}><X /></button></header>
  <div className="drawer-body"><div className="drawer-progress"><b>{progress(drawer)}%</b><span>Progress hari ini</span></div>
  <h3>Seluruh Agenda</h3>{template?.items?.map((item) => <div className="drawer-agenda" key={item.id}><span>{item.name}</span><b>{states.find((s) => s.value === values[`${drawer.id}:${item.id}`])?.label || 'Belum diisi'}</b></div>)}
- <h3>Catatan Pembimbing</h3><textarea placeholder="Catatan evaluasi siswa..." defaultValue={drawer.notes || ''} disabled={!editable(drawer)} />
+ <h3>Catatan Pembimbing</h3><IconTextarea placeholder="Catatan evaluasi siswa..." defaultValue={drawer.notes || ''} disabled={!editable(drawer)} />
  <h3>Riwayat 7 Hari</h3><div className="history-list">{history.map((row) => <div key={row.activity_date}><span>{new Date(row.activity_date).toLocaleDateString('id-ID')}</span><b>{row.score ?? 0}</b><em>{row.status}</em></div>)}{!history.length && <p>Belum ada riwayat.</p>}</div>
  </div>
  <footer><button className="outline" onClick={() => setDrawer(null)}><Save size={17} /> Simpan Draft</button><button className="primary" disabled={!editable(drawer)} onClick={() => finalize([drawer.id])}><Check size={17} /> Finalisasi</button></footer>

@@ -63,6 +63,7 @@ import {
 import {
   Button
 } from '@/components/ui/button'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const containerVariants = {
   hidden: { opacity: 0, y: 15 },
@@ -327,6 +328,7 @@ export function FoundationInformationPage() {
   const [perPage, setPerPage] = useState(10)
 
   const [selectedInfo, setSelectedInfo] = useState(null)
+  const [editingInfo, setEditingInfo] = useState(null)
   const [isManageModalOpen, setIsManageModalOpen] = useState(false)
   const [isSubmittingInfo, setIsSubmittingInfo] = useState(false)
   const [printOptionModalOpen, setPrintOptionModalOpen] = useState(false)
@@ -436,11 +438,10 @@ export function FoundationInformationPage() {
   ], [educationUnits])
 
   const perPageOptions = useMemo(() => [
-    { value: '5', label: '5 per Halaman' },
     { value: '10', label: '10 per Halaman' },
-    { value: '15', label: '15 per Halaman' },
-    { value: '25', label: '25 per Halaman' },
+    { value: '20', label: '20 per Halaman' },
     { value: '50', label: '50 per Halaman' },
+    { value: '100', label: '100 per Halaman' },
   ], [])
 
   const modalCategoryOptions = useMemo(() => [
@@ -478,14 +479,54 @@ export function FoundationInformationPage() {
     setPage(1)
   }
 
+  const handleOpenCreate = () => {
+    setEditingInfo(null)
+    setInfoForm({
+      judul: '',
+      kategori: 'Pengumuman',
+      isi: '',
+      penulis: 'Humas Yayasan',
+      target_unit: 'all',
+      status: 'Dipublikasikan',
+    })
+    setIsManageModalOpen(true)
+  }
+
+  const handleOpenEdit = (item) => {
+    setEditingInfo(item)
+    setInfoForm({
+      judul: item.judul_pengumuman || item.judul || item.title || '',
+      kategori: extractCategory(item) || 'Pengumuman',
+      isi: item.isi_pengumuman || item.content || '',
+      penulis: item.penulis || 'Humas Yayasan',
+      target_unit: item.target_unit || 'all',
+      status: item.status_aktif === false || item.status === 'Draft' ? 'Draft' : 'Dipublikasikan',
+    })
+    setIsManageModalOpen(true)
+  }
+
+  const handleDeleteInfo = async (item) => {
+    const title = item.judul_pengumuman || item.judul || item.title || 'Informasi ini'
+    if (!window.confirm(`Hapus permanen "${title}"?`)) return
+    try {
+      await dashboardPemantauanService.hapusPengumumanSekolah(item.id)
+      toast.success('Informasi Dihapus', `"${title}" berhasil dihapus dari server.`)
+      await fetchInformation(true)
+    } catch (err) {
+      toast.error('Gagal Menghapus', err?.response?.data?.message || 'Tidak dapat menghapus informasi ini.')
+    }
+  }
+
   const columns = useMemo(() => [
     {
-      header: 'No',
+      key: 'no',
+      label: 'No',
       className: 'w-[60px] text-center font-bold text-slate-400',
-      render: (_, __, index) => (page - 1) * perPage + index + 1,
+      render: (_, index) => (page - 1) * perPage + index + 1,
     },
     {
-      header: 'Informasi & Pengumuman',
+      key: 'judul',
+      label: 'Informasi & Pengumuman',
       sortable: true,
       sortKey: 'judul',
       render: (item) => (
@@ -500,7 +541,8 @@ export function FoundationInformationPage() {
       ),
     },
     {
-      header: 'Kategori',
+      key: 'kategori',
+      label: 'Kategori',
       sortable: true,
       sortKey: 'kategori',
       className: 'text-center',
@@ -515,16 +557,18 @@ export function FoundationInformationPage() {
       },
     },
     {
-      header: 'Sasaran Unit',
+      key: 'target_unit',
+      label: 'Sasaran Unit',
       render: (item) => (
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
           <School className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-          <span>{item.target_unit || 'Seluruh Unit'}</span>
+          <span>{!item.target_unit || item.target_unit === 'all' ? 'Seluruh Unit (Yayasan)' : item.target_unit}</span>
         </span>
       ),
     },
     {
-      header: 'Penulis',
+      key: 'penulis',
+      label: 'Penulis',
       sortable: true,
       sortKey: 'penulis',
       render: (item) => (
@@ -535,7 +579,8 @@ export function FoundationInformationPage() {
       ),
     },
     {
-      header: 'Tanggal',
+      key: 'created_at',
+      label: 'Tanggal',
       sortable: true,
       sortKey: 'created_at',
       className: 'text-center',
@@ -547,17 +592,14 @@ export function FoundationInformationPage() {
       ),
     },
     {
-      header: 'Aksi',
+      key: 'aksi',
+      label: 'Aksi',
       className: 'w-[80px] text-center',
       render: (item) => (
         <ActionDropdown
-          actions={[
-            {
-              label: 'Lihat Detail',
-              icon: Eye,
-              onClick: () => setSelectedInfo(item),
-            },
-          ]}
+          onView={() => setSelectedInfo(item)}
+          onEdit={() => handleOpenEdit(item)}
+          onDelete={() => handleDeleteInfo(item)}
         />
       ),
     },
@@ -570,7 +612,6 @@ export function FoundationInformationPage() {
         <motion.div variants={itemVariants} className="mb-4 print:hidden">
           <AppBreadcrumb
             items={[
-              { label: 'Dashboard Utama', href: '/dashboard' },
               { label: 'Pengaturan', href: '/dashboard/pengaturan' },
               { label: 'Informasi Sekolah' },
             ]}
@@ -639,17 +680,15 @@ export function FoundationInformationPage() {
             id="tabel-informasi-sekolah"
             className="scroll-mt-6 rounded-2xl border-2 border-emerald-500/25 dark:border-emerald-600/35 shadow-md shadow-sm"
             fullBleed={true}
-            headerClassName="bg-emerald-500/10 dark:bg-emerald-950/40 border-b border-emerald-500/20 dark:border-emerald-800/40 px-5 py-4 min-h-[72px]"
             title="Daftar Informasi & Pengumuman"
             countLabel={`${totalItems} Info`}
             description="Kelola publikasi siaran resmi, berita kegiatan, dan kalender agenda sekolah."
             icon={Megaphone}
-            iconClassName="!size-8.5 !bg-emerald-600 !text-white shadow-sm shadow-emerald-600/30 rounded-xl flex items-center justify-center"
             actions={
               <PageToolbarActions
                 onPrint={() => setPrintOptionModalOpen(true)}
                 printLabel="Cetak & Export"
-                onAdd={() => setIsManageModalOpen(true)}
+                onAdd={handleOpenCreate}
                 addLabel="Input Informasi Baru"
               />
             }
@@ -727,7 +766,10 @@ export function FoundationInformationPage() {
             totalPages={lastPage}
             totalItems={totalItems}
             onPageChange={setPage}
-          />
+          
+          itemsPerPage={perPage}
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
+        />
         </motion.div>
       </motion.div>
 
@@ -789,7 +831,7 @@ export function FoundationInformationPage() {
         disableBackdropClose={isSubmittingInfo}
         hideCloseButton={isSubmittingInfo}
         icon={Megaphone}
-        title="Input & Kelola Berita / Pengumuman"
+        title={editingInfo ? 'Edit Informasi & Pengumuman' : 'Input & Kelola Berita / Pengumuman'}
         description="Publikasikan pengumuman resmi atau berita sekolah ke seluruh portal unit yayasan"
         maxWidth="max-w-2xl"
         zIndex={60}
@@ -830,32 +872,26 @@ export function FoundationInformationPage() {
             setIsSubmittingInfo(true)
             try {
               const payload = {
-                judul_pengumuman: infoForm.judul,
-                isi_pengumuman: infoForm.isi,
+                judul_pengumuman: infoForm.judul.trim(),
+                isi_pengumuman: infoForm.isi.trim(),
                 kategori: infoForm.kategori,
                 penulis: infoForm.penulis || 'Humas Yayasan',
                 target_unit: infoForm.target_unit,
                 status: infoForm.status,
+                status_aktif: infoForm.status === 'Dipublikasikan',
+                mulai_tampil: editingInfo?.mulai_tampil || new Date().toISOString().slice(0, 10),
               }
-              try {
+
+              if (editingInfo?.id) {
+                await dashboardPemantauanService.ubahPengumumanSekolah({ id: editingInfo.id, payload })
+                toast.success('Informasi Diperbarui', 'Perubahan pengumuman / berita berhasil disimpan ke server.')
+              } else {
                 await dashboardPemantauanService.tambahPengumumanSekolah(payload)
-              } catch {
-                // Fallback local update
+                toast.success('Informasi Berhasil Disimpan', 'Pengumuman / berita baru telah berhasil dipublikasikan.')
               }
 
-              const newItem = {
-                id: `info-${Date.now()}`,
-                judul_pengumuman: infoForm.judul,
-                isi_pengumuman: infoForm.isi,
-                kategori: infoForm.kategori,
-                penulis: infoForm.penulis || 'Humas Yayasan',
-                target_unit: infoForm.target_unit,
-                created_at: new Date().toISOString(),
-                status: infoForm.status,
-              }
-
-              setInformation((prev) => [newItem, ...prev])
               setIsManageModalOpen(false)
+              setEditingInfo(null)
               setInfoForm({
                 judul: '',
                 kategori: 'Pengumuman',
@@ -864,10 +900,10 @@ export function FoundationInformationPage() {
                 target_unit: 'all',
                 status: 'Dipublikasikan',
               })
-
-              toast.success('Informasi Berhasil Disimpan', 'Pengumuman / berita baru telah berhasil dipublikasikan.')
-            } catch {
-              toast.error('Gagal', 'Terjadi kesalahan saat menyimpan informasi.')
+              await fetchInformation(true)
+            } catch (err) {
+              const msg = err?.response?.data?.message || 'Terjadi kesalahan saat menyimpan informasi ke server.'
+              toast.error('Gagal Menyimpan', msg)
             } finally {
               setIsSubmittingInfo(false)
             }
@@ -911,7 +947,7 @@ export function FoundationInformationPage() {
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
               Judul Informasi / Berita *
             </label>
-            <input
+            <IconInput
               type="text"
               placeholder="Contoh: Penerimaan Peserta Didik Baru (PPDB) T.A. 2026/2027"
               value={infoForm.judul}
@@ -925,7 +961,7 @@ export function FoundationInformationPage() {
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
               Isi Informasi / Berita *
             </label>
-            <textarea
+            <IconTextarea
               rows={4}
               placeholder="Tuliskan isi pengumuman atau berita secara lengkap..."
               value={infoForm.isi}
@@ -940,7 +976,7 @@ export function FoundationInformationPage() {
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                 Penulis / Penerbit
               </label>
-              <input
+              <IconInput
                 type="text"
                 placeholder="Contoh: Humas Yayasan"
                 value={infoForm.penulis}

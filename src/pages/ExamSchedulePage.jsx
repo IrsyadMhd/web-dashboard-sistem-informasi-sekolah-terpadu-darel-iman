@@ -96,6 +96,7 @@ import {
 import {
   cn
 } from '../lib/utils'
+import { IconInput } from '@/components/ui/IconField'
 
 // Palet warna KPI Cards Hero UI dengan Top Bar Gradient
 const MODERN_CARD_TONES = {
@@ -1013,7 +1014,7 @@ export default function ExamSchedulePage() {
           className="mb-4"
         />
         <div className="flex justify-end mb-4">
-          <div className="w-full lg:w-auto grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap items-center gap-1.5 rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/40 p-1.5 shadow-sm dark:bg-emerald-950/20 shrink-0">
+          <div className="w-full lg:w-auto grid grid-cols-2 sm:grid-cols-4 lg:inline-flex lg:overflow-x-auto no-scrollbar items-center gap-1.5 rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/40 p-1.5 shadow-sm dark:bg-emerald-950/20 shrink-0">
  <button
  type="button"
  onClick={() => setActiveTab('schedules')}
@@ -1546,7 +1547,7 @@ export default function ExamSchedulePage() {
  classGroups.map((cls) => (
  <div
  key={cls.id}
- className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4.5 dark:border-emerald-800/60 dark:bg-slate-900 shadow-xs flex flex-col justify-between"
+ className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-4.5 dark:border-emerald-700/80 dark:bg-slate-900 shadow-xs flex flex-col justify-between"
  >
  <div>
  <div className="flex items-center justify-between gap-2">
@@ -1663,7 +1664,7 @@ export default function ExamSchedulePage() {
  return (
  <div
  key={cat.id}
- className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4.5 dark:border-emerald-800/60 dark:bg-slate-900 shadow-xs space-y-3 flex flex-col justify-between"
+ className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-4.5 dark:border-emerald-700/80 dark:bg-slate-900 shadow-xs space-y-3 flex flex-col justify-between"
  >
  <div>
  <div className="flex items-center justify-between gap-2">
@@ -1874,7 +1875,7 @@ export default function ExamSchedulePage() {
  <DoorOpen className="h-3.5 w-3.5 text-emerald-600" />
  <span>Ruang Ujian</span>
  </label>
- <input
+ <IconInput
  type="text"
  value={scheduleForm.room}
  onChange={(e) => setScheduleForm({ ...scheduleForm, room: e.target.value })}
@@ -1907,7 +1908,7 @@ export default function ExamSchedulePage() {
  <label className="mb-1.5 block text-xs font-bold text-slate-800 dark:text-slate-100">
  Catatan Khusus (Petunjuk Peserta / Pengawas)
  </label>
- <input
+ <IconInput
  type="text"
  value={scheduleForm.notes}
  onChange={(e) => setScheduleForm({ ...scheduleForm, notes: e.target.value })}
@@ -1951,7 +1952,7 @@ export default function ExamSchedulePage() {
  <label className="mb-1.5 block text-xs font-bold text-slate-800 dark:text-slate-100">
  Nama Kategori Ujian *
  </label>
- <input
+ <IconInput
  required
  type="text"
  value={categoryForm.name}
@@ -1966,7 +1967,7 @@ export default function ExamSchedulePage() {
  <label className="mb-1.5 block text-xs font-bold text-slate-800 dark:text-slate-100">
  Kode Singkatan (Label)
  </label>
- <input
+ <IconInput
  type="text"
  value={categoryForm.code}
  onChange={(e) => setCategoryForm({ ...categoryForm, code: e.target.value })}

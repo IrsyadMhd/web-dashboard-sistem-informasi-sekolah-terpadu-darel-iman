@@ -303,7 +303,7 @@ export default function StudentCardVertical({
  {/* Clean QR Code Container Box */}
  {showQr && (
  <div className="absolute top-[376px] left-1/2 -translate-x-1/2 flex flex-col items-center z-10">
- <div className="w-[88px] h-[88px] bg-white rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-md p-1.5 flex items-center justify-center">
+ <div className="w-[88px] h-[88px] bg-white rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md p-1.5 flex items-center justify-center">
  {qrToken ? (
  <QRCodeSVG value={qrToken} size={74} level="M" marginSize={1} bgColor="#ffffff" fgColor="#0f172a" />
  ) : (

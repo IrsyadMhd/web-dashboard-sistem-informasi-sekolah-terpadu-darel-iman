@@ -129,7 +129,7 @@ export default function AuthenticationShowcase() {
  <main className="max-w-7xl mx-auto px-4 pt-8">
  {viewMode === 'single' ? (
  <div className="space-y-6">
- <div className="bg-white p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs flex items-center justify-between">
+ <div className="bg-white p-4 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs flex items-center justify-between">
  <span className="text-xs font-bold text-slate-600">
  Menampilkan Halaman <strong className="text-emerald-800 font-extrabold">{activeTab} dari 10</strong>
  </span>

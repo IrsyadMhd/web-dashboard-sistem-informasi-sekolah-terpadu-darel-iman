@@ -1,3 +1,4 @@
+import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import React, { useState, useEffect, useMemo, useRef } from 'react'
 import {
   useNavigate
@@ -695,7 +696,7 @@ export default function TataUsahaDashboardPage() {
     ? `Tahun Ajaran ${context.tahun_ajaran.nama}`
     : 'Tahun Ajaran Aktif'
   const semesterLabel = context.semester?.nama
-    ? `Semester ${context.semester.nama}`
+    ? (/^semester\b/i.test(String(context.semester.nama || '')) ? context.semester.nama : `Semester ${context.semester.nama}`)
     : 'Semester Berjalan'
 
   const chartHasData = (items = []) => items.some((item) => Number(item.value) > 0)
@@ -705,61 +706,31 @@ export default function TataUsahaDashboardPage() {
       <div className="space-y-6 pb-12">
         <AppBreadcrumb items={[{ label: 'Dashboard Tata Usaha' }]} />
 
-        {/* MODERN HERO CARD HEADER (MATCHING MONITORING, KEPALA SEKOLAH, & YAYASAN DASHBOARD STYLE) */}
+        {/* MODERN HERO CARD HEADER (Canonical HeroUI Header) */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="relative overflow-hidden rounded-[22px] border-2 border-emerald-500/30 bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-emerald-600/15 p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:bg-gradient-to-r dark:from-emerald-950/70 dark:via-teal-950/50 dark:to-slate-900"
         >
-          {/* Ambient Glow Background Accent (Vibrant Dual Emerald-Teal Blobs) */}
-
-          <div className="relative z-10 flex flex-col gap-3">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex flex-1 items-center gap-4 min-w-0">
-                <div className="flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
-                  <Building2 className="size-6 sm:size-7 text-white" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 text-white shadow-xs border border-emerald-500/40 px-3.5 py-1 text-xs font-extrabold">
-                      <Sparkles className="h-3.5 w-3.5 text-white animate-pulse" />
-                      Pusat Administrasi &amp; Tata Usaha
-                    </span>
-                    {context.unit?.nama && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700/80 px-3.5 py-1 text-xs font-black text-white shadow-sm border border-emerald-400/40">
-                        <Building2 className="h-3.5 w-3.5 text-emerald-200" /> Unit: {context.unit.nama}
-                      </span>
-                    )}
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-extrabold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                      <CalendarDays className="h-3.5 w-3.5 text-emerald-600" /> {tahunAjaranLabel}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-100 px-3 py-0.5 text-xs font-extrabold text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60">
-                      <BookOpen className="h-3.5 w-3.5 text-teal-600" /> {semesterLabel}
-                    </span>
-                  </div>
-                  <h1 className="mt-1.5 text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
-                    Dashboard Tata Usaha &amp; Administrasi Sekolah
-                  </h1>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 shrink-0 z-10 self-start lg:self-center">
-                <SquircleActionButton
-                  variant="restore"
-                  icon={RefreshCw}
-                  label="Segarkan Data"
-                  onClick={fetchDashboard}
-                />
-              </div>
-            </div>
-
-            <div className="w-full pt-2 border-t border-emerald-500/20 dark:border-emerald-500/30">
-              <p className="w-full text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
-                Pusat pengelolaan master data siswa, SDM pegawai &amp; guru, rekap presensi gerbang, dan pelaporan administrasi terpadu.
-              </p>
-            </div>
-          </div>
+          <HeroUiHeader
+            title="Dashboard Tata Usaha & Administrasi Sekolah"
+            description="Pusat pengelolaan master data siswa, SDM pegawai & guru, rekap presensi gerbang, dan pelaporan administrasi terpadu."
+            icon={Building2}
+            roleBadge={{ text: 'Pusat Administrasi & Tata Usaha', icon: Sparkles }}
+            chips={[
+              ...(context.unit?.nama ? [`Unit: ${context.unit.nama}`] : []),
+              tahunAjaranLabel,
+              semesterLabel,
+            ]}
+            actions={
+              <SquircleActionButton
+                variant="restore"
+                icon={RefreshCw}
+                label="Segarkan Data"
+                onClick={fetchDashboard}
+              />
+            }
+          />
         </motion.div>
 
         {/* QUICK ACTION CONTAINER */}
@@ -957,7 +928,7 @@ export default function TataUsahaDashboardPage() {
         {/* Pantauan Live KBM Kelas Hari Ini (Aturan 15 Menit & Guru Pengganti) */}
         <section>
           <KbmLiveMonitorPanel
-            unitId={unitFilter !== 'all' ? unitFilter : (context.unit?.id || '')}
+            unitId={selectedUnitId !== 'all' ? selectedUnitId : (context.unit?.id || '')}
             initialData={data?.kbm_live || null}
             canManageSubstitute
             title="Live KBM Kelas Hari Ini (Pantauan Piket & TU)"

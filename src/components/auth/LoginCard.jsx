@@ -19,6 +19,7 @@ import { Spinner } from '@/components/ui/spinner'
 import { Alert, AlertContent, AlertDescription, AlertIndicator, AlertTitle } from '@/components/ui/alert'
 import { showAuthPopup } from '../ui/AuthPopup'
 import AppModal from '../app/AppModal'
+import { IconInput } from '@/components/ui/IconField'
 
 export default function LoginCard({ onNavigate, onLoginSuccess }) {
  const setSession = useAuthStore((state) => state.setSession)
@@ -523,7 +524,7 @@ export default function LoginCard({ onNavigate, onLoginSuccess }) {
  variant="primary"
  appearance="fill"
  size="md"
- className="w-full h-9 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-200/80 dark:border-emerald-800/60 text-sm font-semibold shadow-xs inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+ className="w-full h-9 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-200/80 dark:border-emerald-800/60 text-sm font-semibold shadow-xs inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
  >
  {(loading || successNotice) ? (
  <span>{successNotice ? 'Berhasil! Mengalihkan Sesi...' : 'Memverifikasi Hak Akses...'}</span>
@@ -670,7 +671,7 @@ export default function LoginCard({ onNavigate, onLoginSuccess }) {
  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
  Atau tempelkan token/input barcode scanner:
  </label>
- <input
+ <IconInput
  type="text"
  value={qrTokenInput}
  onChange={(e) => setQrTokenInput(e.target.value)}

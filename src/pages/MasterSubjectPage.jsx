@@ -72,6 +72,7 @@ import {
  SelectContent as HeroSelectContent,
  SelectItem as HeroSelectItem,
 } from '../components/ui/select'
+import { IconInput } from '@/components/ui/IconField'
 
 const KELOMPOK_LIST = ['Pelajaran Wajib', 'Pelajaran Pendukung', 'Kekhasan SIT', 'Muatan Lokal', "Al-Qur'an/Tahfizh", 'Lainnya']
 const KATEGORI_LIST = ['Wajib', 'Pilihan', 'Tahfizh/Diniyah', 'Ekstrakurikuler', 'Vokasi']
@@ -1023,7 +1024,6 @@ export default function MasterSubjectPage({
  <AppDataTable
  title="Daftar Mata Pelajaran"
  icon={BookOpen}
- iconClassName="bg-slate-100 border border-emerald-200/70 text-slate-700 dark:bg-slate-800 dark:border-emerald-800/60 dark:text-slate-300 border-2 border-emerald-300/40 shadow-sm"
  description="Data mata pelajaran sesuai filter dan kewenangan pengguna."
  countLabel={`${Number(meta.total ?? stats.total ?? 0).toLocaleString('id-ID')} mapel`}
  actions={pageActions}
@@ -1472,7 +1472,7 @@ export default function MasterSubjectPage({
  <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">
  Bobot Pengetahuan (%)
  </label>
- <input
+ <IconInput
  type="number"
  min="0"
  max="100"
@@ -1487,7 +1487,7 @@ export default function MasterSubjectPage({
  <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">
  Bobot Keterampilan (%)
  </label>
- <input
+ <IconInput
  type="number"
  min="0"
  max="100"
@@ -1502,7 +1502,7 @@ export default function MasterSubjectPage({
  <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">
  Bobot Sikap (%)
  </label>
- <input
+ <IconInput
  type="number"
  min="0"
  max="100"
@@ -1524,7 +1524,7 @@ export default function MasterSubjectPage({
  onChange={(e) => setFormData({ ...formData, warna: e.target.value })}
  className="size-10 rounded-xl cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 p-0.5 bg-white"
  />
- <input
+ <IconInput
  type="text"
  value={formData.warna}
  onChange={(e) => setFormData({ ...formData, warna: e.target.value })}
@@ -2036,7 +2036,7 @@ export default function MasterSubjectPage({
  <th className="px-3.5 py-2.5">Keterangan</th>
  </tr>
  </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-slate-800 text-xs">
+ <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 text-xs">
  {duplicateModalData.duplicates.map((dup, idx) => (
  <tr key={idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
  <td className="px-3.5 py-2 font-mono text-slate-500">#{dup.baris || idx + 1}</td>

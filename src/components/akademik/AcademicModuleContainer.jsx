@@ -4,6 +4,7 @@ import { NavLink, useLocation, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { GraduationCap, Sparkles } from 'lucide-react'
 import AppBreadcrumb from '../app/AppBreadcrumb'
+import PageContainer from '../app/PageContainer'
 
 export default function AcademicModuleContainer({ title, description, tabs, hideHeader = false, tabsBelowKpi = false, breadcrumbItems = [], children }) {
  const location = useLocation()
@@ -94,6 +95,7 @@ export default function AcademicModuleContainer({ title, description, tabs, hide
  }
 
  return (
+ <PageContainer maxW="7xl" className="pb-12">
  <motion.section initial="hidden" animate="visible" variants={containerVariants} className="space-y-6">
  {breadcrumbItems && breadcrumbItems.length > 0 && (
  <motion.div variants={itemVariants}>
@@ -119,5 +121,6 @@ export default function AcademicModuleContainer({ title, description, tabs, hide
  : children}
  </motion.div>
  </motion.section>
+ </PageContainer>
  )
 }

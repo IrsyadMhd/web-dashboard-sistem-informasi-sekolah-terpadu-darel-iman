@@ -1,6 +1,8 @@
+import AppPagination from '../components/app/AppPagination'
 import AppBreadcrumb from '../components/app/AppBreadcrumb'
 import AppModal from '../components/app/AppModal'
 import PageToolbarActions from '../components/app/PageToolbarActions'
+import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import {
   useEffect,
   useMemo,
@@ -39,6 +41,8 @@ import {
 import {
   worshipAssessmentSettingService as service
 } from '../services/worshipAssessmentSettingService'
+import { IconInput } from '@/components/ui/IconField'
+import PageContainer from '../components/app/PageContainer'
 
 // Label dan kamus Bahasa Indonesia
 const PROGRAM_LABELS = {
@@ -78,6 +82,8 @@ const WEEKDAY_NAMES = [
 ]
 
 export default function WorshipAssessmentSettingPage() {
+  const [rulePage, setRulePage] = useState(1)
+  const [rulePerPage, setRulePerPage] = useState(10)
   const [data, setData] = useState({ programs: [], periods: [], rules: [] })
   const [options, setOptions] = useState({
     units: [],
@@ -352,46 +358,28 @@ export default function WorshipAssessmentSettingPage() {
   }, [data])
 
   return (
-    <div className="space-y-6">
+    <PageContainer maxW="7xl" className="space-y-6 pb-12">
       {/* HERO HEADER MODERN HEROUI */}
       <div className="space-y-4">
         <AppBreadcrumb items={[{ label: 'Dashboard', href: '/dashboard' }, { label: 'Penilaian Ibadah' }]} />
-        <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
-          <div className="relative z-10 flex flex-col gap-3">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-4 min-w-0">
-                <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
-                  <ShieldCheck className="h-6 w-6 text-white" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/20 px-2.5 py-0.5 text-xs font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-                      <Sparkles className="h-3 w-3" /> Mutaba'ah Terpadu
-                    </span>
-                    <span className="text-xs font-semibold text-slate-500">
-                      {options.academic_years?.find((x) => x.is_active)?.name ? `Tahun Ajaran ${options.academic_years.find((x) => x.is_active).name}` : 'Tahun Ajaran Aktif'}
-                    </span>
-                  </div>
-                  <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-                    Program & Penilaian Ibadah Siswa
-                  </h1>
-                </div>
-              </div>
-
-              <PageToolbarActions
-                onRefresh={loadData}
-                refreshLabel="Muat Ulang"
-                refreshing={loading}
-              />
-            </div>
-
-            <div className="w-full pt-2 border-t border-emerald-500/20 dark:border-emerald-500/30">
-              <p className="w-full text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
-                Atur operasional Full Day, Pesantren, periode Ramadan, serta pembagian tanggung jawab input sekolah dan rumah.
-              </p>
-            </div>
-          </div>
-        </div>
+        <HeroUiHeader
+          title="Program & Penilaian Ibadah Siswa"
+          description="Atur operasional Full Day, Pesantren, periode Ramadan, serta pembagian tanggung jawab input sekolah dan rumah."
+          icon={ShieldCheck}
+          roleBadge={{ text: "Mutaba'ah Terpadu", icon: Sparkles }}
+          chips={[
+            options.academic_years?.find((x) => x.is_active)?.name
+              ? `Tahun Ajaran ${options.academic_years.find((x) => x.is_active).name}`
+              : 'Tahun Ajaran Aktif',
+          ]}
+          actions={
+            <PageToolbarActions
+              onRefresh={loadData}
+              refreshLabel="Muat Ulang"
+              refreshing={loading}
+            />
+          }
+        />
       </div>
 
       {/* KPI STATS CARDS */}
@@ -480,7 +468,7 @@ export default function WorshipAssessmentSettingPage() {
       {activeTab === 'rules' && (
         <div className="space-y-4">
           {/* Header & Filter Bar */}
-          <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+          <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
             <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/80 bg-slate-50/50 dark:bg-slate-900/50 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-emerald-950/40">
               <div>
                 <h3 className="text-sm font-black text-slate-900 dark:text-white">
@@ -568,7 +556,7 @@ export default function WorshipAssessmentSettingPage() {
                       </td>
                     </tr>
                   ) : (
-                    filteredRules.map((rule) => {
+                    (filteredRules || []).slice(String(rulePerPage) === 'all' ? 0 : (rulePage - 1) * (Number(rulePerPage) || 10), String(rulePerPage) === 'all' ? (filteredRules || []).length : rulePage * (Number(rulePerPage) || 10)).map((rule) => {
                       const prog = PROGRAM_LABELS[rule.program_type] || PROGRAM_LABELS.fullday
                       const src = SOURCE_LABELS[rule.input_source] || SOURCE_LABELS.parent
                       const loc = LOCATION_LABELS[rule.location] || LOCATION_LABELS.home
@@ -646,6 +634,17 @@ export default function WorshipAssessmentSettingPage() {
                 </tbody>
               </table>
             </div>
+  {(filteredRules || []).length > 0 && (
+    <div className="border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3">
+      <AppPagination
+        currentPage={rulePage}
+        totalItems={(filteredRules || []).length}
+        itemsPerPage={rulePerPage}
+        onPageChange={setRulePage}
+        onItemsPerPageChange={(val) => { setRulePerPage(val); setRulePage(1) }}
+      />
+    </div>
+  )}
           </div>
         </div>
       )}
@@ -653,7 +652,7 @@ export default function WorshipAssessmentSettingPage() {
       {/* TAB 2: PROGRAM OPERASIONAL UNIT & KELAS */}
       {activeTab === 'programs' && (
         <div className="space-y-4">
-          <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+          <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
             <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/80 bg-slate-50/50 dark:bg-slate-900/50 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-emerald-950/40">
               <div>
                 <h3 className="text-sm font-black text-slate-900 dark:text-white">
@@ -773,7 +772,7 @@ export default function WorshipAssessmentSettingPage() {
       {/* TAB 3: PERIODE PENILAIAN (REGULER & RAMADAN) */}
       {activeTab === 'periods' && (
         <div className="space-y-4">
-          <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+          <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
             <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/80 bg-slate-50/50 dark:bg-slate-900/50 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-emerald-950/40">
               <div>
                 <h3 className="text-sm font-black text-slate-900 dark:text-white">
@@ -1154,7 +1153,7 @@ export default function WorshipAssessmentSettingPage() {
         <form id="worship-period-form" onSubmit={handleSavePeriod} className="space-y-4 text-xs">
           <div>
             <label className="font-bold text-slate-700 dark:text-slate-300">Nama Periode *</label>
-            <input
+            <IconInput
               required
               type="text"
               placeholder="Contoh: Periode Semarak Ramadan 1448 H"
@@ -1229,6 +1228,6 @@ export default function WorshipAssessmentSettingPage() {
           </div>
         </form>
       </AppModal>
-    </div>
+    </PageContainer>
   )
 }

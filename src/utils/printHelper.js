@@ -29,7 +29,7 @@ export function getBackendOrigin() {
     if (resolved && (resolved.startsWith('http://') || resolved.startsWith('https://'))) {
       return new URL(resolved).origin
     }
-  } catch (_) {}
+  } catch (_) { }
   if (typeof window !== 'undefined' && window.location?.origin) {
     return window.location.origin
   }
@@ -66,7 +66,7 @@ export function resolveSystemLogoUrl(systemLogoParam) {
     if (siteLogo && String(siteLogo).trim()) {
       return resolvePrintAssetUrl(siteLogo)
     }
-  } catch (_) {}
+  } catch (_) { }
   return ''
 }
 
@@ -76,7 +76,7 @@ export function getResolvedYayasanConfig() {
     if (typeof localStorage !== 'undefined') {
       savedPengaturan = JSON.parse(localStorage.getItem('pengaturan_dashboard') || '{}')
     }
-  } catch (_) {}
+  } catch (_) { }
 
   const schoolName = (savedPengaturan?.school_name || savedPengaturan?.application_name || '').trim()
   const address = (savedPengaturan?.address || savedPengaturan?.footer_text || '').trim()
@@ -197,7 +197,7 @@ export function updateUnitsConfigFromList(unitsList) {
   if (typeof localStorage !== 'undefined') {
     try {
       localStorage.setItem(UNITS_DB_CACHE_KEY, JSON.stringify(unitsList))
-    } catch (_) {}
+    } catch (_) { }
   }
 }
 
@@ -286,10 +286,10 @@ if (typeof window !== 'undefined') {
         updateUnitsConfigFromList(parsed)
       }
     }
-  } catch (_) {}
+  } catch (_) { }
 
   setTimeout(() => {
-    loadUnitsConfigFromDatabase().catch(() => {})
+    loadUnitsConfigFromDatabase().catch(() => { })
   }, 100)
 }
 
@@ -320,7 +320,7 @@ export function resolveFoundationName(foundationParam) {
     if (savedPengaturan?.application_name && String(savedPengaturan.application_name).trim()) {
       return String(savedPengaturan.application_name).trim()
     }
-  } catch (_) {}
+  } catch (_) { }
 
   try {
     const rawUser = typeof localStorage !== 'undefined' ? JSON.parse(localStorage.getItem('school_erp_user') || '{}') : {}
@@ -330,7 +330,7 @@ export function resolveFoundationName(foundationParam) {
     if (rawUser?.institution_name && String(rawUser.institution_name).trim()) {
       return String(rawUser.institution_name).trim()
     }
-  } catch (_) {}
+  } catch (_) { }
 
   return 'Yayasan Pendidikan Islam'
 }
@@ -369,7 +369,7 @@ export function resolveUnitDetails(unitParam, userParam = null) {
     try {
       const rawUser = localStorage.getItem('school_erp_user')
       if (rawUser) user = JSON.parse(rawUser)
-    } catch (_) {}
+    } catch (_) { }
   }
   const isCentral = isCentralOrYayasanRole(user)
 
@@ -390,7 +390,7 @@ export function resolveUnitDetails(unitParam, userParam = null) {
       if (savedUnit && savedUnit !== 'semua' && savedUnit !== 'all') {
         userAssignedUnit = savedUnit
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   // If non-central user passes null, undefined, '', 'semua', or 'all': fallback to their assigned unit!
@@ -532,7 +532,7 @@ export function getOfficialYayasanLogoSvg(orgNameParam = '') {
     if (savedPengaturan?.logo_text) {
       logoText = String(savedPengaturan.logo_text).trim()
     }
-  } catch (_) {}
+  } catch (_) { }
 
   const displayName = (orgName || 'YAYASAN PENDIDIKAN').toUpperCase()
   const shortText = displayName.length > 22 ? displayName.substring(0, 20) + '...' : displayName
@@ -589,7 +589,7 @@ export function generateOfficialPrintHeaderHtml({
   try {
     const savedPengaturan = typeof localStorage !== 'undefined' ? JSON.parse(localStorage.getItem('pengaturan_dashboard') || '{}') : {}
     defaultAddress = (savedPengaturan?.address || savedPengaturan?.footer_text || '').trim()
-  } catch (_) {}
+  } catch (_) { }
 
   const addressLine = [
     resolvedUnit.address || defaultAddress || '',
@@ -692,18 +692,18 @@ export function printCleanTable({
   const actualRows = rows.length > 0
     ? rows
     : data.map((item, idx) =>
-        columns.map((c) => {
-          if (typeof c === 'object' && c !== null) {
-            if (typeof c.render === 'function') {
-              return c.render(item, idx)
-            }
-            if (c.key && item[c.key] !== undefined) {
-              return item[c.key]
-            }
+      columns.map((c) => {
+        if (typeof c === 'object' && c !== null) {
+          if (typeof c.render === 'function') {
+            return c.render(item, idx)
           }
-          return ''
-        })
-      )
+          if (c.key && item[c.key] !== undefined) {
+            return item[c.key]
+          }
+        }
+        return ''
+      })
+    )
 
   const headerHtml = actualHeaders.map((h) => `<th>${h}</th>`).join('')
   const rowsHtml = actualRows
@@ -732,7 +732,7 @@ export function printCleanTable({
   if (iframe) {
     try {
       document.body.removeChild(iframe)
-    } catch (_) {}
+    } catch (_) { }
   }
 
   // Create hidden iframe in current document to avoid opening a new tab/window
@@ -756,7 +756,7 @@ export function printCleanTable({
     try {
       const rawUser = localStorage.getItem('school_erp_user')
       if (rawUser) effectiveUser = JSON.parse(rawUser)
-    } catch (_) {}
+    } catch (_) { }
   }
 
   const resolvedUnit = resolveUnitDetails(effectiveUnit, effectiveUser)
@@ -1058,18 +1058,18 @@ export async function downloadPdfTable({
   const actualRows = rows.length > 0
     ? rows
     : data.map((item, idx) =>
-        columns.map((c) => {
-          if (typeof c === 'object' && c !== null) {
-            if (typeof c.render === 'function') {
-              return c.render(item, idx)
-            }
-            if (c.key && item[c.key] !== undefined) {
-              return item[c.key]
-            }
+      columns.map((c) => {
+        if (typeof c === 'object' && c !== null) {
+          if (typeof c.render === 'function') {
+            return c.render(item, idx)
           }
-          return ''
-        })
-      )
+          if (c.key && item[c.key] !== undefined) {
+            return item[c.key]
+          }
+        }
+        return ''
+      })
+    )
 
   // Ensure clean text representation of cells
   const sanitizedRows = actualRows.map((row) =>
@@ -1154,16 +1154,16 @@ export function printOfficialMutabaahSheet({
   const studentName = student.name || student.full_name || student.nama_lengkap || '-'
   const studentNis = student.nis || student.student_id || student.nisn || '-'
   const className = student.className || student.class || student.kelas?.nama_kelas || student.kelas?.name || '-'
-  
+
   // Resolve boarding flag dynamically
   const boardingFlag = isBoarding !== null ? Boolean(isBoarding) : isBoardingStudent(student, unit)
   const programLabel = boardingFlag ? 'Boarding / Pesantren (Asrama 24 Jam)' : 'Fullday School (Kemitraan Sekolah & Rumah)'
-  
+
   // Resolve unit & foundation dynamically (Zero Hardcode)
   const rawUnit = unit || student.education_unit || student.unit || student.unitName || (boardingFlag ? 'Pondok Pesantren' : 'Sekolah')
   const resolvedUnit = resolveUnitDetails(rawUnit)
   const foundation = resolveFoundationName()
-  
+
   const weekDays = getWeekDates(dateFrom || period.dateFrom || period.date_from || period.start_date)
   const { sholat, yaumiyyah } = getMutabaahAgendas(boardingFlag)
   const signers = getMutabaahSigners(boardingFlag)
@@ -1174,7 +1174,7 @@ export function printOfficialMutabaahSheet({
   if (iframe) {
     try {
       document.body.removeChild(iframe)
-    } catch (_) {}
+    } catch (_) { }
   }
 
   iframe = document.createElement('iframe')
@@ -1440,7 +1440,7 @@ export function printOfficialMutabaahSheet({
         iframe.contentWindow.focus()
         iframe.contentWindow.print()
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   iframe.onload = runPrint
@@ -1604,7 +1604,7 @@ export function printWeeklyStudentEvaluation({
   if (iframe) {
     try {
       document.body.removeChild(iframe)
-    } catch (_) {}
+    } catch (_) { }
   }
 
   iframe = document.createElement('iframe')
@@ -1939,9 +1939,8 @@ export function printWeeklyStudentEvaluation({
       <div class="section-header-title">2. ${isBoarding ? 'ABSENSI SHALAT FARDHU BERJAMAAH (MASJID PESANTREN)' : 'ABSENSI SHALAT BERJAMAAH (SEKOLAH & RUMAH)'}</div>
       <table class="data-table">
         <thead>
-          ${
-            isBoarding
-              ? `<tr>
+          ${isBoarding
+      ? `<tr>
                   <th style="width: 25%;">Hari, Tanggal</th>
                   <th style="width: 15%;">Subuh</th>
                   <th style="width: 15%;">Zuhur</th>
@@ -1949,13 +1948,13 @@ export function printWeeklyStudentEvaluation({
                   <th style="width: 15%;">Maghrib</th>
                   <th style="width: 15%;">Isya</th>
                 </tr>`
-              : `<tr>
+      : `<tr>
                   <th style="width: 34%;">Hari, Tanggal</th>
                   <th style="width: 22%;">Shalat Zuhur (Sekolah)</th>
                   <th style="width: 22%;">Shalat Ashar (Sekolah)</th>
                   <th style="width: 22%;">Shalat Maghrib/Isya (Rumah)</th>
                 </tr>`
-          }
+    }
         </thead>
         <tbody>
           ${prayerRowsHtml}
@@ -2009,8 +2008,8 @@ export function printWeeklyStudentEvaluation({
       <div class="closing-box">
         <div class="closing-p">
           🤝 ${isBoarding
-            ? 'Keberhasilan pembinaan santri merupakan amanah bersama dalam membentuk generasi Qurani yang berakhlakul karimah.'
-            : 'Kami meyakini bahwa keberhasilan pendidikan ananda merupakan buah sinergi yang kokoh antara sekolah dan keluarga.'}
+      ? 'Keberhasilan pembinaan santri merupakan amanah bersama dalam membentuk generasi Qurani yang berakhlakul karimah.'
+      : 'Kami meyakini bahwa keberhasilan pendidikan ananda merupakan buah sinergi yang kokoh antara sekolah dan keluarga.'}
         </div>
         <div class="closing-arabic">
           جَزَاكُمُ اللَّهُ خَيْرًا وَبَارَكَ اللَّهُ فِيكُمْ
@@ -2037,7 +2036,7 @@ export function printWeeklyStudentEvaluation({
         }
         iframe.contentWindow.print()
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   const preparePrint = () => {
@@ -2649,7 +2648,7 @@ export function printWeeklyMutabaahSheet(params = {}) {
         }
         iframe.contentWindow.print()
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   const preparePrint = () => {
@@ -3019,11 +3018,11 @@ export function printMatrixSchedule(matrixData) {
         iframe.contentWindow.focus()
         iframe.contentWindow.print()
       }
-    } catch (_) {}
+    } catch (_) { }
     setTimeout(() => {
       try {
         document.body.removeChild(iframe)
-      } catch (_) {}
+      } catch (_) { }
     }, 2000)
   }
 

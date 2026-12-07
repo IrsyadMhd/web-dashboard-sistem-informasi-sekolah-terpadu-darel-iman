@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { FiLock, FiEye, FiEyeOff, FiShield, FiCheck } from 'react-icons/fi'
 import Swal from '@/components/ui/compat/swal-heroui'
+import { IconInput } from '@/components/ui/IconField'
 
 export default function ResetPasswordCard({ onNavigate }) {
  const [password, setPassword] = useState('')
@@ -92,7 +93,7 @@ export default function ResetPasswordCard({ onNavigate }) {
  Password Baru
  </label>
  <div className="relative">
- <input
+ <IconInput
  type={showPassword ? 'text' : 'password'}
  value={password}
  onChange={(e) => setPassword(e.target.value)}
@@ -120,7 +121,7 @@ export default function ResetPasswordCard({ onNavigate }) {
  Konfirmasi Password
  </label>
  <div className="relative">
- <input
+ <IconInput
  type={showConfirm ? 'text' : 'password'}
  value={confirmPassword}
  onChange={(e) => setConfirmPassword(e.target.value)}
@@ -174,7 +175,7 @@ export default function ResetPasswordCard({ onNavigate }) {
  {/* Submit */}
  <button
  type="submit"
- className="w-full py-2.5 px-4 bg-emerald-600 text-white font-semibold text-sm rounded-lg shadow-sm hover:shadow-lg transition-all border border-emerald-200/80 dark:border-emerald-800/60 h-9"
+ className="w-full py-2.5 px-4 bg-emerald-600 text-white font-semibold text-sm rounded-xl shadow-sm hover:shadow-lg transition-all border border-emerald-200/80 dark:border-emerald-800/60 h-9"
  >
  Reset Password
  </button>

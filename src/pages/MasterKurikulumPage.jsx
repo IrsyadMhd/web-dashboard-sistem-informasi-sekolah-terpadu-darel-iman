@@ -954,7 +954,6 @@ export default function MasterKurikulumPage({ embedded = false, hidePageHeader =
  <AppDataTable
  title="Daftar Kurikulum"
  icon={BookOpen}
- iconClassName="bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm"
  actionColumnLabel=""
  description="Data kurikulum pendidikan sesuai filter dan kewenangan pengguna."
  countLabel={`${Number(meta.total ?? listData.length).toLocaleString('id-ID')} Kurikulum`}

@@ -98,6 +98,8 @@ import {
 import { Backdrop } from '@/components/ui/dialog'
 import { Badge } from '@/components/ui/badge'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
+import AppModal from '@/components/app/AppModal'
 
 // HeroUI Multi-Tone System for Master KPI Cards
 const MODERN_CARD_TONES = {
@@ -168,7 +170,7 @@ function ModernKpiCard({ title, label, value, subtext, description, icon: Icon, 
 
  {/* Value & Tag Row */}
  <div className="flex items-baseline justify-between gap-2 relative z-10">
- <p className={`text-2xl sm:text-3xl font-black tabular-nums tracking-tight ${t.val}`}>{value ?? 0}</p>
+ <p className={`${String(value ?? '').length > 8 ? 'text-xl sm:text-2xl' : 'text-3xl sm:text-4xl'} font-black tabular-nums tracking-tight ${t.val}`}>{value ?? 0}</p>
  {tag && (
  <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold tracking-wide shrink-0 ${t.tag}`}>
  {tag}
@@ -1681,7 +1683,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  },
  {
  key: 'aksi',
- label: 'Aksi',
+ label: '',
  render: (row) => (
  <button
  type="button"
@@ -1850,8 +1852,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </span>
  </div>
 
- {/* 6 Tabs Grid */}
- <div className="relative z-10 p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3" role="tablist">
+ {/* 6 Module Buttons Grid (Identik dengan Workspace Guru) */}
+ <div className="relative z-10 p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3" role="tablist" aria-label="Modul keasramaan">
  {cardModulesList.map((mod) => {
  const Icon = mod.icon
  const isActive = activeTab === mod.id
@@ -1865,22 +1867,22 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  onClick={() => setActiveTab(mod.id)}
  role="tab"
  aria-selected={isActive}
- className={`flex flex-col items-center justify-between min-h-[142px] p-3.5 rounded-xl border-2 transition-all text-center group cursor-pointer relative overflow-hidden ${
+ className={`flex flex-col items-center justify-center p-3.5 rounded-xl border transition-all text-center group cursor-pointer ${
  isActive
- ? (mod.activeBorder || 'border-emerald-600 bg-white dark:bg-[#1B2433] shadow-md ring-2 ring-emerald-600/30')
- : (mod.cardClass || 'border-emerald-200/80 bg-white dark:bg-slate-900/60 hover:shadow-md')
+ ? 'border-emerald-600 dark:border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/40 shadow-md ring-2 ring-emerald-600/30'
+ : (mod.cardClass || 'border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/60 dark:hover:bg-emerald-950/40 hover:shadow-md')
  }`}
  >
- <div className={`p-2.5 rounded-xl ${mod.iconBox} mb-2 shrink-0 group-hover:scale-110 transition ${isActive ? 'ring-2 ring-emerald-500/40 shadow-xs' : ''}`}>
+ <div className={`p-2.5 rounded-xl ${mod.iconBox || 'bg-emerald-600 text-white shadow-sm'} mb-2 shrink-0 group-hover:scale-110 transition ${isActive ? 'ring-2 ring-emerald-500/40 shadow-xs' : ''}`}>
  <Icon className="w-5 h-5 text-white" />
  </div>
  <span className={`font-bold text-xs leading-tight transition-colors ${
- isActive ? 'text-slate-900 dark:text-white font-black' : 'text-slate-800 dark:text-slate-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-400'
+ isActive ? 'text-emerald-900 dark:text-emerald-200 font-black' : 'text-slate-800 dark:text-slate-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-400'
  }`}>
  {mod.title}
  </span>
  {mod.badge && (
- <span className={`mt-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[9.5px] font-extrabold tracking-wide ${mod.badgeColor}`}>
+ <span className={`mt-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${mod.badgeColor || 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'}`}>
  {mod.badge}
  </span>
  )}
@@ -2861,7 +2863,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  },
  {
  key: 'aksi',
- label: 'Aksi',
+ label: '',
  render: (p) => {
  const isCurrentlyOut = p.status === 'active' || p.status === 'approved'
  return (
@@ -2934,7 +2936,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  exit={{ opacity: 0, scale: 0.95, y: 15 }}
  className="w-full max-w-xl"
  >
- <Dialog
+ <AppModal
  showCloseButton={false}
  className="w-full max-w-xl flex flex-col rounded-3xl border-2 border-emerald-300 bg-white p-0 shadow-2xl shadow-emerald-950/20 overflow-hidden dark:border-emerald-700/80 dark:bg-[#1B2433]"
  >
@@ -2978,7 +2980,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  <div>
  <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Waktu Kedatangan (Absensi Kembali)</label>
- <input
+ <IconInput
  type="datetime-local"
  required
  value={returnForm.actual_return_time}
@@ -3004,7 +3006,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  <div>
  <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Catatan Musyrif Penerima (Opsional)</label>
- <textarea
+ <IconTextarea
  rows={2}
  value={returnForm.notes}
  onChange={(e) => setReturnForm({ ...returnForm, notes: e.target.value })}
@@ -3027,7 +3029,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </MasterActionButton>
  </DialogFooter>
  </form>
- </Dialog>
+ </AppModal>
  </motion.div>
  </Backdrop>
  )}
@@ -3043,7 +3045,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  exit={{ opacity: 0, scale: 0.95, y: 15 }}
  className="w-full max-w-xl"
  >
- <Dialog
+ <AppModal
  showCloseButton={false}
  className="w-full max-w-xl flex flex-col rounded-3xl border-2 border-emerald-300 bg-white p-0 shadow-2xl shadow-emerald-950/20 overflow-hidden dark:border-emerald-700/80 dark:bg-[#1B2433]"
  >
@@ -3150,7 +3152,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <label className="font-extrabold block mb-1.5 text-slate-700 dark:text-slate-300">
  {newPermitForm.permit_type === 'kegiatan_luar' ? 'Nama / Lokasi Kegiatan *' : 'Alamat Tujuan *'}
  </label>
- <input
+ <IconInput
  type="text"
  required
  placeholder={newPermitForm.permit_type === 'kegiatan_luar' ? 'Contoh: Khutbah Jumat di Masjid Raya / Lomba Tahfizh' : 'Contoh: Rumah Orang Tua di Padang'}
@@ -3194,7 +3196,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  }))}
  />
  ) : (
- <input
+ <IconInput
  type="text"
  readOnly
  value={picOptionsState.default_employee?.full_name || newPermitForm.pic_name || 'Musyrif / Guru'}
@@ -3207,7 +3209,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <div className="grid grid-cols-2 gap-3">
  <div>
  <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Tanggal Pergi *</label>
- <input
+ <IconInput
  type="date"
  required
  value={newPermitForm.departure_date}
@@ -3218,7 +3220,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  <div>
  <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Jam Pergi *</label>
- <input
+ <IconInput
  type="time"
  required
  value={newPermitForm.departure_time}
@@ -3231,7 +3233,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <div className="grid grid-cols-2 gap-3">
  <div>
  <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Tanggal Pulang *</label>
- <input
+ <IconInput
  type="date"
  required
  value={newPermitForm.return_date}
@@ -3242,7 +3244,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  <div>
  <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Jam Pulang *</label>
- <input
+ <IconInput
  type="time"
  required
  value={newPermitForm.return_time}
@@ -3256,7 +3258,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <div className="grid grid-cols-2 gap-3">
  <div>
  <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Nama Penjemput *</label>
- <input
+ <IconInput
  type="text"
  required
  placeholder="Nama Ayah/Ibu/Wali"
@@ -3268,7 +3270,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  <div>
  <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">No. HP Penjemput *</label>
- <input
+ <IconInput
  type="tel"
  required
  placeholder="08xxxxxxxxxx"
@@ -3282,7 +3284,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  <div>
  <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Alasan / Keterangan Tambahan</label>
- <textarea
+ <IconTextarea
  rows={2}
  placeholder="Alasan izin kepulangan..."
  value={newPermitForm.purpose_notes}
@@ -3305,7 +3307,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </MasterActionButton>
  </DialogFooter>
  </form>
- </Dialog>
+ </AppModal>
  </motion.div>
  </Backdrop>
  )}
@@ -3322,7 +3324,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  transition={{ type: 'spring', damping: 25, stiffness: 350 }}
  className="w-full flex items-center justify-center"
  >
- <Dialog
+ <AppModal
  showCloseButton={false}
  className={`w-full ${
  quickActionModal === 'setoran'
@@ -3362,19 +3364,19 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <div className="flex items-center gap-1.5 rounded-xl bg-slate-100 p-1 dark:bg-slate-800 text-xs font-semibold">
  <button
  onClick={() => setSholatTab('manual')}
- className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg transition cursor-pointer ${sholatTab === 'manual' ? 'bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-xs font-black' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'}`}
+ className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl transition cursor-pointer ${sholatTab === 'manual' ? 'bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-xs font-black' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'}`}
  >
  <CalendarCheck className="w-3.5 h-3.5" /> 1. Manual
  </button>
  <button
  onClick={() => setSholatTab('qr')}
- className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg transition cursor-pointer ${sholatTab === 'qr' ? 'bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-xs font-black' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'}`}
+ className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl transition cursor-pointer ${sholatTab === 'qr' ? 'bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-xs font-black' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'}`}
  >
  <QrCode className="w-3.5 h-3.5" /> 2. Scan QR
  </button>
  <button
  onClick={() => setSholatTab('rfid')}
- className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg transition cursor-pointer ${sholatTab === 'rfid' ? 'bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-xs font-black' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'}`}
+ className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl transition cursor-pointer ${sholatTab === 'rfid' ? 'bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-xs font-black' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'}`}
  >
  <Radio className="w-3.5 h-3.5" /> 3. Tap RFID
  </button>
@@ -3469,28 +3471,28 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <button
  type="button"
  onClick={() => setBatchSholatMap((prev) => ({ ...prev, [student.id]: 'hadir_berjamaah' }))}
- className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${currentStatus === 'hadir_berjamaah' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-emerald-950/60 dark:text-emerald-300'}`}
+ className={`px-2.5 py-1 rounded-xl text-[10px] font-bold transition ${currentStatus === 'hadir_berjamaah' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-emerald-950/60 dark:text-emerald-300'}`}
  >
  Hadir
  </button>
  <button
  type="button"
  onClick={() => setBatchSholatMap((prev) => ({ ...prev, [student.id]: 'terlambat' }))}
- className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${currentStatus === 'terlambat' ? 'bg-amber-500 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-emerald-950/60 dark:text-emerald-300'}`}
+ className={`px-2.5 py-1 rounded-xl text-[10px] font-bold transition ${currentStatus === 'terlambat' ? 'bg-amber-500 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-emerald-950/60 dark:text-emerald-300'}`}
  >
  Masbuk
  </button>
  <button
  type="button"
  onClick={() => setBatchSholatMap((prev) => ({ ...prev, [student.id]: 'tidak_hadir' }))}
- className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${currentStatus === 'tidak_hadir' ? 'bg-rose-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-emerald-950/60 dark:text-emerald-300'}`}
+ className={`px-2.5 py-1 rounded-xl text-[10px] font-bold transition ${currentStatus === 'tidak_hadir' ? 'bg-rose-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-emerald-950/60 dark:text-emerald-300'}`}
  >
  Alfa
  </button>
  <button
  type="button"
  onClick={() => setBatchSholatMap((prev) => ({ ...prev, [student.id]: 'izin' }))}
- className={`px-2 py-1 rounded-lg text-[10px] font-bold transition ${currentStatus === 'izin' ? 'bg-sky-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-emerald-950/60 dark:text-emerald-300'}`}
+ className={`px-2 py-1 rounded-xl text-[10px] font-bold transition ${currentStatus === 'izin' ? 'bg-sky-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-emerald-950/60 dark:text-emerald-300'}`}
  >
  Izin
  </button>
@@ -3511,7 +3513,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  <div>
  <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">Catatan Musyrif</label>
- <textarea
+ <IconTextarea
  rows="1"
  value={sholatForm.notes}
  onChange={(e) => setSholatForm({ ...sholatForm, notes: e.target.value })}
@@ -3543,7 +3545,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <button
  type="button"
  onClick={startCamera}
- className="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold flex items-center gap-1.5 shadow-sm transition border border-emerald-600 h-9 text-sm font-medium"
+ className="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-bold flex items-center gap-1.5 shadow-sm transition border border-emerald-600 h-9 text-sm font-medium"
  >
  <Camera className="w-3.5 h-3.5" /> 📷 Buka Kamera Scanner QR
  </button>
@@ -3620,7 +3622,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <button
  type="button"
  onClick={startCamera}
- className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] shrink-0 transition"
+ className="px-2.5 py-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] shrink-0 transition"
  >
  Coba Nyalakan Ulang
  </button>
@@ -3638,7 +3640,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  )}
 
  <div className="flex gap-2">
- <input
+ <IconInput
  type="text"
  value={qrInput}
  onChange={(e) => setQrInput(e.target.value)}
@@ -3670,7 +3672,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <p className="text-xs text-slate-500">Mendeteksi UID Kartu RFID dan mencatat presensi shalat secara real-time.</p>
  </div>
  <div className="flex gap-2">
- <input
+ <IconInput
  type="text"
  value={rfidInput}
  onChange={(e) => setRfidInput(e.target.value)}
@@ -4066,7 +4068,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </div>
  <div>
  <label htmlFor="input-baris-count" className="font-bold block mb-1 text-slate-700 dark:text-slate-200">Total Baris</label>
- <input
+ <IconInput
  id="input-baris-count"
  type="number"
  min="1"
@@ -4163,7 +4165,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <label htmlFor="tahfizh-catatan-musyrif" className="font-bold block mb-1 text-slate-700 dark:text-slate-200">
  Catatan &amp; Arahan Evaluasi Musyrif
  </label>
- <textarea
+ <IconTextarea
  id="tahfizh-catatan-musyrif"
  rows={2}
  value={setoranForm.notes || ''}
@@ -4480,6 +4482,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  { value: '16', label: 'Juz 16 – 20' },
  { value: '21', label: 'Juz 21 – 25' },
  { value: '26', label: 'Juz 26 – 30 (Blok Akhir)' },
+
  ]}
  placeholder="Pilih Blok 5 Juz"
  align="right"
@@ -4495,6 +4498,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  { value: '1', label: 'Juz 1 – 10 (Sepertiga Pertama)' },
  { value: '11', label: 'Juz 11 – 20 (Sepertiga Kedua)' },
  { value: '21', label: 'Juz 21 – 30 (Sepertiga Ketiga)' },
+
  ]}
  placeholder="Pilih Blok 10 Juz"
  align="right"
@@ -4582,7 +4586,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <label htmlFor="input-tasmi-score" className="font-bold block mb-1 text-slate-700 dark:text-slate-200">
  Nilai Angka (0–100) <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  id="input-tasmi-score"
  type="number"
  min="0"
@@ -4601,7 +4605,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <label htmlFor="tasmi-notes" className="font-bold block text-slate-700 dark:text-slate-200 text-xs">
  Catatan &amp; Arahan Penguji Tasmi'
  </label>
- <textarea
+ <IconTextarea
  id="tasmi-notes"
  rows={3}
  value={tasmiForm.notes || ''}
@@ -4765,7 +4769,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">
  Bobot Poin {poinForm.type === 'violation' ? '(Minus)' : '(Plus)'}
  </label>
- <input
+ <IconInput
  type="number"
  value={poinForm.points}
  onChange={(e) => setPoinForm({ ...poinForm, points: e.target.value })}
@@ -4796,7 +4800,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </div>
  <div>
  <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Keterangan Kejadian</label>
- <textarea
+ <IconTextarea
  rows="2"
  value={poinForm.notes}
  onChange={(e) => setPoinForm({ ...poinForm, notes: e.target.value })}
@@ -4846,7 +4850,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  {renderStudentSelectOption()}
  <div>
  <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">Gejala Keluhan</label>
- <input
+ <IconInput
  type="text"
  value={klinikForm.symptoms}
  onChange={(e) => setKlinikForm({ ...klinikForm, symptoms: e.target.value })}
@@ -4857,7 +4861,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <div className="grid grid-cols-2 gap-3">
  <div>
  <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">Obat Diberikan</label>
- <input
+ <IconInput
  type="text"
  value={klinikForm.medicine}
  onChange={(e) => setKlinikForm({ ...klinikForm, medicine: e.target.value })}
@@ -4940,7 +4944,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">
  Nama Barang / Kategori Custom <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  type="text"
  value={titipanForm.item_name}
  onChange={(e) => setTitipanForm({ ...titipanForm, item_name: e.target.value })}
@@ -4956,7 +4960,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
  <div>
  <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">Merk / Serial Number (Opsional)</label>
- <input
+ <IconInput
  type="text"
  value={titipanForm.serial_number}
  onChange={(e) => setTitipanForm({ ...titipanForm, serial_number: e.target.value })}
@@ -4966,7 +4970,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </div>
  <div>
  <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">Catatan Tambahan (Opsional)</label>
- <input
+ <IconInput
  type="text"
  value={titipanForm.notes || ''}
  onChange={(e) => setTitipanForm({ ...titipanForm, notes: e.target.value })}
@@ -5044,7 +5048,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  <div>
  <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">Keluhan / Alasan Darurat Medis / Keluarga *</label>
- <textarea
+ <IconTextarea
  rows={2}
  value={emergencyPermitForm.medical_complaint}
  onChange={(e) => setEmergencyPermitForm({ ...emergencyPermitForm, medical_complaint: e.target.value })}
@@ -5056,7 +5060,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
  <div>
  <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">Tujuan Lokasi / Rujukan *</label>
- <input
+ <IconInput
  type="text"
  value={emergencyPermitForm.medical_destination}
  onChange={(e) => setEmergencyPermitForm({ ...emergencyPermitForm, medical_destination: e.target.value })}
@@ -5066,7 +5070,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </div>
  <div>
  <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">Pendamping / Penjemput *</label>
- <input
+ <IconInput
  type="text"
  value={emergencyPermitForm.medical_escort_name}
  onChange={(e) => setEmergencyPermitForm({ ...emergencyPermitForm, medical_escort_name: e.target.value })}
@@ -5079,7 +5083,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
  <div>
  <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">No. WhatsApp Wali / Kontak Darurat</label>
- <input
+ <IconInput
  type="text"
  value={emergencyPermitForm.guardian_phone}
  onChange={(e) => setEmergencyPermitForm({ ...emergencyPermitForm, guardian_phone: e.target.value })}
@@ -5089,7 +5093,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </div>
  <div>
  <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">Estimasi Durasi Kepulangan (Jam) *</label>
- <input
+ <IconInput
  type="number"
  min="1"
  max="168"
@@ -5181,7 +5185,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <label className="font-semibold block mb-1 text-emerald-900 dark:text-emerald-300">
  Hari & Jam Mulai Pulang (Check-out) *
  </label>
- <input
+ <IconInput
  type="datetime-local"
  value={batchScheduleForm.scheduled_departure_at}
  onChange={(e) => setBatchScheduleForm({ ...batchScheduleForm, scheduled_departure_at: e.target.value })}
@@ -5192,7 +5196,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <label className="font-semibold block mb-1 text-emerald-900 dark:text-emerald-300">
  Batas Hari & Jam Wajib Kembali ke Asrama *
  </label>
- <input
+ <IconInput
  type="datetime-local"
  value={batchScheduleForm.scheduled_return_at}
  onChange={(e) => setBatchScheduleForm({ ...batchScheduleForm, scheduled_return_at: e.target.value })}
@@ -5203,7 +5207,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  <div>
  <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">Tujuan Kepulangan Santri</label>
- <input
+ <IconInput
  type="text"
  value={batchScheduleForm.destination}
  onChange={(e) => setBatchScheduleForm({ ...batchScheduleForm, destination: e.target.value })}
@@ -5214,7 +5218,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  <div>
  <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">Instruksi / Catatan Khusus untuk Orang Tua Santri</label>
- <textarea
+ <IconTextarea
  rows={2}
  value={batchScheduleForm.notes}
  onChange={(e) => setBatchScheduleForm({ ...batchScheduleForm, notes: e.target.value })}
@@ -5239,7 +5243,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  </>
  )}
 
- </Dialog>
+ </AppModal>
  </motion.div>
  </Backdrop>
  )}
@@ -5255,7 +5259,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  exit={{ opacity: 0, scale: 0.95, y: 15 }}
  className="w-full max-w-xl"
  >
- <Dialog
+ <AppModal
  showCloseButton={false}
  className="w-full max-w-xl flex flex-col rounded-3xl border-2 border-emerald-300 bg-white p-0 shadow-2xl shadow-emerald-950/20 overflow-hidden dark:border-emerald-700/80 dark:bg-[#1B2433]"
  >
@@ -5326,7 +5330,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">
  Jadwal Baru Batas Kembali ke Asrama *
  </label>
- <input
+ <IconInput
  type="datetime-local"
  value={reviewExtensionForm.new_scheduled_return_at}
  onChange={(e) => setReviewExtensionForm({ ...reviewExtensionForm, new_scheduled_return_at: e.target.value })}
@@ -5337,7 +5341,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
  <div>
  <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">Catatan Petugas (Musyrif / TU)</label>
- <textarea
+ <IconTextarea
  rows={2}
  value={reviewExtensionForm.admin_notes}
  onChange={(e) => setReviewExtensionForm({ ...reviewExtensionForm, admin_notes: e.target.value })}
@@ -5359,7 +5363,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  Simpan Keputusan
  </MasterActionButton>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  </motion.div>
  </Backdrop>
  )}
@@ -5379,7 +5383,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  exit={{ opacity: 0, scale: 0.95, y: 15 }}
  className="w-full max-w-xl"
  >
- <Dialog
+ <AppModal
  showCloseButton={false}
  className="w-full max-w-xl flex flex-col rounded-3xl border-2 border-emerald-300 bg-white p-0 shadow-2xl shadow-emerald-950/20 overflow-hidden dark:border-emerald-700/80 dark:bg-[#1B2433]"
  >
@@ -5750,7 +5754,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  Selesai
  </MasterActionButton>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  </motion.div>
  </Backdrop>
  )}
@@ -5807,7 +5811,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  transition={{ type: 'spring', damping: 26, stiffness: 360 }}
  className="w-full max-w-md flex items-center justify-center"
  >
- <Dialog
+ <AppModal
  showCloseButton={false}
  className="w-full max-w-md rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-0 shadow-2xl shadow-emerald-950/20 overflow-hidden"
  >
@@ -5862,7 +5866,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  <Check className="w-4 h-4" /> Ya, Simpan Data
  </button>
  </div>
- </Dialog>
+ </AppModal>
  </motion.div>
  </Backdrop>
  )}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react'
+import { KpiStatCard } from '../app'
 import PropTypes from 'prop-types'
 import {
  ShieldCheck,
@@ -26,7 +27,7 @@ import { Badge } from '../ui/badge'
 import { Modal } from '../ui/modal'
 import HeroUiFilterSelect from '../ui/HeroUiFilterSelect'
 import { divisiPendidikanWorkspaceService } from '../../services/divisiPendidikanWorkspaceService'
-import Swal from 'sweetalert2'
+import Swal from '@/components/ui/compat/swal-heroui'
 
 export default function RadarAkreditasiSection({ onDataMutate }) {
  const [items, setItems] = useState([])
@@ -166,7 +167,7 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
  const handleDelete = async (id) => {
  const res = await Swal.fire({
  title: 'Hapus Audit Akreditasi?',
- text: 'Hapus data audit akreditasi unit ini secara permanen dari database?',
+ text: 'Hapus data audit akreditasi unit ini secara permanen?',
  icon: 'warning',
  showCancelButton: true,
  confirmButtonText: 'Ya, Hapus',
@@ -187,71 +188,44 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
 
  return (
  <div className="space-y-6">
- {/* 4 Dynamic KPI Cards Row */}
- <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
- <Card className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:from-indigo-950/40 dark:via-slate-900 dark:to-indigo-950/20 shadow-xs">
- <CardContent className="p-4 flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
- Unit Diaudit
- </p>
- <h4 className="text-2xl font-black text-slate-900 dark:text-white mt-1">{stats.total} Unit</h4>
- <p className="text-[10px] text-slate-500 mt-0.5">Tercatat di DB</p>
- </div>
- <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow-sm shadow-emerald-500/20">
- <ShieldCheck className="w-5 h-5" />
- </div>
- </CardContent>
- </Card>
-
- <Card className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-white dark:bg-[#1B2433] dark:from-emerald-950/40 dark:via-slate-900 dark:to-emerald-950/20 shadow-xs">
- <CardContent className="p-4 flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
- Rata-rata Kesiapan
- </p>
- <h4 className="text-2xl font-black text-emerald-700 dark:text-emerald-400 mt-1">{stats.avgKesiapan}%</h4>
- <p className="text-[10px] text-slate-500 mt-0.5">Pemenuhan 9 Standar</p>
- </div>
- <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
- <TrendingUp className="w-5 h-5" />
- </div>
- </CardContent>
- </Card>
-
- <Card className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:from-sky-950/40 dark:via-slate-900 dark:to-sky-950/20 shadow-xs">
- <CardContent className="p-4 flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">
- Akreditasi A Unggul
- </p>
- <h4 className="text-2xl font-black text-sky-700 dark:text-sky-400 mt-1">{stats.akreditasiA}</h4>
- <p className="text-[10px] text-slate-500 mt-0.5">Peringkat tertinggi</p>
- </div>
- <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow-md shadow-sky-600/30">
- <Award className="w-5 h-5" />
- </div>
- </CardContent>
- </Card>
-
- <Card className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:from-amber-950/40 dark:via-slate-900 dark:to-amber-950/20 shadow-xs">
- <CardContent className="p-4 flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
- Perlu Perpanjangan
- </p>
- <h4 className="text-2xl font-black text-amber-700 dark:text-amber-400 mt-1">{stats.perluPerpanjangan}</h4>
- <p className="text-[10px] text-slate-500 mt-0.5">Sisa &le; 6 bulan</p>
- </div>
- <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm">
- <Clock className="w-5 h-5" />
- </div>
- </CardContent>
- </Card>
+ {/* 4 Dynamic KPI Cards Row (HeroUI Standard KpiStatCard) */}
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+ <KpiStatCard
+ icon={ShieldCheck}
+ title="Unit Diaudit"
+ value={`${stats.total} Unit`}
+ description="Tercatat di sistem"
+ badge="AUDIT"
+ tone="indigo"
+ />
+ <KpiStatCard
+ icon={TrendingUp}
+ title="Rata-rata Kesiapan"
+ value={`${stats.avgKesiapan}%`}
+ description="Pemenuhan 9 Standar"
+ badge="KESIAPAN"
+ tone="emerald"
+ />
+ <KpiStatCard
+ icon={Award}
+ title="Akreditasi A Unggul"
+ value={stats.akreditasiA}
+ description="Peringkat tertinggi"
+ badge="UNGGUL"
+ tone="sky"
+ />
+ <KpiStatCard
+ icon={Clock}
+ title="Perlu Perpanjangan"
+ value={stats.perluPerpanjangan}
+ description="Sisa ≤ 6 bulan"
+ badge="PERPANJANGAN"
+ tone="amber"
+ />
  </div>
 
  {/* Main Container Card (HeroUI Emerald Container) */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:bg-[#1B2433]">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
  {/* Toolbar Header Row */}
  <div className="bg-slate-50/50 dark:bg-slate-900/50 border-b border-emerald-200/80 dark:border-emerald-800/80 p-4 sm:p-5">
  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -286,7 +260,7 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
  variant="primary"
  size="sm"
  onClick={handleOpenAdd}
- className="bg-emerald-600 text-white text-xs font-bold rounded-lg shadow-sm cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
+ className="bg-emerald-600 text-white text-xs font-bold rounded-xl shadow-sm cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
  >
  <Plus className="w-4 h-4 mr-1" />
  Inisialisasi Audit Baru
@@ -341,7 +315,7 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
  {loading ? (
  <div className="py-16 text-center text-slate-400">
  <RefreshCw className="w-6 h-6 animate-spin mx-auto text-indigo-600 mb-2" />
- <p className="text-xs font-bold">Memuat data radar akreditasi dari PostgreSQL database...</p>
+ <p className="text-xs font-bold">Memuat data radar akreditasi...</p>
  </div>
  ) : items.length === 0 ? (
  <div className="py-16 text-center text-slate-400">
@@ -360,7 +334,7 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
  variant="primary"
  size="sm"
  onClick={handleOpenAdd}
- className="bg-emerald-600 text-amber-600 font-bold text-xs rounded-lg shadow-sm cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
+ className="bg-emerald-600 text-amber-600 font-bold text-xs rounded-xl shadow-sm cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
  >
  <Plus className="w-4 h-4 mr-1.5" />
  Inisialisasi Audit Baru
@@ -446,7 +420,7 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
  </div>
 
  {/* Kolom 2 & 3: Rincian 8 Standar SNP + JSIT */}
- <div className="lg:col-span-2 space-y-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 p-5 bg-white dark:bg-slate-900">
+ <div className="lg:col-span-2 space-y-4 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 p-5 bg-white dark:bg-slate-900">
  <div className="flex justify-between items-center pb-2 border-b border-emerald-100/80 dark:border-emerald-800/60">
  <div>
  <h4 className="text-sm font-black text-slate-900 dark:text-white">
@@ -505,7 +479,7 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
  <Button
  variant="primary"
  size="sm"
- className="bg-emerald-600 text-amber-600 font-bold rounded-lg shadow-sm cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
+ className="bg-emerald-600 text-amber-600 font-bold rounded-xl shadow-sm cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
  onClick={handleSaveAdd}
  disabled={saving}
  >
@@ -596,7 +570,7 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
  <Button
  variant="primary"
  size="sm"
- className="bg-emerald-600 text-white font-bold rounded-lg cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
+ className="bg-emerald-600 text-white font-bold rounded-xl cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
  onClick={handleSaveSkor}
  disabled={saving}
  >

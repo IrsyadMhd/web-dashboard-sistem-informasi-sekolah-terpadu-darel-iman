@@ -173,7 +173,7 @@ export default function DisciplineSummaryWorkspace({ childId }) {
  </div>
 
  {/* Poin Disiplin Display Box */}
- <div className="flex items-center gap-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white/95 p-4 shadow-sm backdrop-blur-md dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="flex items-center gap-4 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white/95 p-4 shadow-md shadow-emerald-500/10 backdrop-blur-md dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <div className="text-right">
  <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
  Poin Disiplin

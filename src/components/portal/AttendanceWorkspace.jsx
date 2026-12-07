@@ -41,6 +41,7 @@ import { TextArea as HeroTextArea } from '../ui/text-area'
 import useDebounce from '../../hooks/useDebounce'
 import { DatePicker } from '@/components/ui/date-picker'
 import { cn } from '../../lib/utils'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
 
 const formatDateLong = (val) => {
  if (!val) return '-'
@@ -204,9 +205,7 @@ function HeroUiModalSelect({
  }`}
  >
  <div className="flex items-center gap-2 truncate">
- {IconComponent && (
- <IconComponent className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
+ {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
  {selectedOption && selectedOption.value !== '' ? (
  <span className="truncate">{selectedOption.label}</span>
  ) : (
@@ -996,15 +995,15 @@ export default function AttendanceWorkspace({
  {/* Navigation Tabs & Header Toolbar */}
  <div className="flex flex-col gap-4 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-5 dark:border-emerald-800/60 lg:flex-row lg:items-center lg:justify-between">
  {/* Segmented Tab Buttons */}
- <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-700/80/60">
+ <div className="inline-flex items-center gap-1.5 p-1 rounded-2xl overflow-x-auto no-scrollbar max-w-full whitespace-nowrap bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
  <button
  type="button"
  onClick={() => setActiveTab('school')}
  className={cn(
- 'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition-all cursor-pointer',
+ 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition-all cursor-pointer active:scale-95 border',
  activeTab === 'school'
- ? 'bg-emerald-600 text-white shadow-xs'
- : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-400 dark:hover:text-slate-200'
+ ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+ : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
  )}
  >
  <CalendarCheck className="h-4 w-4" />
@@ -1015,10 +1014,10 @@ export default function AttendanceWorkspace({
  type="button"
  onClick={() => setActiveTab('permissions')}
  className={cn(
- 'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition-all cursor-pointer',
+ 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition-all cursor-pointer active:scale-95 border',
  activeTab === 'permissions'
- ? 'bg-emerald-600 text-white shadow-xs'
- : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-400 dark:hover:text-slate-200'
+ ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+ : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
  )}
  >
  <FileText className="h-4 w-4" />
@@ -1063,14 +1062,15 @@ export default function AttendanceWorkspace({
  </span>
  </div>
 
- {selectedPeriod !== 'all' && (
+ {hasActiveSchoolFilters && (
  <button
  type="button"
- onClick={() => setSelectedPeriod('all')}
- className="inline-flex items-center gap-1 text-xs font-bold text-sky-700 hover:text-rose-600 dark:text-sky-400 dark:hover:text-rose-400 transition-colors cursor-pointer shrink-0"
+ onClick={handleResetSchoolFilters}
+ title="Reset semua filter"
+ className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 transition-colors cursor-pointer shrink-0"
  >
  <RotateCcw className="h-3 w-3" />
- <span>Reset Periode</span>
+ <span>Reset Filter</span>
  </button>
  )}
  </div>
@@ -1153,7 +1153,7 @@ export default function AttendanceWorkspace({
  />
  </div>
 
- {/* Filter Tanggal & Reset */}
+ {/* Filter Tanggal */}
  <div className="relative lg:col-span-2 flex items-center gap-1.5">
  <div className="relative flex-1">
  <DatePicker
@@ -1176,21 +1176,6 @@ export default function AttendanceWorkspace({
  </button>
  )}
  </div>
-
- {hasActiveSchoolFilters && (
- <button
- type="button"
- onClick={handleResetSchoolFilters}
- title="Reset semua filter"
- className="inline-flex items-center gap-1 shrink-0 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 px-2.5 py-2 text-xs font-black text-rose-700 transition-all hover:bg-rose-100 hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 cursor-pointer"
- >
- <RotateCcw className="h-3.5 w-3.5" />
- <span className="hidden sm:inline">Reset</span>
- <span className="rounded-full bg-rose-200/80 px-1 text-[10px] text-rose-800 dark:bg-rose-900/80 dark:text-rose-200">
- {activeSchoolFiltersCount}
- </span>
- </button>
- )}
  </div>
  </div>
 
@@ -1268,14 +1253,15 @@ export default function AttendanceWorkspace({
  </span>
  </div>
 
- {selectedPeriod !== 'all' && (
+ {hasActiveSchoolFilters && (
  <button
  type="button"
- onClick={() => setSelectedPeriod('all')}
- className="inline-flex items-center gap-1 text-xs font-bold text-sky-700 hover:text-rose-600 dark:text-sky-400 dark:hover:text-rose-400 transition-colors cursor-pointer shrink-0"
+ onClick={handleResetSchoolFilters}
+ title="Reset semua filter"
+ className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 transition-colors cursor-pointer shrink-0"
  >
  <RotateCcw className="h-3 w-3" />
- <span>Reset Periode</span>
+ <span>Reset Filter</span>
  </button>
  )}
  </div>

@@ -54,6 +54,7 @@ import api from '../../services/api'
 import { familyPortalService } from '../../services/familyPortalService'
 import Swal from '@/components/ui/compat/swal-heroui'
 import CetakKartuSiswaModal from '../siswa/CetakKartuSiswaModal'
+import { IconInput } from '@/components/ui/IconField'
 
 const valueOf = (source, keys, fallback = '-') => {
  if (!source) return fallback
@@ -1050,7 +1051,7 @@ function ChildPasswordSettingsSection({ student }) {
  Password Baru Anak
  </label>
  <div className="relative">
- <input
+ <IconInput
  type={showPassword ? 'text' : 'password'}
  value={password}
  onChange={(e) => setPassword(e.target.value)}
@@ -1073,7 +1074,7 @@ function ChildPasswordSettingsSection({ student }) {
  <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
  Konfirmasi Password Baru
  </label>
- <input
+ <IconInput
  type={showPassword ? 'text' : 'password'}
  value={confirmPassword}
  onChange={(e) => setConfirmPassword(e.target.value)}

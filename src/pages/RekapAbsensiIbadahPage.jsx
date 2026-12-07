@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import CustomSelect from "../components/ui/CustomSelect"
 import { getSimNow, useSimulationClockStore } from '../stores/simulationClockStore'
@@ -108,6 +109,7 @@ import {
   DialogHeader,
   DialogTitle
 } from '@/components/ui/dialog'
+import { IconInput } from '@/components/ui/IconField'
 
 const MODAL_PAGE_SIZE = 6
 const today = () => getSimNow().toLocaleDateString('en-CA')
@@ -723,7 +725,7 @@ export default function RekapAbsensiIbadahPage() {
                       {label}
                     </span>
 
-                    <strong className={`text-xl sm:text-2xl md:text-3xl font-black tabular-nums tracking-tight block ${style.val}`}>
+                    <strong className={`text-3xl sm:text-4xl font-black tabular-nums tracking-tight block ${style.val}`}>
                       {formatAngka(value)}
                     </strong>
                   </div>
@@ -861,7 +863,7 @@ export default function RekapAbsensiIbadahPage() {
  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
  Pencarian Santri / Siswa
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="Nama, NIS, atau Sesi Ibadah..."
  value={search}
@@ -1000,10 +1002,8 @@ export default function RekapAbsensiIbadahPage() {
  }}
  className="h-9 cursor-pointer appearance-none rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white pl-3 pr-8 text-xs font-semibold text-slate-800 shadow-2xs focus:border-[#059669] focus:outline-none dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200"
  >
- <option value={5}>5</option>
  <option value={10}>10</option>
- <option value={15}>15</option>
- <option value={25}>25</option>
+ <option value={20}>20</option>
  <option value={50}>50</option>
  <option value={100}>100</option>
  </CustomSelect>
@@ -1156,19 +1156,20 @@ export default function RekapAbsensiIbadahPage() {
 
  {/* Footer Pagination Navigation */}
  <div className="w-full border-t border-emerald-200/80 px-4 py-3.5 sm:px-6 md:px-8 dark:border-emerald-800/60">
- <Pagination
- currentPage={halaman}
- totalPages={totalHalaman}
- onPageChange={(page) => setHalaman(page)}
- sideLayout="full"
- />
+ <AppPagination
+          currentPage={halaman}
+          totalItems={hasilFilter.length}
+          itemsPerPage={perHalaman}
+          onPageChange={(p) => setHalaman(p)}
+          onItemsPerPageChange={(val) => { setPerHalaman(val === 'all' ? 99999 : Number(val) || 10); setHalaman(1) }}
+        />
  </div>
  </motion.div>
  </motion.div>
 
  {/* Summary Card Interactive Datatable Modal */}
  {cardModal.isOpen && (
- <Dialog
+ <AppModal
  isOpen={cardModal.isOpen}
  onOpenChange={(open) => !open && closeCardModal()}
  showCloseButton={false}
@@ -1228,7 +1229,7 @@ export default function RekapAbsensiIbadahPage() {
  <th className="py-3 px-4">Status</th>
  </tr>
  </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-slate-800">
+ <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
  {paginatedModalRows.length > 0 ? (
  paginatedModalRows.map((row, idx) => {
  const studentName = row.student?.nama_lengkap || row.student?.full_name || row.student?.nama || 'Santri'
@@ -1307,7 +1308,7 @@ export default function RekapAbsensiIbadahPage() {
  </Button>
  </div>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
 
  {/* Modal Detail Rincian Presensi Santri saat Klik Data */}

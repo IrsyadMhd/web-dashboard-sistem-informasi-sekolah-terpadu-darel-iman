@@ -27,7 +27,7 @@ import { Avatar, AvatarFallback } from '../ui/avatar'
 import HeroUiFilterSelect from '../ui/HeroUiFilterSelect'
 import KbmLiveMonitorPanel from '../kbm/KbmLiveMonitorPanel'
 import { divisiPendidikanWorkspaceService } from '../../services/divisiPendidikanWorkspaceService'
-import Swal from 'sweetalert2'
+import Swal from '@/components/ui/compat/swal-heroui'
 
 export default function SupervisiKbmSection({ onDataMutate }) {
  const [items, setItems] = useState([])
@@ -198,7 +198,7 @@ export default function SupervisiKbmSection({ onDataMutate }) {
    subtitle="Monitoring real-time keterlaksanaan KBM, deteksi belum masuk >15 menit, dan penugasan guru pengganti"
  />
  {/* Top Action & Filter Toolbar */}
- <Card className="border border-emerald-200/80 dark:border-emerald-800/80 shadow-sm bg-white dark:bg-[#1B2433] dark:bg-slate-900">
+ <Card className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/80 shadow-sm bg-white dark:bg-[#1B2433] dark:bg-slate-900">
  <CardContent className="p-4 sm:p-5">
  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
  <div>
@@ -214,7 +214,7 @@ export default function SupervisiKbmSection({ onDataMutate }) {
  <Button
  variant="primary"
  size="sm"
- className="bg-emerald-600 text-white font-bold text-xs shadow-sm rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
+ className="bg-emerald-600 text-white font-bold text-xs shadow-sm rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
  onClick={handleOpenAdd}
  >
  <Plus className="w-4 h-4 mr-1.5" />
@@ -413,7 +413,7 @@ export default function SupervisiKbmSection({ onDataMutate }) {
  </div>
 
  {filteredItems.length === 0 && !loading && (
- <Card className="p-10 text-center border-dashed border border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60 rounded-xl bg-emerald-50/20 dark:bg-emerald-950/10">
+ <Card className="p-10 text-center border-dashed border-2 border-emerald-300 dark:border-emerald-800/80 dark:border-emerald-700/80 rounded-[22px] bg-emerald-50/20 dark:bg-emerald-950/10">
  <CardContent className="flex flex-col items-center justify-center p-0">
  {items.length === 0 ? (
  <div className="space-y-3 max-w-md mx-auto">
@@ -430,7 +430,7 @@ export default function SupervisiKbmSection({ onDataMutate }) {
  <Button
  variant="primary"
  size="sm"
- className="bg-emerald-600 text-white font-bold text-xs shadow-sm rounded-lg cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
+ className="bg-emerald-600 text-white font-bold text-xs shadow-sm rounded-xl cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
  onClick={handleOpenAdd}
  >
  <Plus className="w-4 h-4 mr-1.5" />
@@ -595,6 +595,7 @@ export default function SupervisiKbmSection({ onDataMutate }) {
  { value: '3', label: '3 (Baik)' },
  { value: '2', label: '2 (Cukup)' },
  { value: '1', label: '1 (Kurang)' },
+
  ]}
  placeholder="Nilai"
  aria-label={param.label}

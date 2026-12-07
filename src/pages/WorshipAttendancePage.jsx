@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import AppModal from "../components/app/AppModal"
 import CustomSelect from "../components/ui/CustomSelect"
@@ -89,6 +90,7 @@ import {
   useToast,
   KpiStatCard
 } from '../components/app'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 
 
@@ -918,7 +920,7 @@ export default function WorshipAttendancePage() {
 
  {/* ── LEFT COLUMN: DAFTAR SESI IBADAH (col-span-3) ──────────────── */}
  <div className="space-y-3 lg:col-span-3">
- <div className="rounded-xl border border-emerald-200/80 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
  Daftar Sesi Ibadah
  </h3>
@@ -988,7 +990,7 @@ export default function WorshipAttendancePage() {
  {/* ── MIDDLE COLUMN: SESSION DETAIL & TABLE (col-span-6) ─────────── */}
  <div className="space-y-4 lg:col-span-6">
  {sessionDetail ? (
- <div className="rounded-xl border border-emerald-200/80 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433] space-y-4">
+ <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433] space-y-4">
 
  {/* Header Row */}
  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
@@ -1155,7 +1157,7 @@ export default function WorshipAttendancePage() {
  <button
  type="button"
  onClick={openCameraModal}
- className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition active:scale-95 border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition active:scale-95 border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
  >
  <Camera className="h-3.5 w-3.5" /> Live Kamera
  </button>
@@ -1164,7 +1166,7 @@ export default function WorshipAttendancePage() {
  onSubmit={(e) => { e.preventDefault(); handleProcessWorshipScan(scanInput) }}
  className="flex gap-2"
  >
- <input
+ <IconInput
  type="text"
  autoFocus
  value={scanInput}
@@ -1175,7 +1177,7 @@ export default function WorshipAttendancePage() {
  <button
  type="submit"
  disabled={processingScan}
- className="rounded-lg bg-emerald-600 px-4 text-xs font-bold text-white shadow-sm disabled:opacity-50 transition active:scale-95 border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white shadow-sm disabled:opacity-50 transition active:scale-95 border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
  >
  {processingScan ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : 'Absen'}
  </button>
@@ -1198,7 +1200,7 @@ export default function WorshipAttendancePage() {
  onSubmit={(e) => { e.preventDefault(); handleProcessWorshipScan(scanInput) }}
  className="flex gap-2"
  >
- <input
+ <IconInput
  type="text"
  autoFocus
  value={scanInput}
@@ -1283,10 +1285,10 @@ export default function WorshipAttendancePage() {
  </div>
 
  {/* ── ENTERPRISE DATA TABLE ───────────────────────────── */}
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <table className="w-full text-left text-xs">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
- <tr className="border-b border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/80 font-bold text-slate-500 uppercase tracking-wider dark:border-emerald-800/60 dark:bg-slate-800/50 dark:text-slate-400">
+ <tr className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 border-b border-emerald-200/80 dark:border-emerald-800/60 font-bold text-slate-500 uppercase tracking-wider dark:border-emerald-800/60 dark:text-slate-400">
  <th className="w-8 px-3 py-3 text-center">
  <input type="checkbox" className="rounded border-emerald-300" />
  </th>
@@ -1297,7 +1299,7 @@ export default function WorshipAttendancePage() {
  <th className="px-3 py-3 text-center"></th>
  </tr>
  </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-slate-800">
+ <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
  {paginatedDetails.map((d) => (
  <tr key={d.id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition">
  <td className="px-3 py-3 text-center">
@@ -1371,62 +1373,21 @@ export default function WorshipAttendancePage() {
  </table>
  </div>
 
- {/* ── PAGINATION FOOTER ───────────────────────────────── */}
- <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-slate-500 pt-1">
- <p>
- Menampilkan {filteredDetails.length > 0 ? (currentPage - 1) * perPage + 1 : 0} - {Math.min(currentPage * perPage, filteredDetails.length)} dari {filteredDetails.length} santri
- </p>
- <div className="flex items-center gap-1">
- <button
- type="button"
- onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
- disabled={currentPage <= 1}
- className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-slate-50 dark:border-emerald-800/60 transition-colors disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
- >
- <ChevronLeft className="h-4 w-4" />
- </button>
- {Array.from({ length: totalPages }, (_, i) => i + 1)
- .filter((p) => p === 1 || p === totalPages || Math.abs(p - currentPage) <= 1)
- .map((p, idx, arr) => (
- <React.Fragment key={p}>
- {idx > 0 && arr[idx - 1] !== p - 1 && <span className="px-1 text-slate-400">...</span>}
- <button
- type="button"
- onClick={() => setCurrentPage(p)}
- className={`flex h-8 w-8 items-center justify-center rounded-xl font-bold transition-colors cursor-pointer ${
- currentPage === p
- ? 'bg-emerald-600 text-white shadow-sm'
- : 'border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-slate-50 dark:border-emerald-800/60 text-slate-700 dark:text-slate-200'
- }`}
- >
- {p}
- </button>
- </React.Fragment>
- ))}
- <button
- type="button"
- onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
- disabled={currentPage >= totalPages}
- className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-slate-50 dark:border-emerald-800/60 transition-colors disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
- >
- <ChevronRight className="h-4 w-4" />
- </button>
- </div>
- <CustomSelect
- value={perPage}
- onChange={(e) => {
- const val = parseInt(e.target.value) || 10
- setPerPage(val)
+ {/* ── PAGINATION FOOTER (Canonical AppPagination) ───────── */}
+ {filteredDetails.length > 0 && (
+ <div className="pt-2 border-t border-emerald-200/80 dark:border-emerald-800/60">
+ <AppPagination
+ currentPage={currentPage}
+ totalItems={filteredDetails.length}
+ itemsPerPage={perPage}
+ onPageChange={(p) => setCurrentPage(p)}
+ onItemsPerPageChange={(val) => {
+ setPerPage(val === 'all' ? 99999 : Number(val) || 10)
  setCurrentPage(1)
  }}
- className="h-8 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-2.5 text-xs font-semibold text-slate-700 dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
- >
- <option value={5}>5 / halaman</option>
- <option value={10}>10 / halaman</option>
- <option value={25}>25 / halaman</option>
- <option value={50}>50 / halaman</option>
- </CustomSelect>
+ />
  </div>
+ )}
 
  </div>
  ) : (
@@ -1440,7 +1401,7 @@ export default function WorshipAttendancePage() {
  <div className="space-y-4 lg:col-span-3">
 
  {/* CARD 1: RINGKASAN SESI */}
- <div className="rounded-xl border border-emerald-200/80 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
  Ringkasan Sesi
  </h4>
@@ -1504,7 +1465,7 @@ export default function WorshipAttendancePage() {
  </div>
 
  {/* CARD 2: AKTIVITAS SESI */}
- <div className="rounded-xl border border-emerald-200/80 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
  Aktivitas Sesi
  </h4>
@@ -1580,7 +1541,7 @@ export default function WorshipAttendancePage() {
  <div className="space-y-4">
  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
  {templates.map((t) => (
- <div key={t.id} className="rounded-xl border border-emerald-200/80 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div key={t.id} className="rounded-[22px] border-2 border-emerald-300 bg-white p-5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <div className="flex items-center justify-between mb-2">
  <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
  {t.category}
@@ -1639,7 +1600,7 @@ export default function WorshipAttendancePage() {
  </div>
  <div>
  <label className="block text-xs font-bold uppercase text-slate-500 mb-1">Catatan Musyrif</label>
- <textarea
+ <IconTextarea
  value={verifyNotes}
  onChange={(e) => setVerifyNotes(e.target.value)}
  className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 text-xs text-slate-800 dark:border-emerald-800/60 dark:bg-slate-800 dark:text-white"
@@ -1717,7 +1678,7 @@ export default function WorshipAttendancePage() {
  {/* Manual QR NISN Input & Action Footer */}
  <div className="space-y-2 pt-2">
  <form onSubmit={(e) => { e.preventDefault(); if (!modalInput.trim()) return; handleProcessWorshipScan(modalInput) }} className="flex gap-2">
- <input
+ <IconInput
  type="text"
  autoFocus
  value={modalInput}
@@ -1728,7 +1689,7 @@ export default function WorshipAttendancePage() {
  <button
  type="submit"
  disabled={processingScan}
- className="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white disabled:opacity-50 border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white disabled:opacity-50 border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
  >
  {processingScan ? <RefreshCw className="h-4 w-4 animate-spin" /> : 'Proses QR'}
  </button>
@@ -1774,7 +1735,7 @@ export default function WorshipAttendancePage() {
  <div className="grid grid-cols-2 gap-2">
  <div>
  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Jam Mulai Sesi</label>
- <input
+ <IconInput
  type="time"
  required
  value={editSessionForm.start_time}
@@ -1784,7 +1745,7 @@ export default function WorshipAttendancePage() {
  </div>
  <div>
  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Jam Selesai Sesi</label>
- <input
+ <IconInput
  type="time"
  required
  value={editSessionForm.end_time}
@@ -1796,7 +1757,7 @@ export default function WorshipAttendancePage() {
 
  <div>
  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Lokasi Ibadah</label>
- <input
+ <IconInput
  type="text"
  required
  value={editSessionForm.location_name}
@@ -1851,7 +1812,7 @@ export default function WorshipAttendancePage() {
  <form id="worship-template-form" onSubmit={handleCreateTemplate} className="space-y-3 text-xs">
  <div>
  <label className="block font-bold text-slate-500 uppercase mb-1">Nama Kegiatan Ibadah</label>
- <input
+ <IconInput
  type="text"
  required
  value={templateForm.nama}
@@ -1863,7 +1824,7 @@ export default function WorshipAttendancePage() {
 
  <div>
  <label className="block font-bold text-slate-500 uppercase mb-1">Kode Unik Template</label>
- <input
+ <IconInput
  type="text"
  required
  value={templateForm.code}
@@ -1876,7 +1837,7 @@ export default function WorshipAttendancePage() {
  <div className="grid grid-cols-2 gap-2">
  <div>
  <label className="block font-bold text-slate-500 uppercase mb-1">Jam Mulai</label>
- <input
+ <IconInput
  type="time"
  required
  value={templateForm.start_time}
@@ -1886,7 +1847,7 @@ export default function WorshipAttendancePage() {
  </div>
  <div>
  <label className="block font-bold text-slate-500 uppercase mb-1">Jam Selesai</label>
- <input
+ <IconInput
  type="time"
  required
  value={templateForm.end_time}
@@ -1898,7 +1859,7 @@ export default function WorshipAttendancePage() {
 
  <div>
  <label className="block font-bold text-slate-500 uppercase mb-1">Lokasi Ibadah</label>
- <input
+ <IconInput
  type="text"
  value={templateForm.location_name}
  onChange={(e) => setTemplateForm({ ...templateForm, location_name: e.target.value })}

@@ -1,3 +1,4 @@
+import AppPagination from '../../components/app/AppPagination'
 import { HeroUiHeader } from "../../components/ui/HeroUiHeader"
 import CustomSelect from "../../components/ui/CustomSelect"
 import {
@@ -11,6 +12,7 @@ import {
 import {
   BookOpenCheck,
   Calendar,
+  CalendarCheck,
   CheckCircle2,
   Clock,
   Eye,
@@ -47,6 +49,7 @@ import {
   TableRoot,
   TableRow
 } from '@/components/ui/table'
+import PageContainer from '../../components/app/PageContainer'
 
 export default function TeacherAttendanceHistoryPage() {
  const navigate = useNavigate()
@@ -55,7 +58,7 @@ export default function TeacherAttendanceHistoryPage() {
  const [search, setSearch] = useState('')
  const [statusFilter, setStatusFilter] = useState('all')
  const [currentPage, setCurrentPage] = useState(1)
- const perPage = 10
+ const [perPage, setPerPage] = useState(10)
 
  useEffect(() => {
  let active = true
@@ -113,7 +116,7 @@ export default function TeacherAttendanceHistoryPage() {
  const totalCount = targetSessionsForStats.length
 
  return (
- <div className="space-y-6">
+ <PageContainer maxW="7xl" className="space-y-6 pb-12">
  {/* Header & Breadcrumb */}
  <div>
  <AppBreadcrumb items={[{ label: 'Absensi', href: '/absensi' }, { label: 'Riwayat Presensi Guru' }]} />
@@ -129,7 +132,7 @@ export default function TeacherAttendanceHistoryPage() {
 
  {/* KPI Metrics */}
  <div className="grid gap-4 sm:grid-cols-3">
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <div className="flex items-center justify-between">
  <span className="text-xs font-semibold uppercase text-slate-500">Total Sesi Presensi</span>
  <History className="h-5 w-5 text-emerald-600" />
@@ -137,7 +140,7 @@ export default function TeacherAttendanceHistoryPage() {
  <p className="mt-3 text-3xl font-black text-slate-900 dark:text-white">{totalCount}</p>
  </div>
 
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <div className="flex items-center justify-between">
  <span className="text-xs font-semibold uppercase text-slate-500">Status Finalized</span>
  <ShieldCheck className="h-5 w-5 text-teal-600" />
@@ -145,7 +148,7 @@ export default function TeacherAttendanceHistoryPage() {
  <p className="mt-3 text-3xl font-black text-emerald-600 dark:text-emerald-400">{totalFinalized}</p>
  </div>
 
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <div className="flex items-center justify-between">
  <span className="text-xs font-semibold uppercase text-slate-500">Status Draft</span>
  <Clock className="h-5 w-5 text-amber-600" />
@@ -155,7 +158,7 @@ export default function TeacherAttendanceHistoryPage() {
  </div>
 
  {/* Filter Toolbar */}
- <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <div className="relative flex-1 max-w-sm">
  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
  <Input
@@ -208,7 +211,7 @@ export default function TeacherAttendanceHistoryPage() {
  <TableHead>Materi / Topik</TableHead>
  <TableHead>Rekap Kehadiran</TableHead>
  <TableHead>Status</TableHead>
- <TableHead className="text-right">Aksi</TableHead>
+ <TableHead className="text-right"></TableHead>
  </TableRow>
  </TableHeader>
  <TableBody>
@@ -276,16 +279,17 @@ export default function TeacherAttendanceHistoryPage() {
  </TableRoot>
 
  <div className="w-full border-t border-emerald-200/80 px-4 py-3.5 sm:px-6 dark:border-emerald-800/60">
- <Pagination
- currentPage={currentPage}
- totalPages={totalPages}
- onPageChange={(page) => setCurrentPage(page)}
- sideLayout="full"
- />
+ <AppPagination
+          currentPage={currentPage}
+          totalItems={filteredSessions.length}
+          itemsPerPage={perPage}
+          onPageChange={(p) => setCurrentPage(p)}
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 99999 : Number(val) || 10); setCurrentPage(1) }}
+        />
  </div>
  </>
  )}
  </div>
- </div>
+ </PageContainer>
  )
 }

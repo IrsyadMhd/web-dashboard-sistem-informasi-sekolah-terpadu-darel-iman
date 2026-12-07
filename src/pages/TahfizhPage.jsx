@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import { resolveBackendOrigin } from '../services/api'
 import React, { useState, useEffect, useMemo, useRef } from 'react'
@@ -140,6 +141,9 @@ import {
 import {
   Backdrop
 } from '@/components/ui/dialog'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
+import AppModal from '@/components/app/AppModal'
 
 // ── MODERN CARD TONES (§C HeroUI_Pengaturan_Halaman) ──
 const MODERN_CARD_TONES = {
@@ -426,9 +430,7 @@ function HeroUiFilterSelect({
           }`}
       >
         <div className="flex items-center gap-2 truncate">
-          {IconComponent && (
-            <IconComponent className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-          )}
+          {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
           <span className="truncate">
             {selectedOption ? selectedOption.label : placeholder}
           </span>
@@ -830,7 +832,7 @@ export default function TahfizhPage() {
   // Rombel Student Datatable Search, Sort & Pagination State
   const [studentTableSearch, setStudentTableSearch] = useState('')
   const [studentSortOrder, setStudentSortOrder] = useState('hafalan_desc')
-  const [studentPerPage, setStudentPerPage] = useState(5)
+  const [studentPerPage, setStudentPerPage] = useState(10)
   const [studentCurrentPage, setStudentCurrentPage] = useState(1)
 
   // Print Option Modal State
@@ -1638,10 +1640,8 @@ export default function TahfizhPage() {
   ]
 
   const studentPerPageOptions = [
-    { value: 5, label: '5 Data' },
     { value: 10, label: '10 Data' },
-    { value: 15, label: '15 Data' },
-    { value: 25, label: '25 Data' },
+    { value: 20, label: '20 Data' },
     { value: 50, label: '50 Data' },
     { value: 100, label: '100 Data' },
     { value: 'all', label: 'Semua Data' },
@@ -2250,16 +2250,16 @@ export default function TahfizhPage() {
 
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5 shrink-0 self-start lg:self-auto">
                   {/* Mode Switcher */}
-                  <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs" role="tablist" aria-label="Mode tampilan">
+                  <div className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs" role="tablist" aria-label="Mode tampilan">
                     {(isGuru || isSuperAdminOrAdmin) && (
                       <button
                         type="button"
                         role="tab"
                         aria-selected={viewMode === 'guru'}
                         onClick={() => setViewMode('guru')}
-                        className={`rounded-lg px-3 py-1.5 text-xs font-black transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${viewMode === 'guru'
-                            ? 'bg-emerald-600 text-white shadow-xs'
-                            : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
+                        className={`rounded-xl px-3.5 py-2 text-xs font-black transition-all flex items-center justify-center text-center gap-1.5 active:scale-95 cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${viewMode === 'guru'
+                          ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+                          : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                           }`}
                       >
                         <UserCheck className="w-3.5 h-3.5" />
@@ -2272,9 +2272,9 @@ export default function TahfizhPage() {
                         role="tab"
                         aria-selected={viewMode === 'musyrif'}
                         onClick={() => setViewMode('musyrif')}
-                        className={`rounded-lg px-3 py-1.5 text-xs font-black transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${viewMode === 'musyrif'
-                            ? 'bg-emerald-600 text-white shadow-xs'
-                            : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
+                        className={`rounded-xl px-3.5 py-2 text-xs font-black transition-all flex items-center justify-center text-center gap-1.5 active:scale-95 cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${viewMode === 'musyrif'
+                          ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+                          : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                           }`}
                       >
                         <UserCheck className="w-3.5 h-3.5" />
@@ -2288,8 +2288,8 @@ export default function TahfizhPage() {
                         aria-selected={viewMode === 'ortu'}
                         onClick={() => setViewMode('ortu')}
                         className={`rounded-lg px-3 py-1.5 text-xs font-black transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${viewMode === 'ortu'
-                            ? 'bg-emerald-600 text-white shadow-xs'
-                            : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
+                          ? 'bg-emerald-600 text-white shadow-xs'
+                          : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
                           }`}
                       >
                         <Heart className="w-3.5 h-3.5" />
@@ -2695,13 +2695,13 @@ export default function TahfizhPage() {
                     Menampilkan <span className="font-semibold text-slate-700 dark:text-slate-200">{paginatedStudents.length}</span> dari <span className="font-semibold text-slate-700 dark:text-slate-200">{filteredStudents.length}</span> santri
                   </div>
                   <div className="flex items-center justify-center gap-2">
-                    <Pagination
-                      currentPage={studentCurrentPage}
-                      totalPages={totalStudentPages}
-                      onPageChange={setStudentCurrentPage}
-                      sideLayout="icon"
-                      variant="default"
-                    />
+                    <AppPagination
+          currentPage={studentCurrentPage}
+          totalItems={filteredStudents.length}
+          itemsPerPage={studentPerPage}
+          onPageChange={(p) => setStudentCurrentPage(p)}
+          onItemsPerPageChange={(val) => { setStudentPerPage(val === 'all' ? 99999 : Number(val) || 10); setStudentCurrentPage(1) }}
+        />
                   </div>
                 </div>
               )}
@@ -2717,7 +2717,7 @@ export default function TahfizhPage() {
       {/* MODAL POPUP SELECTION SISWA */}
       {showStudentModal && (
         <Backdrop isOpen={showStudentModal} onOpenChange={setShowStudentModal} className="z-[70] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
-          <Dialog showCloseButton={false} className="max-w-xl w-full h-[80vh] max-h-[80vh] flex flex-col rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-0 shadow-2xl shadow-emerald-950/20 overflow-hidden dark:bg-[#1B2433]">
+          <AppModal showCloseButton={false} className="max-w-xl w-full h-[80vh] max-h-[80vh] flex flex-col rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-0 shadow-2xl shadow-emerald-950/20 overflow-hidden dark:bg-[#1B2433]">
             <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600 shrink-0" />
             <DialogHeader className="flex items-center justify-between gap-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white px-6 py-4 shrink-0">
               <div className="flex items-center gap-3 min-w-0">
@@ -2851,14 +2851,14 @@ export default function TahfizhPage() {
                 <span>Tutup</span>
               </button>
             </DialogFooter>
-          </Dialog>
+          </AppModal>
         </Backdrop>
       )}
 
       {/* MODAL POPUP DETAIL KELANJUTAN TAHFIZH SISWA */}
       {showStudentDetailModal && detailStudentObj && (
         <Backdrop isOpen={showStudentDetailModal} onOpenChange={setShowStudentDetailModal} className="z-[70] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
-          <Dialog showCloseButton={false} className="max-w-xl w-full rounded-3xl overflow-hidden shadow-2xl shadow-emerald-950/20 border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-0">
+          <AppModal showCloseButton={false} className="max-w-xl w-full rounded-3xl overflow-hidden shadow-2xl shadow-emerald-950/20 border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-0">
             <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600 shrink-0" />
             <DialogHeader className="flex items-center justify-between gap-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white px-6 py-4">
               <div className="flex items-center gap-3 min-w-0">
@@ -2981,14 +2981,14 @@ export default function TahfizhPage() {
                 <ArrowRight className="size-3.5" />
               </button>
             </DialogFooter>
-          </Dialog>
+          </AppModal>
         </Backdrop>
       )}
 
       {/* DIALOG KONFIRMASI SIMPAN DATA */}
       {showSaveConfirm && (
         <Backdrop isOpen={showSaveConfirm} onOpenChange={setShowSaveConfirm} className="z-[70] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
-          <Dialog showCloseButton={false} className="max-w-md w-full rounded-3xl overflow-hidden shadow-2xl shadow-emerald-950/20 border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-0">
+          <AppModal showCloseButton={false} className="max-w-md w-full rounded-3xl overflow-hidden shadow-2xl shadow-emerald-950/20 border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-0">
             <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600 shrink-0" />
             <DialogHeader className="px-6 py-4 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
@@ -3045,14 +3045,14 @@ export default function TahfizhPage() {
                 <span>Ya, Simpan Log</span>
               </button>
             </DialogFooter>
-          </Dialog>
+          </AppModal>
         </Backdrop>
       )}
 
       {/* MODAL TARIK MASTER AL-QUR'AN & SELEKSI JUZ / SURAH / AYAT (HEROUI 2-COLUMN LAYOUT WITH MUSHAF VIEWER) */}
       {showQuranModal && (
         <Backdrop isOpen={showQuranModal} onOpenChange={setShowQuranModal} className="z-[80] bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
-          <Dialog showCloseButton={false} className="max-w-4xl w-full h-[88vh] max-h-[88vh] flex flex-col rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-0 shadow-2xl shadow-emerald-950/20 overflow-hidden dark:bg-[#1B2433]">
+          <AppModal showCloseButton={false} className="max-w-4xl w-full h-[88vh] max-h-[88vh] flex flex-col rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-0 shadow-2xl shadow-emerald-950/20 overflow-hidden dark:bg-[#1B2433]">
             <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600 shrink-0" />
             <DialogHeader className="flex items-center justify-between gap-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white px-6 py-4 shrink-0">
               <div className="flex items-center gap-3 min-w-0">
@@ -3273,7 +3273,7 @@ export default function TahfizhPage() {
                           <label className="block text-xs font-extrabold text-slate-700 mb-1 dark:text-slate-300">
                             Jumlah Baris:
                           </label>
-                          <input
+                          <IconInput
                             type="number"
                             min="1"
                             value={modalBarisCount}
@@ -3514,7 +3514,7 @@ export default function TahfizhPage() {
 
                                 {/* Input Catatan Evaluasi Ayat */}
                                 <div>
-                                  <input
+                                  <IconInput
                                     type="text"
                                     value={currentNotes}
                                     onChange={(e) => {
@@ -3562,7 +3562,7 @@ export default function TahfizhPage() {
                 </button>
               </div>
             </DialogFooter>
-          </Dialog>
+          </AppModal>
         </Backdrop>
       )}
 
@@ -3577,7 +3577,7 @@ export default function TahfizhPage() {
 
         return (
           <Backdrop isOpen={showSheetModal} onOpenChange={setShowSheetModal} className="z-[70] bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
-            <Dialog showCloseButton={false} className="w-full max-w-4xl h-[92vh] max-h-[92vh] flex flex-col rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-0 shadow-2xl shadow-emerald-950/20 overflow-hidden dark:bg-[#1B2433]">
+            <AppModal showCloseButton={false} className="w-full max-w-4xl h-[92vh] max-h-[92vh] flex flex-col rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-0 shadow-2xl shadow-emerald-950/20 overflow-hidden dark:bg-[#1B2433]">
               <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600 shrink-0" />
               {/* HEADER MODAL */}
               <DialogHeader className="flex items-center justify-between gap-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white px-6 py-4 shrink-0">
@@ -3611,7 +3611,7 @@ export default function TahfizhPage() {
 
               <DialogBody className="p-4 sm:p-6 flex-1 overflow-y-auto min-h-0 space-y-4">
                 {/* 👤 1. UNIFIED HEROUI SUMMARY CARD: SISWA & STATUS HAFALAN AKTIF */}
-                <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-4 shadow-xs dark:border-emerald-800/60 dark:bg-slate-900/90">
+                <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-4 shadow-xs dark:border-emerald-700/80 dark:bg-slate-900/90">
                   <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
                     {/* Left: Identity */}
                     <div className="flex items-center gap-3.5 min-w-0">
@@ -3790,7 +3790,7 @@ export default function TahfizhPage() {
                     <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">Memuat lembar data Tahfizh pekan ini...</span>
                   </div>
                 ) : (
-                  <div className="overflow-x-auto rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
+                  <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
                     <TableRoot fullBleed={false}>
                       <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
                         <TableRow>
@@ -3806,7 +3806,7 @@ export default function TahfizhPage() {
                           <TableHead className="px-3 py-3 text-center w-20"></TableHead>
                         </TableRow>
                       </TableHeader>
-                      <TableBody className="divide-y divide-emerald-100/80 font-medium dark:divide-slate-800">
+                      <TableBody className="divide-y divide-emerald-100/80 font-medium dark:divide-emerald-900/40">
                         {weeklySheet.map((row, idx) => {
                           const isToday = row.record_date === todayDateStr
                           const isActiveDay = selectedDayDate ? row.record_date === selectedDayDate : isToday
@@ -3834,7 +3834,7 @@ export default function TahfizhPage() {
                                 <div className="text-xs text-slate-500 font-mono mt-0.5">{row.record_date}</div>
                               </TableCell>
                               <TableCell className="px-2 py-2 border-r">
-                                <input
+                                <IconInput
                                   type="text"
                                   value={row.tilawah_text}
                                   onChange={(e) => handleCellChange(idx, 'tilawah_text', e.target.value)}
@@ -3844,7 +3844,7 @@ export default function TahfizhPage() {
                                 />
                               </TableCell>
                               <TableCell className="px-1.5 py-2 border-r text-center">
-                                <input
+                                <IconInput
                                   type="number"
                                   min="0"
                                   value={row.tilawah_baris}
@@ -3887,7 +3887,7 @@ export default function TahfizhPage() {
                                 </div>
                               </TableCell>
                               <TableCell className="px-1.5 py-2 border-r text-center">
-                                <input
+                                <IconInput
                                   type="number"
                                   min="0"
                                   value={row.hafalan_baris}
@@ -3898,7 +3898,7 @@ export default function TahfizhPage() {
                               </TableCell>
                               <TableCell className="px-2 py-2 border-r">
                                 <div className="flex items-center gap-2">
-                                  <input
+                                  <IconInput
                                     type="text"
                                     value={row.murajaah_text}
                                     onChange={(e) => handleCellChange(idx, 'murajaah_text', e.target.value)}
@@ -3948,7 +3948,7 @@ export default function TahfizhPage() {
                                 </div>
                               </TableCell>
                               <TableCell className="px-1.5 py-2 border-r text-center">
-                                <input
+                                <IconInput
                                   type="number"
                                   min="0"
                                   value={row.murajaah_lembar}
@@ -4001,7 +4001,7 @@ export default function TahfizhPage() {
                         Ustadz/Musyrif
                       </span>
                     </div>
-                    <textarea
+                    <IconTextarea
                       rows={2}
                       value={summaryTeacherNotes}
                       onChange={(e) => setSummaryTeacherNotes(e.target.value)}
@@ -4020,7 +4020,7 @@ export default function TahfizhPage() {
                         Wali Santri
                       </span>
                     </div>
-                    <textarea
+                    <IconTextarea
                       rows={2}
                       value={summaryParentNotes}
                       onChange={(e) => setSummaryParentNotes(e.target.value)}
@@ -4052,7 +4052,7 @@ export default function TahfizhPage() {
                   <span>Simpan Seluruh Pekan Ini</span>
                 </button>
               </DialogFooter>
-            </Dialog>
+            </AppModal>
           </Backdrop>
         )
       })()}

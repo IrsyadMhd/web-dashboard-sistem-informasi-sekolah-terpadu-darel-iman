@@ -5,26 +5,31 @@ import { isNisMissingGate, isUnpaidGate } from '../../utils/portalGate'
 
 const GATE_MESSAGES = {
   CHILD_NIS_NOT_FOUND: {
+    badge: 'NIS belum terdaftar di SIPDEI',
     title: 'Data NIS Belum Terdaftar di SIPDEI',
     body: 'Data NIS anak belum terdaftar atau belum ditemukan di SIPDEI. Silakan hubungi Tata Usaha untuk pemeriksaan dan pendaftaran data.',
     tone: 'rose',
   },
   CHILD_NIS_AMBIGUOUS: {
+    badge: 'Perlu verifikasi NIS',
     title: 'Verifikasi Data NIS Diperlukan',
     body: 'Data NIS memerlukan verifikasi Tata Usaha.',
     tone: 'rose',
   },
   CHILD_PAYMENT_UNPAID: {
-    title: 'Tagihan SPP Belum Dibayar',
+    badge: 'Ada tagihan belum dibayar',
+    title: 'Ada Tagihan Belum Dibayar',
     body: 'Tagihan SPP periode berjalan belum dibayar. Silakan buka menu Pembayaran untuk menyelesaikan tagihan.',
     tone: 'amber',
   },
   CHILD_PAYMENT_PARTIAL: {
+    badge: 'Ada tagihan belum lunas',
     title: 'Tagihan SPP Baru Dibayar Sebagian',
-    body: 'Tagihan SPP periode berjalan belum dibayar. Silakan buka menu Pembayaran untuk menyelesaikan tagihan.',
+    body: 'Tagihan SPP periode berjalan belum lunas. Silakan buka menu Pembayaran untuk menyelesaikan tagihan.',
     tone: 'amber',
   },
   CHILD_STATUS_PENDING_VERIFICATION: {
+    badge: 'Menunggu verifikasi pembayaran',
     title: 'Status Pembayaran Menunggu Verifikasi',
     body: 'Status pembayaran sedang menunggu verifikasi. Silakan coba kembali beberapa saat lagi.',
     tone: 'sky',
@@ -39,6 +44,7 @@ export default function PortalGateLockBanner({ gate, onOpenBills, onOpenChat, on
   const unpaid = isUnpaidGate(gate)
   const code = gate.gate_code || 'CHILD_PAYMENT_UNPAID'
   const info = GATE_MESSAGES[code] || {
+    badge: 'Ada tagihan belum dibayar',
     title: 'Akses Fitur Operasional Dibatasi',
     body: gate.reason || gate.message || 'Silakan periksa status pembayaran pada menu Pembayaran.',
     tone: 'amber',
@@ -59,8 +65,8 @@ export default function PortalGateLockBanner({ gate, onOpenBills, onOpenChat, on
             <AlertCircle className={`h-6 w-6 ${info.tone === 'rose' ? 'text-rose-600' : info.tone === 'sky' ? 'text-sky-600' : 'text-amber-600'}`} />
           </div>
           <div className="space-y-1.5">
-            <span className="inline-flex items-center rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">
-              {code}
+            <span className="inline-flex items-center rounded-lg bg-white dark:bg-slate-900 border border-amber-300/80 dark:border-slate-700 px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide text-amber-800 dark:text-amber-200">
+              {info.badge || 'Ada tagihan belum dibayar'}
             </span>
             <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
               {info.title}
@@ -112,7 +118,7 @@ export default function PortalGateLockBanner({ gate, onOpenBills, onOpenChat, on
           <button
             type="button"
             onClick={onOpenChat}
-            className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-50 px-4 py-2 text-xs font-extrabold shadow-xs transition cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 px-4 py-2 text-xs font-extrabold shadow-xs transition cursor-pointer"
           >
             <MessageCircle className="h-4 w-4" />
             <span>Hubungi Tata Usaha</span>

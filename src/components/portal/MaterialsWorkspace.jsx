@@ -789,7 +789,7 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
                                 {/* Alur Kegiatan Timeline */}
                                 <div className="space-y-3.5">
                                     {/* Kegiatan Pendahuluan */}
-                                    <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-white p-4.5 shadow-sm dark:border-emerald-800/60 dark:bg-slate-800">
+                                    <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/80 bg-white p-4.5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-slate-800">
                                         <div className="flex items-center gap-2 mb-2">
                                             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800 font-black text-xs dark:bg-emerald-950 dark:text-emerald-300">
                                                 1

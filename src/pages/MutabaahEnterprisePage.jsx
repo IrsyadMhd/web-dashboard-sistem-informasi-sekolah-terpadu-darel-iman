@@ -153,6 +153,8 @@ import {
 } from '../utils/printHelper'
 import './MutabaahEnterprisePage.css'
 import './MutabaahEnterpriseEnhancements.css'
+import { resolveFieldIcon as resolveGlobalFieldIcon } from '@/utils/fieldIconResolver'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 
 const MUTABAAH_ICON_OPTIONS = [
@@ -431,9 +433,7 @@ function HeroUiModalSelect({
  }`}
  >
  <div className="flex items-center gap-2 truncate">
- {IconComponent && (
- <IconComponent className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
+ {(() => { const _Ico = IconComponent || resolveGlobalFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
  {selectedOption ? (
  <span className="truncate">{selectedOption.label}</span>
  ) : (
@@ -806,8 +806,10 @@ function EnterpriseWorkspace({ resource }) {
  ]
 
  const perPageOptions = [
- { value: 5, label: '5 per hal' },
  { value: 10, label: '10 per hal' },
+ { value: 20, label: '20 per hal' },
+ { value: 50, label: '50 per hal' },
+ { value: 100, label: '100 per hal' },
  ]
  const rows = listQuery.data?.data || []
  const meta = listQuery.data?.meta || { current_page: 1, last_page: 1, total: 0 }
@@ -1131,7 +1133,9 @@ function EnterpriseWorkspace({ resource }) {
  ]
  : []
  }
- />
+ 
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
+        />
 
  {/* Drawers / Modals */}
  <AnimatePresence>
@@ -1160,7 +1164,7 @@ class MutabaahErrorBoundary extends Component {
  state = { failed: false }
  static getDerivedStateFromError() { return { failed: true } }
  render() {
- if (this.state.failed) return <div className="p-6"><section className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-6 dark:border-emerald-800/60 dark:bg-[#1B2433]"><ErrorState retry={() => this.setState({ failed: false })} /></section></div>
+ if (this.state.failed) return <div className="p-6"><section className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-6 dark:bg-[#1B2433]"><ErrorState retry={() => this.setState({ failed: false })} /></section></div>
  return this.props.children
  }
 }
@@ -1258,7 +1262,7 @@ function CrudDrawer({ config, state, resource, options, close, onSwitchEdit, sav
  ) : null}
  </AppModal>
 
- <Dialog
+ <AppModal
  open={Boolean(confirmPayload)}
  onOpenChange={(open) => {
  if (!open) setConfirmPayload(null)
@@ -1311,7 +1315,7 @@ function CrudDrawer({ config, state, resource, options, close, onSwitchEdit, sav
  </div>
  </div>
  )}
- </Dialog>
+ </AppModal>
  </>
  )
 }
@@ -1542,7 +1546,7 @@ function FormField({ field, register, setValue, watch, error, options, disabled 
  <FieldIcon className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
  <span>{field.label}</span>
  </label>
- <textarea disabled={disabled} rows={3} className="w-full p-3.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none leading-relaxed shadow-xs transition-all" {...register(field.name)} />
+ <IconTextarea disabled={disabled} rows={3} className="w-full p-3.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none leading-relaxed shadow-xs transition-all" {...register(field.name)} />
  {error && <em className="text-xs text-rose-500 mt-1 block">{error}</em>}
  </div>
  )
@@ -1918,7 +1922,7 @@ function FormField({ field, register, setValue, watch, error, options, disabled 
  <small className="text-[10px] text-slate-400">{item.agenda_item?.category?.name || 'Agenda template'}</small>
  </div>
  <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">Bobot
- <input type="number" defaultValue={item.weight} onBlur={(e) => update(item, { weight: Number(e.target.value) })} className="w-14 ml-1 rounded border-2 border-[#b6f6d9] dark:border-emerald-800/60 p-1 text-center font-bold text-slate-800 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white" />
+ <IconInput type="number" defaultValue={item.weight} onBlur={(e) => update(item, { weight: Number(e.target.value) })} className="w-14 ml-1 rounded border-2 border-[#b6f6d9] dark:border-emerald-800/60 p-1 text-center font-bold text-slate-800 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white" />
  </label>
  <div className="flex items-center gap-1">
  <button disabled={!index} onClick={() => move(index, -1)} className="p-1 rounded border border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 disabled:opacity-30 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer"><ArrowUp className="size-3" /></button>

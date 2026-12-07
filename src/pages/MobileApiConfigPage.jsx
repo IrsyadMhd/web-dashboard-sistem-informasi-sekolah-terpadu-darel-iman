@@ -72,6 +72,7 @@ import {
   usePengaturanStore,
   resolveFoundationName
 } from '../stores/pengaturanStore'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const colorFields = [
   ['primary_color', 'Warna Utama'],
@@ -724,7 +725,7 @@ export default function MobileApiConfigPage() {
  ======================================================== */}
             {activeTab === 'identitas' && (
               <div className="space-y-5">
-                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
+                <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
                   <h2 className="flex items-center gap-2 text-base font-black text-slate-900 dark:text-white">
                     <ImageIcon className="h-5 w-5 text-emerald-600" />
                     Identitas & Branding Utama
@@ -736,7 +737,7 @@ export default function MobileApiConfigPage() {
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
                       Nama Aplikasi
-                      <input
+                      <IconInput
                         className={inputClass}
                         value={config.branding?.app_name || ''}
                         onChange={(e) => updateBranding('app_name', e.target.value)}
@@ -745,7 +746,7 @@ export default function MobileApiConfigPage() {
                     </label>
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
                       Nama Yayasan / Sekolah
-                      <input
+                      <IconInput
                         className={inputClass}
                         value={config.branding?.school_name || ''}
                         onChange={(e) => updateBranding('school_name', e.target.value)}
@@ -755,7 +756,7 @@ export default function MobileApiConfigPage() {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
+                <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
                   <h2 className="flex items-center gap-2 text-base font-black text-slate-900 dark:text-white">
                     <Phone className="h-5 w-5 text-emerald-600" />
                     Kontak Layanan & Pusat Bantuan Mobile
@@ -767,7 +768,7 @@ export default function MobileApiConfigPage() {
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
                       Nomor WhatsApp / Telepon Call Center
-                      <input
+                      <IconInput
                         className={inputClass}
                         value={config.branding?.contact?.phone || ''}
                         onChange={(e) => updateBrandingContact('phone', e.target.value)}
@@ -776,7 +777,7 @@ export default function MobileApiConfigPage() {
                     </label>
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
                       Email Helpdesk Resmi
-                      <input
+                      <IconInput
                         type="email"
                         className={inputClass}
                         value={config.branding?.contact?.email || ''}
@@ -786,7 +787,7 @@ export default function MobileApiConfigPage() {
                     </label>
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
                       Jam Operasional Layanan
-                      <input
+                      <IconInput
                         className={inputClass}
                         value={config.branding?.contact?.service_hours || ''}
                         onChange={(e) => updateBrandingContact('service_hours', e.target.value)}
@@ -795,7 +796,7 @@ export default function MobileApiConfigPage() {
                     </label>
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
                       Website Resmi Instansi
-                      <input
+                      <IconInput
                         className={inputClass}
                         value={config.branding?.contact?.website || ''}
                         onChange={(e) => updateBrandingContact('website', e.target.value)}
@@ -805,7 +806,7 @@ export default function MobileApiConfigPage() {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
+                <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
                   <h2 className="flex items-center gap-2 text-base font-black text-slate-900 dark:text-white">
                     <Palette className="h-5 w-5 text-emerald-600" />
                     Warna Latar Splash Screen
@@ -821,7 +822,7 @@ export default function MobileApiConfigPage() {
                         onChange={(e) => updateBranding('splash_background_color', e.target.value.toUpperCase())}
                         className="h-8 w-10 cursor-pointer rounded-lg border-0 bg-transparent"
                       />
-                      <input
+                      <IconInput
                         value={config.branding?.splash_background_color || '#004B3A'}
                         onChange={(e) => updateBranding('splash_background_color', e.target.value)}
                         className="min-w-0 flex-1 bg-transparent font-mono text-xs outline-none"
@@ -830,7 +831,7 @@ export default function MobileApiConfigPage() {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
+                <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3 dark:border-emerald-800/60">
                     <div>
                       <h2 className="flex items-center gap-2 text-base font-black text-slate-900 dark:text-white">
@@ -957,7 +958,7 @@ export default function MobileApiConfigPage() {
  ======================================================== */}
             {activeTab === 'tampilan' && (
               <div className="space-y-5">
-                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
+                <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
                   <h2 className="flex items-center gap-2 text-base font-black text-slate-900 dark:text-white">
                     <Palette className="h-5 w-5 text-emerald-600" />
                     Palet Warna Aplikasi Mobile
@@ -977,7 +978,7 @@ export default function MobileApiConfigPage() {
                             onChange={(e) => updateTheme(key, e.target.value.toUpperCase())}
                             className="h-8 w-10 cursor-pointer rounded-lg border-0 bg-transparent"
                           />
-                          <input
+                          <IconInput
                             value={config.theme?.[key] || ''}
                             onChange={(e) => updateTheme(key, e.target.value)}
                             className="min-w-0 flex-1 bg-transparent font-mono text-xs outline-none uppercase"
@@ -1015,7 +1016,7 @@ export default function MobileApiConfigPage() {
                               onChange={(e) => updateTheme('background_gradient_start', e.target.value.toUpperCase())}
                               className="h-8 w-10 cursor-pointer rounded-lg border-0 bg-transparent"
                             />
-                            <input
+                            <IconInput
                               value={config.theme?.background_gradient_start || '#F7FCFA'}
                               onChange={(e) => updateTheme('background_gradient_start', e.target.value)}
                               className="min-w-0 flex-1 bg-transparent font-mono text-xs outline-none uppercase"
@@ -1031,7 +1032,7 @@ export default function MobileApiConfigPage() {
                               onChange={(e) => updateTheme('background_gradient_end', e.target.value.toUpperCase())}
                               className="h-8 w-10 cursor-pointer rounded-lg border-0 bg-transparent"
                             />
-                            <input
+                            <IconInput
                               value={config.theme?.background_gradient_end || '#EAF8F2'}
                               onChange={(e) => updateTheme('background_gradient_end', e.target.value)}
                               className="min-w-0 flex-1 bg-transparent font-mono text-xs outline-none uppercase"
@@ -1076,7 +1077,7 @@ export default function MobileApiConfigPage() {
                             onChange={(e) => updateTheme('news_gradient_start', e.target.value.toUpperCase())}
                             className="h-8 w-10 cursor-pointer rounded-lg border-0 bg-transparent"
                           />
-                          <input
+                          <IconInput
                             value={config.theme?.news_gradient_start || '#FFFFFF'}
                             onChange={(e) => updateTheme('news_gradient_start', e.target.value)}
                             className="min-w-0 flex-1 bg-transparent font-mono text-xs outline-none uppercase"
@@ -1092,7 +1093,7 @@ export default function MobileApiConfigPage() {
                             onChange={(e) => updateTheme('news_gradient_end', e.target.value.toUpperCase())}
                             className="h-8 w-10 cursor-pointer rounded-lg border-0 bg-transparent"
                           />
-                          <input
+                          <IconInput
                             value={config.theme?.news_gradient_end || '#E8F5E9'}
                             onChange={(e) => updateTheme('news_gradient_end', e.target.value)}
                             className="min-w-0 flex-1 bg-transparent font-mono text-xs outline-none uppercase"
@@ -1121,7 +1122,7 @@ export default function MobileApiConfigPage() {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
+                <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
                   <h2 className="flex items-center gap-2 text-base font-black text-slate-900 dark:text-white">
                     <Layers className="h-5 w-5 text-emerald-600" />
                     Tipografi, Radius, & Teks Khusus
@@ -1154,7 +1155,7 @@ export default function MobileApiConfigPage() {
 
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
                       Radius Kartu (px)
-                      <input
+                      <IconInput
                         className={inputClass}
                         type="number"
                         min="0"
@@ -1166,7 +1167,7 @@ export default function MobileApiConfigPage() {
 
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
                       Radius Tombol (px)
-                      <input
+                      <IconInput
                         className={inputClass}
                         type="number"
                         min="0"
@@ -1180,7 +1181,7 @@ export default function MobileApiConfigPage() {
                   <div className="mt-4">
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
                       Teks Sambutan Beranda
-                      <input
+                      <IconInput
                         className={inputClass}
                         value={config.theme?.welcome_text || ''}
                         onChange={(e) => updateTheme('welcome_text', e.target.value)}
@@ -1270,7 +1271,7 @@ export default function MobileApiConfigPage() {
  ======================================================== */}
             {activeTab === 'dashboard' && (
               <div className="space-y-5">
-                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
+                <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
                   <div className="flex flex-wrap items-end justify-between gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
                     <div>
                       <h2 className="flex items-center gap-2 text-base font-black text-slate-900 dark:text-white">
@@ -1352,7 +1353,7 @@ export default function MobileApiConfigPage() {
  ======================================================== */}
             {activeTab === 'fitur' && (
               <div className="space-y-5">
-                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
+                <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
                   <h2 className="flex items-center gap-2 text-base font-black text-slate-900 dark:text-white">
                     <Sparkles className="h-5 w-5 text-emerald-600" />
                     Dynamic Feature Flags (Saklar Fitur Mobile)
@@ -1444,7 +1445,7 @@ export default function MobileApiConfigPage() {
                     <div className="mt-4">
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
                         Pesan Pemeliharaan ke Pengguna
-                        <textarea
+                        <IconTextarea
                           rows={3}
                           className="mt-1.5 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-3 text-xs text-slate-800 outline-none focus:border-amber-600 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-100"
                           value={config.system?.maintenance_message || ''}
@@ -1457,7 +1458,7 @@ export default function MobileApiConfigPage() {
                 </div>
 
                 {/* App Version & Force Update Card */}
-                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
+                <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/60">
                   <h2 className="flex items-center gap-2 text-base font-black text-slate-900 dark:text-white">
                     <Cpu className="h-5 w-5 text-emerald-600" />
                     Manajemen Versi Aplikasi & Force Update
@@ -1469,7 +1470,7 @@ export default function MobileApiConfigPage() {
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
                       Versi Minimum yang Didukung
-                      <input
+                      <IconInput
                         className={inputClass}
                         value={config.system?.min_app_version || '1.0.0'}
                         onChange={(e) => updateSystem('min_app_version', e.target.value)}
@@ -1478,7 +1479,7 @@ export default function MobileApiConfigPage() {
                     </label>
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
                       Versi Rilis Terbaru (Latest)
-                      <input
+                      <IconInput
                         className={inputClass}
                         value={config.system?.latest_app_version || '1.0.0'}
                         onChange={(e) => updateSystem('latest_app_version', e.target.value)}
@@ -1507,7 +1508,7 @@ export default function MobileApiConfigPage() {
                       <div className="mt-4">
                         <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
                           Tautan Toko Aplikasi / URL Unduh Update
-                          <input
+                          <IconInput
                             className={inputClass}
                             value={config.system?.update_url || ''}
                             onChange={(e) => updateSystem('update_url', e.target.value)}
@@ -1527,7 +1528,7 @@ export default function MobileApiConfigPage() {
             {activeTab === 'onboarding' && (
               <div className="space-y-5">
                 {/* Master Switch & Policy Card */}
-                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-5 shadow-xs dark:border-emerald-800/60 dark:bg-[#13221f]/60">
+                <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-5 shadow-xs dark:border-emerald-700/80 dark:bg-[#13221f]/60">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
                       <span className="grid h-9 w-12 place-items-center rounded-xl bg-white dark:bg-[#1B2433] shadow-sm border border-emerald-200/80 dark:border-emerald-800/60">
@@ -1597,7 +1598,7 @@ export default function MobileApiConfigPage() {
                     return (
                       <div
                         key={slide.id || idx}
-                        className="overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/70"
+                        className="overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-xs dark:border-emerald-700/80 dark:bg-slate-800/70"
                       >
                         {/* Slide Top Banner */}
                         <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/70 px-5 py-3 dark:border-emerald-700/80/60 dark:bg-slate-900/40">
@@ -1677,7 +1678,7 @@ export default function MobileApiConfigPage() {
                             <div className="space-y-4">
                               <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
                                 Judul Fitur (Slide {idx + 1})
-                                <input
+                                <IconInput
                                   className={inputClass}
                                   value={slide.title || ''}
                                   onChange={(e) => updateOnboardingSlide(idx, 'title', e.target.value)}
@@ -1687,7 +1688,7 @@ export default function MobileApiConfigPage() {
 
                               <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
                                 Deskripsi Ringkas Fitur
-                                <textarea
+                                <IconTextarea
                                   rows={3}
                                   className="mt-1.5 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-3 text-xs leading-relaxed text-slate-800 outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
                                   value={slide.description || slide.desc || ''}

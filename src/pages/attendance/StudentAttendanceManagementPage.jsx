@@ -1,4 +1,6 @@
+import AppPagination from '../../components/app/AppPagination'
 import CustomSelect from '../../components/ui/CustomSelect'
+import { HeroUiHeader } from '../../components/ui/HeroUiHeader'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -83,6 +85,9 @@ import {
  DialogTitle,
 } from '@/components/ui/dialog'
 import { Backdrop } from '@/components/ui/dialog'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
+import AppModal from '@/components/app/AppModal'
+import PageContainer from '../../components/app/PageContainer'
 
 
 
@@ -714,59 +719,40 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  }
 
  return (
- <div className="space-y-6">
+ <PageContainer maxW="7xl" className="space-y-6 pb-12">
 
  {/* BREADCRUMB NAV */}
  <AppBreadcrumb items={[{ label: 'Absensi', href: '/absensi/rekap-kehadiran' }, { label: 'Manajemen Kehadiran Siswa' }]} />
 
  {/* MODERN HERO CARD HEADER (Canonical HeroUI Header Standard) */}
- <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-500/30 bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-emerald-600/15 p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:bg-gradient-to-r dark:from-emerald-950/70 dark:via-teal-950/50 dark:to-slate-900">
- <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
- <div className="flex items-center gap-4">
- <div className="flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20">
- <CalendarCheck className="size-6 sm:size-7 text-white" />
- </div>
- <div className="min-w-0">
- <div className="flex items-center gap-2.5 flex-wrap">
- <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-3 py-0.5 text-xs font-black shadow-xs">
- <Sparkles className="size-3 text-amber-300 animate-pulse" />
- Manajemen Presensi Terpadu
- </span>
- <span className="inline-flex items-center rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300/80 px-2.5 py-0.5 text-xs font-bold">
- Rekapitulasi Kehadiran Siswa
- </span>
- </div>
- <h1 className="mt-1 text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
- Rekapitulasi &amp; Manajemen Kehadiran Siswa
- </h1>
- <p className="mt-0.5 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 max-w-3xl">
- Kelola matriks rekapitulasi presensi bulanan, absensi per mata pelajaran &amp; guru, verifikasi surat izin/sakit, koreksi presensi, serta tindak lanjut siswa.
- </p>
- </div>
- </div>
-
- {/* Quick Action Buttons */}
- <div className="flex items-center gap-2.5 shrink-0 self-start sm:self-auto">
- <button
- type="button"
- className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 text-xs font-extrabold shadow-sm transition-all cursor-pointer border border-indigo-500 active:scale-95"
- onClick={() => setPrintOptionModalOpen(true)}
- >
- <Printer className="size-4" />
- <span>Cetak / PDF</span>
- </button>
- <button
- type="button"
- disabled={loading}
- className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-extrabold shadow-sm transition-all cursor-pointer border border-emerald-500 active:scale-95 disabled:opacity-60"
- onClick={loadData}
- >
- <RefreshCcw className={`size-4 ${loading ? 'animate-spin' : ''}`} />
- <span>Segarkan Data</span>
- </button>
- </div>
- </div>
- </div>
+ <HeroUiHeader
+   title="Rekapitulasi & Manajemen Kehadiran Siswa"
+   description="Kelola matriks rekapitulasi presensi bulanan, absensi per mata pelajaran & guru, verifikasi surat izin/sakit, koreksi presensi, serta tindak lanjut siswa."
+   icon={CalendarCheck}
+   roleBadge={{ text: 'Manajemen Presensi Terpadu', icon: Sparkles }}
+   chips={['Rekapitulasi Kehadiran Siswa']}
+   actions={
+     <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+       <button
+         type="button"
+         className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 text-xs font-extrabold shadow-sm transition-all cursor-pointer border border-indigo-500 active:scale-95"
+         onClick={() => setPrintOptionModalOpen(true)}
+       >
+         <Printer className="size-4" />
+         <span>Cetak / PDF</span>
+       </button>
+       <button
+         type="button"
+         disabled={loading}
+         className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-extrabold shadow-sm transition-all cursor-pointer border border-emerald-500 active:scale-95 disabled:opacity-60"
+         onClick={loadData}
+       >
+         <RefreshCcw className={`size-4 ${loading ? 'animate-spin' : ''}`} />
+         <span>Segarkan Data</span>
+       </button>
+     </div>
+   }
+ />
 
  {/* HeroUI Standard KPI Metric Grid */}
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 sm:gap-4">
@@ -826,7 +812,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
  {/* Workspace Navigation Tabs Toolbar Header (HeroUI Segmented Tabs Standard) */}
  <div className="relative z-30 bg-emerald-50/70 dark:bg-emerald-950/30 border-b border-emerald-200/90 dark:border-emerald-800/60 px-4 py-3 sm:px-6">
- <nav role="tablist" className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs max-w-full" aria-label="Modul Presensi Siswa">
+ <nav role="tablist" className="flex w-full items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap p-1.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs" aria-label="Modul Presensi Siswa">
  {[
    { id: 'rekap', label: 'Rekap Matriks', icon: Users, count: metrics.recapTotal },
    { id: 'sesi-pelajaran', label: 'Sesi Pelajaran', icon: BookOpen, count: metrics.sessionTotal },
@@ -842,10 +828,10 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
        role="tab"
        aria-selected={isActive}
        onClick={() => handleTabChange(id)}
-       className={`rounded-lg px-3 py-1.5 text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+       className={`flex-1 min-w-fit rounded-xl px-3.5 py-2 text-xs font-black transition-all flex items-center justify-center text-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
          isActive
-           ? 'bg-emerald-600 text-white shadow-xs active:scale-95'
-           : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
+           ? 'bg-emerald-600 text-white shadow-sm'
+           : 'text-slate-600 hover:text-emerald-800 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
        }`}
      >
        <TabIcon className="size-4 shrink-0" />
@@ -976,7 +962,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
      <label className="text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1 shrink-0">
       <Calendar size={14} className="text-emerald-600" /> Periode:
      </label>
-     <input
+     <IconInput
       type="month"
       value={selectedMonth}
       onChange={(e) => setSelectedMonth(e.target.value)}
@@ -1120,10 +1106,8 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
       setCurrentPage(1)
      }}
      options={[
-      { value: '5', label: '5 baris' },
       { value: '10', label: '10 baris' },
-      { value: '15', label: '15 baris' },
-      { value: '25', label: '25 baris' },
+      { value: '20', label: '20 baris' },
       { value: '50', label: '50 baris' },
       { value: '100', label: '100 baris' },
      ]}
@@ -1579,13 +1563,13 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
 
  {/* Footer Pagination */}
  <div className="w-full border-t border-emerald-200/80 px-4 py-3.5 sm:px-6 md:px-8 dark:border-emerald-800/60">
- <Pagination
- currentPage={currentPage}
- totalPages={totalPages}
- onPageChange={(page) => setCurrentPage(page)}
- sideLayout="full"
- variant="default"
- />
+ <AppPagination
+          currentPage={currentPage}
+          totalItems={filteredList.length}
+          itemsPerPage={perPage}
+          onPageChange={(p) => setCurrentPage(p)}
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 99999 : Number(val) || 10); setCurrentPage(1) }}
+        />
  </div>
   </div>
 
@@ -1593,7 +1577,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
 
  {/* Modal 1: Detail Sesi Absensi Pelajaran */}
  <Backdrop isOpen={sessionDetailModalOpen} onOpenChange={setSessionDetailModalOpen}>
- <Dialog isOpen={sessionDetailModalOpen} onOpenChange={setSessionDetailModalOpen} className="max-w-xl">
+ <AppModal isOpen={sessionDetailModalOpen} onOpenChange={setSessionDetailModalOpen} className="max-w-xl">
  <DialogHeader>
  <DialogTitle className="flex items-center gap-2">
  <BookOpen className="text-emerald-600" size={18} /> Detail Presensi Sesi Pelajaran
@@ -1643,12 +1627,12 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  </div>
  </div>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  </Backdrop>
 
  {/* Modal 2: Verifikasi Izin / Sakit */}
  <Backdrop isOpen={permReviewModalOpen} onOpenChange={setPermReviewModalOpen}>
- <Dialog isOpen={permReviewModalOpen} onOpenChange={setPermReviewModalOpen} className="max-w-md">
+ <AppModal isOpen={permReviewModalOpen} onOpenChange={setPermReviewModalOpen} className="max-w-md">
  <DialogHeader>
  <DialogTitle>
  {reviewAction === 'approved' ? 'Setujui Pengajuan Izin' : 'Tolak Pengajuan Izin'}
@@ -1663,7 +1647,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Catatan Verifikasi (Opsional)
  </label>
- <textarea
+ <IconTextarea
  rows={3}
  placeholder="Tuliskan alasan persetujuan atau penolakan..."
  value={reviewNote}
@@ -1705,12 +1689,12 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  </div>
  </div>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  </Backdrop>
 
  {/* Modal 3: Koreksi Presensi */}
  <Backdrop isOpen={corrReviewModalOpen} onOpenChange={setCorrReviewModalOpen}>
- <Dialog isOpen={corrReviewModalOpen} onOpenChange={setCorrReviewModalOpen} className="max-w-md">
+ <AppModal isOpen={corrReviewModalOpen} onOpenChange={setCorrReviewModalOpen} className="max-w-md">
  <DialogHeader>
  <DialogTitle>
  {reviewAction === 'approved' ? 'Setujui Koreksi Presensi' : 'Tolak Koreksi Presensi'}
@@ -1725,7 +1709,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Catatan Persetujuan / Penolakan
  </label>
- <textarea
+ <IconTextarea
  rows={3}
  placeholder="Tuliskan catatan verifikasi..."
  value={reviewNote}
@@ -1767,12 +1751,12 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  </div>
  </div>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  </Backdrop>
 
  {/* Modal 4: Tambah Catatan Tindak Lanjut Siswa */}
  <Backdrop isOpen={followUpCreateModalOpen} onOpenChange={setFollowUpCreateModalOpen}>
- <Dialog isOpen={followUpCreateModalOpen} onOpenChange={setFollowUpCreateModalOpen} className="max-w-xl">
+ <AppModal isOpen={followUpCreateModalOpen} onOpenChange={setFollowUpCreateModalOpen} className="max-w-xl">
  <form onSubmit={handleCreateFollowUp}>
  <DialogHeader>
  <DialogTitle>Tambah Catatan Tindak Lanjut Siswa</DialogTitle>
@@ -1834,7 +1818,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
  Catatan & Rekomendasi Penanganan
  </label>
- <textarea
+ <IconTextarea
  rows={3}
  placeholder="Detail hasil penanganan atau kesepakatan dengan orang tua..."
  value={followUpForm.notes}
@@ -1868,7 +1852,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  </div>
  </DialogFooter>
  </form>
- </Dialog>
+ </AppModal>
  </Backdrop>
 
  {/* Modal 5: HeroUI Opsi Cetak & Unduh PDF / Clean Print */}
@@ -1880,6 +1864,6 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  title="Data Presensi Siswa"
  />
  <SmartScrollFab targetId="tabel-verifikasi-izin" downTooltip="Langsung ke Tabel Presensi" />
-  </div>
+  </PageContainer>
  )
 }

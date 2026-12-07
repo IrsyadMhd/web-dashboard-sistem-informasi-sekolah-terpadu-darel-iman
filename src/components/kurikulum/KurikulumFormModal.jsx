@@ -6,6 +6,7 @@ import { AppModal, AppInput, AppTextarea, AppDatePicker, AppCheckbox } from '../
 import { Button } from '@/components/ui/button'
 import HeroUiFilterSelect from '../ui/HeroUiFilterSelect'
 import { codeGeneratorService } from '../../services/codeGeneratorService'
+import { IconInput } from '@/components/ui/IconField'
 
 const JENIS_OPTIONS = ['SIT', 'Merdeka', 'Nasional', 'Pesantren', 'Lokal', 'Lainnya']
 const JENJANG_OPTIONS = ['TK', 'PAUD', 'SD', 'MI', 'SMP', 'MTs', 'SMA', 'MA', 'Pesantren']
@@ -703,14 +704,14 @@ export default function KurikulumFormModal({
  </div>
 
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
- <input
+ <IconInput
  type="text"
  value={newSubjectDraft.kode_mapel}
  onChange={(e) => setNewSubjectDraft((p) => ({ ...p, kode_mapel: e.target.value }))}
  placeholder="Kode Mapel (misal: MTK-SD)"
  className="w-full h-10 px-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
  />
- <input
+ <IconInput
  type="text"
  value={newSubjectDraft.nama_mapel}
  onChange={(e) => setNewSubjectDraft((p) => ({ ...p, nama_mapel: e.target.value }))}
@@ -746,7 +747,7 @@ export default function KurikulumFormModal({
  size="md"
  className="w-full"
  />
- <input
+ <IconInput
  type="number"
  min={1}
  max={40}
@@ -755,7 +756,7 @@ export default function KurikulumFormModal({
  placeholder="Jam Pelajaran / Minggu"
  className="w-full h-10 px-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
  />
- <input
+ <IconInput
  type="number"
  min={0}
  max={100}

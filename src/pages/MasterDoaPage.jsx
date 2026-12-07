@@ -591,8 +591,9 @@ export default function MasterDoaPage() {
 
  const perPageOptions = useMemo(() => [
  { value: 10, label: '10 Baris' },
- { value: 25, label: '25 Baris' },
+ { value: 20, label: '20 Baris' },
  { value: 50, label: '50 Baris' },
+ { value: 100, label: '100 Baris' },
  ], [])
 
  // Modal State for Add / Edit
@@ -1096,12 +1097,12 @@ export default function MasterDoaPage() {
  />
  </div>
 
-        {/* ── Master Datatable Panel (AppDataTable) ── */}
+        {/* ── Master Datatable Panel (AppDataTable — Canonical Emerald Standard) ── */}
         <AppDataTable
           id="tabel-koleksi-doa"
+          className="border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-[22px] shadow-sm"
           title="Koleksi Doa & Dzikir Yaumiyah"
           icon={BookOpen}
-          iconClassName="bg-emerald-50 border-2 border-emerald-300 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 shadow-sm"
           countLabel={`${Number(filteredDoas.length).toLocaleString('id-ID')} Doa`}
           description="Katalog doa lengkap dengan transliterasi Latin, arti, dan referensi sanad hadits."
           actions={doaPageActions}
@@ -1176,7 +1177,9 @@ export default function MasterDoaPage() {
           onView={(doa) => handleOpenDetail(doa)}
           onEdit={canManageMaster ? (doa) => handleOpenEdit(doa) : undefined}
           onDelete={canManageMaster ? (doa) => handleDelete(doa) : undefined}
-          actionColumnLabel="AKSI"
+          actionColumnLabel=""
+        
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setCurrentPage(1); }}
         />
 
  {/* MODAL PILIH & IMPOR KATALOG EQURAN.ID (Harmonized Remote Modal - z-[70]) */}
@@ -1194,7 +1197,7 @@ export default function MasterDoaPage() {
             type="button"
             disabled={syncingAll || loadingRemote}
             onClick={handleSyncAllFromCatalog}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white border border-white/30 px-3.5 py-1.5 text-xs font-black backdrop-blur-md disabled:opacity-60 transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 hover:bg-slate-200 hover:bg-slate-300 text-white border border-white/30 px-3.5 py-1.5 text-xs font-black backdrop-blur-md disabled:opacity-60 transition cursor-pointer"
           >
             <RefreshCw className={`size-3.5 ${syncingAll ? 'animate-spin' : ''}`} />
             <span>{syncingAll ? 'Sinkron Seluruh…' : 'Impor Semua Sekaligus'}</span>
@@ -1377,100 +1380,139 @@ export default function MasterDoaPage() {
         }
       >
         <form id="master-doa-form" onSubmit={handleSave} className="space-y-4">
- <div className="grid grid-cols-3 gap-4">
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">ID Doa</label>
- <input
- type="number"
- required
- min="1"
- value={formData.id}
- onChange={(e) => setFormData({ ...formData, id: e.target.value })}
- className="w-full px-3 py-2 border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-900 rounded-xl text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none"
- />
- </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="space-y-1.5">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+                ID Doa <span className="text-rose-500">*</span>
+              </label>
+              <div className="relative flex items-center">
+                <Hash className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
+                <input
+                  type="number"
+                  required
+                  min="1"
+                  value={formData.id}
+                  onChange={(e) => setFormData({ ...formData, id: e.target.value })}
+                  className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+                />
+              </div>
+            </div>
 
- <div className="col-span-2">
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Kategori / Grup Doa</label>
- <input
- type="text"
- required
- value={formData.grup}
- onChange={(e) => setFormData({ ...formData, grup: e.target.value })}
- placeholder="Contoh: Doa Sebelum dan Sesudah Tidur"
- className="w-full px-3 py-2 border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-900 rounded-xl text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none"
- />
- </div>
- </div>
+            <div className="sm:col-span-2 space-y-1.5">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+                Kategori / Grup Doa <span className="text-rose-500">*</span>
+              </label>
+              <div className="relative flex items-center">
+                <Layers className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
+                <input
+                  type="text"
+                  required
+                  value={formData.grup}
+                  onChange={(e) => setFormData({ ...formData, grup: e.target.value })}
+                  placeholder="Contoh: Doa Sebelum dan Sesudah Tidur"
+                  className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+                />
+              </div>
+            </div>
+          </div>
 
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Judul Doa</label>
- <input
- type="text"
- required
- value={formData.nama}
- onChange={(e) => setFormData({ ...formData, nama: e.target.value })}
- placeholder="Contoh: Doa Sebelum Tidur"
- className="w-full px-3 py-2 border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-900 rounded-xl text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none"
- />
- </div>
+          <div className="space-y-1.5">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+              Nama Judul Doa <span className="text-rose-500">*</span>
+            </label>
+            <div className="relative flex items-center">
+              <BookOpen className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
+              <input
+                type="text"
+                required
+                value={formData.nama}
+                onChange={(e) => setFormData({ ...formData, nama: e.target.value })}
+                placeholder="Contoh: Doa Sebelum Tidur"
+                className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+              />
+            </div>
+          </div>
 
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Teks Arab (dengan Harakat)</label>
- <textarea
- rows="2"
- dir="rtl"
- value={formData.ar}
- onChange={(e) => setFormData({ ...formData, ar: e.target.value })}
- placeholder="بِسْمِكَ اللَّهُمَّ..."
- className="w-full px-3 py-2 border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-900 rounded-xl text-xs font-serif font-bold text-right text-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none"
- />
- </div>
+          <div className="space-y-1.5">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+              Teks Arab (dengan Harakat)
+            </label>
+            <div className="relative flex items-start">
+              <Sparkles className="pointer-events-none absolute left-3.5 top-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
+              <textarea
+                rows="2"
+                dir="rtl"
+                value={formData.ar}
+                onChange={(e) => setFormData({ ...formData, ar: e.target.value })}
+                placeholder="بِسْمِكَ اللَّهُمَّ..."
+                className="w-full pl-10 pr-3.5 py-2.5 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl font-serif font-bold text-right text-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 leading-relaxed focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+              />
+            </div>
+          </div>
 
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Transliterasi Latin</label>
- <input
- type="text"
- value={formData.tr}
- onChange={(e) => setFormData({ ...formData, tr: e.target.value })}
- placeholder="Bismikallāhumma aḥyā..."
- className="w-full px-3 py-2 border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-900 rounded-xl text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none"
- />
- </div>
+          <div className="space-y-1.5">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+              Transliterasi Latin
+            </label>
+            <div className="relative flex items-center">
+              <Bookmark className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
+              <input
+                type="text"
+                value={formData.tr}
+                onChange={(e) => setFormData({ ...formData, tr: e.target.value })}
+                placeholder="Bismikallāhumma aḥyā..."
+                className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+              />
+            </div>
+          </div>
 
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Terjemahan Bahasa Indonesia</label>
- <textarea
- rows="2"
- value={formData.idn}
- onChange={(e) => setFormData({ ...formData, idn: e.target.value })}
- placeholder="Dengan nama-Mu ya Allah..."
- className="w-full px-3 py-2 border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-900 rounded-xl text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none"
- />
- </div>
+          <div className="space-y-1.5">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+              Terjemahan Bahasa Indonesia
+            </label>
+            <div className="relative flex items-start">
+              <Edit2 className="pointer-events-none absolute left-3.5 top-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
+              <textarea
+                rows="2"
+                value={formData.idn}
+                onChange={(e) => setFormData({ ...formData, idn: e.target.value })}
+                placeholder="Dengan nama-Mu ya Allah..."
+                className="w-full pl-10 pr-3.5 py-2.5 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 leading-relaxed focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+              />
+            </div>
+          </div>
 
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Referensi Sumber Hadits (Opsional)</label>
- <input
- type="text"
- value={formData.tentang}
- onChange={(e) => setFormData({ ...formData, tentang: e.target.value })}
- placeholder="Contoh: HR. Bukhari no. 6312"
- className="w-full px-3 py-2 border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-900 rounded-xl text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none"
- />
- </div>
+          <div className="space-y-1.5">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+              Referensi Sumber Hadits (Opsional)
+            </label>
+            <div className="relative flex items-center">
+              <ShieldCheck className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
+              <input
+                type="text"
+                value={formData.tentang}
+                onChange={(e) => setFormData({ ...formData, tentang: e.target.value })}
+                placeholder="Contoh: HR. Bukhari no. 6312"
+                className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+              />
+            </div>
+          </div>
 
- <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tag Keywords (pisahkan dengan koma)</label>
- <input
- type="text"
- value={formData.tagInput}
- onChange={(e) => setFormData({ ...formData, tagInput: e.target.value })}
- placeholder="Contoh: tidur, malam, sebelum tidur"
- className="w-full px-3 py-2 border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-900 rounded-xl text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none"
- />
- </div>
-
+          <div className="space-y-1.5">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+              Tag Keywords (pisahkan dengan koma)
+            </label>
+            <div className="relative flex items-center">
+              <Tag className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
+              <input
+                type="text"
+                value={formData.tagInput}
+                onChange={(e) => setFormData({ ...formData, tagInput: e.target.value })}
+                placeholder="Contoh: tidur, malam, sebelum tidur"
+                className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+              />
+            </div>
+          </div>
         </form>
       </AppModal>
 

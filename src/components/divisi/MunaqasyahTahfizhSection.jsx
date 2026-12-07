@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react'
+import { KpiStatCard, AppPagination } from '../app'
 import PropTypes from 'prop-types'
 import {
  Award,
@@ -29,7 +30,7 @@ import { Table, TableHeader, TableBody, TableRow, TableCell } from '../ui/table'
 import { QRCodeSVG } from 'qrcode.react'
 import HeroUiFilterSelect from '../ui/HeroUiFilterSelect'
 import { divisiPendidikanWorkspaceService } from '../../services/divisiPendidikanWorkspaceService'
-import Swal from 'sweetalert2'
+import Swal from '@/components/ui/compat/swal-heroui'
 
 export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  const [items, setItems] = useState([])
@@ -122,6 +123,16 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  return true
  })
  }, [items, filterUnit, filterJuz, filterStatus, search])
+
+ const [page, setPage] = useState(1)
+ const [perPage, setPerPage] = useState(10)
+ useEffect(() => { setPage(1) }, [filterUnit, filterJuz, filterStatus, search, perPage])
+ const paginatedItems = useMemo(() => {
+   if (String(perPage) === 'all') return filteredItems
+   const size = Number(perPage) || 10
+   const start = (page - 1) * size
+   return filteredItems.slice(start, start + size)
+ }, [filteredItems, page, perPage])
 
  // Statistics KPI
  const stats = useMemo(() => {
@@ -225,7 +236,7 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  const handleDelete = async (id) => {
  const res = await Swal.fire({
  title: 'Hapus Arsip Munaqasyah?',
- text: 'Hapus arsip munaqasyah ini secara permanen dari database?',
+ text: 'Hapus arsip munaqasyah ini secara permanen?',
  icon: 'warning',
  showCancelButton: true,
  confirmButtonText: 'Ya, Hapus',
@@ -261,73 +272,44 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
 
  return (
  <div className="space-y-6">
- {/* KPI Cards Row */}
- <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
- <Card className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:from-amber-950/40 dark:via-slate-900 dark:to-amber-950/20 shadow-xs">
- <CardContent className="p-4 flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
- Total Santri Diuji
- </p>
- <h4 className="text-2xl font-black text-slate-900 dark:text-white mt-1">{stats.total}</h4>
- <p className="text-[10px] text-slate-500 mt-0.5">Arsip seluruh unit</p>
- </div>
- <div className="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center shadow-sm">
- <Award className="w-5 h-5" />
- </div>
- </CardContent>
- </Card>
-
- <Card className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-white dark:bg-[#1B2433] dark:from-emerald-950/40 dark:via-slate-900 dark:to-emerald-950/20 shadow-xs">
- <CardContent className="p-4 flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
- Lulus Syahadah
- </p>
- <h4 className="text-2xl font-black text-emerald-700 dark:text-emerald-400 mt-1">{stats.lulus}</h4>
- <p className="text-[10px] text-slate-500 mt-0.5">Tervalidasi Sekali Duduk</p>
- </div>
- <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
- <ShieldCheck className="w-5 h-5" />
- </div>
- </CardContent>
- </Card>
-
- <Card className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:from-teal-950/40 dark:via-slate-900 dark:to-teal-950/20 shadow-xs">
- <CardContent className="p-4 flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">
- Predikat Mumtaz
- </p>
- <h4 className="text-2xl font-black text-teal-700 dark:text-teal-400 mt-1">{stats.mumtaz}</h4>
- <p className="text-[10px] text-slate-500 mt-0.5">Skor rata-rata &ge; 92</p>
- </div>
- <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow-sm shadow-emerald-500/20">
- <Sparkles className="w-5 h-5" />
- </div>
- </CardContent>
- </Card>
-
- <Card className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:from-sky-950/40 dark:via-slate-900 dark:to-sky-950/20 shadow-xs">
- <CardContent className="p-4 flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">
- Terjadwal & Ulang
- </p>
- <h4 className="text-2xl font-black text-sky-700 dark:text-sky-400 mt-1">
- {stats.terjadwal} <span className="text-xs font-semibold text-slate-500">/ {stats.mengulang}</span>
- </h4>
- <p className="text-[10px] text-slate-500 mt-0.5">Antrean munaqasyah</p>
- </div>
- <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow-md shadow-sky-600/30">
- <Clock className="w-5 h-5" />
- </div>
- </CardContent>
- </Card>
+ {/* KPI Cards Row (HeroUI Standard KpiStatCard) */}
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+ <KpiStatCard
+ icon={Award}
+ title="Total Santri Diuji"
+ value={stats.total}
+ description="Arsip seluruh unit"
+ badge="MUNAQASYAH"
+ tone="amber"
+ />
+ <KpiStatCard
+ icon={ShieldCheck}
+ title="Lulus Syahadah"
+ value={stats.lulus}
+ description="Tervalidasi Sekali Duduk"
+ badge="LULUS"
+ tone="emerald"
+ />
+ <KpiStatCard
+ icon={Sparkles}
+ title="Predikat Mumtaz"
+ value={stats.mumtaz}
+ description="Skor rata-rata ≥ 92"
+ badge="MUMTAZ"
+ tone="teal"
+ />
+ <KpiStatCard
+ icon={Clock}
+ title="Terjadwal & Ulang"
+ value={`${stats.terjadwal} / ${stats.mengulang}`}
+ description="Antrean munaqasyah"
+ badge="ANTREAN"
+ tone="sky"
+ />
  </div>
 
  {/* Header Toolbar Card */}
- <Card className="border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm bg-white dark:bg-[#1B2433] dark:bg-slate-900">
+ <Card className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-sm bg-white dark:bg-[#1B2433] dark:bg-slate-900">
  <CardContent className="p-4 sm:p-5">
  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
  <div>
@@ -423,7 +405,7 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  </Card>
 
  {/* Datatable Outer Container */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:bg-[#1B2433]">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
  <div className="bg-white dark:bg-[#1B2433] px-5 py-3.5 border-b border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60 flex items-center justify-between">
  <div className="flex items-center gap-2">
  <Award className="w-4 h-4 text-amber-600" />
@@ -439,7 +421,7 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  {loading ? (
  <div className="py-16 text-center text-slate-500">
  <RefreshCw className="w-6 h-6 animate-spin mx-auto text-amber-600 mb-2" />
- <p className="text-xs font-bold">Memuat data munaqasyah dari PostgreSQL database...</p>
+ <p className="text-xs font-bold">Memuat data munaqasyah tahfizh...</p>
  </div>
  ) : filteredItems.length === 0 ? (
  <div className="py-16 text-center text-slate-400">
@@ -488,8 +470,8 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  <TableCell className="font-extrabold text-xs text-right text-amber-950 dark:text-amber-200">AKSI DIVISI</TableCell>
  </TableRow>
  </TableHeader>
- <TableBody className="divide-y divide-amber-100/70 dark:divide-amber-900/40">
- {filteredItems.map((item) => (
+ <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
+ {paginatedItems.map((item) => (
  <TableRow key={item.id} className="hover:bg-amber-50/40 dark:hover:bg-amber-950/20 transition-colors">
  <TableCell>
  <div className="flex items-center gap-2.5 py-1">
@@ -585,6 +567,17 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  ))}
  </TableBody>
  </Table>
+ )}
+ {!loading && filteredItems.length > 0 && (
+ <div className="border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3">
+ <AppPagination
+ currentPage={page}
+ totalItems={filteredItems.length}
+ itemsPerPage={perPage}
+ onPageChange={setPage}
+ onItemsPerPageChange={(val) => { setPerPage(val); setPage(1) }}
+ />
+ </div>
  )}
  </div>
 

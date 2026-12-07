@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
+import { AppPagination } from '../app'
 import {
  Languages,
  Plus,
@@ -24,7 +25,7 @@ import { Badge } from '../ui/badge'
 import { Modal } from '../ui/modal'
 import HeroUiFilterSelect from '../ui/HeroUiFilterSelect'
 import { divisiPendidikanWorkspaceService } from '../../services/divisiPendidikanWorkspaceService'
-import Swal from 'sweetalert2'
+import Swal from '@/components/ui/compat/swal-heroui'
 
 export default function PembiasaanBahasaSection({ onDataMutate }) {
  const [items, setItems] = useState([])
@@ -33,6 +34,14 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  const [selectedUnit, setSelectedUnit] = useState('all')
  const [loading, setLoading] = useState(true)
  const [activeTab, setActiveTab] = useState('mufradat')
+ const [subPage, setSubPage] = useState(1)
+ const [subPerPage, setSubPerPage] = useState(10)
+ const paginatedSubmissions = useMemo(() => {
+   if (String(subPerPage) === 'all') return submissions
+   const size = Number(subPerPage) || 10
+   const start = (subPage - 1) * size
+   return submissions.slice(start, start + size)
+ }, [submissions, subPage, subPerPage])
 
  const [isModalOpen, setIsModalOpen] = useState(false)
  const [formData, setFormData] = useState({
@@ -123,7 +132,7 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  const handleDelete = async (id) => {
  const res = await Swal.fire({
  title: 'Hapus Mufradat Pekanan?',
- text: 'Hapus mufradat pekanan ini secara permanen dari database?',
+ text: 'Hapus mufradat pekanan ini secara permanen?',
  icon: 'warning',
  showCancelButton: true,
  confirmButtonText: 'Ya, Hapus',
@@ -145,12 +154,12 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  return (
  <div className="space-y-6">
  {/* Header Toolbar */}
- <Card className="border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm bg-white dark:bg-[#1B2433] dark:bg-slate-900">
+ <Card className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10 bg-white dark:bg-[#1B2433]">
  <CardContent className="p-4 sm:p-5">
  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
  <div>
  <h3 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
- <Languages className="w-5 h-5 text-sky-600" />
+ <Languages className="w-5 h-5 text-emerald-600" />
  Standarisasi Kosakata & Setoran Bahasa Santri
  </h3>
  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -179,7 +188,7 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  <Button
  variant="primary"
  size="sm"
- className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-sky-600/30 rounded-xl"
+ className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-600/20 rounded-xl"
  onClick={handleOpenAdd}
  >
  <Plus className="w-4 h-4 mr-1.5" />
@@ -190,40 +199,50 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  </CardContent>
  </Card>
 
- {/* Tabs */}
- <div className="flex gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-2">
+ {/* Tabs (HeroUI Segmented Button Style — Kompak, Solid Squircle, Rata Tengah) */}
+ <div className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar max-w-full whitespace-nowrap">
  <button
  type="button"
  onClick={() => setActiveTab('mufradat')}
- className={`pb-2 px-1 text-xs font-bold transition-all border-b-2 ${
+ className={`rounded-xl px-3.5 py-2 text-xs font-black transition-all flex items-center justify-center text-center gap-1.5 cursor-pointer active:scale-95 border ${
  activeTab === 'mufradat'
- ? 'border-sky-600 text-sky-600 dark:text-sky-400'
- : 'border-transparent text-slate-500 hover:text-slate-700'
+ ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+ : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
  }`}
  >
- Bank Kosakata & Verifikasi Bertingkat ({items.length})
+ <span>Bank Kosakata & Verifikasi Bertingkat</span>
+ <span className={`px-1.5 py-0.5 rounded-md text-[10px] font-black ${
+ activeTab === 'mufradat'
+ ? 'bg-white text-emerald-800'
+ : 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
+ }`}>{items.length}</span>
  </button>
  <button
  type="button"
  onClick={() => setActiveTab('setoran')}
- className={`pb-2 px-1 text-xs font-bold transition-all border-b-2 ${
+ className={`rounded-xl px-3.5 py-2 text-xs font-black transition-all flex items-center justify-center text-center gap-1.5 cursor-pointer active:scale-95 border ${
  activeTab === 'setoran'
- ? 'border-sky-600 text-sky-600 dark:text-sky-400'
- : 'border-transparent text-slate-500 hover:text-slate-700'
+ ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+ : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
  }`}
  >
- Log Setoran Santri ({submissions.length})
+ <span>Log Setoran Santri</span>
+ <span className={`px-1.5 py-0.5 rounded-md text-[10px] font-black ${
+ activeTab === 'setoran'
+ ? 'bg-white text-emerald-800'
+ : 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
+ }`}>{submissions.length}</span>
  </button>
  <button
  type="button"
  onClick={() => setActiveTab('yaumul_lughah')}
- className={`pb-2 px-1 text-xs font-bold transition-all border-b-2 ${
+ className={`rounded-xl px-3.5 py-2 text-xs font-black transition-all flex items-center justify-center text-center gap-1.5 cursor-pointer active:scale-95 border ${
  activeTab === 'yaumul_lughah'
- ? 'border-sky-600 text-sky-600 dark:text-sky-400'
- : 'border-transparent text-slate-500 hover:text-slate-700'
+ ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+ : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
  }`}
  >
- Radar Kepatuhan Yaumul Lughah
+ <span>Radar Kepatuhan Yaumul Lughah</span>
  </button>
  </div>
 
@@ -233,12 +252,12 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  {items.map((item) => (
  <div
  key={item.id}
- className={`group relative overflow-hidden rounded-xl border-2 p-5 shadow-xs transition-all duration-300 hover:shadow-xl ${
+ className={`group relative overflow-hidden rounded-[22px] border-2 p-5 shadow-md shadow-emerald-500/10 transition-all duration-300 hover:shadow-lg ${
  item.status === 'approved'
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-800/60 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-[#1B2433]'
+ ? 'border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433]'
  : item.status === 'pending_divisi'
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-800/60 dark:from-sky-950/40 dark:via-blue-950/20 dark:to-[#1B2433]'
- : 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#16202c]'
+ ? 'border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433]'
+ : 'border-emerald-300/80 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433]'
  }`}
  >
  {/* Top Meta Header */}
@@ -299,7 +318,7 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  <Button
  variant="primary"
  size="xs"
- className="w-full bg-emerald-600 hover:bg-emerald-700 text-slate-600 font-black text-xs py-1.5 rounded-xl shadow-xs"
+ className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-1.5 rounded-xl shadow-xs"
  onClick={() => {
  setApprovalModal({
  isOpen: true,
@@ -350,7 +369,7 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  <div className="overflow-x-auto">
  <table className="w-full text-left border-collapse text-xs">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
- <tr className="bg-slate-100/80 dark:bg-slate-800/60 border-b border-emerald-200/80 dark:border-emerald-700/80 text-slate-600 dark:text-slate-300 font-extrabold">
+ <tr className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 border-b border-emerald-200/80 dark:border-emerald-700/80 text-slate-600 dark:text-slate-300 font-extrabold">
  <th className="p-3">Nama Santri</th>
  <th className="p-3">Unit / Kelas</th>
  <th className="p-3">Kosakata Disetor</th>
@@ -368,7 +387,7 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  </td>
  </tr>
  ) : (
- submissions.map((sub, idx) => (
+ paginatedSubmissions.map((sub, idx) => (
  <tr key={idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
  <td className="p-3 font-bold text-slate-900 dark:text-white">
  {sub.student?.name || 'Santri'}
@@ -415,12 +434,23 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  </tbody>
  </table>
  </div>
+ {submissions.length > 0 && (
+ <div className="border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3">
+ <AppPagination
+ currentPage={subPage}
+ totalItems={submissions.length}
+ itemsPerPage={subPerPage}
+ onPageChange={setSubPage}
+ onItemsPerPageChange={(val) => { setSubPerPage(val); setSubPage(1) }}
+ />
+ </div>
+ )}
  </Card>
  )}
 
  {/* ── SUB-TAB 3: RADAR KEPATUHAN YAUMUL LUGHAH ── */}
  {activeTab === 'yaumul_lughah' && (
- <Card className="border border-emerald-200/80 dark:border-emerald-800/60">
+ <Card className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <CardContent className="p-6">
  <h4 className="text-sm font-extrabold text-slate-900 dark:text-white mb-2">
  Jadwal Wajib Bahasa & Radar Kepatuhan

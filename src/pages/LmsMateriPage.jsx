@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import {
   useToast
@@ -277,6 +278,8 @@ import {
   KpiStatCard,
   PageToolbarActions
 } from '../components/app'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 function ModernKpiCard({
   icon: Icon,
@@ -402,9 +405,7 @@ function HeroUiModalSelect({
           }`}
       >
         <div className="flex items-center gap-2 truncate">
-          {IconComponent && (
-            <IconComponent className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-          )}
+          {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
           {selectedOption ? (
             <span className="truncate">{selectedOption.label}</span>
           ) : (
@@ -663,7 +664,7 @@ function HarmonizedBatchExportModal({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/80 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-600 dark:text-slate-200 transition cursor-pointer text-sm font-medium"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-200 hover:bg-slate-300 px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs dark:border-slate-700 dark:bg-emerald-600 dark:text-slate-200 transition cursor-pointer text-sm font-medium"
           >
             Batal
           </button>
@@ -785,7 +786,7 @@ function HarmonizedSupervisiModal({
             type="button"
             disabled={isPending}
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/80 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-600 dark:text-slate-200 transition cursor-pointer disabled:opacity-50 text-sm font-medium"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-200 hover:bg-slate-300 px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs dark:border-slate-700 dark:bg-emerald-600 dark:text-slate-200 transition cursor-pointer disabled:opacity-50 text-sm font-medium"
           >
             Batal
           </button>
@@ -901,7 +902,7 @@ function HarmonizedSupervisiModal({
                 {statusSupervisi === 'perlu_revisi' ? 'Wajib diisi' : 'Opsional'}
               </span>
             </label>
-            <textarea
+            <IconTextarea
               rows={4}
               value={catatanKoreksi}
               onChange={(e) => {
@@ -1015,7 +1016,7 @@ function HarmonizedAjukanTelaahModal({
             type="button"
             disabled={isPending}
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/80 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-600 dark:text-slate-200 transition cursor-pointer disabled:opacity-50 text-sm font-medium"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-200 hover:bg-slate-300 px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs dark:border-slate-700 dark:bg-emerald-600 dark:text-slate-200 transition cursor-pointer disabled:opacity-50 text-sm font-medium"
           >
             Batal
           </button>
@@ -1049,7 +1050,7 @@ function HarmonizedAjukanTelaahModal({
             <label className="block text-xs font-bold text-slate-800 dark:text-slate-200">
               Pesan / Catatan Tambahan Guru (Opsional)
             </label>
-            <textarea
+            <IconTextarea
               rows={3}
               value={catatan}
               onChange={(e) => setCatatan(e.target.value)}
@@ -2134,7 +2135,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 h-9 w-full sm:w-auto sm:ml-auto justify-center rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] text-emerald-700 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 h-9 w-full sm:w-auto sm:ml-auto justify-center rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-slate-200 hover:bg-slate-300 dark:bg-[#1B2433] text-emerald-700 dark:text-emerald-300 text-xs font-bold dark:hover:bg-emerald-950/40 transition cursor-pointer"
                   title="Reset Filter"
                 >
                   <RotateCcw className="size-3.5" />
@@ -2320,83 +2321,22 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
               </TableRoot>
             </div>
 
-            {/* ── PAGINATION BAR EMERALD SQUIRCLE ── */}
-            <div className="px-5 py-4 sm:px-6 md:px-8 border-t border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-slate-600 dark:text-slate-300">
-              <div className="flex items-center gap-2">
-                <span>
-                  Menampilkan <strong className="text-slate-900 dark:text-white">{(pagination.current_page - 1) * pagination.per_page + 1}</strong> -{' '}
-                  <strong className="text-slate-900 dark:text-white">{Math.min(pagination.current_page * pagination.per_page, totalItems)}</strong> dari{' '}
-                  <strong className="text-slate-900 dark:text-white">{totalItems}</strong> materi
-                </span>
-                <span className="text-slate-300 dark:text-slate-600">•</span>
-                <HeroUiFilterSelect
-                  value={perPage}
-                  onChange={(val) => {
-                    setPerPage(Number(val))
+            {/* ── PAGINATION BAR EMERALD SQUIRCLE (Canonical AppPagination) ── */}
+            {totalItems > 0 && (
+              <div className="px-5 py-4 sm:px-6 md:px-8 border-t border-emerald-200/80 dark:border-emerald-800/60">
+                <AppPagination
+                  currentPage={page}
+                  totalPages={totalPages}
+                  totalItems={totalItems}
+                  itemsPerPage={perPage}
+                  onPageChange={(p) => setPage(p)}
+                  onItemsPerPageChange={(val) => {
+                    setPerPage(val === 'all' ? 9999 : Number(val) || 10)
                     setPage(1)
                   }}
-                  options={[
-                    { value: 5, label: '5 baris' },
-                    { value: 10, label: '10 baris' },
-                    { value: 15, label: '15 baris' },
-                    { value: 25, label: '25 baris' },
-                    { value: 50, label: '50 baris' },
-                  ]}
-                  placeholder={`${perPage} baris`}
-                  className="w-auto"
-                  popoverWidth="min-w-[110px]"
                 />
               </div>
-
-              {/* Previous & Next Icon-Only Squircle Buttons */}
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  disabled={page <= 1}
-                  onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  title="Halaman Sebelumnya"
-                  aria-label="Halaman Sebelumnya"
-                  className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 shadow-xs transition-all duration-150 active:scale-95 disabled:bg-emerald-600/30 disabled:text-white/40 disabled:pointer-events-none cursor-pointer"
-                >
-                  <ChevronLeft className="size-5 text-emerald-600" />
-                </button>
-
-                <div className="flex items-center gap-1">
-                  {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                    let pageNum = i + 1
-                    if (totalPages > 5) {
-                      const start = Math.max(1, Math.min(page - 2, totalPages - 4))
-                      pageNum = start + i
-                    }
-                    const isActive = page === pageNum
-                    return (
-                      <button
-                        key={pageNum}
-                        type="button"
-                        onClick={() => setPage(pageNum)}
-                        className={`size-9 rounded-xl text-xs font-bold transition-all cursor-pointer ${isActive
-                          ? 'bg-emerald-600 text-white shadow-xs'
-                          : 'border border-emerald-200/80 dark:border-emerald-800/60 bg-white text-slate-700 hover:bg-emerald-50/40 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-300'
-                          }`}
-                      >
-                        {pageNum}
-                      </button>
-                    )
-                  })}
-                </div>
-
-                <button
-                  type="button"
-                  disabled={page >= totalPages}
-                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  title="Halaman Selanjutnya"
-                  aria-label="Halaman Selanjutnya"
-                  className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 shadow-xs transition-all duration-150 active:scale-95 disabled:bg-emerald-600/30 disabled:text-white/40 disabled:pointer-events-none cursor-pointer"
-                >
-                  <ChevronRight className="size-5 text-emerald-600" />
-                </button>
-              </div>
-            </div>
+            )}
           </div>
         </motion.div>
 
@@ -2456,7 +2396,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                   Judul Materi Pembelajaran <span className="text-rose-500">*</span>
                 </label>
-                <input
+                <IconInput
                   type="text"
                   required
                   placeholder="Contoh: Pengenalan Al-Qur'an dan Hukum Tajwid"
@@ -2470,7 +2410,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                   Urutan Materi
                 </label>
-                <input
+                <IconInput
                   type="number"
                   min="1"
                   value={formData.urutan}
@@ -2516,7 +2456,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                   Ringkasan Singkat
                 </label>
-                <input
+                <IconInput
                   type="text"
                   placeholder="Ringkasan poin-poin materi..."
                   value={formData.ringkasan}
@@ -2529,7 +2469,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                   Estimasi Belajar (Menit)
                 </label>
-                <input
+                <IconInput
                   type="number"
                   min="0"
                   step="5"
@@ -2545,7 +2485,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 Isi &amp; Uraian Materi Lengkap
               </label>
-              <textarea
+              <IconTextarea
                 rows={4}
                 placeholder="Tulis pembahasan materi lengkap atau petunjuk pengerjaan..."
                 value={formData.isi}
@@ -2559,7 +2499,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 Catatan Guru &amp; Instruksi Khusus
               </label>
-              <textarea
+              <IconTextarea
                 rows={2}
                 placeholder="Pesan khusus untuk peserta didik..."
                 value={formData.catatan}
@@ -2594,7 +2534,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                   <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                     Pilihan 2: Tautan PDF Online
                   </label>
-                  <input
+                  <IconInput
                     type="url"
                     placeholder="https://.../dokumen.pdf"
                     value={formData.file_url}
@@ -2624,7 +2564,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                 <Video className="size-4 text-rose-600" />
                 Tautan Video Pembelajaran (YouTube / Vimeo Embed)
               </label>
-              <input
+              <IconInput
                 type="url"
                 placeholder="Contoh: https://www.youtube.com/watch?v=... atau https://youtu.be/..."
                 value={formData.video}
@@ -2638,7 +2578,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 Link Referensi Tambahan (Opsional)
               </label>
-              <input
+              <IconInput
                 type="url"
                 placeholder="https://pustaka.kemdikbud.go.id/..."
                 value={formData.link}
@@ -2698,7 +2638,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
           isOpen={Boolean(deleteTarget)}
           onClose={() => setDeleteTarget(null)}
           title="Hapus Materi Pembelajaran?"
-          description="Data akan dipindahkan ke tempat sampah (soft delete)"
+          description="Data akan dipindahkan ke arsip tempat sampah"
           icon={Trash2}
           variant="danger"
           maxWidth="max-w-md"
@@ -3100,7 +3040,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
             {importPreviewData.length > 0 && (
               <div className="space-y-2">
                 <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Pratinjau Data Impor (5 baris pertama):</p>
-                <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+                <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
                   <TableRoot className="w-full text-left text-xs">
                     <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
                       <TableRow>
@@ -3109,7 +3049,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                         <TableHead className="p-2">Ringkasan</TableHead>
                       </TableRow>
                     </TableHeader>
-                    <TableBody className="divide-y divide-emerald-100/80 dark:divide-slate-800">
+                    <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
                       {importPreviewData.map((row, i) => (
                         <TableRow key={i}>
                           <TableCell className="p-2 font-semibold">{row.judul}</TableCell>

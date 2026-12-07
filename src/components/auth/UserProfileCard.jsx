@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Alert, AlertContent, AlertDescription, AlertIndicator } from '@/components/ui/alert'
 import { Card, CardContent } from '@/components/ui/card'
+import { IconInput } from '@/components/ui/IconField'
 
 export default function UserProfileCard() {
  const { user, setSession, token, loginTime } = useAuthStore()
@@ -136,7 +137,7 @@ export default function UserProfileCard() {
  }
  setAlertState({
  status: 'success',
- message: 'Foto profil Anda telah disimpan ke server database.',
+ message: 'Foto profil Anda telah berhasil disimpan.',
  })
  setTimeout(() => setAlertState(null), 4000)
  } catch (error) {
@@ -211,7 +212,7 @@ export default function UserProfileCard() {
  setSaved(true)
  setAlertState({
  status: 'success',
- message: 'Data profil dan informasi akun Anda telah disimpan permanen di database.',
+ message: 'Data profil dan informasi akun Anda telah berhasil disimpan.',
  })
  setTimeout(() => {
  setSaved(false)
@@ -316,7 +317,7 @@ export default function UserProfileCard() {
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Nama Lengkap
  </label>
- <input
+ <IconInput
  type="text"
  value={profile.fullName}
  onChange={(e) => setProfile({ ...profile, fullName: e.target.value })}
@@ -330,7 +331,7 @@ export default function UserProfileCard() {
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  NIP / ID User
  </label>
- <input
+ <IconInput
  type="text"
  value={profile.nip}
  onChange={(e) => setProfile({ ...profile, nip: e.target.value })}
@@ -344,7 +345,7 @@ export default function UserProfileCard() {
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Email
  </label>
- <input
+ <IconInput
  type="email"
  value={profile.email}
  onChange={(e) => setProfile({ ...profile, email: e.target.value })}
@@ -358,7 +359,7 @@ export default function UserProfileCard() {
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  No. Handphone
  </label>
- <input
+ <IconInput
  type="text"
  value={profile.phone}
  onChange={(e) => setProfile({ ...profile, phone: e.target.value })}

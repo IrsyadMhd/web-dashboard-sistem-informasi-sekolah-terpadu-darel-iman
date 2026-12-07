@@ -230,32 +230,12 @@ import {
   HoverCardContent,
   HoverCardTrigger
 } from '@/components/ui/hover-card'
+import { getEducationUnitCategoryStyle } from '../components/app/EducationUnitBadge'
+import { IconInput } from '@/components/ui/IconField'
 
-// ── Color Map per Unit Type ──────────────────────────────────────────────────
-const UNIT_COLORS = {
-  TKIT: { bg: 'bg-emerald-800', text: 'text-white', border: 'border-emerald-700' },
-  TAUD: { bg: 'bg-emerald-700', text: 'text-white', border: 'border-emerald-600' },
-  SDIT: { bg: 'bg-blue-600', text: 'text-white', border: 'border-blue-500' },
-  MIT: { bg: 'bg-amber-500', text: 'text-white', border: 'border-amber-400' },
-  SMPIT: { bg: 'bg-cyan-600', text: 'text-white', border: 'border-cyan-500' },
-  SMAIT: { bg: 'bg-purple-600', text: 'text-white', border: 'border-purple-500' },
-  PONPES: { bg: 'bg-emerald-950', text: 'text-white', border: 'border-emerald-900' },
-  MAHAD: { bg: 'bg-teal-800', text: 'text-white', border: 'border-teal-700' },
-  Mahad: { bg: 'bg-teal-800', text: 'text-white', border: 'border-teal-700' },
-}
-
+// ── Color Map per Unit Type (Centralized via EducationUnitBadge.jsx) ─────────
 function getUnitStyle(type) {
-  if (!type) return { bg: 'bg-emerald-700', text: 'text-white', border: 'border-emerald-600' }
-  const upper = String(type).toUpperCase().trim()
-  if (upper.includes('TK')) return UNIT_COLORS.TKIT
-  if (upper.includes('TAUD')) return UNIT_COLORS.TAUD
-  if (upper.includes('SD')) return UNIT_COLORS.SDIT
-  if (upper.includes('MIT') || upper.includes('MI')) return UNIT_COLORS.MIT
-  if (upper.includes('SMP')) return UNIT_COLORS.SMPIT
-  if (upper.includes('SMA')) return UNIT_COLORS.SMAIT
-  if (upper.includes('PONPES') || upper.includes('PESANTREN')) return UNIT_COLORS.PONPES
-  if (upper.includes('MAHAD')) return UNIT_COLORS.MAHAD
-  return UNIT_COLORS[type] || { bg: 'bg-emerald-800', text: 'text-white', border: 'border-emerald-700' }
+  return getEducationUnitCategoryStyle(type)
 }
 
 // ── Form helpers ─────────────────────────────────────────────────────────────
@@ -663,6 +643,7 @@ export default function EducationUnitsPage() {
         return []
       }
     },
+    enabled: Boolean(isFormOpen),
     staleTime: 5 * 60 * 1000,
   })
   const employeesList = employeesQuery.data || []
@@ -757,11 +738,11 @@ export default function EducationUnitsPage() {
       setEmployeeFormAlert(msg)
     },
   })
-  // ── Wilayah Options Query (DB API with fallback like StudentFormModal) ────
-  const { data: apiProvList = [], isLoading: isProvLoading } = useProvinsiList()
-  const { data: apiKotaList = [], isLoading: isKotaLoading } = useKotaOptions(formData.province)
-  const { data: apiKecList = [], isLoading: isKecLoading } = useKecamatanOptions(formData.city, formData.province)
-  const { data: apiKelList = [], isLoading: isKelLoading } = useKelurahanOptions(formData.district, formData.city, formData.province)
+  // ── Wilayah Options Query (Lazy-loaded only when Tambah/Edit modal opens) ────
+  const { data: apiProvList = [], isLoading: isProvLoading } = useProvinsiList({ enabled: isFormOpen })
+  const { data: apiKotaList = [], isLoading: isKotaLoading } = useKotaOptions(formData.province, { enabled: isFormOpen })
+  const { data: apiKecList = [], isLoading: isKecLoading } = useKecamatanOptions(formData.city, formData.province, { enabled: isFormOpen })
+  const { data: apiKelList = [], isLoading: isKelLoading } = useKelurahanOptions(formData.district, formData.city, formData.province, { enabled: isFormOpen })
 
   const provList = useMemo(() => {
     return apiProvList && apiProvList.length > 0 ? apiProvList : getProvinsiList()
@@ -1402,7 +1383,7 @@ export default function EducationUnitsPage() {
   const renderMobileCard = ({ row, onView, onEdit, onDelete }) => {
     const style = getUnitStyle(row.unit_type)
     return (
-      <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-card-dark">
+      <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-card-dark">
         <div className="flex items-start gap-3">
           {row.logo_url ? (
             <img src={row.logo_url} alt="" className="h-9 w-12 shrink-0 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 object-cover" />
@@ -1762,23 +1743,7 @@ export default function EducationUnitsPage() {
                   size="sm"
                   className="w-full sm:w-auto min-w-[130px]"
                 />
-                {/* Tampilkan Per Halaman filter */}
-                <HeroUiFilterSelect
-                  value={perPage}
-                  onChange={val => { setPerPage(Number(val)); setPage(1) }}
-                  options={[
-                    { value: '5', label: '5 per hal' },
-                    { value: '10', label: '10 per hal' },
-                    { value: '15', label: '15 per hal' },
-                    { value: '25', label: '25 per hal' },
-                    { value: '50', label: '50 per hal' },
-                    { value: '100', label: '100 per hal' },
-                  ]}
-                  placeholder="10 per hal"
-                  ariaLabel="Tampilkan per halaman"
-                  size="sm"
-                  className="w-full sm:w-auto min-w-[110px]"
-                />
+
                 {/* Reset */}
                 {hasActiveFilters && (
                   <HeroButton
@@ -1814,7 +1779,9 @@ export default function EducationUnitsPage() {
             emptyDescription="Ubah pencarian atau filter untuk menampilkan data yang tersedia."
             hasActiveFilters={hasActiveFilters}
             onResetFilters={resetFilters}
-          />
+          
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
+        />
         </motion.div>
       </motion.div>
 
@@ -1832,7 +1799,7 @@ export default function EducationUnitsPage() {
         zIndex={50}
         bodyClassName="p-6 text-sm space-y-5"
         subHeader={
-          <div className="flex items-center gap-1.5 px-6 py-2.5 bg-emerald-50/90 dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 shrink-0 overflow-x-auto">
+          <div className="flex items-center gap-1.5 px-6 py-2.5 bg-emerald-50/90 dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-700/80 shrink-0 overflow-x-auto shadow-md shadow-emerald-500/10">
             {['Informasi', 'Statistik', 'Guru', 'Siswa', 'Kelas'].map(tab => (
               <button
                 key={tab}
@@ -2069,7 +2036,7 @@ export default function EducationUnitsPage() {
                               </div>
                               <div className="mt-3">
                                 <p className="text-xs font-bold tracking-wide text-slate-500 dark:text-slate-400">TOTAL SISWA</p>
-                                <p className="mt-0.5 text-2xl font-black tabular-nums text-slate-900 dark:text-white">
+                                <p className="mt-0.5 text-3xl sm:text-4xl font-black tabular-nums text-slate-900 dark:text-white">
                                   {Number(unitStatsQuery.data?.statistik?.siswa ?? detailUnit.total_siswa ?? 0).toLocaleString('id-ID')}
                                 </p>
                               </div>
@@ -2090,7 +2057,7 @@ export default function EducationUnitsPage() {
                               </div>
                               <div className="mt-3">
                                 <p className="text-xs font-bold tracking-wide text-slate-500 dark:text-slate-400">TOTAL GURU</p>
-                                <p className="mt-0.5 text-2xl font-black tabular-nums text-slate-900 dark:text-white">
+                                <p className="mt-0.5 text-3xl sm:text-4xl font-black tabular-nums text-slate-900 dark:text-white">
                                   {Number(unitStatsQuery.data?.statistik?.guru ?? detailUnit.total_guru ?? 0).toLocaleString('id-ID')}
                                 </p>
                               </div>
@@ -2111,7 +2078,7 @@ export default function EducationUnitsPage() {
                               </div>
                               <div className="mt-3">
                                 <p className="text-xs font-bold tracking-wide text-slate-500 dark:text-slate-400">TOTAL PEGAWAI</p>
-                                <p className="mt-0.5 text-2xl font-black tabular-nums text-slate-900 dark:text-white">
+                                <p className="mt-0.5 text-3xl sm:text-4xl font-black tabular-nums text-slate-900 dark:text-white">
                                   {Number(unitStatsQuery.data?.statistik?.pegawai ?? 0).toLocaleString('id-ID')}
                                 </p>
                               </div>
@@ -2133,7 +2100,7 @@ export default function EducationUnitsPage() {
                               <div className="mt-3">
                                 <p className="text-xs font-bold tracking-wide text-slate-500 dark:text-slate-400">KELAS / ROMBEL</p>
                                 <div className="mt-0.5 flex items-baseline gap-1.5">
-                                  <span className="text-2xl font-black tabular-nums text-slate-900 dark:text-white">
+                                  <span className="text-3xl sm:text-4xl font-black tabular-nums text-slate-900 dark:text-white">
                                     {unitStatsQuery.data?.statistik?.kelas ?? detailUnit.total_kelas ?? 0}
                                   </span>
                                   <span className="text-xs font-bold text-slate-400">Kelas</span>
@@ -2803,7 +2770,7 @@ export default function EducationUnitsPage() {
                               Keterangan Jam Kegiatan
                             </label>
                             <div className="relative flex items-center">
-                              <input
+                              <IconInput
                                 id="jam_kegiatan"
                                 type="text"
                                 placeholder="07:15 - 16:00 WIB"
@@ -3073,7 +3040,7 @@ export default function EducationUnitsPage() {
                       </div>
 
                       {/* Peta Interaktif & Penentuan Titik Koordinat Lokasi */}
-                      <div className="space-y-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-slate-900/60">
+                      <div className="space-y-4 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/80 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-slate-900/60">
                         <InteractiveMapPicker
                           latitude={formData.latitude}
                           longitude={formData.longitude}
@@ -3843,7 +3810,7 @@ export default function EducationUnitsPage() {
                               <TableHead className="px-3 py-2">Keterangan</TableHead>
                             </TableRow>
                           </TableHeader>
-                          <TableBody className="divide-y divide-emerald-100/80 dark:divide-slate-800">
+                          <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
                             {duplicateModalData.duplicates.map((item, idx) => (
                               <TableRow key={idx} className="hover:bg-emerald-50/40 transition-colors dark:hover:bg-emerald-950/30">
                                 <TableCell className="px-3 py-2 font-mono text-slate-500">{item.baris}</TableCell>

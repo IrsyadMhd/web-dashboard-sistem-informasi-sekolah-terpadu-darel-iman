@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react'
+import { KpiStatCard, AppPagination } from '../app'
 import PropTypes from 'prop-types'
 import {
  BookOpen,
@@ -28,7 +29,7 @@ import { Modal } from '../ui/modal'
 import { Table, TableHeader, TableBody, TableRow, TableCell } from '../ui/table'
 import HeroUiFilterSelect from '../ui/HeroUiFilterSelect'
 import { divisiPendidikanWorkspaceService } from '../../services/divisiPendidikanWorkspaceService'
-import Swal from 'sweetalert2'
+import Swal from '@/components/ui/compat/swal-heroui'
 
 export default function KurasiBankSoalSection({ onDataMutate }) {
  const [items, setItems] = useState([])
@@ -114,6 +115,16 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  return true
  })
  }, [items, filterUnit, filterKlasifikasi, filterStatus, search])
+
+ const [page, setPage] = useState(1)
+ const [perPage, setPerPage] = useState(10)
+ useEffect(() => { setPage(1) }, [filterUnit, filterKlasifikasi, filterStatus, search, perPage])
+ const paginatedItems = useMemo(() => {
+   if (String(perPage) === 'all') return filteredItems
+   const size = Number(perPage) || 10
+   const start = (page - 1) * size
+   return filteredItems.slice(start, start + size)
+ }, [filteredItems, page, perPage])
 
  // KPI Statistics
  const stats = useMemo(() => {
@@ -237,7 +248,7 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  const handleDelete = async (id) => {
  const res = await Swal.fire({
  title: 'Hapus Paket Bank Soal?',
- text: 'Hapus paket bank soal kurasi ini secara permanen dari database?',
+ text: 'Hapus paket bank soal kurasi ini secara permanen?',
  icon: 'warning',
  showCancelButton: true,
  confirmButtonText: 'Ya, Hapus',
@@ -285,75 +296,44 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
 
  return (
  <div className="space-y-6">
- {/* KPI Cards Row */}
- <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
- <Card className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:from-purple-950/40 dark:via-slate-900 dark:to-purple-950/20 shadow-xs">
- <CardContent className="p-4 flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300">
- Total Paket Soal
- </p>
- <h4 className="text-2xl font-black text-slate-900 dark:text-white mt-1">{stats.total}</h4>
- <p className="text-[10px] text-slate-500 mt-0.5">Naskah dari seluruh unit</p>
- </div>
- <div className="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center shadow-sm">
- <Layers className="w-5 h-5" />
- </div>
- </CardContent>
- </Card>
-
- <Card className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-white dark:bg-[#1B2433] dark:from-emerald-950/40 dark:via-slate-900 dark:to-emerald-950/20 shadow-xs">
- <CardContent className="p-4 flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
- Disetujui Standar
- </p>
- <h4 className="text-2xl font-black text-emerald-700 dark:text-emerald-400 mt-1">{stats.disetujui}</h4>
- <p className="text-[10px] text-slate-500 mt-0.5">Validasi kurikulum tuntas</p>
- </div>
- <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
- <CheckCircle2 className="w-5 h-5" />
- </div>
- </CardContent>
- </Card>
-
- <Card className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:from-rose-950/40 dark:via-slate-900 dark:to-rose-950/20 shadow-xs">
- <CardContent className="p-4 flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">
- Bobot HOTS
- </p>
- <h4 className="text-2xl font-black text-rose-700 dark:text-rose-400 mt-1">
- {stats.hots} <span className="text-xs font-semibold text-slate-500">({stats.hotsPercent}%)</span>
- </h4>
- <p className="text-[10px] text-slate-500 mt-0.5">Penalaran tingkat tinggi</p>
- </div>
- <div className="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center shadow-sm">
- <Sparkles className="w-5 h-5" />
- </div>
- </CardContent>
- </Card>
-
- <Card className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:from-amber-950/40 dark:via-slate-900 dark:to-amber-950/20 shadow-xs">
- <CardContent className="p-4 flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
- Menunggu & Revisi
- </p>
- <h4 className="text-2xl font-black text-amber-700 dark:text-amber-400 mt-1">
- {stats.menunggu} <span className="text-xs font-semibold text-slate-500">/ {stats.revisi}</span>
- </h4>
- <p className="text-[10px] text-slate-500 mt-0.5">Antrean kurasi aktif</p>
- </div>
- <div className="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center shadow-sm">
- <Clock className="w-5 h-5" />
- </div>
- </CardContent>
- </Card>
+ {/* KPI Cards Row (HeroUI Standard KpiStatCard) */}
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+ <KpiStatCard
+ icon={Layers}
+ title="Total Paket Soal"
+ value={stats.total}
+ description="Naskah dari seluruh unit"
+ badge="BANK SOAL"
+ tone="purple"
+ />
+ <KpiStatCard
+ icon={CheckCircle2}
+ title="Disetujui Standar"
+ value={stats.disetujui}
+ description="Validasi kurikulum tuntas"
+ badge="DISETUJUI"
+ tone="emerald"
+ />
+ <KpiStatCard
+ icon={Sparkles}
+ title="Bobot HOTS"
+ value={`${stats.hots} (${stats.hotsPercent}%)`}
+ description="Penalaran tingkat tinggi"
+ badge="HOTS"
+ tone="rose"
+ />
+ <KpiStatCard
+ icon={Clock}
+ title="Menunggu & Revisi"
+ value={`${stats.menunggu} / ${stats.revisi}`}
+ description="Antrean kurasi aktif"
+ badge="ANTREAN"
+ tone="amber"
+ />
  </div>
 
  {/* Header Toolbar Card */}
- <Card className="border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm bg-white dark:bg-[#1B2433] dark:bg-slate-900">
+ <Card className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-sm bg-white dark:bg-[#1B2433] dark:bg-slate-900">
  <CardContent className="p-4 sm:p-5">
  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
  <div>
@@ -379,7 +359,7 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  <Button
  variant="primary"
  size="sm"
- className="bg-emerald-600 text-white font-bold text-xs shadow-sm rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
+ className="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-sm rounded-xl h-9 px-4"
  onClick={handleOpenAdd}
  >
  <Plus className="w-4 h-4 mr-1.5" />
@@ -447,7 +427,7 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  </Card>
 
  {/* Datatable Outer Container */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:bg-[#1B2433]">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
  <div className="bg-white dark:bg-[#1B2433] px-5 py-3.5 border-b border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60 flex items-center justify-between">
  <div className="flex items-center gap-2">
  <Layers className="w-4 h-4 text-purple-600" />
@@ -456,34 +436,34 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  </span>
  </div>
  <span className="text-xs font-bold text-purple-700 dark:text-purple-300 bg-purple-100/70 dark:bg-purple-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200/80 dark:border-emerald-800/60">
- {filteredItems.length} Paket Soal Database
+ {filteredItems.length} Paket Soal
  </span>
  </div>
 
  {loading ? (
  <div className="py-16 text-center text-slate-500">
- <RefreshCw className="w-6 h-6 animate-spin mx-auto text-purple-600 mb-2" />
- <p className="text-xs font-bold">Memuat data kurasi dari PostgreSQL database...</p>
+ <RefreshCw className="w-6 h-6 animate-spin mx-auto text-emerald-600 mb-2" />
+ <p className="text-xs font-bold">Memuat data kurasi bank soal...</p>
  </div>
  ) : filteredItems.length === 0 ? (
  <div className="py-16 text-center text-slate-400">
  {items.length === 0 ? (
  <div className="space-y-3 max-w-md mx-auto px-4">
- <div className="w-14 h-14 mx-auto rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-300 flex items-center justify-center shadow-inner">
+ <div className="w-14 h-14 mx-auto rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shadow-inner">
  <BookOpen className="w-7 h-7" />
  </div>
  <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
- Belum ada paket kurasi bank soal di database.
+ Belum ada paket kurasi bank soal tercatat.
  </p>
  <p className="text-xs text-slate-500">
- Database bersih dan siap menerima data riil. Mulai standarisasi kualitas naskah soal ujian bersama se-Yayasan dengan menambahkan paket soal pertama Anda.
+ Mulai standarisasi kualitas naskah soal ujian bersama se-Yayasan dengan menambahkan paket soal pertama Anda.
  </p>
  <div className="pt-1">
  <Button
  variant="primary"
  size="sm"
  onClick={handleOpenAdd}
- className="bg-emerald-600 text-white font-bold text-xs rounded-lg shadow-sm cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
+ className="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs rounded-xl shadow-sm cursor-pointer h-9 px-4"
  >
  <Plus className="w-4 h-4 mr-1.5" />
  Tambah Paket Soal Baru
@@ -512,8 +492,8 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  <TableCell className="font-extrabold text-xs text-right text-purple-950 dark:text-purple-200">AKSI DIVISI</TableCell>
  </TableRow>
  </TableHeader>
- <TableBody className="divide-y divide-purple-100/70 dark:divide-purple-900/40">
- {filteredItems.map((item) => (
+ <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
+ {paginatedItems.map((item) => (
  <TableRow key={item.id} className="hover:bg-purple-50/40 dark:hover:bg-purple-950/20 transition-colors">
  <TableCell>
  <div className="py-1 space-y-0.5">
@@ -618,6 +598,17 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  </TableBody>
  </Table>
  )}
+ {!loading && filteredItems.length > 0 && (
+ <div className="border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3">
+ <AppPagination
+ currentPage={page}
+ totalItems={filteredItems.length}
+ itemsPerPage={perPage}
+ onPageChange={setPage}
+ onItemsPerPageChange={(val) => { setPerPage(val); setPage(1) }}
+ />
+ </div>
+ )}
  </div>
 
  {/* Modal Kurasi & Validasi Paket Soal (Full Relasional) */}
@@ -625,7 +616,7 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  isOpen={isModalOpen}
  onClose={() => setIsModalOpen(false)}
  title={formData.id ? 'Kurasi & Validasi Paket Soal' : 'Tambah Paket Soal Baru'}
- description="Kelola standarisasi butir soal ujian bersama se-Yayasan dengan relasi database riil."
+ description="Kelola standarisasi butir soal ujian bersama se-Yayasan secara terintegrasi."
  maxWidth="max-w-xl"
  footer={
  <div className="flex justify-end gap-2">
@@ -635,7 +626,7 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  <Button
  variant="primary"
  size="sm"
- className="bg-emerald-600 text-white font-bold border border-emerald-200/80 dark:border-emerald-800/60 rounded-lg h-9 px-4 text-sm font-medium"
+ className="bg-emerald-600 text-white font-bold border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl h-9 px-4 text-sm font-medium"
  onClick={handleSave}
  disabled={saving}
  >
@@ -850,7 +841,7 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  <Button
  variant="primary"
  size="sm"
- className="bg-emerald-600 text-white font-bold border border-emerald-200/80 dark:border-emerald-800/60 rounded-lg h-9 px-4 text-sm font-medium"
+ className="bg-emerald-600 text-white font-bold border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl h-9 px-4 text-sm font-medium"
  onClick={handleExecuteApprove}
  disabled={saving}
  >

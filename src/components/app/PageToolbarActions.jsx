@@ -29,6 +29,7 @@ export function PageToolbarActions({
   onAdd,
   addLabel,
   secondaryActions = [],
+  extraActions = [],
   children,
   className,
   iconOnly = true,
@@ -37,6 +38,10 @@ export function PageToolbarActions({
 }) {
   const isIconOnly = iconOnly && !showLabel
   const effectivePrimaryAction = primaryAction || (onAdd ? { label: addLabel || 'Tambah Data', onClick: onAdd } : null)
+  const mergedSecondaryActions = [
+    ...(Array.isArray(secondaryActions) ? secondaryActions : []),
+    ...(Array.isArray(extraActions) ? extraActions : []),
+  ]
   return (
     <div
       className={cn('flex flex-wrap items-center gap-2', className)}
@@ -125,7 +130,7 @@ export function PageToolbarActions({
       )}
 
       {/* Custom Secondary Actions */}
-      {secondaryActions.map((sec, idx) => {
+      {mergedSecondaryActions.map((sec, idx) => {
         const SecIcon = sec.icon
         const secVariant = sec.variant || (sec.className ? 'primary' : 'secondary')
         const secLabel = sec.label || 'Aksi'
@@ -134,6 +139,7 @@ export function PageToolbarActions({
             <Button
               type="button"
               variant={secVariant}
+              aria-label={secLabel}
               onClick={sec.onClick}
               disabled={sec.disabled || sec.loading}
               size={isIconOnly ? "icon" : "default"}

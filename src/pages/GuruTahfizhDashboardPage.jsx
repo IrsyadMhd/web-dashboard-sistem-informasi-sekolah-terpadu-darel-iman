@@ -586,10 +586,10 @@ export default function GuruTahfizhDashboardPage() {
  icon={BookOpen}
  data={tables.recent_logs || []}
  columns={setoranColumns}
- keyField="student"
+ keyField="id"
  searchPlaceholder="Cari siswa atau surah..."
  clientPagination
- clientPageSize={7}
+ clientPageSize={10}
  />
  </div>
  </div>

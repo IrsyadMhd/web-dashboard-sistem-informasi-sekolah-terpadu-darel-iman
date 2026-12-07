@@ -96,7 +96,10 @@ export default function NotificationCenter({
  // Periodic polling only polls unread count (very lightweight payload)
  useEffect(() => {
  muatUnreadCount()
- const interval = setInterval(muatUnreadCount, 15000)
+ const interval = setInterval(() => {
+ if (typeof document !== 'undefined' && document.hidden) return
+ muatUnreadCount()
+ }, 60000)
  const onVisibilityChange = () => {
  if (!document.hidden) muatUnreadCount()
  }

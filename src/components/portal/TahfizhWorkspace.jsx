@@ -47,6 +47,7 @@ import {
 import { cn } from '../../lib/utils'
 import { DatePicker } from '@/components/ui/date-picker'
 import api from '../../services/api'
+import { IconInput, IconTextarea, IconSelect } from '@/components/ui/IconField'
 
 const formatDate = (val) => {
   if (!val) return '-'
@@ -776,7 +777,7 @@ export default function TahfizhWorkspace({
 
             {/* Target Box Quick Pill */}
             {(targetSurah || targetAyatTotal) && (
-              <div className="shrink-0 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white/90 p-3.5 shadow-sm dark:border-emerald-800/60 dark:bg-slate-800/90 max-w-md">
+              <div className="shrink-0 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white/90 p-3.5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-slate-800/90 max-w-md">
                 <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300 flex items-center gap-1">
                   <Target className="h-3.5 w-3.5" />
                   Target Semester
@@ -1473,7 +1474,7 @@ export default function TahfizhWorkspace({
             <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
               Catatan / Tanggapan Orang Tua untuk Ustadz/Guru (Opsional)
             </label>
-            <textarea
+            <IconTextarea
               rows={3}
               value={signNoteParent}
               onChange={(e) => setSignNoteParent(e.target.value)}
@@ -1717,7 +1718,7 @@ export default function TahfizhWorkspace({
                       <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
                         Surah Awal (Dari Setoran Ananda)
                       </label>
-                      <select
+                      <IconSelect
                         value={selectedSurah?.nomor ? String(selectedSurah.nomor) : ''}
                         onChange={(e) => {
                           const num = Number(e.target.value)
@@ -1749,14 +1750,14 @@ export default function TahfizhWorkspace({
                             </option>
                           ))}
                         </optgroup>
-                      </select>
+                      </IconSelect>
                     </div>
 
                     <div className="space-y-1">
                       <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
                         Surah Akhir (Sampai Setoran)
                       </label>
-                      <select
+                      <IconSelect
                         value={(selectedEndSurah || selectedSurah)?.nomor ? String((selectedEndSurah || selectedSurah).nomor) : ''}
                         onChange={(e) => {
                           const num = Number(e.target.value)
@@ -1787,7 +1788,7 @@ export default function TahfizhWorkspace({
                             </option>
                           ))}
                         </optgroup>
-                      </select>
+                      </IconSelect>
                     </div>
                   </div>
                 )}
@@ -1799,7 +1800,7 @@ export default function TahfizhWorkspace({
                       <span>Ayat Mulai Diulang</span>
                       {isMurajaahLockedByTeacher && <Lock className="h-3 w-3 text-amber-500" />}
                     </label>
-                    <input
+                    <IconInput
                       type="number"
                       min="1"
                       max={selectedSurah?.jumlah_ayat || undefined}
@@ -1820,7 +1821,7 @@ export default function TahfizhWorkspace({
                       <span>Ayat Selesai Diulang</span>
                       {isMurajaahLockedByTeacher && <Lock className="h-3 w-3 text-amber-500" />}
                     </label>
-                    <input
+                    <IconInput
                       type="number"
                       min={
                         selectedEndSurah && selectedSurah && Number(selectedEndSurah.nomor) !== Number(selectedSurah.nomor)
@@ -1873,7 +1874,7 @@ export default function TahfizhWorkspace({
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
                       Jam / Waktu
                     </label>
-                    <input
+                    <IconInput
                       type="time"
                       value={recordTime}
                       onChange={(e) => setRecordTime(e.target.value)}
@@ -1888,7 +1889,7 @@ export default function TahfizhWorkspace({
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
                     Jumlah Lembar / Halaman Dibaca
                   </label>
-                  <input
+                  <IconInput
                     type="number"
                     step="0.5"
                     min="0.1"
@@ -1904,7 +1905,7 @@ export default function TahfizhWorkspace({
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
                     Catatan Evaluasi Orang Tua (Opsional)
                   </label>
-                  <textarea
+                  <IconTextarea
                     rows={2.5}
                     value={notesParent}
                     onChange={(e) => setNotesParent(e.target.value)}

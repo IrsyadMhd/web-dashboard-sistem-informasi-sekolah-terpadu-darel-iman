@@ -456,7 +456,7 @@ export default function BahasaWorkspace({ student, loading: parentLoading }) {
  {/* ────────────────── SUB-TAB 3: PANDUAN PEMBIASAAN DI RUMAH ────────────────── */}
  {activeSubTab === 'panduan' && (
  <div className="space-y-4">
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-white dark:bg-[#1B2433] dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900 p-6 shadow-sm">
+ <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/80 bg-white dark:bg-[#1B2433] dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900 p-6 shadow-md shadow-emerald-500/10">
  <div className="flex items-start gap-4">
  <div className="p-3 rounded-xl bg-emerald-600 text-white shadow-sm">
  <HeartHandshake className="h-6 w-6" />

@@ -1,7 +1,9 @@
+import AppPagination from '../components/app/AppPagination'
 import {
  KpiStatCard
 } from '../components/app'
 import AppModal from '../components/app/AppModal'
+import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import {
   useToast
 } from '../components/app/ToastProvider'
@@ -66,6 +68,7 @@ import {
   MasterDataPage
 } from '../components/master-data'
 import AppTabs from '../components/app/AppTabs'
+import { IconInput } from '@/components/ui/IconField'
 
 const MODERN_CARD_TONES = {
   emerald: {
@@ -345,7 +348,7 @@ function HeroUiFilterSelect({
  >
  {(searchable || options.length > 5) && (
  <div className="mb-1.5 px-1 pt-1">
- <input
+ <IconInput
  type="text"
  value={search}
  onChange={(e) => setSearch(e.target.value)}
@@ -499,7 +502,7 @@ export default function PoinPenilaianDoaPage() {
 
  // Pagination for Doa List
  const [currentPage, setCurrentPage] = useState(1)
- const perPage = 15
+ const [perPage, setPerPage] = useState(10)
 
  const classOptions = useMemo(() => {
  return classes.map((c) => ({
@@ -570,8 +573,10 @@ export default function PoinPenilaianDoaPage() {
  const loadStudents = async () => {
  setLoadingStudents(true)
  try {
- const res = await kelasService.getById(selectedClassId)
- const studentList = res?.students || res?.data?.students || []
+ const res = await kelasService.getSiswaRombel(selectedClassId)
+ const studentList = Array.isArray(res)
+  ? res
+  : (res?.siswa || res?.students || res?.data?.siswa || res?.data?.students || [])
  setStudents(studentList)
  if (studentList.length > 0) {
  setSelectedStudentId(studentList[0].id)
@@ -754,53 +759,27 @@ export default function PoinPenilaianDoaPage() {
  </div>
 
  {/* Modern Hero Header Card (HeroUI Standard) */}
-      <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden mb-6">
-        <div className="relative z-10 flex flex-col gap-3">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
-                <FileCheck className="size-6 sm:size-7 text-white" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
-                    <Sparkles className="size-3 animate-pulse text-white" />
-                    Kurikulum Doa Harian
-                  </span>
-                  <span className="inline-flex items-center rounded-full bg-emerald-100/90 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                    {loadingItems ? 'Memuat Target...' : items.length > 0 ? `${items.length} Target Doa` : 'Target Doa Harian'}
-                  </span>
-                </div>
-                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-                  Poin Penilaian Doa Harian
-                </h1>
-              </div>
-            </div>
-
-            {/* Action Buttons: Tab Switcher */}
-            <div className="flex items-center gap-2 shrink-0 self-start sm:self-center flex-wrap">
-              {canManageSettings && (
-                <AppTabs
-                  tabs={[
-                    { id: 'scoring', label: 'Lembar Penilaian', icon: PenTool },
-                    { id: 'settings', label: 'Pengaturan Grade', icon: Settings },
-                  ]}
-                  activeTab={activeTab}
-                  onChange={setActiveTab}
-                  ariaLabel="Mode lembar doa"
-                />
-              )}
-            </div>
-          </div>
-
-          {/* Row 2: Deskripsi Full Width */}
-          <div className="w-full pt-2 border-t border-emerald-500/20 dark:border-emerald-500/30">
-            <p className="w-full text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
-              Dokumen resmi kurikulum evaluasi hafalan target doa harian, paraf guru penguji, dan kalkulasi predikat A–D.
-            </p>
-          </div>
-        </div>
-      </div>
+      <HeroUiHeader
+        title="Poin Penilaian Doa Harian"
+        description="Dokumen resmi kurikulum evaluasi hafalan target doa harian, paraf guru penguji, dan kalkulasi predikat A–D."
+        icon={FileCheck}
+        roleBadge={{ text: 'Kurikulum Doa Harian', icon: Sparkles }}
+        chips={[loadingItems ? 'Memuat Target...' : items.length > 0 ? `${items.length} Target Doa` : 'Target Doa Harian']}
+        className="mb-6"
+        actions={
+          canManageSettings ? (
+            <AppTabs
+              tabs={[
+                { id: 'scoring', label: 'Lembar Penilaian', icon: PenTool },
+                { id: 'settings', label: 'Pengaturan Grade', icon: Settings },
+              ]}
+              activeTab={activeTab}
+              onChange={setActiveTab}
+              ariaLabel="Mode lembar doa"
+            />
+          ) : null
+        }
+      />
 
  <MasterDataPage className="doa-points-page space-y-6" hideBreadcrumb>
  {/* Modern KPI Cards Grid */}
@@ -892,7 +871,7 @@ export default function PoinPenilaianDoaPage() {
 
  {/* MODE 1: LEMBAR PENILAIAN SISWA */}
  {activeTab === 'scoring' && (
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:bg-[#1B2433]">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
  {/* Toolbar Baris 1 */}
  <div className="p-5 border-b border-emerald-200/80 dark:border-emerald-800/80 bg-slate-50/50 dark:bg-slate-900/50 flex flex-col md:flex-row md:items-center justify-between gap-4 dark:border-emerald-800/60 dark:bg-[#1B2433] print:hidden">
  <div className="flex items-center gap-3">
@@ -1078,7 +1057,7 @@ export default function PoinPenilaianDoaPage() {
  )}
  </td>
  <td className="py-2 px-3 text-center">
- <input
+ <IconInput
  type="number"
  min="0"
  max="100"
@@ -1123,12 +1102,13 @@ export default function PoinPenilaianDoaPage() {
  Halaman {currentPage} dari {totalPages} ({filteredRows.length} total doa)
  </p>
  <div className="flex items-center gap-1">
- <Pagination
- currentPage={currentPage}
- totalPages={totalPages}
- onPageChange={(page) => setCurrentPage(page)}
- sideLayout="full"
- />
+ <AppPagination
+          currentPage={currentPage}
+          totalItems={filteredRows.length}
+          itemsPerPage={perPage}
+          onPageChange={(p) => setCurrentPage(p)}
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 99999 : Number(val) || 10); setCurrentPage(1) }}
+        />
  </div>
  </div>
  )}
@@ -1139,7 +1119,7 @@ export default function PoinPenilaianDoaPage() {
  {activeTab === 'settings' && canManageSettings && (
  <div className="space-y-6">
  {/* Action Bar */}
- <div className="flex items-center justify-between rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-xs dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="flex items-center justify-between rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <div>
  <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
  Konfigurasi Master Target Doa & Standar Grade
@@ -1152,7 +1132,7 @@ export default function PoinPenilaianDoaPage() {
  type="button"
  onClick={handleSaveSettings}
  disabled={savingSettings}
- className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 dark:bg-slate-100 dark:text-slate-900 dark: px-5 py-2.5 text-xs font-bold shadow-sm transition-all hover:brightness-105 disabled:opacity-50 cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold shadow-sm transition-all hover:brightness-105 disabled:opacity-50 cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
  >
  {savingSettings ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
  Simpan Seluruh Perubahan
@@ -1160,7 +1140,7 @@ export default function PoinPenilaianDoaPage() {
  </div>
 
  {/* Skala Konversi Grade */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-xs dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <h4 className="mb-3.5 text-xs font-black uppercase tracking-wider text-slate-500">
  1. Skala Konversi Nilai ke Grade & Predikat
  </h4>
@@ -1181,7 +1161,7 @@ export default function PoinPenilaianDoaPage() {
  <div className="mt-2.5 space-y-2">
  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
  Nama Predikat
- <input
+ <IconInput
  type="text"
  value={g.label}
  onChange={(e) => {
@@ -1195,7 +1175,7 @@ export default function PoinPenilaianDoaPage() {
  <div className="grid grid-cols-2 gap-2">
  <label className="block text-[10px] font-semibold text-slate-500">
  Skor Min
- <input
+ <IconInput
  type="number"
  value={g.min_score}
  onChange={(e) => {
@@ -1208,7 +1188,7 @@ export default function PoinPenilaianDoaPage() {
  </label>
  <label className="block text-[10px] font-semibold text-slate-500">
  Skor Max
- <input
+ <IconInput
  type="number"
  value={g.max_score}
  onChange={(e) => {
@@ -1227,7 +1207,7 @@ export default function PoinPenilaianDoaPage() {
  </div>
 
  {/* Tabel Master Doa */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433] overflow-hidden">
+ <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433] overflow-hidden">
  <div className="p-4 border-b border-emerald-200/80 dark:border-emerald-800/80 bg-slate-50/50 dark:bg-slate-900/50">
  <h4 className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">
  {editableItems.length > 0 ? `2. Daftar ${editableItems.length} Doa Harian & Bobot Poin Maksimum` : '2. Daftar Doa Harian & Bobot Poin Maksimum'}
@@ -1249,7 +1229,7 @@ export default function PoinPenilaianDoaPage() {
  {editableItems.map((item, idx) => (
  <tr key={item.id || idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20">
  <td className="px-3 py-2 text-center">
- <input
+ <IconInput
  type="number"
  value={item.order_number}
  onChange={(e) => {
@@ -1261,7 +1241,7 @@ export default function PoinPenilaianDoaPage() {
  />
  </td>
  <td className="px-4 py-2">
- <input
+ <IconInput
  type="text"
  value={item.name}
  onChange={(e) => {
@@ -1273,7 +1253,7 @@ export default function PoinPenilaianDoaPage() {
  />
  </td>
  <td className="px-3 py-2 text-center">
- <input
+ <IconInput
  type="text"
  value={item.group || ''}
  onChange={(e) => {
@@ -1285,7 +1265,7 @@ export default function PoinPenilaianDoaPage() {
  />
  </td>
  <td className="px-3 py-2 text-center">
- <input
+ <IconInput
  type="number"
  value={item.max_score}
  onChange={(e) => {
@@ -1297,7 +1277,7 @@ export default function PoinPenilaianDoaPage() {
  />
  </td>
  <td className="px-3 py-2 text-center">
- <input
+ <IconInput
  type="number"
  value={item.passing_score}
  onChange={(e) => {

@@ -413,7 +413,7 @@ function RenderDetailContent({ type, data }) {
             {childrenList.length === 0 ? (
               <p className="text-xs text-slate-400 italic">Belum ada anak terhubung pada akun ini.</p>
             ) : (
-              <div className="overflow-x-auto rounded-xl border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
+              <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-200/80 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
                 <table className="w-full text-xs text-left text-slate-700 dark:text-slate-200">
                   <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 border-b-2 border-emerald-200/90 text-emerald-900 dark:text-emerald-200 font-extrabold uppercase tracking-wider">
                     <tr>
@@ -499,7 +499,7 @@ function RenderDetailContent({ type, data }) {
             {enrolledStudents.length === 0 ? (
               <p className="text-xs text-slate-400 italic">Belum ada siswa terdaftar pada kelas ini.</p>
             ) : (
-              <div className="overflow-x-auto rounded-xl border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
+              <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-200/80 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
                 <table className="w-full text-xs text-left text-slate-700 dark:text-slate-200">
                   <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 border-b-2 border-emerald-200/90 text-emerald-900 dark:text-emerald-200 font-extrabold uppercase tracking-wider">
                     <tr>

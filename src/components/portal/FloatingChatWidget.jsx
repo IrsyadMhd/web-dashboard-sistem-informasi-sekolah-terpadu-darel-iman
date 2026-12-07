@@ -164,9 +164,17 @@ export default function FloatingChatWidget() {
  }, [isParent, isTeacher, isEmployee, shouldRender, childId])
 
  useEffect(() => {
+ const initialTimer = setTimeout(() => {
+ if (typeof document === 'undefined' || !document.hidden) checkUnread()
+ }, 2500)
+ const timer = setInterval(() => {
+ if (typeof document !== 'undefined' && document.hidden) return
  checkUnread()
- const timer = setInterval(checkUnread, 30000)
- return () => clearInterval(timer)
+ }, 60000)
+ return () => {
+ clearTimeout(initialTimer)
+ clearInterval(timer)
+ }
  }, [checkUnread])
 
  if (!shouldRender) return null

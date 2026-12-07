@@ -78,6 +78,8 @@ import {
   Printer,
   Check
 } from 'lucide-react'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const containerVariants = {
  hidden: { opacity: 0 },
@@ -332,7 +334,7 @@ function HarmonizedDeleteMediaModal({ isOpen, onClose, onConfirm, item, isSubmit
  type="button"
  onClick={onClose}
  disabled={isSubmitting}
- className="h-9 px-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 transition cursor-pointer"
+ className="h-9 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 text-xs font-bold text-slate-700 hover:text-emerald-700 dark:border-emerald-700/80 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 transition cursor-pointer"
  >
  Batal
  </button>
@@ -438,9 +440,7 @@ function HeroUiModalSelect({
  }`}
  >
  <div className="flex items-center gap-2 truncate">
- {IconComponent && (
- <IconComponent className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
+ {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
  {selectedOption ? (
  <span className="truncate">{selectedOption.label}</span>
  ) : (
@@ -714,7 +714,7 @@ export default function LmsMediaPage({ embedded = false, hideBreadcrumb = false,
  current_page: 1,
  last_page: 1,
  total: 0,
- per_page: 15,
+ per_page: 10,
  })
 
  const filterMateriOptions = useMemo(() => [
@@ -872,7 +872,7 @@ export default function LmsMediaPage({ embedded = false, hideBreadcrumb = false,
  search: debouncedSearch,
  materi_id: selectedMateri,
  tipe_file: selectedTipe,
- per_page: 15,
+ per_page: 10,
  })
  if (response?.data) {
  setDataMedia(response.data)
@@ -1518,7 +1518,7 @@ export default function LmsMediaPage({ embedded = false, hideBreadcrumb = false,
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
  Nama File / Media <span className="text-red-500">*</span>
  </label>
- <input
+ <IconInput
  type="text"
  required
  placeholder="Contoh: Modul Panduan PDF Bab 1"
@@ -1578,7 +1578,7 @@ export default function LmsMediaPage({ embedded = false, hideBreadcrumb = false,
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
  Durasi (Detik) - Untuk Audio/Video
  </label>
- <input
+ <IconInput
  type="number"
  min="0"
  placeholder="Contoh: 300 (5 menit)"
@@ -1592,7 +1592,7 @@ export default function LmsMediaPage({ embedded = false, hideBreadcrumb = false,
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
  Urutan Tampil
  </label>
- <input
+ <IconInput
  type="number"
  min="1"
  value={formData.urutan}
@@ -1606,7 +1606,7 @@ export default function LmsMediaPage({ embedded = false, hideBreadcrumb = false,
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
  Catatan / Deskripsi Penjelas
  </label>
- <textarea
+ <IconTextarea
  rows={3}
  placeholder="Keterangan isi file media atau instruksi pengajuan..."
  value={formData.deskripsi}

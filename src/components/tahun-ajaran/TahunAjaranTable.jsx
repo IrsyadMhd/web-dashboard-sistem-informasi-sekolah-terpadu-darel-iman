@@ -29,9 +29,7 @@ export default function TahunAjaranTable({
  <th className="w-32 px-4 py-3.5 text-center font-black text-xs uppercase tracking-wider">
  Status Periode
  </th>
- <th className="w-20 px-3.5 py-3.5 text-center font-black text-xs uppercase tracking-wider">
- Aksi
- </th>
+ <th className="w-20 px-3.5 py-3.5 text-center font-black text-xs uppercase tracking-wider"></th>
  </tr>
  </thead>
  <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 bg-white dark:bg-[#1B2433]">

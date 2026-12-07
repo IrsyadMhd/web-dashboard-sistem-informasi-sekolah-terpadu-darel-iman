@@ -694,8 +694,8 @@ export default function WakaKurikulumDashboardPage() {
 
       {/* ── Section 4: Sub-Tab Data Kurikulum Inline (Langsung di Halaman Ini) ── */}
       <motion.div variants={itemVariants} ref={workspaceRef} className="pt-2 space-y-4">
-        {/* HeroUI Segmented Sub-Tab Switcher */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto">
+        {/* HeroUI Solid Button Tabs (4x2 Simetris Penuh, Rata Tengah) */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs">
           {Object.values(TAB_CONFIGS).map((tab) => {
             const TabIcon = tab.icon
             const isTabActive = activeTab === tab.key
@@ -707,16 +707,17 @@ export default function WakaKurikulumDashboardPage() {
                   setActiveTab(tab.key)
                   setTableSearch('')
                 }}
-                className={`rounded-xl px-3 py-2 text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 shrink-0 ${
+                title={tab.label}
+                className={`w-full h-10 rounded-xl px-3 text-xs font-black transition-all flex items-center justify-center text-center gap-1.5 min-w-0 cursor-pointer active:scale-95 border ${
                   isTabActive
-                    ? 'bg-emerald-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/70 dark:text-slate-300 dark:hover:bg-slate-800'
+                    ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+                    : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                 }`}
               >
                 <TabIcon className="size-3.5 shrink-0" />
-                <span>{tab.label}</span>
+                <span className="truncate">{tab.label}</span>
                 <span
-                  className={`px-1.5 py-0.5 rounded-md text-[10px] font-black tabular-nums ${
+                  className={`shrink-0 px-1.5 py-0.5 rounded-md text-[10px] font-black tabular-nums ${
                     isTabActive
                       ? 'bg-white text-emerald-800'
                       : 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
@@ -739,6 +740,8 @@ export default function WakaKurikulumDashboardPage() {
           data={filteredTabRows}
           keyField="id"
           isLoading={loading}
+          clientPagination
+          clientPageSize={10}
           search={tableSearch}
           onSearchChange={setTableSearch}
           searchPlaceholder={`Cari data ${currentTabConfig.label.toLowerCase()}...`}

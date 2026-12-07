@@ -21,6 +21,7 @@ import { usePengaturanStore } from '../../stores/pengaturanStore'
 import PersonAvatar from '../ui/PersonAvatar'
 import Swal from '@/components/ui/compat/swal-heroui'
 import AppModal from '../app/AppModal'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 function getStudentUnitAddress(data, pengaturan) {
  const unitObj = data?.raw?.unit || (typeof data?.unit === 'object' && data?.unit !== null ? data.unit : null)
@@ -483,7 +484,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  bodyClassName="p-0 space-y-0 flex flex-col min-h-0 overflow-hidden"
  headerActions={
  showSettings ? (
- <button type="button" onClick={saveTemplate} disabled={isSaving} className="hidden h-9 items-center gap-2 rounded-xl bg-white/20 hover:bg-white/30 px-4 text-xs font-black text-white disabled:opacity-60 sm:flex cursor-pointer transition-all border border-white/30 backdrop-blur-md shadow-xs">
+ <button type="button" onClick={saveTemplate} disabled={isSaving} className="hidden h-9 items-center gap-2 rounded-xl bg-slate-200 hover:bg-slate-300 hover:bg-slate-200 hover:bg-slate-300 px-4 text-xs font-black text-white disabled:opacity-60 sm:flex cursor-pointer transition-all border border-white/30 backdrop-blur-md shadow-xs">
  {isSaving ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <FaBookmark />} {isSaving ? 'Menyimpan...' : 'Simpan Pilihan'}
  </button>
  ) : null
@@ -711,7 +712,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3 space-y-2">
  <div className="space-y-1">
  <label className="block text-xs font-semibold text-slate-700">Nama Unit di Kartu (Khusus Kartu)</label>
- <input
+ <IconInput
  type="text"
  value={unitLabel}
  onChange={(e) => setUnitLabel(e.target.value)}
@@ -724,7 +725,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  </div>
  <div className="space-y-1">
  <label className="block text-xs font-semibold text-slate-700">Tagline Sub-Header</label>
- <input
+ <IconInput
  type="text"
  value={headerMotto}
  onChange={(e) => setHeaderMotto(e.target.value)}
@@ -735,7 +736,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
 
  <div className="space-y-1">
  <label className="block text-xs font-semibold text-slate-700">Slogan Banner Footer</label>
- <textarea
+ <IconTextarea
  rows={2}
  value={footerMotto}
  onChange={(e) => setFooterMotto(e.target.value)}
@@ -773,7 +774,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
 
  <div className="space-y-1">
  <label className="block text-xs font-semibold text-slate-700">Judul Header Belakang</label>
- <input
+ <IconInput
  type="text"
  value={backTitle}
  onChange={(e) => setBackTitle(e.target.value)}
@@ -784,7 +785,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
 
  <div className="space-y-1">
  <label className="block text-xs font-semibold text-slate-700">Poin Tata Tertib Siswa</label>
- <textarea
+ <IconTextarea
  rows={4}
  value={backRules}
  onChange={(e) => setBackRules(e.target.value)}
@@ -808,7 +809,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  📍 Sync Unit
  </button>
  </div>
- <textarea
+ <IconTextarea
  rows={2}
  value={backAddress}
  onChange={(e) => setBackAddress(e.target.value)}

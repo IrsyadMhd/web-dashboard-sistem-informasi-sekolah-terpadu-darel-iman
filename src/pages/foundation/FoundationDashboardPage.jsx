@@ -598,7 +598,7 @@ export function FoundationDashboardPage() {
                 {recentInformation.map((info) => (
                   <div
                     key={info.id}
-                    className="group rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 border-l-4 border-l-sky-500 bg-white/90 p-3.5 transition-all duration-200 hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-md dark:border-l-sky-400 dark:bg-card-dark space-y-1.5"
+                    className="group rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 border-l-4 border-l-sky-500 bg-white/90 p-3.5 transition-all duration-200 hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-md dark:border-l-sky-400 dark:bg-card-dark space-y-1.5"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <h4 className="text-xs font-extrabold text-slate-900 group-hover:text-sky-600 dark:text-white dark:group-hover:text-sky-400 transition line-clamp-1">
@@ -642,7 +642,7 @@ export function FoundationDashboardPage() {
                 {recentActivities.map((act) => (
                   <div
                     key={act.id}
-                    className="group flex items-center justify-between gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 border-l-4 border-l-emerald-500 bg-white/90 p-3 transition-all duration-200 hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-md dark:border-l-emerald-400 dark:bg-card-dark"
+                    className="group flex items-center justify-between gap-3 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 border-l-4 border-l-emerald-500 bg-white/90 p-3 transition-all duration-200 hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-md dark:border-l-emerald-400 dark:bg-card-dark"
                   >
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-extrabold text-slate-900 dark:text-white truncate group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition">

@@ -1,3 +1,4 @@
+import AppPagination from '../../components/app/AppPagination'
 import { HeroUiHeader } from "../../components/ui/HeroUiHeader"
 import { motion, AnimatePresence } from 'framer-motion'
 import CustomSelect from "../../components/ui/CustomSelect"
@@ -784,7 +785,7 @@ export default function AttendanceReportPage() {
                       {label}
                     </span>
 
-                    <strong className={`text-xl sm:text-2xl md:text-3xl font-black tabular-nums tracking-tight block ${style.val}`}>
+                    <strong className={`text-3xl sm:text-4xl font-black tabular-nums tracking-tight block ${style.val}`}>
                       {formatAngka(value)}
                     </strong>
                   </div>
@@ -1108,10 +1109,8 @@ export default function AttendanceReportPage() {
                 }}
                 className="h-9 cursor-pointer appearance-none rounded-xl border border-emerald-200/90 bg-emerald-50/20 pl-3 pr-8 text-xs font-semibold text-slate-800 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:text-slate-200"
               >
-                <option value={5}>5</option>
                 <option value={10}>10</option>
-                <option value={15}>15</option>
-                <option value={25}>25</option>
+                <option value={20}>20</option>
                 <option value={50}>50</option>
                 <option value={100}>100</option>
               </CustomSelect>
@@ -1266,12 +1265,13 @@ export default function AttendanceReportPage() {
 
         {/* Footer Pagination */}
         <div className="w-full border-t border-emerald-200/80 bg-emerald-50/30 px-4 py-3 sm:px-6 dark:border-emerald-800/60 dark:bg-emerald-950/20">
-          <Pagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            onPageChange={(page) => setCurrentPage(page)}
-            sideLayout="full"
-          />
+          <AppPagination
+          currentPage={currentPage}
+          totalItems={sortedReports.length}
+          itemsPerPage={perPage}
+          onPageChange={(p) => setCurrentPage(p)}
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 99999 : Number(val) || 10); setCurrentPage(1) }}
+        />
         </div>
       </div>
 
@@ -1351,7 +1351,7 @@ export default function AttendanceReportPage() {
         </div>
 
         {/* Modal Datatable */}
-        <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+        <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
           <table className="w-full text-left text-xs">
             <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
               <tr>

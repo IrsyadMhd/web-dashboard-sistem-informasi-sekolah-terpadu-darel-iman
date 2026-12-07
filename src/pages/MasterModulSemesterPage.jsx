@@ -56,32 +56,11 @@ import {
   SquircleActionButton,
   PrintOptionModal,
 } from '../components/master-data'
-
-const UNIT_BADGES = {
-  TK: { bg: 'bg-emerald-700', text: 'text-white', border: 'border-emerald-600' },
-  TAUD: { bg: 'bg-emerald-700', text: 'text-white', border: 'border-emerald-600' },
-  SD: { bg: 'bg-blue-600', text: 'text-white', border: 'border-blue-500' },
-  SDIT: { bg: 'bg-blue-600', text: 'text-white', border: 'border-blue-500' },
-  MIT: { bg: 'bg-amber-500', text: 'text-white', border: 'border-amber-400' },
-  SMP: { bg: 'bg-cyan-600', text: 'text-white', border: 'border-cyan-500' },
-  SMPIT: { bg: 'bg-cyan-600', text: 'text-white', border: 'border-cyan-500' },
-  SMA: { bg: 'bg-purple-600', text: 'text-white', border: 'border-purple-500' },
-  SMAIT: { bg: 'bg-purple-600', text: 'text-white', border: 'border-purple-500' },
-  MA: { bg: 'bg-purple-700', text: 'text-white', border: 'border-purple-600' },
-  PONPES: { bg: 'bg-emerald-900', text: 'text-white', border: 'border-emerald-800' },
-  MAHAD: { bg: 'bg-amber-800', text: 'text-white', border: 'border-amber-700' },
-}
+import { getEducationUnitCategoryStyle } from '../components/app/EducationUnitBadge'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 function getUnitBadgeStyle(code) {
-  const upper = code?.toUpperCase() || 'SDIT'
-  const foundKey = Object.keys(UNIT_BADGES).find((k) => upper.includes(k))
-  return (
-    UNIT_BADGES[foundKey] || {
-      bg: 'bg-slate-700',
-      text: 'text-white',
-      border: 'border-slate-600',
-    }
-  )
+  return getEducationUnitCategoryStyle(code || 'SDIT')
 }
 
 function initialDetailItem(minggu = 1) {
@@ -278,7 +257,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
   const [filterGuru, setFilterGuru] = useState('')
   const [filterStatus, setFilterStatus] = useState('')
   const [page, setPage] = useState(1)
-  const [perPage, setPerPage] = useState(15)
+  const [perPage, setPerPage] = useState(10)
 
   // Form Modal & Drawer
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -878,7 +857,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
     setFilterKelas('')
     setFilterGuru('')
     setFilterStatus('')
-    setPerPage(15)
+    setPerPage(10)
     setPage(1)
   }
 
@@ -1100,7 +1079,6 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
           id="tabel-modul-semester"
           title="Daftar Modul Semester"
           icon={Book}
-          iconClassName="bg-emerald-50 border border-emerald-200/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm"
           countLabel={`${Number(meta.total ?? 0).toLocaleString('id-ID')} modul`}
           description="Modul sesuai periode, unit, kelas, guru, dan status yang dipilih."
           actions={pageActions}
@@ -1171,27 +1149,11 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                 <option value="Arsip">Arsip</option>
               </MasterFilterSelect>
 
-              <MasterFilterSelect
-                aria-label="Tampilkan per halaman"
-                value={perPage}
-                onChange={(event) => {
-                  setPerPage(Number(event.target.value))
-                  setPage(1)
-                }}
-              >
-                <option value={5}>5 per hal</option>
-                <option value={10}>10 per hal</option>
-                <option value={15}>15 per hal</option>
-                <option value={25}>25 per hal</option>
-                <option value={50}>50 per hal</option>
-                <option value={100}>100 per hal</option>
-              </MasterFilterSelect>
-
               <button
                 type="button"
                 onClick={resetFilters}
-                disabled={!search && !filterTahun && filterUnit === (canViewAllUnits ? '' : effectiveUserUnitId) && !filterSemester && !filterKelas && !filterGuru && !filterStatus && perPage === 15}
-                className="inline-flex items-center justify-center gap-1.5 px-4 h-9 w-full sm:w-auto sm:ml-auto rounded-[14px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] text-emerald-700 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition cursor-pointer disabled:opacity-40"
+                disabled={!search && !filterTahun && filterUnit === (canViewAllUnits ? '' : effectiveUserUnitId) && !filterSemester && !filterKelas && !filterGuru && !filterStatus && perPage === 10}
+                className="inline-flex items-center justify-center gap-1.5 px-4 h-9 w-full sm:w-auto sm:ml-auto rounded-[14px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-slate-200 hover:bg-slate-300 dark:bg-[#1B2433] text-emerald-700 dark:text-emerald-300 text-xs font-semibold dark:hover:bg-emerald-950/40 transition cursor-pointer disabled:opacity-40"
                 title="Reset Filter"
               >
                 <RefreshCw className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -1216,7 +1178,9 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
             icon: <Copy className="w-4 h-4 text-slate-500" />,
             onClick: () => handleConfirmDuplikasi(item),
           }]}
-          actionColumnLabel="AKSI"
+          actionColumnLabel=""
+        
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
         />
 
         {/* CRUD MODAL FORM */}
@@ -1588,7 +1552,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                         Kode Modul (Auto Generate)
                       </label>
                       <div className="flex gap-2">
-                        <input
+                        <IconInput
                           type="text"
                           placeholder="Kode unik modul semester"
                           value={formData.kode_modul}
@@ -1625,7 +1589,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                     <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
                       Nama Modul Semester <span className="text-rose-500">*</span>
                     </label>
-                    <input
+                    <IconInput
                       type="text"
                       placeholder="Contoh: Modul Semester 1 Matematika Terpadu Kelas VII"
                       value={formData.nama_modul}
@@ -1647,26 +1611,26 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
                         ATP (Alur Tujuan Pembelajaran)
                       </label>
-                      <textarea
+                      <IconTextarea
                         rows={3}
                         placeholder="Tuliskan alur tujuan pembelajaran..."
                         value={formData.atp}
                         onChange={(e) => setFormData({ ...formData, atp: e.target.value })}
                         className="w-full p-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
-                      ></textarea>
+                      ></IconTextarea>
                     </div>
 
                     <div>
                       <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
                         CP (Capaian Pembelajaran)
                       </label>
-                      <textarea
+                      <IconTextarea
                         rows={3}
                         placeholder="Tuliskan capaian pembelajaran semester..."
                         value={formData.cp}
                         onChange={(e) => setFormData({ ...formData, cp: e.target.value })}
                         className="w-full p-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
-                      ></textarea>
+                      ></IconTextarea>
                     </div>
                   </div>
 
@@ -1674,13 +1638,13 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                     <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
                       Tujuan Pembelajaran Spesifik
                     </label>
-                    <textarea
+                    <IconTextarea
                       rows={2}
                       placeholder="Detail tujuan spesifik yang ingin dicapai..."
                       value={formData.tujuan_pembelajaran}
                       onChange={(e) => setFormData({ ...formData, tujuan_pembelajaran: e.target.value })}
                       className="w-full p-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
-                    ></textarea>
+                    ></IconTextarea>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1688,7 +1652,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
                         Alokasi Jam Pelajaran (JP)
                       </label>
-                      <input
+                      <IconInput
                         type="number"
                         min={1}
                         value={formData.alokasi_jam}
@@ -1701,7 +1665,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
                         Jumlah Pertemuan
                       </label>
-                      <input
+                      <IconInput
                         type="number"
                         min={1}
                         value={formData.jumlah_pertemuan}
@@ -1716,7 +1680,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
                         Metode Pembelajaran
                       </label>
-                      <input
+                      <IconInput
                         type="text"
                         placeholder="Contoh: Problem Based Learning, Ceramah, Diskusi"
                         value={formData.metode_pembelajaran}
@@ -1753,7 +1717,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
                         Target Nilai Minimum (KKM)
                       </label>
-                      <input
+                      <IconInput
                         type="number"
                         min={0}
                         max={100}
@@ -1769,7 +1733,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
                         Target Kehadiran (%)
                       </label>
-                      <input
+                      <IconInput
                         type="number"
                         min={0}
                         max={100}
@@ -1787,26 +1751,26 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
                         Target Hafalan (Integrasi Tahfizh)
                       </label>
-                      <textarea
+                      <IconTextarea
                         rows={2}
                         placeholder="Contoh: Surah Al-Mulk ayat 1-30..."
                         value={formData.target_hafalan}
                         onChange={(e) => setFormData({ ...formData, target_hafalan: e.target.value })}
                         className="w-full p-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
-                      ></textarea>
+                      ></IconTextarea>
                     </div>
 
                     <div>
                       <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
                         Target Proyek Pembelajaran
                       </label>
-                      <textarea
+                      <IconTextarea
                         rows={2}
                         placeholder="Contoh: Pembuatan Miniatur Rumah Ramah Lingkungan..."
                         value={formData.target_proyek}
                         onChange={(e) => setFormData({ ...formData, target_proyek: e.target.value })}
                         className="w-full p-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
-                      ></textarea>
+                      ></IconTextarea>
                     </div>
                   </div>
 
@@ -1878,7 +1842,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                     </button>
                   </div>
 
-                  <div className="overflow-x-auto border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl">
+                  <div className="overflow-x-auto border-2 border-emerald-300 dark:border-emerald-700/80 rounded-[22px] shadow-md shadow-emerald-500/10">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-emerald-950 dark:text-emerald-200 font-extrabold uppercase tracking-wider text-xs">
                         <tr>
@@ -1893,7 +1857,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                         {formData.details?.map((detail, idx) => (
                           <tr key={idx} className="hover:bg-emerald-50/30 dark:hover:bg-emerald-950/20">
                             <td className="p-2 text-center">
-                              <input
+                              <IconInput
                                 type="number"
                                 min={1}
                                 value={detail.minggu}
@@ -1902,7 +1866,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                               />
                             </td>
                             <td className="p-2">
-                              <input
+                              <IconInput
                                 type="text"
                                 placeholder="Nama Materi minggu ini..."
                                 value={detail.materi}
@@ -1911,7 +1875,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                               />
                             </td>
                             <td className="p-2">
-                              <input
+                              <IconInput
                                 type="text"
                                 placeholder="Target ATP minggu ini..."
                                 value={detail.atp}
@@ -1921,7 +1885,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                             </td>
                             <td className="p-2">
                               <div className="flex items-center gap-1.5">
-                                <input
+                                <IconInput
                                   type="number"
                                   min={1}
                                   placeholder="JP"
@@ -1929,7 +1893,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                                   onChange={(e) => handleUbahDetailMateri(idx, 'jp', parseInt(e.target.value) || 2)}
                                   className="w-14 text-center p-1 rounded border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 font-bold"
                                 />
-                                <input
+                                <IconInput
                                   type="text"
                                   placeholder="Ket / Kuis"
                                   value={detail.keterangan}
@@ -1991,7 +1955,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
                         Bobot Tugas (%)
                       </label>
-                      <input
+                      <IconInput
                         type="number"
                         min={0}
                         max={100}
@@ -2005,7 +1969,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
                         Bobot Kuis (%)
                       </label>
-                      <input
+                      <IconInput
                         type="number"
                         min={0}
                         max={100}
@@ -2019,7 +1983,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
                         Bobot Projek (%)
                       </label>
-                      <input
+                      <IconInput
                         type="number"
                         min={0}
                         max={100}
@@ -2033,7 +1997,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
                         Bobot UTS (%)
                       </label>
-                      <input
+                      <IconInput
                         type="number"
                         min={0}
                         max={100}
@@ -2047,7 +2011,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">
                         Bobot UAS (%)
                       </label>
-                      <input
+                      <IconInput
                         type="number"
                         min={0}
                         max={100}
@@ -2116,10 +2080,10 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
             {/* Rincian Materi Table */}
             <div className="mb-6">
               <h4 className="font-bold text-slate-900 dark:text-white text-xs uppercase mb-2">Rincian Materi Mingguan ({detailModul.details?.length || 0})</h4>
-              <div className="overflow-x-auto border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl text-xs">
+              <div className="overflow-x-auto border-2 border-emerald-300 dark:border-emerald-700/80 rounded-[22px] text-xs shadow-md shadow-emerald-500/10">
                 <table className="w-full text-left border-collapse">
                   <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
-                    <tr className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
+                    <tr className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 text-slate-700 dark:text-slate-200 font-bold">
                       <th className="p-2 text-center">Minggu</th>
                       <th className="p-2">Materi</th>
                       <th className="p-2 text-center">JP</th>

@@ -64,6 +64,7 @@ import {
   SmartScrollFab
 } from '../../components/common'
 import HeroUiFilterSelect from '../../components/ui/HeroUiFilterSelect'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const containerVariants = {
   hidden: { opacity: 0, y: 15 },
@@ -827,7 +828,7 @@ export function FoundationProfilePage() {
           <form id="edit-profile-form" onSubmit={handleSaveProfile} className="space-y-4 text-xs">
             <div className="space-y-1">
               <label className="font-bold text-slate-700 dark:text-slate-300">Nama Panggilan</label>
-              <input
+              <IconInput
                 type="text"
                 placeholder="Contoh: Pak H. Ahmad"
                 value={editForm.nama_panggilan}
@@ -838,7 +839,7 @@ export function FoundationProfilePage() {
 
             <div className="space-y-1">
               <label className="font-bold text-slate-700 dark:text-slate-300">Nomor HP / Whatsapp</label>
-              <input
+              <IconInput
                 type="text"
                 required
                 placeholder="08xxxxxxxxxx"
@@ -850,7 +851,7 @@ export function FoundationProfilePage() {
 
             <div className="space-y-1">
               <label className="font-bold text-slate-700 dark:text-slate-300">Alamat Email</label>
-              <input
+              <IconInput
                 type="email"
                 required
                 placeholder="email@domain.com"
@@ -862,7 +863,7 @@ export function FoundationProfilePage() {
 
             <div className="space-y-1">
               <label className="font-bold text-slate-700 dark:text-slate-300">Alamat Lengkap</label>
-              <textarea
+              <IconTextarea
                 rows={3}
                 placeholder="Alamat domisili..."
                 value={editForm.alamat}

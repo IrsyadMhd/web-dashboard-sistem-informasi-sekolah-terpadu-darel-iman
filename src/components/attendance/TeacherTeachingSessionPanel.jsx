@@ -3,6 +3,7 @@ import { Camera, Clock3, Play, QrCode, Radio, RefreshCw, Square, XCircle, Chevro
 import { AppBadge, AppButton, AppCard, AppModal } from '../app'
 import { teacherTeachingService } from '../../services/teacherTeachingService'
 import { requestCameraStream, parseCameraError, isBarcodeDetectorSupported } from '../../utils/cameraHelper'
+import { IconInput } from '@/components/ui/IconField'
 
 const statusVariant = {
  hadir: 'success',
@@ -275,7 +276,7 @@ export default function TeacherTeachingSessionPanel({ onNotify, isModal = false 
  <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
  <label className="min-w-0 flex-1">
  <span className="mb-1.5 block text-xs font-bold text-slate-600 dark:text-slate-300">QR token kartu guru / scanner USB</span>
- <input
+ <IconInput
  value={qrToken}
  onChange={(event) => setQrToken(event.target.value)}
  onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); submitCard() } }}
@@ -403,7 +404,7 @@ export default function TeacherTeachingSessionPanel({ onNotify, isModal = false 
  <button
  type="button"
  onClick={startCamera}
- className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white shadow transition border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white shadow transition border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
  >
  <RefreshCw className="h-3 w-3" /> Coba Nyalakan Ulang
  </button>

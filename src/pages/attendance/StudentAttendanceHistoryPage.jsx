@@ -2,6 +2,7 @@ import {
   KpiStatCard
 } from '../../components/app'
 import CustomSelect from "../../components/ui/CustomSelect"
+import { HeroUiHeader } from '../../components/ui/HeroUiHeader'
 import {
   useCallback,
   useEffect,
@@ -39,6 +40,7 @@ import {
 import {
   DatePicker
 } from '@/components/ui/date-picker'
+import PageContainer from '../../components/app/PageContainer'
 
 const unwrap = (response) => response?.data?.data || response?.data || []
 const formatDate = (value) =>
@@ -341,6 +343,7 @@ export default function StudentAttendanceHistoryPage() {
  )
 
  return (
+ <PageContainer maxW="7xl" className="pb-12">
  <motion.div initial="hidden" animate="visible" variants={containerVariants} className="space-y-6">
  {/* BREADCRUMB NAV */}
  <AppBreadcrumb
@@ -351,58 +354,30 @@ export default function StudentAttendanceHistoryPage() {
  ]}
  />
 
- {/* MODERN HERO CARD HEADER (MATCHING PORTAL ORANG TUA / SISWA STYLE) */}
+ {/* MODERN HERO CARD HEADER (Canonical HeroUI Header) */}
  <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
- <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
-
- <div className="relative z-10 flex flex-col gap-3">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-4 min-w-0">
-              <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
- 
-            <CalendarRange className="size-6 sm:size-7 text-white" />
- </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2.5 flex-wrap">
- <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
- 
-                  <Sparkles className="size-3 animate-pulse text-white" />
- Arsip Presensi Siswa
- </span>
- <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
- {filtered.length} Record Terpilih
- </span>
- </div>
- <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
- Riwayat & Historis Kehadiran
- </h1>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 shrink-0">
- <Button
- type="button"
- variant="primary"
- appearance="fill"
- size="sm"
- onClick={load}
- disabled={loading}
- prefixIcon={<RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />}
- className="!bg-white dark:bg-[#1B2433] !from-emerald-600 !to-teal-600 ! font-bold shadow-sm cursor-pointer"
- >
- Segarkan
- </Button>
-          </div>
-          </div>
-
-          <div className="w-full pt-2 border-t border-emerald-500/20 dark:border-emerald-500/30">
-            <p className="w-full text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
- Arsip lengkap riwayat presensi harian siswa berdasarkan rentang tanggal, status kehadiran (Hadir, Sakit, Izin, Alpa, Terlambat), dan mata pelajaran.
- </p>
-          </div>
-        </div>
-      </div>
-    </motion.div>
+ <HeroUiHeader
+   title="Riwayat & Historis Kehadiran"
+   description="Arsip lengkap riwayat presensi harian siswa berdasarkan rentang tanggal, status kehadiran (Hadir, Sakit, Izin, Alpa, Terlambat), dan mata pelajaran."
+   icon={CalendarRange}
+   roleBadge={{ text: 'Arsip Presensi Siswa', icon: Sparkles }}
+   chips={[`${filtered.length} Data Terpilih`]}
+   actions={
+     <Button
+       type="button"
+       variant="primary"
+       appearance="fill"
+       size="sm"
+       onClick={load}
+       disabled={loading}
+       prefixIcon={<RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />}
+       className="font-bold shadow-sm cursor-pointer"
+     >
+       Segarkan
+     </Button>
+   }
+ />
+ </motion.div>
 
  {/* HeroUI Card KPI Metric Grid */}
  <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
@@ -575,6 +550,7 @@ export default function StudentAttendanceHistoryPage() {
  )}
  </motion.section>
  </motion.div>
+ </PageContainer>
  )
 }
 

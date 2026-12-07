@@ -447,7 +447,7 @@ export default function MasterStatusSiswaPage() {
   const renderMobileCard = ({ row: item }) => {
     const colorConfig = BADGE_COLOR_MAP[item.badge_color] || BADGE_COLOR_MAP.emerald
     return (
-      <div className="p-4 bg-white dark:bg-[#1B2433] rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs space-y-3">
+      <div className="p-4 bg-white dark:bg-[#1B2433] rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 font-mono text-xs font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
@@ -572,10 +572,8 @@ export default function MasterStatusSiswaPage() {
           countLabel={`${filteredList.length} Status`}
           description="Menampilkan seluruh status siswa aktif & arsip dari database"
           icon={<Tag className="size-4.5 text-white" strokeWidth={2.2} />}
-          iconClassName="!bg-emerald-600 !text-white !border-emerald-600 !rounded-xl !size-8.5 shadow-xs"
           className="mt-6 scroll-mt-6 rounded-2xl border-2 border-emerald-500/25 dark:border-emerald-600/35 shadow-md shadow-emerald-500/10"
           fullBleed={true}
-          headerClassName="bg-emerald-500/10 dark:bg-emerald-950/40 border-b border-emerald-500/20 dark:border-emerald-800/40 px-5 py-4 min-h-[72px]"
           actions={
             canManage ? (
               <PageToolbarActions
@@ -975,7 +973,7 @@ export default function MasterStatusSiswaPage() {
  <button
  type="button"
  onClick={handleDownloadTemplate}
- className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold transition shadow-xs cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold transition shadow-xs cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
  >
  <Download className="size-3.5" />
  <span>Template</span>

@@ -822,7 +822,6 @@ export default function MasterTahunAjaranPage({
  <AppDataTable
  title="Daftar Tahun Ajaran"
  icon={CalendarDays}
- iconClassName="bg-emerald-50 border border-emerald-200 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 shadow-sm"
  description="Pengaturan seluruh periode kalender akademik sekolah."
  countLabel={`${Number(meta.total ?? listData.length).toLocaleString('id-ID')} periode`}
  actions={pageActions}
@@ -938,7 +937,6 @@ export default function MasterTahunAjaranPage({
    <AppDataTable
      title="Daftar Semester Resmi (Ganjil & Genap)"
      icon={Layers}
-     iconClassName="bg-emerald-50 border border-emerald-200 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 shadow-sm"
      description="Pengelolaan Semester Ganjil dan Genap yang terhubung dengan Tahun Ajaran dan AcademicPeriodService."
      countLabel={`${Number(semesterMeta.total ?? semesterList.length).toLocaleString('id-ID')} semester`}
      actions={
@@ -1200,7 +1198,7 @@ export default function MasterTahunAjaranPage({
  <th className="px-3 py-2">Keterangan</th>
  </tr>
  </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-slate-800">
+ <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
  {duplicateModalData.duplicates.map((item, idx) => (
  <tr key={idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
  <td className="px-3 py-2 font-mono text-slate-500">{item.baris}</td>

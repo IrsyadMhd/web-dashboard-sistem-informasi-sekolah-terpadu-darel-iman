@@ -68,7 +68,7 @@ export function checkSessionValidity(state) {
 
   // In PWA installed app mode, session persists indefinitely unless app is not used for 3 consecutive days (72 hours)
   if (isPwa) {
-    const rawLastActivity = state?.lastActivityTime || localStorage.getItem('school_erp_last_activity') || sessionStorage.getItem('school_erp_last_activity')
+    const rawLastActivity = localStorage.getItem('school_erp_last_activity') || sessionStorage.getItem('school_erp_last_activity') || state?.lastActivityTime
     const lastActivityTime = rawLastActivity ? parseInt(rawLastActivity, 10) : null
     if (lastActivityTime && !isNaN(lastActivityTime)) {
       if (Date.now() - lastActivityTime > PWA_INACTIVITY_MAX_MS) {
@@ -207,7 +207,6 @@ export const useAuthStore = create((set, get) => ({
     } catch {
       // Ignore storage errors
     }
-    set({ lastActivityTime: nowMs })
   },
 
   isSessionValid: () => {

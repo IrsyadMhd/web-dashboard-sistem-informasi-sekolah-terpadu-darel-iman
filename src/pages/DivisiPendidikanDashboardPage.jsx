@@ -574,7 +574,7 @@ export default function DivisiPendidikanDashboardPage() {
  {
  value: '',
  label: 'Ringkasan Dashboard Saja (Tutup Workspace)',
- subtext: 'Tutup panel in-page dan fokus pada metrik KPI utama',
+ subtext: 'Tutup panel modul dan kembali ke ringkasan KPI utama',
  },
  ...WORKSPACE_MODULES.map((m) => ({
  value: m.key,
@@ -644,9 +644,9 @@ export default function DivisiPendidikanDashboardPage() {
                     onClick={() => fetchDashboard(selectedUnit)}
                     disabled={loading}
                     aria-label="Segarkan Data Monitoring"
-                    className="size-9 flex items-center justify-center p-0 rounded-xl border-2 border-emerald-300/80 bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300 shadow-2xs hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+                    className="size-9 flex items-center justify-center p-0 rounded-xl border border-emerald-300 dark:border-emerald-700/80 bg-emerald-100/80 hover:bg-emerald-200/80 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 shadow-xs transition-all active:scale-95 cursor-pointer disabled:opacity-50"
                   >
-                    <RefreshCw className={loading ? "size-4 animate-spin text-emerald-700" : "size-4 text-emerald-700 dark:text-emerald-300"} />
+                    <RefreshCw className={loading ? "size-4 animate-spin text-emerald-700 dark:text-emerald-300" : "size-4 text-emerald-700 dark:text-emerald-300"} />
                   </button>
                 </UiTooltip>
               </div>
@@ -657,7 +657,7 @@ export default function DivisiPendidikanDashboardPage() {
  {/* Unit Scope Filter Bar with Hero UI Dropdown */}
  <motion.div
  variants={itemVariants}
- className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-card-dark p-4 shadow-sm dark:border-emerald-800/60 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-[#1B2433]"
+ className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-4 sm:p-5 shadow-md shadow-emerald-500/10"
  >
  <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
  <div className="flex items-center gap-2.5">
@@ -711,15 +711,14 @@ export default function DivisiPendidikanDashboardPage() {
  </div>
 
  {canSelectUnit && selectedUnitFilter && (
- <Button
- variant="outline"
- size="sm"
+ <button
+ type="button"
  onClick={() => setSelectedUnitFilter('')}
- className="h-9 shrink-0 gap-1.5 rounded-xl border-emerald-200/80 dark:border-emerald-800/60 text-emerald-700 hover:bg-emerald-100/60 dark:border-emerald-800/60 dark:text-emerald-300 dark:hover:bg-emerald-900/40 text-xs font-bold cursor-pointer"
+ className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 px-3.5 text-xs font-black shadow-2xs transition-all active:scale-95 cursor-pointer"
  >
  <RefreshCcw className="h-3.5 w-3.5" />
  Reset Filter
- </Button>
+ </button>
  )}
  </div>
  </div>
@@ -807,7 +806,7 @@ export default function DivisiPendidikanDashboardPage() {
  {context.tahun_ajaran ? `Tahun Ajaran ${context.tahun_ajaran.nama}` : 'Tahun Ajaran 2026/2027'}
  </AppBadge>
  <AppBadge variant="info" size="sm">
- {context.semester ? `Semester ${context.semester.nama}` : 'Semester Ganjil'}
+ {context.semester?.nama ? (/^semester\b/i.test(context.semester.nama) ? context.semester.nama : `Semester ${context.semester.nama}`) : 'Semester Ganjil'}
  </AppBadge>
  <AppBadge variant="purple" size="sm">
  Scope: Pengawasan Akademik
@@ -823,7 +822,7 @@ export default function DivisiPendidikanDashboardPage() {
  {/* Dropdown List dengan Style Hero UI */}
  <div className="w-full lg:w-96 shrink-0 space-y-1">
  <label className="block text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">
- Navigasi Modul (Hero UI Dropdown)
+ Navigasi Modul Kerja
  </label>
  <HeroUiFilterSelect
  value={activeWorkspaceTab || ''}
@@ -843,7 +842,7 @@ export default function DivisiPendidikanDashboardPage() {
  <div className="space-y-2">
  <div className="flex items-center justify-between">
  <span className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
- Pintasan Cepat Modul (In-Page Trigger):
+ Pintasan Cepat Modul:
  </span>
  {activeWorkspaceTab && (
  <button
@@ -857,37 +856,57 @@ export default function DivisiPendidikanDashboardPage() {
  )}
  </div>
 
- <div className="flex flex-wrap items-center gap-2 py-1">
+ <div className="grid grid-cols-2 sm:grid-cols-4 gap-3" role="tablist" aria-label="Pintasan Cepat Modul Divisi Pendidikan">
  {WORKSPACE_MODULES.map((tab) => {
  const isActive = activeWorkspaceTab === tab.key
  const Icon = tab.icon
- const theme = MODULE_THEMES[tab.tone] || MODULE_THEMES.emerald
+ const iconBoxByTone = {
+ emerald: 'bg-emerald-600 shadow-sm',
+ purple: 'bg-purple-600 shadow-sm',
+ amber: 'bg-amber-500 shadow-sm',
+ sky: 'bg-sky-600 shadow-sm',
+ pink: 'bg-pink-600 shadow-sm',
+ rose: 'bg-rose-600 shadow-sm',
+ cyan: 'bg-cyan-600 shadow-sm',
+ }
+ const badgeByTone = {
+ emerald: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
+ purple: 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300',
+ amber: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
+ sky: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
+ pink: 'bg-pink-100 text-pink-800 dark:bg-pink-950 dark:text-pink-300',
+ rose: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
+ cyan: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300',
+ }
  return (
- <button
+ <motion.button
  key={tab.key}
  type="button"
+ role="tab"
+ aria-selected={isActive}
+ whileHover={{ scale: 1.03, y: -2 }}
+ whileTap={{ scale: 0.97 }}
+ transition={{ type: 'spring', stiffness: 400, damping: 25 }}
  onClick={() => handleSelectTab(isActive ? '' : tab.key)}
- className={`group relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-black transition-all duration-200 cursor-pointer border ${
+ title={`${tab.fullTitle} (${tab.tag})`}
+ className={`flex flex-col items-center justify-center p-3.5 rounded-xl border transition-all text-center group cursor-pointer ${
  isActive
- ? theme.active
- : theme.inactive
+ ? 'border-emerald-600 dark:border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/40 shadow-md ring-2 ring-emerald-600/30'
+ : 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/60 dark:hover:bg-emerald-950/40 hover:shadow-md'
  }`}
  >
- <span className={`flex size-6 shrink-0 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-110 ${
- isActive ? 'bg-white/20' : theme.iconBgInactive
+ <div className={`p-2.5 rounded-xl ${iconBoxByTone[tab.tone] || iconBoxByTone.emerald} mb-2 shrink-0 group-hover:scale-110 transition ${isActive ? 'ring-2 ring-emerald-500/40 shadow-xs' : ''}`}>
+ <Icon className="w-5 h-5 text-white" />
+ </div>
+ <span className={`font-bold text-xs leading-tight transition-colors ${
+ isActive ? 'text-emerald-900 dark:text-emerald-200 font-black' : 'text-slate-800 dark:text-slate-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-400'
  }`}>
- <Icon className={`size-3.5 shrink-0 ${isActive ? 'text-white' : theme.iconInactive}`} />
+ {tab.label}
  </span>
- <span className="tracking-tight">{tab.label}</span>
- <span className={`text-[9.5px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md transition-colors ${
- isActive ? theme.badgeActive : theme.badgeInactive
- }`}>
+ <span className={`mt-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${badgeByTone[tab.tone] || badgeByTone.emerald}`}>
  {tab.tag}
  </span>
- {isActive && (
- <span className="size-1.5 rounded-full bg-white animate-pulse" />
- )}
- </button>
+ </motion.button>
  )
  })}
  </div>
@@ -905,41 +924,38 @@ export default function DivisiPendidikanDashboardPage() {
  animate={{ opacity: 1, y: 0, scale: 1 }}
  exit={{ opacity: 0, y: -16, scale: 0.99 }}
  transition={{ duration: 0.25 }}
- className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 sm:p-6 shadow-xl shadow-sm dark:border-emerald-800/60 dark:bg-card-dark"
+ className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-5 sm:p-6 shadow-md shadow-emerald-500/10"
  >
- {/* Dynamic Top Gradient Stripe per Module */}
-
- {/* Header In-Page Workspace Panel */}
- <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-5 border-b border-emerald-200/80 dark:border-emerald-800/80">
- <div className="flex items-start gap-3">
-                  <div className={`flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${(MODULE_THEMES[activeModuleMeta?.tone] || MODULE_THEMES.emerald).heroIcon} text-white shadow-md border-0`}>
- {activeModuleMeta?.icon && React.createElement(activeModuleMeta.icon, { className: 'size-5.5 text-white' })}
+ {/* Header In-Page Workspace Panel (HeroUI Standard) */}
+ <div className="relative z-10 -mx-5 -mt-5 sm:-mx-6 sm:-mt-6 mb-5 px-5 sm:px-6 py-4 border-b-2 border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-[#D5F2E3] via-emerald-50/90 to-teal-50/80 dark:from-[#112a22] dark:via-emerald-950/50 dark:to-slate-900/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+ <div className="flex items-center gap-3.5 min-w-0">
+ <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40">
+ {activeModuleMeta?.icon && React.createElement(activeModuleMeta.icon, { className: 'size-6 text-white' })}
  </div>
- <div>
+ <div className="min-w-0">
  <div className="flex items-center gap-2 flex-wrap">
- <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
+ <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight">
  {activeModuleMeta?.fullTitle}
  </h2>
- <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${(MODULE_THEMES[activeModuleMeta?.tone] || MODULE_THEMES.emerald).badgeInactive}`}>
- In-Page Workspace: {activeModuleMeta?.tag}
+ <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-600 text-white shadow-2xs">
+ Modul: {activeModuleMeta?.tag}
  </span>
  </div>
- <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+ <p className="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">
  {activeModuleMeta?.subtext}
  </p>
  </div>
  </div>
 
  <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
- <Button
- size="sm"
- variant="outline"
+ <button
+ type="button"
  onClick={() => handleSelectTab('')}
- className="text-xs font-bold rounded-xl border-emerald-300 dark:border-emerald-800/60 hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 text-slate-600 dark:text-slate-300 cursor-pointer"
+ className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl text-xs font-black bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-2xs transition-all active:scale-95 cursor-pointer"
  >
- <ChevronUp className="size-3.5 mr-1 text-slate-500" />
+ <ChevronUp className="size-3.5" />
  Tutup Panel
- </Button>
+ </button>
  </div>
  </div>
 

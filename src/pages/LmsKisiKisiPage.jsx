@@ -85,6 +85,8 @@ import {
   RotateCcw,
   Printer
 } from 'lucide-react'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.05, delayChildren: 0.02 } } }
 const itemVariants = { hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } } }
@@ -358,7 +360,7 @@ function HarmonizedDeleteModal({ isOpen, onClose, onConfirm, item, isSubmitting 
  type="button"
  onClick={onClose}
  disabled={isSubmitting}
- className="h-9 px-4 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-white text-xs font-bold text-slate-700 hover:bg-white hover:bg-emerald-50/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition cursor-pointer"
+ className="h-9 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-200 hover:bg-slate-300 dark:border-emerald-700/80 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-700 transition cursor-pointer"
  >
  Batal
  </button>
@@ -466,9 +468,7 @@ function HeroUiModalSelect({
  }`}
  >
  <div className="flex items-center gap-2 truncate">
- {IconComponent && (
- <IconComponent className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
+ {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
  {selectedOption ? (
  <span className="truncate">{selectedOption.label}</span>
  ) : (
@@ -1372,6 +1372,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
                   { value: '', label: 'Semua Status' },
                   { value: '1', label: 'Aktif' },
                   { value: '0', label: 'Nonaktif' },
+
                 ]}
               />
 
@@ -1379,7 +1380,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 bg-white dark:bg-emerald-600 px-3 text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors ml-auto font-medium"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 dark:border-emerald-700/80 bg-slate-200 hover:bg-slate-300 dark:bg-emerald-600 px-3 text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors ml-auto font-medium"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   <span>Reset Filter</span>
@@ -1546,7 +1547,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
  >
  <form id="lms-kisi-kisi-form" onSubmit={handleSubmit} className="space-y-5">
  <div><label className={labelCls}>Judul Kisi-kisi Ujian *</label>
- <input type="text" required placeholder="Contoh: Kisi-kisi PTS Gasal Matematika Kelas 8" value={formData.judul_kisi} onChange={(e) => setFormData({ ...formData, judul_kisi: e.target.value })} className={inputCls} /></div>
+ <IconInput type="text" required placeholder="Contoh: Kisi-kisi PTS Gasal Matematika Kelas 8" value={formData.judul_kisi} onChange={(e) => setFormData({ ...formData, judul_kisi: e.target.value })} className={inputCls} /></div>
  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
  <HeroUiModalSelect
  label="Mata Pelajaran"
@@ -1653,9 +1654,9 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
  </div>
  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
  <div><label className={labelCls}>Jumlah Soal Target *</label>
- <input type="number" required min="1" value={formData.jumlah_soal} onChange={(e) => setFormData({ ...formData, jumlah_soal: parseInt(e.target.value) || 0 })} className={inputCls} /></div>
+ <IconInput type="number" required min="1" value={formData.jumlah_soal} onChange={(e) => setFormData({ ...formData, jumlah_soal: parseInt(e.target.value) || 0 })} className={inputCls} /></div>
  <div><label className={labelCls}>Alokasi Waktu (Menit) *</label>
- <input type="number" required min="5" value={formData.alokasi_waktu_menit} onChange={(e) => setFormData({ ...formData, alokasi_waktu_menit: parseInt(e.target.value) || 0 })} className={inputCls} /></div>
+ <IconInput type="number" required min="5" value={formData.alokasi_waktu_menit} onChange={(e) => setFormData({ ...formData, alokasi_waktu_menit: parseInt(e.target.value) || 0 })} className={inputCls} /></div>
  </div>
  <HeroUiModalSelect
  label="Level Kognitif Bloom"
@@ -1673,7 +1674,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
  {[{ key: 'pg', label: 'Pilihan Ganda (%)', sortable: true }, { key: 'isian', label: 'Isian (%)', sortable: true }, { key: 'esai', label: 'Esai (%)', sortable: true }].map(({ key, label }) => (
  <div key={key}>
  <label className="block text-[10px] font-semibold text-slate-400 mb-1">{label}</label>
- <input type="number" min="0" max="100" value={formData.distribusi_bobot?.[key] ?? 0} onChange={(e) => handleDistribusiChange(key, e.target.value)}
+ <IconInput type="number" min="0" max="100" value={formData.distribusi_bobot?.[key] ?? 0} onChange={(e) => handleDistribusiChange(key, e.target.value)}
  className={`w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border rounded-xl text-sm text-center font-semibold outline-none focus:ring-2 transition ${distribusiError ? 'border-rose-300 focus:ring-rose-400/30' : 'border-emerald-200/80 dark:border-emerald-700/80 focus:ring-emerald-500/40 focus:border-emerald-600'}`} />
  </div>
  ))}
@@ -1706,7 +1707,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
  )}
  </div>
  <div><label className={labelCls}>Uraian Indikator / Kompetensi Dasar</label>
- <textarea rows="3" placeholder="Tuliskan materi pokok atau indikator pencapaian..." value={formData.kompetensi_dasar} onChange={(e) => setFormData({ ...formData, kompetensi_dasar: e.target.value })} className={`${inputCls} resize-none`} /></div>
+ <IconTextarea rows="3" placeholder="Tuliskan materi pokok atau indikator pencapaian..." value={formData.kompetensi_dasar} onChange={(e) => setFormData({ ...formData, kompetensi_dasar: e.target.value })} className={`${inputCls} resize-none`} /></div>
  <div className="flex items-center gap-3 pt-1">
  <label className={labelCls + ' mb-0'}>Status</label>
  <button type="button" onClick={() => setFormData((p) => ({ ...p, status: !p.status }))}

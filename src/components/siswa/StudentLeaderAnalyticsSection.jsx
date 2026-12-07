@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useEffect } from 'react'
+import { AppPagination } from '../app'
 import {
  Trophy,
  Medal,
@@ -266,6 +267,16 @@ export default function StudentLeaderAnalyticsSection({
  )
  }, [rank4PlusRankings, tableSearch])
 
+ const [tablePage, setTablePage] = useState(1)
+ const [tablePerPage, setTablePerPage] = useState(10)
+ useEffect(() => { setTablePage(1) }, [activeTab, tableSearch, tablePerPage])
+ const paginatedTableRows = useMemo(() => {
+   if (String(tablePerPage) === 'all') return filteredTableRows
+   const size = Number(tablePerPage) || 10
+   const start = (tablePage - 1) * size
+   return filteredTableRows.slice(start, start + size)
+ }, [filteredTableRows, tablePage, tablePerPage])
+
  // Calculations for Movement Summary with dynamic student count and zero fallback
  const movementTotals = useMemo(() => {
  let baru = 0
@@ -489,7 +500,7 @@ export default function StudentLeaderAnalyticsSection({
  </div>
 
  {/* Category Tabs Filter */}
- <div className="flex flex-nowrap items-center gap-1.5 bg-emerald-50/90 dark:bg-emerald-950/60 p-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shrink-0 overflow-x-auto">
+ <div className="flex flex-nowrap items-center gap-1.5 bg-emerald-50/90 dark:bg-emerald-950/60 p-1 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shrink-0 overflow-x-auto shadow-md shadow-emerald-500/10">
  {[
  { id: 'tahfizh', label: '📖 Tahfizh per Kelas' },
  { id: 'akademik', label: '🎓 3 Terbaik Akademik' },
@@ -660,7 +671,7 @@ export default function StudentLeaderAnalyticsSection({
                 <TableHead className="py-3.5 px-4 bg-transparent">Identitas Siswa & Rombel</TableHead>
                 <TableHead className="py-3.5 px-4 bg-transparent">Capaian Prestasi</TableHead>
                 <TableHead className="py-3.5 px-4 bg-transparent text-center">Status</TableHead>
-                <TableHead className="w-16 text-center py-3.5 px-4 bg-transparent">Aksi</TableHead>
+                <TableHead className="w-16 text-center py-3.5 px-4 bg-transparent"></TableHead>
               </TableRow>
             </TableHeader>
 
@@ -672,8 +683,9 @@ export default function StudentLeaderAnalyticsSection({
                   </TableCell>
                 </TableRow>
               ) : (
-                filteredTableRows.map((item, idx) => {
-                  const rankNum = idx + 4
+                paginatedTableRows.map((item, idx) => {
+                  const rankOffset = String(tablePerPage) === 'all' ? 0 : (tablePage - 1) * (Number(tablePerPage) || 10)
+                  const rankNum = rankOffset + idx + 4
                   return (
                     <TableRow
                       key={item.id}
@@ -758,6 +770,17 @@ export default function StudentLeaderAnalyticsSection({
             </TableBody>
  </TableRoot>
  </div>
+ {filteredTableRows.length > 0 && (
+ <div className="border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3">
+ <AppPagination
+ currentPage={tablePage}
+ totalItems={filteredTableRows.length}
+ itemsPerPage={tablePerPage}
+ onPageChange={setTablePage}
+ onItemsPerPageChange={(val) => { setTablePerPage(val); setTablePage(1) }}
+ />
+ </div>
+ )}
  </div>
  </div>
 
@@ -828,7 +851,7 @@ export default function StudentLeaderAnalyticsSection({
  <TableHead className="text-xs font-extrabold text-slate-600 dark:text-slate-300">Kelas & Unit</TableHead>
  <TableHead className="text-xs font-extrabold text-slate-600 dark:text-slate-300">Orang Tua / Wali</TableHead>
  <TableHead className="text-xs font-extrabold text-slate-600 dark:text-slate-300 text-center">Status</TableHead>
- <TableHead className="w-16 text-center text-xs font-extrabold text-slate-600 dark:text-slate-300">Aksi</TableHead>
+ <TableHead className="w-16 text-center text-xs font-extrabold text-slate-600 dark:text-slate-300"></TableHead>
  </TableRow>
  </TableHeader>
 
@@ -843,7 +866,7 @@ export default function StudentLeaderAnalyticsSection({
  filteredModalStudents.map((st, idx) => (
  <TableRow
  key={st.id || idx}
- className="text-sm border-b border-emerald-100/80 dark:border-emerald-800/80 hover:bg-emerald-50/40 dark:hover:bg-slate-800/50 transition-colors cursor-pointer"
+ className="text-sm border-b border-emerald-100/80 dark:border-emerald-800/80 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors cursor-pointer"
  onClick={() => {
  setShowStudentTableModal(false)
  onSelectStudent && onSelectStudent(st.raw || st)

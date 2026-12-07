@@ -54,7 +54,7 @@ export function ReportPeriodFilter({
  }
 
  return (
- <div className="rounded-xl border border-emerald-200/80 bg-white p-5 shadow-xs dark:border-emerald-800/60 dark:bg-[#1B2433] print:hidden space-y-4">
+ <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-[#1B2433] print:hidden space-y-4">
  {/* Baris 1: Header Filter & Action Buttons (Refresh, Preview, Cetak, PDF, Excel) */}
  <div className="flex flex-col gap-4 border-b border-emerald-100/80 pb-4 dark:border-emerald-800/80 lg:flex-row lg:items-center lg:justify-between">
  <div className="flex items-center gap-2.5 text-sm font-extrabold text-slate-900 dark:text-white">

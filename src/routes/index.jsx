@@ -19,6 +19,7 @@ const PengaturanPage = lazy(() => import('../pages/PengaturanPage'))
 const MobileApiConfigPage = lazy(() => import('../pages/MobileApiConfigPage'))
 const KelolaNavigasiMenuPage = lazy(() => import('../pages/KelolaNavigasiMenuPage'))
 const SystemMaintenanceDataHubPage = lazy(() => import('../pages/SystemMaintenanceDataHubPage'))
+const SystemMonitorPage = lazy(() => import('../pages/SystemMonitorPage'))
 const LaporanAbsensiPage = lazy(() => import('../pages/LaporanAbsensiPage'))
 const LaporanTahfizhPage = lazy(() => import('../pages/LaporanTahfizhPage'))
 const LaporanAkademikPage = lazy(() => import('../pages/LaporanAkademikPage'))
@@ -186,6 +187,12 @@ class PageErrorBoundary extends Component {
     return { hasError: true, error }
   }
 
+  componentDidUpdate(prevProps) {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false, error: null })
+    }
+  }
+
   componentDidCatch(error, errorInfo) {
     console.error('PageErrorBoundary caught an error:', error, errorInfo)
   }
@@ -236,8 +243,9 @@ class PageErrorBoundary extends Component {
 }
 
 function BungkusLazy({ children }) {
+  const location = useLocation()
   return (
-    <PageErrorBoundary>
+    <PageErrorBoundary resetKey={`${location.pathname}${location.search}`}>
       <Suspense fallback={<HeroUiPageFallback />}>{children}</Suspense>
     </PageErrorBoundary>
   )
@@ -1968,6 +1976,18 @@ const router = createBrowserRouter([
                 <BungkusLazy><SystemMaintenanceDataHubPage /></BungkusLazy>
               </PermissionElement>
             ),
+          },
+          {
+            path: 'monitoring-sistem',
+            element: (
+              <PermissionElement roles={['Super Admin', 'SuperAdmin', 'super_admin', 'superadmin']}>
+                <BungkusLazy><SystemMonitorPage /></BungkusLazy>
+              </PermissionElement>
+            ),
+          },
+          {
+            path: 'pengaturan/monitoring-sistem',
+            element: <Navigate to="/dashboard/monitoring-sistem" replace />,
           },
           {
             path: 'pusat-data-sistem',

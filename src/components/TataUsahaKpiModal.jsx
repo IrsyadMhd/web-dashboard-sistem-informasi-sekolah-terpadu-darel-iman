@@ -469,26 +469,26 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
 
  {/* Absensi Tab Switcher */}
  {config.tabs && (
- <div
- role="tablist"
- aria-label="Filter kategori absensi"
- className="flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-emerald-50/50 p-1.5 dark:border-emerald-800/60 dark:bg-emerald-950/30 overflow-x-auto no-scrollbar max-w-full"
- >
- {config.tabs.map((tab) => {
- const isActive = activeTab === tab.id
- return (
- <button
- key={tab.id}
- type="button"
- role="tab"
- aria-selected={isActive}
- onClick={() => setActiveTab(tab.id)}
- className={`rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap transition-all duration-200 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
- isActive
- ? 'bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-600 dark:text-white shadow-md shadow-xs scale-[1.01]'
- : 'border border-transparent bg-white/80 text-slate-600 hover:bg-emerald-100/80 hover:text-emerald-800 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-300 font-bold'
- }`}
- >
+	<div
+	role="tablist"
+	aria-label="Filter kategori absensi"
+	className="inline-flex items-center gap-1.5 rounded-2xl border-2 border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/80 p-1 dark:bg-emerald-950/40 overflow-x-auto no-scrollbar max-w-full shadow-2xs"
+	>
+	{config.tabs.map((tab) => {
+	const isActive = activeTab === tab.id
+	return (
+	<button
+	key={tab.id}
+	type="button"
+	role="tab"
+	aria-selected={isActive}
+	onClick={() => setActiveTab(tab.id)}
+	className={`inline-flex items-center justify-center text-center rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap transition-all duration-200 cursor-pointer select-none active:scale-95 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
+	isActive
+	? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700 shadow-sm'
+	: 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40 font-bold'
+	}`}
+	>
  {tab.label}
  </button>
  )
@@ -592,7 +592,7 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
 
  {/* Standard search for other types */}
  {type !== 'total_siswa' && (
- <div className="relative rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-white p-3 shadow-xs dark:border-emerald-800/60 dark:bg-slate-900">
+ <div className="relative rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/80 bg-white p-3 shadow-xs dark:border-emerald-700/80 dark:bg-slate-900">
  <Search className="absolute left-6 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
  <input
  type="text"
@@ -613,9 +613,9 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
  ) : error ? (
  <EmptyState title="Gagal memuat data" description={error} />
  ) : items.length === 0 ? (
- <EmptyState title="Tidak ada data" description="Belum ada record yang sesuai filter pencarian." />
+ <EmptyState title="Tidak ada data" description="Belum ada data yang sesuai filter pencarian." />
  ) : (
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:border-emerald-800/60 dark:bg-[#13221f]">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#13221f]">
  <table className="w-full min-w-[640px] border-collapse text-left text-sm">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
  <tr>

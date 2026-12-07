@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import HeroUiFilterSelect from '../components/ui/HeroUiFilterSelect'
 import {
@@ -150,6 +151,8 @@ import {
   AlertTitle,
   AlertDescription
 } from '@/components/ui/alert'
+import { IconTextarea } from '@/components/ui/IconField'
+import AppModal from '@/components/app/AppModal'
 
 
 
@@ -1304,11 +1307,10 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  setPage(1)
  }}
  options={[
- { value: 5, label: '5 / hal' },
  { value: 10, label: '10 / hal' },
- { value: 15, label: '15 / hal' },
- { value: 25, label: '25 / hal' },
+ { value: 20, label: '20 / hal' },
  { value: 50, label: '50 / hal' },
+ { value: 100, label: '100 / hal' },
  ]}
  placeholder="10 / hal"
  icon={ListChecks}
@@ -1458,12 +1460,13 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  Menampilkan <span className="font-semibold text-slate-700 dark:text-slate-200">{paginatedStudents.length}</span> santri terpantau
  </div>
  <div className="flex items-center justify-center gap-2">
- <Pagination
- currentPage={page}
- totalPages={totalPages}
- onPageChange={(p) => setPage(p)}
- sideLayout="icon"
- />
+ <AppPagination
+          currentPage={page}
+          totalItems={filteredStudents.length}
+          itemsPerPage={perPage}
+          onPageChange={(p) => setPage(p)}
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 99999 : Number(val) || 10); setPage(1) }}
+        />
  </div>
  </div>
  </div>
@@ -1552,7 +1555,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  </div>
 
  {/* Chart Visual Container (Horizontal Scroll for 48+ Rombels) */}
- <div className="rounded-2xl border border-emerald-100 dark:border-emerald-900/50 bg-slate-50/40 dark:bg-slate-900/30 p-3 overflow-x-auto">
+ <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-900/50 bg-slate-50/40 dark:bg-slate-900/30 p-3 overflow-x-auto shadow-md shadow-emerald-500/10">
  <div style={{ minWidth: `${tahfizhChartMinWidth}px` }} className="h-80 w-full">
  <ResponsiveContainer width="100%" height="100%">
  <BarChart data={classTahfizhChartData} margin={{ top: 12, right: 16, left: -8, bottom: 28 }}>
@@ -1741,7 +1744,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  </div>
 
  {/* Chart Visual Container */}
- <div className="rounded-2xl border border-sky-100 dark:border-sky-900/50 bg-slate-50/40 dark:bg-slate-900/30 p-3 overflow-x-auto">
+ <div className="rounded-[22px] border border-sky-100 dark:border-sky-900/50 bg-slate-50/40 dark:bg-slate-900/30 p-3 overflow-x-auto shadow-md shadow-emerald-500/10">
  <div style={{ minWidth: `${worshipChartMinWidth}px` }} className="h-80 w-full">
  <ResponsiveContainer width="100%" height="100%">
  <BarChart data={worshipDisciplineChartData} margin={{ top: 12, right: 16, left: -8, bottom: 28 }}>
@@ -2027,7 +2030,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  <Button
  variant="primary"
  size="sm"
- className="bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 rounded-lg h-9 px-4 text-sm font-medium"
+ className="bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl h-9 px-4 text-sm font-medium"
  onClick={() => handleVerifyStudent(st)}
  >
  <Check className="w-4 h-4 mr-1" /> Verifikasi
@@ -2041,7 +2044,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
 
  {/* Modal Detail Student Deep Dive */}
  {selectedStudent && (
- <Dialog
+ <AppModal
  isOpen={isDetailOpen}
  onOpenChange={setIsDetailOpen}
  className="w-full max-w-xl"
@@ -2114,16 +2117,16 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  >
  <span>Tutup</span>
  </button>
- <Button variant="primary" size="sm" className="bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 rounded-lg h-9 px-4 text-sm font-medium" onClick={() => { setIsDetailOpen(false); handleVerifyStudent(selectedStudent) }}>
+ <Button variant="primary" size="sm" className="bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl h-9 px-4 text-sm font-medium" onClick={() => { setIsDetailOpen(false); handleVerifyStudent(selectedStudent) }}>
  Beri Verifikasi / Catatan
  </Button>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
 
  {/* Modal Verifikasi / Catatan Guru Sesuai HeroUI Dialog */}
  {selectedStudent && (
- <Dialog
+ <AppModal
  isOpen={isVerifyModalOpen}
  onOpenChange={setIsVerifyModalOpen}
  className="w-full max-w-xl"
@@ -2148,7 +2151,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
 
  <div>
  <label className="block text-xs font-medium text-slate-700 mb-1">Catatan Pembimbing / Ustadz Wali Kelas</label>
- <textarea
+ <IconTextarea
  rows={4}
  value={teacherNoteInput}
  onChange={(e) => setTeacherNoteInput(e.target.value)}
@@ -2170,12 +2173,12 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  Simpan Verifikasi
  </Button>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
 
  {/* Modal Detail Master KPI (Dialog HeroUI Sesuai /docs/read/PROMPT/HEROUI_DIALOG_COMPONENT.md - 100% Dynamic Data) */}
  {activeKpiModal && (
- <Dialog
+ <AppModal
  isOpen={Boolean(activeKpiModal)}
  onOpenChange={(isOpen) => !isOpen && handleCloseKpiModal()}
  className="w-full max-w-xl max-h-[85vh] overflow-y-auto"
@@ -2408,11 +2411,11 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  >
  <span>Tutup</span>
  </button>
- <Button variant="primary" size="sm" className="bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 rounded-lg h-9 px-4 text-sm font-medium" onClick={handleDownloadKpiReport}>
+ <Button variant="primary" size="sm" className="bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl h-9 px-4 text-sm font-medium" onClick={handleDownloadKpiReport}>
  Unduh Laporan KPI
  </Button>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
  </div>
  </PageContainer>

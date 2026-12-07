@@ -24,6 +24,7 @@ import AppDataTable from '../app/AppDataTable'
 import AppModal from '../app/AppModal'
 import HeroUiFilterSelect from '../ui/HeroUiFilterSelect'
 import { Badge } from '@/components/ui/badge'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const TARGET_OPTIONS = [
   { value: 'divisi_pendidikan', label: 'Divisi Pendidikan' },
@@ -54,10 +55,12 @@ const BULAN_OPTIONS = [
   { value: '6', label: 'Juni' },
   { value: '7', label: 'Juli' },
   { value: '8', label: 'Agustus' },
+
   { value: '9', label: 'September' },
   { value: '10', label: 'Oktober' },
   { value: '11', label: 'November' },
   { value: '12', label: 'Desember' },
+
 ]
 
 function resolveStatusBadge(status) {
@@ -317,7 +320,7 @@ export default function PrincipalReportEscalationSection({ unitId = null, unitNa
         emptyTitle="Belum Ada Laporan Terkirim"
         emptyDescription="Klik tombol + di kanan atas untuk mengirim laporan bulanan unit atau eskalasi ke Divisi Pendidikan / Pengurus Yayasan."
         clientPagination
-        clientPageSize={5}
+        clientPageSize={10}
         search={search}
         onSearchChange={setSearch}
         searchPlaceholder="Cari judul, kode laporan, atau catatan tanggapan..."
@@ -443,7 +446,7 @@ export default function PrincipalReportEscalationSection({ unitId = null, unitNa
             <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1.5">
               Judul Laporan / Eskalasi <span className="text-rose-500">*</span>
             </label>
-            <input
+            <IconInput
               type="text"
               required
               value={form.judul_laporan}
@@ -499,7 +502,7 @@ export default function PrincipalReportEscalationSection({ unitId = null, unitNa
             </div>
             <div>
               <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1.5">Tahun</label>
-              <input
+              <IconInput
                 type="number"
                 min={2020}
                 max={2035}
@@ -525,7 +528,7 @@ export default function PrincipalReportEscalationSection({ unitId = null, unitNa
             <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1.5">
               Ringkasan & Isi Laporan <span className="text-rose-500">*</span>
             </label>
-            <textarea
+            <IconTextarea
               required
               rows={4}
               value={form.ringkasan_laporan}
@@ -539,7 +542,7 @@ export default function PrincipalReportEscalationSection({ unitId = null, unitNa
             <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1.5">
               Usulan Tindak Lanjut (Opsional)
             </label>
-            <textarea
+            <IconTextarea
               rows={2}
               value={form.tindak_lanjut}
               onChange={(e) => setForm({ ...form, tindak_lanjut: e.target.value })}

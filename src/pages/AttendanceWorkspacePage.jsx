@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import AppModal from "../components/app/AppModal"
 import LmsKpiDetailModal from "../components/lms/LmsKpiDetailModal"
@@ -107,6 +108,8 @@ import {
   useToast,
   KpiStatCard
 } from '../components/app'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const today = new Date().toLocaleDateString('en-CA')
 const unwrapPage = (response) => {
@@ -384,9 +387,7 @@ function HeroUiModalSelect({
  }`}
  >
  <div className="flex items-center gap-2 truncate">
- {IconComponent && (
- <IconComponent className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
+ {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
  {selectedOption && selectedOption.value !== '' ? (
  <span className="truncate">{selectedOption.label}</span>
  ) : (
@@ -1246,7 +1247,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  const [studentSearch, setStudentSearch] = useState('')
  const [studentStatusFilter, setStudentStatusFilter] = useState('all')
  const [studentPage, setStudentPage] = useState(1)
- const studentPerPage = 10
+ const [studentPerPage, setStudentPerPage] = useState(10)
  const debouncedStudentSearch = useDebounce(studentSearch, 350)
 
  const filteredStudents = useMemo(() => {
@@ -1321,7 +1322,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  SOP: Guru Pengampu WAJIB check-in sebelum presensi siswa rombel terbuka.
  Sinkronisasi langsung ke Dashboard Pemantauan Kepala Sekolah & Divisi.
  ========================================================================= */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] p-6 sm:p-7 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:border-emerald-700/80 dark:bg-[#1B2433] p-6 sm:p-7 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  {/* Ambient Multi-tone Glows */}
 
  <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
@@ -1436,7 +1437,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  type="button"
  onClick={handleTeacherCloseTeaching}
  disabled={captureBusy}
- className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/90 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 hover:bg-slate-100 dark:hover:bg-slate-700 shadow-xs transition-all duration-200 cursor-pointer disabled:opacity-50"
+ className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs border border-slate-300 dark:border-slate-700 dark:border-slate-700 dark:hover:bg-slate-700 shadow-xs transition-all duration-200 cursor-pointer disabled:opacity-50"
  title="Tutup jam mengajar sesi ini"
  >
  <Square className="size-4 text-slate-500 dark:text-slate-400" />
@@ -1753,7 +1754,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  type="button"
  onClick={closeCapture}
  disabled={captureBusy}
- className="inline-flex items-center gap-2 rounded-xl border border-emerald-200/80 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-100 hover:text-slate-900 transition-all dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
+ className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-slate-200 hover:bg-slate-300 px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs hover:text-slate-900 transition-all dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
  >
  <Square size={16} className="shrink-0 text-slate-500" /> {captureBusy ? 'Menutup...' : 'Tutup Capture'}
  </button>
@@ -2119,7 +2120,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  </TableCell>
  <TableCell className="py-4 px-4 align-middle">
                       <div className="flex flex-col gap-1.5">
-                        <input
+                        <IconInput
                           disabled={isLockedForTeacher || reviewMode}
                           type="time"
                           value={student.arrival_time}
@@ -2136,7 +2137,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
                     </TableCell>
                     <TableCell className="py-4 px-4 align-middle">
                       <div className="flex flex-col gap-1.5">
-                        <input
+                        <IconInput
                           disabled={isLockedForTeacher || reviewMode}
                           value={student.notes}
                           onChange={(event) => updateStudent(student.id, { notes: event.target.value })}
@@ -2195,12 +2196,13 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  </p>
  {totalStudentPages > 1 && (
  <div className="flex items-center justify-center gap-2">
- <Pagination
- currentPage={studentPage}
- totalPages={totalStudentPages}
- onPageChange={(p) => setStudentPage(p)}
- sideLayout="icon"
- />
+ <AppPagination
+          currentPage={studentPage}
+          totalItems={filteredStudents.length}
+          itemsPerPage={studentPerPage}
+          onPageChange={(p) => setStudentPage(p)}
+          onItemsPerPageChange={(val) => { setStudentPerPage(val === 'all' ? 99999 : Number(val) || 10); setStudentPage(1) }}
+        />
  </div>
  )}
  </div>
@@ -2301,7 +2303,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
  Jam Kedatangan di Kelas
  </label>
- <input
+ <IconInput
  type="time"
  value={lateArrivalTime}
  onChange={(e) => setLateArrivalTime(e.target.value)}
@@ -2316,7 +2318,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  </label>
  <span className="text-[10px] text-slate-400">Tersinkron ke Portal Orang Tua</span>
  </div>
- <textarea
+ <IconTextarea
  rows={4}
  value={lateReason}
  onChange={(e) => setLateReason(e.target.value)}
@@ -2421,7 +2423,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  </label>
  <span className="text-[10px] text-slate-400">Tersinkron ke Portal Orang Tua</span>
  </div>
- <textarea
+ <IconTextarea
  rows={3}
  disabled={violationSaving}
  value={violationDescription}

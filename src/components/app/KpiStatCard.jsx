@@ -132,6 +132,7 @@ export function KpiStatCard({
   tag,
   trend,
   trendText,
+  size = 'default',
   valueClassName = '',
   footerAction,
   footerLabel,
@@ -147,6 +148,7 @@ export function KpiStatCard({
   modalData,
   modalContent,
   modalWidth,
+  isClickable: _ignoredIsClickable,
   ...props
 }) {
   const [isModalOpen, setIsModalOpen] = React.useState(false)
@@ -179,7 +181,7 @@ export function KpiStatCard({
       whileTap={isClickable ? { scale: 0.98 } : undefined}
       transition={{ type: 'spring', stiffness: 400, damping: 25 }}
       data-slot="kpi-card"
-      onClick={handleClick}
+      onClick={isClickable ? handleClick : undefined}
       role={isClickable ? 'button' : undefined}
       tabIndex={isClickable ? 0 : undefined}
       onKeyDown={
@@ -193,9 +195,12 @@ export function KpiStatCard({
           : undefined
       }
       className={cn(
-        'group relative overflow-hidden rounded-[22px] border-2 p-4 sm:p-5 shadow-xs transition-all duration-200 flex flex-col justify-between h-full',
+        'group relative overflow-hidden border-2 shadow-xs transition-all duration-200 flex flex-col justify-between h-full',
+        size === 'compact' ? 'rounded-2xl p-3 sm:p-3.5' : 'rounded-[22px] p-4 sm:p-5',
         currentTone.cardBg,
-        isClickable ? 'cursor-pointer hover:shadow-md' : 'cursor-default',
+        isClickable
+          ? 'cursor-pointer hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 focus-visible:ring-offset-1'
+          : 'cursor-default hover:border-inherit',
         isCardActive && 'ring-2 ring-emerald-500 shadow-md',
         className
       )}
@@ -221,9 +226,11 @@ export function KpiStatCard({
         </div>
         <strong
           className={cn(
-            String(effectiveValue ?? '').length > 8
-              ? 'text-lg sm:text-xl font-black tracking-tight leading-snug block my-1'
-              : 'text-2xl sm:text-3xl font-black tabular-nums tracking-tight block my-1',
+            size === 'compact'
+              ? 'text-xl sm:text-2xl font-black tabular-nums tracking-tight block my-0.5'
+              : String(effectiveValue ?? '').length > 8
+                ? 'text-xl sm:text-2xl font-black tabular-nums tracking-tight leading-snug block my-1'
+                : 'text-3xl sm:text-4xl font-black tabular-nums tracking-tight block my-1',
             currentTone.valueColor,
             valueClassName
           )}
@@ -239,21 +246,22 @@ export function KpiStatCard({
         <span className={cn('truncate font-bold flex-1 pr-2', currentTone.subColor)}>
           {leftFooterText}
         </span>
-        <span
-          onClick={(e) => {
-            if (footerAction?.onClick) {
-              e.stopPropagation()
-              footerAction.onClick(e)
-            }
-          }}
-          className={cn(
-            'inline-flex items-center gap-1 font-extrabold group-hover:translate-x-0.5 transition-transform shrink-0',
-            currentTone.ctaColor,
-            (isClickable || footerAction?.onClick) && 'cursor-pointer'
-          )}
-        >
-          {rightFooterText} &rarr;
-        </span>
+        {(isClickable || Boolean(footerAction?.onClick)) && (
+          <span
+            onClick={(e) => {
+              if (footerAction?.onClick) {
+                e.stopPropagation()
+                footerAction.onClick(e)
+              }
+            }}
+            className={cn(
+              'inline-flex items-center gap-1 font-extrabold group-hover:translate-x-0.5 transition-transform shrink-0 cursor-pointer',
+              currentTone.ctaColor
+            )}
+          >
+            {rightFooterText} &rarr;
+          </span>
+        )}
       </div>
     </motion.article>
 
@@ -333,7 +341,7 @@ export function KpiStatCard({
                       </div>
                       <div className="mt-2 flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                         <span>Sumber Integritas</span>
-                        <span className="font-bold text-emerald-600 dark:text-emerald-400">Database Realtime</span>
+                        <span className="font-bold text-emerald-600 dark:text-emerald-400">Data Terkini</span>
                       </div>
                       <div className="mt-2 flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                         <span>Sinkronisasi Data</span>

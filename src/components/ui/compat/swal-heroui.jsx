@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { Modal as HeroModal } from '@heroui/react'
 import { globalToast as toast } from '../../app/ToastProvider'
 import { Button } from '../button'
+import { IconInput } from '@/components/ui/IconField'
 
 /**
  * HeroUI Canonical SweetAlert2 Compatibility Bridge
@@ -290,7 +291,7 @@ export const Swal = {
 
  {input === 'password' && (
  <div className="space-y-2">
- <input
+ <IconInput
  type="password"
  autoFocus
  value={inputValue}
@@ -303,7 +304,7 @@ export const Swal = {
 
  {input === 'text' && (
  <div className="space-y-2">
- <input
+ <IconInput
  type="text"
  autoFocus
  value={inputValue}

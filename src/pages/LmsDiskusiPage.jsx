@@ -92,6 +92,8 @@ import {
 import {
   downloadSpreadsheetTemplate
 } from '../utils/spreadsheetParser'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 // ── 1. PALET WARNA RESMI MODERN KPI CARDS ──
 const MODERN_CARD_TONES = {
@@ -397,9 +399,7 @@ function HeroUiModalSelect({
  }`}
  >
  <div className="flex items-center gap-2 truncate">
- {IconComponent && (
- <IconComponent className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
+ {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
  {selectedOption ? (
  <span className="truncate">{selectedOption.label}</span>
  ) : (
@@ -763,7 +763,7 @@ function HarmonizedBatchImportModal({ isOpen, onClose, onImportSuccess, notify }
  <button
  type="button"
  onClick={handleDownloadTemplate}
- className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 py-2 text-xs font-bold text-emerald-700 shadow-xs dark:bg-emerald-600 dark:text-emerald-300 transition-all text-sm font-medium"
+ className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 px-3.5 py-2 text-xs font-bold text-emerald-700 shadow-xs dark:bg-emerald-600 dark:text-emerald-300 transition-all text-sm font-medium"
  >
  <Download className="h-3.5 w-3.5" /> Unduh Format
  </button>
@@ -909,7 +909,7 @@ function HarmonizedBatchExportModal({
  <button
  type="button"
  onClick={onClose}
- className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/80 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-600 dark:text-slate-200 transition cursor-pointer text-sm font-medium"
+ className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-200 hover:bg-slate-300 px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs dark:border-slate-700 dark:bg-emerald-600 dark:text-slate-200 transition cursor-pointer text-sm font-medium"
  >
  Batal
  </button>
@@ -1117,8 +1117,9 @@ export default function LmsDiskusiPage({ embedded = false, hideBreadcrumb = fals
 
  const perPageOptions = useMemo(() => [
  { value: '10', label: '10 Baris' },
- { value: '25', label: '25 Baris' },
+ { value: '20', label: '20 Baris' },
  { value: '50', label: '50 Baris' },
+ { value: '100', label: '100 Baris' },
  ], [])
 
  const peranPengirimOptions = useMemo(() => [
@@ -1906,6 +1907,9 @@ export default function LmsDiskusiPage({ embedded = false, hideBreadcrumb = fals
               ]}
             />
           )}
+        
+          itemsPerPage={perPage}
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
         />
 
  {/* Print & PDF Modal */}
@@ -1994,7 +1998,7 @@ export default function LmsDiskusiPage({ embedded = false, hideBreadcrumb = fals
  <TableHead className="py-3 px-4 text-right"></TableHead>
  </TableRow>
  </TableHeader>
- <TableBody className="divide-y divide-emerald-100/80 dark:divide-slate-800">
+ <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
  {kpiModalCategory.items.map((item, idx) => (
  <TableRow key={item.id || idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
  <TableCell className="py-3 px-4 font-bold text-slate-900 dark:text-slate-100">{item.judul_diskusi || item.judul}</TableCell>
@@ -2086,7 +2090,7 @@ export default function LmsDiskusiPage({ embedded = false, hideBreadcrumb = fals
  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
  Judul Topik Diskusi <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  type="text"
  required
  placeholder="Contoh: Pemahaman Kasus Hukum Newton II Pada Kehidupan..."
@@ -2113,7 +2117,7 @@ export default function LmsDiskusiPage({ embedded = false, hideBreadcrumb = fals
  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
  Deskripsi / Pertanyaan Pemantik
  </label>
- <textarea
+ <IconTextarea
  rows={4}
  placeholder="Tuliskan petunjuk diskusi, topik pemantik, atau studi kasus bagi santri/siswa..."
  value={formData.deskripsi}
@@ -2128,7 +2132,7 @@ export default function LmsDiskusiPage({ embedded = false, hideBreadcrumb = fals
  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
  Tanggal &amp; Jam Mulai
  </label>
- <input
+ <IconInput
  type="datetime-local"
  value={formData.tanggal_mulai}
  onChange={(e) => setFormData({ ...formData, tanggal_mulai: e.target.value })}
@@ -2139,7 +2143,7 @@ export default function LmsDiskusiPage({ embedded = false, hideBreadcrumb = fals
  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
  Tanggal &amp; Jam Tutup
  </label>
- <input
+ <IconInput
  type="datetime-local"
  value={formData.tanggal_tutup}
  onChange={(e) => setFormData({ ...formData, tanggal_tutup: e.target.value })}
@@ -2224,7 +2228,7 @@ export default function LmsDiskusiPage({ embedded = false, hideBreadcrumb = fals
  </div>
 
  <div className="flex items-center gap-2">
- <input
+ <IconInput
  type="text"
  required
  placeholder="Tuliskan komentar atau tanggapan diskusi..."

@@ -37,8 +37,8 @@ export const resolveApiBaseUrl = () => {
   }
 
   if (typeof window !== 'undefined' && window.location) {
-    // Pada mode Vite dev (:5173), hubungkan ke host yang sama di port backend :8000 (mendukung localhost dan IP LAN)
-    if (window.location.port === '5173') {
+    // Pada mode Vite dev (:5173) atau Vite preview (:4173), hubungkan ke host yang sama di port backend :8000 (mendukung localhost dan IP LAN)
+    if (window.location.port === '5173' || window.location.port === '4173') {
       return `${window.location.protocol}//${window.location.hostname}:8000/api`
     }
     // Pada production satu domain (reverse proxy / Nginx)
@@ -59,6 +59,31 @@ export const api = axios.create({
     'Content-Type': 'application/json',
   },
 })
+
+// Deduplicate identical concurrent in-flight GET requests (prevents boot/polling & StrictMode double-fetch storms)
+const inFlightGets = new Map()
+const rawApiGet = api.get.bind(api)
+api.get = (url, config = {}) => {
+  if (
+    config?.noDedupe ||
+    config?.signal ||
+    config?.responseType === 'blob' ||
+    config?.responseType === 'arraybuffer'
+  ) {
+    return rawApiGet(url, config)
+  }
+  const paramsKey = config?.params ? JSON.stringify(config.params) : ''
+  const dedupeKey = `${url}::${paramsKey}`
+  const existing = inFlightGets.get(dedupeKey)
+  if (existing) {
+    return existing
+  }
+  const promise = rawApiGet(url, config).finally(() => {
+    inFlightGets.delete(dedupeKey)
+  })
+  inFlightGets.set(dedupeKey, promise)
+  return promise
+}
 
 api.interceptors.request.use((config) => {
   if (config.data instanceof FormData) {

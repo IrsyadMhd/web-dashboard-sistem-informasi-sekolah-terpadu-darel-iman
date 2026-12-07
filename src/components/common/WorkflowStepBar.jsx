@@ -53,7 +53,7 @@ export function WorkflowStepBar({ steps, currentStepIndex, onNextStep, moduleNam
  const nextStep = steps[currentStepIndex + 1]
 
  return (
- <div className="mb-6 rounded-xl border border-emerald-200/80 bg-white p-5 shadow-xs dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="mb-6 rounded-[22px] border-2 border-emerald-300 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
  <div className="flex items-center gap-2">
  <span className="flex h-6 px-2.5 items-center justify-center rounded-full bg-emerald-100/90 text-xs font-black uppercase tracking-wider text-[#059669] border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60">

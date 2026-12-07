@@ -50,6 +50,8 @@ import {
  SquircleActionButton,
  PrintOptionModal,
 } from '../components/master-data'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
+import { IconInput } from '@/components/ui/IconField'
 
 // ── HEROUI FILTER BAR SELECT DROPDOWN COMPONENT ──
 function HeroUiFilterSelect({
@@ -114,9 +116,7 @@ function HeroUiFilterSelect({
  }`}
  >
  <div className="flex items-center gap-1.5 truncate">
- {IconComponent && (
- <IconComponent className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
+ {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
  <span className="truncate">
  {selectedOption ? selectedOption.label : placeholder}
  </span>
@@ -489,8 +489,9 @@ export default function MasterQuranSurahPage() {
 
  const perPageOptions = useMemo(() => [
  { value: 10, label: '10 Baris' },
- { value: 25, label: '25 Baris' },
+ { value: 20, label: '20 Baris' },
  { value: 50, label: '50 Baris' },
+ { value: 100, label: '100 Baris' },
  { value: 114, label: 'Semua (114)' },
  ], [])
 
@@ -966,7 +967,6 @@ export default function MasterQuranSurahPage() {
           id="tabel-katalog-surah"
           title="Katalog 114 Surah Al-Qur'an"
           icon={BookOpen}
-          iconClassName="bg-emerald-50 border-2 border-emerald-300 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 shadow-sm"
           countLabel={`${Number(filteredSurahs.length).toLocaleString('id-ID')} Surah`}
           description="Katalog surah Al-Qur'an lengkap dengan teks Arab, transliterasi Latin, arti, tafsir, dan audio qari."
           actions={quranPageActions}
@@ -1029,7 +1029,9 @@ export default function MasterQuranSurahPage() {
           onView={(s) => handleOpenAyatDetail(s)}
           onEdit={canManageMaster ? (s) => handleOpenEdit(s) : undefined}
           onDelete={canManageMaster ? (s) => handleDelete(s) : undefined}
-          actionColumnLabel="AKSI"
+          actionColumnLabel=""
+        
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setCurrentPage(1); }}
         />
 
  {/* MODAL DETAIL SURAH & RINCIAN AYAT (Harmonized Ayah Reader Modal - z-[70]) */}
@@ -1179,7 +1181,7 @@ export default function MasterQuranSurahPage() {
  <div className="grid grid-cols-2 gap-4">
  <div>
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nomor Surah</label>
- <input
+ <IconInput
  type="number"
  required
  min="1"
@@ -1190,7 +1192,7 @@ export default function MasterQuranSurahPage() {
  </div>
  <div>
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Jumlah Ayat</label>
- <input
+ <IconInput
  type="number"
  required
  min="1"
@@ -1204,7 +1206,7 @@ export default function MasterQuranSurahPage() {
  <div className="grid grid-cols-2 gap-4">
  <div>
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Latin (Al-Fatihah)</label>
- <input
+ <IconInput
  type="text"
  required
  value={formData.nama_latin}
@@ -1214,7 +1216,7 @@ export default function MasterQuranSurahPage() {
  </div>
  <div>
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Arab</label>
- <input
+ <IconInput
  type="text"
  required
  dir="rtl"
@@ -1228,7 +1230,7 @@ export default function MasterQuranSurahPage() {
  <div className="grid grid-cols-2 gap-4">
  <div>
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Arti Surah</label>
- <input
+ <IconInput
  type="text"
  required
  value={formData.arti}
@@ -1249,7 +1251,7 @@ export default function MasterQuranSurahPage() {
 
  <div>
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">URL Audio MP3 (Opsional)</label>
- <input
+ <IconInput
  type="url"
  value={formData.audio_full}
  onChange={(e) => setFormData({ ...formData, audio_full: e.target.value })}

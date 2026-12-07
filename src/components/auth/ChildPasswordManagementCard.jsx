@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { Alert, AlertContent, AlertDescription, AlertIndicator } from '@/components/ui/alert'
 import { Card } from '@/components/ui/card'
 import HeroUiFilterSelect from '../ui/HeroUiFilterSelect'
+import { IconInput } from '@/components/ui/IconField'
 
 export default function ChildPasswordManagementCard() {
  const [children, setChildren] = useState([])
@@ -187,7 +188,7 @@ export default function ChildPasswordManagementCard() {
  <div>
  <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">Password Baru Anak</label>
  <div className="relative">
- <input
+ <IconInput
  type={showPassword ? 'text' : 'password'}
  value={form.password}
  onChange={(e) => setForm({ ...form, password: e.target.value })}
@@ -208,7 +209,7 @@ export default function ChildPasswordManagementCard() {
 
  <div>
  <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">Konfirmasi Password Baru</label>
- <input
+ <IconInput
  type={showPassword ? 'text' : 'password'}
  value={form.confirmPassword}
  onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}

@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import AppModal from './app/AppModal'
 import KpiStatCard from './app/KpiStatCard'
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -148,7 +149,7 @@ export default function TeacherMutabaahWeekly({
  const debouncedSearch = useDebounce(searchStudent, 350)
  const [statusFilter, setStatusFilter] = useState('all') // 'all' | 'completed' | 'partial' | 'empty'
  const [currentPage, setCurrentPage] = useState(1)
- const pageSize = 10
+ const [pageSize, setPageSize] = useState(10)
 
  // Reset page when filter/search/assignment changes
  useEffect(() => {
@@ -853,7 +854,7 @@ export default function TeacherMutabaahWeekly({
  </div>
  </div>
  ) : (
- <div className="mb-5 flex items-start gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-4 text-xs text-indigo-950 dark:border-emerald-800/60 dark:from-indigo-950/40 dark:via-purple-950/20 dark:to-transparent dark:text-indigo-200 shadow-xs">
+ <div className="mb-5 flex items-start gap-3 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-4 text-xs text-indigo-950 dark:border-emerald-700/80 dark:from-indigo-950/40 dark:via-purple-950/20 dark:to-transparent dark:text-indigo-200 shadow-xs">
  <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs">
  <ShieldCheck className="size-4.5" />
  </div>
@@ -942,10 +943,10 @@ export default function TeacherMutabaahWeekly({
  </div>
 
  {/* Student Datatable */}
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 shadow-xs">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <table className="w-full text-left text-xs">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
- <tr className="border-b border-emerald-200/80 bg-slate-50/80 dark:bg-slate-900/80 text-slate-800 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-slate-200">
+ <tr className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 border-b border-emerald-200/80 text-slate-800 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-slate-200">
  <th className="p-3.5 text-center font-extrabold w-12">No</th>
  <th className="p-3.5 font-extrabold">Identitas Siswa</th>
  <th className="p-3.5 font-extrabold">Rombel & Unit</th>
@@ -1077,13 +1078,13 @@ export default function TeacherMutabaahWeekly({
  </span>
  {totalPages > 1 && (
  <div className="max-w-xs">
- <Pagination
- currentPage={currentPage}
- totalPages={totalPages}
- onPageChange={setCurrentPage}
- variant="compact"
- sideLayout="icon"
- />
+ <AppPagination
+            currentPage={currentPage}
+            totalItems={filteredStudents.length}
+            itemsPerPage={pageSize}
+            onPageChange={setCurrentPage}
+            onItemsPerPageChange={(val) => { setPageSize(val === 'all' ? 9999 : Number(val) || 10); setCurrentPage(1) }}
+          />
  </div>
  )}
  </div>

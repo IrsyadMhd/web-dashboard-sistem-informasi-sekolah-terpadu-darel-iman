@@ -558,7 +558,7 @@ export default function InteractiveMapPicker({
  type="button"
  onClick={handleUseMyLocation}
  disabled={isSearching}
- className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 px-3 py-1.5 text-xs font-bold shadow-xs cursor-pointer transition"
+ className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-700 text-emerald-800 dark:text-emerald-300 px-3 py-1.5 text-xs font-bold shadow-xs cursor-pointer transition"
  title="Gunakan titik lokasi GPS Anda saat ini"
  >
  <Crosshair className="size-3.5" /> Deteksi GPS Saya

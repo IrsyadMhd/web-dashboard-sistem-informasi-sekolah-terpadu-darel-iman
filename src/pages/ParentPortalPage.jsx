@@ -14,6 +14,8 @@ import AppBreadcrumb from '../components/app/AppBreadcrumb'
 import AppTabs from '../components/app/AppTabs'
 import PortalGateLockBanner from '../components/portal/PortalGateLockBanner'
 import { isGateLocked, isPortalTabAllowed } from '../utils/portalGate'
+import { useAuthStore } from '../stores/authStore'
+import { getUserRoleLevel, isParentRole, ROLE_LEVELS } from '../auth/portalResolver'
 import {
   AlertCircle,
   Award,
@@ -94,6 +96,7 @@ import {
   CardHeader,
   CardTitle
 } from '@/components/ui/card'
+import PageContainer from '../components/app/PageContainer'
 
 
 const menu = [
@@ -503,13 +506,22 @@ export default function ParentPortalPage() {
     load()
   }
 
-  const effectiveGate = childGate || activeChild?.portal_gate || dashboard?.portal_gate || null
+  const authUser = useAuthStore((state) => state.user)
+  const authRoles = Array.isArray(authUser?.roles) ? authUser.roles : (authUser?.role ? [authUser.role] : [])
+  const authPortalGroup = authUser?.access_policy?.portal_group || authUser?.portal_group || null
+  const isPrivilegedBypass = authPortalGroup
+    ? !['parent', 'student', 'alumni'].includes(authPortalGroup)
+    : (getUserRoleLevel(authRoles) <= ROLE_LEVELS.MUSYRIF && !isParentRole(authRoles))
+
+  const effectiveGate = isPrivilegedBypass
+    ? null
+    : (childGate || activeChild?.portal_gate || dashboard?.portal_gate || null)
   const isActiveTabLocked = Boolean(
     effectiveGate && isGateLocked(effectiveGate) && !isPortalTabAllowed(active, effectiveGate)
   )
 
   return (
-    <div className="portal-page min-w-0 space-y-6 pb-12 text-slate-800 dark:text-slate-100">
+    <PageContainer maxW="7xl" className="portal-page min-w-0 space-y-6 pb-12 text-slate-800 dark:text-slate-100">
       {/* BREADCRUMB NAV */}
       <AppBreadcrumb
         items={[
@@ -576,7 +588,7 @@ export default function ParentPortalPage() {
       {/* ───────────────────────────────────────────────────────────────────────────── */}
       {/* 1. CARDS PILIHAN ANAK LINTAS UNIT (DI ATAS AKSI CEPAT & UKURAN COMPACT) */}
       {/* ───────────────────────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:bg-[#1B2433] p-5">
+      <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433] p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3 dark:border-emerald-800/60">
           <div className="flex items-center gap-2">
             <Users className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
@@ -723,7 +735,7 @@ export default function ParentPortalPage() {
       {/* 2. CARD AKSI CEPAT: 16 MODUL (TAMPIL DI BAWAH KETIKA CARD ANAK DIKLIK/AKTIF) */}
       {/* ───────────────────────────────────────────────────────────────────────────── */}
       {!viewAllChildren && activeChild && (
-        <section className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:bg-[#1B2433] p-5 transition-all">
+        <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433] p-5 transition-all">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
@@ -969,7 +981,7 @@ export default function ParentPortalPage() {
                     </div>
                   </div>
 
-                  {/* Sub-Tab Switcher 4 Modul */}
+                  {/* Sub-Tab Switcher 4 Modul (Full-Width Memanjang) */}
                   <AppTabs
                     tabs={[
                       { id: 'mutabaah', label: 'Dashboard Mutaba’ah', icon: HeartHandshake },
@@ -979,6 +991,9 @@ export default function ParentPortalPage() {
                     ]}
                     activeTab={ringkasanSubTab}
                     onChange={setRingkasanSubTab}
+                    wrap
+                    className="w-full"
+                    tabClassName="flex-1 justify-center"
                     ariaLabel="Sub-modul pemantauan"
                   />
 
@@ -1831,7 +1846,7 @@ export default function ParentPortalPage() {
                               : (dashboard?.mutabaah_monitoring ? 'Menunggu konfirmasi dan verifikasi catatan ibadah harian santri oleh Wali Kelas/Musyrif.' : 'Belum ada catatan mutabaah harian yang terekam.'))}
                         </p>
                       </div>
-                      <Badge color="purple" className="bg-purple-700 text-emerald-600 font-bold">
+                      <Badge color="purple" className="!bg-purple-700 !text-white font-bold">
                         {dashboard?.mutabaah_monitoring?.status === 'verified' || dashboard?.mutabaah_monitoring?.status === 'finalized'
                           ? 'Terverifikasi Wali Kelas'
                           : (dashboard?.mutabaah_monitoring?.status ? `Status: ${dashboard.mutabaah_monitoring.status}` : 'Belum Ada Data')}
@@ -1843,7 +1858,7 @@ export default function ParentPortalPage() {
 
               {/* DATA KHUSUS PESANTREN/ASRAMA (TAMPIL JIKA ANAK DI UNIT PESANTREN) */}
               {(activeChild?.is_pesantren || activeChild?.unit_name?.toLowerCase().includes('pesantren') || activeChild?.unit_code === 'PONPES') && (
-                <div className="overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-6 shadow-md dark:border-emerald-800/60 dark:bg-amber-950/40">
+                <div className="overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-6 shadow-md dark:border-emerald-700/80 dark:bg-amber-950/40">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
                       <div className="flex h-9 w-12 items-center justify-center rounded-xl bg-amber-500 text-white shadow-md">
@@ -2566,6 +2581,6 @@ export default function ParentPortalPage() {
         onClose={() => setIsCalendarModalOpen(false)}
         lockedUnit={childUnitName || activeChild?.unit_name || ''}
       />
-    </div>
+    </PageContainer>
   )
 }

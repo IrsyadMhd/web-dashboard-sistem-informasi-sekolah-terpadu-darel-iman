@@ -857,7 +857,7 @@ export default function MutabaahWorkspace({
               <div
                 role="tablist"
                 aria-label="Filter Lingkup Aktivitas"
-                className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border-2 border-emerald-300 dark:border-emerald-700/80"
+                className="inline-flex items-center gap-1.5 p-1 rounded-2xl overflow-x-auto no-scrollbar max-w-full whitespace-nowrap bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs"
               >
                 <button
                   type="button"
@@ -865,10 +865,10 @@ export default function MutabaahWorkspace({
                   aria-selected={activeTab === 'all'}
                   onClick={() => setActiveTab('all')}
                   className={cn(
-                    'rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer select-none',
+                    'inline-flex items-center justify-center text-center rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer select-none active:scale-95 border',
                     activeTab === 'all'
-                      ? 'bg-emerald-600 text-white shadow-sm font-bold opacity-100'
-                      : 'text-slate-600 dark:text-slate-300 opacity-70 hover:opacity-100 hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40 hover:text-emerald-900 dark:hover:text-emerald-200'
+                      ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm font-bold'
+                      : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                   )}
                 >
                   Semua ({detailsList.length})
@@ -881,10 +881,10 @@ export default function MutabaahWorkspace({
                     aria-selected={activeTab === 'home'}
                     onClick={() => setActiveTab('home')}
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer select-none',
+                      'inline-flex items-center justify-center text-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer select-none active:scale-95 border',
                       activeTab === 'home'
-                        ? 'bg-emerald-600 text-white shadow-sm font-bold opacity-100'
-                        : 'text-slate-600 dark:text-slate-300 opacity-70 hover:opacity-100 hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40 hover:text-emerald-900 dark:hover:text-emerald-200'
+                        ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm font-bold'
+                        : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                     )}
                   >
                     <Home className="h-3.5 w-3.5" />
@@ -899,10 +899,10 @@ export default function MutabaahWorkspace({
                     aria-selected={activeTab === 'school'}
                     onClick={() => setActiveTab('school')}
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer select-none',
+                      'inline-flex items-center justify-center text-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer select-none active:scale-95 border',
                       activeTab === 'school'
-                        ? 'bg-emerald-600 text-white shadow-sm font-bold opacity-100'
-                        : 'text-slate-600 dark:text-slate-300 opacity-70 hover:opacity-100 hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40 hover:text-emerald-900 dark:hover:text-emerald-200'
+                        ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm font-bold'
+                        : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                     )}
                   >
                     {isBoarding ? <Building2 className="h-3.5 w-3.5" /> : <School className="h-3.5 w-3.5" />}

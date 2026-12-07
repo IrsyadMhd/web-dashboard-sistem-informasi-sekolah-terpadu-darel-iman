@@ -1,3 +1,4 @@
+import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import AppModal from '../components/app/AppModal'
 import {
@@ -62,6 +63,7 @@ import {
 import {
   resolveFoundationName
 } from '../utils/printHelper'
+import PageContainer from '../components/app/PageContainer'
 
 const formatRupiah = (val) =>
  new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(
@@ -252,7 +254,7 @@ export default function ParentDashboardPage() {
  }, [dashboardData])
 
  return (
- <div className="space-y-6 pb-12">
+ <PageContainer maxW="7xl" className="space-y-6 pb-12">
  {/* BREADCRUMB */}
  <AppBreadcrumb
  items={[
@@ -263,58 +265,35 @@ export default function ParentDashboardPage() {
  />
 
  {/* 1. HEROUI MODERN HERO CARD (VIVID EMERALD GRADIENT STANDARD) */}
- <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
-
- <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
- <div className="flex items-start gap-4 min-w-0">
- <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
- 
-            <HeartHandshake className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
- </div>
- <div className="min-w-0">
- <div className="flex items-center gap-2.5 flex-wrap">
- <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
- Ahlan wa Sahlan, {user?.name || 'Bapak/Ibu Wali Murid'}
- </h1>
- <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
- 
-                  <ShieldCheck className="h-3.5 w-3.5 text-white" />
- PORTAL WALI MURID
- </span>
- <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">
- {dashboardData?.academic_context?.academic_year ? `T.A. ${dashboardData.academic_context.academic_year}` : foundationName}
- </span>
- </div>
- <p className="mt-1 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 w-full leading-relaxed">
- Memantau data terpadu: Presensi, Hafalan Tahfizh, Nilai, Tugas LMS, Mutaba'ah, dan SPP santri secara real-time.
- </p>
- </div>
- </div>
-
- <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
- <Button
- type="button"
- variant="ghost"
- size="sm"
- onClick={() => loadChildData(selectedChildId)}
- className="cursor-pointer gap-1.5 border border-emerald-200/80 dark:border-emerald-800/60 bg-white/80 dark:bg-slate-800 text-xs font-bold text-emerald-800 dark:text-emerald-200 hover:bg-emerald-100"
- >
- <RefreshCw className={`h-3.5 w-3.5 text-emerald-700 dark:text-emerald-300 ${loadingDetails ? 'animate-spin' : ''}`} />
- Segarkan Data
- </Button>
- <Button
- type="button"
- variant="primary"
- size="sm"
- onClick={() => navigate('/portal-orangtua')}
- className="cursor-pointer gap-1.5 !bg-[#059669] !text-white text-xs font-bold shadow-sm"
- >
- Lembar Kerja Penuh
- <ArrowUpRight className="h-3.5 w-3.5" />
- </Button>
- </div>
- </div>
- </div>
+ <HeroUiHeader
+   title={`Ahlan wa Sahlan, ${user?.name || 'Bapak/Ibu Wali Murid'}`}
+   description="Memantau data terpadu: Presensi, Hafalan Tahfizh, Nilai, Tugas LMS, Mutaba'ah, dan SPP santri secara langsung."
+   icon={HeartHandshake}
+   roleBadge={{ text: 'PORTAL WALI MURID', icon: ShieldCheck }}
+   chips={[dashboardData?.academic_context?.academic_year ? `T.A. ${dashboardData.academic_context.academic_year}` : foundationName]}
+   actions={
+     <div className="flex items-center gap-2 shrink-0 flex-wrap">
+       <Button
+         type="button"
+         variant="outline"
+         size="sm"
+         onClick={() => loadChildData(selectedChildId)}
+       >
+         <RefreshCw className={`h-3.5 w-3.5 ${loadingDetails ? 'animate-spin' : ''}`} />
+         Segarkan Data
+       </Button>
+       <Button
+         type="button"
+         variant="primary"
+         size="sm"
+         onClick={() => navigate('/portal-orangtua')}
+       >
+         Lembar Kerja Penuh
+         <ArrowUpRight className="h-3.5 w-3.5" />
+       </Button>
+     </div>
+   }
+ />
 
  {/* 2. MULTI-CHILD SELECTOR (ISOLASI DATA SANTRI WALI MURID) */}
  {children.length > 0 && (
@@ -1194,7 +1173,7 @@ export default function ParentDashboardPage() {
  <div className="space-y-4">
  {/* Virtual Account BSI Ananda Card */}
  {selectedChild && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-4 shadow-sm dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900 dark:border-emerald-800/60">
+ <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-4 shadow-md shadow-emerald-500/10 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900 dark:border-emerald-700/80">
  <div className="flex items-start justify-between gap-2">
  <div>
  <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/60 px-2 py-0.5 rounded-full uppercase">
@@ -1208,7 +1187,7 @@ export default function ParentDashboardPage() {
  <button
  type="button"
  onClick={() => copyVa(getChildVa(selectedChild))}
- className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 text-xs font-bold transition shadow-sm"
+ className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 text-xs font-bold transition shadow-sm"
  >
  {copiedVa ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
  <span>{copiedVa ? 'Tersalin' : 'Salin VA'}</span>
@@ -1290,7 +1269,7 @@ export default function ParentDashboardPage() {
  </div>
  )}
  </AppModal>
- </div>
+ </PageContainer>
  )
 }
 

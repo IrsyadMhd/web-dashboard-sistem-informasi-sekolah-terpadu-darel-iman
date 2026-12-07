@@ -32,6 +32,7 @@ import {
 import { SquircleActionButton, PrintOptionModal } from '../master-data'
 import CsvImportModal from '../master-data/CsvImportModal'
 import { printCleanTable, downloadPdfTable } from '../../utils/printHelper'
+import { IconInput } from '@/components/ui/IconField'
 
 const MONTHS = [
  { value: '1', label: 'Januari' },
@@ -42,10 +43,12 @@ const MONTHS = [
  { value: '6', label: 'Juni' },
  { value: '7', label: 'Juli' },
  { value: '8', label: 'Agustus' },
+
  { value: '9', label: 'September' },
  { value: '10', label: 'Oktober' },
  { value: '11', label: 'November' },
  { value: '12', label: 'Desember' },
+
 ]
 
 const MODERN_CARD_TONES = {
@@ -724,7 +727,7 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  </div>
  <div>
  <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">Tahun</label>
- <input
+ <IconInput
  type="number"
  value={filters.year || String(new Date().getFullYear())}
  onChange={(e) => onFilterChange({ ...filters, year: e.target.value })}
@@ -895,7 +898,7 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  data={groupedTeacherRows}
  searchableKeys={['teacherName', 'unitName', 'online_status', 'attendance_status']}
  clientPagination={true}
- clientPageSize={15}
+ clientPageSize={10}
  isLoading={loading}
  isError={false}
  onRowClick={(row) => setSelectedTeacherRow(row)}

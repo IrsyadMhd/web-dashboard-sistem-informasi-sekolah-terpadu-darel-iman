@@ -1,4 +1,5 @@
 import CustomSelect from "../components/ui/CustomSelect"
+import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import React, { useState, useMemo } from 'react'
 import {
   useQuery
@@ -43,6 +44,7 @@ import {
   LuSchool,
   LuRefreshCw
 } from 'react-icons/lu'
+import PageContainer from '../components/app/PageContainer'
 
 export default function StudentCrudPage() {
   const [search, setSearch] = useState('')
@@ -302,32 +304,14 @@ export default function StudentCrudPage() {
   )
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
+    <PageContainer maxW="7xl" className="space-y-6 pb-12">
       {/* Header Page */}
-      <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
-        <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3.5 sm:gap-4 min-w-0 flex-1">
-            <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
-
-              <LuGraduationCap className="size-6 sm:size-7 text-white" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
-
-                  <LuGraduationCap className="size-3.5 shrink-0 text-white" />
-                  <span>Data Siswa</span>
-                </span>
-              </div>
-              <h1 className="mt-1 text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-                Manajemen Data Siswa (React CRUD)
-              </h1>
-              <p className="mt-1 w-full text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
-                Arsitektur CRUD terpadu dengan React Query, Axios, TanStack Table, &amp; shadcn/ui.
-              </p>
-            </div>
-          </div>
-
+      <HeroUiHeader
+        title="Manajemen Data Siswa"
+        description="Pengelolaan data induk siswa secara terpadu."
+        icon={LuGraduationCap}
+        roleBadge={{ text: 'Data Siswa', icon: LuGraduationCap }}
+        actions={
           <PageToolbarActions
             className="shrink-0"
             onRefresh={() => refetch()}
@@ -336,8 +320,8 @@ export default function StudentCrudPage() {
             onAdd={handleOpenCreateModal}
             addLabel="Tambah Siswa"
           />
-        </div>
-      </div>
+        }
+      />
 
       {/* Summary Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -452,6 +436,6 @@ export default function StudentCrudPage() {
         initialData={editingStudent}
         isSubmitting={createMutation.isPending || updateMutation.isPending}
       />
-    </div>
+    </PageContainer>
   )
 }

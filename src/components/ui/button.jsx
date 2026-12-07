@@ -49,23 +49,24 @@ const mapVariant = (variant) => {
 const mapSize = (size) => {
 	switch (size) {
 		case 'xs':
-			return { size: 'sm', iconOnly: false, extraClass: 'text-xs font-medium h-7 px-2.5 rounded-xl' }
+			return { size: 'sm', iconOnly: false, extraClass: 'text-xs font-bold h-8 px-2.5 rounded-xl' }
 		case 'sm':
-			return { size: 'sm', iconOnly: false, extraClass: 'text-xs font-medium h-8 px-3 rounded-xl' }
+			return { size: 'sm', iconOnly: false, extraClass: 'text-xs font-bold h-9 px-3.5 rounded-xl' }
 		case 'lg':
-			return { size: 'lg', iconOnly: false, extraClass: 'text-base font-medium h-10 px-5 rounded-xl' }
+			return { size: 'lg', iconOnly: false, extraClass: 'text-sm font-black h-10 px-5 rounded-xl' }
 		case 'icon':
 			return { size: 'sm', iconOnly: true, extraClass: 'h-9 w-9 p-0 rounded-xl inline-flex items-center justify-center shrink-0' }
 		case 'default':
 		case 'md':
 		default:
-			return { size: 'md', iconOnly: false, extraClass: 'text-sm font-medium h-9 px-4 rounded-xl' }
+			return { size: 'md', iconOnly: false, extraClass: 'text-xs sm:text-sm font-bold h-9.5 px-4 rounded-xl' }
 	}
 }
 
 export const Button = React.forwardRef(
-	({ className, variant = 'primary', size = 'default', disabled, isDisabled, loading, isLoading, iconOnly, isIconOnly, onPress, onClick, children, ...props }, ref) => {
-		const v = mapVariant(variant)
+	({ className, variant = 'primary', appearance, size = 'default', prefixIcon, suffixIcon, disabled, isDisabled, loading, isLoading, iconOnly, isIconOnly, onPress, onClick, children, ...props }, ref) => {
+		const effectiveVariant = appearance === 'outline' && variant === 'primary' ? 'outline' : variant
+		const v = mapVariant(effectiveVariant)
 		const s = mapSize(size)
 		const isIcon = Boolean(iconOnly || isIconOnly || s.iconOnly)
 		const isButtonDisabled = Boolean(disabled || isDisabled || loading || isLoading)
@@ -80,7 +81,7 @@ export const Button = React.forwardRef(
 				onPress={onPress || onClick}
 				onClick={onClick}
 				className={cn(
-					'inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 active:scale-95 cursor-pointer disabled:opacity-50 disabled:pointer-events-none',
+					'inline-flex items-center justify-center gap-2 font-bold transition-all duration-200 active:scale-95 cursor-pointer disabled:opacity-50 disabled:pointer-events-none',
 					v.extraClass,
 					s.extraClass,
 					className
@@ -93,7 +94,9 @@ export const Button = React.forwardRef(
 						<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
 					</svg>
 				)}
+				{!isButtonLoading && prefixIcon}
 				{children}
+				{suffixIcon}
 			</HeroButton>
 		)
 	}

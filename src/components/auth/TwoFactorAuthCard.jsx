@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Alert, AlertContent, AlertDescription, AlertIndicator } from '@/components/ui/alert'
 import { Card } from '@/components/ui/card'
 import AppModal from '../app/AppModal'
+import { IconInput } from '@/components/ui/IconField'
 
 export default function TwoFactorAuthCard() {
  const [activeTab, setActiveTab] = useState('Ringkasan')
@@ -106,26 +107,26 @@ export default function TwoFactorAuthCard() {
  return (
  <Card className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-6 lg:p-8 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433] space-y-6">
  {/* Tabs */}
- <div
- role="tablist"
- aria-label="Navigasi metode autentikasi dua faktor"
- className="inline-flex items-center gap-1.5 p-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-700/80/60 overflow-x-auto no-scrollbar max-w-full shadow-2xs"
- >
- {tabs.map((tab) => {
- const isActive = activeTab === tab
- return (
- <button
- key={tab}
- type="button"
- role="tab"
- aria-selected={isActive}
- onClick={() => setActiveTab(tab)}
- className={`rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap transition-all duration-200 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
- isActive
- ? 'bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-600 dark:text-white shadow-md shadow-xs scale-[1.01]'
- : 'border border-transparent text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-white/80 dark:hover:bg-slate-700/60 font-bold'
- }`}
- >
+	<div
+	role="tablist"
+	aria-label="Navigasi metode autentikasi dua faktor"
+	className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 overflow-x-auto no-scrollbar max-w-full shadow-2xs"
+	>
+	{tabs.map((tab) => {
+	const isActive = activeTab === tab
+	return (
+	<button
+	key={tab}
+	type="button"
+	role="tab"
+	aria-selected={isActive}
+	onClick={() => setActiveTab(tab)}
+	className={`inline-flex items-center justify-center text-center rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap transition-all duration-200 cursor-pointer select-none active:scale-95 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
+	isActive
+	? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700 shadow-sm'
+	: 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40 font-bold'
+	}`}
+	>
  {tab}
  </button>
  )
@@ -207,7 +208,7 @@ export default function TwoFactorAuthCard() {
  </h3>
  <div className="flex justify-between gap-2">
  {otp.map((digit, index) => (
- <input
+ <IconInput
  key={index}
  ref={(el) => (inputRefs.current[index] = el)}
  type="text"
@@ -292,7 +293,7 @@ export default function TwoFactorAuthCard() {
  </div>
 
  {/* Card 2: Metode 2FA & Verifikasi */}
- <div className="lg:col-span-5 bg-white dark:bg-slate-900 p-6 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs flex flex-col justify-between space-y-5">
+ <div className="lg:col-span-5 bg-white dark:bg-slate-900 p-6 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs flex flex-col justify-between space-y-5">
  <div className="space-y-4">
  <div className="border-b border-emerald-100/80 dark:border-emerald-800/60 pb-3">
  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
@@ -332,7 +333,7 @@ export default function TwoFactorAuthCard() {
  {/* OTP Input Boxes */}
  <div className="flex justify-between gap-2 my-2">
  {otp.map((digit, index) => (
- <input
+ <IconInput
  key={index}
  ref={(el) => (inputRefs.current[index] = el)}
  type="text"
@@ -440,7 +441,7 @@ export default function TwoFactorAuthCard() {
  <p className="text-xs text-slate-600 dark:text-slate-300">
  Menonaktifkan 2FA akan menurunkan perlindungan akun Anda. Masukkan kata sandi akun untuk melanjutkan.
  </p>
- <input
+ <IconInput
  type="password"
  placeholder="Kata sandi saat ini"
  value={passwordConfirm}

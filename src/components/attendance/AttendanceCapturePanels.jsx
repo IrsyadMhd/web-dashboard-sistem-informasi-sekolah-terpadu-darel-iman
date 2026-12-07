@@ -4,6 +4,7 @@ import AppModal from '../app/AppModal'
 import { AlertTriangle, Camera, CameraOff, CheckCircle2, ListChecks, QrCode, RefreshCw, X, XCircle } from 'lucide-react'
 import Swal from '@/components/ui/compat/swal-heroui'
 import { lmsPresensiService } from '../../services/lmsPresensiService'
+import { IconInput } from '@/components/ui/IconField'
 
 const methods = [
  ['manual', 'Pemanggilan Nama Siswa (Roll Call)', ListChecks],
@@ -291,7 +292,7 @@ export function AttendanceCapturePanel({ method, session, onRecorded, captureAct
  }
 
  return (
- <div className="space-y-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-sm dark:border-emerald-700/80 dark:bg-[#1B2433]">
+ <div className="space-y-4 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  {!captureActive && <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 p-3 text-xs font-semibold text-amber-800 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-300">Capture QR belum aktif. Simpan roster lalu klik <b>Mulai Capture</b>; server akan memeriksa status sesi sebelum menerima scan.</div>}
  {/* Action Bar */}
  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl bg-emerald-50/60 p-4 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:border-emerald-800/60">
@@ -307,7 +308,7 @@ export function AttendanceCapturePanel({ method, session, onRecorded, captureAct
  type="button"
  onClick={openCameraModal}
  disabled={cameraLoading}
- className="flex items-center justify-center gap-2 rounded-lg bg-[#059669] hover:bg-[#047857] px-4 py-2 text-xs font-bold text-white shadow-xs transition disabled:opacity-60 whitespace-nowrap border border-[#059669] h-9 text-sm rounded-xl cursor-pointer"
+ className="flex items-center justify-center gap-2 rounded-xl bg-[#059669] hover:bg-[#047857] px-4 py-2 text-xs font-bold text-white shadow-xs transition disabled:opacity-60 whitespace-nowrap border border-[#059669] h-9 text-sm rounded-xl cursor-pointer"
  >
  <Camera className="h-4 w-4" /> Buka Kamera Pemindai Live
  </button>
@@ -319,7 +320,7 @@ export function AttendanceCapturePanel({ method, session, onRecorded, captureAct
  Input / Hardware Scanner USB Kartu
  </label>
  <div className="flex gap-2">
- <input
+ <IconInput
  type="text"
  autoFocus
  value={identifier}
@@ -331,7 +332,7 @@ export function AttendanceCapturePanel({ method, session, onRecorded, captureAct
  <button
  type="submit"
  disabled={disabled || !captureActive || busy}
- className="rounded-lg bg-[#059669] hover:bg-[#047857] px-4 py-2 text-xs font-bold text-white shadow-xs transition disabled:opacity-50 whitespace-nowrap border border-[#059669] h-9 text-sm rounded-xl cursor-pointer"
+ className="rounded-xl bg-[#059669] hover:bg-[#047857] px-4 py-2 text-xs font-bold text-white shadow-xs transition disabled:opacity-50 whitespace-nowrap border border-[#059669] h-9 text-sm rounded-xl cursor-pointer"
  >
  Proses QR
  </button>
@@ -551,7 +552,7 @@ export function AttendanceCapturePanel({ method, session, onRecorded, captureAct
  Input Kode / NISN Kartu
  </label>
  <div className="flex gap-2">
- <input
+ <IconInput
  type="text"
  autoFocus
  value={modalInput}
@@ -563,7 +564,7 @@ export function AttendanceCapturePanel({ method, session, onRecorded, captureAct
  <button
  type="submit"
  disabled={disabled || !captureActive || busy}
- className="rounded-lg bg-[#059669] hover:bg-[#047857] px-4 py-2 text-xs font-bold text-white shadow-xs transition disabled:opacity-50 whitespace-nowrap border border-[#059669] h-9 text-sm rounded-xl cursor-pointer"
+ className="rounded-xl bg-[#059669] hover:bg-[#047857] px-4 py-2 text-xs font-bold text-white shadow-xs transition disabled:opacity-50 whitespace-nowrap border border-[#059669] h-9 text-sm rounded-xl cursor-pointer"
  >
  Proses Scan
  </button>

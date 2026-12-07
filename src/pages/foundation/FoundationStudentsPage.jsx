@@ -1,3 +1,4 @@
+import AppPagination from '../../components/app/AppPagination'
 import { HeroUiHeader } from "../../components/ui/HeroUiHeader"
 import {
   useCallback,
@@ -565,10 +566,8 @@ export function FoundationStudentsPage() {
  onChange={(val) => { setPerPage(Number(val)); setPage(1) }}
  ariaLabel="Tampilkan per halaman"
  options={[
- { value: '5', label: '5 per Halaman' },
  { value: '10', label: '10 per Halaman' },
- { value: '15', label: '15 per Halaman' },
- { value: '25', label: '25 per Halaman' },
+ { value: '20', label: '20 per Halaman' },
  { value: '50', label: '50 per Halaman' },
  { value: '100', label: '100 per Halaman' },
  ]}
@@ -706,12 +705,13 @@ export function FoundationStudentsPage() {
 
  {!loading && !error && totalItems > 0 && (
  <div className="w-full border-t border-emerald-500/20 dark:border-emerald-800/40 px-4 py-3.5 sm:px-6 md:px-8 bg-emerald-500/5 dark:bg-emerald-950/20 print:hidden">
- <Pagination
- currentPage={page}
- totalPages={lastPage}
- sideLayout="full"
- onPageChange={setPage}
- />
+ <AppPagination
+          currentPage={page}
+          totalItems={totalItems}
+          itemsPerPage={perPage}
+          onPageChange={(p) => setPage(p)}
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 99999 : Number(val) || 10); setPage(1) }}
+        />
  </div>
  )}
  </div>

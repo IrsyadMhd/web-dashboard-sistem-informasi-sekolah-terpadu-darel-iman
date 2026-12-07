@@ -3,6 +3,7 @@ import { Sparkles, Building2, GraduationCap, Scale, ChevronRight, X, Users, Sear
 import { motion } from 'framer-motion'
 import { Card } from '../ui/card'
 import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter } from '@/components/ui/dialog'
+import AppModal from '@/components/app/AppModal'
 
 export function ReportInsightCard({ insights, unitRecaps = [], summary = null, details = [] }) {
  const [activeModal, setActiveModal] = useState(null) // null | 'unit_terbanyak' | 'guru_terbanyak' | 'rasio_gender'
@@ -200,7 +201,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
 
  {/* Modal 1: Unit Terbanyak */}
  {activeModal === 'unit_terbanyak' && (
- <Dialog
+ <AppModal
  isOpen={true}
  onOpenChange={(open) => !open && setActiveModal(null)}
  className="max-w-xl"
@@ -371,12 +372,12 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <span>Tutup Modal</span>
  </motion.button>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
 
  {/* Modal 2: Guru Terbanyak */}
  {activeModal === 'guru_terbanyak' && (
- <Dialog
+ <AppModal
  isOpen={true}
  onOpenChange={(open) => !open && setActiveModal(null)}
  className="max-w-xl"
@@ -540,12 +541,12 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <span>Tutup Modal</span>
  </motion.button>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
 
  {/* Modal 3: Rasio Gender */}
  {activeModal === 'rasio_gender' && (
- <Dialog
+ <AppModal
  isOpen={true}
  onOpenChange={(open) => !open && setActiveModal(null)}
  className="max-w-xl"
@@ -648,12 +649,12 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <span>Tutup Modal</span>
  </motion.button>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
 
  {/* Sub-Modal 1: Daftar Data SDM Pegawai per Unit (Modal Unit Terbanyak) */}
  {selectedSdmUnit && (
- <Dialog
+ <AppModal
  isOpen={true}
  onOpenChange={(open) => !open && setSelectedSdmUnit(null)}
  className="max-w-xl"
@@ -701,7 +702,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <div className="overflow-x-auto">
  <table className="w-full text-left text-xs">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
- <tr className="border-b border-emerald-200/80 bg-slate-50 text-[10px] font-extrabold uppercase text-slate-400 dark:border-emerald-800/60 dark:bg-slate-900/60">
+ <tr className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 border-b border-emerald-200/80 text-[10px] font-extrabold uppercase text-slate-400 dark:border-emerald-800/60">
  <th className="py-2.5 px-3">No</th>
  <th className="py-2.5 px-3">Nama Pegawai</th>
  <th className="py-2.5 px-3">NIP / NIY</th>
@@ -765,12 +766,12 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <span>Tutup Daftar SDM</span>
  </motion.button>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
 
  {/* Sub-Modal 2: Daftar Data Guru per Unit (Modal Guru Terbanyak) */}
  {selectedTeacherUnit && (
- <Dialog
+ <AppModal
  isOpen={true}
  onOpenChange={(open) => !open && setSelectedTeacherUnit(null)}
  className="max-w-xl"
@@ -818,7 +819,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <div className="overflow-x-auto">
  <table className="w-full text-left text-xs">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
- <tr className="border-b border-emerald-200/80 bg-slate-50 text-[10px] font-extrabold uppercase text-slate-400 dark:border-emerald-800/60 dark:bg-slate-900/60">
+ <tr className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 border-b border-emerald-200/80 text-[10px] font-extrabold uppercase text-slate-400 dark:border-emerald-800/60">
  <th className="py-2.5 px-3">No</th>
  <th className="py-2.5 px-3">Nama Guru</th>
  <th className="py-2.5 px-3">NIP / NIY</th>
@@ -875,7 +876,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <span>Tutup Daftar Guru</span>
  </motion.button>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
  </>
  )

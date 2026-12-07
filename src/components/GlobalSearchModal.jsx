@@ -16,6 +16,7 @@ import {
   Compass,
   ArrowRight,
 } from 'lucide-react'
+import { IconInput } from '@/components/ui/IconField'
 
 const SYSTEM_INDEX = [
   // Master Unit & Organization
@@ -191,7 +192,7 @@ export default function GlobalSearchModal({ isOpen, onClose }) {
       {/* Search Input Bar */}
       <div className="flex items-center gap-3 border-b border-emerald-100/80 px-4 py-3.5 dark:border-emerald-800/60">
         <Search className="h-5 w-5 text-[#059669] dark:text-[#10B981] shrink-0" />
-        <input
+        <IconInput
           ref={inputRef}
           type="text"
           placeholder="Cari Siswa, Guru, Pegawai, Mapel, Unit, Kelas, Portal, Laporan... (Ctrl + K)"

@@ -1,4 +1,5 @@
 import CustomSelect from "../components/ui/CustomSelect"
+import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import React, { useState, useMemo, useEffect, useCallback } from 'react'
 import {
   Link,
@@ -52,6 +53,8 @@ import {
 import {
   helpService
 } from '../services/helpService'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
+import PageContainer from '../components/app/PageContainer'
 
 // CATEGORY TOPICS CONFIG
 const BASE_CATEGORIES = [
@@ -246,62 +249,41 @@ export default function BantuanPage() {
 
  return (
  <div className="min-h-screen bg-slate-50/70 p-4 sm:p-6 lg:p-8 dark:bg-[#0B1120] text-slate-800 dark:text-slate-100 transition-colors duration-200">
- <div className="mx-auto max-w-7xl space-y-6">
+ <PageContainer maxW="7xl" className="space-y-6 pb-12">
  {/* 1. App Breadcrumb */}
  <AppBreadcrumb items={[{ label: 'Bantuan & Panduan' }]} />
 
  {/* 2. Modern Hero Header Component (HeroUI Spec) */}
- <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
+ <HeroUiHeader
+   title="Pusat Bantuan & Panduan Pengguna"
+   description={`Dokumentasi terpadu, petunjuk penggunaan modul sekolah, solusi permasalahan umum, serta layanan pengajuan tiket support tim IT ${foundationName}.`}
+   icon={LifeBuoy}
+   roleBadge={{ text: 'Dareliman Edu Support Hub', icon: Sparkles }}
+   chips={[settings.school_name || foundationName]}
+   actions={
+     <div className="shrink-0 flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
+       <button
+         type="button"
+         onClick={() => setIsTicketModalOpen(true)}
+         className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-xs sm:text-sm font-black shadow-sm active:scale-[0.98] transition-all duration-200 cursor-pointer"
+       >
+         <MessageSquare className="h-4 w-4 stroke-[2.2]" />
+         <span>Kirim Tiket Support</span>
+       </button>
 
- <div className="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
- <div className="space-y-3 max-w-3xl">
- <div className="flex flex-wrap items-center gap-2.5">
- <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
- 
-            <LifeBuoy className="size-6 sm:size-7 h-5 w-5 stroke-[2.2] text-white" />
- </div>
- <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
- 
-                  <Sparkles className="h-3.5 w-3.5 text-white" /> Dareliman Edu Support Hub
- </span>
- <span className="rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
- {settings.school_name || foundationName}
- </span>
- </div>
-
- <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
- Pusat Bantuan & Panduan Pengguna
- </h1>
-
- <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
- Dokumentasi terpadu, petunjuk penggunaan modul sekolah, solusi permasalahan umum, serta layanan pengajuan tiket support tim IT {foundationName}.
- </p>
- </div>
-
- {/* Action Badges / Support Quick Card */}
- <div className="shrink-0 flex flex-col sm:flex-row md:flex-col gap-2.5 w-full md:w-auto">
- <button
- type="button"
- onClick={() => setIsTicketModalOpen(true)}
- className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] dark:text-white px-5 py-3 text-xs sm:text-sm font-bold shadow-sm hover:from-emerald-700 hover:to-teal-700 active:scale-[0.98] transition-all duration-200 cursor-pointer"
+       <a
+         href="https://wa.me/628116660000?text=Halo%20Helpdesk%20IT%20Dareliman%20Edu,%20saya%20butuh%20bantuan"
+         target="_blank"
+         rel="noopener noreferrer"
+         className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 px-4 py-2.5 text-xs sm:text-sm font-black text-slate-700 dark:text-slate-200 shadow-sm active:scale-[0.98] transition-all duration-200"
+       >
+         <PhoneCall className="h-4 w-4 stroke-[2.2] text-emerald-600 dark:text-emerald-400" />
+         <span>WhatsApp Helpdesk</span>
+         <ExternalLink className="h-3 w-3 opacity-60" />
+       </a>
+     </div>
+   }
  >
- <MessageSquare className="h-4 w-4 stroke-[2.2]" />
- <span>Kirim Tiket Support</span>
- </button>
-
- <a
- href="https://wa.me/628116660000?text=Halo%20Helpdesk%20IT%20Dareliman%20Edu,%20saya%20butuh%20bantuan"
- target="_blank"
- rel="noopener noreferrer"
- className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white/80 px-5 py-3 text-xs sm:text-sm font-bold text-emerald-800 shadow-sm hover:bg-emerald-50 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-emerald-300 dark:hover:bg-slate-800 active:scale-[0.98] transition-all duration-200"
- >
- <PhoneCall className="h-4 w-4 stroke-[2.2] text-emerald-600 dark:text-emerald-400" />
- <span>WhatsApp Helpdesk</span>
- <ExternalLink className="h-3 w-3 opacity-60" />
- </a>
- </div>
- </div>
-
  {/* Real-time Hero Search Bar */}
  <div className="relative mt-6 z-10">
  <div className="relative flex items-center">
@@ -341,7 +323,7 @@ export default function BantuanPage() {
  ))}
  </div>
  </div>
- </div>
+ </HeroUiHeader>
 
  {/* 3. Category Topic Cards Grid */}
  <div className="space-y-3">
@@ -405,7 +387,7 @@ export default function BantuanPage() {
  </div>
 
  {/* 4. Interactive FAQ Accordion Section */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 sm:p-6 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433] space-y-6">
+ <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433] space-y-6">
  {/* FAQ Header & Filter Bar */}
  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/80 pb-4">
  <div>
@@ -580,7 +562,7 @@ export default function BantuanPage() {
  {activeManuals.map((doc, idx) => (
  <div
  key={doc.id || idx}
- className="flex flex-col justify-between rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-sm hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:border-emerald-800/60 dark:bg-[#1B2433] transition-all duration-200"
+ className="flex flex-col justify-between rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-md shadow-emerald-500/10 hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:border-emerald-700/80 dark:bg-[#1B2433] transition-all duration-200"
  >
  <div className="space-y-2">
  <div className="flex items-center justify-between gap-2">
@@ -717,7 +699,7 @@ export default function BantuanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Nama Lengkap *
  </label>
- <input
+ <IconInput
  type="text"
  required
  placeholder="Masukkan nama Anda"
@@ -731,7 +713,7 @@ export default function BantuanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  No. WhatsApp / HP *
  </label>
- <input
+ <IconInput
  type="text"
  required
  placeholder="0812xxxxxxx"
@@ -783,7 +765,7 @@ export default function BantuanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Judul Kendala *
  </label>
- <input
+ <IconInput
  type="text"
  required
  placeholder="Contoh: Tidak bisa akses menu input nilai rapor kelas 8A"
@@ -797,7 +779,7 @@ export default function BantuanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Deskripsi Kendala Detail *
  </label>
- <textarea
+ <IconTextarea
  rows={4}
  required
  placeholder="Jelaskan kronologi kendala, pesan error yang muncul, atau halaman lokasi masalah..."
@@ -808,7 +790,7 @@ export default function BantuanPage() {
  </div>
  </form>
  </AppModal>
- </div>
+ </PageContainer>
  </div>
  )
 }

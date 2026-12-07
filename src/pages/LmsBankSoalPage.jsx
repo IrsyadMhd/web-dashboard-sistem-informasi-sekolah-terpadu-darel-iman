@@ -123,6 +123,8 @@ const MODERN_CARD_TONES = {
 }
 
 import { KpiStatCard, PageToolbarActions } from '../components/app'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 function ModernKpiCard({ icon: Icon, label, subtext, value, tag, tone = 'emerald', onClick, active = false }) {
   const resolvedTone = tone === 'blue' || tone === 'sky' ? 'sky' : tone === 'purple' || tone === 'indigo' ? 'indigo' : tone === 'amber' ? 'amber' : tone === 'rose' ? 'rose' : 'emerald'
@@ -222,9 +224,7 @@ function HeroUiModalSelect({
           }`}
       >
         <div className="flex items-center gap-2 truncate">
-          {IconComponent && (
-            <IconComponent className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-          )}
+          {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
           {selectedOption ? (
             <span className="truncate">{selectedOption.label}</span>
           ) : (
@@ -584,7 +584,7 @@ function HarmonizedBatchImportModal({ isOpen, onClose, onImportSuccess, notify }
         <button
           type="button"
           onClick={handleDownloadTemplate}
-          className="inline-flex items-center gap-1.5 rounded-lg border-2 border-emerald-300/80 bg-white px-3.5 py-2 text-xs font-bold text-emerald-700 shadow-xs dark:border-emerald-700 dark:bg-emerald-600 dark:text-emerald-300 transition-all text-sm font-medium"
+          className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300/80 bg-slate-200 hover:bg-slate-300 px-3.5 py-2 text-xs font-bold text-emerald-700 shadow-xs dark:border-emerald-700 dark:bg-emerald-600 dark:text-emerald-300 transition-all text-sm font-medium"
         >
           <Download className="h-3.5 w-3.5" /> Unduh Format
         </button>
@@ -624,7 +624,7 @@ function HarmonizedBatchImportModal({ isOpen, onClose, onImportSuccess, notify }
           <p className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
             Pratinjau Butir Soal (5 Baris Pertama)
           </p>
-          <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+          <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
             <TableRoot className="w-full text-left text-xs">
               <TableHeader className="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-bold border-b border-emerald-200/80">
                 <TableRow>
@@ -732,7 +732,7 @@ function HarmonizedBatchExportModal({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/90 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-600 dark:text-slate-200 transition cursor-pointer text-sm font-medium"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-200 hover:bg-slate-300 px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs dark:border-slate-700 dark:bg-emerald-600 dark:text-slate-200 transition cursor-pointer text-sm font-medium"
           >
             Batal
           </button>
@@ -2468,6 +2468,9 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
             </div>
 
           ) : undefined}
+        
+          itemsPerPage={perPage}
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
         />
 
         {/* Print & PDF Modal */}
@@ -2650,7 +2653,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
               <button
                 type="button"
                 onClick={handleCloseModal}
-                className="px-5 py-2.5 rounded-lg bg-[#0E5C44] text-white text-xs font-bold shadow-md transition-all cursor-pointer border border-emerald-600 h-9 text-sm font-medium"
+                className="px-5 py-2.5 rounded-xl bg-[#0E5C44] text-white text-xs font-bold shadow-md transition-all cursor-pointer border border-emerald-600 h-9 text-sm font-medium"
               >
                 Selesai &amp; Tutup Modal
               </button>
@@ -2735,7 +2738,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                       Kode Soal (Opsional)
                     </label>
-                    <input
+                    <IconInput
                       type="text"
                       placeholder="Contoh: PPKN-001 / SOAL-01"
                       value={formData.kode_soal}
@@ -2782,7 +2785,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                     Teks Pertanyaan / Soal <span className="text-rose-500">*</span>
                   </label>
-                  <textarea
+                  <IconTextarea
                     rows={3}
                     placeholder="Tuliskan butir soal atau instruksi pertanyaan di sini..."
                     value={formData.pertanyaan}
@@ -2822,7 +2825,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                               {optKey.toUpperCase()}
                             </span>
                           </label>
-                          <input
+                          <IconInput
                             type="text"
                             placeholder={`Teks Pilihan ${optKey.toUpperCase()}`}
                             value={formData[fieldKey]}
@@ -2844,7 +2847,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                     <h4 className="text-xs font-black text-purple-800 dark:text-purple-300 uppercase tracking-wider">
                       Kunci Jawaban / Rubrik Penskoran Essay
                     </h4>
-                    <textarea
+                    <IconTextarea
                       rows={3}
                       placeholder="Tuliskan kata kunci acuan, poin penting, atau kriteria penilaian..."
                       value={formData.kunci_jawaban}
@@ -2903,7 +2906,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                     {matchingPairs.map((pair, idx) => (
                       <div key={idx} className="flex items-center gap-2 bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
                         <span className="text-xs font-black text-amber-700 dark:text-amber-400 w-6 text-center">{idx + 1}.</span>
-                        <input
+                        <IconInput
                           type="text"
                           placeholder="Pernyataan / Item Kiri"
                           value={pair.kiri}
@@ -2911,7 +2914,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                           className="w-1/2 px-3 py-1.5 text-xs font-semibold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 outline-none"
                         />
                         <ArrowRight className="w-4 h-4 text-amber-500 shrink-0" />
-                        <input
+                        <IconInput
                           type="text"
                           placeholder="Pasangan / Item Kanan"
                           value={pair.kanan}
@@ -2938,7 +2941,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                       Poin / Bobot Soal
                     </label>
-                    <input
+                    <IconInput
                       type="number"
                       step="0.1"
                       min="0"
@@ -2968,7 +2971,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                     Indikator Soal / Kompetensi
                   </label>
-                  <input
+                  <IconInput
                     type="text"
                     placeholder="Contoh: Peserta didik mampu menganalisis Pancasila Sila I..."
                     value={formData.indikator}
@@ -2981,7 +2984,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                     Pembahasan / Penjelasan Jawaban
                   </label>
-                  <textarea
+                  <IconTextarea
                     rows={2}
                     placeholder="Tuliskan pembahasan singkat atau alasan kunci jawaban..."
                     value={formData.pembahasan}
@@ -3122,7 +3125,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                       Belum ada butir soal yang tersimpan untuk kisi-kisi ini. Gunakan form di atas lalu tekan <strong>"Simpan &amp; Selesai"</strong> atau <strong>"Simpan &amp; Tambah Soal Kedua (#2)"</strong>.
                     </div>
                   ) : (
-                    <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+                    <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
                       <TableRoot className="w-full text-left text-xs">
                         <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
                           <TableRow>
@@ -3131,10 +3134,10 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                             <TableHead className="py-2.5 px-3">Tipe</TableHead>
                             <TableHead className="py-2.5 px-3 text-center">Kunci</TableHead>
                             <TableHead className="py-2.5 px-3 text-center">Poin</TableHead>
-                            <TableHead className="py-2.5 px-3 text-right">Aksi</TableHead>
+                            <TableHead className="py-2.5 px-3 text-right"></TableHead>
                           </TableRow>
                         </TableHeader>
-                        <TableBody className="divide-y divide-emerald-100/80 dark:divide-slate-800 bg-white dark:bg-slate-900">
+                        <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 bg-white dark:bg-slate-900">
                           {modalSessionQuestions.map((q, idx) => (
                             <TableRow
                               key={q.id || idx}

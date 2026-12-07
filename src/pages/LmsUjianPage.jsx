@@ -268,6 +268,8 @@ import {
   KpiStatCard,
   PageToolbarActions
 } from '../components/app'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 function ModernKpiCard({
   icon: Icon,
@@ -393,9 +395,7 @@ function HeroUiModalSelect({
  }`}
  >
  <div className="flex items-center gap-2 truncate">
- {IconComponent && (
- <IconComponent className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
+ {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
  {selectedOption ? (
  <span className="truncate">{selectedOption.label}</span>
  ) : (
@@ -758,7 +758,7 @@ function HarmonizedBatchImportModal({ isOpen, onClose, onImportSuccess, notify }
  <button
  type="button"
  onClick={handleDownloadTemplate}
- className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-emerald-700 shadow-xs hover:bg-emerald-50 dark:bg-emerald-900 dark:text-emerald-200 dark:border-emerald-800/60 transition-all shrink-0"
+ className="inline-flex items-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 px-3 py-1.5 text-xs font-bold text-emerald-700 shadow-xs dark:bg-emerald-900 dark:text-emerald-200 dark:border-slate-700 transition-all shrink-0"
  >
  <Download className="h-3.5 w-3.5" />
  <span>Template</span>
@@ -905,7 +905,7 @@ function HarmonizedBatchExportModal({
  <button
  type="button"
  onClick={onClose}
- className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/80 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-600 dark:text-slate-200 transition cursor-pointer text-sm font-medium"
+ className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-200 hover:bg-slate-300 px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs dark:border-slate-700 dark:bg-emerald-600 dark:text-slate-200 transition cursor-pointer text-sm font-medium"
  >
  Batal
  </button>
@@ -1749,7 +1749,7 @@ export default function LmsUjianPage({
             setPagination((prev) => ({ ...prev, perPage: Number(sz) }))
             fetchData(1)
           }}
-          perPageOptions={[10, 25, 50]}
+          perPageOptions={[10, 20, 50, 100]}
           filters={
             <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-2.5 w-full">
               <span className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 shrink-0">
@@ -1999,7 +1999,7 @@ export default function LmsUjianPage({
  type="submit"
  form="ujianCbtForm"
  disabled={isSubmittingForm}
- className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-extrabold shadow-sm transition-all disabled:opacity-50 cursor-pointer text-white h-9 text-sm font-medium"
+ className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-extrabold shadow-sm transition-all disabled:opacity-50 cursor-pointer text-white h-9 text-sm font-medium"
  >
  {isSubmittingForm && <RefreshCw className="w-4 h-4 animate-spin" />}
  <span>{editingItem ? 'Simpan Perubahan' : 'Terbitkan Sesi Ujian'}</span>
@@ -2013,7 +2013,7 @@ export default function LmsUjianPage({
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  Judul Sesi Ujian CBT <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="Contoh: Penilaian Akhir Semester (PAS) CBT Matematika Kelas X"
  value={formData.judul_ujian}
@@ -2063,7 +2063,7 @@ export default function LmsUjianPage({
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  Durasi (Menit) <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  type="number"
  min="1"
  max="360"
@@ -2078,7 +2078,7 @@ export default function LmsUjianPage({
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  Nilai Standar KKM
  </label>
- <input
+ <IconInput
  type="number"
  step="0.5"
  value={formData.nilai_kkm}
@@ -2147,7 +2147,7 @@ export default function LmsUjianPage({
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  Instruksi & Tata Tertib Pengerjaan
  </label>
- <textarea
+ <IconTextarea
  rows={3}
  value={formData.instruksi}
  onChange={(e) => setFormData((prev) => ({ ...prev, instruksi: e.target.value }))}
@@ -2242,7 +2242,7 @@ export default function LmsUjianPage({
  type="button"
  onClick={handleFinishCbt}
  disabled={cbtSubmitting}
- className="w-full mt-4 py-2.5 rounded-lg bg-emerald-600 dark:bg-slate-100 dark:text-slate-900 dark: hover:brightness-105 font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg transition-all text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="w-full mt-4 py-2.5 rounded-xl bg-emerald-600 hover:brightness-105 font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg transition-all text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
  >
  <Send className="w-4 h-4" />
  <span>{cbtSubmitting ? 'Mengumpulkan...' : 'Kumpulkan Lembar Ujian'}</span>
@@ -2326,7 +2326,7 @@ export default function LmsUjianPage({
  {/* Question Type: Esai */}
  {cbtSession.soal[currentQuestionIdx].tipe_soal === 'esai' && (
  <div className="pt-2">
- <textarea
+ <IconTextarea
  rows={6}
  placeholder="Ketikkan jawaban uraian/esai lengkap Anda pada kolom ini..."
  value={userAnswers[cbtSession.soal[currentQuestionIdx].id]?.jawaban_esai || ''}
@@ -2445,7 +2445,7 @@ export default function LmsUjianPage({
  type="button"
  onClick={confirmSubmitCbt}
  disabled={cbtSubmitting}
- className="h-9 px-5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-extrabold shadow-sm transition cursor-pointer disabled:opacity-50 text-white text-sm font-medium"
+ className="h-9 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-extrabold shadow-sm transition cursor-pointer disabled:opacity-50 text-white text-sm font-medium"
  >
  {cbtSubmitting ? 'Mengumpulkan...' : 'Ya, Kumpulkan Ujian'}
  </button>

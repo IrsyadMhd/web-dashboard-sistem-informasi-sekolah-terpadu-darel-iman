@@ -698,10 +698,8 @@ export function FoundationEmployeesPage() {
             countLabel={`${totalItems} SDM`}
             description="Data SDM sesuai filter dan kewenangan pengguna."
             icon={<UsersRound className="size-4.5 text-white" strokeWidth={2.2} />}
-            iconClassName="!bg-emerald-600 !text-white !border-emerald-600 !rounded-xl !size-8.5 shadow-xs"
             className="foundation-table scroll-mt-6 rounded-2xl border-2 border-emerald-500/25 dark:border-emerald-600/35 shadow-md shadow-emerald-500/10"
             fullBleed={true}
-            headerClassName="bg-emerald-500/10 dark:bg-emerald-950/40 border-b border-emerald-500/20 dark:border-emerald-800/40 px-5 py-4 min-h-[72px]"
             actions={
               <div className="flex items-center gap-2">
                 <button
@@ -747,10 +745,8 @@ export function FoundationEmployeesPage() {
                   onChange={(e) => { setPerPage(Number(e.target.value)); setPage(1) }}
                   aria-label="Tampilkan per halaman"
                 >
-                  <option value={5}>5 per Halaman</option>
                   <option value={10}>10 per Halaman</option>
-                  <option value={15}>15 per Halaman</option>
-                  <option value={25}>25 per Halaman</option>
+                  <option value={20}>20 per Halaman</option>
                   <option value={50}>50 per Halaman</option>
                   <option value={100}>100 per Halaman</option>
                 </MasterFilterSelect>
@@ -803,7 +799,10 @@ export function FoundationEmployeesPage() {
             totalCount={totalItems}
             onPageChange={setPage}
             onRowClick={handleOpenDetail}
-          />
+          
+          itemsPerPage={perPage}
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
+        />
  <KpiDetailDrawer
  type={selectedDetailType}
  id={selectedEmployeeId}

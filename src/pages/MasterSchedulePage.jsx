@@ -1,8 +1,10 @@
+import AppPagination from '../components/app/AppPagination'
 import {
   useMemo,
   useState,
   useEffect
 } from 'react'
+import { useDebounce } from '@/hooks/useDebounce'
 import {
   Navigate
 } from 'react-router-dom'
@@ -113,6 +115,7 @@ import {
   MasterFormModal,
   SquircleActionButton
 } from '../components/master-data'
+import { IconInput } from '@/components/ui/IconField'
 
 // ── 1. DEFINISI TONE WARNA KARTU KPI MODERN (HEROUI GOLD STANDARD) ──
 const MODERN_CARD_TONES = {
@@ -446,6 +449,7 @@ const getActivityTitle = (item) => {
 export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = false, hidePageHeader = false }) {
  const queryClient = useQueryClient()
  const [page, setPage] = useState(1)
+ const [tablePerPage, setTablePerPage] = useState(10)
  const [search, setSearch] = useState('')
 
  // ── AUTH & ROLE SCOPING ──
@@ -746,11 +750,12 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  const effectiveDayFilter = viewMode === 'weekly' ? selectedWeeklyDay : dayFilter
 
  // Query Schedule List
+ const debouncedSearch = useDebounce(search, 350)
  const { data: response = {}, isLoading, isError, refetch } = useQuery({
  queryKey: [
  'schedules',
  page,
- search,
+ debouncedSearch,
  unitFilter,
  programTypeFilter,
  yearFilter,
@@ -762,12 +767,13 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  statusFilter,
  conflictOnlyFilter,
  viewMode,
+ tablePerPage,
  ],
  queryFn: () =>
  scheduleService.getDaftar({
  page,
- per_page: viewMode === 'weekly' ? 24 : 10,
- search,
+ per_page: viewMode === 'weekly' ? 24 : (tablePerPage === 'all' ? 9999 : Number(tablePerPage) || 10),
+ search: debouncedSearch,
  unit_pendidikan_id: unitFilter || undefined,
  program_type: programTypeFilter || undefined,
  academic_year_id: yearFilter || undefined,
@@ -1815,7 +1821,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                 <div className="flex items-start gap-2.5">
                   <ShieldCheck className="size-4.5 text-emerald-600 shrink-0 mt-0.5" />
                   <div className="text-xs text-emerald-950 dark:text-emerald-200 leading-snug">
-                    <strong>Data Asli Database (Zero Hardcode):</strong> Slot waktu, mapel, guru, dan pengesahan diturunkan 100% dari database nyata unit. Slot kosong tampil bersih tanpa data karangan.
+                    <strong>Data Terintegrasi Sistem:</strong> Slot waktu, mapel, guru, dan pengesahan diturunkan 100% dari database nyata unit. Slot kosong tampil bersih tanpa data karangan.
                   </div>
                 </div>
               </div>
@@ -2225,7 +2231,6 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  setConflictOnlyFilter((prev) => !prev)
  setPage(1)
  }}
- isClickable={true}
  />
  </div>
 
@@ -2588,36 +2593,36 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  <div className="p-5 space-y-5">
  {/* Canonical Days Tab Strip */}
  {/* Canonical Days Tab Strip */}
- <div
- role="tablist"
- aria-label="Filter Hari Jadwal"
- className="inline-flex w-full items-center gap-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/80 p-1.5 shadow-2xs overflow-x-auto no-scrollbar"
- >
- <div className="flex w-full gap-1.5 overflow-x-auto no-scrollbar">
- {DAYS_MAP.map((day) => {
- const dayCount =
- stats?.per_hari?.[day.id] ??
- stats?.per_hari?.[String(day.id)] ??
- items.filter((item) => (item.day_of_week ?? 1) === day.id).length
- const isDayActive = selectedWeeklyDay === day.id
+	<div
+	role="tablist"
+	aria-label="Filter Hari Jadwal"
+	className="flex w-full items-center gap-1.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border-2 border-emerald-300 dark:border-emerald-700/80 p-1.5 shadow-xs overflow-x-auto no-scrollbar"
+	>
+	<div className="flex w-full gap-1.5 overflow-x-auto no-scrollbar">
+	{DAYS_MAP.map((day) => {
+	const dayCount =
+	stats?.per_hari?.[day.id] ??
+	stats?.per_hari?.[String(day.id)] ??
+	items.filter((item) => (item.day_of_week ?? 1) === day.id).length
+	const isDayActive = selectedWeeklyDay === day.id
 
- return (
- <button
- key={day.id}
- type="button"
- role="tab"
- aria-selected={isDayActive}
- onClick={() => {
- setSelectedWeeklyDay(day.id)
- setDayFilter(String(day.id))
- setPage(1)
- }}
- className={cn(
- 'flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap transition-all duration-200 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 shrink-0',
- isDayActive
- ? 'bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] dark:text-white shadow-md shadow-xs scale-[1.01]'
- : 'border border-transparent text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-300 hover:bg-white/80 dark:hover:bg-slate-700/60 font-bold'
- )}
+	return (
+	<button
+	key={day.id}
+	type="button"
+	role="tab"
+	aria-selected={isDayActive}
+	onClick={() => {
+	setSelectedWeeklyDay(day.id)
+	setDayFilter(String(day.id))
+	setPage(1)
+	}}
+	className={cn(
+	'flex flex-1 min-w-fit items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap transition-all duration-200 cursor-pointer select-none active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40',
+	isDayActive
+	? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
+	: 'border border-transparent text-slate-600 hover:text-emerald-800 dark:text-slate-300 dark:hover:text-emerald-300 hover:bg-emerald-100/60 dark:hover:bg-slate-700/60 font-bold'
+	)}
  >
  <Calendar className="size-3.5" />
  <span>{day.name}</span>
@@ -2863,12 +2868,13 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  <span className="font-bold text-emerald-800 dark:text-emerald-300">{Math.min(page * 10, meta.total ?? 0)}</span> dari{' '}
  <span className="font-bold text-emerald-800 dark:text-emerald-300">{Number(meta.total ?? 0).toLocaleString('id-ID')}</span> jadwal
  </p>
- <Pagination
+ <AppPagination
  currentPage={page}
- totalPages={Math.max(1, meta.last_page || Math.ceil((meta.total ?? 0) / 10))}
+ totalPages={Math.max(1, meta.last_page || Math.ceil((meta.total ?? 0) / (tablePerPage === 'all' ? 9999 : Number(tablePerPage) || 10)))}
+ totalItems={Number(meta.total ?? 0)}
+ itemsPerPage={tablePerPage}
  onPageChange={setPage}
- sideLayout="icon"
- variant="default"
+ onItemsPerPageChange={(val) => { setTablePerPage(val); setPage(1) }}
  />
  </div>
  </div>
@@ -2947,7 +2953,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  </div>
 
  {/* Information Grid */}
- <div className="space-y-4 rounded-xl border border-emerald-200/80 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="space-y-4 rounded-[22px] border-2 border-emerald-300 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
  Informasi Penugasan
  </h4>
@@ -3304,7 +3310,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  <Sparkles className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
  <span>Nama Kegiatan Sekolah * (Input Bebas)</span>
  </label>
- <input
+ <IconInput
  type="text"
  required
  value={form.activity_name || ''}
@@ -3660,7 +3666,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  <Clock className="size-3 text-emerald-600" />
  <span>Jam Mulai *</span>
  </label>
- <input
+ <IconInput
  required
  type="time"
  value={form.time_start}
@@ -3681,7 +3687,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  <Clock className="size-3 text-emerald-600" />
  <span>Jam Selesai *</span>
  </label>
- <input
+ <IconInput
  required
  type="time"
  value={form.time_end}
@@ -3844,7 +3850,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  </div>
 
  {/* GRUP 4: STATUS & OPTIONAL */}
- <div className="rounded-xl border border-emerald-200/80 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <label className="flex items-center gap-3 cursor-pointer">
  <input
  type="checkbox"

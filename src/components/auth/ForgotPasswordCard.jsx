@@ -84,7 +84,7 @@ export default function ForgotPasswordCard({ onNavigate }) {
 
  <button
  type="submit"
- className="w-full py-2.5 px-4 bg-emerald-600 text-white font-semibold text-sm rounded-lg shadow-sm hover:shadow-lg transition-all border border-emerald-200/80 dark:border-emerald-800/60 h-9"
+ className="w-full py-2.5 px-4 bg-emerald-600 text-white font-semibold text-sm rounded-xl shadow-sm hover:shadow-lg transition-all border border-emerald-200/80 dark:border-emerald-800/60 h-9"
  >
  Kirim Kode Verifikasi
  </button>

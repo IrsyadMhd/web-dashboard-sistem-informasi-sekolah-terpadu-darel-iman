@@ -96,6 +96,7 @@ import {
   DialogHeader,
   DialogTitle
 } from '@/components/ui/dialog'
+import { IconTextarea } from '@/components/ui/IconField'
 
 const MODAL_PAGE_SIZE = 6
 const today = () => new Date().toISOString().slice(0, 10)
@@ -1627,7 +1628,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
                   type="button"
                   onClick={fetchTahfizhReport}
                   disabled={loading}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white/80 dark:bg-emerald-950/60 hover:bg-emerald-50 dark:hover:bg-emerald-900/60 px-3.5 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-200 shadow-xs transition-colors cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 px-3.5 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-200 shadow-xs transition-colors cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 ${loading ? "animate-spin" : ""}`} />
                   <span>{loading ? "Memuat..." : "Segarkan Data"}</span>
@@ -1720,7 +1721,6 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  countLabel={`${sortedRecords.length} ${selectedStudent ? 'Setoran' : 'Santri'}`}
  description="Daftar rekapitulasi setoran hafalan Ziyadah, Murajaah, Tasmi', dan Ujian Tahfizh per periode"
  icon={BookOpenCheck}
- headerClassName="bg-emerald-500/10"
  actions={
  <PageToolbarActions
  onPrint={() => {
@@ -2048,10 +2048,8 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  setCurrentPage(1)
  }}
  options={[
- { value: 5, label: '5 data per halaman' },
  { value: 10, label: '10 data per halaman' },
- { value: 15, label: '15 data per halaman' },
- { value: 25, label: '25 data per halaman' },
+ { value: 20, label: '20 data per halaman' },
  { value: 50, label: '50 data per halaman' },
  { value: 100, label: '100 data per halaman' },
  ]}
@@ -2352,12 +2350,14 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  </article>
  )
  }}
- />
+ 
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setCurrentPage(1); }}
+        />
  </motion.div>
 
  {/* Summary Card Interactive Datatable Modal (§P visual) */}
  {cardModal.isOpen && (
- <Dialog
+ <AppModal
  isOpen={cardModal.isOpen}
  onOpenChange={(open) => !open && closeCardModal()}
  showCloseButton={false}
@@ -2422,7 +2422,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  </div>
 
  {/* Modal Datatable */}
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/80">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <table className="w-full text-left text-xs">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
  <tr>
@@ -2525,7 +2525,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  </button>
  </div>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
 
  {/* Modal Detail Lembar Kegiatan Tahfizh Siswa (Style matching tab=tahfizh) */}
@@ -2586,7 +2586,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  <button
  type="button"
  onClick={handleDownloadTemplate}
- className="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-emerald-950/60 hover:bg-emerald-50 dark:hover:bg-emerald-900/60 px-3 py-2 text-xs font-extrabold text-emerald-800 dark:text-emerald-200 transition-colors cursor-pointer"
+ className="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 px-3 py-2 text-xs font-extrabold text-emerald-800 dark:text-emerald-200 transition-colors cursor-pointer"
  >
  <Download className="size-3.5 text-emerald-600 dark:text-emerald-400" />
  Unduh
@@ -3069,7 +3069,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  type="button"
  disabled={reviewingLogId === log.id}
  onClick={() => handleApproveMurajaah(log)}
- className="rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-1 text-[9px] font-black shadow-2xs cursor-pointer disabled:opacity-50"
+ className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-1 text-[9px] font-black shadow-2xs cursor-pointer disabled:opacity-50"
  >
  {reviewingLogId === log.id ? '...' : 'Setujui'}
  </button>
@@ -3197,7 +3197,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  <label className="block text-[11px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">
  {murajaahReviewDialog.mode === 'approve' ? 'Catatan Guru (Opsional)' : 'Catatan / Alasan Minta Ulang'}
  </label>
- <textarea
+ <IconTextarea
  rows={3}
  value={murajaahReviewDialog.note}
  onChange={(e) => setMurajaahReviewDialog((prev) => (prev ? { ...prev, note: e.target.value } : prev))}

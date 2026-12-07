@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import AppModal from "../components/app/AppModal"
 import { cn } from '../lib/utils'
@@ -187,7 +188,7 @@ export default function LaporanAlumniPage() {
  const [dateTo, setDateTo] = useState('')
 
  const [halaman, setHalaman] = useState(1)
- const [perHalaman, setPerHalaman] = useState(15)
+ const [perHalaman, setPerHalaman] = useState(10)
  const [sortKey, setSortKey] = useState('nama')
  const [sortOrder, setSortOrder] = useState('asc')
  const [viewModeTahunan, setViewModeTahunan] = useState('both')
@@ -537,7 +538,7 @@ export default function LaporanAlumniPage() {
  { key: 'pindahKeluar', label: 'Pemindahan Keluar', export: (row) => row.pindahKeluar },
  { key: 'lanjutStudi', label: 'Melanjutkan Studi / Karir', export: (row) => row.lanjutStudi },
  { key: 'persentaseLanjut', label: 'Persentase Lanjut Studi (%)', export: (row) => `${row.persentaseLanjut}%` },
- { key: 'total', label: 'Total Rekord Data', export: (row) => row.total },
+ { key: 'total', label: 'Total Data', export: (row) => row.total },
  ]
 
  const handlePrintCleanTahunan = () => {
@@ -1365,7 +1366,7 @@ export default function LaporanAlumniPage() {
  <TableHead className="text-center">Pemindahan Keluar</TableHead>
  <TableHead className="text-center">Lanjut Studi / Karir</TableHead>
  <TableHead className="text-center">Persentase Penelusuran</TableHead>
- <TableHead className="text-center">Total Record</TableHead>
+ <TableHead className="text-center">Total Data</TableHead>
  <TableHead className="text-center">Aksi Quick Filter</TableHead>
  </TableRow>
  </TableHeader>
@@ -1583,10 +1584,8 @@ export default function LaporanAlumniPage() {
  }}
  className="h-9 cursor-pointer appearance-none rounded-xl border border-emerald-200/80 bg-white pl-3 pr-8 text-xs font-semibold text-slate-700 shadow-2xs transition-all hover:border-emerald-300 focus:border-emerald-600 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
  >
- <option value={5}>5</option>
  <option value={10}>10</option>
- <option value={15}>15</option>
- <option value={25}>25</option>
+ <option value={20}>20</option>
  <option value={50}>50</option>
  <option value={100}>100</option>
  </CustomSelect>
@@ -1721,12 +1720,13 @@ export default function LaporanAlumniPage() {
         </div>
 
         <div className="w-full border-t border-emerald-200/80 bg-emerald-50/30 px-4 py-3 sm:px-6 dark:border-emerald-800/60 dark:bg-emerald-950/20">
- <Pagination
- currentPage={halaman}
- totalPages={totalHalaman}
- onPageChange={(page) => setHalaman(page)}
- sideLayout="full"
- />
+ <AppPagination
+          currentPage={halaman}
+          totalItems={hasilFilter.length}
+          itemsPerPage={perHalaman}
+          onPageChange={(p) => setHalaman(p)}
+          onItemsPerPageChange={(val) => { setPerHalaman(val === 'all' ? 99999 : Number(val) || 10); setHalaman(1) }}
+        />
  </div>
  </div>
  </motion.div>

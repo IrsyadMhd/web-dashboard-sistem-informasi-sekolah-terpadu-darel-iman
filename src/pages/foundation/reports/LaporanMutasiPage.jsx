@@ -87,6 +87,7 @@ import {
 import {
   SmartScrollFab
 } from '../../../components/common'
+import PageContainer from '../../../components/app/PageContainer'
 
 const ChartDarkTooltip = ({ active, payload, label }) => {
  if (active && payload && payload.length) {
@@ -130,7 +131,7 @@ const itemVariants = {
 
 export function LaporanMutasiPage() {
  const sitePengaturan = usePengaturanStore((state) => state.pengaturan)
- const [filters, setFilters] = useState({ period: 'year', page: 1, per_page: 15, search: '' })
+ const [filters, setFilters] = useState({ period: 'year', page: 1, per_page: 10, search: '' })
  const [loading, setLoading] = useState(true)
  const [error, setError] = useState(false)
  const [reportData, setReportData] = useState(null)
@@ -163,7 +164,7 @@ export function LaporanMutasiPage() {
  }
 
  const handleResetFilter = () => {
- setFilters({ period: 'year', page: 1, per_page: 15, search: '' })
+ setFilters({ period: 'year', page: 1, per_page: 10, search: '' })
  }
 
  const handleViewDetail = async (row) => {
@@ -298,6 +299,7 @@ export function LaporanMutasiPage() {
  ]
 
  return (
+ <PageContainer maxW="7xl" className="pb-12">
  <motion.div initial="hidden" animate="visible" variants={containerVariants} className="laporan-page-content space-y-6 pb-12">
  {/* 🧭 App Breadcrumbs Navigation */}
  <motion.div variants={itemVariants} className="print:hidden">
@@ -531,5 +533,6 @@ export function LaporanMutasiPage() {
  {/* Smart Floating Scroll Navigator */}
  <SmartScrollFab targetId="tabel-rekap-mutasi" downTooltip="Langsung ke Tabel Mutasi" />
  </motion.div>
+ </PageContainer>
  )
 }

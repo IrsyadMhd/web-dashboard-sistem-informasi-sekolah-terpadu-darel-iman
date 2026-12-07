@@ -766,10 +766,8 @@ export default function LaporanPegawaiPage() {
                   onChange={(e) => { setPerHalaman(Number(e.target.value)); setHalaman(1); }}
                   className="h-9 cursor-pointer appearance-none rounded-xl border border-emerald-200/90 bg-emerald-50/20 pl-3 pr-8 text-xs font-semibold text-slate-700 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:text-slate-200"
                 >
-                  <option value={5}>5</option>
                   <option value={10}>10</option>
-                  <option value={15}>15</option>
-                  <option value={25}>25</option>
+                  <option value={20}>20</option>
                   <option value={50}>50</option>
                   <option value={100}>100</option>
                 </CustomSelect>

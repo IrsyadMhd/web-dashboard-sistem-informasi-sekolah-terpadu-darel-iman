@@ -1,3 +1,4 @@
+import AppPagination from '../../components/app/AppPagination'
 import AppModal from '../app/AppModal'
 import { useEffect, useState, useMemo } from 'react'
 import CustomSelect from '@/components/ui/CustomSelect'
@@ -50,6 +51,7 @@ import { useDebounce } from '../../hooks/useDebounce'
 import { Pagination } from '../ui/pagination'
 import { usePengaturanStore, resolveFoundationName } from '../../stores/pengaturanStore'
 import { cn } from '../../lib/utils'
+import { IconInput } from '@/components/ui/IconField'
 
 const DEFAULT_SYSTEM_ROLES = [
  'Super Admin',
@@ -917,7 +919,7 @@ function AccountModal({ open, user, roles = [], saving, onClose, onSave, roleOnl
  <div className="grid gap-4 sm:grid-cols-2">
  <label className="sm:col-span-2 text-xs font-extrabold text-slate-700 dark:text-slate-300">
  Nama Pengguna
- <input
+ <IconInput
  required
  value={form.name}
  onChange={(e) => change('name', e.target.value)}
@@ -928,7 +930,7 @@ function AccountModal({ open, user, roles = [], saving, onClose, onSave, roleOnl
 
  <label className="sm:col-span-2 text-xs font-extrabold text-slate-700 dark:text-slate-300">
  Username / Email Login
- <input
+ <IconInput
  required
  type="email"
  value={form.email}
@@ -941,7 +943,7 @@ function AccountModal({ open, user, roles = [], saving, onClose, onSave, roleOnl
  {!roleOnly && (
  <label className="text-xs font-extrabold text-slate-700 dark:text-slate-300">
  Nomor HP / WhatsApp
- <input
+ <IconInput
  value={form.phone}
  onChange={(e) => change('phone', e.target.value)}
  placeholder="08123456789"
@@ -1036,7 +1038,7 @@ function AccountModal({ open, user, roles = [], saving, onClose, onSave, roleOnl
  </span>
  )}
  <div className="relative mt-1">
- <input
+ <IconInput
  required={!editing}
  minLength={8}
  type={showPassword ? 'text' : 'password'}
@@ -1066,7 +1068,7 @@ function AccountModal({ open, user, roles = [], saving, onClose, onSave, roleOnl
  </span>
  )}
  <div className="relative mt-1">
- <input
+ <IconInput
  required={!editing || Boolean(form.password)}
  minLength={8}
  type={showPasswordConfirm ? 'text' : 'password'}
@@ -1196,7 +1198,7 @@ function ResetPasswordModal({ isOpen, onClose, onConfirm, user, isSubmitting }) 
  Password Baru
  </label>
  <div className="relative">
- <input
+ <IconInput
  type={showPassword ? 'text' : 'password'}
  value={password}
  onChange={(e) => setPassword(e.target.value)}
@@ -1219,7 +1221,7 @@ function ResetPasswordModal({ isOpen, onClose, onConfirm, user, isSubmitting }) 
  Konfirmasi Password
  </label>
  <div className="relative">
- <input
+ <IconInput
  type={showPasswordConfirm ? 'text' : 'password'}
  value={passwordConfirmation}
  onChange={(e) => setPasswordConfirmation(e.target.value)}
@@ -2142,13 +2144,13 @@ export default function UserAccountManagement({
  Menampilkan <strong className="text-slate-800 dark:text-slate-200">{users.length}</strong> akun (Halaman {page} dari {meta.last_page || 1})
  </span>
 
- <Pagination
- currentPage={page}
- totalPages={meta.last_page || 1}
- onPageChange={(newPage) => setPage(newPage)}
- sideLayout="icon"
- variant="default"
- />
+ <AppPagination
+            currentPage={page}
+            totalPages={meta.last_page || 1}
+            totalItems={meta.total || 0}
+            itemsPerPage={meta.per_page || 10}
+            onPageChange={(newPage) => setPage(newPage)}
+          />
  </div>
  </div>
 
