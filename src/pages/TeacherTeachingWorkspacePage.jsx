@@ -719,7 +719,7 @@ const MateriModalForm = React.memo(function MateriModalForm({
               inputClassName="p-2.5 text-xs font-semibold"
             />
             <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 block">
-              Tahun Ajaran {activeAcademicYear} Aktif
+              Tahun Ajaran {getActiveAcademicYear()} Aktif
             </span>
           </div>
           <div>
@@ -1042,6 +1042,7 @@ export default function TeacherTeachingWorkspacePage() {
   const [selectedClass, setSelectedClass] = useState('')
   const [timelineFilter, setTimelineFilter] = useState('auto')
   const [selectedAcademicYear, setSelectedAcademicYear] = useState('')
+  const activeAcademicYear = selectedAcademicYear || getActiveAcademicYear(sitePengaturan)
   const [selectedSemester, setSelectedSemester] = useState('')
   const [selectedDate, setSelectedDate] = useState(() => new Date().toLocaleDateString('en-CA'))
   const getScheduleStatus = useCallback((schedule) => calculateScheduleStatus(schedule, selectedDate), [selectedDate])
