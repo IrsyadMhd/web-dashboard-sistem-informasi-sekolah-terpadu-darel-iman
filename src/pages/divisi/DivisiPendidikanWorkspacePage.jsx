@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { HeroUiHeader } from '../../components/ui/HeroUiHeader'
 import {
   useSearchParams,
   useNavigate
@@ -336,37 +337,13 @@ export default function DivisiPendidikanWorkspacePage() {
 
  <div className="space-y-6 pb-12">
  {/* Hero Card Header with Ambient Glow */}
- <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
-
- <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
- <div className="flex items-start gap-4">
- <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
- 
-            <LayoutGrid className="h-6 w-6 text-white" />
- </div>
- <div>
- <div className="flex items-center gap-2 flex-wrap">
- <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
- Workspace Modul Kerja Divisi Pendidikan
- </h1>
- <span className="rounded-full bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] dark:text-white px-3 py-0.5 text-xs font-black shadow-xs border border-emerald-200/80 dark:border-emerald-800/60">
- Direktorat Pendidikan SIT
- </span>
- </div>
- <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 w-full font-medium">
- Instrumen operasional penjaminan mutu: supervisi mengajar, kurasi ujian bersama, sertifikasi tahfizh, pembiasaan bahasa, pelatihan guru, evaluasi laporan, dan radar akreditasi.
- </p>
- </div>
- </div>
-
- <div className="flex items-center gap-2">
- <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-950/60 px-3 py-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 flex items-center gap-1.5">
- <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
- Live Dynamic Sync
- </span>
- </div>
- </div>
- </div>
+ <HeroUiHeader
+   title="Workspace Modul Kerja Divisi Pendidikan"
+   description="Instrumen operasional penjaminan mutu: supervisi mengajar, kurasi ujian bersama, sertifikasi tahfizh, pembiasaan bahasa, pelatihan guru, evaluasi laporan, dan radar akreditasi."
+   icon={LayoutGrid}
+   roleBadge="Direktorat Pendidikan SIT"
+   actionBadge={{ text: 'Sinkronisasi Otomatis', icon: CheckCircle2 }}
+ />
 
  {/* Dynamic Master KPI Cards Grid (MasterStatsGrid) */}
  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-7 gap-3.5 items-stretch">

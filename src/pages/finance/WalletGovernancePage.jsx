@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { HeroUiHeader } from '../../components/ui/HeroUiHeader';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   CheckCircle2,
@@ -31,6 +32,9 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
+import AppModal from '@/components/app/AppModal'
+import PageContainer from '../../components/app/PageContainer'
 
 const formatRupiah = (amount) =>
   `Rp ${Number(amount || 0).toLocaleString('id-ID')}`;
@@ -67,7 +71,7 @@ export default function WalletGovernancePage() {
   const { data: studentsRes, isLoading: loadingStudents, isFetching: fetchingStudents } = useQuery({
     queryKey: ['wallet-governance', 'students', debouncedSearch],
     queryFn: async () =>
-      (await api.get('/wallet-governance/students', { params: { search: debouncedSearch, per_page: 25 } })).data,
+      (await api.get('/wallet-governance/students', { params: { search: debouncedSearch, per_page: 10 } })).data,
   });
 
   const { data: unitsRes, isLoading: loadingUnits, isFetching: fetchingUnits } = useQuery({
@@ -315,7 +319,7 @@ export default function WalletGovernancePage() {
   ];
 
   return (
-    <div className="space-y-6 pb-12">
+    <PageContainer maxW="7xl" className="space-y-6 pb-12">
       {/* 1. BREADCRUMB */}
       <AppBreadcrumb
         items={[
@@ -326,36 +330,19 @@ export default function WalletGovernancePage() {
       />
 
       {/* 2. MODERN HERO CARD HEADER (HEROUI STYLE) */}
-      <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22]">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40">
-              <Wallet className="h-7 w-7 text-white" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="rounded-full bg-[#059669] text-white px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider">
-                  MODUL KEUANGAN & KOPERASI
-                </span>
-                <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-                  Integrasi SIPDEI & QR/RFID
-                </span>
-              </div>
-              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mt-0.5">
-                Dompet Belanja & Koperasi Siswa
-              </h1>
-              <p className="mt-0.5 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
-                Pengaturan batas belanja unit pendidikan, batas per siswa (Wali Kelas), dan verifikasi pengajuan orang tua.
-              </p>
-            </div>
-          </div>
-
+      <HeroUiHeader
+        title="Dompet Belanja & Koperasi Siswa"
+        description="Pengaturan batas belanja unit pendidikan, batas per siswa (Wali Kelas), dan verifikasi pengajuan orang tua."
+        icon={Wallet}
+        roleBadge="MODUL KEUANGAN & KOPERASI"
+        chips={['Integrasi SIPDEI & QR/RFID']}
+        actions={
           <PageToolbarActions
             onRefresh={() => queryClient.invalidateQueries({ queryKey: ['wallet-governance'] })}
             refreshing={isRefreshing}
           />
-        </div>
-      </div>
+        }
+      />
 
       {/* 3. MASTER STATS GRID (4 KPI CARDS) */}
       <KpiStatGrid columns={4}>
@@ -550,7 +537,7 @@ export default function WalletGovernancePage() {
       )}
 
       {/* Modal Verifikasi Pengajuan Orang Tua */}
-      <Dialog
+      <AppModal
         isOpen={Boolean(reviewingReq)}
         onClose={() => setReviewingReq(null)}
         showCloseButton={false}
@@ -590,7 +577,7 @@ export default function WalletGovernancePage() {
             </div>
             <div>
               <label className="mb-1.5 block font-bold text-slate-700 dark:text-slate-200">Catatan Verifikasi (Opsional)</label>
-              <textarea
+              <IconTextarea
                 rows={3}
                 value={reviewNotes}
                 onChange={(e) => setReviewNotes(e.target.value)}
@@ -631,10 +618,10 @@ export default function WalletGovernancePage() {
             </Button>
           </DialogFooter>
         </div>
-      </Dialog>
+      </AppModal>
 
       {/* Modal Edit Limit Siswa */}
-      <Dialog
+      <AppModal
         isOpen={Boolean(editingStudent)}
         onClose={() => setEditingStudent(null)}
         showCloseButton={false}
@@ -667,7 +654,7 @@ export default function WalletGovernancePage() {
               <label className="mb-1.5 block font-bold text-slate-700 dark:text-slate-200">
                 Batas Harian Khusus (Rp) — kosongkan untuk ikut default unit
               </label>
-              <input
+              <IconInput
                 type="number"
                 value={studentDailyLimit}
                 onChange={(e) => setStudentDailyLimit(e.target.value)}
@@ -679,7 +666,7 @@ export default function WalletGovernancePage() {
               <label className="mb-1.5 block font-bold text-slate-700 dark:text-slate-200">
                 Batas Per Transaksi (Rp, Opsional)
               </label>
-              <input
+              <IconInput
                 type="number"
                 value={studentPerTxLimit}
                 onChange={(e) => setStudentPerTxLimit(e.target.value)}
@@ -698,7 +685,7 @@ export default function WalletGovernancePage() {
               <span>Bekukan dompet belanja siswa ini sementara</span>
             </label>
             {studentFrozen && (
-              <input
+              <IconInput
                 type="text"
                 value={studentFrozenReason}
                 onChange={(e) => setStudentFrozenReason(e.target.value)}
@@ -735,10 +722,10 @@ export default function WalletGovernancePage() {
             </Button>
           </DialogFooter>
         </div>
-      </Dialog>
+      </AppModal>
 
       {/* Modal Edit Aturan Unit */}
-      <Dialog
+      <AppModal
         isOpen={Boolean(editingUnit)}
         onClose={() => setEditingUnit(null)}
         showCloseButton={false}
@@ -776,7 +763,7 @@ export default function WalletGovernancePage() {
             </label>
             <div>
               <label className="mb-1.5 block font-bold text-slate-700 dark:text-slate-200">Default Batas Belanja Harian (Rp)</label>
-              <input
+              <IconInput
                 type="number"
                 value={unitForm.default_daily_limit}
                 onChange={(e) => setUnitForm((s) => ({ ...s, default_daily_limit: Number(e.target.value) }))}
@@ -785,7 +772,7 @@ export default function WalletGovernancePage() {
             </div>
             <div>
               <label className="mb-1.5 block font-bold text-slate-700 dark:text-slate-200">Default Batas Per Transaksi (Rp, Opsional)</label>
-              <input
+              <IconInput
                 type="number"
                 value={unitForm.default_per_tx_limit}
                 onChange={(e) => setUnitForm((s) => ({ ...s, default_per_tx_limit: e.target.value }))}
@@ -830,7 +817,7 @@ export default function WalletGovernancePage() {
             </Button>
           </DialogFooter>
         </div>
-      </Dialog>
-    </div>
+      </AppModal>
+    </PageContainer>
   );
 }

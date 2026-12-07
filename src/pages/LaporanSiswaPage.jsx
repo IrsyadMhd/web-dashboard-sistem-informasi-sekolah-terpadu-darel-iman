@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import {
   useEffect,
@@ -152,6 +153,7 @@ import {
 import {
   Backdrop
 } from '@/components/ui/dialog'
+import AppModal from '@/components/app/AppModal'
 
 const angka = (nilai) => new Intl.NumberFormat('id-ID').format(Number(nilai || 0))
 const warnaPie = ['#059669', '#0D9488', '#10B981', '#34D399', '#F59E0B', '#F43F5E']
@@ -1273,13 +1275,13 @@ export default function LaporanSiswaPage() {
  onOpenChange={(open) => !open && setSelectedStudentModal(null)}
  className="z-[70] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5"
  >
- <Dialog className="w-full max-w-xl rounded-3xl overflow-hidden bg-white p-0 shadow-2xl shadow-emerald-950/20 dark:bg-surface-dark-inner border-2 border-emerald-300 dark:border-emerald-700/80">
+ <AppModal className="w-full max-w-xl rounded-3xl overflow-hidden bg-white p-0 shadow-2xl shadow-emerald-950/20 dark:bg-surface-dark-inner border-2 border-emerald-300 dark:border-emerald-700/80">
  <div className="p-6">
  <DialogHeader className="pb-4 border-b border-emerald-200/80 dark:border-emerald-800/60">
  <div className="flex items-center justify-between">
  <div className="flex items-center gap-3">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
- <Eye className="h-5 w-5" />
+ <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
+ <Eye className="h-5 w-5 text-white" />
  </div>
  <div>
  <DialogTitle className="text-base font-black text-slate-900 dark:text-slate-600">
@@ -1394,7 +1396,7 @@ export default function LaporanSiswaPage() {
  <Button
  size="sm"
  variant="ghost"
- className="bg-indigo-100/90 text-indigo-600 hover:text-amber-600 dark:bg-indigo-950/60 dark:text-indigo-300 font-semibold text-white border border-emerald-200/80 dark:border-emerald-800/60 rounded-lg h-9 px-4 text-sm font-medium"
+ className="bg-indigo-100/90 text-indigo-600 hover:text-amber-600 dark:bg-indigo-950/60 dark:text-indigo-300 font-semibold text-white border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl h-9 px-4 text-sm font-medium"
  onClick={() => {
  setPrintTargetStudent(selectedStudentModal)
  setIsPrintModalOpen(true)
@@ -1409,7 +1411,7 @@ export default function LaporanSiswaPage() {
  </Button>
  </DialogFooter>
  </div>
- </Dialog>
+ </AppModal>
  </Backdrop>
  )}
 
@@ -1836,10 +1838,8 @@ export default function LaporanSiswaPage() {
  setHalaman(1)
  }}
  options={[
- { value: 5, label: '5' },
  { value: 10, label: '10' },
- { value: 15, label: '15' },
- { value: 25, label: '25' },
+ { value: 20, label: '20' },
  { value: 50, label: '50' },
  { value: 100, label: '100' },
  ]}
@@ -1975,12 +1975,13 @@ export default function LaporanSiswaPage() {
 
  {/* ── Footer Pagination ────────────────────────────────────────────── */}
  <div className="w-full border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3.5 sm:px-6 md:px-8 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-900/30">
- <Pagination
- currentPage={halaman}
- totalPages={totalHalaman}
- onPageChange={(page) => setHalaman(page)}
- sideLayout="full"
- />
+ <AppPagination
+          currentPage={halaman}
+          totalItems={hasilFilter.length}
+          itemsPerPage={perHalaman}
+          onPageChange={(p) => setHalaman(p)}
+          onItemsPerPageChange={(val) => { setPerHalaman(val === 'all' ? 99999 : Number(val) || 10); setHalaman(1) }}
+        />
  </div>
  </div>
  </>
@@ -2149,7 +2150,7 @@ export default function LaporanSiswaPage() {
  </div>
 
  {/* Datatable Prestasi */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:bg-card-dark">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-card-dark">
  <div className="flex flex-col gap-3 p-4 sm:p-5 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-900/50">
  <div>
  <h3 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
@@ -2425,7 +2426,7 @@ export default function LaporanSiswaPage() {
  </div>
 
  {/* Emerald Datatable Kelulusan & Alumni (Matching Mutasi Callout Box Style) */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:bg-card-dark">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-card-dark">
  <div className="flex flex-col gap-3 p-4 sm:p-5 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-900/50">
  <div>
  <h3 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">

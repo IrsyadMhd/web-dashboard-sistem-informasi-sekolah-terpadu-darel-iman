@@ -1377,7 +1377,7 @@ export default function StudentFormModal({
  {activeStep === 1 && (
  <div className="space-y-6">
  {/* Selector Jenis Pendaftaran Siswa (Prioritas 2) */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-4 sm:p-5 dark:border-emerald-800/60 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900 shadow-sm">
+ <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-4 sm:p-5 dark:border-emerald-700/80 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900 shadow-md shadow-emerald-500/10">
  <div className="flex items-center justify-between mb-3">
  <div>
  <label className="block text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider">
@@ -1685,7 +1685,7 @@ export default function StudentFormModal({
  <button
  type="button"
  onClick={handleAutoGenerateVa}
- className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
  >
  <Sparkles className="size-3.5" />
  Generate Otomatis VA

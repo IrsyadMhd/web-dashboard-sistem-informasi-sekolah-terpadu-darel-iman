@@ -63,6 +63,8 @@ import {
 import {
   TextArea as UiTextArea
 } from '../components/ui/text-area'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
+import PageContainer from '../components/app/PageContainer'
 
 const PROGRAM_LABELS = {
  all: { label: 'Semua Program', color: 'gray' },
@@ -134,9 +136,7 @@ function HeroUiFilterSelect({
  }`}
  >
  <div className="flex items-center gap-1.5 truncate">
- {IconComponent && (
- <IconComponent className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
+ {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
  <span className="truncate">
  {selectedOption ? selectedOption.label : placeholder}
  </span>
@@ -607,7 +607,7 @@ export default function TahfizhTargetSettingPage() {
  }
 
  return (
- <div className="space-y-6 pb-12">
+ <PageContainer maxW="7xl" className="space-y-6 pb-12">
  {/* 1. Breadcrumbs */}
  <AppBreadcrumb
  items={[
@@ -1106,6 +1106,6 @@ export default function TahfizhTargetSettingPage() {
  </div>
  )}
  </AppModal>
- </div>
+ </PageContainer>
  )
 }

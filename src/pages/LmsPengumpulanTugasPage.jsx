@@ -1,4 +1,5 @@
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
+import { StudentAnswersPreview } from "../components/lms/PenugasanJsonContent"
 import React, { useState, useEffect, useMemo } from 'react'
 import {
   Navigate
@@ -85,6 +86,7 @@ import {
   Printer,
   Search
 } from 'lucide-react'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const containerVariants = {
  hidden: { opacity: 0 },
@@ -441,7 +443,7 @@ export default function LmsPengumpulanTugasPage({ embedded = false, hideBreadcru
  current_page: 1,
  last_page: 1,
  total: 0,
- per_page: 15,
+ per_page: 10,
  })
 
  // Print & Import State
@@ -581,7 +583,7 @@ export default function LmsPengumpulanTugasPage({ embedded = false, hideBreadcru
  try {
  const params = {
  page,
- per_page: 15,
+ per_page: 10,
  search: debouncedSearch || undefined,
  penugasan_id: selectedPenugasan || undefined,
  siswa_id: selectedSiswa || undefined,
@@ -1086,7 +1088,7 @@ export default function LmsPengumpulanTugasPage({ embedded = false, hideBreadcru
                 <button
                   type="button"
                   onClick={handleResetFilter}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 dark:text-rose-400 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 dark:text-rose-400 transition-all cursor-pointer"
                 >
                   <RotateCcw className="size-3" /> Reset Filter
                 </button>
@@ -1310,7 +1312,7 @@ export default function LmsPengumpulanTugasPage({ embedded = false, hideBreadcru
  <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
  Nilai (0 - 100)
  </label>
- <input
+ <IconInput
  type="number"
  min="0"
  max="100"
@@ -1327,7 +1329,7 @@ export default function LmsPengumpulanTugasPage({ embedded = false, hideBreadcru
  <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
  URL / Path File Lampiran (file)
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="https://drive.google.com/... atau /storage/tugas/file.pdf"
  value={formData.file}
@@ -1340,7 +1342,7 @@ export default function LmsPengumpulanTugasPage({ embedded = false, hideBreadcru
  <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
  Link Tautan Eksternal (link)
  </label>
- <input
+ <IconInput
  type="url"
  placeholder="https://github.com/... atau https://docs.google.com/..."
  value={formData.link}
@@ -1353,13 +1355,13 @@ export default function LmsPengumpulanTugasPage({ embedded = false, hideBreadcru
  <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
  Catatan / Ulasan Guru & Teks Jawaban (catatan)
  </label>
- <textarea
+ <IconTextarea
  rows="3"
  placeholder="Tuliskan catatan apresiasi, saran perbaikan, atau rangkuman jawaban siswa..."
  value={formData.catatan}
  onChange={(e) => setFormData({ ...formData, catatan: e.target.value })}
  className="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 focus:ring-2 focus:ring-[#059669]/20 focus:border-[#059669] dark:border-emerald-800/60 dark:bg-slate-900 dark:text-white"
- ></textarea>
+ ></IconTextarea>
  </div>
  </form>
  </AppModal>
@@ -1405,8 +1407,11 @@ export default function LmsPengumpulanTugasPage({ embedded = false, hideBreadcru
  {selectedDetail.jawaban_teks && (
  <div className="space-y-1">
  <p className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Teks Jawaban Siswa</p>
- <div className="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-slate-700 dark:text-slate-300 whitespace-pre-line">
- {selectedDetail.jawaban_teks}
+ <div className="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-slate-700 dark:text-slate-300">
+ <StudentAnswersPreview
+ jawabanTeks={selectedDetail.jawaban_teks}
+ deskripsiSoal={selectedDetail.penugasan?.deskripsi}
+ />
  </div>
  </div>
  )}

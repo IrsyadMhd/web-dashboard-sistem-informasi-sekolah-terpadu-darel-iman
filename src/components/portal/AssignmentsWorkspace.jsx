@@ -40,6 +40,7 @@ import {
 import { Button } from '../ui/button'
 import { Badge } from '../ui/badge'
 import InAppEmbedViewerModal from './InAppEmbedViewerModal'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 // Task type visual configurations (100% dynamic, rich colorful palette)
 const taskTypeThemes = {
@@ -1060,7 +1061,7 @@ export default function AssignmentsWorkspace({
  )}
 
  {/* Submitted Answer Record */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-white p-4 shadow-xs dark:border-emerald-800/60 dark:bg-slate-900 space-y-3">
+ <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/80 bg-white p-4 shadow-xs dark:border-emerald-700/80 dark:bg-slate-900 space-y-3">
  <div className="flex items-center justify-between text-xs border-b border-emerald-200/80 dark:border-emerald-800/60 pb-2 dark:border-emerald-800/60">
  <span className="font-black text-slate-800 dark:text-slate-200">
  Lembar Jawaban yang Dikumpulkan:
@@ -1193,7 +1194,7 @@ export default function AssignmentsWorkspace({
  <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-300">
  Nama Anggota Kelompok
  </label>
- <input
+ <IconInput
  type="text"
  value={submissionGroupMembers}
  onChange={(e) => setSubmissionGroupMembers(e.target.value)}
@@ -1215,7 +1216,7 @@ export default function AssignmentsWorkspace({
  </span>
  )}
  </div>
- <textarea
+ <IconTextarea
  rows={activeModal.jenis_tugas === 'esai' ? 6 : 4}
  value={textAnswer}
  onChange={(e) => setTextAnswer(e.target.value)}

@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import AppModal from "../components/app/AppModal"
 import React, { useState, useEffect, useRef, useMemo } from 'react'
@@ -139,6 +140,8 @@ import {
   useToast,
   KpiStatCard
 } from '../components/app'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 // ── HEROUI FILTER BAR SELECT DROPDOWN COMPONENT ──
 function HeroUiFilterSelect({
@@ -204,9 +207,7 @@ function HeroUiFilterSelect({
  }`}
  >
  <div className="flex items-center gap-1.5 truncate">
- {IconComponent && (
- <IconComponent className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
+ {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
  <span className="truncate">
  {selectedOption ? selectedOption.label : placeholder}
  </span>
@@ -587,10 +588,10 @@ export default function StudentWorshipAttendancePage() {
  ]
 
  const perPageOptions = [
- { value: 5, label: '5 / hal' },
  { value: 10, label: '10 / hal' },
- { value: 25, label: '25 / hal' },
+ { value: 20, label: '20 / hal' },
  { value: 50, label: '50 / hal' },
+ { value: 100, label: '100 / hal' },
  ]
 
  const editSessionStatusOptions = [
@@ -1860,12 +1861,13 @@ export default function StudentWorshipAttendancePage() {
  Menampilkan {filteredStudents.length > 0 ? (currentPage - 1) * perPage + 1 : 0}-{Math.min(currentPage * perPage, filteredStudents.length)} dari {filteredStudents.length} Siswa
  </p>
  <div className="flex items-center gap-1.5">
- <Pagination
- currentPage={currentPage}
- totalPages={totalPages}
- onPageChange={(p) => setCurrentPage(p)}
- sideLayout="icon"
- />
+ <AppPagination
+          currentPage={currentPage}
+          totalItems={filteredStudents.length}
+          itemsPerPage={perPage}
+          onPageChange={(p) => setCurrentPage(p)}
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 99999 : Number(val) || 10); setCurrentPage(1) }}
+        />
  </div>
  </div>
  </div>
@@ -1911,7 +1913,7 @@ export default function StudentWorshipAttendancePage() {
  <div className="grid grid-cols-2 gap-2">
  <div>
  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Jam Mulai Sesi</label>
- <input
+ <IconInput
  type="time"
  required
  value={editSessionForm.start_time}
@@ -1921,7 +1923,7 @@ export default function StudentWorshipAttendancePage() {
  </div>
  <div>
  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Jam Selesai Sesi</label>
- <input
+ <IconInput
  type="time"
  required
  value={editSessionForm.end_time}
@@ -1933,7 +1935,7 @@ export default function StudentWorshipAttendancePage() {
 
  <div>
  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Lokasi Ibadah</label>
- <input
+ <IconInput
  type="text"
  required
  value={editSessionForm.location_name}
@@ -2034,7 +2036,7 @@ export default function StudentWorshipAttendancePage() {
  {/* Manual QR NISN Input */}
  <div className="space-y-2 pt-2">
  <div className="flex gap-2">
- <input
+ <IconInput
  type="text"
  value={scanInput}
  onChange={(e) => setScanInput(e.target.value)}
@@ -2104,7 +2106,7 @@ export default function StudentWorshipAttendancePage() {
 
  <div>
  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1.5">Catatan Verifikator</label>
- <textarea
+ <IconTextarea
  rows={3}
  value={verifyNotes}
  onChange={(e) => setVerifyNotes(e.target.value)}
@@ -2151,7 +2153,7 @@ export default function StudentWorshipAttendancePage() {
  <div className="grid grid-cols-2 gap-3 text-xs">
  <div className="col-span-2">
  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Kegiatan Ibadah</label>
- <input
+ <IconInput
  type="text"
  required
  placeholder="Misal: Shalat Zhuhur Berjamaah Siswa"
@@ -2183,7 +2185,7 @@ export default function StudentWorshipAttendancePage() {
 
  <div>
  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Jam Mulai</label>
- <input
+ <IconInput
  type="time"
  value={templateForm.start_time}
  onChange={(e) => setTemplateForm({ ...templateForm, start_time: e.target.value })}
@@ -2193,7 +2195,7 @@ export default function StudentWorshipAttendancePage() {
 
  <div>
  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Jam Selesai</label>
- <input
+ <IconInput
  type="time"
  value={templateForm.end_time}
  onChange={(e) => setTemplateForm({ ...templateForm, end_time: e.target.value })}
@@ -2203,7 +2205,7 @@ export default function StudentWorshipAttendancePage() {
 
  <div className="col-span-2">
  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Lokasi Pelaksanaan</label>
- <input
+ <IconInput
  type="text"
  placeholder="Misal: Musholla Utama Sekolah / Hall Serbaguna"
  value={templateForm.location_name}
@@ -2217,7 +2219,7 @@ export default function StudentWorshipAttendancePage() {
 
  {/* ── MODAL DATA SISWA PRESENSI SHOLAT ────────────────────────────── */}
  <Backdrop isOpen={isAttendingModalOpen} onOpenChange={setIsAttendingModalOpen}>
- <Dialog className="w-full max-w-4xl border border-emerald-200/90 bg-white p-6 shadow-2xl dark:border-emerald-800/60 dark:bg-slate-900 rounded-2xl">
+ <AppModal className="w-full max-w-4xl border border-emerald-200/90 bg-white p-6 shadow-2xl dark:border-emerald-800/60 dark:bg-slate-900 rounded-2xl">
  <div className="space-y-4">
  {/* Header */}
  <DialogHeader className="border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
@@ -2362,7 +2364,7 @@ export default function StudentWorshipAttendancePage() {
  </DialogClose>
  </DialogFooter>
  </div>
- </Dialog>
+ </AppModal>
  </Backdrop>
 
  {/* ── HEROUI PRINT OPTION MODAL FOR MAIN DATATABLE ─────────────── */}

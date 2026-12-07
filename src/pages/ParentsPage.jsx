@@ -1,5 +1,6 @@
 import CustomSelect from "../components/ui/CustomSelect"
 import React, { useMemo, useState } from 'react'
+import { useDebounce } from '@/hooks/useDebounce'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import {
  Users,
@@ -39,6 +40,7 @@ import {
  MasterDeleteDialog,
  PrintOptionModal,
 } from '../components/master-data'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const initialParentForm = {
  id: null,
@@ -56,6 +58,7 @@ export default function ParentsPage() {
 
  // State Filters & Pagination
  const [search, setSearch] = useState('')
+ const debouncedSearch = useDebounce(search, 350)
  const [hubunganFilter, setHubunganFilter] = useState('Semua')
  const [page, setPage] = useState(1)
 
@@ -70,12 +73,12 @@ export default function ParentsPage() {
 
  // Query Real Data from Parent API
  const { data: parentResponse, isLoading, isError, refetch } = useQuery({
- queryKey: ['parents-list', page, search, hubunganFilter],
+ queryKey: ['parents-list', page, debouncedSearch, hubunganFilter],
  queryFn: () =>
  parentService.getParents({
  page,
- per_page: 20,
- search: search || undefined,
+ per_page: 10,
+ search: debouncedSearch || undefined,
  hubungan: hubunganFilter !== 'Semua' ? hubunganFilter : undefined,
  }),
  })
@@ -298,7 +301,6 @@ export default function ParentsPage() {
  title="Daftar Orang Tua / Wali Siswa"
  description="Direktori data orang tua/wali siswa terdaftar."
  icon={Users}
- iconClassName="bg-slate-100 border border-emerald-200/70 text-slate-700 dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300 border-2 border-emerald-300 shadow-sm"
  countLabel={`${Number(meta.total || parentList.length).toLocaleString('id-ID')} orang`}
  actions={
  <PageToolbarActions
@@ -509,7 +511,7 @@ export default function ParentsPage() {
  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
  <div className="space-y-1.5 sm:col-span-2">
  <label className="text-xs font-bold text-slate-700">Nama Lengkap *</label>
- <input
+ <IconInput
  type="text"
  required
  value={formData.nama}
@@ -534,7 +536,7 @@ export default function ParentsPage() {
 
  <div className="space-y-1.5">
  <label className="text-xs font-bold text-slate-700">NIK</label>
- <input
+ <IconInput
  type="text"
  value={formData.nik}
  onChange={(e) => setFormData({ ...formData, nik: e.target.value })}
@@ -545,7 +547,7 @@ export default function ParentsPage() {
 
  <div className="space-y-1.5">
  <label className="text-xs font-bold text-slate-700">No. Handphone / WhatsApp</label>
- <input
+ <IconInput
  type="text"
  value={formData.phone}
  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -556,7 +558,7 @@ export default function ParentsPage() {
 
  <div className="space-y-1.5">
  <label className="text-xs font-bold text-slate-700">Email</label>
- <input
+ <IconInput
  type="email"
  value={formData.email}
  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -567,7 +569,7 @@ export default function ParentsPage() {
 
  <div className="space-y-1.5 sm:col-span-2">
  <label className="text-xs font-bold text-slate-700">Pekerjaan</label>
- <input
+ <IconInput
  type="text"
  value={formData.pekerjaan}
  onChange={(e) => setFormData({ ...formData, pekerjaan: e.target.value })}
@@ -578,7 +580,7 @@ export default function ParentsPage() {
 
  <div className="space-y-1.5 sm:col-span-2">
  <label className="text-xs font-bold text-slate-700">Alamat Tempat Tinggal</label>
- <textarea
+ <IconTextarea
  rows={3}
  value={formData.alamat}
  onChange={(e) => setFormData({ ...formData, alamat: e.target.value })}

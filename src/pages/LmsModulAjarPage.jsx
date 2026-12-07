@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import {
   useToast
@@ -283,6 +284,8 @@ import {
   KpiStatCard,
   PageToolbarActions
 } from '../components/app'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 function ModernKpiCard({
   icon: Icon,
@@ -431,9 +434,7 @@ function HeroUiModalSelect({
  }`}
  >
  <div className="flex items-center gap-2 truncate">
- {IconComponent && (
- <IconComponent className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
+ {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
  {selectedOption ? (
  <span className="truncate">{selectedOption.label}</span>
  ) : (
@@ -1741,7 +1742,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <button
  type="button"
  onClick={handleResetFilters}
- className="inline-flex items-center gap-1.5 px-3 py-1.5 h-9 w-full sm:w-auto sm:ml-auto justify-center rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] text-emerald-700 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition cursor-pointer"
+ className="inline-flex items-center gap-1.5 px-3 py-1.5 h-9 w-full sm:w-auto sm:ml-auto justify-center rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-slate-200 hover:bg-slate-300 dark:bg-[#1B2433] text-emerald-700 dark:text-emerald-300 text-xs font-bold dark:hover:bg-emerald-950/40 transition cursor-pointer"
  title="Reset Filter"
  >
  <RefreshCw className="size-3.5" />
@@ -1926,84 +1927,22 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  </TableRoot>
  </div>
 
- {/* ── PAGINATION BAR EMERALD SQUIRCLE ── */}
- <div className="px-5 py-4 sm:px-6 md:px-8 border-t border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-slate-600 dark:text-slate-300">
- <div className="flex items-center gap-2">
- <span>
- Menampilkan <strong className="text-slate-900 dark:text-white">{meta.from || 0}</strong> -{' '}
- <strong className="text-slate-900 dark:text-white">{meta.to || 0}</strong> dari{' '}
- <strong className="text-slate-900 dark:text-white">{meta.total || 0}</strong> modul
- </span>
- <span className="text-slate-300 dark:text-slate-600">•</span>
- <HeroUiFilterSelect
- value={String(perPage)}
- onChange={(val) => {
- setPerPage(Number(val))
+ {/* ── PAGINATION BAR EMERALD SQUIRCLE (Canonical AppPagination) ── */}
+ {Number(meta.total || 0) > 0 && (
+ <div className="px-5 py-4 sm:px-6 md:px-8 border-t border-emerald-200/80 dark:border-emerald-800/60">
+ <AppPagination
+ currentPage={page}
+ totalPages={totalPages}
+ totalItems={Number(meta.total || 0)}
+ itemsPerPage={perPage}
+ onPageChange={(p) => setPage(p)}
+ onItemsPerPageChange={(val) => {
+ setPerPage(val === 'all' ? 9999 : Number(val) || 10)
  setPage(1)
  }}
- options={[
- { value: '5', label: '5 baris' },
- { value: '10', label: '10 baris' },
- { value: '20', label: '20 baris' },
- { value: '50', label: '50 baris' },
- ]}
- placeholder="Baris per halaman"
- ariaLabel="Pilih baris per halaman"
- size="sm"
- className="w-28"
  />
  </div>
-
- {/* Previous & Next Icon-Only Squircle Buttons */}
- <div className="flex items-center gap-2">
- <button
- type="button"
- disabled={page <= 1}
- onClick={() => setPage((p) => Math.max(1, p - 1))}
- title="Halaman Sebelumnya"
- aria-label="Halaman Sebelumnya"
- className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 shadow-xs transition-all duration-150 active:scale-95 disabled:bg-emerald-600/30 disabled:text-white/40 disabled:pointer-events-none cursor-pointer"
- >
- <ChevronLeft className="size-5 text-white" />
- </button>
-
- <div className="flex items-center gap-1">
- {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
- let pageNum = i + 1
- if (totalPages > 5) {
- const start = Math.max(1, Math.min(page - 2, totalPages - 4))
- pageNum = start + i
- }
- const isActive = page === pageNum
- return (
- <button
- key={pageNum}
- type="button"
- onClick={() => setPage(pageNum)}
- className={`size-9 rounded-xl text-xs font-bold transition-all cursor-pointer ${
- isActive
- ? 'bg-emerald-600 text-white shadow-xs'
- : 'border border-emerald-200/80 dark:border-emerald-800/60 bg-white text-slate-700 hover:bg-emerald-50/40 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-300'
- }`}
- >
- {pageNum}
- </button>
- )
- })}
- </div>
-
- <button
- type="button"
- disabled={page >= totalPages}
- onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
- title="Halaman Selanjutnya"
- aria-label="Halaman Selanjutnya"
- className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 shadow-xs transition-all duration-150 active:scale-95 disabled:bg-emerald-600/30 disabled:text-white/40 disabled:pointer-events-none cursor-pointer"
- >
- <ChevronRight className="size-5 text-white" />
- </button>
- </div>
- </div>
+ )}
  </div>
  </motion.div>
 
@@ -2143,7 +2082,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Kode Modul
  </label>
- <input
+ <IconInput
  type="text"
  value={formData.kode_modul}
  onChange={(e) => setFormData({ ...formData, kode_modul: e.target.value })}
@@ -2243,7 +2182,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Alokasi Waktu (JP)
  </label>
- <input
+ <IconInput
  type="number"
  min="1"
  value={formData.alokasi_waktu_jp}
@@ -2256,7 +2195,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Target Peserta Didik
  </label>
- <input
+ <IconInput
  type="text"
  value={formData.target_peserta_didik}
  onChange={(e) => setFormData({ ...formData, target_peserta_didik: e.target.value })}
@@ -2274,7 +2213,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Alur Tujuan Pembelajaran (TP)
  </label>
- <textarea
+ <IconTextarea
  rows="3"
  value={formData.tujuan_pembelajaran}
  onChange={(e) => setFormData({ ...formData, tujuan_pembelajaran: e.target.value })}
@@ -2287,7 +2226,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Profil Pelajar Pancasila &amp; Rahmatan Lil Alamin
  </label>
- <input
+ <IconInput
  type="text"
  value={formData.profil_pelajar_pancasila}
  onChange={(e) => setFormData({ ...formData, profil_pelajar_pancasila: e.target.value })}
@@ -2300,7 +2239,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Model Pembelajaran
  </label>
- <input
+ <IconInput
  type="text"
  value={formData.model_pembelajaran}
  onChange={(e) => setFormData({ ...formData, model_pembelajaran: e.target.value })}
@@ -2312,7 +2251,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Metode Pembelajaran
  </label>
- <input
+ <IconInput
  type="text"
  value={formData.metode_pembelajaran}
  onChange={(e) => setFormData({ ...formData, metode_pembelajaran: e.target.value })}
@@ -2326,7 +2265,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Ringkasan Media &amp; Sumber Belajar
  </label>
- <input
+ <IconInput
  type="text"
  value={formData.media_pembelajaran}
  onChange={(e) => setFormData({ ...formData, media_pembelajaran: e.target.value })}
@@ -2445,7 +2384,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
  Judul / Nama Materi Tautan
  </label>
- <input
+ <IconInput
  type="text"
  value={linkInputTitle}
  onChange={(e) => setLinkInputTitle(e.target.value)}
@@ -2581,7 +2520,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Kegiatan Pendahuluan (Apersepsi)
  </label>
- <textarea
+ <IconTextarea
  rows="3"
  value={formData.kegiatan_pendahuluan}
  onChange={(e) => setFormData({ ...formData, kegiatan_pendahuluan: e.target.value })}
@@ -2593,7 +2532,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Kegiatan Inti Pembelajaran
  </label>
- <textarea
+ <IconTextarea
  rows="4"
  value={formData.kegiatan_inti}
  onChange={(e) => setFormData({ ...formData, kegiatan_inti: e.target.value })}
@@ -2605,7 +2544,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Kegiatan Penutup &amp; Refleksi
  </label>
- <textarea
+ <IconTextarea
  rows="3"
  value={formData.kegiatan_penutup}
  onChange={(e) => setFormData({ ...formData, kegiatan_penutup: e.target.value })}
@@ -2623,7 +2562,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Asesmen Awal
  </label>
- <textarea
+ <IconTextarea
  rows="3"
  value={formData.asesmen_awal}
  onChange={(e) => setFormData({ ...formData, asesmen_awal: e.target.value })}
@@ -2634,7 +2573,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Asesmen Proses
  </label>
- <textarea
+ <IconTextarea
  rows="3"
  value={formData.asesmen_proses}
  onChange={(e) => setFormData({ ...formData, asesmen_proses: e.target.value })}
@@ -2645,7 +2584,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
  Asesmen Akhir
  </label>
- <textarea
+ <IconTextarea
  rows="3"
  value={formData.asesmen_akhir}
  onChange={(e) => setFormData({ ...formData, asesmen_akhir: e.target.value })}
@@ -2676,7 +2615,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  Naikkan Versi Modul (Increment Version)
  </label>
  {formData.naikkan_versi && (
- <input
+ <IconInput
  type="text"
  placeholder="Catatan revisi versi baru..."
  value={formData.catatan_revisi}
@@ -2745,7 +2684,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  isOpen={Boolean(deleteTarget)}
  onClose={() => setDeleteTarget(null)}
  title="Pindahkan ke Sampah?"
- badge="Soft Delete"
+ badge="Arsipkan Data"
  description="Data dapat dipulihkan kapan saja dari filter sampah"
  icon={Trash2}
  variant="danger"
@@ -3134,7 +3073,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <TableHead className="p-2">Mapel</TableHead>
  </TableRow>
  </TableHeader>
- <TableBody className="divide-y divide-emerald-100/80 dark:divide-slate-800">
+ <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
  {importPreviewData.map((row, i) => (
  <TableRow key={i}>
  <TableCell className="p-2 font-mono">{row.kode}</TableCell>

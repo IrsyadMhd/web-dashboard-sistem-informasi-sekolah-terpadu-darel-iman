@@ -161,7 +161,7 @@ export function PdfDocumentViewer({ url, title = 'Lampiran Dokumen PDF', height 
 
  return (
  <div
- className={`flex flex-col overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-md transition-all duration-300 dark:border-emerald-800/60 dark:bg-slate-900 ${
+ className={`flex flex-col overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md transition-all duration-300 dark:border-emerald-700/80 dark:bg-slate-900 ${
  isExpanded ? 'fixed inset-4 z-50 shadow-2xl' : ''
  } ${className}`}
  >
@@ -287,27 +287,27 @@ export default function MateriMediaEmbed({
  <div className={`space-y-4 ${className}`}>
  {/* Tab Navigation if multiple media available */}
  {availableTabs.length > 1 && (
- <div
- role="tablist"
- aria-label="Format media materi pembelajaran"
- className="inline-flex items-center gap-1.5 p-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-700/80/60 overflow-x-auto no-scrollbar max-w-full shadow-2xs"
- >
- {availableTabs.map((tab) => {
- const Icon = tab.icon
- const isActive = activeTab === tab.id
- return (
- <button
- key={tab.id}
- type="button"
- role="tab"
- aria-selected={isActive}
- onClick={() => setActiveTab(tab.id)}
- className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap transition-all duration-200 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
- isActive
- ? 'bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-600 dark:text-white shadow-md shadow-xs scale-[1.01]'
- : 'border border-transparent text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-white/80 dark:hover:bg-slate-700/60 font-bold'
- }`}
- >
+	<div
+	role="tablist"
+	aria-label="Format media materi pembelajaran"
+	className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 overflow-x-auto no-scrollbar max-w-full shadow-2xs"
+	>
+	{availableTabs.map((tab) => {
+	const Icon = tab.icon
+	const isActive = activeTab === tab.id
+	return (
+	<button
+	key={tab.id}
+	type="button"
+	role="tab"
+	aria-selected={isActive}
+	onClick={() => setActiveTab(tab.id)}
+	className={`flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap transition-all duration-200 cursor-pointer select-none active:scale-95 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
+	isActive
+	? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700 shadow-sm'
+	: 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40 font-bold'
+	}`}
+	>
  <Icon className="size-4" />
  <span>{tab.label}</span>
  {tab.id === 'dokumen' && (

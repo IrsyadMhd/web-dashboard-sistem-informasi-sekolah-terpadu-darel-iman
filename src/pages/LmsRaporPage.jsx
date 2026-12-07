@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import {
@@ -113,6 +114,7 @@ import {
 import {
   DatePicker
 } from '@/components/ui/date-picker'
+import { IconTextarea } from '@/components/ui/IconField'
 
 const toneStyles = {
   emerald: {
@@ -280,7 +282,7 @@ function OfficialRaporSheet({ digitalData }) {
  <div className="overflow-x-auto">
  <table className="w-full border-collapse border border-emerald-200/80 text-xs">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
- <tr className="bg-slate-100 font-bold border-b border-emerald-200/80 text-slate-900 font-sans">
+ <tr className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold border-b border-emerald-200/80 text-slate-900 font-sans">
  <th className="border border-emerald-200/80 p-2 text-center w-8">No</th>
  <th className="border border-emerald-200/80 p-2 text-left">Mata Pelajaran</th>
  <th className="border border-emerald-200/80 p-2 text-center w-12">KKM</th>
@@ -712,7 +714,7 @@ function HarmonizedDeleteRaporModal({ isOpen, onClose, onConfirm, item, isSubmit
  type="button"
  onClick={onClose}
  disabled={isSubmitting}
- className="h-9 px-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 transition cursor-pointer"
+ className="h-9 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 text-xs font-bold text-slate-700 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 transition cursor-pointer"
  >
  Batal
  </button>
@@ -751,6 +753,7 @@ export default function LmsRaporPage({ tabNav = null }) {
  const [dataList, setDataList] = useState([])
  const [loading, setLoading] = useState(true)
  const [pagination, setPagination] = useState({ currentPage: 1, lastPage: 1, total: 0 })
+ const [perPage, setPerPage] = useState(10)
  const [stats, setStats] = useState({
  total_rapor: 0,
  diterbitkan: 0,
@@ -886,12 +889,12 @@ export default function LmsRaporPage({ tabNav = null }) {
  }
  }
 
- const fetchData = async (page = 1) => {
+ const fetchData = async (page = 1, nextPerPage = perPage) => {
  setLoading(true)
  try {
  const params = {
  page,
- per_page: 15,
+ per_page: nextPerPage === 'all' ? 9999 : Number(nextPerPage) || 10,
  ...filters,
  search: debouncedSearch,
  }
@@ -1647,7 +1650,7 @@ export default function LmsRaporPage({ tabNav = null }) {
  <TableHead className="py-3.5 px-4 text-center">Ranking Kelas</TableHead>
  <TableHead className="py-3.5 px-4 text-center">Presensi (H/I/S/A)</TableHead>
  <TableHead className="py-3.5 px-4 text-center">Status Rapor</TableHead>
- <TableHead className="py-3.5 px-4 text-right">Aksi</TableHead>
+ <TableHead className="py-3.5 px-4 text-right"></TableHead>
  </TableRow>
  </TableHeader>
  <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 text-slate-700 dark:text-slate-200">
@@ -1762,13 +1765,15 @@ export default function LmsRaporPage({ tabNav = null }) {
  )}
 
  {/* Pagination */}
- {!loading && pagination.lastPage > 1 && (
+ {!loading && pagination.total > 0 && (
  <div className="p-4 sm:p-6 border-t border-emerald-200/80 dark:border-emerald-800/80">
- <Pagination
+ <AppPagination
  currentPage={pagination.currentPage}
  totalPages={pagination.lastPage}
+ totalItems={pagination.total}
+ itemsPerPage={perPage}
  onPageChange={(page) => fetchData(page)}
- sideLayout="full"
+ onItemsPerPageChange={(val) => { setPerPage(val); fetchData(1, val) }}
  />
  </div>
  )}
@@ -1777,7 +1782,7 @@ export default function LmsRaporPage({ tabNav = null }) {
 
  {/* MODAL 1: Auto-Generate Rapor Kelas */}
  {showGenerateModal && (
- <Dialog isOpen={showGenerateModal} onClose={() => setShowGenerateModal(false)} className="max-w-md">
+ <AppModal isOpen={showGenerateModal} onClose={() => setShowGenerateModal(false)} className="max-w-md">
  <DialogHeader>
  <DialogTitle className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-emerald-600">
  <RefreshCw className="w-5 h-5 text-amber-500" /> Auto-Generate Rapor Kelas
@@ -1842,18 +1847,18 @@ export default function LmsRaporPage({ tabNav = null }) {
  disabled={generating}
  variant="primary"
  size="sm"
- className="bg-[#059669] text-slate-600 text-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 rounded-lg h-9 px-4 text-sm font-medium"
+ className="bg-[#059669] text-slate-600 text-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl h-9 px-4 text-sm font-medium"
  >
  {generating ? 'Mengkalkulasi...' : 'Proses Kalkulasi Rapor'}
  </Button>
  </DialogFooter>
  </form>
- </Dialog>
+ </AppModal>
  )}
 
  {/* MODAL 2: Form Create / Edit Catatan & Status */}
  {showFormModal && (
- <Dialog isOpen={showFormModal} onClose={() => setShowFormModal(false)} className="max-w-xl">
+ <AppModal isOpen={showFormModal} onClose={() => setShowFormModal(false)} className="max-w-xl">
  <DialogHeader>
  <DialogTitle className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-amber-600">
  <Edit3 className="w-5 h-5 text-[#059669]" />
@@ -1915,7 +1920,7 @@ export default function LmsRaporPage({ tabNav = null }) {
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
  Catatan Wali Kelas
  </label>
- <textarea
+ <IconTextarea
  rows={3}
  value={formData.catatan_wali_kelas}
  onChange={(e) => setFormData({ ...formData, catatan_wali_kelas: e.target.value })}
@@ -1927,7 +1932,7 @@ export default function LmsRaporPage({ tabNav = null }) {
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
  Catatan Kepala Sekolah
  </label>
- <textarea
+ <IconTextarea
  rows={2}
  value={formData.catatan_kepala_sekolah}
  onChange={(e) => setFormData({ ...formData, catatan_kepala_sekolah: e.target.value })}
@@ -1967,17 +1972,17 @@ export default function LmsRaporPage({ tabNav = null }) {
  <Button variant="ghost" appearance="outline" size="sm" onClick={() => setShowFormModal(false)}>
  Batal
  </Button>
- <Button type="submit" variant="primary" size="sm" className="bg-[#059669] text-white border border-emerald-200/80 dark:border-emerald-800/60 rounded-lg h-9 px-4 text-sm font-medium">
+ <Button type="submit" variant="primary" size="sm" className="bg-[#059669] text-white border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl h-9 px-4 text-sm font-medium">
  Simpan Rapor
  </Button>
  </DialogFooter>
  </form>
- </Dialog>
+ </AppModal>
  )}
 
  {/* MODAL 3: Lihat Rapor Digital Modal (Authentic School Report Card View) */}
  {showDigitalModal && (
- <Dialog isOpen={showDigitalModal} onClose={() => setShowDigitalModal(false)} className="max-w-4xl bg-slate-100 dark:bg-slate-900">
+ <AppModal isOpen={showDigitalModal} onClose={() => setShowDigitalModal(false)} className="max-w-4xl bg-slate-100 dark:bg-slate-900">
  <DialogHeader className="pb-3 border-b border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between">
  <div>
  <DialogTitle className="flex items-center gap-2 text-base sm:text-lg font-bold text-slate-900 dark:text-slate-600 font-sans">
@@ -2024,12 +2029,12 @@ export default function LmsRaporPage({ tabNav = null }) {
  </Button>
  </div>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
 
  {/* MODAL 4: Cetak / Export PDF Modal */}
  {showPrintModal && (
- <Dialog isOpen={showPrintModal} onClose={() => setShowPrintModal(false)} className="max-w-4xl bg-slate-100 dark:bg-slate-900">
+ <AppModal isOpen={showPrintModal} onClose={() => setShowPrintModal(false)} className="max-w-4xl bg-slate-100 dark:bg-slate-900">
  <DialogHeader className="pb-3 border-b border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between">
  <div>
  <DialogTitle className="flex items-center gap-2 text-base sm:text-lg font-bold text-slate-900 dark:text-slate-600 font-sans">
@@ -2076,12 +2081,12 @@ export default function LmsRaporPage({ tabNav = null }) {
  </Button>
  </div>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
 
  {/* MODAL 5: KPI Card Drill-Down Detail Modal */}
  {cardModal.isOpen && (
- <Dialog isOpen={cardModal.isOpen} onClose={closeCardModal} className="max-w-xl">
+ <AppModal isOpen={cardModal.isOpen} onClose={closeCardModal} className="max-w-xl">
  <DialogHeader>
  <div className="flex items-center justify-between w-full pr-6">
  <DialogTitle className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
@@ -2109,10 +2114,10 @@ export default function LmsRaporPage({ tabNav = null }) {
  />
  </div>
 
- <div className="overflow-x-auto border border-emerald-200/80 dark:border-emerald-800/80 rounded-xl">
+ <div className="overflow-x-auto border-2 border-emerald-300 dark:border-emerald-700/80 rounded-[22px] shadow-md shadow-emerald-500/10">
  <TableRoot className="w-full text-left text-xs border-collapse">
  <TableHeader>
- <TableRow className="bg-slate-50/80 dark:bg-slate-900/80 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:text-emerald-200 font-semibold border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60">
+ <TableRow className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:text-emerald-200 font-semibold border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60">
  <TableHead className="py-2.5 px-3">Siswa & NIS</TableHead>
  <TableHead className="py-2.5 px-3">Kelas & Periode</TableHead>
  <TableHead className="py-2.5 px-3 text-center">Rata-Rata</TableHead>
@@ -2189,12 +2194,12 @@ export default function LmsRaporPage({ tabNav = null }) {
  Tutup
  </Button>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
 
  {/* MODAL 6: Print Filter & Student Selection Modal */}
  {isPrintFilterModalOpen && (
- <Dialog isOpen={isPrintFilterModalOpen} onClose={() => setIsPrintFilterModalOpen(false)} className="max-w-xl">
+ <AppModal isOpen={isPrintFilterModalOpen} onClose={() => setIsPrintFilterModalOpen(false)} className="max-w-xl">
  <DialogHeader>
  <div className="flex items-center justify-between w-full pr-6">
  <DialogTitle className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
@@ -2363,12 +2368,12 @@ export default function LmsRaporPage({ tabNav = null }) {
  </Button>
  </div>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
 
  {/* MODAL 7: Import Data Rapor Modal (.csv, .xlsx, .xls) */}
  {isImportModalOpen && (
- <Dialog
+ <AppModal
  isOpen={isImportModalOpen}
  onClose={() => { setIsImportModalOpen(false); setImportFile(null); setImportError(''); }}
  className="max-w-xl"
@@ -2475,7 +2480,7 @@ export default function LmsRaporPage({ tabNav = null }) {
  {isImporting ? 'Memproses...' : 'Import Data'}
  </Button>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
 
  <HarmonizedDeleteRaporModal

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react'
+import { KpiStatCard, AppPagination } from '../app'
 import PropTypes from 'prop-types'
 import {
  FileCheck,
@@ -31,7 +32,7 @@ import { Modal } from '../ui/modal'
 import { Table, TableHeader, TableBody, TableRow, TableCell } from '../ui/table'
 import HeroUiFilterSelect from '../ui/HeroUiFilterSelect'
 import { divisiPendidikanWorkspaceService } from '../../services/divisiPendidikanWorkspaceService'
-import Swal from 'sweetalert2'
+import Swal from '@/components/ui/compat/swal-heroui'
 
 export default function ReviewLaporanBulananSection({ onDataMutate }) {
  const [items, setItems] = useState([])
@@ -96,6 +97,16 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  return true
  })
  }, [items, filterStatus, filterUnit, search])
+
+ const [page, setPage] = useState(1)
+ const [perPage, setPerPage] = useState(10)
+ useEffect(() => { setPage(1) }, [filterStatus, filterUnit, search, perPage])
+ const paginatedItems = useMemo(() => {
+   if (String(perPage) === 'all') return filteredItems
+   const size = Number(perPage) || 10
+   const start = (page - 1) * size
+   return filteredItems.slice(start, start + size)
+ }, [filteredItems, page, perPage])
 
  // Summary Metrics
  const stats = useMemo(() => {
@@ -174,7 +185,7 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  const handleDelete = async (id) => {
  const res = await Swal.fire({
  title: 'Hapus Laporan Bulanan?',
- text: 'Hapus dokumen laporan bulanan ini secara permanen dari database?',
+ text: 'Hapus dokumen laporan bulanan ini secara permanen?',
  icon: 'warning',
  showCancelButton: true,
  confirmButtonText: 'Ya, Hapus',
@@ -195,71 +206,44 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
 
  return (
  <div className="space-y-6">
- {/* KPI Cards Row */}
- <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
- <Card className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:from-teal-950/40 dark:via-slate-900 dark:to-teal-950/20 shadow-xs">
- <CardContent className="p-4 flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">
- Total Laporan Masuk
- </p>
- <h4 className="text-2xl font-black text-slate-900 dark:text-white mt-1">{stats.total}</h4>
- <p className="text-[10px] text-slate-500 mt-0.5">Tercatat di DB</p>
- </div>
- <div className="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-sm">
- <FileCheck className="w-5 h-5" />
- </div>
- </CardContent>
- </Card>
-
- <Card className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-white dark:bg-[#1B2433] dark:from-emerald-950/40 dark:via-slate-900 dark:to-emerald-950/20 shadow-xs">
- <CardContent className="p-4 flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
- Disetujui Penuh
- </p>
- <h4 className="text-2xl font-black text-emerald-700 dark:text-emerald-400 mt-1">{stats.disetujui}</h4>
- <p className="text-[10px] text-slate-500 mt-0.5">Lolos verifikasi divisi</p>
- </div>
- <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
- <CheckCircle2 className="w-5 h-5" />
- </div>
- </CardContent>
- </Card>
-
- <Card className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:from-amber-950/40 dark:via-slate-900 dark:to-amber-950/20 shadow-xs">
- <CardContent className="p-4 flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
- Menunggu Reviu
- </p>
- <h4 className="text-2xl font-black text-amber-700 dark:text-amber-400 mt-1">{stats.menunggu}</h4>
- <p className="text-[10px] text-slate-500 mt-0.5">Perlu ditindaklanjuti</p>
- </div>
- <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm">
- <Clock className="w-5 h-5" />
- </div>
- </CardContent>
- </Card>
-
- <Card className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:from-rose-950/40 dark:via-slate-900 dark:to-rose-950/20 shadow-xs">
- <CardContent className="p-4 flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">
- Perlu Revisi Unit
- </p>
- <h4 className="text-2xl font-black text-rose-700 dark:text-rose-400 mt-1">{stats.revisi}</h4>
- <p className="text-[10px] text-slate-500 mt-0.5">Dikembalikan ke sekolah</p>
- </div>
- <div className="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center shadow-sm">
- <AlertTriangle className="w-5 h-5" />
- </div>
- </CardContent>
- </Card>
+ {/* KPI Cards Row (HeroUI Standard KpiStatCard) */}
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+ <KpiStatCard
+ icon={FileCheck}
+ title="Total Laporan Masuk"
+ value={stats.total}
+ description="Tercatat di sistem"
+ badge="LAPORAN"
+ tone="teal"
+ />
+ <KpiStatCard
+ icon={CheckCircle2}
+ title="Disetujui Penuh"
+ value={stats.disetujui}
+ description="Lolos verifikasi divisi"
+ badge="DISETUJUI"
+ tone="emerald"
+ />
+ <KpiStatCard
+ icon={Clock}
+ title="Menunggu Reviu"
+ value={stats.menunggu}
+ description="Perlu ditindaklanjuti"
+ badge="REVIU"
+ tone="amber"
+ />
+ <KpiStatCard
+ icon={AlertTriangle}
+ title="Perlu Revisi Unit"
+ value={stats.revisi}
+ description="Dikembalikan ke sekolah"
+ badge="REVISI"
+ tone="rose"
+ />
  </div>
 
  {/* Main Container Card (HeroUI Emerald Container) */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:bg-[#1B2433]">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
  {/* Toolbar Header Row 1 */}
  <div className="bg-slate-50/50 dark:bg-slate-900/50 border-b border-emerald-200/80 dark:border-emerald-800/80 p-4 sm:p-5">
  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -294,7 +278,7 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  variant="primary"
  size="sm"
  onClick={handleOpenAdd}
- className="bg-emerald-600 text-white text-xs font-bold rounded-lg shadow-sm cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
+ className="bg-emerald-600 text-white text-xs font-bold rounded-xl shadow-sm cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
  >
  <Plus className="w-4 h-4 mr-1" />
  Input Laporan Baru
@@ -346,7 +330,7 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  {loading ? (
  <div className="py-16 text-center text-slate-400">
  <RefreshCw className="w-6 h-6 animate-spin mx-auto text-teal-600 mb-2" />
- <p className="text-xs font-bold">Memuat data laporan bulanan dari PostgreSQL database...</p>
+ <p className="text-xs font-bold">Memuat data laporan bulanan...</p>
  </div>
  ) : filteredItems.length === 0 ? (
  <div className="py-16 text-center text-slate-400">
@@ -366,7 +350,7 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  variant="primary"
  size="sm"
  onClick={handleOpenAdd}
- className="bg-emerald-600 text-amber-600 font-bold text-xs rounded-lg shadow-sm cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
+ className="bg-emerald-600 text-amber-600 font-bold text-xs rounded-xl shadow-sm cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
  >
  <Plus className="w-4 h-4 mr-1.5" />
  Input Laporan Bulanan Baru
@@ -395,8 +379,8 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  <TableCell className="font-extrabold text-xs text-right text-emerald-950 dark:text-emerald-200">AKSI DIVISI</TableCell>
  </TableRow>
  </TableHeader>
- <TableBody className="divide-y divide-emerald-100/70 dark:divide-emerald-900/40">
- {filteredItems.map((item) => {
+ <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
+ {paginatedItems.map((item) => {
  const isDisetujui = item.status_validasi === 'disetujui'
  const isRevisi = item.status_validasi === 'revisi'
  return (
@@ -464,7 +448,7 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  <Button
  size="xs"
  variant="primary"
- className="bg-emerald-600 text-white text-xs font-bold rounded-lg cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
+ className="bg-emerald-600 text-white text-xs font-bold rounded-xl cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
  onClick={() => handleOpenReview(item)}
  >
  <MessageSquare className="w-3.5 h-3.5 mr-1" />
@@ -473,7 +457,7 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  <Button
  size="xs"
  variant="ghost"
- className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/40 p-1.5 rounded-lg cursor-pointer"
+ className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/40 p-1.5 rounded-xl cursor-pointer"
  onClick={() => handleDelete(item.id)}
  title="Hapus Laporan"
  >
@@ -486,6 +470,17 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  })}
  </TableBody>
  </Table>
+ )}
+ {!loading && filteredItems.length > 0 && (
+ <div className="border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3">
+ <AppPagination
+ currentPage={page}
+ totalItems={filteredItems.length}
+ itemsPerPage={perPage}
+ onPageChange={setPage}
+ onItemsPerPageChange={(val) => { setPerPage(val); setPage(1) }}
+ />
+ </div>
  )}
  </div>
 
@@ -504,7 +499,7 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  <Button
  variant="primary"
  size="sm"
- className="bg-emerald-600 text-white font-bold rounded-lg shadow-sm cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
+ className="bg-emerald-600 text-white font-bold rounded-xl shadow-sm cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
  onClick={handleSaveReview}
  disabled={saving}
  >
@@ -565,7 +560,7 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  isOpen={isAddModalOpen}
  onClose={() => setIsAddModalOpen(false)}
  title="Input Dokumen Laporan Bulanan Baru"
- description="Pencatatan laporan kinerja manajerial dan akademik unit sekolah ke database."
+ description="Pencatatan laporan kinerja manajerial dan akademik unit sekolah."
  maxWidth="max-w-xl"
  footer={
  <div className="flex justify-end gap-2">
@@ -575,7 +570,7 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  <Button
  variant="primary"
  size="sm"
- className="bg-emerald-600 text-white font-bold rounded-lg shadow-sm cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
+ className="bg-emerald-600 text-white font-bold rounded-xl shadow-sm cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
  onClick={handleSaveAdd}
  disabled={saving}
  >

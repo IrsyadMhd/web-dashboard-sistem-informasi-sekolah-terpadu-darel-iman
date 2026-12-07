@@ -29,7 +29,7 @@ import {
 } from 'lucide-react'
 import { schoolInformationService } from '../../services/schoolInformationService'
 import { Button } from '../ui/button'
-import { Pagination } from '../ui/pagination'
+import AppPagination from '../app/AppPagination'
 import { Badge } from '../ui/badge'
 import { useAuthStore } from '../../stores/authStore'
 
@@ -639,7 +639,7 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
       <nav
         role="tablist"
         aria-label="Kategori informasi"
-        className="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs"
+        className="flex w-full items-center gap-1.5 overflow-x-auto no-scrollbar p-1.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs"
       >
         {activeTabs.map(([id, label, Icon]) => {
           const isActive = tab === id
@@ -651,10 +651,10 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
               role="tab"
               aria-selected={isActive}
               onClick={() => setTab(id)}
-              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`flex-1 min-w-fit rounded-xl px-3.5 py-2 text-xs transition-all flex items-center justify-center text-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
                 isActive
-                  ? 'bg-emerald-600 text-white font-black shadow-xs active:scale-95'
-                  : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800 font-black'
+                  ? 'bg-emerald-600 text-white font-black shadow-sm'
+                  : 'text-slate-600 hover:text-emerald-800 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800 font-black'
               }`}
             >
               <Icon className={`h-3.5 w-3.5 shrink-0 ${isActive ? 'text-white' : ''}`} />
@@ -808,15 +808,16 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
  )}
 
  {(data?.last_page || 1) > 1 && (
- <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3 shadow-xs dark:border-emerald-800/60 dark:bg-slate-900">
+ <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-3 shadow-xs dark:border-emerald-700/80 dark:bg-slate-900">
  <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
  Halaman {data.current_page} dari {data.last_page}
  </span>
- <Pagination
+ <AppPagination
  currentPage={page}
  totalPages={data?.last_page || 1}
+ totalItems={data?.total || 0}
+ itemsPerPage={data?.per_page || 10}
  onPageChange={setPage}
- sideLayout="icon"
  />
  </div>
  )}

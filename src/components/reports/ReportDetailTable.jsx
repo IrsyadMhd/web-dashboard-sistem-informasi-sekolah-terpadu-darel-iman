@@ -1,3 +1,4 @@
+import AppPagination from '../../components/app/AppPagination'
 import React from 'react'
 import CustomSelect from '@/components/ui/CustomSelect'
 import { Eye, Search, Building2, Briefcase, Calendar, UserCheck, ArrowRightLeft as ArrowBothDirectionHorizontal2 } from 'lucide-react'
@@ -54,7 +55,7 @@ export function ReportDetailTable({
  data = [],
  meta = null,
  search = '',
- perPage = 15,
+ perPage = 10,
  onSearchChange,
  onPerPageChange,
  onPageChange,
@@ -126,14 +127,12 @@ export function ReportDetailTable({
  <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
  <span className="hidden sm:inline font-medium">Tampilkan:</span>
  <CustomSelect
- value={perPage || 15}
+ value={perPage || 10}
  onChange={(e) => onPerPageChange && onPerPageChange(Number(e.target.value))}
  className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/60 px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none transition hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-slate-900/60 dark:text-slate-200 cursor-pointer"
  >
- <option value={5}>5 baris</option>
  <option value={10}>10 baris</option>
- <option value={15}>15 baris</option>
- <option value={25}>25 baris</option>
+ <option value={20}>20 baris</option>
  <option value={50}>50 baris</option>
  <option value={100}>100 baris</option>
  </CustomSelect>
@@ -163,9 +162,7 @@ export function ReportDetailTable({
  </div>
  </TableHead>
  ))}
- <TableHead className="w-[10%] px-4 py-3.5 text-center text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100 print:hidden">
- Aksi
- </TableHead>
+ <TableHead className="w-[10%] px-4 py-3.5 text-center text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100 print:hidden"></TableHead>
  </TableRow>
  </TableHeader>
 
@@ -354,13 +351,14 @@ export function ReportDetailTable({
  </span>
 
  {meta.last_page > 1 && (
- <Pagination
- currentPage={meta.current_page}
- totalPages={meta.last_page}
- onPageChange={(p) => onPageChange && onPageChange(p)}
- sideLayout="full"
- variant="compact"
- />
+ <AppPagination
+            currentPage={meta.current_page}
+            totalPages={meta.last_page}
+            totalItems={meta.total || 0}
+            itemsPerPage={meta.per_page || perPage || 10}
+            onPageChange={(p) => onPageChange && onPageChange(p)}
+            onItemsPerPageChange={onPerPageChange ? (val) => onPerPageChange(val === 'all' ? 9999 : Number(val) || 10) : undefined}
+          />
  )}
  </div>
  )}

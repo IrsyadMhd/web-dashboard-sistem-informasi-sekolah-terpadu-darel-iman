@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import AppPagination from '../components/app/AppPagination'
 import {
   motion,
   AnimatePresence
@@ -146,6 +147,7 @@ import CsvImportModal from '../components/master-data/CsvImportModal'
 import {
   KpiStatCard
 } from '../components/app/KpiStatCard'
+import { IconTextarea } from '@/components/ui/IconField'
 
 // Sub-komponen KpiTintedCard Canonical HeroUI Style
 function KpiTintedCard({
@@ -2204,7 +2206,9 @@ export default function KelolaAlumniPage() {
  </tbody>
  </table>
  )}
- />
+ 
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
+        />
  </div>
  </MasterDataPage>
 
@@ -2644,7 +2648,7 @@ export default function KelolaAlumniPage() {
  </div>
 
  {/* Table */}
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <table className="w-full text-left text-xs border-collapse">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
  <tr>
@@ -2653,7 +2657,7 @@ export default function KelolaAlumniPage() {
  <th className="py-3 px-3.5">NIS / NISN</th>
  <th className="py-3 px-3.5">Unit Sekolah</th>
  <th className="py-3 px-3.5">Kelas / Rombel</th>
- <th className="py-3 px-3.5 text-center">Aksi</th>
+ <th className="py-3 px-3.5 text-center"></th>
  </tr>
  </thead>
  <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40/60 bg-white dark:bg-[#1B2433]">
@@ -2723,11 +2727,10 @@ export default function KelolaAlumniPage() {
  {/* Pagination */}
  {studentTableTotalPages > 1 && (
  <div className="pt-2">
- <Pagination
+ <AppPagination
  currentPage={studentTablePage}
  totalPages={studentTableTotalPages}
  onPageChange={(p) => setStudentTablePage(p)}
- sideLayout="full"
  />
  </div>
  )}
@@ -3106,10 +3109,12 @@ export default function KelolaAlumniPage() {
  <option value="6">Tingkat 6</option>
  <option value="7">Tingkat 7</option>
  <option value="8">Tingkat 8</option>
+
  <option value="9">Tingkat 9</option>
  <option value="10">Tingkat 10</option>
  <option value="11">Tingkat 11</option>
  <option value="12">Tingkat 12</option>
+
  </>
  )}
  </MasterFilterSelect>
@@ -3276,7 +3281,7 @@ export default function KelolaAlumniPage() {
  </div>
 
  {/* Tabel Daftar Siswa/Alumni Modal dengan Kolom Dinamis */}
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <table className="w-full text-left text-xs">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
  <tr>
@@ -3673,7 +3678,7 @@ export default function KelolaAlumniPage() {
 
  <div className="space-y-1.5">
  <FieldLabel className="text-xs font-bold">Catatan / Keterangan Tambahan</FieldLabel>
- <textarea
+ <IconTextarea
  rows={3}
  placeholder="Catatan prestasi, beasiswa, atau keterangan tambahan..."
  value={tujuanForm.catatan}

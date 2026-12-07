@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import {
     useCallback,
     useEffect,
@@ -124,8 +125,8 @@ import {
     TableHead,
     TableCell
 } from '../components/ui/table'
+import PageContainer from '../components/app/PageContainer'
 
-const PAGE_SIZE = 5
 const MODAL_PAGE_SIZE = 6
 
 const formatAngka = (value) => new Intl.NumberFormat('id-ID').format(Number(value || 0))
@@ -597,6 +598,7 @@ export default function LaporanAbsensiPage() {
     const [error, setError] = useState('')
     const [notice, setNotice] = useState('')
     const [page, setPage] = useState(1)
+    const [pageSize, setPageSize] = useState(10)
     const [selectedRow, setSelectedRow] = useState(null)
     const [unitList, setUnitList] = useState([])
     const [classList, setClassList] = useState([])
@@ -650,16 +652,20 @@ export default function LaporanAbsensiPage() {
             .catch(() => { })
     }, [draft.unit_id])
 
-    // Load Real Active Students across units
+    // Load Real Active Students scoped to selected unit/class (capped to prevent OOM)
     useEffect(() => {
-        studentService.getDaftar({ per_page: 500 })
+        studentService.getDaftar({
+            per_page: 50,
+            unit_id: draft.unit_id || undefined,
+            class_id: draft.class_id || undefined,
+        })
             .then((res) => {
                 const list = res?.data?.data || res?.data || res || []
                 if (Array.isArray(list) && list.length > 0) setStudentList(list)
                 else setStudentList([])
             })
             .catch(() => setStudentList([]))
-    }, [])
+    }, [draft.unit_id, draft.class_id])
 
     const openStudentProfile = (student) => {
         if (!student) return
@@ -954,8 +960,8 @@ export default function LaporanAbsensiPage() {
         return groupByMode === 'siswa' ? groupedByStudentRows : groupedBySubjectRows
     }, [groupByMode, groupedByStudentRows, groupedBySubjectRows])
 
-    const totalPages = Math.max(1, Math.ceil(activeGroupedRows.length / PAGE_SIZE))
-    const paginatedRows = activeGroupedRows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+    const totalPages = Math.max(1, Math.ceil(activeGroupedRows.length / pageSize))
+    const paginatedRows = activeGroupedRows.slice((page - 1) * pageSize, page * pageSize)
 
     // Card Modal Handlers
     const openCardModal = (statusKey, label, tone) => {
@@ -1145,415 +1151,536 @@ export default function LaporanAbsensiPage() {
     }
 
     return (
-        <section className="attendance-report-page space-y-6">
-            {/* Navigation Breadcrumb (Matching Dashboard Wali Kelas Style) */}
-            <AppBreadcrumb items={[{ label: 'Absensi', href: '/absensi' }, { label: 'Laporan Absensi Pembelajaran' }]} />
+        <PageContainer maxW="7xl" className="pb-12">
+            <section className="attendance-report-page space-y-6">
+                {/* Navigation Breadcrumb (Matching Dashboard Wali Kelas Style) */}
+                <AppBreadcrumb items={[{ label: 'Absensi', href: '/absensi' }, { label: 'Laporan Absensi Pembelajaran' }]} />
 
-            {/* MODERN HERO CARD HEADER (MATCHING PORTAL ORANG TUA / SISWA STYLE) */}
-            <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-                <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
+                {/* MODERN HERO CARD HEADER (MATCHING PORTAL ORANG TUA / SISWA STYLE) */}
+                <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+                    <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
 
-                    <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                        <div className="flex items-center gap-4">
-                            <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
+                        <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                            <div className="flex items-center gap-4">
+                                <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
 
-                                <ClipboardCheck className="size-6 sm:size-7 text-white" />
-                            </div>
-                            <div className="min-w-0">
-                                <div className="flex items-center gap-2.5 flex-wrap">
-                                    <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
-
-                                        <Sparkles className="size-3 animate-pulse text-white" />
-                                        Laporan Presensi Pembelajaran
-                                    </span>
-                                    <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
-                                        {formatAngka(rows.length)} Data Presensi
-                                    </span>
+                                    <ClipboardCheck className="size-6 sm:size-7 text-white" />
                                 </div>
-                                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-                                    Laporan Rekapitulasi Absensi Pembelajaran
-                                </h1>
-                                <p className="mt-0.5 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 w-full">
-                                    Pusat analisis presensi siswa di kelas: status hadir, terlambat, izin, sakit, alpa, dan tren persentase kehadiran per rombel.
-                                </p>
-                            </div>
-                        </div>
+                                <div className="min-w-0">
+                                    <div className="flex items-center gap-2.5 flex-wrap">
+                                        <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
 
-                        <div className="flex items-center gap-2.5 shrink-0 z-10">
-                            <Button
-                                type="button"
-                                variant="primary"
-                                appearance="fill"
-                                size="sm"
-                                onClick={load}
-                                disabled={loading}
-                                prefixIcon={<RefreshCcw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />}
-                                className="!bg-white dark:bg-[#1B2433] !from-emerald-600 !to-teal-600 ! font-bold shadow-sm cursor-pointer"
-                            >
-                                Segarkan Data
-                            </Button>
+                                            <Sparkles className="size-3 animate-pulse text-white" />
+                                            Laporan Presensi Pembelajaran
+                                        </span>
+                                        <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
+                                            {formatAngka(rows.length)} Data Presensi
+                                        </span>
+                                    </div>
+                                    <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+                                        Laporan Rekapitulasi Absensi Pembelajaran
+                                    </h1>
+                                    <p className="mt-0.5 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 w-full">
+                                        Pusat analisis presensi siswa di kelas: status hadir, terlambat, izin, sakit, alpa, dan tren persentase kehadiran per rombel.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-2.5 shrink-0 z-10">
+                                <Button
+                                    type="button"
+                                    variant="primary"
+                                    appearance="fill"
+                                    size="sm"
+                                    onClick={load}
+                                    disabled={loading}
+                                    prefixIcon={<RefreshCcw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />}
+                                    className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black shadow-sm cursor-pointer"
+                                >
+                                    Segarkan Data
+                                </Button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </motion.div>
+                </motion.div>
 
-            {/* Summary Cards Grid (5 Equal & Colored Cards) */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 md:gap-5 mb-6">
-                {cards.map(({ label, statusKey, value, icon: Icon, tone, percent }) => {
-                    const t = MODERN_CARD_TONES[tone] || MODERN_CARD_TONES.emerald
-                    return (
-                        <article
-                            key={label}
-                            onClick={() => openCardModal(statusKey, label, tone)}
-                            role="button"
-                            tabIndex={0}
-                            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && openCardModal(statusKey, label, tone)}
-                            className={`group relative overflow-hidden rounded-[22px] border-2 p-4 sm:p-5 shadow-xs transition-all duration-200 cursor-pointer hover:shadow-md flex flex-col justify-between h-full ${t.card}`}
-                            title={`Klik untuk melihat detail data ${label}`}
-                        >
-                            <div>
-                                <div className="flex items-center justify-between gap-1.5 mb-3">
-                                    <div className={`flex size-11 items-center justify-center rounded-full shadow-xs shrink-0 ${t.iconBox}`}>
-                                        <Icon className="size-5 text-white" />
+                {/* Summary Cards Grid (5 Equal & Colored Cards) */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 md:gap-5 mb-6">
+                    {cards.map(({ label, statusKey, value, icon: Icon, tone, percent }) => {
+                        const t = MODERN_CARD_TONES[tone] || MODERN_CARD_TONES.emerald
+                        return (
+                            <article
+                                key={label}
+                                onClick={() => openCardModal(statusKey, label, tone)}
+                                role="button"
+                                tabIndex={0}
+                                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && openCardModal(statusKey, label, tone)}
+                                className={`group relative overflow-hidden rounded-[22px] border-2 p-4 sm:p-5 shadow-xs transition-all duration-200 cursor-pointer hover:shadow-md flex flex-col justify-between h-full ${t.card}`}
+                                title={`Klik untuk melihat detail data ${label}`}
+                            >
+                                <div>
+                                    <div className="flex items-center justify-between gap-1.5 mb-3">
+                                        <div className={`flex size-11 items-center justify-center rounded-full shadow-xs shrink-0 ${t.iconBox}`}>
+                                            <Icon className="size-5 text-white" />
+                                        </div>
+                                        <div className="flex flex-col items-end gap-0.5">
+                                            <span className={`text-[10px] font-extrabold uppercase tracking-wider ${t.tagHeader || t.title}`}>
+                                                {label}
+                                            </span>
+                                            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs ${t.tag}`}>
+                                                {total > 0 ? `${percent.toFixed(1)}%` : '—'}
+                                            </span>
+                                        </div>
                                     </div>
-                                    <div className="flex flex-col items-end gap-0.5">
-                                        <span className={`text-[10px] font-extrabold uppercase tracking-wider ${t.tagHeader || t.title}`}>
-                                            {label}
-                                        </span>
-                                        <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs ${t.tag}`}>
-                                            {total > 0 ? `${percent.toFixed(1)}%` : '—'}
-                                        </span>
-                                    </div>
+
+                                    <strong className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tabular-nums tracking-tight block my-1">
+                                        {formatAngka(value)}
+                                    </strong>
+                                    <p className="text-xs text-slate-600 dark:text-slate-400 font-medium truncate block">
+                                        {total > 0 ? `${formatAngka(value)} dari ${formatAngka(total)} data` : 'Belum ada data'}
+                                    </p>
                                 </div>
 
-                                <strong className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tabular-nums tracking-tight block my-1">
-                                    {formatAngka(value)}
-                                </strong>
-                                <p className="text-xs text-slate-600 dark:text-slate-400 font-medium truncate block">
-                                    {total > 0 ? `${formatAngka(value)} dari ${formatAngka(total)} data` : 'Belum ada data'}
-                                </p>
-                            </div>
+                                <div className={`flex items-center justify-between text-xs font-bold pt-2.5 mt-3 border-t ${t.divider}`}>
+                                    <span className={`font-bold leading-tight truncate flex-1 ${t.sub}`}>
+                                        {total > 0 ? `${formatAngka(value)} dari ${formatAngka(total)} data` : 'Belum ada data'}
+                                    </span>
+                                    <span className={`inline-flex items-center gap-1 font-extrabold group-hover:translate-x-0.5 transition-transform ${t.cta}`}>
+                                        Detail &rarr;
+                                    </span>
+                                </div>
+                            </article>
+                        )
+                    })}
+                </div>
 
-                            <div className={`flex items-center justify-between text-xs font-bold pt-2.5 mt-3 border-t ${t.divider}`}>
-                                <span className={`font-bold leading-tight truncate flex-1 ${t.sub}`}>
-                                    {total > 0 ? `${formatAngka(value)} dari ${formatAngka(total)} data` : 'Belum ada data'}
-                                </span>
-                                <span className={`inline-flex items-center gap-1 font-extrabold group-hover:translate-x-0.5 transition-transform ${t.cta}`}>
-                                    Detail &rarr;
-                                </span>
-                            </div>
-                        </article>
-                    )
-                })}
-            </div>
+                {error && <div className="attendance-report-alert mb-6">{error} <button type="button" onClick={load}>Coba lagi</button></div>}
 
-            {error && <div className="attendance-report-alert mb-6">{error} <button type="button" onClick={load}>Coba lagi</button></div>}
+                {/* 3-Column Equal Grid: Filter, Grafik, & Distribusi */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6 items-stretch">
+                    {/* Col 1: Filter Laporan */}
+                    <article className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-5 sm:p-6 shadow-md shadow-emerald-500/10 flex flex-col justify-between h-full">
+                        <div className="relative z-10 flex flex-col h-full justify-between">
+                            <div>
+                                <div className="flex items-center justify-between mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
+                                    <h2 className="text-base font-bold text-slate-900 dark:text-white">Filter Laporan</h2>
+                                    <button
+                                        type="button"
+                                        onClick={resetFilters}
+                                        className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+                                    >
+                                        Reset Filter
+                                    </button>
+                                </div>
 
-            {/* 3-Column Equal Grid: Filter, Grafik, & Distribusi */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6 items-stretch">
-                {/* Col 1: Filter Laporan */}
-                <article className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-5 sm:p-6 shadow-md shadow-emerald-500/10 flex flex-col justify-between h-full">
-                    <div className="relative z-10 flex flex-col h-full justify-between">
-                        <div>
-                            <div className="flex items-center justify-between mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
-                                <h2 className="text-base font-bold text-slate-900 dark:text-white">Filter Laporan</h2>
-                                <button
-                                    type="button"
-                                    onClick={resetFilters}
-                                    className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
-                                >
-                                    Reset Filter
-                                </button>
-                            </div>
+                                <div className="space-y-3">
+                                    {unitList.length > 0 && (
+                                        <div>
+                                            <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Unit Pendidikan</label>
+                                            <HeroUiFilterSelect
+                                                value={draft.unit_id}
+                                                onChange={(val) => updateDraftAndFilter({ ...draft, unit_id: val, class_id: '' })}
+                                                options={unitOptions}
+                                                placeholder="Semua Unit Pendidikan"
+                                                icon={Building2}
+                                                ariaLabel="Unit Pendidikan"
+                                                searchable
+                                            />
+                                        </div>
+                                    )}
 
-                            <div className="space-y-3">
-                                {unitList.length > 0 && (
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Unit Pendidikan</label>
+                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Kelas / Rombel</label>
                                         <HeroUiFilterSelect
-                                            value={draft.unit_id}
-                                            onChange={(val) => updateDraftAndFilter({ ...draft, unit_id: val, class_id: '' })}
-                                            options={unitOptions}
-                                            placeholder="Semua Unit Pendidikan"
-                                            icon={Building2}
-                                            ariaLabel="Unit Pendidikan"
+                                            value={draft.class_id}
+                                            onChange={(selectedClassId) => {
+                                                const selectedClassObj = classList.find((c) => String(c.id) === String(selectedClassId))
+                                                const targetUnitId = selectedClassObj?.unit_pendidikan_id || selectedClassObj?.unit_id || draft.unit_id
+                                                updateDraftAndFilter({ ...draft, class_id: selectedClassId, unit_id: draft.unit_id || targetUnitId || '' })
+                                            }}
+                                            options={classOptions}
+                                            placeholder="Semua Kelas"
+                                            icon={GraduationCap}
+                                            ariaLabel="Kelas / Rombel"
                                             searchable
                                         />
                                     </div>
-                                )}
 
-                                <div>
-                                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Kelas / Rombel</label>
-                                    <HeroUiFilterSelect
-                                        value={draft.class_id}
-                                        onChange={(selectedClassId) => {
-                                            const selectedClassObj = classList.find((c) => String(c.id) === String(selectedClassId))
-                                            const targetUnitId = selectedClassObj?.unit_pendidikan_id || selectedClassObj?.unit_id || draft.unit_id
-                                            updateDraftAndFilter({ ...draft, class_id: selectedClassId, unit_id: draft.unit_id || targetUnitId || '' })
-                                        }}
-                                        options={classOptions}
-                                        placeholder="Semua Kelas"
-                                        icon={GraduationCap}
-                                        ariaLabel="Kelas / Rombel"
-                                        searchable
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Mata Pelajaran</label>
-                                    <HeroUiFilterSelect
-                                        value={draft.subject_id}
-                                        onChange={(val) => updateDraftAndFilter({ ...draft, subject_id: val })}
-                                        options={subjectFilterOptions}
-                                        placeholder="Semua Mata Pelajaran"
-                                        icon={BookOpen}
-                                        ariaLabel="Mata Pelajaran"
-                                        searchable
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Periode</label>
-                                    <HeroUiFilterSelect
-                                        value={draft.period}
-                                        onChange={(val) => changePeriod(val)}
-                                        options={periodOptions}
-                                        placeholder="Pilih Periode"
-                                        icon={CalendarDays}
-                                        ariaLabel="Periode"
-                                    />
-                                </div>
-
-                                <div className="grid grid-cols-2 gap-2 pt-1">
                                     <div>
-                                        <label className="block text-xs font-medium text-slate-500 mb-0.5">Tanggal Mulai</label>
-                                        <DatePicker
-                                            value={draft.date_from}
-                                            onChange={(e) => updateDraftAndFilter({ ...draft, date_from: e.target.value, period: 'custom' })}
-                                            placeholder="Mulai..."
-                                            inputClassName="h-8 text-xs"
+                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Mata Pelajaran</label>
+                                        <HeroUiFilterSelect
+                                            value={draft.subject_id}
+                                            onChange={(val) => updateDraftAndFilter({ ...draft, subject_id: val })}
+                                            options={subjectFilterOptions}
+                                            placeholder="Semua Mata Pelajaran"
+                                            icon={BookOpen}
+                                            ariaLabel="Mata Pelajaran"
+                                            searchable
                                         />
                                     </div>
+
                                     <div>
-                                        <label className="block text-xs font-medium text-slate-500 mb-0.5">Tanggal Selesai</label>
-                                        <DatePicker
-                                            value={draft.date_to}
-                                            onChange={(e) => updateDraftAndFilter({ ...draft, date_to: e.target.value, period: 'custom' })}
-                                            placeholder="Selesai..."
-                                            inputClassName="h-8 text-xs"
+                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Periode</label>
+                                        <HeroUiFilterSelect
+                                            value={draft.period}
+                                            onChange={(val) => changePeriod(val)}
+                                            options={periodOptions}
+                                            placeholder="Pilih Periode"
+                                            icon={CalendarDays}
+                                            ariaLabel="Periode"
                                         />
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </article>
 
-                {/* Col 2: Grafik Kehadiran */}
-                <article className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-5 sm:p-6 shadow-md shadow-emerald-500/10 flex flex-col justify-between h-full">
-                    <div className="relative z-10 flex flex-col h-full justify-between">
-                        <div className="flex items-center justify-between mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
-                            <h2 className="text-base font-bold text-slate-900 dark:text-white">Grafik Kehadiran</h2>
-                            <span className="text-xs font-semibold text-slate-400">Trend Data</span>
-                        </div>
-                        <div className="h-64 w-full">
-                            {loading ? (
-                                <div className="h-full flex items-center justify-center text-xs text-slate-400">Memuat grafik...</div>
-                            ) : (
-                                <ResponsiveContainer width="100%" height="100%">
-                                    <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
-                                        <defs>
-                                            <linearGradient id="hadirGradient" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stopColor="#12a968" stopOpacity={0.3} />
-                                                <stop offset="100%" stopColor="#12a968" stopOpacity={0} />
-                                            </linearGradient>
-                                        </defs>
-                                        <CartesianGrid stroke="#edf1f5" vertical={false} />
-                                        <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fill: '#718096', fontSize: 10 }} />
-                                        <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fill: '#718096', fontSize: 10 }} />
-                                        <Tooltip />
-                                        <Area type="monotone" dataKey="hadir" name="Hadir" stroke={warnaStatus.hadir} fill="url(#hadirGradient)" strokeWidth={2} />
-                                        <Area type="monotone" dataKey="terlambat" name="Terlambat" stroke={warnaStatus.terlambat} fill="transparent" strokeWidth={1.5} />
-                                        <Area type="monotone" dataKey="izin" name="Izin" stroke={warnaStatus.izin} fill="transparent" strokeWidth={1.5} />
-                                        <Area type="monotone" dataKey="sakit" name="Sakit" stroke={warnaStatus.sakit} fill="transparent" strokeWidth={1.5} />
-                                        <Area type="monotone" dataKey="alpa" name="Alpha" stroke={warnaStatus.alpa} fill="transparent" strokeWidth={1.5} />
-                                    </AreaChart>
-                                </ResponsiveContainer>
-                            )}
-                        </div>
-                    </div>
-                </article>
-
-                {/* Col 3: Distribusi Kehadiran */}
-                <article className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-5 sm:p-6 shadow-md shadow-emerald-500/10 flex flex-col justify-between h-full">
-                    <div className="relative z-10 flex flex-col h-full justify-between">
-                        <div className="flex items-center justify-between mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
-                            <h2 className="text-base font-bold text-slate-900 dark:text-white">Distribusi Kehadiran</h2>
-                            <span className="text-xs font-bold text-slate-500">{formatAngka(total)} Total</span>
-                        </div>
-                        <div className="flex flex-col items-center justify-center flex-1">
-                            <div className="relative w-48 h-48 sm:w-52 sm:h-52 mb-3 flex items-center justify-center">
-                                <ResponsiveContainer width="100%" height="100%">
-                                    <PieChart>
-                                        <Pie data={distribution} dataKey="value" innerRadius="62%" outerRadius="88%" paddingAngle={2}>
-                                            {distribution.map((item) => <Cell key={item.name} fill={item.color} />)}
-                                        </Pie>
-                                    </PieChart>
-                                </ResponsiveContainer>
-                                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                                    <strong className="text-xl font-black text-slate-900 dark:text-white">{formatAngka(total)}</strong>
-                                    <span className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Total</span>
-                                </div>
-                            </div>
-
-                            <div className="w-full flex flex-col gap-2 text-xs">
-                                {distribution.map((item) => (
-                                    <div key={item.name} className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60">
-                                        <div className="flex items-center gap-2 min-w-0">
-                                            <span className="size-2.5 rounded-full shrink-0" style={{ background: item.color }} />
-                                            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">{item.name}</span>
+                                    <div className="grid grid-cols-2 gap-2 pt-1">
+                                        <div>
+                                            <label className="block text-xs font-medium text-slate-500 mb-0.5">Tanggal Mulai</label>
+                                            <DatePicker
+                                                value={draft.date_from}
+                                                onChange={(e) => updateDraftAndFilter({ ...draft, date_from: e.target.value, period: 'custom' })}
+                                                placeholder="Mulai..."
+                                                inputClassName="h-8 text-xs"
+                                            />
                                         </div>
-                                        <span className="text-xs font-black text-slate-900 dark:text-white tabular-nums ml-1 shrink-0">{formatAngka(item.value)}</span>
+                                        <div>
+                                            <label className="block text-xs font-medium text-slate-500 mb-0.5">Tanggal Selesai</label>
+                                            <DatePicker
+                                                value={draft.date_to}
+                                                onChange={(e) => updateDraftAndFilter({ ...draft, date_to: e.target.value, period: 'custom' })}
+                                                placeholder="Selesai..."
+                                                inputClassName="h-8 text-xs"
+                                            />
+                                        </div>
                                     </div>
-                                ))}
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </article>
-            </div>
+                    </article>
 
-            {/* Table Card - HeroUI Master Data Datatable (Dual Mode: Siswa & Mata Pelajaran) */}
-            <article className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 sm:p-6 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border-b border-emerald-200/90 dark:border-emerald-800/60">
-                    <div>
-                        <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Rekap Absensi Pembelajaran</h2>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                            Pemantauan dan rekapitulasi presensi {groupByMode === 'siswa' ? 'siswa per mata pelajaran' : 'siswa per unit pendidikan & rombel'}
-                        </p>
-                    </div>
-
-                    <div className="flex items-center gap-3 flex-wrap">
-                        {/* Mode Sortir / Group Switcher (Berdasarkan Siswa vs Berdasarkan Mata Pelajaran) */}
-                        <div className="flex items-center gap-1 p-1 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-200/80 dark:border-emerald-700/80">
-                            <button
-                                type="button"
-                                onClick={() => { setGroupByMode('siswa'); setPage(1); }}
-                                className={cn(
-                                    "flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl transition-all cursor-pointer",
-                                    groupByMode === 'siswa'
-                                        ? "bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs"
-                                        : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+                    {/* Col 2: Grafik Kehadiran */}
+                    <article className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-5 sm:p-6 shadow-md shadow-emerald-500/10 flex flex-col justify-start h-full">
+                        <div className="relative z-10 flex flex-col h-full justify-start gap-4">
+                            <div className="flex items-center justify-between pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
+                                <div>
+                                    <h2 className="text-base font-bold text-slate-900 dark:text-white">Grafik Kehadiran</h2>
+                                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Tren harian per status kehadiran</p>
+                                </div>
+                                <span className="text-xs font-semibold text-slate-400">Trend Data</span>
+                            </div>
+                            <div className="h-56 w-full flex items-center justify-center">
+                                {loading ? (
+                                    <div className="h-full flex items-center justify-center text-xs text-slate-400">Memuat grafik...</div>
+                                ) : (
+                                    <ResponsiveContainer width="100%" height="100%">
+                                        <AreaChart data={chartData} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
+                                            <defs>
+                                                <linearGradient id="hadirGradient" x1="0" y1="0" x2="0" y2="1">
+                                                    <stop offset="0%" stopColor="#12a968" stopOpacity={0.3} />
+                                                    <stop offset="100%" stopColor="#12a968" stopOpacity={0} />
+                                                </linearGradient>
+                                            </defs>
+                                            <CartesianGrid stroke="#edf1f5" vertical={false} />
+                                            <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fill: '#718096', fontSize: 10 }} />
+                                            <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fill: '#718096', fontSize: 10 }} />
+                                            <Tooltip />
+                                            <Area type="monotone" dataKey="hadir" name="Hadir" stroke={warnaStatus.hadir} fill="url(#hadirGradient)" strokeWidth={2} />
+                                            <Area type="monotone" dataKey="terlambat" name="Terlambat" stroke={warnaStatus.terlambat} fill="transparent" strokeWidth={1.5} />
+                                            <Area type="monotone" dataKey="izin" name="Izin" stroke={warnaStatus.izin} fill="transparent" strokeWidth={1.5} />
+                                            <Area type="monotone" dataKey="sakit" name="Sakit" stroke={warnaStatus.sakit} fill="transparent" strokeWidth={1.5} />
+                                            <Area type="monotone" dataKey="alpa" name="Alpha" stroke={warnaStatus.alpa} fill="transparent" strokeWidth={1.5} />
+                                        </AreaChart>
+                                    </ResponsiveContainer>
                                 )}
-                            >
-                                <User className="size-3.5" />
-                                <span>Berdasarkan Siswa</span>
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => { setGroupByMode('subject'); setPage(1); }}
-                                className={cn(
-                                    "flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl transition-all cursor-pointer",
-                                    groupByMode === 'subject'
-                                        ? "bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs"
-                                        : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
-                                )}
-                            >
-                                <BookOpen className="size-3.5" />
-                                <span>Berdasarkan Mata Pelajaran</span>
-                            </button>
+                            </div>
+                            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/80 dark:bg-slate-900/50 p-3 space-y-1.5">
+                                <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    Keterangan Warna Grafik
+                                </p>
+                                <div className="grid grid-cols-1 gap-1.5 text-[11px]">
+                                    {[
+                                        { label: 'Hijau — Hadir', desc: 'Siswa hadir tepat waktu', color: warnaStatus.hadir },
+                                        { label: 'Ungu — Terlambat', desc: 'Hadir melewati batas jam masuk', color: warnaStatus.terlambat },
+                                        { label: 'Biru — Izin', desc: 'Tidak hadir dengan izin resmi', color: warnaStatus.izin },
+                                        { label: 'Oranye — Sakit', desc: 'Tidak hadir karena sakit', color: warnaStatus.sakit },
+                                        { label: 'Merah — Alpha', desc: 'Tidak hadir tanpa keterangan', color: warnaStatus.alpa },
+                                    ].map((leg) => (
+                                        <div key={leg.label} className="flex items-center justify-between gap-2">
+                                            <span className="inline-flex items-center gap-2 font-bold text-slate-700 dark:text-slate-200">
+                                                <span className="size-2.5 rounded-full shrink-0" style={{ backgroundColor: leg.color }} />
+                                                <span>{leg.label}</span>
+                                            </span>
+                                            <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                                                {leg.desc}
+                                            </span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
                         </div>
+                    </article>
 
-                        {/* Standard HeroUI Toolbar Action Buttons */}
-                        <PageToolbarActions
-                            onRefresh={load}
-                            refreshLabel="Muat Ulang Data"
-                            refreshing={loading}
-                            onPrint={printReport}
-                            printLabel="Cetak Laporan"
-                            onImport={() => setIsImportModalOpen(true)}
-                            importLabel="Import Data (.csv, .xlsx, .xls)"
-                            onExport={() => setIsExportModalOpen(true)}
-                            exportLabel={`Export Datatable (${activeGroupedRows.length} Data)`}
-                        />
-                    </div>
+                    {/* Col 3: Distribusi Kehadiran */}
+                    <article className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-5 sm:p-6 shadow-md shadow-emerald-500/10 flex flex-col justify-between h-full">
+                        <div className="relative z-10 flex flex-col h-full justify-between">
+                            <div className="flex items-center justify-between mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
+                                <h2 className="text-base font-bold text-slate-900 dark:text-white">Distribusi Kehadiran</h2>
+                                <span className="text-xs font-bold text-slate-500">{formatAngka(total)} Total</span>
+                            </div>
+                            <div className="flex flex-col items-center justify-center flex-1">
+                                <div className="relative w-48 h-48 sm:w-52 sm:h-52 mb-3 flex items-center justify-center">
+                                    <ResponsiveContainer width="100%" height="100%">
+                                        <PieChart>
+                                            <Pie data={distribution} dataKey="value" innerRadius="62%" outerRadius="88%" paddingAngle={2}>
+                                                {distribution.map((item) => <Cell key={item.name} fill={item.color} />)}
+                                            </Pie>
+                                        </PieChart>
+                                    </ResponsiveContainer>
+                                    <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                                        <strong className="text-xl font-black text-slate-900 dark:text-white">{formatAngka(total)}</strong>
+                                        <span className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Total</span>
+                                    </div>
+                                </div>
+
+                                <div className="w-full flex flex-col gap-2 text-xs">
+                                    {distribution.map((item) => (
+                                        <div key={item.name} className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60">
+                                            <div className="flex items-center gap-2 min-w-0">
+                                                <span className="size-2.5 rounded-full shrink-0" style={{ background: item.color }} />
+                                                <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">{item.name}</span>
+                                            </div>
+                                            <span className="text-xs font-black text-slate-900 dark:text-white tabular-nums ml-1 shrink-0">{formatAngka(item.value)}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </article>
                 </div>
 
-                <div className="overflow-x-auto">
-                    <TableRoot fullBleed={true} className="text-xs"><TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
-                        <TableRow className="border-b border-emerald-200/80 dark:border-emerald-800/60 bg-transparent text-emerald-950 dark:text-emerald-200 font-bold tracking-wider uppercase text-xs">
-                            <TableHead className="py-3.5 px-3 w-12 text-center bg-transparent">NO</TableHead>
-                            {groupByMode === 'siswa' ? (
-                                <>
-                                    <TableHead className="py-3.5 px-3">SISWA & IDENTITAS</TableHead>
-                                    <TableHead className="py-3.5 px-3">REKAP STATISTIK PRESENSI</TableHead>
-                                    <TableHead className="py-3.5 px-3 text-center">% KEHADIRAN</TableHead>
-                                </>
-                            ) : (
-                                <>
-                                    <TableHead className="py-3.5 px-3">MATA PELAJARAN & KELAS</TableHead>
-                                    <TableHead className="py-3.5 px-3">REKAP STATISTIK PRESENSI</TableHead>
-                                    <TableHead className="py-3.5 px-3 text-center">% KEHADIRAN</TableHead>
-                                </>
-                            )}
-                        </TableRow>
-                    </TableHeader>
-                        <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40/60 font-medium">
-                            {!loading && paginatedRows.length ? paginatedRows.map((group, index) => {
-                                if (groupByMode === 'siswa') {
+                {/* Table Card - HeroUI Master Data Datatable (Dual Mode: Siswa & Mata Pelajaran) */}
+                <article className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 sm:p-6 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border-b border-emerald-200/90 dark:border-emerald-800/60">
+                        <div>
+                            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Rekap Absensi Pembelajaran</h2>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                Pemantauan dan rekapitulasi presensi {groupByMode === 'siswa' ? 'siswa per mata pelajaran' : 'siswa per unit pendidikan & rombel'}
+                            </p>
+                        </div>
+
+                        <div className="flex items-center gap-3 flex-wrap">
+                            {/* Mode Sortir / Group Switcher (Berdasarkan Siswa vs Berdasarkan Mata Pelajaran) */}
+                            <div className="flex items-center gap-1 p-1 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-200/80 dark:border-emerald-700/80">
+                                <button
+                                    type="button"
+                                    onClick={() => { setGroupByMode('siswa'); setPage(1); }}
+                                    className={cn(
+                                        "flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl transition-all cursor-pointer",
+                                        groupByMode === 'siswa'
+                                            ? "bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs"
+                                            : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+                                    )}
+                                >
+                                    <User className="size-3.5" />
+                                    <span>Berdasarkan Siswa</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => { setGroupByMode('subject'); setPage(1); }}
+                                    className={cn(
+                                        "flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl transition-all cursor-pointer",
+                                        groupByMode === 'subject'
+                                            ? "bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs"
+                                            : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+                                    )}
+                                >
+                                    <BookOpen className="size-3.5" />
+                                    <span>Berdasarkan Mata Pelajaran</span>
+                                </button>
+                            </div>
+
+                            {/* Standard HeroUI Toolbar Action Buttons */}
+                            <PageToolbarActions
+                                onRefresh={load}
+                                refreshLabel="Muat Ulang Data"
+                                refreshing={loading}
+                                onPrint={printReport}
+                                printLabel="Cetak Laporan"
+                                onImport={() => setIsImportModalOpen(true)}
+                                importLabel="Import Data (.csv, .xlsx, .xls)"
+                                onExport={() => setIsExportModalOpen(true)}
+                                exportLabel={`Export Datatable (${activeGroupedRows.length} Data)`}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="overflow-x-auto">
+                        <TableRoot fullBleed={true} className="text-xs"><TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
+                            <TableRow className="border-b border-emerald-200/80 dark:border-emerald-800/60 bg-transparent text-emerald-950 dark:text-emerald-200 font-bold tracking-wider uppercase text-xs">
+                                <TableHead className="py-3.5 px-3 w-12 text-center bg-transparent">NO</TableHead>
+                                {groupByMode === 'siswa' ? (
+                                    <>
+                                        <TableHead className="py-3.5 px-3">SISWA & IDENTITAS</TableHead>
+                                        <TableHead className="py-3.5 px-3">REKAP STATISTIK PRESENSI</TableHead>
+                                        <TableHead className="py-3.5 px-3 text-center">% KEHADIRAN</TableHead>
+                                    </>
+                                ) : (
+                                    <>
+                                        <TableHead className="py-3.5 px-3">MATA PELAJARAN & KELAS</TableHead>
+                                        <TableHead className="py-3.5 px-3">REKAP STATISTIK PRESENSI</TableHead>
+                                        <TableHead className="py-3.5 px-3 text-center">% KEHADIRAN</TableHead>
+                                    </>
+                                )}
+                            </TableRow>
+                        </TableHeader>
+                            <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40/60 font-medium">
+                                {!loading && paginatedRows.length ? paginatedRows.map((group, index) => {
+                                    if (groupByMode === 'siswa') {
+                                        return (
+                                            <TableRow
+                                                key={group.id || index}
+                                                onClick={() => setSelectedStudentGroup(group)}
+                                                className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors cursor-pointer"
+                                            >
+                                                <TableCell className="py-3.5 px-3 text-center text-slate-400 font-semibold">{(page - 1) * pageSize + index + 1}</TableCell>
+                                                <TableCell className="py-3.5 px-3">
+                                                    <div className="flex items-center gap-3">
+                                                        <HoverCard>
+                                                            <HoverCardTrigger className="cursor-pointer text-left focus:outline-none block">
+                                                                <div
+                                                                    onClick={(e) => {
+                                                                        e.stopPropagation()
+                                                                        openStudentProfile(group.student)
+                                                                    }}
+                                                                    className="group/btn cursor-pointer"
+                                                                    title={`Arahkan kursor untuk pratinjau data atau klik untuk profil lengkap ${group.studentName}`}
+                                                                >
+                                                                    <PersonIdentityCell
+                                                                        src={group.student?.photo_url || group.student?.photo || group.student?.photo_thumb}
+                                                                        name={group.studentName}
+                                                                        className="group-hover/btn:opacity-80 transition-opacity"
+                                                                    />
+                                                                </div>
+                                                            </HoverCardTrigger>
+                                                            <HoverCardContent side="right" align="start" className="w-72 p-4 bg-white dark:bg-card-dark border border-emerald-300 dark:border-emerald-700/80 shadow-2xl rounded-2xl z-50">
+                                                                <div className="space-y-3">
+                                                                    <div className="flex items-center gap-3">
+                                                                        <Avatar className="size-11 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
+                                                                            <AvatarImage src={group.student?.photo_url || group.student?.photo} />
+                                                                            <AvatarFallback className="bg-emerald-100 text-emerald-800 font-bold">{(group.studentName).slice(0, 2).toUpperCase()}</AvatarFallback>
+                                                                        </Avatar>
+                                                                        <div className="min-w-0 flex-1">
+                                                                            <h4 className="font-bold text-sm text-slate-900 dark:text-white ">
+                                                                                {group.studentName}
+                                                                            </h4>
+                                                                            <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+                                                                                NIS: {group.nis}
+                                                                            </p>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-emerald-200/80 dark:border-emerald-800/60">
+                                                                        <div>
+                                                                            <span className="text-[10px] text-slate-400 font-bold uppercase block">Unit</span>
+                                                                            <span className="font-semibold text-slate-700 dark:text-slate-300">{group.unitName}</span>
+                                                                        </div>
+                                                                        <div>
+                                                                            <span className="text-[10px] text-slate-400 font-bold uppercase block">Kelas</span>
+                                                                            <span className="font-semibold text-slate-700 dark:text-slate-300">{group.kelasName}</span>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div className="grid grid-cols-2 gap-2 text-xs">
+                                                                        <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+                                                                            <span className="text-[10px] text-emerald-600 font-bold block">Hadir</span>
+                                                                            <strong className="text-sm font-black text-emerald-700 dark:text-emerald-300">{group.hadir}</strong>
+                                                                        </div>
+                                                                        <div className="p-2 rounded-lg bg-violet-50 dark:bg-violet-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+                                                                            <span className="text-[10px] text-violet-600 font-bold block">Terlambat</span>
+                                                                            <strong className="text-sm font-black text-violet-700 dark:text-violet-300">{group.terlambat}</strong>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <button
+                                                                        type="button"
+                                                                        onClick={(e) => {
+                                                                            e.stopPropagation()
+                                                                            setSelectedStudentGroup(group)
+                                                                        }}
+                                                                        className="w-full py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition-colors shadow-xs cursor-pointer"
+                                                                    >
+                                                                        Lihat Detail Presensi Mapel ({group.total})
+                                                                    </button>
+                                                                </div>
+                                                            </HoverCardContent>
+                                                        </HoverCard>
+                                                        <div className="flex flex-col gap-1">
+                                                            <div className="flex items-center gap-1.5 flex-wrap">
+                                                                <Badge color="emerald" size="sm">
+                                                                    {group.unitName}
+                                                                </Badge>
+                                                                <span className="font-semibold text-xs text-slate-800 dark:text-slate-200">
+                                                                    {group.kelasName}
+                                                                </span>
+                                                            </div>
+                                                            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                                                                NIS: {group.nis} • {group.subjects.size} Mapel
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </TableCell>
+                                                <TableCell className="py-3.5 px-3">
+                                                    <div className="flex items-center gap-1.5 flex-wrap">
+                                                        <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300" title="Hadir">{group.hadir} H</span>
+                                                        {group.terlambat > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-violet-100 text-violet-800 dark:bg-violet-950/80 dark:text-violet-300" title="Terlambat">{group.terlambat} T</span>}
+                                                        {group.izin > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-950/80 dark:text-sky-300" title="Izin">{group.izin} I</span>}
+                                                        {group.sakit > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300" title="Sakit">{group.sakit} S</span>}
+                                                        {group.alpa > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300" title="Alpha">{group.alpa} A</span>}
+                                                    </div>
+                                                </TableCell>
+                                                <TableCell className="py-3.5 px-3 text-center">
+                                                    <Badge color={group.percentHadir >= 80 ? 'success' : group.percentHadir >= 60 ? 'warning' : 'error'} size="sm">
+                                                        {group.percentHadir}% Hadir
+                                                    </Badge>
+                                                </TableCell>
+                                            </TableRow>
+                                        )
+                                    }
+
                                     return (
                                         <TableRow
-                                            key={group.id || index}
-                                            onClick={() => setSelectedStudentGroup(group)}
+                                            key={group.subjectName || index}
+                                            onClick={() => setSelectedSubjectGroup(group)}
                                             className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors cursor-pointer"
                                         >
-                                            <TableCell className="py-3.5 px-3 text-center text-slate-400 font-semibold">{(page - 1) * PAGE_SIZE + index + 1}</TableCell>
+                                            <TableCell className="py-3.5 px-3 text-center text-slate-400 font-semibold">{(page - 1) * pageSize + index + 1}</TableCell>
                                             <TableCell className="py-3.5 px-3">
                                                 <div className="flex items-center gap-3">
                                                     <HoverCard>
                                                         <HoverCardTrigger className="cursor-pointer text-left focus:outline-none block">
-                                                            <div
-                                                                onClick={(e) => {
-                                                                    e.stopPropagation()
-                                                                    openStudentProfile(group.student)
-                                                                }}
-                                                                className="group/btn cursor-pointer"
-                                                                title={`Arahkan kursor untuk pratinjau data atau klik untuk profil lengkap ${group.studentName}`}
-                                                            >
-                                                                <PersonIdentityCell
-                                                                    src={group.student?.photo_url || group.student?.photo || group.student?.photo_thumb}
-                                                                    name={group.studentName}
-                                                                    className="group-hover/btn:opacity-80 transition-opacity"
-                                                                />
+                                                            <div className="flex items-center gap-2.5 group/mapel">
+                                                                <div className="size-9 rounded-xl bg-emerald-100/90 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 group-hover/mapel:scale-105 transition-transform">
+                                                                    <BookOpen className="size-4" />
+                                                                </div>
+                                                                <div>
+                                                                    <span className="font-bold text-slate-900 dark:text-white text-xs group-hover/mapel:text-emerald-600 dark:group-hover/mapel:text-emerald-400 transition-colors">
+                                                                        {group.subjectName}
+                                                                    </span>
+                                                                    <span className="text-[10px] text-slate-400 block font-normal">
+                                                                        {group.total} Catatan Presensi Siswa
+                                                                    </span>
+                                                                </div>
                                                             </div>
                                                         </HoverCardTrigger>
-                                                        <HoverCardContent side="right" align="start" className="w-72 p-4 bg-white dark:bg-card-dark border border-emerald-300 dark:border-emerald-700/80 shadow-2xl rounded-2xl z-50">
+                                                        <HoverCardContent side="right" align="start" className="w-80 p-4 bg-white dark:bg-card-dark border border-emerald-300 dark:border-emerald-700/80 shadow-2xl rounded-2xl z-50">
                                                             <div className="space-y-3">
-                                                                <div className="flex items-center gap-3">
-                                                                    <Avatar className="size-11 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
-                                                                        <AvatarImage src={group.student?.photo_url || group.student?.photo} />
-                                                                        <AvatarFallback className="bg-emerald-100 text-emerald-800 font-bold">{(group.studentName).slice(0, 2).toUpperCase()}</AvatarFallback>
-                                                                    </Avatar>
-                                                                    <div className="min-w-0 flex-1">
-                                                                        <h4 className="font-bold text-sm text-slate-900 dark:text-white ">
-                                                                            {group.studentName}
-                                                                        </h4>
-                                                                        <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">
-                                                                            NIS: {group.nis}
-                                                                        </p>
-                                                                    </div>
-                                                                </div>
-
-                                                                <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-emerald-200/80 dark:border-emerald-800/60">
-                                                                    <div>
-                                                                        <span className="text-[10px] text-slate-400 font-bold uppercase block">Unit</span>
-                                                                        <span className="font-semibold text-slate-700 dark:text-slate-300">{group.unitName}</span>
+                                                                <div className="flex items-center gap-2.5 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-2.5">
+                                                                    <div className="size-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">
+                                                                        <BookOpen className="size-5" />
                                                                     </div>
                                                                     <div>
-                                                                        <span className="text-[10px] text-slate-400 font-bold uppercase block">Kelas</span>
-                                                                        <span className="font-semibold text-slate-700 dark:text-slate-300">{group.kelasName}</span>
+                                                                        <h4 className="font-bold text-sm text-slate-900 dark:text-white">{group.subjectName}</h4>
+                                                                        <p className="text-xs text-slate-500">{group.unitListStr}</p>
                                                                     </div>
                                                                 </div>
-
                                                                 <div className="grid grid-cols-2 gap-2 text-xs">
                                                                     <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
                                                                         <span className="text-[10px] text-emerald-600 font-bold block">Hadir</span>
@@ -1563,32 +1690,45 @@ export default function LaporanAbsensiPage() {
                                                                         <span className="text-[10px] text-violet-600 font-bold block">Terlambat</span>
                                                                         <strong className="text-sm font-black text-violet-700 dark:text-violet-300">{group.terlambat}</strong>
                                                                     </div>
+                                                                    <div className="p-2 rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+                                                                        <span className="text-[10px] text-sky-600 font-bold block">Izin</span>
+                                                                        <strong className="text-sm font-black text-sky-700 dark:text-sky-300">{group.izin}</strong>
+                                                                    </div>
+                                                                    <div className="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+                                                                        <span className="text-[10px] text-amber-600 font-bold block">Sakit</span>
+                                                                        <strong className="text-sm font-black text-amber-700 dark:text-amber-300">{group.sakit}</strong>
+                                                                    </div>
                                                                 </div>
-
-                                                                <button
-                                                                    type="button"
+                                                                <div className="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60 flex justify-between items-center text-xs">
+                                                                    <span className="text-[10px] text-rose-600 font-bold">Alpha</span>
+                                                                    <strong className="text-sm font-black text-rose-700 dark:text-rose-300">{group.alpa}</strong>
+                                                                </div>
+                                                                <Button
+                                                                    variant="primary"
+                                                                    appearance="fill"
+                                                                    size="sm"
                                                                     onClick={(e) => {
                                                                         e.stopPropagation()
-                                                                        setSelectedStudentGroup(group)
+                                                                        setSelectedSubjectGroup(group)
                                                                     }}
-                                                                    className="w-full py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition-colors shadow-xs cursor-pointer"
+                                                                    className="w-full rounded-xl font-bold cursor-pointer"
                                                                 >
-                                                                    Lihat Detail Presensi Mapel ({group.total})
-                                                                </button>
+                                                                    Lihat Data Siswa ({group.total})
+                                                                </Button>
                                                             </div>
                                                         </HoverCardContent>
                                                     </HoverCard>
                                                     <div className="flex flex-col gap-1">
                                                         <div className="flex items-center gap-1.5 flex-wrap">
                                                             <Badge color="emerald" size="sm">
-                                                                {group.unitName}
+                                                                {group.unitListStr}
                                                             </Badge>
                                                             <span className="font-semibold text-xs text-slate-800 dark:text-slate-200">
-                                                                {group.kelasName}
+                                                                {group.kelasListStr}
                                                             </span>
                                                         </div>
-                                                        <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                                                            NIS: {group.nis} • {group.subjects.size} Mapel
+                                                        <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                                                            Total: {group.total} Siswa
                                                         </span>
                                                     </div>
                                                 </div>
@@ -1609,419 +1749,327 @@ export default function LaporanAbsensiPage() {
                                             </TableCell>
                                         </TableRow>
                                     )
-                                }
-
-                                return (
-                                    <TableRow
-                                        key={group.subjectName || index}
-                                        onClick={() => setSelectedSubjectGroup(group)}
-                                        className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors cursor-pointer"
-                                    >
-                                        <TableCell className="py-3.5 px-3 text-center text-slate-400 font-semibold">{(page - 1) * PAGE_SIZE + index + 1}</TableCell>
-                                        <TableCell className="py-3.5 px-3">
-                                            <div className="flex items-center gap-3">
-                                                <HoverCard>
-                                                    <HoverCardTrigger className="cursor-pointer text-left focus:outline-none block">
-                                                        <div className="flex items-center gap-2.5 group/mapel">
-                                                            <div className="size-9 rounded-xl bg-emerald-100/90 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 group-hover/mapel:scale-105 transition-transform">
-                                                                <BookOpen className="size-4" />
-                                                            </div>
-                                                            <div>
-                                                                <span className="font-bold text-slate-900 dark:text-white text-xs group-hover/mapel:text-emerald-600 dark:group-hover/mapel:text-emerald-400 transition-colors">
-                                                                    {group.subjectName}
-                                                                </span>
-                                                                <span className="text-[10px] text-slate-400 block font-normal">
-                                                                    {group.total} Catatan Presensi Siswa
-                                                                </span>
-                                                            </div>
-                                                        </div>
-                                                    </HoverCardTrigger>
-                                                    <HoverCardContent side="right" align="start" className="w-80 p-4 bg-white dark:bg-card-dark border border-emerald-300 dark:border-emerald-700/80 shadow-2xl rounded-2xl z-50">
-                                                        <div className="space-y-3">
-                                                            <div className="flex items-center gap-2.5 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-2.5">
-                                                                <div className="size-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">
-                                                                    <BookOpen className="size-5" />
-                                                                </div>
-                                                                <div>
-                                                                    <h4 className="font-bold text-sm text-slate-900 dark:text-white">{group.subjectName}</h4>
-                                                                    <p className="text-xs text-slate-500">{group.unitListStr}</p>
-                                                                </div>
-                                                            </div>
-                                                            <div className="grid grid-cols-2 gap-2 text-xs">
-                                                                <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                                                                    <span className="text-[10px] text-emerald-600 font-bold block">Hadir</span>
-                                                                    <strong className="text-sm font-black text-emerald-700 dark:text-emerald-300">{group.hadir}</strong>
-                                                                </div>
-                                                                <div className="p-2 rounded-lg bg-violet-50 dark:bg-violet-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                                                                    <span className="text-[10px] text-violet-600 font-bold block">Terlambat</span>
-                                                                    <strong className="text-sm font-black text-violet-700 dark:text-violet-300">{group.terlambat}</strong>
-                                                                </div>
-                                                                <div className="p-2 rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                                                                    <span className="text-[10px] text-sky-600 font-bold block">Izin</span>
-                                                                    <strong className="text-sm font-black text-sky-700 dark:text-sky-300">{group.izin}</strong>
-                                                                </div>
-                                                                <div className="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                                                                    <span className="text-[10px] text-amber-600 font-bold block">Sakit</span>
-                                                                    <strong className="text-sm font-black text-amber-700 dark:text-amber-300">{group.sakit}</strong>
-                                                                </div>
-                                                            </div>
-                                                            <div className="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60 flex justify-between items-center text-xs">
-                                                                <span className="text-[10px] text-rose-600 font-bold">Alpha</span>
-                                                                <strong className="text-sm font-black text-rose-700 dark:text-rose-300">{group.alpa}</strong>
-                                                            </div>
-                                                            <Button
-                                                                variant="primary"
-                                                                appearance="fill"
-                                                                size="sm"
-                                                                onClick={(e) => {
-                                                                    e.stopPropagation()
-                                                                    setSelectedSubjectGroup(group)
-                                                                }}
-                                                                className="w-full rounded-xl font-bold cursor-pointer"
-                                                            >
-                                                                Lihat Data Siswa ({group.total})
-                                                            </Button>
-                                                        </div>
-                                                    </HoverCardContent>
-                                                </HoverCard>
-                                                <div className="flex flex-col gap-1">
-                                                    <div className="flex items-center gap-1.5 flex-wrap">
-                                                        <Badge color="emerald" size="sm">
-                                                            {group.unitListStr}
-                                                        </Badge>
-                                                        <span className="font-semibold text-xs text-slate-800 dark:text-slate-200">
-                                                            {group.kelasListStr}
-                                                        </span>
-                                                    </div>
-                                                    <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                                                        Total: {group.total} Siswa
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </TableCell>
-                                        <TableCell className="py-3.5 px-3">
-                                            <div className="flex items-center gap-1.5 flex-wrap">
-                                                <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300" title="Hadir">{group.hadir} H</span>
-                                                {group.terlambat > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-violet-100 text-violet-800 dark:bg-violet-950/80 dark:text-violet-300" title="Terlambat">{group.terlambat} T</span>}
-                                                {group.izin > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-950/80 dark:text-sky-300" title="Izin">{group.izin} I</span>}
-                                                {group.sakit > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300" title="Sakit">{group.sakit} S</span>}
-                                                {group.alpa > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300" title="Alpha">{group.alpa} A</span>}
-                                            </div>
-                                        </TableCell>
-                                        <TableCell className="py-3.5 px-3 text-center">
-                                            <Badge color={group.percentHadir >= 80 ? 'success' : group.percentHadir >= 60 ? 'warning' : 'error'} size="sm">
-                                                {group.percentHadir}% Hadir
-                                            </Badge>
+                                }) : (
+                                    <TableRow>
+                                        <TableCell colSpan="4" className="py-12 text-center text-slate-400 font-medium">
+                                            {loading ? 'Memuat data absensi...' : `Belum ada data ${groupByMode === 'siswa' ? 'siswa' : 'mata pelajaran'} pada filter ini.`}
                                         </TableCell>
                                     </TableRow>
-                                )
-                            }) : (
-                                <TableRow>
-                                    <TableCell colSpan="4" className="py-12 text-center text-slate-400 font-medium">
-                                        {loading ? 'Memuat data absensi...' : `Belum ada data ${groupByMode === 'siswa' ? 'siswa' : 'mata pelajaran'} pada filter ini.`}
-                                    </TableCell>
-                                </TableRow>
-                            )}
-                        </TableBody>
-                    </TableRoot>
-                </div>
+                                )}
+                            </TableBody>
+                        </TableRoot>
+                    </div>
 
-                <div className="w-full border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3.5 sm:px-6 md:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <span className="text-xs font-semibold text-slate-500">
-                        Menampilkan {activeGroupedRows.length ? (page - 1) * PAGE_SIZE + 1 : 0}–{Math.min(page * PAGE_SIZE, activeGroupedRows.length)} dari {activeGroupedRows.length} {groupByMode === 'siswa' ? 'siswa' : 'mata pelajaran'}
-                    </span>
-                    {totalPages > 1 && (
-                        <div className="w-full sm:w-auto">
-                            <Pagination
+                    {activeGroupedRows.length > 0 && (
+                        <div className="w-full border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3.5 sm:px-6 md:px-8">
+                            <AppPagination
                                 currentPage={page}
-                                totalPages={totalPages}
+                                totalItems={activeGroupedRows.length}
+                                itemsPerPage={pageSize}
                                 onPageChange={(p) => setPage(p)}
-                                sideLayout="icon"
+                                onItemsPerPageChange={(val) => { setPageSize(val === 'all' ? 99999 : Number(val) || 10); setPage(1) }}
                             />
                         </div>
                     )}
-                </div>
-            </article>
+                </article>
 
-            {/* Row Detail View Modal */}
-            <AppModal
-                isOpen={Boolean(selectedRow)}
-                onClose={() => setSelectedRow(null)}
-                badge="Detail Kehadiran"
-                title={selectedRow?.siswa?.full_name || 'Siswa'}
-                icon={ClipboardCheck}
-                maxWidth="max-w-lg"
-                footer={
-                    selectedRow ? (
-                        <div className="flex w-full flex-wrap items-center justify-end gap-2">
-                            <button
-                                type="button"
-                                onClick={() => openStudentProfile(selectedRow.siswa)}
-                                className="inline-flex h-9.5 items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-200 px-4 text-xs font-black text-slate-700 transition-all hover:bg-slate-300 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer"
-                            >
-                                <Eye size={15} /> Lihat Profil Siswa
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => downloadRows([selectedRow], `absensi-${selectedRow.siswa?.nis || selectedRow.id || 'siswa'}.csv`)}
-                                className="inline-flex h-9.5 items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-200 px-4 text-xs font-black text-slate-700 transition-all hover:bg-slate-300 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer"
-                            >
-                                <Download size={15} /> Unduh Data
-                            </button>
-                            <button
-                                type="button"
-                                onClick={printReport}
-                                className="inline-flex h-9.5 items-center gap-1.5 rounded-xl border-2 border-emerald-600 bg-emerald-600 px-5 text-xs font-black text-white shadow-md shadow-emerald-600/20 transition-all hover:bg-emerald-700 active:scale-95 cursor-pointer"
-                            >
-                                <Printer size={15} /> Cetak
-                            </button>
-                        </div>
-                    ) : null
-                }
-            >
-                {selectedRow && (
-                    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-800/60 p-3">
-                            <dt className="text-[10px] font-bold uppercase text-slate-400">NIS</dt>
-                            <dd className="mt-0.5 font-bold text-slate-800 dark:text-slate-100">{selectedRow.siswa?.nis || '-'}</dd>
-                        </div>
-                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-800/60 p-3">
-                            <dt className="text-[10px] font-bold uppercase text-slate-400">Unit Pendidikan</dt>
-                            <dd className="mt-0.5 font-bold text-slate-800 dark:text-slate-100">{getUnitName(selectedRow)}</dd>
-                        </div>
-                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-800/60 p-3">
-                            <dt className="text-[10px] font-bold uppercase text-slate-400">Kelas</dt>
-                            <dd className="mt-0.5 font-bold text-slate-800 dark:text-slate-100">{getNamaKelas(selectedRow)}</dd>
-                        </div>
-                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-800/60 p-3">
-                            <dt className="text-[10px] font-bold uppercase text-slate-400">Tanggal</dt>
-                            <dd className="mt-0.5 font-bold text-slate-800 dark:text-slate-100">{formatTanggal(selectedRow.tanggal)}</dd>
-                        </div>
-                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-800/60 p-3">
-                            <dt className="text-[10px] font-bold uppercase text-slate-400">Mata Pelajaran</dt>
-                            <dd className="mt-0.5 font-bold text-slate-800 dark:text-slate-100">{selectedRow.jadwal_pelajaran?.subject?.name || '-'}</dd>
-                        </div>
-                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-800/60 p-3">
-                            <dt className="text-[10px] font-bold uppercase text-slate-400">Status</dt>
-                            <dd className="mt-0.5"><span className={`attendance-status status-${normalisasiStatus(selectedRow.status_hadir)}`}>{statusLabel[normalisasiStatus(selectedRow.status_hadir)] || selectedRow.status_hadir || '-'}</span></dd>
-                        </div>
-                        <div className="sm:col-span-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-800/60 p-3">
-                            <dt className="text-[10px] font-bold uppercase text-slate-400">Catatan</dt>
-                            <dd className="mt-0.5 font-medium text-slate-700 dark:text-slate-200">{selectedRow.catatan || 'Tidak ada catatan.'}</dd>
-                        </div>
-                    </dl>
-                )}
-            </AppModal>
-
-            {/* Modal Detail Presensi per Mata Pelajaran */}
-            {selectedSubjectGroup && (
-                <Dialog
-                    isOpen={!!selectedSubjectGroup}
-                    onOpenChange={(open) => !open && setSelectedSubjectGroup(null)}
-                    showCloseButton={true}
-                    className="w-full max-w-4xl rounded-xl p-6 bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl"
+                {/* Row Detail View Modal */}
+                <AppModal
+                    isOpen={Boolean(selectedRow)}
+                    onClose={() => setSelectedRow(null)}
+                    badge="Detail Kehadiran"
+                    title={selectedRow?.siswa?.full_name || 'Siswa'}
+                    icon={ClipboardCheck}
+                    maxWidth="max-w-lg"
+                    footer={
+                        selectedRow ? (
+                            <div className="flex w-full flex-wrap items-center justify-end gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => openStudentProfile(selectedRow.siswa)}
+                                    className="inline-flex h-9.5 items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-200 px-4 text-xs font-black text-slate-700 transition-all hover:bg-slate-300 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer"
+                                >
+                                    <Eye size={15} /> Lihat Profil Siswa
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => downloadRows([selectedRow], `absensi-${selectedRow.siswa?.nis || selectedRow.id || 'siswa'}.csv`)}
+                                    className="inline-flex h-9.5 items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-200 px-4 text-xs font-black text-slate-700 transition-all hover:bg-slate-300 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer"
+                                >
+                                    <Download size={15} /> Unduh Data
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={printReport}
+                                    className="inline-flex h-9.5 items-center gap-1.5 rounded-xl border-2 border-emerald-600 bg-emerald-600 px-5 text-xs font-black text-white shadow-md shadow-emerald-600/20 transition-all hover:bg-emerald-700 active:scale-95 cursor-pointer"
+                                >
+                                    <Printer size={15} /> Cetak
+                                </button>
+                            </div>
+                        ) : null
+                    }
                 >
-                    <DialogHeader>
-                        <DialogTitle className="text-lg font-bold text-slate-800 dark:text-slate-600 flex items-center gap-2.5">
-                            <div className="size-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
-                                <BookOpen className="size-5" />
+                    {selectedRow && (
+                        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900/60 p-3.5 shadow-2xs">
+                                <dt className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">NIS</dt>
+                                <dd className="mt-1 font-bold text-slate-900 dark:text-slate-100 font-mono">{selectedRow.siswa?.nis || '-'}</dd>
                             </div>
-                            <div>
-                                <span>Detail Presensi Siswa — {selectedSubjectGroup.subjectName}</span>
-                                <span className="block text-xs font-normal text-slate-500 dark:text-slate-400 mt-0.5">
-                                    {selectedSubjectGroup.unitListStr} • {selectedSubjectGroup.kelasListStr} ({selectedSubjectGroup.total} Data Siswa)
-                                </span>
+                            <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900/60 p-3.5 shadow-2xs">
+                                <dt className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Unit Pendidikan</dt>
+                                <dd className="mt-1 font-bold text-slate-900 dark:text-slate-100">{getUnitName(selectedRow)}</dd>
                             </div>
-                        </DialogTitle>
-                    </DialogHeader>
+                            <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900/60 p-3.5 shadow-2xs">
+                                <dt className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Kelas</dt>
+                                <dd className="mt-1 font-bold text-slate-900 dark:text-slate-100">{getNamaKelas(selectedRow)}</dd>
+                            </div>
+                            <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900/60 p-3.5 shadow-2xs">
+                                <dt className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Tanggal</dt>
+                                <dd className="mt-1 font-bold text-slate-900 dark:text-slate-100">{formatTanggal(selectedRow.tanggal)}</dd>
+                            </div>
+                            <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900/60 p-3.5 shadow-2xs">
+                                <dt className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Mata Pelajaran</dt>
+                                <dd className="mt-1 font-bold text-slate-900 dark:text-slate-100">{selectedRow.jadwal_pelajaran?.subject?.name || '-'}</dd>
+                            </div>
+                            <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900/60 p-3.5 shadow-2xs">
+                                <dt className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Status</dt>
+                                <dd className="mt-1">
+                                    <Badge color={getBadgeColor(normalisasiStatus(selectedRow.status_hadir))} size="sm">
+                                        {statusLabel[normalisasiStatus(selectedRow.status_hadir)] || selectedRow.status_hadir || '-'}
+                                    </Badge>
+                                </dd>
+                            </div>
+                            <div className="sm:col-span-2 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900/60 p-3.5 shadow-2xs">
+                                <dt className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Catatan</dt>
+                                <dd className="mt-1 font-medium text-slate-700 dark:text-slate-200 leading-relaxed">{selectedRow.catatan || 'Tidak ada catatan.'}</dd>
+                            </div>
+                        </dl>
+                    )}
+                </AppModal>
 
-                    <DialogBody className="py-4 space-y-4 max-h-[65vh] overflow-y-auto">
-                        {/* Stats Header Bar inside Modal */}
-                        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
-                            <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                                <span className="text-[10px] font-bold text-emerald-600 uppercase block">Hadir</span>
-                                <strong className="text-base font-black text-emerald-700 dark:text-emerald-300">{selectedSubjectGroup.hadir}</strong>
+                {/* Modal Detail Presensi per Mata Pelajaran (Harmonized HeroUI View Detail AppModal) */}
+                <AppModal
+                    isOpen={Boolean(selectedSubjectGroup)}
+                    onClose={() => setSelectedSubjectGroup(null)}
+                    title={selectedSubjectGroup ? `Detail Presensi Siswa — ${selectedSubjectGroup.subjectName}` : 'Detail Presensi'}
+                    badge={selectedSubjectGroup ? `${selectedSubjectGroup.total} Siswa` : undefined}
+                    description={selectedSubjectGroup ? `${selectedSubjectGroup.unitListStr} • ${selectedSubjectGroup.kelasListStr}` : ''}
+                    icon={BookOpen}
+                    maxWidth="max-w-4xl"
+                    zIndex={70}
+                    footer={
+                        selectedSubjectGroup ? (
+                            <div className="flex w-full flex-wrap items-center justify-between gap-2.5">
+                                <button
+                                    type="button"
+                                    onClick={() => setSelectedSubjectGroup(null)}
+                                    className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
+                                >
+                                    <X className="size-4" strokeWidth={2} />
+                                    <span>Tutup</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        const headers = ['No', 'Siswa', 'NIS', 'Unit', 'Kelas', 'Tanggal', 'Status', 'Catatan']
+                                        const printRows = selectedSubjectGroup.studentRows.map((r, i) => [
+                                            i + 1,
+                                            r.siswa?.full_name || '-',
+                                            r.siswa?.nis || '-',
+                                            getUnitName(r),
+                                            getNamaKelas(r),
+                                            formatTanggal(r.tanggal),
+                                            statusLabel[normalisasiStatus(r.status_hadir)] || r.status_hadir || '-',
+                                            r.catatan || r.keterangan || '-'
+                                        ])
+                                        printCleanTable({
+                                            title: `Rincian Presensi Siswa — ${selectedSubjectGroup.subjectName}`,
+                                            subtitle: `Unit: ${selectedSubjectGroup.unitListStr} | Kelas: ${selectedSubjectGroup.kelasListStr}`,
+                                            headers,
+                                            rows: printRows,
+                                        })
+                                    }}
+                                    className="h-9.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer border-2 border-emerald-600 shadow-md shadow-emerald-600/20"
+                                >
+                                    <Printer className="size-4" />
+                                    <span>Cetak Data Siswa Mapel Ini</span>
+                                </button>
                             </div>
-                            <div className="p-2.5 rounded-xl bg-violet-50 dark:bg-violet-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                                <span className="text-[10px] font-bold text-violet-600 uppercase block">Terlambat</span>
-                                <strong className="text-base font-black text-violet-700 dark:text-violet-300">{selectedSubjectGroup.terlambat}</strong>
-                            </div>
-                            <div className="p-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                                <span className="text-[10px] font-bold text-sky-600 uppercase block">Izin</span>
-                                <strong className="text-base font-black text-sky-700 dark:text-sky-300">{selectedSubjectGroup.izin}</strong>
-                            </div>
-                            <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                                <span className="text-[10px] font-bold text-amber-600 uppercase block">Sakit</span>
-                                <strong className="text-base font-black text-amber-700 dark:text-amber-300">{selectedSubjectGroup.sakit}</strong>
-                            </div>
-                            <div className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                                <span className="text-[10px] font-bold text-rose-600 uppercase block">Alpha</span>
-                                <strong className="text-base font-black text-rose-700 dark:text-rose-300">{selectedSubjectGroup.alpa}</strong>
-                            </div>
-                        </div>
-
-                        {/* Table of Students inside Modal */}
-                        <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
-                            <TableRoot className="w-full text-left text-xs border-collapse">
-                                <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
-                                    <TableRow>
-                                        <TableHead className="py-2.5 px-3 w-10 text-center">NO</TableHead>
-                                        <TableHead className="py-2.5 px-3">SISWA</TableHead>
-                                        <TableHead className="py-2.5 px-3">NIS</TableHead>
-                                        <TableHead className="py-2.5 px-3">KELAS</TableHead>
-                                        <TableHead className="py-2.5 px-3">TANGGAL</TableHead>
-                                        <TableHead className="py-2.5 px-3 text-center">STATUS</TableHead>
-                                        <TableHead className="py-2.5 px-3">CATATAN</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
-                                    {selectedSubjectGroup.studentRows.map((sRow, idx) => {
-                                        const st = normalisasiStatus(sRow.status_hadir)
-                                        return (
-                                            <TableRow key={sRow.id || idx} className="hover:bg-emerald-50/40 transition-colors dark:hover:bg-emerald-950/30">
-                                                <TableCell className="py-2.5 px-3 text-center text-slate-400 font-semibold">{idx + 1}</TableCell>
-                                                <TableCell className="py-2.5 px-3 font-semibold text-slate-900 dark:text-emerald-600">
-                                                    <HoverCard>
-                                                        <HoverCardTrigger className="cursor-pointer text-left focus:outline-none block">
-                                                            <span
-                                                                onClick={() => openStudentProfile(sRow.siswa)}
-                                                                className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors text-left cursor-pointer"
-                                                            >
-                                                                {sRow.siswa?.full_name || '-'}
-                                                            </span>
-                                                        </HoverCardTrigger>
-                                                        <HoverCardContent side="right" align="start" className="w-64 p-3 bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xl rounded-xl z-50">
-                                                            <div className="space-y-2">
-                                                                <h4 className="font-bold text-slate-900 dark:text-white text-xs">{sRow.siswa?.full_name}</h4>
-                                                                <p className="text-xs text-slate-500">NIS: {sRow.siswa?.nis || '-'}</p>
-                                                                <div className="text-xs text-slate-600 dark:text-slate-300">
-                                                                    <span>Kelas: {getNamaKelas(sRow)}</span> | <span>Tanggal: {formatTanggal(sRow.tanggal)}</span>
-                                                                </div>
-                                                                <Button
-                                                                    variant="primary"
-                                                                    appearance="fill"
-                                                                    size="xs"
-                                                                    onClick={() => openStudentProfile(sRow.siswa)}
-                                                                    className="w-full rounded font-bold cursor-pointer"
-                                                                >
-                                                                    Profil Siswa
-                                                                </Button>
-                                                            </div>
-                                                        </HoverCardContent>
-                                                    </HoverCard>
-                                                </TableCell>
-                                                <TableCell className="py-2.5 px-3 font-mono text-slate-600 dark:text-slate-300">{sRow.siswa?.nis || '-'}</TableCell>
-                                                <TableCell className="py-2.5 px-3 text-slate-700 dark:text-slate-300">{getNamaKelas(sRow)}</TableCell>
-                                                <TableCell className="py-2.5 px-3 text-slate-600 dark:text-slate-400">{formatTanggal(sRow.tanggal)}</TableCell>
-                                                <TableCell className="py-2.5 px-3 text-center">
-                                                    <Badge color={getBadgeColor(st)} size="sm">
-                                                        {statusLabel[st] || sRow.status_hadir || '-'}
-                                                    </Badge>
-                                                </TableCell>
-                                                <TableCell className="py-2.5 px-3 text-slate-500 dark:text-slate-400">{sRow.catatan || sRow.keterangan || '-'}</TableCell>
-                                            </TableRow>
-                                        )
-                                    })}
-                                </TableBody>
-                            </TableRoot>
-                        </div>
-                    </DialogBody>
-
-                    <DialogFooter className="pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60 flex justify-between items-center">
-                        <Button
-                            variant="primary"
-                            appearance="fill"
-                            size="sm"
-                            onClick={() => {
-                                const headers = ['No', 'Siswa', 'NIS', 'Unit', 'Kelas', 'Tanggal', 'Status', 'Catatan']
-                                const printRows = selectedSubjectGroup.studentRows.map((r, i) => [
-                                    i + 1,
-                                    r.siswa?.full_name || '-',
-                                    r.siswa?.nis || '-',
-                                    getUnitName(r),
-                                    getNamaKelas(r),
-                                    formatTanggal(r.tanggal),
-                                    statusLabel[normalisasiStatus(r.status_hadir)] || r.status_hadir || '-',
-                                    r.catatan || r.keterangan || '-'
-                                ])
-                                printCleanTable({
-                                    title: `Rincian Presensi Siswa — ${selectedSubjectGroup.subjectName}`,
-                                    subtitle: `Unit: ${selectedSubjectGroup.unitListStr} | Kelas: ${selectedSubjectGroup.kelasListStr}`,
-                                    headers,
-                                    rows: printRows,
-                                })
-                            }}
-                            className="rounded-xl font-bold flex items-center gap-2"
-                        >
-                            <Printer className="size-4" /> Cetak Data Siswa Mapel Ini
-                        </Button>
-
-                        <Button
-                            variant="ghost"
-                            appearance="outline"
-                            size="sm"
-                            onClick={() => setSelectedSubjectGroup(null)}
-                            className="rounded-xl font-bold"
-                        >
-                            Tutup
-                        </Button>
-                    </DialogFooter>
-                </Dialog>
-            )}
-
-            {/* Student Drill-Down Detail Modal */}
-            {selectedStudentGroup && (
-                <Dialog
-                    isOpen={Boolean(selectedStudentGroup)}
-                    onOpenChange={(open) => !open && setSelectedStudentGroup(null)}
-                    showCloseButton={true}
-                    modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md"
-                    className="w-full max-w-4xl rounded-xl p-0 overflow-hidden bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl"
+                        ) : null
+                    }
                 >
-                    <div className="p-6">
-                        <DialogHeader>
-                            <DialogTitle className="text-lg font-bold text-slate-800 dark:text-amber-600 flex items-center gap-2.5">
-                                <Avatar className="size-10 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
-                                    <AvatarImage src={selectedStudentGroup.student?.photo_url || selectedStudentGroup.student?.photo} />
-                                    <AvatarFallback className="bg-emerald-100 text-emerald-800 font-bold">{(selectedStudentGroup.studentName).slice(0, 2).toUpperCase()}</AvatarFallback>
-                                </Avatar>
-                                <div>
-                                    <span>Detail Presensi — {selectedStudentGroup.studentName}</span>
-                                    <span className="block text-xs font-normal text-slate-500 dark:text-slate-400 mt-0.5">
-                                        NIS: {selectedStudentGroup.nis} • {selectedStudentGroup.unitName} • {selectedStudentGroup.kelasName} ({selectedStudentGroup.total} Record Presensi)
-                                    </span>
+                    {selectedSubjectGroup && (
+                        <div className="space-y-4">
+                            {/* Stats Header Bar inside Modal */}
+                            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center text-xs">
+                                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-[#b6f6d9] dark:border-emerald-700/80">
+                                    <span className="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400 uppercase block">Hadir</span>
+                                    <strong className="text-lg font-black text-emerald-800 dark:text-emerald-200 tabular-nums">{selectedSubjectGroup.hadir}</strong>
                                 </div>
-                            </DialogTitle>
-                        </DialogHeader>
-
-                        <DialogBody className="py-4 space-y-4 max-h-[65vh] overflow-y-auto">
-                            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
-                                <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                                    <span className="text-[10px] font-bold text-emerald-600 uppercase block">Hadir</span>
-                                    <strong className="text-base font-black text-emerald-700 dark:text-emerald-300">{selectedStudentGroup.hadir}</strong>
+                                <div className="p-3 rounded-xl bg-violet-50 dark:bg-violet-950/40 border-2 border-violet-200 dark:border-violet-800/70">
+                                    <span className="text-[10px] font-extrabold text-violet-700 dark:text-violet-400 uppercase block">Terlambat</span>
+                                    <strong className="text-lg font-black text-violet-800 dark:text-violet-200 tabular-nums">{selectedSubjectGroup.terlambat}</strong>
                                 </div>
-                                <div className="p-2.5 rounded-xl bg-violet-50 dark:bg-violet-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                                    <span className="text-[10px] font-bold text-violet-600 uppercase block">Terlambat</span>
-                                    <strong className="text-base font-black text-violet-700 dark:text-violet-300">{selectedStudentGroup.terlambat}</strong>
+                                <div className="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border-2 border-sky-200 dark:border-sky-800/70">
+                                    <span className="text-[10px] font-extrabold text-sky-700 dark:text-sky-400 uppercase block">Izin</span>
+                                    <strong className="text-lg font-black text-sky-800 dark:text-sky-200 tabular-nums">{selectedSubjectGroup.izin}</strong>
                                 </div>
-                                <div className="p-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                                    <span className="text-[10px] font-bold text-sky-600 uppercase block">Izin</span>
-                                    <strong className="text-base font-black text-sky-700 dark:text-sky-300">{selectedStudentGroup.izin}</strong>
+                                <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-200 dark:border-amber-800/70">
+                                    <span className="text-[10px] font-extrabold text-amber-700 dark:text-amber-400 uppercase block">Sakit</span>
+                                    <strong className="text-lg font-black text-amber-800 dark:text-amber-200 tabular-nums">{selectedSubjectGroup.sakit}</strong>
                                 </div>
-                                <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                                    <span className="text-[10px] font-bold text-amber-600 uppercase block">Sakit</span>
-                                    <strong className="text-base font-black text-amber-700 dark:text-amber-300">{selectedStudentGroup.sakit}</strong>
-                                </div>
-                                <div className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                                    <span className="text-[10px] font-bold text-rose-600 uppercase block">Alpha</span>
-                                    <strong className="text-base font-black text-rose-700 dark:text-rose-300">{selectedStudentGroup.alpa}</strong>
+                                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border-2 border-rose-200 dark:border-rose-800/70">
+                                    <span className="text-[10px] font-extrabold text-rose-700 dark:text-rose-400 uppercase block">Alpha</span>
+                                    <strong className="text-lg font-black text-rose-800 dark:text-rose-200 tabular-nums">{selectedSubjectGroup.alpa}</strong>
                                 </div>
                             </div>
 
-                            <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+                            {/* Table of Students inside Modal */}
+                            <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
                                 <TableRoot className="w-full text-left text-xs border-collapse">
-                                    <TableHeader>
-                                        <TableRow className="bg-slate-50/80 dark:bg-slate-900/80 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:text-emerald-200 font-extrabold border-b border-emerald-200/80 uppercase tracking-wider text-[10px]">
+                                    <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
+                                        <TableRow>
+                                            <TableHead className="py-2.5 px-3 w-10 text-center">NO</TableHead>
+                                            <TableHead className="py-2.5 px-3">SISWA</TableHead>
+                                            <TableHead className="py-2.5 px-3">NIS</TableHead>
+                                            <TableHead className="py-2.5 px-3">KELAS</TableHead>
+                                            <TableHead className="py-2.5 px-3">TANGGAL</TableHead>
+                                            <TableHead className="py-2.5 px-3 text-center">STATUS</TableHead>
+                                            <TableHead className="py-2.5 px-3">CATATAN</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
+                                        {selectedSubjectGroup.studentRows.map((sRow, idx) => {
+                                            const st = normalisasiStatus(sRow.status_hadir)
+                                            return (
+                                                <TableRow key={sRow.id || idx} className="hover:bg-emerald-50/40 transition-colors dark:hover:bg-emerald-950/30">
+                                                    <TableCell className="py-2.5 px-3 text-center text-slate-400 font-semibold">{idx + 1}</TableCell>
+                                                    <TableCell className="py-2.5 px-3 font-semibold text-slate-900 dark:text-slate-100">
+                                                        <HoverCard>
+                                                            <HoverCardTrigger className="cursor-pointer text-left focus:outline-none block">
+                                                                <span
+                                                                    onClick={() => openStudentProfile(sRow.siswa)}
+                                                                    className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors text-left cursor-pointer"
+                                                                >
+                                                                    {sRow.siswa?.full_name || '-'}
+                                                                </span>
+                                                            </HoverCardTrigger>
+                                                            <HoverCardContent side="right" align="start" className="w-64 p-3 bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xl rounded-xl z-50">
+                                                                <div className="space-y-2">
+                                                                    <h4 className="font-bold text-slate-900 dark:text-white text-xs">{sRow.siswa?.full_name}</h4>
+                                                                    <p className="text-xs text-slate-500">NIS: {sRow.siswa?.nis || '-'}</p>
+                                                                    <div className="text-xs text-slate-600 dark:text-slate-300">
+                                                                        <span>Kelas: {getNamaKelas(sRow)}</span> | <span>Tanggal: {formatTanggal(sRow.tanggal)}</span>
+                                                                    </div>
+                                                                    <button
+                                                                        type="button"
+                                                                        onClick={() => openStudentProfile(sRow.siswa)}
+                                                                        className="w-full py-1.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer transition-colors"
+                                                                    >
+                                                                        Profil Siswa
+                                                                    </button>
+                                                                </div>
+                                                            </HoverCardContent>
+                                                        </HoverCard>
+                                                    </TableCell>
+                                                    <TableCell className="py-2.5 px-3 font-mono text-slate-600 dark:text-slate-300">{sRow.siswa?.nis || '-'}</TableCell>
+                                                    <TableCell className="py-2.5 px-3 text-slate-700 dark:text-slate-300">{getNamaKelas(sRow)}</TableCell>
+                                                    <TableCell className="py-2.5 px-3 text-slate-600 dark:text-slate-400">{formatTanggal(sRow.tanggal)}</TableCell>
+                                                    <TableCell className="py-2.5 px-3 text-center">
+                                                        <Badge color={getBadgeColor(st)} size="sm">
+                                                            {statusLabel[st] || sRow.status_hadir || '-'}
+                                                        </Badge>
+                                                    </TableCell>
+                                                    <TableCell className="py-2.5 px-3 text-slate-500 dark:text-slate-400">{sRow.catatan || sRow.keterangan || '-'}</TableCell>
+                                                </TableRow>
+                                            )
+                                        })}
+                                    </TableBody>
+                                </TableRoot>
+                            </div>
+                        </div>
+                    )}
+                </AppModal>
+
+                {/* Student Drill-Down Detail Modal */}
+                <AppModal
+                    isOpen={Boolean(selectedStudentGroup)}
+                    onClose={() => setSelectedStudentGroup(null)}
+                    title={selectedStudentGroup ? `Detail Presensi — ${selectedStudentGroup.studentName}` : 'Detail Presensi'}
+                    badge={selectedStudentGroup ? `${selectedStudentGroup.total} Record` : undefined}
+                    description={selectedStudentGroup ? `NIS: ${selectedStudentGroup.nis} • ${selectedStudentGroup.unitName} • ${selectedStudentGroup.kelasName}` : ''}
+                    icon={User}
+                    maxWidth="max-w-4xl"
+                    zIndex={70}
+                    footer={
+                        selectedStudentGroup ? (
+                            <div className="flex w-full flex-wrap items-center justify-between gap-2.5">
+                                <button
+                                    type="button"
+                                    onClick={() => setSelectedStudentGroup(null)}
+                                    className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
+                                >
+                                    <X className="size-4" strokeWidth={2} />
+                                    <span>Tutup</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        const headers = ['No', 'Mata Pelajaran', 'Unit', 'Kelas', 'Tanggal', 'Status', 'Catatan']
+                                        const printRows = selectedStudentGroup.subjectRows.map((r, i) => [
+                                            i + 1,
+                                            r.jadwal_pelajaran?.subject?.name || '-',
+                                            getUnitName(r),
+                                            getNamaKelas(r),
+                                            formatTanggal(r.tanggal),
+                                            statusLabel[normalisasiStatus(r.status_hadir)] || r.status_hadir || '-',
+                                            r.catatan || r.keterangan || '-'
+                                        ])
+                                        printCleanTable({
+                                            title: `Rincian Presensi Pembelajaran — ${selectedStudentGroup.studentName}`,
+                                            subtitle: `NIS: ${selectedStudentGroup.nis} | Unit: ${selectedStudentGroup.unitName} | Kelas: ${selectedStudentGroup.kelasName}`,
+                                            headers,
+                                            rows: printRows,
+                                        })
+                                    }}
+                                    className="h-9.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer border-2 border-emerald-600 shadow-md shadow-emerald-600/20"
+                                >
+                                    <Printer className="size-4" />
+                                    <span>Cetak Presensi Siswa Ini</span>
+                                </button>
+                            </div>
+                        ) : null
+                    }
+                >
+                    {selectedStudentGroup && (
+                        <div className="space-y-4">
+                            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center text-xs">
+                                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-[#b6f6d9] dark:border-emerald-700/80">
+                                    <span className="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400 uppercase block">Hadir</span>
+                                    <strong className="text-lg font-black text-emerald-800 dark:text-emerald-200 tabular-nums">{selectedStudentGroup.hadir}</strong>
+                                </div>
+                                <div className="p-3 rounded-xl bg-violet-50 dark:bg-violet-950/40 border-2 border-violet-200 dark:border-violet-800/70">
+                                    <span className="text-[10px] font-extrabold text-violet-700 dark:text-violet-400 uppercase block">Terlambat</span>
+                                    <strong className="text-lg font-black text-violet-800 dark:text-violet-200 tabular-nums">{selectedStudentGroup.terlambat}</strong>
+                                </div>
+                                <div className="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border-2 border-sky-200 dark:border-sky-800/70">
+                                    <span className="text-[10px] font-extrabold text-sky-700 dark:text-sky-400 uppercase block">Izin</span>
+                                    <strong className="text-lg font-black text-sky-800 dark:text-sky-200 tabular-nums">{selectedStudentGroup.izin}</strong>
+                                </div>
+                                <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-200 dark:border-amber-800/70">
+                                    <span className="text-[10px] font-extrabold text-amber-700 dark:text-amber-400 uppercase block">Sakit</span>
+                                    <strong className="text-lg font-black text-amber-800 dark:text-amber-200 tabular-nums">{selectedStudentGroup.sakit}</strong>
+                                </div>
+                                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border-2 border-rose-200 dark:border-rose-800/70">
+                                    <span className="text-[10px] font-extrabold text-rose-700 dark:text-rose-400 uppercase block">Alpha</span>
+                                    <strong className="text-lg font-black text-rose-800 dark:text-rose-200 tabular-nums">{selectedStudentGroup.alpa}</strong>
+                                </div>
+                            </div>
+
+                            <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
+                                <TableRoot className="w-full text-left text-xs border-collapse">
+                                    <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
+                                        <TableRow>
                                             <TableHead className="py-2.5 px-3 w-10 text-center">NO</TableHead>
                                             <TableHead className="py-2.5 px-3">MATA PELAJARAN</TableHead>
                                             <TableHead className="py-2.5 px-3">KELAS</TableHead>
@@ -2036,7 +2084,7 @@ export default function LaporanAbsensiPage() {
                                             return (
                                                 <TableRow key={sRow.id || idx} className="hover:bg-emerald-50/40 transition-colors dark:hover:bg-emerald-950/30">
                                                     <TableCell className="py-2.5 px-3 text-center text-slate-400 font-semibold">{idx + 1}</TableCell>
-                                                    <TableCell className="py-2.5 px-3 font-semibold text-slate-900 dark:text-emerald-600">
+                                                    <TableCell className="py-2.5 px-3 font-semibold text-slate-900 dark:text-slate-100">
                                                         {sRow.jadwal_pelajaran?.subject?.name || '-'}
                                                     </TableCell>
                                                     <TableCell className="py-2.5 px-3 text-slate-700 dark:text-slate-300">{getNamaKelas(sRow)}</TableCell>
@@ -2053,556 +2101,517 @@ export default function LaporanAbsensiPage() {
                                     </TableBody>
                                 </TableRoot>
                             </div>
-                        </DialogBody>
+                        </div>
+                    )}
+                </AppModal>
 
-                        <DialogFooter className="pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60 flex justify-between items-center">
-                            <Button
-                                variant="primary"
-                                appearance="fill"
-                                size="sm"
-                                onClick={() => {
-                                    const headers = ['No', 'Mata Pelajaran', 'Unit', 'Kelas', 'Tanggal', 'Status', 'Catatan']
-                                    const printRows = selectedStudentGroup.subjectRows.map((r, i) => [
-                                        i + 1,
-                                        r.jadwal_pelajaran?.subject?.name || '-',
-                                        getUnitName(r),
-                                        getNamaKelas(r),
-                                        formatTanggal(r.tanggal),
-                                        statusLabel[normalisasiStatus(r.status_hadir)] || r.status_hadir || '-',
-                                        r.catatan || r.keterangan || '-'
-                                    ])
-                                    printCleanTable({
-                                        title: `Rincian Presensi Pembelajaran — ${selectedStudentGroup.studentName}`,
-                                        subtitle: `NIS: ${selectedStudentGroup.nis} | Unit: ${selectedStudentGroup.unitName} | Kelas: ${selectedStudentGroup.kelasName}`,
-                                        headers,
-                                        rows: printRows,
-                                    })
-                                }}
-                                className="rounded-xl font-bold flex items-center gap-2"
-                            >
-                                <Printer className="size-4" /> Cetak Presensi Siswa Ini
-                            </Button>
+                {/* Summary Card Interactive Datatable Modal */}
+                {cardModal.isOpen && (
+                    <AppModal
+                        isOpen={cardModal.isOpen}
+                        onOpenChange={(open) => !open && closeCardModal()}
+                        modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md"
+                        className="w-full max-w-4xl max-h-[90vh] flex flex-col p-0 rounded-xl overflow-hidden bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl"
+                    >
+                        <div className="p-6 flex flex-col h-full overflow-hidden">
+                            <DialogHeader className="flex flex-row items-center justify-between pb-4 border-b border-emerald-200/80 dark:border-emerald-800/60">
+                                <div>
+                                    <div className="flex items-center gap-3">
+                                        <DialogTitle className="text-xl font-bold text-slate-900 dark:text-slate-100">
+                                            {cardModal.title}
+                                        </DialogTitle>
+                                        <Badge color={getBadgeColor(cardModal.statusKey)} size="md">
+                                            {modalRows.length} Data
+                                        </Badge>
+                                    </div>
+                                    <DialogDescription className="text-xs text-slate-500 mt-1">
+                                        Daftar siswa dengan profil dan rincian status absensi pada unit pendidikan
+                                    </DialogDescription>
+                                </div>
+                            </DialogHeader>
 
-                            <Button
-                                variant="ghost"
-                                appearance="outline"
-                                size="sm"
-                                onClick={() => setSelectedStudentGroup(null)}
-                                className="rounded-xl font-bold"
-                            >
-                                Tutup
-                            </Button>
-                        </DialogFooter>
-                    </div>
-                </Dialog>
-            )}
+                            <DialogBody className="flex-1 overflow-y-auto py-4 space-y-4">
+                                {/* Modal Toolbar: Search & Export */}
+                                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl">
+                                    <div className="relative w-full sm:w-80">
+                                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                                        <input
+                                            type="text"
+                                            placeholder="Cari nama siswa, NIS, atau kelas..."
+                                            value={cardModal.searchQuery}
+                                            onChange={(e) => setCardModal((prev) => ({ ...prev, searchQuery: e.target.value, page: 1 }))}
+                                            className="w-full pl-9 pr-8 py-2 text-xs bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 rounded-lg outline-none focus:ring-2 focus:ring-primary-500"
+                                        />
+                                        {cardModal.searchQuery && (
+                                            <button
+                                                type="button"
+                                                onClick={() => setCardModal((prev) => ({ ...prev, searchQuery: '', page: 1 }))}
+                                                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                                            >
+                                                <X className="h-3.5 w-3.5" />
+                                            </button>
+                                        )}
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={() => downloadRows(modalRows, `detail-${cardModal.statusKey}-absensi.csv`)}
+                                            className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shadow-sm"
+                                        >
+                                            <Download className="h-3.5 w-3.5 text-emerald-600" />
+                                            Unduh Excel/CSV
+                                        </button>
+                                    </div>
+                                </div>
 
-            {/* Summary Card Interactive Datatable Modal */}
-            {cardModal.isOpen && (
-                <Dialog
-                    isOpen={cardModal.isOpen}
-                    onOpenChange={(open) => !open && closeCardModal()}
-                    modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md"
-                    className="w-full max-w-4xl max-h-[90vh] flex flex-col p-0 rounded-xl overflow-hidden bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl"
-                >
-                    <div className="p-6 flex flex-col h-full overflow-hidden">
-                        <DialogHeader className="flex flex-row items-center justify-between pb-4 border-b border-emerald-200/80 dark:border-emerald-800/60">
-                            <div>
-                                <div className="flex items-center gap-3">
-                                    <DialogTitle className="text-xl font-bold text-slate-900 dark:text-slate-100">
-                                        {cardModal.title}
-                                    </DialogTitle>
-                                    <Badge color={getBadgeColor(cardModal.statusKey)} size="md">
-                                        {modalRows.length} Data
+                                {/* Modal Datatable */}
+                                <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
+                                    <TableRoot className="w-full text-left text-xs">
+                                        <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
+                                            <TableRow>
+                                                <TableHead className="py-3 px-4">No</TableHead>
+                                                <TableHead className="py-3 px-4">Siswa</TableHead>
+                                                <TableHead className="py-3 px-4">Unit Pendidikan</TableHead>
+                                                <TableHead className="py-3 px-4">Kelas</TableHead>
+                                                <TableHead className="py-3 px-4">Tanggal</TableHead>
+                                                <TableHead className="py-3 px-4">Mata Pelajaran</TableHead>
+                                                <TableHead className="py-3 px-4">Status</TableHead>
+                                                <TableHead className="py-3 px-4">Catatan</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
+                                            {paginatedModalRows.length > 0 ? (
+                                                paginatedModalRows.map((row, idx) => {
+                                                    const status = normalisasiStatus(row.status_hadir)
+                                                    const studentName = row.siswa?.full_name || 'Siswa'
+                                                    const studentNis = row.siswa?.nis || '-'
+                                                    const studentPhoto = row.siswa?.photo_url || row.siswa?.photo || row.siswa?.photo_thumb
+                                                    const kelasName = getNamaKelas(row)
+                                                    const unitName = getUnitName(row)
+
+                                                    return (
+                                                        <TableRow key={row.id || idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
+                                                            <TableCell className="py-3 px-4 font-medium text-slate-500">
+                                                                {(cardModal.page - 1) * MODAL_PAGE_SIZE + idx + 1}
+                                                            </TableCell>
+                                                            <TableCell className="py-3 px-4">
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={(e) => {
+                                                                        e.stopPropagation()
+                                                                        openStudentProfile(row.siswa)
+                                                                    }}
+                                                                    className="text-left group cursor-pointer focus:outline-none"
+                                                                    title={`Klik untuk melihat profil ${studentName}`}
+                                                                >
+                                                                    <PersonIdentityCell
+                                                                        src={studentPhoto}
+                                                                        name={studentName}
+                                                                        subtitle={studentNis ? `NIS: ${studentNis}` : null}
+                                                                        className="group-hover:opacity-80 transition-opacity"
+                                                                    />
+                                                                </button>
+                                                            </TableCell>
+                                                            <TableCell className="py-3 px-4">
+                                                                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                                                                    {unitName}
+                                                                </span>
+                                                            </TableCell>
+                                                            <TableCell className="py-3 px-4 font-medium text-slate-800 dark:text-slate-200">
+                                                                {kelasName}
+                                                            </TableCell>
+                                                            <TableCell className="py-3 px-4 text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                                                                {formatTanggal(row.tanggal)}
+                                                            </TableCell>
+                                                            <TableCell className="py-3 px-4 text-slate-700 dark:text-slate-300">
+                                                                {row.jadwal_pelajaran?.subject?.name || '-'}
+                                                            </TableCell>
+                                                            <TableCell className="py-3 px-4">
+                                                                <Badge color={getBadgeColor(status)} size="sm">
+                                                                    {statusLabel[status] || row.status_hadir || '-'}
+                                                                </Badge>
+                                                            </TableCell>
+                                                            <TableCell className="py-3 px-4 text-slate-500 max-w-md truncate">
+                                                                {row.catatan || row.keterangan || '-'}
+                                                            </TableCell>
+                                                        </TableRow>
+                                                    )
+                                                })
+                                            ) : (
+                                                <TableRow>
+                                                    <TableCell colSpan="8" className="py-8 text-center text-slate-400 font-medium">
+                                                        {cardModal.searchQuery ? 'Tidak ada data siswa yang cocok dengan pencarian.' : 'Belum ada data pada kategori ini.'}
+                                                    </TableCell>
+                                                </TableRow>
+                                            )}
+                                        </TableBody>
+                                    </TableRoot>
+                                </div>
+                            </DialogBody>
+
+                            <DialogFooter className="flex items-center justify-between pt-4 border-t border-emerald-200/80 dark:border-emerald-800/60">
+                                <span className="text-xs text-slate-500 font-medium">
+                                    Menampilkan {modalRows.length ? (cardModal.page - 1) * MODAL_PAGE_SIZE + 1 : 0}–{Math.min(cardModal.page * MODAL_PAGE_SIZE, modalRows.length)} dari {modalRows.length} data siswa
+                                </span>
+                                <div className="flex items-center gap-2">
+                                    <div className="flex items-center gap-1 mr-4">
+                                        <button
+                                            type="button"
+                                            disabled={cardModal.page === 1}
+                                            onClick={() => setCardModal((prev) => ({ ...prev, page: prev.page - 1 }))}
+                                            className="p-1 rounded border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                        >
+                                            <ChevronLeft className="h-4 w-4" />
+                                        </button>
+                                        <span className="text-xs font-semibold px-2 text-slate-700 dark:text-slate-300">
+                                            {cardModal.page} / {modalTotalPages}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            disabled={cardModal.page === modalTotalPages}
+                                            onClick={() => setCardModal((prev) => ({ ...prev, page: prev.page + 1 }))}
+                                            className="p-1 rounded border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                        >
+                                            <ChevronRight className="h-4 w-4" />
+                                        </button>
+                                    </div>
+                                    <Button variant="ghost" onClick={closeCardModal}>
+                                        Tutup
+                                    </Button>
+                                </div>
+                            </DialogFooter>
+                        </div>
+                    </AppModal>
+                )}
+
+                {/* Student Profile Detail Modal */}
+                {isProfileModalOpen && selectedStudentProfile && (
+                    <AppModal
+                        isOpen={isProfileModalOpen}
+                        onOpenChange={(open) => !open && setIsProfileModalOpen(false)}
+                        modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md"
+                        className="w-full max-w-xl p-0 rounded-xl overflow-hidden bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl"
+                    >
+                        <div className="p-6">
+                            <DialogHeader className="flex flex-col items-center text-center pb-4 border-b border-emerald-200/80 dark:border-emerald-800/60">
+                                <Avatar size="xl" src={selectedStudentProfile.photo_thumb || selectedStudentProfile.photo_url || selectedStudentProfile.photo} alt={selectedStudentProfile.full_name} className="mb-3 size-20 shadow-md">
+                                    <AvatarFallback className="bg-emerald-600 text-white font-black text-2xl">
+                                        {(selectedStudentProfile.full_name || 'S')[0]}
+                                    </AvatarFallback>
+                                </Avatar>
+                                <DialogTitle className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                                    {selectedStudentProfile.full_name}
+                                </DialogTitle>
+                                <DialogDescription className="text-xs text-slate-500 flex items-center gap-2 mt-1">
+                                    <span>NIS: {selectedStudentProfile.nis || '-'}</span>
+                                    {selectedStudentProfile.nisn && <span>&bull; NISN: {selectedStudentProfile.nisn}</span>}
+                                </DialogDescription>
+                                <div className="flex items-center gap-2 mt-2">
+                                    <Badge color="emerald" size="sm">
+                                        {selectedStudentProfile.educationUnit?.name || selectedStudentProfile.kelas?.unit_pendidikan?.name || 'Unit Pendidikan'}
+                                    </Badge>
+                                    <Badge color="sky" size="sm">
+                                        {selectedStudentProfile.kelas?.nama_kelas || selectedStudentProfile.kelas?.kode_kelas || 'Kelas'}
                                     </Badge>
                                 </div>
-                                <DialogDescription className="text-xs text-slate-500 mt-1">
-                                    Daftar siswa dengan profil dan rincian status absensi pada unit pendidikan
-                                </DialogDescription>
-                            </div>
-                        </DialogHeader>
+                            </DialogHeader>
 
-                        <DialogBody className="flex-1 overflow-y-auto py-4 space-y-4">
-                            {/* Modal Toolbar: Search & Export */}
-                            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl">
-                                <div className="relative w-full sm:w-80">
-                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                                    <input
-                                        type="text"
-                                        placeholder="Cari nama siswa, NIS, atau kelas..."
-                                        value={cardModal.searchQuery}
-                                        onChange={(e) => setCardModal((prev) => ({ ...prev, searchQuery: e.target.value, page: 1 }))}
-                                        className="w-full pl-9 pr-8 py-2 text-xs bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 rounded-lg outline-none focus:ring-2 focus:ring-primary-500"
-                                    />
-                                    {cardModal.searchQuery && (
-                                        <button
-                                            type="button"
-                                            onClick={() => setCardModal((prev) => ({ ...prev, searchQuery: '', page: 1 }))}
-                                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                                        >
-                                            <X className="h-3.5 w-3.5" />
-                                        </button>
-                                    )}
+                            <DialogBody className="py-4 space-y-3">
+                                <div className="grid grid-cols-2 gap-3 text-xs bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+                                    <div>
+                                        <span className="text-xs font-medium text-slate-400 block mb-0.5">Jenis Kelamin</span>
+                                        <strong className="text-slate-800 dark:text-slate-200 font-semibold">
+                                            {selectedStudentProfile.gender === 'L' || selectedStudentProfile.gender === 'male' ? 'Laki-laki' : 'Perempuan'}
+                                        </strong>
+                                    </div>
+                                    <div>
+                                        <span className="text-xs font-medium text-slate-400 block mb-0.5">Status Keaktifan</span>
+                                        <span className="inline-flex items-center gap-1 text-emerald-600 font-bold">
+                                            <span className="size-2 rounded-full bg-emerald-500" /> Aktif
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <span className="text-xs font-medium text-slate-400 block mb-0.5">Tempat, Tgl Lahir</span>
+                                        <strong className="text-slate-800 dark:text-slate-200 font-semibold">
+                                            {selectedStudentProfile.birth_place ? `${selectedStudentProfile.birth_place}, ` : ''}{selectedStudentProfile.birth_date || '-'}
+                                        </strong>
+                                    </div>
+                                    <div>
+                                        <span className="text-xs font-medium text-slate-400 block mb-0.5">Agama</span>
+                                        <strong className="text-slate-800 dark:text-slate-200 font-semibold">
+                                            {selectedStudentProfile.religion || 'Islam'}
+                                        </strong>
+                                    </div>
+                                    <div className="col-span-2">
+                                        <span className="text-xs font-medium text-slate-400 block mb-0.5">Alamat Tempat Tinggal</span>
+                                        <strong className="text-slate-800 dark:text-slate-200 font-semibold block leading-relaxed">
+                                            {selectedStudentProfile.address || 'Alamat belum diisi.'}
+                                        </strong>
+                                    </div>
                                 </div>
-                                <div className="flex items-center gap-2">
-                                    <button
-                                        type="button"
-                                        onClick={() => downloadRows(modalRows, `detail-${cardModal.statusKey}-absensi.csv`)}
-                                        className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shadow-sm"
-                                    >
-                                        <Download className="h-3.5 w-3.5 text-emerald-600" />
-                                        Unduh Excel/CSV
-                                    </button>
-                                </div>
-                            </div>
+                            </DialogBody>
 
-                            {/* Modal Datatable */}
-                            <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
-                                <TableRoot className="w-full text-left text-xs">
-                                    <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
-                                        <TableRow>
-                                            <TableHead className="py-3 px-4">No</TableHead>
-                                            <TableHead className="py-3 px-4">Siswa</TableHead>
-                                            <TableHead className="py-3 px-4">Unit Pendidikan</TableHead>
-                                            <TableHead className="py-3 px-4">Kelas</TableHead>
-                                            <TableHead className="py-3 px-4">Tanggal</TableHead>
-                                            <TableHead className="py-3 px-4">Mata Pelajaran</TableHead>
-                                            <TableHead className="py-3 px-4">Status</TableHead>
-                                            <TableHead className="py-3 px-4">Catatan</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
-                                        {paginatedModalRows.length > 0 ? (
-                                            paginatedModalRows.map((row, idx) => {
-                                                const status = normalisasiStatus(row.status_hadir)
-                                                const studentName = row.siswa?.full_name || 'Siswa'
-                                                const studentNis = row.siswa?.nis || '-'
-                                                const studentPhoto = row.siswa?.photo_url || row.siswa?.photo || row.siswa?.photo_thumb
-                                                const kelasName = getNamaKelas(row)
-                                                const unitName = getUnitName(row)
-
-                                                return (
-                                                    <TableRow key={row.id || idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
-                                                        <TableCell className="py-3 px-4 font-medium text-slate-500">
-                                                            {(cardModal.page - 1) * MODAL_PAGE_SIZE + idx + 1}
-                                                        </TableCell>
-                                                        <TableCell className="py-3 px-4">
-                                                            <button
-                                                                type="button"
-                                                                onClick={(e) => {
-                                                                    e.stopPropagation()
-                                                                    openStudentProfile(row.siswa)
-                                                                }}
-                                                                className="text-left group cursor-pointer focus:outline-none"
-                                                                title={`Klik untuk melihat profil ${studentName}`}
-                                                            >
-                                                                <PersonIdentityCell
-                                                                    src={studentPhoto}
-                                                                    name={studentName}
-                                                                    subtitle={studentNis ? `NIS: ${studentNis}` : null}
-                                                                    className="group-hover:opacity-80 transition-opacity"
-                                                                />
-                                                            </button>
-                                                        </TableCell>
-                                                        <TableCell className="py-3 px-4">
-                                                            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                                                                {unitName}
-                                                            </span>
-                                                        </TableCell>
-                                                        <TableCell className="py-3 px-4 font-medium text-slate-800 dark:text-slate-200">
-                                                            {kelasName}
-                                                        </TableCell>
-                                                        <TableCell className="py-3 px-4 text-slate-600 dark:text-slate-400 whitespace-nowrap">
-                                                            {formatTanggal(row.tanggal)}
-                                                        </TableCell>
-                                                        <TableCell className="py-3 px-4 text-slate-700 dark:text-slate-300">
-                                                            {row.jadwal_pelajaran?.subject?.name || '-'}
-                                                        </TableCell>
-                                                        <TableCell className="py-3 px-4">
-                                                            <Badge color={getBadgeColor(status)} size="sm">
-                                                                {statusLabel[status] || row.status_hadir || '-'}
-                                                            </Badge>
-                                                        </TableCell>
-                                                        <TableCell className="py-3 px-4 text-slate-500 max-w-md truncate">
-                                                            {row.catatan || row.keterangan || '-'}
-                                                        </TableCell>
-                                                    </TableRow>
-                                                )
-                                            })
-                                        ) : (
-                                            <TableRow>
-                                                <TableCell colSpan="8" className="py-8 text-center text-slate-400 font-medium">
-                                                    {cardModal.searchQuery ? 'Tidak ada data siswa yang cocok dengan pencarian.' : 'Belum ada data pada kategori ini.'}
-                                                </TableCell>
-                                            </TableRow>
-                                        )}
-                                    </TableBody>
-                                </TableRoot>
-                            </div>
-                        </DialogBody>
-
-                        <DialogFooter className="flex items-center justify-between pt-4 border-t border-emerald-200/80 dark:border-emerald-800/60">
-                            <span className="text-xs text-slate-500 font-medium">
-                                Menampilkan {modalRows.length ? (cardModal.page - 1) * MODAL_PAGE_SIZE + 1 : 0}–{Math.min(cardModal.page * MODAL_PAGE_SIZE, modalRows.length)} dari {modalRows.length} data siswa
-                            </span>
-                            <div className="flex items-center gap-2">
-                                <div className="flex items-center gap-1 mr-4">
-                                    <button
-                                        type="button"
-                                        disabled={cardModal.page === 1}
-                                        onClick={() => setCardModal((prev) => ({ ...prev, page: prev.page - 1 }))}
-                                        className="p-1 rounded border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800"
-                                    >
-                                        <ChevronLeft className="h-4 w-4" />
-                                    </button>
-                                    <span className="text-xs font-semibold px-2 text-slate-700 dark:text-slate-300">
-                                        {cardModal.page} / {modalTotalPages}
-                                    </span>
-                                    <button
-                                        type="button"
-                                        disabled={cardModal.page === modalTotalPages}
-                                        onClick={() => setCardModal((prev) => ({ ...prev, page: prev.page + 1 }))}
-                                        className="p-1 rounded border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800"
-                                    >
-                                        <ChevronRight className="h-4 w-4" />
-                                    </button>
-                                </div>
-                                <Button variant="ghost" onClick={closeCardModal}>
-                                    Tutup
+                            <DialogFooter className="pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60 flex justify-end">
+                                <Button variant="ghost" onClick={() => setIsProfileModalOpen(false)}>
+                                    Tutup Profil
                                 </Button>
-                            </div>
-                        </DialogFooter>
-                    </div>
-                </Dialog>
-            )}
+                            </DialogFooter>
+                        </div>
+                    </AppModal>
+                )}
 
-            {/* Student Profile Detail Modal */}
-            {isProfileModalOpen && selectedStudentProfile && (
-                <Dialog
-                    isOpen={isProfileModalOpen}
-                    onOpenChange={(open) => !open && setIsProfileModalOpen(false)}
-                    modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md"
-                    className="w-full max-w-xl p-0 rounded-xl overflow-hidden bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl"
-                >
-                    <div className="p-6">
-                        <DialogHeader className="flex flex-col items-center text-center pb-4 border-b border-emerald-200/80 dark:border-emerald-800/60">
-                            <Avatar size="xl" src={selectedStudentProfile.photo_thumb || selectedStudentProfile.photo_url || selectedStudentProfile.photo} alt={selectedStudentProfile.full_name} className="mb-3 size-20 shadow-md">
-                                <AvatarFallback className="bg-emerald-600 text-white font-black text-2xl">
-                                    {(selectedStudentProfile.full_name || 'S')[0]}
-                                </AvatarFallback>
-                            </Avatar>
-                            <DialogTitle className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                                {selectedStudentProfile.full_name}
-                            </DialogTitle>
-                            <DialogDescription className="text-xs text-slate-500 flex items-center gap-2 mt-1">
-                                <span>NIS: {selectedStudentProfile.nis || '-'}</span>
-                                {selectedStudentProfile.nisn && <span>&bull; NISN: {selectedStudentProfile.nisn}</span>}
-                            </DialogDescription>
-                            <div className="flex items-center gap-2 mt-2">
-                                <Badge color="emerald" size="sm">
-                                    {selectedStudentProfile.educationUnit?.name || selectedStudentProfile.kelas?.unit_pendidikan?.name || 'Unit Pendidikan'}
-                                </Badge>
-                                <Badge color="sky" size="sm">
-                                    {selectedStudentProfile.kelas?.nama_kelas || selectedStudentProfile.kelas?.kode_kelas || 'Kelas'}
-                                </Badge>
-                            </div>
-                        </DialogHeader>
+                {/* Export Modal (.csv, .xlsx, .xls) */}
+                {isExportModalOpen && (
+                    <AppModal
+                        isOpen={isExportModalOpen}
+                        onOpenChange={(open) => !open && setIsExportModalOpen(false)}
+                        modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md"
+                        className="w-full max-w-md p-0 rounded-xl overflow-hidden bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl"
+                    >
+                        <div className="p-6">
+                            <DialogHeader className="pb-3 border-b border-emerald-200/80 dark:border-emerald-800/60">
+                                <div className="flex items-center gap-3">
+                                    <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
+                                        <Download1 className="size-5 text-white" />
+                                    </div>
+                                    <div>
+                                        <DialogTitle className="text-base font-black text-slate-900 dark:text-slate-100">
+                                            Export Data Absensi
+                                        </DialogTitle>
+                                        <DialogDescription className="text-xs text-slate-500 mt-0.5">
+                                            Ekspor {rows.length} data sesuai filter aktif.
+                                        </DialogDescription>
+                                    </div>
+                                </div>
+                            </DialogHeader>
 
-                        <DialogBody className="py-4 space-y-3">
-                            <div className="grid grid-cols-2 gap-3 text-xs bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+                            <DialogBody className="py-4 space-y-4">
                                 <div>
-                                    <span className="text-xs font-medium text-slate-400 block mb-0.5">Jenis Kelamin</span>
-                                    <strong className="text-slate-800 dark:text-slate-200 font-semibold">
-                                        {selectedStudentProfile.gender === 'L' || selectedStudentProfile.gender === 'male' ? 'Laki-laki' : 'Perempuan'}
-                                    </strong>
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                                        Pilih Format File Ekspor:
+                                    </label>
+                                    <div className="grid grid-cols-3 gap-2">
+                                        {[
+                                            { id: 'csv', label: 'CSV (.csv)', desc: 'Comma Separated' },
+                                            { id: 'xlsx', label: 'Excel (.xlsx)', desc: 'Office OpenXML' },
+                                            { id: 'xls', label: 'Excel 97-2003 (.xls)', desc: 'Binary Spreadsheet' },
+                                        ].map((fmt) => (
+                                            <button
+                                                key={fmt.id}
+                                                type="button"
+                                                onClick={() => setExportFormat(fmt.id)}
+                                                className={`flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all cursor-pointer ${exportFormat === fmt.id
+                                                    ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 ring-2 ring-amber-500/20 font-bold'
+                                                    : 'border-emerald-200/80 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 hover:bg-slate-100'
+                                                    }`}
+                                            >
+                                                <FileSpreadsheet className="size-5 text-amber-600 mb-1" />
+                                                <span className="text-xs font-bold block">{fmt.label}</span>
+                                                <span className="text-[10px] text-slate-400 block mt-0.5">{fmt.desc}</span>
+                                            </button>
+                                        ))}
+                                    </div>
                                 </div>
-                                <div>
-                                    <span className="text-xs font-medium text-slate-400 block mb-0.5">Status Keaktifan</span>
-                                    <span className="inline-flex items-center gap-1 text-emerald-600 font-bold">
-                                        <span className="size-2 rounded-full bg-emerald-500" /> Aktif
-                                    </span>
-                                </div>
-                                <div>
-                                    <span className="text-xs font-medium text-slate-400 block mb-0.5">Tempat, Tgl Lahir</span>
-                                    <strong className="text-slate-800 dark:text-slate-200 font-semibold">
-                                        {selectedStudentProfile.birth_place ? `${selectedStudentProfile.birth_place}, ` : ''}{selectedStudentProfile.birth_date || '-'}
-                                    </strong>
-                                </div>
-                                <div>
-                                    <span className="text-xs font-medium text-slate-400 block mb-0.5">Agama</span>
-                                    <strong className="text-slate-800 dark:text-slate-200 font-semibold">
-                                        {selectedStudentProfile.religion || 'Islam'}
-                                    </strong>
-                                </div>
-                                <div className="col-span-2">
-                                    <span className="text-xs font-medium text-slate-400 block mb-0.5">Alamat Tempat Tinggal</span>
-                                    <strong className="text-slate-800 dark:text-slate-200 font-semibold block leading-relaxed">
-                                        {selectedStudentProfile.address || 'Alamat belum diisi.'}
-                                    </strong>
-                                </div>
-                            </div>
-                        </DialogBody>
 
-                        <DialogFooter className="pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60 flex justify-end">
-                            <Button variant="ghost" onClick={() => setIsProfileModalOpen(false)}>
-                                Tutup Profil
-                            </Button>
-                        </DialogFooter>
-                    </div>
-                </Dialog>
-            )}
-
-            {/* Export Modal (.csv, .xlsx, .xls) */}
-            {isExportModalOpen && (
-                <Dialog
-                    isOpen={isExportModalOpen}
-                    onOpenChange={(open) => !open && setIsExportModalOpen(false)}
-                    modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md"
-                    className="w-full max-w-md p-0 rounded-xl overflow-hidden bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl"
-                >
-                    <div className="p-6">
-                        <DialogHeader className="pb-3 border-b border-emerald-200/80 dark:border-emerald-800/60">
-                            <div className="flex items-center gap-3">
-                                <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] shadow-sm">
-                                    <Download1 className="size-5 text-emerald-600" />
+                                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-emerald-200/60 dark:border-emerald-700/80/60 text-xs text-slate-600 dark:text-slate-400">
+                                    <span className="font-semibold block mb-0.5 text-slate-800 dark:text-slate-200">Keterangan:</span>
+                                    File akan mengekspor {rows.length} baris data terfilter termasuk NIS, NISN, Nama Siswa, Unit, Kelas, Tanggal, Mata Pelajaran, Status Presensi, dan Catatan.
                                 </div>
-                                <div>
-                                    <DialogTitle className="text-base font-black text-slate-900 dark:text-slate-100">
-                                        Export Data Absensi
-                                    </DialogTitle>
-                                    <DialogDescription className="text-xs text-slate-500 mt-0.5">
-                                        Ekspor {rows.length} data sesuai filter aktif.
-                                    </DialogDescription>
-                                </div>
-                            </div>
-                        </DialogHeader>
+                            </DialogBody>
 
-                        <DialogBody className="py-4 space-y-4">
-                            <div>
-                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                                    Pilih Format File Ekspor:
-                                </label>
-                                <div className="grid grid-cols-3 gap-2">
-                                    {[
-                                        { id: 'csv', label: 'CSV (.csv)', desc: 'Comma Separated' },
-                                        { id: 'xlsx', label: 'Excel (.xlsx)', desc: 'Office OpenXML' },
-                                        { id: 'xls', label: 'Excel 97-2003 (.xls)', desc: 'Binary Spreadsheet' },
-                                    ].map((fmt) => (
-                                        <button
-                                            key={fmt.id}
-                                            type="button"
-                                            onClick={() => setExportFormat(fmt.id)}
-                                            className={`flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all cursor-pointer ${exportFormat === fmt.id
-                                                ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 ring-2 ring-amber-500/20 font-bold'
-                                                : 'border-emerald-200/80 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 hover:bg-slate-100'
-                                                }`}
-                                        >
-                                            <FileSpreadsheet className="size-5 text-amber-600 mb-1" />
-                                            <span className="text-xs font-bold block">{fmt.label}</span>
-                                            <span className="text-[10px] text-slate-400 block mt-0.5">{fmt.desc}</span>
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-
-                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-emerald-200/60 dark:border-emerald-700/80/60 text-xs text-slate-600 dark:text-slate-400">
-                                <span className="font-semibold block mb-0.5 text-slate-800 dark:text-slate-200">Keterangan:</span>
-                                File akan mengekspor {rows.length} baris data terfilter termasuk NIS, NISN, Nama Siswa, Unit, Kelas, Tanggal, Mata Pelajaran, Status Presensi, dan Catatan.
-                            </div>
-                        </DialogBody>
-
-                        <DialogFooter className="pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60 flex justify-end gap-2">
-                            <Button variant="ghost" onClick={() => setIsExportModalOpen(false)}>
-                                Batal
-                            </Button>
-                            <Button
-                                variant="primary"
-                                className="bg-amber-600 hover:bg-amber-700 text-slate-600"
-                                onClick={async () => {
-                                    try {
-                                        setNotice('Sedang menyiapkan file unduhan...')
-                                        await downloadFileFromApi(
-                                            '/attendance/reports/export',
-                                            exportFormat,
-                                            `laporan-absensi-${filters.unit_id ? 'unit' : 'semua'}`,
-                                            {
-                                                unit_id: filters.unit_id || undefined,
-                                                class_id: filters.class_id || undefined,
-                                                month: filters.month || undefined,
-                                                date_from: filters.date_from || undefined,
-                                                date_to: filters.date_to || undefined,
-                                                status: filters.status || undefined,
-                                                subject_id: filters.subject_id || undefined,
-                                            }
-                                        )
-                                        setIsExportModalOpen(false)
-                                        setNotice(`Berhasil mengekspor data absensi ke format .${exportFormat}`)
-                                    } catch (err) {
-                                        console.error('Export error:', err)
-                                        setNotice('Gagal mengekspor data absensi')
-                                    }
-                                }}
-                            >
-                                <Download className="size-4 mr-1.5" /> Unduh .{exportFormat.toUpperCase()}
-                            </Button>
-                        </DialogFooter>
-                    </div>
-                </Dialog>
-            )}
-
-            {/* Import Modal (.csv, .xlsx, .xls) */}
-            {isImportModalOpen && (
-                <Dialog
-                    isOpen={isImportModalOpen}
-                    onOpenChange={(open) => !open && setIsImportModalOpen(false)}
-                    modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md"
-                    className="w-full max-w-xl p-0 rounded-xl overflow-hidden bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl"
-                >
-                    <div className="p-6">
-                        <DialogHeader className="pb-3 border-b border-emerald-200/80 dark:border-emerald-800/60">
-                            <div className="flex items-center gap-3">
-                                <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] shadow-md shadow-sky-500/20">
-                                    <Upload1 className="size-5 text-amber-600" />
-                                </div>
-                                <div>
-                                    <DialogTitle className="text-base font-black text-slate-900 dark:text-slate-100">
-                                        Import Data Absensi Pembelajaran
-                                    </DialogTitle>
-                                    <DialogDescription className="text-xs text-slate-500 mt-0.5">
-                                        Upload file spreadsheet (.csv, .xlsx, .xls) berisi data presensi siswa.
-                                    </DialogDescription>
-                                </div>
-                            </div>
-                        </DialogHeader>
-
-                        <DialogBody className="py-4 space-y-4">
-                            <div className="flex items-center justify-between p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                                <div>
-                                    <span className="text-xs font-bold text-sky-900 dark:text-sky-200 block">Template Format Import</span>
-                                    <span className="text-xs text-sky-700 dark:text-sky-400 block">Unduh contoh template dengan header NIS, Tanggal, Status, dsb.</span>
-                                </div>
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        const templateHeaders = 'nis,nama_siswa,tanggal,status,catatan\n23001,"Ahmad Zaky",2026-08-17,hadir,"Hadir tepat waktu"\n23002,"Aisyah Humaira",2026-08-17,izin,"Izin sakit"\n'
-                                        const blob = new Blob([`\uFEFF${templateHeaders}`], { type: 'text/csv;charset=utf-8' })
-                                        const url = URL.createObjectURL(blob)
-                                        const a = document.createElement('a')
-                                        a.href = url
-                                        a.download = 'template-import-absensi.csv'
-                                        a.click()
-                                        URL.revokeObjectURL(url)
+                            <DialogFooter className="pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60 flex justify-end gap-2">
+                                <Button variant="ghost" onClick={() => setIsExportModalOpen(false)}>
+                                    Batal
+                                </Button>
+                                <Button
+                                    variant="primary"
+                                    className="bg-amber-600 hover:bg-amber-700 text-slate-600"
+                                    onClick={async () => {
+                                        try {
+                                            setNotice('Sedang menyiapkan file unduhan...')
+                                            await downloadFileFromApi(
+                                                '/attendance/reports/export',
+                                                exportFormat,
+                                                `laporan-absensi-${filters.unit_id ? 'unit' : 'semua'}`,
+                                                {
+                                                    unit_id: filters.unit_id || undefined,
+                                                    class_id: filters.class_id || undefined,
+                                                    month: filters.month || undefined,
+                                                    date_from: filters.date_from || undefined,
+                                                    date_to: filters.date_to || undefined,
+                                                    status: filters.status || undefined,
+                                                    subject_id: filters.subject_id || undefined,
+                                                }
+                                            )
+                                            setIsExportModalOpen(false)
+                                            setNotice(`Berhasil mengekspor data absensi ke format .${exportFormat}`)
+                                        } catch (err) {
+                                            console.error('Export error:', err)
+                                            setNotice('Gagal mengekspor data absensi')
+                                        }
                                     }}
-                                    className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-xs hover:bg-sky-700 transition-colors shadow-2xs cursor-pointer"
                                 >
-                                    <Download className="size-3.5" /> Template
-                                </button>
-                            </div>
+                                    <Download className="size-4 mr-1.5" /> Unduh .{exportFormat.toUpperCase()}
+                                </Button>
+                            </DialogFooter>
+                        </div>
+                    </AppModal>
+                )}
 
-                            <div className="space-y-2">
-                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                                    Pilih File (.csv, .xlsx, .xls):
-                                </label>
-                                <div
-                                    className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-emerald-200/80 dark:border-emerald-700/80 rounded-xl bg-slate-50 dark:bg-slate-800/40 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-                                    onClick={() => importInputRef.current?.click()}
-                                >
-                                    <Upload className="size-8 text-sky-500 mb-2" />
-                                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                                        {importFile ? importFile.name : 'Klik untuk memilih atau drag & drop file'}
-                                    </span>
-                                    <span className="text-xs text-slate-400 mt-1">Format didukung: CSV (.csv), Excel (.xlsx, .xls)</span>
-                                    <input
-                                        ref={importInputRef}
-                                        type="file"
-                                        accept=".csv, .xlsx, .xls, text/csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
-                                        className="hidden"
-                                        onChange={(e) => {
-                                            if (e.target.files?.[0]) {
-                                                setImportFile(e.target.files[0])
-                                                setImportError('')
-                                            }
+                {/* Import Modal (.csv, .xlsx, .xls) */}
+                {isImportModalOpen && (
+                    <AppModal
+                        isOpen={isImportModalOpen}
+                        onOpenChange={(open) => !open && setIsImportModalOpen(false)}
+                        modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md"
+                        className="w-full max-w-xl p-0 rounded-xl overflow-hidden bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl"
+                    >
+                        <div className="p-6">
+                            <DialogHeader className="pb-3 border-b border-emerald-200/80 dark:border-emerald-800/60">
+                                <div className="flex items-center gap-3">
+                                    <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
+                                        <Upload1 className="size-5 text-white" />
+                                    </div>
+                                    <div>
+                                        <DialogTitle className="text-base font-black text-slate-900 dark:text-slate-100">
+                                            Import Data Absensi Pembelajaran
+                                        </DialogTitle>
+                                        <DialogDescription className="text-xs text-slate-500 mt-0.5">
+                                            Upload file spreadsheet (.csv, .xlsx, .xls) berisi data presensi siswa.
+                                        </DialogDescription>
+                                    </div>
+                                </div>
+                            </DialogHeader>
+
+                            <DialogBody className="py-4 space-y-4">
+                                <div className="flex items-center justify-between p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+                                    <div>
+                                        <span className="text-xs font-bold text-sky-900 dark:text-sky-200 block">Template Format Import</span>
+                                        <span className="text-xs text-sky-700 dark:text-sky-400 block">Unduh contoh template dengan header NIS, Tanggal, Status, dsb.</span>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            const templateHeaders = 'nis,nama_siswa,tanggal,status,catatan\n23001,"Ahmad Zaky",2026-08-17,hadir,"Hadir tepat waktu"\n23002,"Aisyah Humaira",2026-08-17,izin,"Izin sakit"\n'
+                                            const blob = new Blob([`\uFEFF${templateHeaders}`], { type: 'text/csv;charset=utf-8' })
+                                            const url = URL.createObjectURL(blob)
+                                            const a = document.createElement('a')
+                                            a.href = url
+                                            a.download = 'template-import-absensi.csv'
+                                            a.click()
+                                            URL.revokeObjectURL(url)
                                         }}
-                                    />
+                                        className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-xs hover:bg-sky-700 transition-colors shadow-2xs cursor-pointer"
+                                    >
+                                        <Download className="size-3.5" /> Template
+                                    </button>
                                 </div>
-                            </div>
 
-                            {importError && (
-                                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-rose-700 dark:text-rose-300 font-medium">
-                                    {importError}
+                                <div className="space-y-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                                        Pilih File (.csv, .xlsx, .xls):
+                                    </label>
+                                    <div
+                                        className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-emerald-200/80 dark:border-emerald-700/80 rounded-xl bg-slate-50 dark:bg-slate-800/40 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                                        onClick={() => importInputRef.current?.click()}
+                                    >
+                                        <Upload className="size-8 text-sky-500 mb-2" />
+                                        <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                                            {importFile ? importFile.name : 'Klik untuk memilih atau drag & drop file'}
+                                        </span>
+                                        <span className="text-xs text-slate-400 mt-1">Format didukung: CSV (.csv), Excel (.xlsx, .xls)</span>
+                                        <input
+                                            ref={importInputRef}
+                                            type="file"
+                                            accept=".csv, .xlsx, .xls, text/csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                                            className="hidden"
+                                            onChange={(e) => {
+                                                if (e.target.files?.[0]) {
+                                                    setImportFile(e.target.files[0])
+                                                    setImportError('')
+                                                }
+                                            }}
+                                        />
+                                    </div>
                                 </div>
-                            )}
-                        </DialogBody>
 
-                        <DialogFooter className="pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60 flex justify-end gap-2">
-                            <Button variant="ghost" onClick={() => { setIsImportModalOpen(false); setImportFile(null); setImportError('') }}>
-                                Batal
-                            </Button>
-                            <Button
-                                variant="primary"
-                                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-xs"
-                                disabled={!importFile || isImporting}
-                                onClick={async () => {
-                                    if (!importFile) return
-                                    try {
-                                        setIsImporting(true)
-                                        setImportError('')
-                                        const text = await importFile.text()
-                                        const parsed = parseImportedContent(text)
-                                        if (!parsed.length) throw new Error('File tidak memiliki data untuk diimport.')
+                                {importError && (
+                                    <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-rose-700 dark:text-rose-300 font-medium">
+                                        {importError}
+                                    </div>
+                                )}
+                            </DialogBody>
 
-                                        const importedRows = parsed.map((item, idx) => ({
-                                            id: `imported-${Date.now()}-${idx}`,
-                                            tanggal: item.tanggal || new Date().toISOString().slice(0, 10),
-                                            siswa: {
-                                                id: `s-imp-${idx}`,
-                                                full_name: item.nama_siswa || item.nama || 'Siswa Import',
-                                                nis: item.nis || `IMP-${idx + 1}`,
-                                                unit_id: filters.unit_id || 'unit-imp',
-                                                kelas: { nama_kelas: item.kelas || 'Rombel Import' },
-                                                educationUnit: { name: getUnitName({ siswa: { unit_id: filters.unit_id } }) },
-                                            },
-                                            jadwal_pelajaran: {
-                                                subject: { name: item.mata_pelajaran || item.mapel || 'Pembelajaran' },
-                                            },
-                                            status_hadir: item.status || 'hadir',
-                                            catatan: item.catatan || 'Import data presensi',
-                                        }))
+                            <DialogFooter className="pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60 flex justify-end gap-2">
+                                <Button variant="ghost" onClick={() => { setIsImportModalOpen(false); setImportFile(null); setImportError('') }}>
+                                    Batal
+                                </Button>
+                                <Button
+                                    variant="primary"
+                                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-xs"
+                                    disabled={!importFile || isImporting}
+                                    onClick={async () => {
+                                        if (!importFile) return
+                                        try {
+                                            setIsImporting(true)
+                                            setImportError('')
+                                            const text = await importFile.text()
+                                            const parsed = parseImportedContent(text)
+                                            if (!parsed.length) throw new Error('File tidak memiliki data untuk diimport.')
 
-                                        setReport((prev) => ({
-                                            ...prev,
-                                            rows: [...importedRows, ...(prev.rows || [])],
-                                        }))
+                                            const importedRows = parsed.map((item, idx) => ({
+                                                id: `imported-${Date.now()}-${idx}`,
+                                                tanggal: item.tanggal || new Date().toISOString().slice(0, 10),
+                                                siswa: {
+                                                    id: `s-imp-${idx}`,
+                                                    full_name: item.nama_siswa || item.nama || 'Siswa Import',
+                                                    nis: item.nis || `IMP-${idx + 1}`,
+                                                    unit_id: filters.unit_id || 'unit-imp',
+                                                    kelas: { nama_kelas: item.kelas || 'Rombel Import' },
+                                                    educationUnit: { name: getUnitName({ siswa: { unit_id: filters.unit_id } }) },
+                                                },
+                                                jadwal_pelajaran: {
+                                                    subject: { name: item.mata_pelajaran || item.mapel || 'Pembelajaran' },
+                                                },
+                                                status_hadir: item.status || 'hadir',
+                                                catatan: item.catatan || 'Import data presensi',
+                                            }))
 
-                                        setIsImportModalOpen(false)
-                                        setImportFile(null)
-                                        setNotice(`Berhasil mengimport ${importedRows.length} data presensi absensi.`)
-                                    } catch (err) {
-                                        setImportError(err.message || 'Gagal memproses file import.')
-                                    } finally {
-                                        setIsImporting(false)
-                                    }
-                                }}
-                            >
-                                {isImporting ? 'Memproses...' : 'Import Data'}
-                            </Button>
-                        </DialogFooter>
-                    </div>
-                </Dialog>
-            )}
+                                            setReport((prev) => ({
+                                                ...prev,
+                                                rows: [...importedRows, ...(prev.rows || [])],
+                                            }))
 
-            {/* HeroUI Opsi Cetak & Unduh PDF / Clean Print */}
-            <PrintOptionModal
-                isOpen={printOptionModalOpen}
-                onClose={() => setPrintOptionModalOpen(false)}
-                onPrint={handlePrintClean}
-                onDownload={handleDownloadPdfTable}
-                title="Rekap Absensi Pembelajaran"
-                subtitle="Pemantauan dan rekapitulasi presensi siswa per mata pelajaran"
-                activeUnit={unitList.find((u) => String(u.id) === String(filters.unit_id || draft.unit_id)) || filters.unit_id || draft.unit_id}
-            />
+                                            setIsImportModalOpen(false)
+                                            setImportFile(null)
+                                            setNotice(`Berhasil mengimport ${importedRows.length} data presensi absensi.`)
+                                        } catch (err) {
+                                            setImportError(err.message || 'Gagal memproses file import.')
+                                        } finally {
+                                            setIsImporting(false)
+                                        }
+                                    }}
+                                >
+                                    {isImporting ? 'Memproses...' : 'Import Data'}
+                                </Button>
+                            </DialogFooter>
+                        </div>
+                    </AppModal>
+                )}
 
-            {notice && <div className="attendance-report-toast" role="status">{notice}</div>}
-        </section>
+                {/* HeroUI Opsi Cetak & Unduh PDF / Clean Print */}
+                <PrintOptionModal
+                    isOpen={printOptionModalOpen}
+                    onClose={() => setPrintOptionModalOpen(false)}
+                    onPrint={handlePrintClean}
+                    onDownload={handleDownloadPdfTable}
+                    title="Rekap Absensi Pembelajaran"
+                    subtitle="Pemantauan dan rekapitulasi presensi siswa per mata pelajaran"
+                    activeUnit={unitList.find((u) => String(u.id) === String(filters.unit_id || draft.unit_id)) || filters.unit_id || draft.unit_id}
+                />
+
+                {notice && <div className="attendance-report-toast" role="status">{notice}</div>}
+            </section>
+        </PageContainer>
     )
 }

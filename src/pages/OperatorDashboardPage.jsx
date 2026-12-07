@@ -374,7 +374,7 @@ export default function OperatorDashboardPage() {
             description="Manajemen data terpadu, pemeliharaan master data sekolah, audit log aktivitas operator, dan monitoring operasional harian."
             chips={[
               context.tahun_ajaran?.nama ? { label: `TA ${context.tahun_ajaran.nama}`, color: 'success' } : null,
-              context.semester?.nama ? { label: `Semester ${context.semester.nama}`, color: 'primary' } : null,
+              context.semester?.nama ? { label: /^semester\b/i.test(String(context.semester.nama)) ? context.semester.nama : `Semester ${context.semester.nama}`, color: 'primary' } : null,
             ].filter(Boolean)}
             actions={
               <div className="flex items-center gap-2 flex-wrap">
@@ -506,7 +506,7 @@ export default function OperatorDashboardPage() {
  <motion.div variants={itemVariants} className="space-y-4">
  <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
  {/* Visual Analytics Chart */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 sm:p-6 shadow-sm dark:bg-[#1B2433] flex flex-col justify-between">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] flex flex-col justify-between">
  <div>
  <div className="flex items-center justify-between p-4 sm:p-5 -mx-5 -mt-5 mb-4 sm:-mx-6 sm:-mt-6 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
  <div className="flex items-center gap-2.5">

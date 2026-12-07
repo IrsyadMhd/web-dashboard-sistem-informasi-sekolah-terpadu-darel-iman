@@ -51,6 +51,7 @@ const StudentFormModal = lazy(() => import('../components/siswa/StudentFormModal
 
 import StudentLeaderAnalyticsSection from '../components/siswa/StudentLeaderAnalyticsSection'
 import ActionDropdown from '../components/app/ActionDropdown'
+import { EducationUnitBadge } from '../components/app/EducationUnitBadge'
 import {
   Button
 } from '../components/ui/button'
@@ -155,6 +156,7 @@ import {
   FileText,
   Check,
   ChevronDown,
+  RefreshCcw,
   Search
 } from 'lucide-react'
 import {
@@ -185,6 +187,7 @@ import {
   MasterStatsGrid,
   PrintOptionModal
 } from '../components/master-data'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const initialForm = () => ({
   id: null,
@@ -1821,8 +1824,7 @@ export default function StudentsPage() {
             <AppDataTable
               title={`Daftar ${terms.siswa || 'Siswa'}`}
               icon={GraduationCap}
-              iconClassName="!bg-emerald-600 !text-white !border-emerald-600 !rounded-xl !size-8.5 shadow-xs"
-              actionColumnLabel="Aksi"
+              actionColumnLabel=""
               description={`Data ${terms.siswa?.toLowerCase() || 'siswa'} sesuai filter dan kewenangan pengguna.`}
               countLabel={`${Number(studentPagination.total || filteredStudents.length).toLocaleString('id-ID')} ${terms.siswa?.toLowerCase() || 'siswa'}`}
               actions={
@@ -1973,7 +1975,7 @@ export default function StudentsPage() {
               page={currentPage}
               totalPages={studentPagination.lastPage || 1}
               totalItems={studentPagination.total || filteredStudents.length}
-              itemsPerPage={studentPagination.perPage || 10}
+              itemsPerPage={itemsPerPage || studentPagination.perPage || 10}
               onPageChange={setCurrentPage}
               meta={{
                 total: studentPagination.total || filteredStudents.length,
@@ -2018,10 +2020,12 @@ export default function StudentsPage() {
                           </div>
                         </TableCell>
                         <TableCell className="px-3 py-3">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/60">
-                            <School className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                            <span className="truncate">{item.unit || '-'}</span>
-                          </span>
+                          <EducationUnitBadge
+                            unitType={item.unit}
+                            label={item.unit || '-'}
+                            variant="soft"
+                            showIcon
+                          />
                         </TableCell>
                         <TableCell className="px-3 py-3">
                           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200/80 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-800/60">
@@ -2130,7 +2134,9 @@ export default function StudentsPage() {
                   </TableBody>
                 </TableRoot>
               )}
-            />
+            
+          onItemsPerPageChange={(val) => { setItemsPerPage(val === 'all' ? 100 : Number(val)); setCurrentPage(1); }}
+        />
           </div>
 
           {/* POP UP MODAL 1: DETAIL SISWA */}
@@ -2159,7 +2165,7 @@ export default function StudentsPage() {
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
 
                   {/* Left: Profile Overview Card */}
-                  <div className="lg:col-span-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-xs space-y-4 text-xs">
+                  <div className="lg:col-span-4 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-xs space-y-4 text-xs">
                     {/* Photo + Name + Status */}
                     <div className="flex items-start gap-3">
                       <PersonAvatar src={selectedStudent.foto} name={selectedStudent.nama} size="detail" className="border border-emerald-200/80 dark:border-emerald-800/60 shadow" />
@@ -2192,9 +2198,9 @@ export default function StudentsPage() {
                   {/* Right: Tabbed Detail */}
                   <div className="lg:col-span-8 space-y-4">
                     {/* Tab Navigation + Content */}
-                    <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm overflow-hidden">
+                    <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 overflow-hidden">
                       {/* Tabs Header */}
-                      <div className="flex gap-1 p-1.5 bg-emerald-50 dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 overflow-x-auto">
+                      <div className="flex gap-1 p-1.5 bg-emerald-50 dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-700/80 overflow-x-auto shadow-md shadow-emerald-500/10">
                         {[
                           { key: 'siswa', label: 'Data Siswa' },
                           { key: 'orangTua', label: 'Orang Tua / Wali' },
@@ -2798,7 +2804,7 @@ export default function StudentsPage() {
                             <TableHead className="px-3 py-2">Keterangan</TableHead>
                           </TableRow>
                         </TableHeader>
-                        <TableBody className="divide-y divide-emerald-100/80 dark:divide-slate-800">
+                        <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
                           {duplicateModalData.duplicates.map((item, idx) => (
                             <TableRow key={idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
                               <TableCell className="px-3 py-2 font-mono text-slate-500">{item.baris}</TableCell>
@@ -2996,7 +3002,7 @@ export default function StudentsPage() {
                         <TableHead className="p-3 text-center">Status</TableHead>
                       </TableRow>
                     </TableHeader>
-                    <TableBody className="divide-y divide-emerald-100/80 dark:divide-slate-800">
+                    <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
                       {statModalItems.length > 0 ? (
                         statModalItems.map((std) => (
                           <TableRow key={std.id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
@@ -3075,7 +3081,7 @@ export default function StudentsPage() {
                     <span>Pesan yang Ingin Dikirim:</span>
                     <span className="text-[10px] text-slate-400 font-medium">{chatQuickMessage.length}/1000 karakter</span>
                   </label>
-                  <textarea
+                  <IconTextarea
                     value={chatQuickMessage}
                     onChange={(e) => setChatQuickMessage(e.target.value)}
                     placeholder="Ketik pesan informasi atau konsultasi untuk orang tua/wali di sini..."
@@ -3299,7 +3305,7 @@ export default function StudentsPage() {
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Alasan Pindah Unit
                   </label>
-                  <input
+                  <IconInput
                     type="text"
                     value={mutasiForm.alasan}
                     onChange={(e) => setMutasiForm((prev) => ({ ...prev, alasan: e.target.value }))}
@@ -3313,7 +3319,7 @@ export default function StudentsPage() {
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Catatan / Rekomendasi Berkas
                   </label>
-                  <textarea
+                  <IconTextarea
                     rows={2}
                     value={mutasiForm.catatan}
                     onChange={(e) => setMutasiForm((prev) => ({ ...prev, catatan: e.target.value }))}
@@ -3477,7 +3483,7 @@ export default function StudentsPage() {
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                 Catatan Persetujuan TU
               </label>
-              <input
+              <IconInput
                 type="text"
                 value={approvalCatatan}
                 onChange={(e) => setApprovalCatatan(e.target.value)}
@@ -3529,7 +3535,7 @@ export default function StudentsPage() {
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                 Alasan Penolakan <span className="text-rose-500">*</span>
               </label>
-              <textarea
+              <IconTextarea
                 rows={3}
                 value={rejectReason}
                 onChange={(e) => setRejectReason(e.target.value)}
@@ -3952,7 +3958,7 @@ export default function StudentsPage() {
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                   Berlaku Sampai Tanggal (Opsional)
                 </label>
-                <input
+                <IconInput
                   type="date"
                   value={portalGateUntil}
                   onChange={(e) => setPortalGateUntil(e.target.value)}
@@ -3967,7 +3973,7 @@ export default function StudentsPage() {
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                   Alasan / Keterangan
                 </label>
-                <textarea
+                <IconTextarea
                   rows={2}
                   value={portalGateReason}
                   onChange={(e) => setPortalGateReason(e.target.value)}

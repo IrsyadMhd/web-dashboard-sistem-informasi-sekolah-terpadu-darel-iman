@@ -401,7 +401,7 @@ export default function KpiCard({
                       </div>
                       <div className="mt-2 flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                         <span>Sumber Integritas</span>
-                        <span className="font-bold text-emerald-600 dark:text-emerald-400">Database Realtime</span>
+                        <span className="font-bold text-emerald-600 dark:text-emerald-400">Data Terkini</span>
                       </div>
                       <div className="mt-2 flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                         <span>Sinkronisasi Data</span>

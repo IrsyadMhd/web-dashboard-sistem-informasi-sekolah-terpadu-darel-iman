@@ -58,7 +58,7 @@ export default function KurikulumTable({
           <th className="py-3.5 px-4 font-extrabold text-xs uppercase tracking-wider bg-transparent">JENIS KURIKULUM</th>
           <th className="py-3.5 px-4 font-extrabold text-xs uppercase tracking-wider bg-transparent">UNIT &amp; TAHUN AJARAN</th>
           <th className="py-3.5 px-4 text-center font-extrabold text-xs uppercase tracking-wider bg-transparent">STATUS</th>
-          <th className="py-3.5 px-4 text-right w-16 sm:w-20 select-none bg-transparent">Aksi</th>
+          <th className="py-3.5 px-4 text-right w-16 sm:w-20 select-none bg-transparent"></th>
         </tr>
       </thead>
       <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 text-xs font-medium">

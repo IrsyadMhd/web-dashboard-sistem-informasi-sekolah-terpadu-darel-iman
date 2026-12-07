@@ -106,7 +106,7 @@ export function DialogBody({ className, ...props }) {
 }
 
 export function DialogFooter({ className, ...props }) {
-  return <div className={cn('sticky bottom-0 z-10 px-6 py-4 border-t border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-50/90 via-teal-50/70 to-emerald-50/90 dark:from-emerald-950/90 dark:via-slate-900/95 dark:to-slate-900/95 backdrop-blur-sm flex items-center justify-end gap-2.5 shrink-0 rounded-b-3xl', className)} {...props} />
+  return <div className={cn('sticky bottom-0 z-10 px-6 py-4 border-t border-emerald-200/80 dark:border-emerald-800/60 bg-slate-100/90 dark:bg-slate-900/80 backdrop-blur-md flex items-center justify-end gap-2.5 shrink-0 rounded-b-3xl', className)} {...props} />
 }
 
 export function DialogClose({

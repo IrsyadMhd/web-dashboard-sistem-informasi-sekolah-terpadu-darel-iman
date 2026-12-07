@@ -21,7 +21,7 @@ import {
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Pagination } from '@/components/ui/pagination'
+import { AppPagination } from '../app'
 import AppModal from '../app/AppModal'
 import { showToast } from '@/components/app'
 
@@ -121,11 +121,14 @@ export default function StudentAchievementRecapSection({
  }, [dataList, searchTerm, categoryFilter, unitFilter, getCategoryStudents])
 
  // Pagination calculation
- const totalPages = Math.ceil(filteredAchievements.length / perPage) || 1
+ const isShowAll = String(perPage) === 'all'
+ const effectivePerPage = isShowAll ? Math.max(1, filteredAchievements.length) : (Number(perPage) || 10)
+ const totalPages = isShowAll ? 1 : (Math.ceil(filteredAchievements.length / effectivePerPage) || 1)
  const paginatedData = useMemo(() => {
- const start = (currentPage - 1) * perPage
- return filteredAchievements.slice(start, start + perPage)
- }, [filteredAchievements, currentPage, perPage])
+ if (isShowAll) return filteredAchievements
+ const start = (currentPage - 1) * effectivePerPage
+ return filteredAchievements.slice(start, start + effectivePerPage)
+ }, [filteredAchievements, currentPage, effectivePerPage, isShowAll])
 
  const getInitials = (name) => {
  if (!name) return 'S'
@@ -522,7 +525,7 @@ export default function StudentAchievementRecapSection({
   type="button"
   onClick={onRefresh}
   title="Segarkan Data"
-  aria-label="Segarkan Data Backend"
+  aria-label="Segarkan Data"
   className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-emerald-600 shadow-xs active:scale-95 transition-all cursor-pointer shrink-0"
   >
   <RefreshCw className="h-4 w-4 stroke-[2.2]" />
@@ -597,11 +600,10 @@ export default function StudentAchievementRecapSection({
 					}}
 					className="rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white py-2 px-2 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none dark:bg-slate-900 dark:text-slate-200 cursor-pointer shrink-0 w-16"
 				>
-					<option value={5}>5</option>
 					<option value={10}>10</option>
-					<option value={15}>15</option>
-					<option value={25}>25</option>
+					<option value={20}>20</option>
 					<option value={50}>50</option>
+					<option value={100}>100</option>
 				</CustomSelect>
 			</div>
 		</div>
@@ -621,7 +623,7 @@ export default function StudentAchievementRecapSection({
  <TableHead className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">Tingkat</TableHead>
  <TableHead className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">Tanggal</TableHead>
  <TableHead className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100 text-center">Skor/Nilai</TableHead>
- <TableHead className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100 text-right pr-6">Aksi</TableHead>
+ <TableHead className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100 text-right pr-6"></TableHead>
  </TableRow>
  </TableHeader>
  <TableBody>
@@ -741,23 +743,21 @@ export default function StudentAchievementRecapSection({
  </TableRoot>
  </div>
 
- {/* Footer Pagination Container */}
- <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-emerald-100 dark:border-emerald-900/60 p-4 bg-gradient-to-r from-emerald-50/30 via-transparent to-emerald-50/30 dark:from-emerald-950/20 dark:to-teal-950/10">
- <p className="text-xs text-slate-500 dark:text-slate-400">
- Menampilkan {filteredAchievements.length === 0 ? 0 : (currentPage - 1) * perPage + 1} sampai{' '}
- {Math.min(currentPage * perPage, filteredAchievements.length)} dari {filteredAchievements.length} data prestasi riil
- </p>
-
- {totalPages > 1 && (
- <Pagination
+ {/* Footer Pagination Container (Canonical AppPagination 10/20/50/100/Semua) */}
+ {filteredAchievements.length > 0 && (
+ <div className="border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3 bg-gradient-to-r from-emerald-50/30 via-transparent to-emerald-50/30 dark:from-emerald-950/20 dark:to-teal-950/10">
+ <AppPagination
  currentPage={currentPage}
- totalPages={totalPages}
+ totalItems={filteredAchievements.length}
+ itemsPerPage={perPage}
  onPageChange={(page) => setCurrentPage(page)}
- sideLayout="full"
- variant="compact"
+ onItemsPerPageChange={(val) => {
+ setPerPage(val)
+ setCurrentPage(1)
+ }}
  />
- )}
  </div>
+ )}
  </div>
 
  {/* 3. Detail View Modal (AppModal) */}
@@ -765,7 +765,7 @@ export default function StudentAchievementRecapSection({
  isOpen={Boolean(selectedDetail)}
  onClose={() => setSelectedDetail(null)}
  title="Detail Rekapitulasi Prestasi Siswa"
- description="Data Terintegrasi Database Backend"
+ description="Data Terintegrasi Sistem"
  icon={Award}
  maxWidth="max-w-xl"
  variant="emerald"

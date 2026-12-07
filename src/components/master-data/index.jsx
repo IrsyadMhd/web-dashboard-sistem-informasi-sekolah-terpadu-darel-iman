@@ -42,6 +42,7 @@ import {
  AppSkeleton,
  AppToolbar,
  ConfirmDialog,
+ PageContainer,
  SummaryCard,
 } from '../app'
 
@@ -98,7 +99,7 @@ export function MasterDataPage({
  }, [breadcrumbItems, location.pathname])
 
  return (
- <div className={`master-data-page space-y-6 pb-12 ${className}`}>
+ <PageContainer maxW="7xl" className={`master-data-page space-y-6 pb-12 ${className}`}>
  {!hideBreadcrumb && (
  <Breadcrumbs
  items={resolvedBreadcrumbs}
@@ -106,7 +107,7 @@ export function MasterDataPage({
  />
  )}
  {children}
- </div>
+ </PageContainer>
  )
 }
 

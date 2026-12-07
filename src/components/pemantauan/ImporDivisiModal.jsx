@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import Swal from '@/components/ui/compat/swal-heroui'
+import AppModal from '@/components/app/AppModal'
 
 export default function ImporDivisiModal({ isOpen, onClose, onImportSuccess }) {
  const [file, setFile] = useState(null)
@@ -124,7 +125,7 @@ export default function ImporDivisiModal({ isOpen, onClose, onImportSuccess }) {
  }
 
  return (
-    <Dialog
+    <AppModal
       isOpen={isOpen}
       onClose={onClose}
       showCloseButton={false}
@@ -239,6 +240,6 @@ export default function ImporDivisiModal({ isOpen, onClose, onImportSuccess }) {
           <span>Impor Data Sekarang</span>
         </button>
       </DialogFooter>
-    </Dialog>
+    </AppModal>
   )
 }

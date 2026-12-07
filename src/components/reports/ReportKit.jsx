@@ -31,7 +31,7 @@ export function ReportHeader({ title, description, onRefresh, onExport, eyebrow 
  {onRefresh && (
  <button
  type="button"
- className="inline-flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-2xs transition hover:bg-emerald-50/40 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+ className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 px-3.5 py-2 text-xs font-bold text-slate-700 shadow-2xs transition dark:border-emerald-700/80 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-700"
  onClick={onRefresh}
  >
  <RefreshCw size={15} /> Muat Ulang
@@ -40,7 +40,7 @@ export function ReportHeader({ title, description, onRefresh, onExport, eyebrow 
  {onExport && (
  <button
  type="button"
- className="inline-flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-2xs transition hover:bg-emerald-50/40 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+ className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 px-3.5 py-2 text-xs font-bold text-slate-700 shadow-2xs transition dark:border-emerald-700/80 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-700"
  onClick={onExport}
  >
  <Download size={15} /> Export Excel
@@ -48,7 +48,7 @@ export function ReportHeader({ title, description, onRefresh, onExport, eyebrow 
  )}
  <button
  type="button"
- className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold shadow-xs transition dark:bg-emerald-500 dark: text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold shadow-xs transition dark:bg-emerald-500 dark: text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
  onClick={() => window.print()}
  >
  <Printer size={15} /> Cetak / PDF

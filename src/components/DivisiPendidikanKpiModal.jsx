@@ -545,10 +545,10 @@ const MODAL_TONES = {
  value={String(perPage)}
  onChange={(val) => handlePerPageChange({ target: { value: val } })}
  options={[
- { value: '5', label: '5 baris' },
  { value: '10', label: '10 baris' },
- { value: '25', label: '25 baris' },
+ { value: '20', label: '20 baris' },
  { value: '50', label: '50 baris' },
+ { value: '100', label: '100 baris' },
  ]}
  ariaLabel="Jumlah baris per halaman"
  size="sm"

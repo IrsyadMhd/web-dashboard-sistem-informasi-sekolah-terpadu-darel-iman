@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import CustomSelect from "../components/ui/CustomSelect"
 import { useState, useEffect, useMemo } from 'react'
@@ -55,6 +56,7 @@ import CsvImportModal from '../components/master-data/CsvImportModal'
 import ActionDropdown from '../components/app/ActionDropdown'
 import AppModal from '../components/app/AppModal'
 import { RotateCcw, Printer } from 'lucide-react'
+import { IconInput } from '@/components/ui/IconField'
 
 const containerVariants = {
  hidden: { opacity: 0 },
@@ -168,11 +170,12 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  const [selectedModulAjar, setSelectedModulAjar] = useState('')
  const [selectedStatus, setSelectedStatus] = useState('')
  const [page, setPage] = useState(1)
+ const [perPage, setPerPage] = useState(10)
  const [pagination, setPagination] = useState({
  current_page: 1,
  last_page: 1,
  total: 0,
- per_page: 15,
+ per_page: perPage === 'all' ? 9999 : Number(perPage) || 10,
  })
 
  // Modal State
@@ -296,7 +299,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  search: debouncedSearch,
  modul_ajar_id: selectedModulAjar,
  status: selectedStatus,
- per_page: 15,
+ per_page: perPage === 'all' ? 9999 : Number(perPage) || 10,
  })
  if (response?.data) {
  setDataReferensi(response.data)
@@ -326,7 +329,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
 
  useEffect(() => {
  fetchDaftarReferensi()
- }, [page, debouncedSearch, selectedModulAjar, selectedStatus])
+ }, [page, perPage, debouncedSearch, selectedModulAjar, selectedStatus])
 
  const handleOpenAddModal = () => {
  setEditingItem(null)
@@ -757,26 +760,15 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  <span>
  Menampilkan <span className="font-bold text-emerald-700 dark:text-emerald-400">{pagination.from || 0} - {pagination.to || 0}</span> dari total <span className="font-bold text-slate-900 dark:text-white">{pagination.total || 0}</span> referensi
  </span>
- <div className="flex items-center gap-2">
- <button
- disabled={pagination.current_page === 1}
- onClick={() => setPage((p) => Math.max(1, p - 1))}
- aria-label="Halaman Sebelumnya"
- className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
- >
- <ChevronLeft className="size-5 text-emerald-600" />
- </button>
- <span className="text-xs font-bold px-3 py-1.5 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 rounded-xl border border-emerald-200 dark:border-emerald-800">
- Halaman {pagination.current_page} dari {pagination.last_page}
- </span>
- <button
- disabled={pagination.current_page === pagination.last_page}
- onClick={() => setPage((p) => Math.min(pagination.last_page, p + 1))}
- aria-label="Halaman Selanjutnya"
- className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
- >
- <ChevronRight className="size-5 text-emerald-600" />
- </button>
+ <div className="w-full">
+ <AppPagination
+ currentPage={pagination.current_page}
+ totalPages={pagination.last_page}
+ totalItems={pagination.total || 0}
+ itemsPerPage={perPage}
+ onPageChange={(p) => setPage(p)}
+ onItemsPerPageChange={(val) => { setPerPage(val); setPage(1) }}
+ />
  </div>
  </div>
  )}
@@ -817,7 +809,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  <TableHead className="py-3 px-4">Penulis &amp; Penerbit</TableHead>
  <TableHead className="py-3 px-4">Modul Ajar</TableHead>
  <TableHead className="py-3 px-4 text-center">Status</TableHead>
- <TableHead className="py-3 px-4 text-right">Aksi</TableHead>
+ <TableHead className="py-3 px-4 text-right"></TableHead>
  </TableRow>
  </TableHeader>
  <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 text-sm">
@@ -932,7 +924,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
  Judul Referensi <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  type="text"
  name="judul"
  placeholder="Contoh: Buku Paket Matematika Kurikulum Merdeka SMP Kelas VII"
@@ -949,7 +941,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
  Penulis / Pengarang
  </label>
- <input
+ <IconInput
  type="text"
  name="penulis"
  placeholder="Contoh: Dr. Ahmad Dahlan"
@@ -963,7 +955,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
  Penerbit
  </label>
- <input
+ <IconInput
  type="text"
  name="penerbit"
  placeholder="Contoh: Kemendikbudristek / Erlangga"
@@ -980,7 +972,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
  Tahun Terbit
  </label>
- <input
+ <IconInput
  type="number"
  name="tahun"
  min="1900"
@@ -1013,7 +1005,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
  Tautan URL Eksternal / Website / Jurnal
  </label>
- <input
+ <IconInput
  type="url"
  name="url"
  placeholder="https://..."

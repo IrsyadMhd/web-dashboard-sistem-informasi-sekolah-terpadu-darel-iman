@@ -6,6 +6,7 @@ import { authService } from '../../services/authService'
 import { Button } from '@/components/ui/button'
 import { Alert, AlertContent, AlertDescription, AlertIndicator } from '@/components/ui/alert'
 import { Card } from '@/components/ui/card'
+import { IconInput } from '@/components/ui/IconField'
 
 export default function ChangePasswordCard() {
  const [form, setForm] = useState({
@@ -53,7 +54,7 @@ export default function ChangePasswordCard() {
  setForm({ oldPassword: '', newPassword: '', confirmPassword: '' })
  setAlertState({
  status: 'success',
- message: 'Password Anda telah berhasil diperbarui di server database.',
+ message: 'Password Anda telah berhasil diperbarui.',
  })
  setTimeout(() => {
  setUpdated(false)
@@ -117,7 +118,7 @@ export default function ChangePasswordCard() {
  </button>
  </div>
  <div className="relative">
- <input
+ <IconInput
  type={showOld ? 'text' : 'password'}
  value={form.oldPassword}
  onChange={(e) => setForm({ ...form, oldPassword: e.target.value })}
@@ -142,7 +143,7 @@ export default function ChangePasswordCard() {
  Password Baru
  </label>
  <div className="relative">
- <input
+ <IconInput
  type={showNew ? 'text' : 'password'}
  value={form.newPassword}
  onChange={(e) => setForm({ ...form, newPassword: e.target.value })}
@@ -168,7 +169,7 @@ export default function ChangePasswordCard() {
  Konfirmasi Password Baru
  </label>
  <div className="relative">
- <input
+ <IconInput
  type={showConfirm ? 'text' : 'password'}
  value={form.confirmPassword}
  onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}

@@ -18,6 +18,7 @@ import {
 import api from '../../services/api'
 import { KpiStatCard } from '../app'
 import { Badge } from '../ui/badge'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const NOMINAL_PRESETS = [10000, 25000, 50000, 100000, 200000]
 const BANK_OPTIONS = [
@@ -534,7 +535,7 @@ export default function StudentWalletWorkspace({ studentId, student }) {
 
               {isCustomNominal && (
                 <div className="pt-2">
-                  <input
+                  <IconInput
                     type="text"
                     inputMode="numeric"
                     value={customNominalText}
@@ -697,7 +698,7 @@ export default function StudentWalletWorkspace({ studentId, student }) {
             </div>
             <div className="space-y-1.5">
               <label className="text-xs font-extrabold text-slate-700 dark:text-slate-300">Nominal Limit Harian Baru</label>
-              <input
+              <IconInput
                 type="text"
                 inputMode="numeric"
                 value={reqDailyLimit}
@@ -708,7 +709,7 @@ export default function StudentWalletWorkspace({ studentId, student }) {
             </div>
             <div className="space-y-1.5">
               <label className="text-xs font-extrabold text-slate-700 dark:text-slate-300">Alasan (Opsional)</label>
-              <textarea
+              <IconTextarea
                 rows={3}
                 value={reqReason}
                 onChange={(e) => setReqReason(e.target.value)}

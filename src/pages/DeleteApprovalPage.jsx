@@ -1,6 +1,7 @@
 import {
   KpiStatCard
 } from '../components/app'
+import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import React, { useState, useEffect, useMemo } from 'react'
 import {
   motion,
@@ -38,6 +39,7 @@ import {
 import {
   Badge
 } from '@/components/ui/badge'
+import { IconTextarea } from '@/components/ui/IconField'
 
 const containerVariants = {
  hidden: { opacity: 0 },
@@ -379,47 +381,24 @@ export default function DeleteApprovalPage() {
  </motion.div>
 
  {/* ── Modern Hero Card ── */}
- <motion.div
- variants={itemVariants}
- className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden"
- >
-
- <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
- <div className="flex items-start gap-4 min-w-0">
- <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
- 
-            <ShieldAlert className="h-6 w-6 text-white" />
- </div>
- <div className="min-w-0">
- <div className="flex items-center gap-2.5 flex-wrap">
- <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
- Persetujuan Penghapusan Data
- </h1>
- <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
- 
-                  <ShieldCheck className="h-3.5 w-3.5 text-white" />
- Superadmin Panel
- </span>
- </div>
- <p className="mt-1 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 w-full leading-relaxed">
- Tinjau dan verifikasi permohonan hapus data entitas penting dari seluruh unit. Penghapusan dieksekusi secara soft-delete teratur setelah disetujui Superadmin.
- </p>
- </div>
- </div>
-
- <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
- <button
- type="button"
- onClick={fetchRequests}
- disabled={loading}
- className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 text-xs font-black text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 dark:text-emerald-200 shadow-2xs transition-all cursor-pointer"
- >
- <RefreshCw className={`h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 ${loading ? 'animate-spin' : ''}`} />
- <span>Segarkan Data</span>
- </button>
- </div>
- </div>
- </motion.div>
+ <HeroUiHeader
+   variants={itemVariants}
+   title="Persetujuan Penghapusan Data"
+   description="Tinjau dan verifikasi permohonan hapus data entitas penting dari seluruh unit. Penghapusan dilakukan secara aman dan terpantau setelah disetujui Superadmin."
+   icon={ShieldAlert}
+   roleBadge={{ text: 'Superadmin Panel', icon: ShieldCheck }}
+   actions={
+     <button
+       type="button"
+       onClick={fetchRequests}
+       disabled={loading}
+       className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3.5 py-2 text-xs font-black text-white shadow-sm transition-all active:scale-95 cursor-pointer disabled:opacity-60"
+     >
+       <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+       <span>Segarkan Data</span>
+     </button>
+   }
+ />
 
  {/* ── KPI Summary Cards ── */}
  <motion.div variants={itemVariants}>
@@ -443,7 +422,7 @@ export default function DeleteApprovalPage() {
  <ModernKpiCard
  icon={CheckCircle2}
  label="Telah Disetujui"
- subtext="Data berhasil di soft-delete"
+ subtext="Data berhasil dihapus"
  value={metrics.approved}
  tag={`${metrics.approved} Selesai`}
  tone="emerald"
@@ -691,7 +670,7 @@ export default function DeleteApprovalPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  Alasan Penolakan <span className="text-rose-500">*</span>
  </label>
- <textarea
+ <IconTextarea
  rows={3}
  value={rejectionModal.reason}
  onChange={(e) => setRejectionModal({ ...rejectionModal, reason: e.target.value })}

@@ -1414,7 +1414,7 @@ export default function MasterHakAksesPage() {
  return (
  <div
  key={modulName}
- className="flex flex-col overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-white dark:bg-[#1B2433] shadow-xs"
+ className="flex flex-col overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/80 bg-white dark:bg-[#1B2433] shadow-xs"
  >
  <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-900/50 px-4 py-3 dark:border-emerald-800/60">
  <div className="flex items-center gap-2">
@@ -1468,7 +1468,7 @@ export default function MasterHakAksesPage() {
  {activeTab === 'akun' && (
  <div className="space-y-4">
  {educationUnits.length > 0 && (
- <div className="flex flex-col gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between dark:bg-[#1B2433]">
+ <div className="flex flex-col gap-2 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/80 dark:border-emerald-700/80 bg-white p-4 shadow-md shadow-emerald-500/10 sm:flex-row sm:items-center sm:justify-between dark:bg-[#1B2433]">
  <div className="flex items-center gap-2">
  <Building className="size-4 text-emerald-700 dark:text-emerald-400" />
  <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
@@ -1909,7 +1909,7 @@ function RoleFormModal({
       disableBackdropClose={isSubmitting}
       hideCloseButton={isSubmitting}
       subHeader={
-        <div className="flex items-center gap-1.5 border-b border-emerald-200/80 bg-emerald-50/80 px-6 py-2.5 dark:border-emerald-800/60 dark:bg-emerald-950/40 overflow-x-auto">
+        <div className="flex items-center gap-1.5 border-b border-emerald-200/80 bg-emerald-50/80 px-6 py-2.5 dark:border-emerald-700/80 dark:bg-emerald-950/40 overflow-x-auto shadow-md shadow-emerald-500/10">
           {[
             { id: 'policy', label: '1. Kebijakan & Scope' },
             { id: 'permissions', label: `2. Izin Modul (${selectedPerms.length})` },
@@ -1993,6 +1993,7 @@ function RoleFormModal({
  <option value={6}>Tingkat 6 — Musyrif Asrama / Kepengasuhan</option>
  <option value={7}>Tingkat 7 — Orang Tua / Wali Murid</option>
  <option value={8}>Tingkat 8 — Siswa / Peserta Didik</option>
+
  <option value={9}>Tingkat 9 — Alumni Lembaga</option>
  </AppSelect>
  </div>

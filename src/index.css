@@ -40,6 +40,16 @@
   --color-danger: #DC2626;
   --color-info: #2563EB;
 
+  /* SIMSIT Canonical Education Unit Brand Tokens */
+  --color-unit-tkit: #065F46;
+  --color-unit-taud: #047857;
+  --color-unit-sdit: #2563EB;
+  --color-unit-mit: #F59E0B;
+  --color-unit-smpit: #0284C7;
+  --color-unit-smait: #9333EA;
+  --color-unit-ponpes: #064E3B;
+  --color-unit-mahad: #334155;
+
   /* SIMSIT Radius Hierarchy Tokens */
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -69,6 +79,16 @@
   --color-warning: #D97706;
   --color-danger: #DC2626;
   --color-info: #2563EB;
+
+  /* SIMSIT Canonical Education Unit Brand Tokens */
+  --color-unit-tkit: #065F46;
+  --color-unit-taud: #047857;
+  --color-unit-sdit: #2563EB;
+  --color-unit-mit: #F59E0B;
+  --color-unit-smpit: #0284C7;
+  --color-unit-smait: #9333EA;
+  --color-unit-ponpes: #064E3B;
+  --color-unit-mahad: #334155;
   --bg-light: #F2FBF7;
   --card-light: #FFFFFF;
   --bg-dark: #0F172A;
@@ -558,6 +578,16 @@ th {
   --color-warning: #D97706;
   --color-danger: #DC2626;
   --color-info: #2563EB;
+
+  /* SIMSIT Canonical Education Unit Brand Tokens */
+  --color-unit-tkit: #065F46;
+  --color-unit-taud: #047857;
+  --color-unit-sdit: #2563EB;
+  --color-unit-mit: #F59E0B;
+  --color-unit-smpit: #0284C7;
+  --color-unit-smait: #9333EA;
+  --color-unit-ponpes: #064E3B;
+  --color-unit-mahad: #334155;
   --bg-light: #F2FBF7;
   --card-light: #FFFFFF;
   --bg-dark: #0F172A;
@@ -1394,7 +1424,7 @@ th {
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--bg-light);
   color: #0F172A;
   margin: 0;
@@ -1513,7 +1543,7 @@ body {
   margin: 4px 0 0;
   font-size: 0.86rem;
   line-height: 1.35;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-heading);
 }
 
 .sidebar .menu-list,
@@ -1790,7 +1820,7 @@ body {
 .topbar h2 {
   margin: 2px 0 0;
   font-size: 1rem;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-heading);
 }
 
 .topbar-user {
@@ -1944,7 +1974,7 @@ body {
   margin: 7px 0 4px;
   font-size: 1.9rem;
   color: var(--green-700);
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-heading);
 }
 
 .stat-subtitle {
@@ -1953,7 +1983,7 @@ body {
 
 .panel h3 {
   margin: 0 0 12px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-heading);
 }
 
 .showcase-headline {
@@ -2003,7 +2033,7 @@ body {
 
 .showcase-title {
   margin-bottom: 12px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-heading);
   font-size: 0.9rem;
   letter-spacing: 0.08em;
   font-weight: 700;
@@ -2211,7 +2241,7 @@ body {
 
 .login-card h2 {
   margin: 12px 0 8px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-heading);
 }
 
 .login-card > p {
@@ -2267,7 +2297,7 @@ body {
 
 .berita-publik-header h1 {
   margin: 10px 0 6px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-heading);
 }
 
 .berita-publik-header p {
@@ -2289,7 +2319,7 @@ body {
   margin: 8px 0 8px;
   font-size: 1rem;
   color: #1e4435;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-heading);
 }
 
 .berita-card p {
@@ -2871,7 +2901,7 @@ body {
   --ar-muted: #6c7891;
   --ar-border: #e6eaf0;
   color: var(--ar-text);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
 }
 
 .attendance-report-header,
@@ -3911,7 +3941,7 @@ body {
 
 .student-form-section h4 {
   margin: 0 0 12px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-heading);
   font-size: 0.92rem;
   color: #234939;
 }
@@ -4043,7 +4073,7 @@ body {
 
 .profil-popup-head h4 {
   margin: 0;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-heading);
   color: #1f4636;
 }
 
@@ -4091,7 +4121,7 @@ body {
 
 .kartu-siswa h5 {
   margin: 0;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-heading);
 }
 
 .kartu-siswa p {
@@ -6672,4 +6702,14 @@ input:-webkit-autofill:active {
   background-color: #1e293b !important;
   color: #e2e8f0 !important;
   border-color: #334155 !important;
+}
+
+/* Prevent duplicate native clear (X) button on <input type="search"> alongside custom React clear button */
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-results-button,
+input[type='search']::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
 }

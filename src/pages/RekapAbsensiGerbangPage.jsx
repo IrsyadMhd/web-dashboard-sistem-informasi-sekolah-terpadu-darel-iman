@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import { SmartScrollFab } from "../components/common"
 import AppModal from '../components/app/AppModal'
@@ -141,6 +142,7 @@ import {
   printCleanTable,
   downloadPdfTable
 } from '../utils/printHelper'
+import { IconInput } from '@/components/ui/IconField'
 
 
 const MODAL_PAGE_SIZE = 10
@@ -488,10 +490,8 @@ export default function RekapAbsensiGerbangPage() {
  ], [])
 
  const perPageOptions = useMemo(() => [
- { value: 5, label: '5' },
  { value: 10, label: '10' },
- { value: 15, label: '15' },
- { value: 25, label: '25' },
+ { value: 20, label: '20' },
  { value: 50, label: '50' },
  { value: 100, label: '100' },
  ], [])
@@ -682,7 +682,7 @@ export default function RekapAbsensiGerbangPage() {
  const res = await studentService.getDaftar({
  search: studentSearch,
  unit_id: selectedUnit || undefined,
- per_page: 15,
+ per_page: 10,
  })
  const list = res?.data?.data || res?.data || []
  setStudentsList(Array.isArray(list) ? list : [])
@@ -1578,7 +1578,7 @@ export default function RekapAbsensiGerbangPage() {
  <button
  type="submit"
  disabled={processingScan || !cardInput.trim()}
- className="absolute right-1.5 inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-[#1B2433] px-4 py-2 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+ className="absolute right-1.5 inline-flex items-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-[#1B2433] px-4 py-2 text-xs font-extrabold border border-slate-300 dark:border-slate-700 hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
  >
  {processingScan ? (
  <span className="size-3.5 animate-spin rounded-full border-2 border-emerald-200/80 border-t-transparent" />
@@ -1791,7 +1791,7 @@ export default function RekapAbsensiGerbangPage() {
                       {label}
                     </span>
 
-                    <strong className={`text-xl sm:text-2xl md:text-3xl font-black tabular-nums tracking-tight block ${style.val}`}>
+                    <strong className={`text-3xl sm:text-4xl font-black tabular-nums tracking-tight block ${style.val}`}>
                       {formatAngka(value)}
                     </strong>
                   </div>
@@ -2266,7 +2266,7 @@ export default function RekapAbsensiGerbangPage() {
                       </TableHead>
                       <TableHead className="py-3 px-4 text-center font-black text-xs uppercase tracking-wider">Waktu Scan Gerbang</TableHead>
                       <TableHead className="py-3 px-4 text-center font-black text-xs uppercase tracking-wider">Status</TableHead>
-                      <TableHead className="w-20 py-3 px-4 text-center font-black text-xs uppercase tracking-wider">Aksi</TableHead>
+                      <TableHead className="w-20 py-3 px-4 text-center font-black text-xs uppercase tracking-wider"></TableHead>
                     </TableRow>
                   </TableHeader>
 
@@ -2417,12 +2417,13 @@ export default function RekapAbsensiGerbangPage() {
  <span className="font-semibold text-slate-700 dark:text-slate-200">{formatAngka(sortedRows.length)}</span> data
  </div>
  <div className="flex items-center justify-center gap-2">
- <Pagination
- currentPage={currentPage}
- totalPages={totalPages}
- onPageChange={(page) => setCurrentPage(page)}
- sideLayout="icon"
- />
+ <AppPagination
+          currentPage={currentPage}
+          totalItems={sortedRows.length}
+          itemsPerPage={perPage}
+          onPageChange={(p) => setCurrentPage(p)}
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 99999 : Number(val) || 10); setCurrentPage(1) }}
+        />
  </div>
  </div>
  </motion.div>
@@ -2430,7 +2431,7 @@ export default function RekapAbsensiGerbangPage() {
  {/* Summary Card Interactive Datatable Modal */}
  {cardModal.isOpen && (
  <Backdrop isOpen={cardModal.isOpen} onOpenChange={closeCardModal} className="z-[70] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
- <Dialog
+ <AppModal
  isOpen={cardModal.isOpen}
  onOpenChange={(open) => !open && closeCardModal()}
  showCloseButton={false}
@@ -2438,8 +2439,8 @@ export default function RekapAbsensiGerbangPage() {
  >
  <DialogHeader className="p-5 flex flex-row items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 shrink-0">
  <div className="flex items-center gap-3">
- <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-md shadow-xs shrink-0">
- <Sparkles className="size-5 text-emerald-600" />
+ <div className="flex size-11 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm shrink-0">
+ <Sparkles className="size-5 text-white" />
  </div>
  <div>
  <div className="flex items-center gap-2 flex-wrap">
@@ -2459,9 +2460,9 @@ export default function RekapAbsensiGerbangPage() {
  type="button"
  onClick={closeCardModal}
  aria-label="Tutup modal"
- className="size-9 flex items-center justify-center rounded-xl bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 hover:scale-105 active:scale-95 transition-all duration-200 shadow-sm cursor-pointer shrink-0"
+ className="size-9 flex items-center justify-center rounded-xl bg-white/20 hover:bg-rose-500 text-white border border-white/25 active:scale-95 transition-all duration-200 shadow-xs cursor-pointer shrink-0"
  >
- <X className="size-4 text-rose-600" strokeWidth={2.25} />
+ <X className="size-4 text-white" strokeWidth={2.25} />
  </button>
  </DialogHeader>
 
@@ -2491,7 +2492,7 @@ export default function RekapAbsensiGerbangPage() {
  </div>
 
  {/* Modal Datatable */}
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/80">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <TableRoot className="w-full text-left text-xs">
  <TableHeader className="bg-white dark:bg-[#1B2433] border-b border-emerald-200/80 dark:border-emerald-800/60 dark:from-emerald-950/80 dark:via-teal-950/60 dark:to-emerald-950/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 font-extrabold uppercase">
  <TableRow>
@@ -2591,7 +2592,7 @@ export default function RekapAbsensiGerbangPage() {
  </button>
  </div>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  </Backdrop>
  )}
 
@@ -2840,7 +2841,7 @@ export default function RekapAbsensiGerbangPage() {
  <label htmlFor="sched-jam-masuk" className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
  Jam Masuk Sekolah <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  id="sched-jam-masuk"
  type="time"
  required
@@ -2853,7 +2854,7 @@ export default function RekapAbsensiGerbangPage() {
  <label htmlFor="sched-toleransi" className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
  Toleransi Keterlambatan (Menit) <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  id="sched-toleransi"
  type="number"
  required
@@ -2868,7 +2869,7 @@ export default function RekapAbsensiGerbangPage() {
  <label htmlFor="sched-jam-pulang" className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
  Jam Pulang Sekolah <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  id="sched-jam-pulang"
  type="time"
  required
@@ -2881,7 +2882,7 @@ export default function RekapAbsensiGerbangPage() {
  <label htmlFor="sched-cutoff" className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
  Batas Jam Cutoff Alpha <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  id="sched-cutoff"
  type="time"
  required
@@ -2914,7 +2915,7 @@ export default function RekapAbsensiGerbangPage() {
  <h4 className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
  <Layers className="h-4 w-4 text-emerald-600" /> Ringkasan Jam Seluruh Unit
  </h4>
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/80">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <TableRoot className="w-full text-left text-xs text-slate-600 dark:text-slate-300">
  <TableHeader className="bg-white dark:bg-[#1B2433] border-b border-emerald-200/80 dark:border-emerald-800/60 dark:from-emerald-950/80 dark:via-teal-950/60 dark:to-emerald-950/80 text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300">
  <TableRow>

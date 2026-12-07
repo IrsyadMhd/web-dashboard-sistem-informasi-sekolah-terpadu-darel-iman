@@ -18,6 +18,7 @@ import AppModal from '../app/AppModal'
 import { FieldLabel, FieldDescription } from '@/components/ui/field'
 import { dashboardPemantauanService } from '../../services/dashboardPemantauanService'
 import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const BULAN_LIST = [
 	{ value: '1', label: 'Januari' },
@@ -28,10 +29,12 @@ const BULAN_LIST = [
 	{ value: '6', label: 'Juni' },
 	{ value: '7', label: 'Juli' },
 	{ value: '8', label: 'Agustus' },
+
 	{ value: '9', label: 'September' },
 	{ value: '10', label: 'Oktober' },
 	{ value: '11', label: 'November' },
 	{ value: '12', label: 'Desember' },
+
 ]
 
 export default function InputLaporanBulananModal({
@@ -267,7 +270,7 @@ export default function InputLaporanBulananModal({
 							<FieldLabel className="text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1.5 block">
 								Tahun Laporan
 							</FieldLabel>
-							<input
+							<IconInput
 								type="number"
 								min="2020"
 								max="2035"
@@ -300,7 +303,7 @@ export default function InputLaporanBulananModal({
 						<FieldLabel className="text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1.5 block">
 							Judul Laporan <span className="text-rose-500">*</span>
 						</FieldLabel>
-						<input
+						<IconInput
 							type="text"
 							value={judulLaporan}
 							onChange={(e) => setJudulLaporan(e.target.value)}
@@ -321,7 +324,7 @@ export default function InputLaporanBulananModal({
 						<FieldLabel className="text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1.5 block">
 							Ringkasan Capaian &amp; Kinerja Unit <span className="text-rose-500">*</span>
 						</FieldLabel>
-						<textarea
+						<IconTextarea
 							rows={4}
 							value={ringkasanLaporan}
 							onChange={(e) => setRingkasanLaporan(e.target.value)}
@@ -346,7 +349,7 @@ export default function InputLaporanBulananModal({
 						<FieldLabel className="text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1.5 block">
 							Kendala Lapangan &amp; Rencana Tindak Lanjut Solutif
 						</FieldLabel>
-						<textarea
+						<IconTextarea
 							rows={3}
 							value={tindakLanjut}
 							onChange={(e) => setTindakLanjut(e.target.value)}
@@ -392,7 +395,7 @@ export default function InputLaporanBulananModal({
 							</p>
 						</div>
 					) : (
-						<div className="overflow-x-auto rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs">
+						<div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
 							<table className="w-full text-left text-xs">
 								<thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 border-b-2 border-emerald-200/90 text-emerald-900 dark:text-emerald-200 font-black">
 									<tr>

@@ -11,6 +11,7 @@ import ActionDropdown from '../components/app/ActionDropdown'
 import {
   AppModal,
   AppDataTable,
+  AppPagination,
 } from '../components/app'
 import {
   AlertCircle,
@@ -152,6 +153,7 @@ import {
   parseCameraError,
   isBarcodeDetectorSupported
 } from '../utils/cameraHelper'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 function calculatePekanFromDate(dateStr) {
   if (!dateStr) return { pekan: 1, semester: 1, label: 'Pekan 01 (Semester Ganjil)' }
@@ -392,15 +394,18 @@ const ATTENDANCE_BULAN_OPTIONS = [
   { value: '12', label: 'Desember 2026 (PAS 1)' },
   { value: '01', label: 'Januari 2027 (Awal Semester 2)' },
   { value: '02', label: 'Februari 2027 🌙 (Ramadhan 1448 H)' },
+
   { value: '03', label: 'Maret 2027 🕌 (Idul Fitri 1448 H)' },
   { value: '04', label: 'April 2027' },
   { value: '05', label: 'Mei 2027' },
   { value: '06', label: 'Juni 2027 (PAT & Rapor Kenaikan Kelas)' },
+
 ]
 
 const ATTENDANCE_SEMESTER_OPTIONS = [
   { value: '1', label: 'Semester 1 (Ganjil) - Juli s/d Desember 2026' },
   { value: '2', label: 'Semester 2 (Genap) - Januari s/d Juni 2027' },
+
 ]
 
 const MODERN_KPI_TONES = {
@@ -693,7 +698,7 @@ const MateriModalForm = React.memo(function MateriModalForm({
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg p-2 text-slate-400 hover:text-slate-700 hover:bg-white hover:bg-emerald-50/60/60 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0 ml-2 h-9 px-3.5"
+          className="rounded-xl p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-200 hover:bg-slate-300 /60 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0 ml-2 h-9 px-3.5"
           title="Tutup (Esc)"
         >
           <X className="size-5" />
@@ -727,7 +732,7 @@ const MateriModalForm = React.memo(function MateriModalForm({
               Pekan Ke- (Otomatis) <span className="text-rose-500">*</span>
             </label>
             <div className="flex items-center gap-2">
-              <input
+              <IconInput
                 id="materi-urutan"
                 type="number"
                 min={1}
@@ -751,7 +756,7 @@ const MateriModalForm = React.memo(function MateriModalForm({
           <label htmlFor="materi-judul" className="font-bold block mb-1.5 text-slate-800 dark:text-slate-200">
             Judul Materi Pembelajaran <span className="text-rose-500">*</span>
           </label>
-          <input
+          <IconInput
             id="materi-judul"
             type="text"
             required
@@ -766,7 +771,7 @@ const MateriModalForm = React.memo(function MateriModalForm({
           <label htmlFor="materi-ringkasan" className="font-bold block mb-1.5 text-slate-800 dark:text-slate-200">
             Ringkasan Materi
           </label>
-          <textarea
+          <IconTextarea
             id="materi-ringkasan"
             rows={2}
             value={form.ringkasan || ''}
@@ -780,7 +785,7 @@ const MateriModalForm = React.memo(function MateriModalForm({
           <label htmlFor="materi-isi" className="font-bold block mb-1.5 text-slate-800 dark:text-slate-200">
             Isi atau Catatan Materi Lengkap
           </label>
-          <textarea
+          <IconTextarea
             id="materi-isi"
             rows={4}
             value={form.isi || ''}
@@ -795,7 +800,7 @@ const MateriModalForm = React.memo(function MateriModalForm({
             <label htmlFor="materi-file" className="font-bold block mb-1.5 text-slate-800 dark:text-slate-200">
               Tautan Dokumen / Modul PDF
             </label>
-            <input
+            <IconInput
               id="materi-file"
               type="url"
               value={form.file || form.link || ''}
@@ -808,7 +813,7 @@ const MateriModalForm = React.memo(function MateriModalForm({
             <label htmlFor="materi-video" className="font-bold block mb-1.5 text-slate-800 dark:text-slate-200">
               URL Video (YouTube Embed)
             </label>
-            <input
+            <IconInput
               id="materi-video"
               type="url"
               value={form.video || ''}
@@ -850,7 +855,7 @@ const MateriModalForm = React.memo(function MateriModalForm({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 sm:flex-initial px-5 py-2.5 rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 dark:border-emerald-700/80 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition shadow-xs active:scale-[0.98]"
+            className="flex-1 sm:flex-initial px-5 py-2.5 rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 dark:border-emerald-700/80 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold dark:hover:bg-slate-700 transition shadow-xs active:scale-[0.98]"
           >
             Batal
           </button>
@@ -5501,12 +5506,12 @@ export default function TeacherTeachingWorkspacePage() {
                 </strong>{' '}
                 dari <strong className="text-slate-900 dark:text-white">{historySessions.length}</strong> sesi pertemuan
               </div>
-              <Pagination
+              <AppPagination
                 currentPage={historySessionsPage}
                 totalPages={Math.max(1, Math.ceil(historySessions.length / historySessionsPerPage))}
+                totalItems={historySessions.length}
+                itemsPerPage={historySessionsPerPage}
                 onPageChange={setHistorySessionsPage}
-                sideLayout="full"
-                variant="compact"
               />
             </div>
           )}
@@ -7498,7 +7503,7 @@ export default function TeacherTeachingWorkspacePage() {
                 </div>
               </div>
 
-              <div className="flex overflow-x-auto border-b border-emerald-200/80 dark:border-emerald-800/60 text-xs font-bold dark:border-emerald-800/60">
+              <div className="flex overflow-x-auto border-b border-emerald-200/80 dark:border-emerald-700/80 text-xs font-bold dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
                 {[['presensi', 'Data Presensi'], ['verifikasi', 'Verifikasi Guru'], ['riwayat', 'Riwayat Sesi'], ['catatan', 'Catatan Siswa']].map(([id, label]) => (
                   <button key={id} type="button" onClick={() => setAttendanceCenterTab(id)} className={`shrink-0 border-b-2 px-3 pb-2.5 transition ${attendanceCenterTab === id ? 'border-slate-600 text-emerald-700 dark:text-emerald-400' : 'border-transparent text-slate-400 hover:text-slate-600'}`}>{label}</button>
                 ))}
@@ -7515,16 +7520,16 @@ export default function TeacherTeachingWorkspacePage() {
                     ].map((method) => {
                       const Icon = method.icon
                       const active = selectedMethod === method.id
-                      return <button key={method.id} type="button" onClick={() => { setSelectedMethod(method.id); setScanInput(''); setLastScannedResult(null); if (method.id !== 'rollcall') setTimeout(() => scanInputRef.current?.focus(), 50) }} className={`flex items-start gap-3 rounded-xl border p-3 text-left transition ${active ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 ring-1 ring-emerald-500 dark:bg-emerald-950/30' : 'border-emerald-200/80 hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-slate-800'}`}><span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${active ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-700'}`}><Icon className="h-5 w-5" /></span><span><strong className="block text-xs text-slate-900 dark:text-white">{method.label}</strong><span className="text-[10px] text-slate-400">{method.description}</span></span></button>
+                      return <button key={method.id} type="button" onClick={() => { setSelectedMethod(method.id); setScanInput(''); setLastScannedResult(null); if (method.id !== 'rollcall') setTimeout(() => scanInputRef.current?.focus(), 50) }} className={`flex items-start gap-3 rounded-xl border p-3 text-left transition ${active ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 ring-1 ring-emerald-500 dark:bg-emerald-950/30' : 'border-emerald-200/80 hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-slate-800'}`}><span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${active ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-700'}`}><Icon className="h-5 w-5" /></span><span><strong className="block text-xs text-slate-900 dark:text-white">{method.label}</strong><span className="text-[10px] text-slate-400">{method.description}</span></span></button>
                     })}
                   </div>
 
                   {selectedMethod !== 'rollcall' && <div className={`mt-3 space-y-2.5 rounded-xl border p-3.5 ${selectedMethod === 'qr' ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 dark:border-emerald-800/60 dark:bg-emerald-950/30' : 'border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/50 dark:border-emerald-800/60 dark:bg-sky-950/30'}`}>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">{selectedMethod === 'qr' ? <QrCode className="h-4 w-4 text-emerald-600" /> : <Wifi className="h-4 w-4 animate-pulse text-sky-600" />}<span className="text-xs font-bold text-slate-900 dark:text-white">{selectedMethod === 'qr' ? 'Pemindai QR Code Kartu Siswa' : 'Pembaca RFID Reader Standby'}</span></div>
-                      {selectedMethod === 'qr' ? <button type="button" onClick={openQrCamera} className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"><Camera className="h-3.5 w-3.5" /> Live Kamera</button> : <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-sky-900 dark:text-sky-300">● Ready to Tap</span>}
+                      {selectedMethod === 'qr' ? <button type="button" onClick={openQrCamera} className="flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"><Camera className="h-3.5 w-3.5" /> Live Kamera</button> : <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-sky-900 dark:text-sky-300">● Ready to Tap</span>}
                     </div>
-                    <form onSubmit={handleCardScan} className="flex gap-2"><input ref={scanInputRef} value={scanInput} onChange={(event) => setScanInput(event.target.value)} autoFocus autoComplete="off" placeholder={selectedMethod === 'qr' ? 'Scan QR code via scanner USB atau ketik NISN...' : 'Tap kartu RFID siswa pada reader...'} className="h-9 min-w-0 flex-1 rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-3 text-xs font-semibold outline-none focus:border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white" /><button type="submit" disabled={!scanInput.trim() || scanProcessing} className="min-w-20 rounded-lg bg-emerald-600 px-4 text-xs font-bold text-white disabled:opacity-50 border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium">{scanProcessing ? <RefreshCw className="mx-auto h-3.5 w-3.5 animate-spin" /> : selectedMethod === 'qr' ? 'Absen' : 'Tap RFID'}</button></form>
+                    <form onSubmit={handleCardScan} className="flex gap-2"><IconInput ref={scanInputRef} value={scanInput} onChange={(event) => setScanInput(event.target.value)} autoFocus autoComplete="off" placeholder={selectedMethod === 'qr' ? 'Scan QR code via scanner USB atau ketik NISN...' : 'Tap kartu RFID siswa pada reader...'} className="h-9 min-w-0 flex-1 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-3 text-xs font-semibold outline-none focus:border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white" /><button type="submit" disabled={!scanInput.trim() || scanProcessing} className="min-w-20 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white disabled:opacity-50 border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium">{scanProcessing ? <RefreshCw className="mx-auto h-3.5 w-3.5 animate-spin" /> : selectedMethod === 'qr' ? 'Absen' : 'Tap RFID'}</button></form>
                     {lastScannedResult && <div className={`rounded-lg px-3 py-2 text-xs font-semibold ${lastScannedResult.error ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`}>{lastScannedResult.error ? lastScannedResult.message : `${lastScannedResult.student?.nama_lengkap || lastScannedResult.student?.full_name} berhasil dicatat.`}</div>}
                   </div>}
                 </section>
@@ -7660,7 +7665,7 @@ export default function TeacherTeachingWorkspacePage() {
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-3 pt-3">
                     <div className="md:col-span-2">
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Pertemuan Ke-</label>
-                      <input
+                      <IconInput
                         type="number"
                         min="1"
                         max="36"
@@ -7671,7 +7676,7 @@ export default function TeacherTeachingWorkspacePage() {
                     </div>
                     <div className="md:col-span-4">
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Materi / Topik Bahasan</label>
-                      <input
+                      <IconInput
                         type="text"
                         value={attendanceTopic}
                         onChange={(e) => setAttendanceTopic(e.target.value)}
@@ -7681,7 +7686,7 @@ export default function TeacherTeachingWorkspacePage() {
                     </div>
                     <div className="md:col-span-6">
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Catatan Jurnal KBM / Penutup Pelajaran</label>
-                      <input
+                      <IconInput
                         type="text"
                         value={attendanceMeetingNotes}
                         onChange={(e) => setAttendanceMeetingNotes(e.target.value)}
@@ -7820,7 +7825,7 @@ export default function TeacherTeachingWorkspacePage() {
                       return (
                         <div
                           key={student.id}
-                          className="rounded-xl border border-emerald-200/80 bg-white p-3.5 mb-2.5 shadow-xs dark:border-emerald-800/60 dark:bg-[#151F2E]"
+                          className="rounded-[22px] border-2 border-emerald-300 bg-white p-3.5 mb-2.5 shadow-xs dark:border-emerald-700/80 dark:bg-[#151F2E]"
                         >
                           <div className="flex items-start justify-between gap-2.5">
                             <div className="flex items-center gap-2.5 min-w-0">
@@ -8134,12 +8139,10 @@ export default function TeacherTeachingWorkspacePage() {
                       </div>
 
                       <div className="flex items-center">
-                        <Pagination
+                        <AppPagination
                           currentPage={attendancePage}
                           totalPages={totalAttendancePages}
                           onPageChange={setAttendancePage}
-                          sideLayout="full"
-                          variant="default"
                         />
                       </div>
                     </div>
@@ -8154,7 +8157,7 @@ export default function TeacherTeachingWorkspacePage() {
                   <button
                     type="button"
                     onClick={handleSaveAttendance}
-                    className="flex h-9 items-center gap-2 rounded-lg bg-emerald-600 dark:bg-slate-100 dark:text-slate-900 dark: px-5 text-xs font-bold shadow-sm transition hover:from-emerald-700 hover:to-teal-800 text-white border border-emerald-200/80 dark:border-emerald-800/60 text-sm font-medium"
+                    className="flex h-9 items-center gap-2 rounded-xl bg-emerald-600 px-5 text-xs font-bold shadow-sm transition hover:bg-emerald-700 hover:to-teal-800 text-white border border-emerald-200/80 dark:border-emerald-800/60 text-sm font-medium"
                   >
                     <Save className="h-4 w-4" />
                     Simpan Presensi
@@ -8217,7 +8220,7 @@ export default function TeacherTeachingWorkspacePage() {
                     <button
                       type="button"
                       onClick={handleSaveAttendance}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
                     >
                       <Save className="h-4 w-4" /> Simpan & Finalisasi
                     </button>
@@ -8242,7 +8245,7 @@ export default function TeacherTeachingWorkspacePage() {
                             <p className="truncate text-xs font-bold text-slate-900 dark:text-white">{student.nama_lengkap}</p>
                             <span className="text-[10px] text-slate-400">Status: <strong>{record.status}</strong></span>
                           </div>
-                          <input
+                          <IconInput
                             type="text"
                             value={record.notes || ''}
                             onChange={(e) => {
@@ -8471,7 +8474,7 @@ export default function TeacherTeachingWorkspacePage() {
                   <AlertTriangle className="mx-auto h-8 w-8 text-rose-500" />
                   <h4 className="mt-3 text-sm font-bold text-slate-900 dark:text-white">Materi gagal dimuat</h4>
                   <p className="mt-1 text-xs text-slate-500">{materialError}</p>
-                  <button type="button" onClick={fetchMaterials} className="mt-4 h-9 rounded-lg bg-emerald-600 px-4 text-xs font-bold text-white cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 text-sm font-medium">
+                  <button type="button" onClick={fetchMaterials} className="mt-4 h-9 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 text-sm font-medium">
                     Coba Lagi
                   </button>
                 </div>
@@ -8867,7 +8870,7 @@ export default function TeacherTeachingWorkspacePage() {
                     onClick={fetchAssignments}
                     aria-label="Muat ulang penugasan"
                     title="Muat ulang penugasan"
-                    className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-white px-3 text-xs font-bold text-slate-600 transition hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-emerald-700/20 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-slate-700"
+                    className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-slate-200 hover:bg-slate-300 px-3 text-xs font-bold text-slate-600 transition focus-visible:ring-2 focus-visible:ring-emerald-700/20 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-slate-700"
                   >
                     <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
                     <span className="hidden sm:inline">Refresh</span>
@@ -9316,9 +9319,7 @@ export default function TeacherTeachingWorkspacePage() {
                           <span>Catatan Penilaian Guru</span>
                         </div>
                       </th>
-                      <th className="px-3 py-3 font-bold text-center w-44">
-                        Aksi
-                      </th>
+                      <th className="px-3 py-3 font-bold text-center w-44"></th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
@@ -9343,7 +9344,7 @@ export default function TeacherTeachingWorkspacePage() {
                               <span className="block text-[10px] font-normal text-slate-400">NIS: {st.nis || '-'}</span>
                             </td>
                             <td className="p-3 text-center">
-                              <input
+                              <IconInput
                                 type="number"
                                 disabled={!isRowEditable}
                                 value={grade.nilai_tugas ?? ''}
@@ -9357,7 +9358,7 @@ export default function TeacherTeachingWorkspacePage() {
                               />
                             </td>
                             <td className="p-3 text-center bg-violet-50/30 dark:bg-violet-950/10">
-                              <input
+                              <IconInput
                                 type="number"
                                 disabled={!isRowEditable}
                                 value={grade.nilai_kuis ?? ''}
@@ -9371,7 +9372,7 @@ export default function TeacherTeachingWorkspacePage() {
                               />
                             </td>
                             <td className="p-3 text-center">
-                              <input
+                              <IconInput
                                 type="number"
                                 disabled={!isRowEditable}
                                 value={grade.nilai_uts ?? ''}
@@ -9385,7 +9386,7 @@ export default function TeacherTeachingWorkspacePage() {
                               />
                             </td>
                             <td className="p-3 text-center">
-                              <input
+                              <IconInput
                                 type="number"
                                 disabled={!isRowEditable}
                                 value={grade.nilai_uas ?? ''}
@@ -9402,7 +9403,7 @@ export default function TeacherTeachingWorkspacePage() {
                               {grade.nilai_akhir !== '' && grade.nilai_akhir !== undefined && grade.nilai_akhir !== null ? grade.nilai_akhir : '-'}
                             </td>
                             <td className="p-3">
-                              <input
+                              <IconInput
                                 type="text"
                                 disabled={!isRowEditable}
                                 value={grade.catatan ?? ''}
@@ -9486,12 +9487,12 @@ export default function TeacherTeachingWorkspacePage() {
                     </strong>{' '}
                     dari <strong className="text-slate-900 dark:text-white">{students.length}</strong> siswa
                   </div>
-                  <Pagination
+                  <AppPagination
                     currentPage={penilaianPage}
                     totalPages={Math.max(1, Math.ceil(students.length / penilaianPerPage))}
+                    totalItems={students.length}
+                    itemsPerPage={penilaianPerPage}
                     onPageChange={setPenilaianPage}
-                    sideLayout="full"
-                    variant="compact"
                   />
                 </div>
               )}
@@ -9832,7 +9833,6 @@ export default function TeacherTeachingWorkspacePage() {
                 countLabel={`${sortedTahfizhLeaderboard.length} Santri Terdata`}
                 description="Peringkat santri diurutkan berdasarkan akumulasi ayat hafalan yang telah disetorkan"
                 icon={Layers}
-                headerClassName="bg-emerald-500/10"
                 actions={
                   <PageToolbarActions
                     onPrint={handlePrintTahfizhLeaderboard}
@@ -9992,8 +9992,9 @@ export default function TeacherTeachingWorkspacePage() {
                           }}
                           options={[
                             { value: '10', label: '10 data per halaman' },
-                            { value: '25', label: '25 data per halaman' },
+                            { value: '20', label: '20 data per halaman' },
                             { value: '50', label: '50 data per halaman' },
+                            { value: '100', label: '100 data per halaman' },
                             { value: 'all', label: 'Semua Data' },
                           ]}
                           placeholder="10 data per halaman"
@@ -10573,7 +10574,7 @@ export default function TeacherTeachingWorkspacePage() {
                       <th className="px-4 py-3 font-bold">Rombel</th>
                       <th className="px-4 py-3 font-bold">Catatan Terakhir</th>
                       <th className="px-4 py-3 font-bold text-center">Jumlah</th>
-                      <th className="px-4 py-3 font-bold text-right pr-6">Aksi</th>
+                      <th className="px-4 py-3 font-bold text-right pr-6"></th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
@@ -10741,12 +10742,12 @@ export default function TeacherTeachingWorkspacePage() {
                     </strong>{' '}
                     dari <strong className="text-slate-900 dark:text-white">{catatanStudents.length}</strong> siswa
                   </div>
-                  <Pagination
+                  <AppPagination
                     currentPage={catatanPage}
                     totalPages={Math.max(1, Math.ceil(catatanStudents.length / catatanPerPage))}
+                    totalItems={catatanStudents.length}
+                    itemsPerPage={catatanPerPage}
                     onPageChange={setCatatanPage}
-                    sideLayout="full"
-                    variant="compact"
                   />
                 </div>
               )}
@@ -10954,7 +10955,7 @@ export default function TeacherTeachingWorkspacePage() {
                           <th className="px-4 py-3.5 font-extrabold">Durasi Kerja</th>
                           <th className="px-4 py-3.5 font-extrabold">Status Kehadiran</th>
                           <th className="px-4 py-3.5 font-extrabold">Metode &amp; Perangkat</th>
-                          <th className="px-4 py-3.5 font-extrabold text-center">Aksi</th>
+                          <th className="px-4 py-3.5 font-extrabold text-center"></th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
@@ -11524,7 +11525,7 @@ export default function TeacherTeachingWorkspacePage() {
       >
         <div className="flex items-center gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3">
           <Search className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-          <input
+          <IconInput
             type="text"
             autoFocus
             value={commandQuery}
@@ -11625,7 +11626,7 @@ export default function TeacherTeachingWorkspacePage() {
                     <button
                       type="button"
                       onClick={openQrCamera}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow transition border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow transition border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
                     >
                       <RefreshCw className="h-3 w-3" /> Coba Nyalakan Ulang Kamera
                     </button>
@@ -11642,7 +11643,7 @@ export default function TeacherTeachingWorkspacePage() {
 
         <form onSubmit={handleCardScan} className="space-y-3 pt-2">
           <label className="block text-xs font-semibold uppercase text-slate-500">Input / Hasil Pindai Kode Kartu</label>
-          <div className="flex flex-col gap-2 sm:flex-row"><input ref={scanInputRef} value={scanInput} onChange={(event) => setScanInput(event.target.value)} autoFocus autoComplete="off" placeholder="Hasil scan QR / Ketik nomor kartu..." className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-xs bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900 outline-none focus:border-emerald-500 focus:bg-white dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white" /><button type="submit" disabled={!scanInput.trim() || scanProcessing} className="whitespace-nowrap rounded-lg bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow disabled:opacity-50 border border-emerald-200/80 dark:border-emerald-800/60 h-9">{scanProcessing ? 'Proses...' : 'Proses Absen'}</button></div>
+          <div className="flex flex-col gap-2 sm:flex-row"><IconInput ref={scanInputRef} value={scanInput} onChange={(event) => setScanInput(event.target.value)} autoFocus autoComplete="off" placeholder="Hasil scan QR / Ketik nomor kartu..." className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-xs bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900 outline-none focus:border-emerald-500 focus:bg-white dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white" /><button type="submit" disabled={!scanInput.trim() || scanProcessing} className="whitespace-nowrap rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow disabled:opacity-50 border border-emerald-200/80 dark:border-emerald-800/60 h-9">{scanProcessing ? 'Proses...' : 'Proses Absen'}</button></div>
         </form>
       </AppModal>
 
@@ -11658,7 +11659,7 @@ export default function TeacherTeachingWorkspacePage() {
         footer={
           <>
             <button type="button" onClick={() => setShowAttendanceMethodModal(false)} className="h-9 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs px-4 text-xs font-bold text-slate-600 transition hover:bg-slate-50 dark:border-emerald-700/80 dark:text-slate-300 dark:hover:bg-slate-800">Tutup</button>
-            <button type="button" onClick={handleSaveAttendance} className="flex h-9 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-5 text-xs font-bold text-white transition border border-emerald-200/80 dark:border-emerald-800/60 text-sm font-medium"><Save className="h-4 w-4" /> Simpan Presensi</button>
+            <button type="button" onClick={handleSaveAttendance} className="flex h-9 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 text-xs font-bold text-white transition border border-emerald-200/80 dark:border-emerald-800/60 text-sm font-medium"><Save className="h-4 w-4" /> Simpan Presensi</button>
           </>
         }
       >
@@ -11703,7 +11704,7 @@ export default function TeacherTeachingWorkspacePage() {
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-extrabold text-slate-500 dark:bg-slate-800">{index + 1}</span>
                       <div className="min-w-0"><h4 className=" text-sm font-bold text-slate-900 dark:text-white">{student.nama_lengkap}</h4><p className="truncate text-xs text-slate-500">NIS/NISN: {student.nis || student.nisn || 'Belum tersedia'}</p></div>
                     </div>
-                    <div className="flex gap-1 overflow-x-auto pb-1 sm:pb-0">{['Belum Dicatat', 'Hadir', 'Terlambat', 'Izin', 'Sakit', 'Alpha'].map((option) => <button key={option} type="button" onClick={() => markStudentAttendance(student, 'Checklist Guru', option)} className={`h-9 shrink-0 rounded-lg px-2.5 text-[10px] font-bold transition ${status === option ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-emerald-950/60 dark:text-emerald-300'}`}>{option}</button>)}</div>
+                    <div className="flex gap-1 overflow-x-auto pb-1 sm:pb-0">{['Belum Dicatat', 'Hadir', 'Terlambat', 'Izin', 'Sakit', 'Alpha'].map((option) => <button key={option} type="button" onClick={() => markStudentAttendance(student, 'Checklist Guru', option)} className={`h-9 shrink-0 rounded-xl px-2.5 text-[10px] font-bold transition ${status === option ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-emerald-950/60 dark:text-emerald-300'}`}>{option}</button>)}</div>
                   </article>
                 })}
               </div>
@@ -11716,7 +11717,7 @@ export default function TeacherTeachingWorkspacePage() {
             </div>
             <div className="text-center"><h3 className="text-base font-extrabold text-slate-900 dark:text-white">{selectedMethod === 'qr' ? 'Arahkan QR kartu ke scanner' : 'Tempelkan kartu pada reader RFID'}</h3><p className="mt-1 text-xs leading-5 text-slate-500">Kode akan diproses otomatis saat reader mengirimkan tombol Enter.</p></div>
             <form onSubmit={handleCardScan} className="space-y-3">
-              <label className="block"><span className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">Kode kartu siswa</span><div className="flex gap-2"><div className="relative min-w-0 flex-1">{selectedMethod === 'qr' ? <QrCode className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /> : <Wifi className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />}<input ref={scanInputRef} value={scanInput} onChange={(event) => setScanInput(event.target.value)} disabled={scanProcessing} autoFocus autoComplete="off" placeholder={`Menunggu ${selectedMethod === 'qr' ? 'QR scanner' : 'RFID reader'}...`} className="h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-xs bg-white pl-10 pr-4 text-sm font-semibold outline-none transition focus:border-emerald-700/80 focus:ring-3 focus:ring-emerald-700/15 disabled:cursor-wait disabled:opacity-60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white" /></div><button type="submit" disabled={!scanInput.trim() || scanProcessing} className="h-9 min-w-24 rounded-lg bg-emerald-600 px-4 text-xs font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-50 border border-emerald-200/80 dark:border-emerald-800/60 text-sm font-medium">{scanProcessing ? 'Memproses...' : 'Identifikasi'}</button></div></label>
+              <label className="block"><span className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">Kode kartu siswa</span><div className="flex gap-2"><div className="relative min-w-0 flex-1">{selectedMethod === 'qr' ? <QrCode className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /> : <Wifi className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />}<input ref={scanInputRef} value={scanInput} onChange={(event) => setScanInput(event.target.value)} disabled={scanProcessing} autoFocus autoComplete="off" placeholder={`Menunggu ${selectedMethod === 'qr' ? 'QR scanner' : 'RFID reader'}...`} className="h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-xs bg-white pl-10 pr-4 text-sm font-semibold outline-none transition focus:border-emerald-700/80 focus:ring-3 focus:ring-emerald-700/15 disabled:cursor-wait disabled:opacity-60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white" /></div><button type="submit" disabled={!scanInput.trim() || scanProcessing} className="h-9 min-w-24 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-50 border border-emerald-200/80 dark:border-emerald-800/60 text-sm font-medium">{scanProcessing ? 'Memproses...' : 'Identifikasi'}</button></div></label>
             </form>
             {lastScannedResult && <div className={`flex items-center gap-3 rounded-xl border p-4 ${lastScannedResult.error ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 dark:border-emerald-800/60 dark:bg-rose-950/30' : 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 dark:border-emerald-800/60 dark:bg-emerald-950/30'}`} role="status">{lastScannedResult.error ? <AlertCircle className="h-6 w-6 shrink-0 text-rose-600" /> : <CheckCircle2 className="h-6 w-6 shrink-0 text-emerald-600" />}<div className="min-w-0"><p className="truncate text-sm font-bold text-slate-900 dark:text-white">{lastScannedResult.error ? 'Kartu tidak dikenali' : (lastScannedResult.student?.nama_lengkap || lastScannedResult.student?.full_name)}</p><p className="mt-0.5 text-xs text-slate-500">{lastScannedResult.error ? lastScannedResult.message : `${lastScannedResult.method}${lastScannedResult.time ? ` • ${lastScannedResult.time} WIB` : ''}`}</p></div></div>}
           </div>
@@ -11899,7 +11900,7 @@ export default function TeacherTeachingWorkspacePage() {
 
               {/* 5 Summary KPI Cards (Tahfizh Cards Style) */}
               <div className="grid gap-3 grid-cols-2 sm:grid-cols-5">
-                <div className="rounded-xl border border-emerald-200/80 bg-white p-3.5 shadow-sm dark:border-emerald-700/80/80 dark:bg-card-dark">
+                <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-3.5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80/80 dark:bg-card-dark">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pertemuan KBM</p>
                   <p className="mt-1 text-lg font-black text-slate-800 dark:text-slate-200">{terlaksanaCount} Sesi</p>
                   <p className="mt-0.5 text-[10px] text-slate-400">dari {displayHistory.length} sesi {studentDetailPeriodFilter}</p>
@@ -12103,12 +12104,12 @@ export default function TeacherTeachingWorkspacePage() {
                     </strong>{' '}
                     dari <strong className="text-slate-900 dark:text-white">{displayHistory.length}</strong> pertemuan
                   </div>
-                  <Pagination
+                  <AppPagination
                     currentPage={studentDetailPage}
                     totalPages={Math.max(1, Math.ceil(displayHistory.length / studentDetailPerPage))}
+                    totalItems={displayHistory.length}
+                    itemsPerPage={studentDetailPerPage}
                     onPageChange={setStudentDetailPage}
-                    sideLayout="full"
-                    variant="compact"
                   />
                 </div>
               )}
@@ -12229,7 +12230,7 @@ export default function TeacherTeachingWorkspacePage() {
                       type="button"
                       onClick={handleSaveHistoryCorrection}
                       disabled={isSavingHistoryEdit}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition shadow-sm cursor-pointer shrink-0 border border-emerald-200/80 dark:border-emerald-800/60 h-9"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 disabled:opacity-50 text-white rounded-xl text-xs font-bold transition shadow-sm cursor-pointer shrink-0 border border-emerald-200/80 dark:border-emerald-800/60 h-9"
                     >
                       {isSavingHistoryEdit ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                       <span>Simpan Koreksi</span>
@@ -12281,7 +12282,7 @@ export default function TeacherTeachingWorkspacePage() {
                       type="button"
                       onClick={handleSaveHistoryCorrection}
                       disabled={isSavingHistoryEdit}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 disabled:opacity-50 px-4 py-2 text-xs font-bold text-white shadow-md transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 disabled:opacity-50 px-4 py-2 text-xs font-bold text-white shadow-md transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9"
                     >
                       {isSavingHistoryEdit ? (
                         <>
@@ -12409,7 +12410,7 @@ export default function TeacherTeachingWorkspacePage() {
                           <td className="py-2.5 px-3 text-slate-500">{item.recorded_method || 'Presensi KBM'}</td>
                           <td className="py-2.5 px-3 text-slate-500">
                             {isEditingHistorySession ? (
-                              <input
+                              <IconInput
                                 type="text"
                                 value={currentEdit?.notes ?? (item.keterangan || '')}
                                 onChange={(e) => {
@@ -12776,7 +12777,7 @@ export default function TeacherTeachingWorkspacePage() {
           </div>
 
           {/* Sub Navigation Tabs */}
-          <div className="flex overflow-x-auto border-b border-emerald-200/80 text-xs font-bold dark:border-emerald-800/60">
+          <div className="flex overflow-x-auto border-b border-emerald-200/80 text-xs font-bold dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
             {[
               ['presensi', 'Data Presensi'],
               ['verifikasi', 'Verifikasi Guru'],
@@ -12854,7 +12855,7 @@ export default function TeacherTeachingWorkspacePage() {
                         <button
                           type="button"
                           onClick={openQrCamera}
-                          className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+                          className="flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
                         >
                           <Camera className="h-3.5 w-3.5" /> Live Kamera
                         </button>
@@ -12865,7 +12866,7 @@ export default function TeacherTeachingWorkspacePage() {
                       )}
                     </div>
                     <form onSubmit={handleCardScan} className="flex gap-2">
-                      <input
+                      <IconInput
                         ref={scanInputRef}
                         value={scanInput}
                         onChange={(event) => {
@@ -12972,7 +12973,7 @@ export default function TeacherTeachingWorkspacePage() {
                 <div className="overflow-x-auto max-h-72">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
-                      <tr className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase text-[10px] font-bold tracking-wider border-b border-emerald-200/80 dark:border-emerald-800/60">
+                      <tr className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 text-slate-500 uppercase text-[10px] font-bold tracking-wider border-b border-emerald-200/80 dark:border-emerald-800/60">
                         <th className="p-3 w-10">No</th>
                         <th className="p-3">Nama Siswa</th>
                         <th className="p-3">NIS / NISN</th>
@@ -13093,7 +13094,7 @@ export default function TeacherTeachingWorkspacePage() {
           {attendanceCenterTab === 'catatan' && (
             <div className="space-y-3 text-xs">
               <label className="font-bold block text-slate-700 dark:text-slate-200">Catatan Jurnal KBM & Hasil Pembelajaran</label>
-              <textarea
+              <IconTextarea
                 rows={3}
                 value={attendanceMeetingNotes}
                 onChange={(e) => setAttendanceMeetingNotes(e.target.value)}
@@ -13335,7 +13336,7 @@ export default function TeacherTeachingWorkspacePage() {
                         <label className="block text-[10px] font-extrabold uppercase tracking-wider text-violet-900 dark:text-violet-200 mb-1">
                           ⏱️ Durasi Pengerjaan Kuis (Menit)
                         </label>
-                        <input
+                        <IconInput
                           type="number"
                           min="5"
                           max="180"
@@ -13349,7 +13350,7 @@ export default function TeacherTeachingWorkspacePage() {
                         <label className="block text-[10px] font-extrabold uppercase tracking-wider text-violet-900 dark:text-violet-200 mb-1">
                           🎯 Nilai KKM Kuis (0-100)
                         </label>
-                        <input
+                        <IconInput
                           type="number"
                           min="0"
                           max="100"
@@ -13574,7 +13575,7 @@ export default function TeacherTeachingWorkspacePage() {
 
                 <div>
                   <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-200">Judul Tugas <span className="text-rose-500">*</span></label>
-                  <input
+                  <IconInput
                     type="text"
                     required
                     value={tugasForm.judul}
@@ -13586,7 +13587,7 @@ export default function TeacherTeachingWorkspacePage() {
 
                 <div>
                   <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-200">Instruksi / Petunjuk Pengerjaan <span className="text-rose-500">*</span></label>
-                  <textarea
+                  <IconTextarea
                     rows={2}
                     required
                     value={tugasForm.instruksi}
@@ -13619,7 +13620,7 @@ export default function TeacherTeachingWorkspacePage() {
                       <button
                         type="button"
                         onClick={() => soalImportInputRef.current?.click()}
-                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-amber-500 bg-amber-500 px-2.5 text-[10px] font-bold text-white shadow-2xs transition hover:bg-amber-600"
+                        className="inline-flex h-8 items-center gap-1 rounded-xl border border-amber-500 bg-amber-500 px-2.5 text-[10px] font-bold text-white shadow-2xs transition hover:bg-amber-600"
                         title="Import Butir Soal dari Excel/CSV"
                       >
                         <Upload className="h-3.5 w-3.5" /> Import Soal
@@ -13628,7 +13629,7 @@ export default function TeacherTeachingWorkspacePage() {
                         type="button"
                         onClick={handleExportSoalList}
                         disabled={soalList.length === 0}
-                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-sky-600 bg-sky-600 px-2.5 text-[10px] font-bold text-white shadow-2xs transition hover:bg-sky-700 disabled:opacity-50"
+                        className="inline-flex h-8 items-center gap-1 rounded-xl border border-sky-600 bg-sky-600 px-2.5 text-[10px] font-bold text-white shadow-2xs transition hover:bg-sky-700 disabled:opacity-50"
                         title="Export Daftar Butir Soal ke Excel"
                       >
                         <Download className="h-3.5 w-3.5" /> Export Soal
@@ -13699,7 +13700,7 @@ export default function TeacherTeachingWorkspacePage() {
                       <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5 uppercase tracking-wider">
                         Teks Pertanyaan / Soal <span className="text-rose-500">*</span>
                       </label>
-                      <textarea
+                      <IconTextarea
                         rows={3}
                         value={soalForm.pertanyaan}
                         onChange={(e) => setSoalForm((p) => ({ ...p, pertanyaan: e.target.value }))}
@@ -13730,7 +13731,7 @@ export default function TeacherTeachingWorkspacePage() {
                                   {opt.toUpperCase()}
                                 </span>
                               </label>
-                              <input
+                              <IconInput
                                 type="text"
                                 placeholder={`Teks Opsi ${opt.toUpperCase()}`}
                                 value={soalForm[`opsi_${opt}`]}
@@ -13748,7 +13749,7 @@ export default function TeacherTeachingWorkspacePage() {
                     {soalForm.tipe === 'esai' && (
                       <div className="bg-violet-50/50 dark:bg-violet-950/20 p-3.5 rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 space-y-2">
                         <h5 className="text-[10px] font-bold text-violet-800 dark:text-violet-300 uppercase tracking-wider">Kunci Jawaban / Pedoman Penskoran Essay</h5>
-                        <textarea
+                        <IconTextarea
                           rows={3}
                           placeholder="Tuliskan kunci acuan, poin penting, atau kata kunci jawaban siswa..."
                           value={soalForm.kunci_jawaban}
@@ -13785,18 +13786,18 @@ export default function TeacherTeachingWorkspacePage() {
                         <div className="flex items-center justify-between">
                           <h5 className="text-[10px] font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider">Pasangan Menjodohkan</h5>
                           <button type="button" onClick={() => setSoalForm((p) => ({ ...p, matchingPairs: [...p.matchingPairs, { kiri: '', kanan: '' }] }))}
-                            className="text-[10px] font-bold px-2 py-1 rounded-lg bg-amber-600 text-white hover:bg-amber-700 transition">
+                            className="text-[10px] font-bold px-2 py-1 rounded-xl bg-amber-600 text-white hover:bg-amber-700 transition">
                             + Pasangan
                           </button>
                         </div>
                         {soalForm.matchingPairs.map((pair, idx) => (
                           <div key={idx} className="flex items-center gap-2">
                             <span className="text-[10px] font-bold text-amber-600 w-4 text-center">{idx + 1}.</span>
-                            <input type="text" placeholder="Item Kiri" value={pair.kiri}
+                            <IconInput type="text" placeholder="Item Kiri" value={pair.kiri}
                               onChange={(e) => setSoalForm((p) => ({ ...p, matchingPairs: p.matchingPairs.map((mp, i) => i === idx ? { ...mp, kiri: e.target.value } : mp) }))}
                               className="w-1/2 px-2 py-1.5 text-xs rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 bg-white dark:bg-slate-800" />
                             <span className="text-slate-400 text-xs">→</span>
-                            <input type="text" placeholder="Item Kanan" value={pair.kanan}
+                            <IconInput type="text" placeholder="Item Kanan" value={pair.kanan}
                               onChange={(e) => setSoalForm((p) => ({ ...p, matchingPairs: p.matchingPairs.map((mp, i) => i === idx ? { ...mp, kanan: e.target.value } : mp) }))}
                               className="w-1/2 px-2 py-1.5 text-xs rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 bg-white dark:bg-slate-800" />
                             {soalForm.matchingPairs.length > 1 && (
@@ -13812,7 +13813,7 @@ export default function TeacherTeachingWorkspacePage() {
                     <div className="grid grid-cols-2 gap-3">
                       <div>
                         <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5 uppercase tracking-wider">Poin Soal</label>
-                        <input type="number" step="0.5" min="0" max="100" value={soalForm.poin}
+                        <IconInput type="number" step="0.5" min="0" max="100" value={soalForm.poin}
                           onChange={(e) => setSoalForm((p) => ({ ...p, poin: parseFloat(e.target.value) || 0 }))}
                           className="w-full px-2.5 py-2 text-xs rounded-3xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 dark:border-emerald-700/80 bg-white dark:bg-slate-800" />
                       </div>
@@ -13829,13 +13830,13 @@ export default function TeacherTeachingWorkspacePage() {
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5 uppercase tracking-wider">Indikator / Kompetensi (Opsional)</label>
-                      <input type="text" placeholder="Contoh: Siswa mampu mengidentifikasi tata cara shalat..." value={soalForm.indikator}
+                      <IconInput type="text" placeholder="Contoh: Siswa mampu mengidentifikasi tata cara shalat..." value={soalForm.indikator}
                         onChange={(e) => setSoalForm((p) => ({ ...p, indikator: e.target.value }))}
                         className="w-full px-2.5 py-2 text-xs rounded-3xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 dark:border-emerald-700/80 bg-white dark:bg-slate-800" />
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5 uppercase tracking-wider">Pembahasan / Penjelasan (Opsional)</label>
-                      <textarea rows={2} placeholder="Tuliskan pembahasan singkat atau alasan kunci jawaban..." value={soalForm.pembahasan}
+                      <IconTextarea rows={2} placeholder="Tuliskan pembahasan singkat atau alasan kunci jawaban..." value={soalForm.pembahasan}
                         onChange={(e) => setSoalForm((p) => ({ ...p, pembahasan: e.target.value }))}
                         className="w-full px-2.5 py-2 text-xs rounded-3xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 dark:border-emerald-700/80 bg-white dark:bg-slate-800" />
                     </div>
@@ -13902,7 +13903,7 @@ export default function TeacherTeachingWorkspacePage() {
                         <p>Belum ada soal. Gunakan tombol di bawah untuk menambah soal satu per satu.</p>
                         <div className="flex items-center justify-center gap-3 flex-wrap">
                           <button type="button" onClick={handlePrepareNewSoal}
-                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 text-white text-xs font-bold shadow-sm transition-all active:scale-95 border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium">
+                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm transition-all active:scale-95 border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium">
                             ➕ Tambah Soal #1
                           </button>
                           <span className="text-slate-300 dark:text-slate-600">atau</span>
@@ -13918,7 +13919,7 @@ export default function TeacherTeachingWorkspacePage() {
                               <th className="py-2.5 px-3">Pertanyaan</th>
                               <th className="py-2.5 px-3 text-center">Tipe</th>
                               <th className="py-2.5 px-3 text-center">Poin</th>
-                              <th className="py-2.5 px-3 text-right">Aksi</th>
+                              <th className="py-2.5 px-3 text-right"></th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 bg-white dark:bg-slate-900">
@@ -14013,7 +14014,7 @@ export default function TeacherTeachingWorkspacePage() {
                   </div>
                   <div>
                     <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-200">Bobot Penilaian</label>
-                    <input
+                    <IconInput
                       type="number"
                       value={tugasForm.bobot}
                       onChange={(e) => setTugasForm({ ...tugasForm, bobot: e.target.value })}
@@ -14109,7 +14110,7 @@ export default function TeacherTeachingWorkspacePage() {
 
                 {/* 2. CARD INFO PROFILE SISWA & CAPAIAN TAHFIZH */}
                 {selectedTahfizhStudent ? (
-                  <div className="rounded-xl border border-emerald-200/80 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-slate-900/60 space-y-3">
+                  <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-slate-900/60 space-y-3">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-11 h-9 rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 font-extrabold flex items-center justify-center text-sm shadow-sm shrink-0 overflow-hidden">
@@ -14393,7 +14394,7 @@ export default function TeacherTeachingWorkspacePage() {
                   <label htmlFor="tahfizh-catatan" className="font-bold block mb-1 text-slate-700 dark:text-slate-200">
                     Catatan & Arahan Guru
                   </label>
-                  <textarea
+                  <IconTextarea
                     id="tahfizh-catatan"
                     rows={3}
                     value={tahfizhForm.notes_teacher}
@@ -14676,7 +14677,7 @@ export default function TeacherTeachingWorkspacePage() {
                 )}
                 <div>
                   <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-200">Judul Catatan</label>
-                  <input
+                  <IconInput
                     type="text"
                     required
                     value={catatanForm.title}
@@ -14687,7 +14688,7 @@ export default function TeacherTeachingWorkspacePage() {
                 </div>
                 <div>
                   <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-200">Isi Catatan</label>
-                  <textarea
+                  <IconTextarea
                     rows={3}
                     required
                     value={catatanForm.content}
@@ -14696,7 +14697,7 @@ export default function TeacherTeachingWorkspacePage() {
                     placeholder="Perkembangan atau catatan..."
                   />
                 </div>
-                <div><label className="mb-1 block font-semibold text-slate-700 dark:text-slate-200">Tindak Lanjut</label><textarea rows={2} value={catatanForm.follow_up} onChange={(e) => setCatatanForm({ ...catatanForm, follow_up: e.target.value })} className="w-full rounded-3xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 p-2.5 dark:border-emerald-700/80 dark:bg-slate-800" placeholder="Rencana pendampingan berikutnya (opsional)..." /></div>
+                <div><label className="mb-1 block font-semibold text-slate-700 dark:text-slate-200">Tindak Lanjut</label><IconTextarea rows={2} value={catatanForm.follow_up} onChange={(e) => setCatatanForm({ ...catatanForm, follow_up: e.target.value })} className="w-full rounded-3xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 p-2.5 dark:border-emerald-700/80 dark:bg-slate-800" placeholder="Rencana pendampingan berikutnya (opsional)..." /></div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
                     <label className="mb-1 block font-semibold text-slate-700 dark:text-slate-200">Prioritas</label>
@@ -14872,7 +14873,7 @@ export default function TeacherTeachingWorkspacePage() {
                   <label className="mb-1 block font-bold text-slate-700 dark:text-slate-200">
                     Catatan Kronologi Kejadian / Perilaku <span className="text-rose-500">*</span>
                   </label>
-                  <textarea
+                  <IconTextarea
                     rows={3}
                     required
                     value={pelanggaranForm.description}
@@ -14905,7 +14906,7 @@ export default function TeacherTeachingWorkspacePage() {
                     <label className="mb-1 block font-semibold text-slate-700 dark:text-slate-300 text-xs">
                       Tindakan Langsung Guru (Opsional)
                     </label>
-                    <input
+                    <IconInput
                       type="text"
                       value={pelanggaranForm.follow_up}
                       onChange={(e) => setPelanggaranForm({ ...pelanggaranForm, follow_up: e.target.value })}
@@ -15172,7 +15173,7 @@ export default function TeacherTeachingWorkspacePage() {
                 const editable = gradeDetailStudent && unlockedGradeRows[gradeDetailStudent.id]
                 return (
                   <div key={`task-${idx}`} className="flex items-center gap-2">
-                    <input
+                    <IconInput
                       type="text"
                       disabled={!editable}
                       value={item.label}
@@ -15184,7 +15185,7 @@ export default function TeacherTeachingWorkspacePage() {
                       placeholder={`Tugas ${idx + 1}`}
                       className="flex-1 h-10 px-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 disabled:bg-slate-100 disabled:text-slate-500"
                     />
-                    <input
+                    <IconInput
                       type="number"
                       min="0"
                       max="100"
@@ -15248,7 +15249,7 @@ export default function TeacherTeachingWorkspacePage() {
                 const editable = gradeDetailStudent && unlockedGradeRows[gradeDetailStudent.id]
                 return (
                   <div key={`quiz-${idx}`} className="flex items-center gap-2">
-                    <input
+                    <IconInput
                       type="text"
                       disabled={!editable}
                       value={item.label}
@@ -15260,7 +15261,7 @@ export default function TeacherTeachingWorkspacePage() {
                       placeholder={`Kuis ${idx + 1}`}
                       className="flex-1 h-10 px-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 disabled:bg-slate-100 disabled:text-slate-500"
                     />
-                    <input
+                    <IconInput
                       type="number"
                       min="0"
                       max="100"
@@ -16061,7 +16062,7 @@ export default function TeacherTeachingWorkspacePage() {
               <label className="block text-xs font-extrabold text-slate-800 dark:text-slate-200 mb-1">
                 Topik / Materi Pokok Bahasan <span className="text-rose-500">*</span>
               </label>
-              <input
+              <IconInput
                 type="text"
                 value={journalTopicInput}
                 onChange={(e) => setJournalTopicInput(e.target.value)}
@@ -16075,7 +16076,7 @@ export default function TeacherTeachingWorkspacePage() {
               <label className="block text-xs font-extrabold text-slate-800 dark:text-slate-200 mb-1">
                 Catatan Rangkuman Pembelajaran & Capaian KBM <span className="text-rose-500">*</span>
               </label>
-              <textarea
+              <IconTextarea
                 rows={4}
                 value={journalNotesInput}
                 onChange={(e) => setJournalNotesInput(e.target.value)}
@@ -16249,7 +16250,7 @@ function CbtQuizRunnerModal({ quiz, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition border border-emerald-200/80 dark:border-emerald-800/60"
+            className="w-9 h-9 rounded-xl bg-slate-200 hover:bg-slate-300 hover:bg-slate-200 hover:bg-slate-300 flex items-center justify-center transition border border-slate-300 dark:border-slate-700"
             title="Tutup Runner CBT"
           >
             <X className="w-5 h-5" />
@@ -16397,7 +16398,7 @@ function CbtQuizRunnerModal({ quiz, onClose }) {
                       </div>
                     ) : currentSoal.tipe === 'essay' ? (
                       <div>
-                        <textarea
+                        <IconTextarea
                           rows={5}
                           value={answers[currentIdx] || ''}
                           onChange={(e) => handleSelectAnswer(e.target.value)}
@@ -16509,7 +16510,7 @@ function CbtQuizRunnerModal({ quiz, onClose }) {
             </span>
 
             <div className="mt-2">
-              <span className="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white">
+              <span className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">
                 {resultData?.score}
               </span>
               <span className="text-sm font-bold text-slate-400 ml-1">/ 100</span>
@@ -16591,7 +16592,7 @@ function CbtQuizRunnerModal({ quiz, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center gap-2 shadow-md transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+              className="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center gap-2 shadow-md transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
             >
               <Check className="w-4 h-4" /> Tutup Pratinjau Runner
             </button>
@@ -16624,7 +16625,7 @@ function CbtQuizRunnerModal({ quiz, onClose }) {
               <button
                 type="button"
                 onClick={handleFinishExam}
-                className="px-5 py-2 bg-emerald-600 text-white text-xs font-bold rounded-lg shadow-md border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+                className="px-5 py-2 bg-emerald-600 text-white text-xs font-bold rounded-xl shadow-md border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
               >
                 Ya, Kumpulkan
               </button>
@@ -16717,7 +16718,7 @@ function SubmissionRowItem({ sub, index, onSaveGrade, isSaving }) {
 
         {/* Input Nilai & Catatan Inline */}
         <div className="flex items-center gap-2">
-          <input
+          <IconInput
             type="number"
             min="0"
             max="100"
@@ -16726,7 +16727,7 @@ function SubmissionRowItem({ sub, index, onSaveGrade, isSaving }) {
             placeholder="0-100"
             className="w-16 h-8 text-center text-xs font-bold border rounded-lg dark:bg-slate-800 border-emerald-200/80 dark:border-emerald-700/80 outline-none focus:border-emerald-600"
           />
-          <input
+          <IconInput
             type="text"
             value={localNotes}
             onChange={(e) => setLocalNotes(e.target.value)}

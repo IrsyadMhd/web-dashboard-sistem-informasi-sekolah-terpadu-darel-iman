@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import {
   useNavigate
 } from 'react-router-dom'
@@ -321,67 +322,35 @@ export default function WakaKesiswaanDashboardPage() {
  </motion.div>
 
  {/* ── Modern Hero Card ── */}
- <motion.div
- variants={itemVariants}
- className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden"
- >
-
- <div className="relative z-10 flex flex-col gap-3">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-4 min-w-0">
-              <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
-                <Award className="h-6 w-6 text-white" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-                    Dashboard Waka Kesiswaan
-                  </h1>
-                  <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
-                    <HeartHandshake className="h-3.5 w-3.5 text-white" />
-                    Bidang Kesiswaan & Kedisiplinan
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 shrink-0 flex-wrap self-end sm:self-center">
- <Button
- variant="primary"
- appearance="fill"
- size="sm"
- onClick={() => navigate('/dashboard/laporan-siswa')}
- className="bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] dark:text-white hover:from-emerald-700 hover:to-teal-700 shadow-sm cursor-pointer"
- >
- <Award className="mr-1.5 h-4 w-4" /> Laporan & Prestasi
- </Button>
- <Button
- variant="ghost"
- appearance="outline"
- size="sm"
- onClick={fetchDashboard}
- className="border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/40 cursor-pointer"
- >
- <RefreshCw className="mr-1.5 h-4 w-4" /> Segarkan Data
- </Button>
- </div>
-          </div>
-
-          <div className="w-full pt-2 border-t border-emerald-500/20 dark:border-emerald-500/30">
-            <p className="w-full text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
-              Pantau populasi kesiswaan aktif, capaian prestasi murid/santri, rekap kehadiran harian, keterlambatan gerbang, dan log pembinaan perilaku.
-            </p>
-            <div className="mt-2.5 flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-emerald-100/80 px-2 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 font-mono">
-                {context.tahun_ajaran ? `TA ${context.tahun_ajaran.nama}` : 'TA 2026/2027'}
-              </span>
-              <span className="rounded-md bg-teal-100/80 px-2 py-0.5 text-xs font-bold text-teal-800 dark:bg-teal-900/60 dark:text-teal-300 font-mono">
-                {context.semester ? `Semester ${context.semester.nama}` : 'Semester Ganjil'}
-              </span>
-            </div>
-          </div>
-        </div>
-      </motion.div>
+ <HeroUiHeader
+   variants={itemVariants}
+   title="Dashboard Waka Kesiswaan"
+   description="Pantau populasi kesiswaan aktif, capaian prestasi murid/santri, rekap kehadiran harian, keterlambatan gerbang, dan log pembinaan perilaku."
+   icon={Award}
+   roleBadge={{ text: 'Bidang Kesiswaan & Kedisiplinan', icon: HeartHandshake }}
+   chips={[
+     context.tahun_ajaran ? `TA ${context.tahun_ajaran.nama}` : 'TA 2026/2027',
+     context.semester?.nama ? (/^semester\b/i.test(String(context.semester.nama)) ? context.semester.nama : `Semester ${context.semester.nama}`) : 'Semester Ganjil',
+   ]}
+   actions={
+     <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+       <Button
+         variant="primary"
+         size="sm"
+         onClick={() => navigate('/dashboard/laporan-siswa')}
+       >
+         <Award className="h-4 w-4" /> Laporan & Prestasi
+       </Button>
+       <Button
+         variant="outline"
+         size="sm"
+         onClick={fetchDashboard}
+       >
+         <RefreshCw className="h-4 w-4" /> Segarkan Data
+       </Button>
+     </div>
+   }
+ />
 
       {/* ── Section 1: Kondisi Kesiswaan & Prestasi ── */}
       <motion.div variants={itemVariants}>

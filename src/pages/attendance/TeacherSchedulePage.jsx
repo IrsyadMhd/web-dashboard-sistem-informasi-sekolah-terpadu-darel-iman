@@ -5,6 +5,7 @@ import {
 import {
   useNavigate
 } from 'react-router-dom'
+import { HeroUiHeader } from '../../components/ui/HeroUiHeader'
 import {
   BookOpen,
   Calendar as CalendarIcon,
@@ -33,6 +34,7 @@ import {
 import {
   DatePicker
 } from '@/components/ui/date-picker'
+import PageContainer from '../../components/app/PageContainer'
 
 const todayDateStr = new Date().toLocaleDateString('en-CA')
 
@@ -72,42 +74,21 @@ export default function TeacherSchedulePage() {
  })
 
  return (
- <div className="space-y-6">
+ <PageContainer maxW="7xl" className="space-y-6 pb-12">
  {/* Breadcrumb & Header */}
  <div>
  <AppBreadcrumb items={[{ label: 'Absensi', href: '/absensi' }, { label: 'Jadwal Mengajar' }]} />
-        <div className="mt-3 relative overflow-hidden rounded-[22px] border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
-          <div className="relative z-10 flex flex-col gap-3">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-4 min-w-0">
-                <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
-                  <CalendarDays className="size-6 sm:size-7 text-white" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
-                      <ShieldCheck className="size-3.5 shrink-0 text-white" />
-                      <span>Jadwal Guru</span>
-                    </span>
-                  </div>
-                  <h1 className="mt-1 text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-                    Jadwal Mengajar Guru
-                  </h1>
-                </div>
-              </div>
-            </div>
-
-            <div className="w-full pt-2 border-t border-emerald-500/20 dark:border-emerald-500/30">
-              <p className="w-full text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
-                Daftar jam pelajaran mengajar Anda untuk presensi kelas &amp; pembelajaran.
-              </p>
-            </div>
-          </div>
-        </div>
+        <HeroUiHeader
+          title="Jadwal Mengajar Guru"
+          description="Daftar jam pelajaran mengajar Anda untuk presensi kelas & pembelajaran."
+          icon={CalendarDays}
+          roleBadge="Jadwal Guru"
+          className="mt-3"
+        />
  </div>
 
  {/* Toolbar / Filters */}
- <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <div className="flex items-center gap-3 flex-1">
  <div className="relative flex-1 max-w-xs">
  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
@@ -147,7 +128,7 @@ export default function TeacherSchedulePage() {
  {filteredSchedules.map((item) => (
  <div
  key={item.id}
- className="flex flex-col justify-between rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-sm transition hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:shadow-md dark:border-emerald-800/60 dark:bg-[#1B2433]"
+ className="flex flex-col justify-between rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-md shadow-emerald-500/10 transition hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:shadow-md dark:border-emerald-700/80 dark:bg-[#1B2433]"
  >
  <div>
  <div className="flex items-center justify-between gap-2 mb-3">
@@ -197,6 +178,6 @@ export default function TeacherSchedulePage() {
  ))}
  </div>
  )}
- </div>
+ </PageContainer>
  )
 }

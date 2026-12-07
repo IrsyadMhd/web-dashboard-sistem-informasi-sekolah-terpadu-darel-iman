@@ -42,7 +42,7 @@ export default function AlertPanel({
  }
 
  return (
- <div className="rounded-xl border border-emerald-200/80 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-slate-900">
+ <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-slate-900">
  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-3">{title}</h3>
 
  {alerts.length === 0 ? (

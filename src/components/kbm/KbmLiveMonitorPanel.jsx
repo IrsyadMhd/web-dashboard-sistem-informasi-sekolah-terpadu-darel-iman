@@ -14,6 +14,8 @@ import {
 import { lmsPresensiService } from '../../services/lmsPresensiService'
 import { api } from '../../services/api'
 import { Dialog } from '../ui/dialog'
+import { IconTextarea, IconSelect } from '@/components/ui/IconField'
+import AppModal from '@/components/app/AppModal'
 
 export default function KbmLiveMonitorPanel({
   unitId = '',
@@ -273,7 +275,7 @@ export default function KbmLiveMonitorPanel({
       </div>
 
       {/* Modal Tunjuk Guru Pengganti / Tandai Izin (Standar HeroUI) */}
-      <Dialog
+      <AppModal
         open={Boolean(modalTarget)}
         onOpenChange={(open) => {
           if (!open) setModalTarget(null)
@@ -328,7 +330,7 @@ export default function KbmLiveMonitorPanel({
                   <label className="text-xs font-black text-slate-700 dark:text-slate-200">
                     Pilih Guru Pengganti / Piket
                   </label>
-                  <select
+                  <IconSelect
                     value={substituteEmployeeId}
                     onChange={(e) => setSubstituteEmployeeId(e.target.value)}
                     className="w-full h-10 px-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
@@ -339,7 +341,7 @@ export default function KbmLiveMonitorPanel({
                         {emp.nama_lengkap || emp.name || 'Pegawai'}
                       </option>
                     ))}
-                  </select>
+                  </IconSelect>
                 </div>
               )}
 
@@ -347,7 +349,7 @@ export default function KbmLiveMonitorPanel({
                 <label className="text-xs font-black text-slate-700 dark:text-slate-200">
                   Keterangan / Alasan
                 </label>
-                <textarea
+                <IconTextarea
                   rows={3}
                   value={substituteReason}
                   onChange={(e) => setSubstituteReason(e.target.value)}
@@ -376,7 +378,7 @@ export default function KbmLiveMonitorPanel({
             </div>
           </div>
         )}
-      </Dialog>
+      </AppModal>
     </div>
   )
 }

@@ -38,6 +38,7 @@ import {
 } from '@heroui/react'
 import { cn } from '../../lib/utils'
 import api from '../../services/api'
+import { IconTextarea } from '@/components/ui/IconField'
 
 // Dynamic category color themes (auto-matched by category name)
 const getCategoryTheme = (rawCategory = '') => {
@@ -937,7 +938,7 @@ export default function TeacherCommentsWorkspace({
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
  Tindak Lanjut & Tanggapan Orang Tua (Opsional):
  </label>
- <textarea
+ <IconTextarea
  rows={3}
  value={followUp}
  onChange={(e) => setFollowUp(e.target.value)}

@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import {
   KpiStatCard
@@ -89,6 +90,7 @@ import {
   downloadPdfTable,
   printWeeklyStudentEvaluation
 } from '../utils/printHelper'
+import AppModal from '@/components/app/AppModal'
 
 const MODAL_PAGE_SIZE = 6
 
@@ -648,7 +650,7 @@ export default function LaporanTahfizhPage() {
                 type="button"
                 onClick={load}
                 disabled={loading}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white/80 dark:bg-emerald-950/60 hover:bg-emerald-50 dark:hover:bg-emerald-900/60 px-3.5 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-200 shadow-xs transition-colors cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 px-3.5 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-200 shadow-xs transition-colors cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
               >
                 <RefreshCw className={`h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 ${loading ? "animate-spin" : ""}`} />
                 <span>{loading ? 'Memuat...' : 'Segarkan Data'}</span>
@@ -929,7 +931,7 @@ export default function LaporanTahfizhPage() {
  className="h-9 cursor-pointer appearance-none rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white pl-2.5 pr-8 text-xs font-bold text-slate-700 focus:border-[#059669] focus:outline-none focus:ring-2 focus:ring-[#059669]/20 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200"
  >
  <option value={10}>10</option>
- <option value={25}>25</option>
+ <option value={20}>20</option>
  <option value={50}>50</option>
  <option value={100}>100</option>
  </CustomSelect>
@@ -937,13 +939,13 @@ export default function LaporanTahfizhPage() {
  </div>
 
  <div className="flex items-center justify-center gap-2">
- <Pagination
- currentPage={currentPage}
- totalPages={totalPages}
- onPageChange={(p) => setCurrentPage(p)}
- sideLayout="full"
- variant="default"
- />
+ <AppPagination
+          currentPage={currentPage}
+          totalItems={filteredRows.length}
+          itemsPerPage={perPage}
+          onPageChange={(p) => setCurrentPage(p)}
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 99999 : Number(val) || 10); setCurrentPage(1) }}
+        />
  </div>
  </div>
  </motion.div>
@@ -951,7 +953,7 @@ export default function LaporanTahfizhPage() {
  {/* Summary Card Interactive Datatable Modal (§P visual & interaction) */}
  <AnimatePresence>
  {cardModal.isOpen && (
- <Dialog
+ <AppModal
  isOpen={cardModal.isOpen}
  onOpenChange={(open) => !open && closeCardModal()}
  showCloseButton={false}
@@ -1016,7 +1018,7 @@ export default function LaporanTahfizhPage() {
  </div>
 
  {/* Modal Datatable */}
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/80">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <table className="w-full text-left text-xs">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
  <tr>
@@ -1123,7 +1125,7 @@ export default function LaporanTahfizhPage() {
  </button>
  </div>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
  </AnimatePresence>
 

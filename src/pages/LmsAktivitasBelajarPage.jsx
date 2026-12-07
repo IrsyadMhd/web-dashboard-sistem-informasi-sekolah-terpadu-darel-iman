@@ -72,6 +72,8 @@ import {
   RotateCcw,
   Printer
 } from 'lucide-react'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const containerVariants = {
  hidden: { opacity: 0 },
@@ -380,9 +382,7 @@ function HeroUiModalSelect({
  }`}
  >
  <div className="flex items-center gap-2 truncate">
- {IconComponent && (
- <IconComponent className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
+ {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
  {selectedOption ? (
  <span className="truncate">{selectedOption.label}</span>
  ) : (
@@ -655,7 +655,7 @@ export default function LmsAktivitasBelajarPage({ embedded = false, hideBreadcru
  current_page: 1,
  last_page: 1,
  total: 0,
- per_page: 15,
+ per_page: 10,
  })
 
  const filterModulAjarOptions = useMemo(() => [
@@ -814,7 +814,7 @@ export default function LmsAktivitasBelajarPage({ embedded = false, hideBreadcru
  try {
  const params = {
  page,
- per_page: 15,
+ per_page: 10,
  search: debouncedSearch,
  modul_ajar_id: selectedModulAjar,
  jenis_aktivitas: selectedJenis,
@@ -1425,7 +1425,7 @@ export default function LmsAktivitasBelajarPage({ embedded = false, hideBreadcru
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
  Nama Aktivitas Belajar <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  type="text"
  required
  placeholder="Contoh: Eksplorasi Konsep & Studi Kasus Kelompok"
@@ -1468,7 +1468,7 @@ export default function LmsAktivitasBelajarPage({ embedded = false, hideBreadcru
  Alokasi Waktu (Menit) <span className="text-rose-500">*</span>
  </label>
  <div className="relative">
- <input
+ <IconInput
  type="number"
  min="1"
  max="600"
@@ -1485,7 +1485,7 @@ export default function LmsAktivitasBelajarPage({ embedded = false, hideBreadcru
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
  Nomor Urut <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  type="number"
  min="1"
  required
@@ -1501,13 +1501,13 @@ export default function LmsAktivitasBelajarPage({ embedded = false, hideBreadcru
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
  Instruksi / Langkah Kegiatan
  </label>
- <textarea
+ <IconTextarea
  rows="4"
  placeholder="Tuliskan petunjuk teknis atau instruksi detail bagi guru/siswa dalam aktivitas ini..."
  value={formData.instruksi}
  onChange={(e) => setFormData({ ...formData, instruksi: e.target.value })}
  className="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-[#111827] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#059669]/20 focus:border-[#059669]"
- ></textarea>
+ ></IconTextarea>
  </div>
  </form>
  </AppModal>

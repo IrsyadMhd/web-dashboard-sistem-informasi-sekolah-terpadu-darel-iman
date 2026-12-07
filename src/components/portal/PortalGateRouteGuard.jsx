@@ -23,7 +23,7 @@ export default function PortalGateRouteGuard({ children }) {
 
   const roles = user?.roles || (user?.role ? [user.role] : [])
   const userLevel = getUserRoleLevel(roles)
-  const portalGroup = user?.portal_group || null
+  const portalGroup = user?.access_policy?.portal_group || user?.portal_group || null
   const isStaffOrTeacher = portalGroup
     ? !['parent', 'student', 'alumni'].includes(portalGroup)
     : userLevel <= ROLE_LEVELS.MUSYRIF

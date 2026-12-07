@@ -72,6 +72,7 @@ import {
 import {
   useToast
 } from '../components/app/ToastProvider'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 // Helper format tanggal lokal (WIB/Local) tanpa offset UTC
 const formatLocalDate = (dateObj = new Date()) => {
@@ -1059,7 +1060,7 @@ export default function AcademicCalendarPage() {
  type="button"
  onClick={() => handleSubmitForApproval(ev)}
  disabled={isApprovingId === ev.id}
- className="inline-flex items-center gap-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white px-2 py-1 text-[10px] font-black transition-all cursor-pointer disabled:opacity-50"
+ className="inline-flex items-center gap-1 rounded-xl bg-amber-600 hover:bg-amber-700 text-white px-2 py-1 text-[10px] font-black transition-all cursor-pointer disabled:opacity-50"
  >
  <Send className="h-2.5 w-2.5" />
  Ajukan Persetujuan
@@ -1071,7 +1072,7 @@ export default function AcademicCalendarPage() {
  type="button"
  onClick={() => handleApproveEvent(ev)}
  disabled={isApprovingId === ev.id}
- className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-1 text-[10px] font-black transition-all cursor-pointer disabled:opacity-50"
+ className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-1 text-[10px] font-black transition-all cursor-pointer disabled:opacity-50"
  >
  <CheckCircle2 className="h-2.5 w-2.5" />
  Setujui
@@ -1157,7 +1158,7 @@ export default function AcademicCalendarPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Judul Kegiatan *
  </label>
- <input
+ <IconInput
  type="text"
  required
  value={formData.title}
@@ -1239,7 +1240,7 @@ export default function AcademicCalendarPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Nama Kategori Bebas / Custom *
  </label>
- <input
+ <IconInput
  type="text"
  required
  value={formData.customCategoryLabel}
@@ -1440,7 +1441,7 @@ export default function AcademicCalendarPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Deskripsi / Catatan Tambahan
  </label>
- <textarea
+ <IconTextarea
  rows={3}
  value={formData.notes}
  onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
@@ -1554,7 +1555,7 @@ export default function AcademicCalendarPage() {
              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                Alasan Penolakan *
              </label>
-             <textarea
+             <IconTextarea
                rows={3}
                required
                value={rejectReason}

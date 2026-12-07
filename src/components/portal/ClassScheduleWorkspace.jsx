@@ -454,7 +454,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  </div>
 
  {/* 4 Tombol Segmentasi HeroUI Style */}
- <div className="flex items-center gap-1.5 p-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-700/80/70 overflow-x-auto no-scrollbar">
+ <div className="flex items-center gap-1.5 p-1.5 rounded-[22px] bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-300 dark:border-emerald-700/80/70 overflow-x-auto no-scrollbar shadow-md shadow-emerald-500/10">
  {[
  { id: 'kbm', label: 'Jadwal Harian', icon: CalendarDays, desc: 'Per Hari & Realtime' },
  { id: 'semua', label: 'Semua Jadwal', icon: LayoutGrid, desc: 'Tabel Matriks Mingguan' },
@@ -1064,7 +1064,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
 
  {/* Table Container dengan Horizontal Scroll */}
  <div className="p-4 sm:p-5">
- <div className="relative overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 shadow-xs bg-slate-50/30 dark:bg-slate-900/40">
+ <div className="relative overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10 bg-slate-50/30 dark:bg-slate-900/40">
  <table className="w-full text-left border-collapse min-w-[950px]">
  {/* Table Header */}
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">

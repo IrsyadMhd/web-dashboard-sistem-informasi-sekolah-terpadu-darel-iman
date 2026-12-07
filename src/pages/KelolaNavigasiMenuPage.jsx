@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import React, { useState, useMemo, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -33,6 +34,7 @@ import {
 import * as LucideIcons from 'lucide-react'
 import { Icon as IconifyIcon, iconLoaded } from '@iconify/react'
 import AppBreadcrumb from '../components/app/AppBreadcrumb'
+import PageContainer from '../components/app/PageContainer'
 import AppModal from '../components/app/AppModal'
 import AppTabs from '../components/app/AppTabs'
 import PageToolbarActions from '../components/app/PageToolbarActions'
@@ -41,6 +43,7 @@ import { Button } from '../components/ui/button'
 import { useToast } from '../components/app'
 import { adminNavigationService } from '../services/adminNavigationService'
 import { useMobileMaterialIcons } from '../utils/mobileMaterialIcons'
+import { IconInput } from '@/components/ui/IconField'
 
 const ICON_PICKER_PAGE_SIZE = 100
 
@@ -339,6 +342,8 @@ function HeroUiFilterSelect({
 }
 
 export default function KelolaNavigasiMenuPage() {
+  const [modPage, setModPage] = useState(1)
+  const [modPerPage, setModPerPage] = useState(10)
  const queryClient = useQueryClient()
  const { addToast } = useToast()
 
@@ -931,8 +936,10 @@ export default function KelolaNavigasiMenuPage() {
  ]
 
  return (
- <div className="space-y-5 p-4 sm:p-6">
- <AppBreadcrumb pageTitle="Manajemen Menu & Navigasi" />
+ <PageContainer maxW="7xl" className="space-y-6 pb-12">
+ <div className="mb-4 print:hidden">
+ <AppBreadcrumb items={[{ label: 'Dashboard', href: '/dashboard' }, { label: 'Pengaturan', href: '/dashboard/pengaturan' }, { label: 'Manajemen Menu & Navigasi' }]} />
+ </div>
 
  {/* Hero Header */}
       <HeroUiHeader
@@ -1061,7 +1068,7 @@ export default function KelolaNavigasiMenuPage() {
  </p>
  </div>
  ) : (
- <div className="overflow-x-auto rounded-xl border border-emerald-100 dark:border-emerald-800/60">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <table className="w-full border-collapse text-left text-xs">
               <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
                 <tr className="border-b-2 border-emerald-200/90 text-emerald-950 dark:text-emerald-200 text-xs font-black uppercase tracking-wider">
@@ -1073,10 +1080,10 @@ export default function KelolaNavigasiMenuPage() {
                 </tr>
               </thead>
  <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 bg-white dark:bg-[#1B2433]">
- {filteredModules.map((mod, index) => (
+ {(filteredModules || []).slice(String(modPerPage) === 'all' ? 0 : (modPage - 1) * (Number(modPerPage) || 10), String(modPerPage) === 'all' ? (filteredModules || []).length : modPage * (Number(modPerPage) || 10)).map((mod, index) => (
  <tr
  key={mod.id}
- className={`transition hover:bg-emerald-50/30 dark:hover:bg-slate-800/40 ${
+ className={`transition hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30 ${
  mod.is_active === false ? 'opacity-60 bg-slate-50/50 dark:bg-slate-900/30' : ''
  }`}
  >
@@ -1175,7 +1182,19 @@ export default function KelolaNavigasiMenuPage() {
  ))}
  </tbody>
  </table>
- </div>
+ 
+  {(filteredModules || []).length > 0 && (
+    <div className="border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3">
+      <AppPagination
+        currentPage={modPage}
+        totalItems={(filteredModules || []).length}
+        itemsPerPage={modPerPage}
+        onPageChange={setModPage}
+        onItemsPerPageChange={(val) => { setModPerPage(val); setModPage(1) }}
+      />
+    </div>
+  )}
+</div>
  )
  ) : currentMenus.length === 0 ? (
  <div className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-200/80 p-12 text-center dark:border-emerald-800/60">
@@ -1186,7 +1205,7 @@ export default function KelolaNavigasiMenuPage() {
  </p>
  </div>
  ) : (
- <div className="overflow-x-auto rounded-xl border border-emerald-100 dark:border-emerald-800/60">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <table className="w-full border-collapse text-left text-xs">
               <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
                 <tr className="border-b border-emerald-200/80 text-emerald-950 dark:text-emerald-200 text-xs font-black uppercase tracking-wider">
@@ -1203,7 +1222,7 @@ export default function KelolaNavigasiMenuPage() {
  return (
  <tr
  key={menu.id}
- className={`transition hover:bg-emerald-50/30 dark:hover:bg-slate-800/40 ${
+ className={`transition hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30 ${
  !menu.is_active ? 'opacity-60 bg-slate-50/50 dark:bg-slate-900/30' : ''
  }`}
  >
@@ -1448,7 +1467,7 @@ export default function KelolaNavigasiMenuPage() {
  <label className="text-xs font-bold text-slate-600 dark:text-slate-300 block mb-1">
  Nama di Web Dashboard:
  </label>
- <input
+ <IconInput
  type="text"
  required
  value={formData.name}
@@ -1468,7 +1487,7 @@ export default function KelolaNavigasiMenuPage() {
  <label className="text-xs font-bold text-slate-600 dark:text-slate-300 block mb-1">
  Nama di Mobile App:
  </label>
- <input
+ <IconInput
  type="text"
  required
  disabled={formData.sync_names}
@@ -1513,8 +1532,8 @@ export default function KelolaNavigasiMenuPage() {
  }}
  className="group relative flex items-center gap-3.5 rounded-xl border-2 border-emerald-200 bg-white p-3 transition-all hover:border-emerald-500 hover:shadow-md cursor-pointer dark:border-emerald-800/80 dark:bg-[#1B2433]"
  >
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 shadow-md shadow-sm group-hover:scale-105 transition">
- {renderLucideIcon(formData.icon, 'h-6 w-6 text-white')}
+ <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 shadow-sm group-hover:scale-105 transition">
+ {renderLucideIcon(formData.icon, 'h-5 w-5 text-emerald-700 dark:text-emerald-300')}
  </div>
  <div className="min-w-0 flex-1">
  <span className="block text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
@@ -1537,8 +1556,8 @@ export default function KelolaNavigasiMenuPage() {
  }}
  className="group relative flex items-center gap-3.5 rounded-xl border-2 border-violet-200 bg-white p-3 transition-all hover:border-violet-500 hover:shadow-md cursor-pointer dark:border-violet-800/80 dark:bg-[#1B2433]"
  >
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] shadow-md shadow-violet-500/20 group-hover:scale-105 transition border border-emerald-200/80 dark:border-emerald-800/60">
- {renderMaterialIconPreview(formData.icon_mobile, 'h-6 w-6 text-white')}
+ <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-50 dark:bg-violet-950/40 shadow-sm group-hover:scale-105 transition border border-violet-200/80 dark:border-violet-800/60">
+ {renderMaterialIconPreview(formData.icon_mobile, 'h-5 w-5 text-violet-700 dark:text-violet-300')}
  </div>
  <div className="min-w-0 flex-1">
  <span className="block text-[10px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">
@@ -1561,7 +1580,7 @@ export default function KelolaNavigasiMenuPage() {
  <label className="text-xs font-bold text-slate-700 dark:text-slate-200 block mb-1">
  Rute Web / Layar Mobile:
  </label>
- <input
+ <IconInput
  type="text"
  required
  value={formData.path}
@@ -1649,7 +1668,7 @@ export default function KelolaNavigasiMenuPage() {
  <label className="text-xs font-bold text-slate-700 dark:text-slate-200 block mb-1">
  Parameter Tab Mobile (Opsional):
  </label>
- <input
+ <IconInput
  type="text"
  value={formData.metadata?.tab || ''}
  onChange={(e) =>
@@ -2190,7 +2209,7 @@ export default function KelolaNavigasiMenuPage() {
  <label className="text-xs font-bold text-slate-700 dark:text-slate-200 block mb-1">
  Nama Modul:
  </label>
- <input
+ <IconInput
  type="text"
  required
  value={moduleFormData.name}
@@ -2205,7 +2224,7 @@ export default function KelolaNavigasiMenuPage() {
  <label className="text-xs font-bold text-slate-700 dark:text-slate-200 block mb-1">
  ID Modul (Slug Unik):
  </label>
- <input
+ <IconInput
  type="text"
  required
  value={moduleFormData.id}
@@ -2327,6 +2346,6 @@ export default function KelolaNavigasiMenuPage() {
           </p>
         )}
       </AppModal>
- </div>
+ </PageContainer>
  )
 }

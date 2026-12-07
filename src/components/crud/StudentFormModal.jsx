@@ -15,6 +15,7 @@ import { Button } from '../ui/button'
 import { Input } from '../ui/input'
 import { LuSave, LuX } from 'react-icons/lu'
 import { educationUnitService } from '../../services/educationUnitService'
+import AppModal from '@/components/app/AppModal'
 
 // Schema Validasi Zod
 const studentSchema = z.object({
@@ -94,7 +95,7 @@ export function StudentFormModal({
  }
 
  return (
- <Dialog isOpen={isOpen} onClose={onClose} className="max-w-xl">
+ <AppModal isOpen={isOpen} onClose={onClose} className="max-w-xl">
  <DialogHeader>
  <DialogTitle>{isEditMode ? 'Edit Data Siswa' : 'Tambah Siswa Baru'}</DialogTitle>
  <DialogDescription>
@@ -215,7 +216,7 @@ export function StudentFormModal({
  </Button>
  </DialogFooter>
  </form>
- </Dialog>
+ </AppModal>
  )
 }
 

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { parseSpreadsheetFile, downloadSpreadsheetTemplate } from '../../utils/spreadsheetParser'
 import AppModal from '../app/AppModal'
+import { IconTextarea } from '@/components/ui/IconField'
 
 const SAMPLE_ROWS = [
  {
@@ -315,7 +316,7 @@ export default function KurikulumImportModal({
  <button
  type="button"
  onClick={handleDownloadTemplateCsv}
- className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-1.5 text-xs font-bold text-sky-700 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-600 dark:text-sky-300 transition cursor-pointer text-sm font-medium"
+ className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 px-3 py-1.5 text-xs font-bold text-sky-700 shadow-2xs dark:border-slate-700 dark:bg-emerald-600 dark:text-sky-300 transition cursor-pointer text-sm font-medium"
  >
  <Download className="size-3.5" />
  CSV
@@ -323,7 +324,7 @@ export default function KurikulumImportModal({
  <button
  type="button"
  onClick={handleDownloadTemplateJson}
- className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-1.5 text-xs font-bold text-sky-700 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-600 dark:text-sky-300 transition cursor-pointer text-sm font-medium"
+ className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 px-3 py-1.5 text-xs font-bold text-sky-700 shadow-2xs dark:border-slate-700 dark:bg-emerald-600 dark:text-sky-300 transition cursor-pointer text-sm font-medium"
  >
  <Download className="size-3.5" />
  JSON
@@ -411,7 +412,7 @@ export default function KurikulumImportModal({
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
  Payload Teks JSON:
  </label>
- <textarea
+ <IconTextarea
  rows={6}
  value={manualJsonText}
  onChange={(e) => {

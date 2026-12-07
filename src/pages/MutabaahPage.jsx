@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import CustomSelect from "../components/ui/CustomSelect"
 import { JadwalSholatWidget } from "../components/JadwalSholatWidget"
 import {
@@ -74,6 +75,7 @@ import {
 import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import AppBreadcrumb from '../components/app/AppBreadcrumb'
 import './MutabaahPage.css'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 
 const statusMeta = {
@@ -396,7 +398,7 @@ function LegacyMutabaahPage() {
  <aside className="mutabaah-side">
  <section className="info-card"><h3>Informasi Siswa</h3><div className="student-profile"><div className="avatar">{selectedStudent?.name?.split(' ').map((v) => v[0]).slice(0, 2).join('')}</div><div><b>{selectedStudent?.name || '-'}</b><span>NIS: {selectedStudent?.nis || '-'}</span><span>Kelas: {selectedStudent?.class_name || '-'}</span><span>Rombel: {selectedStudent?.rombel_name || selectedStudent?.class_name || '-'}</span><em>Wali Kelas: {selectedStudent?.homeroom_teacher || '-'}</em></div></div></section>
  <section className="info-card"><h3>Ringkasan Hari Ini</h3><div className="summary-grid">{Object.entries(statusMeta).map(([key, meta]) => <div className={`summary-pill ${meta.className}`} key={key}><span>{meta.label}</span><b>{summary[key]}</b><small>{daily?.agendas?.length ? Math.round((summary[key] / daily.agendas.length) * 100) : 0}%</small></div>)}</div></section>
- <section className="info-card"><h3>Catatan Hari Ini</h3><textarea className="daily-note" maxLength={255} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Tulis evaluasi dan tindak lanjut untuk siswa..." /><small>{note.length} / 255</small></section>
+ <section className="info-card"><h3>Catatan Hari Ini</h3><IconTextarea className="daily-note" maxLength={255} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Tulis evaluasi dan tindak lanjut untuk siswa..." /><small>{note.length} / 255</small></section>
  <section className="info-card quick-actions"><h3>Aksi Cepat</h3><button onClick={() => Swal.fire({ icon: 'info', title: 'Salin data', text: 'Pilih hari sebelumnya lalu gunakan status sebagai acuan.' })}><Copy /> Salin dari Hari Sebelumnya</button><button onClick={() => setAll('baik')}><CalendarDays /> Isi Mingguan</button><button onClick={handlePrintMutabaahSheet}><Printer /> Cetak Lembar Mutaba’ah</button><button onClick={handlePrintMutabaahSheet}><FileDown /> Export PDF</button><button onClick={() => Swal.fire({ icon: 'info', title: 'Export Excel', text: 'Data mingguan siap diekspor dari menu laporan.' })}><FileSpreadsheet /> Export Excel</button></section>
  </aside>
  </div>
@@ -404,7 +406,7 @@ function LegacyMutabaahPage() {
  ) : (
  <section className="agenda-management">
  <div className="management-head"><div><h2>Pengaturan Rincian Agenda</h2><p>Agenda umum berlaku per jenis unit. Pilih unit tertentu bila rincian hanya berlaku pada cabang tersebut.</p></div><div className="management-actions"><CustomSelect value={filterJenis} onChange={(e) => setFilterJenis(e.target.value)}><option value="">Semua jenis unit</option>{options.jenis_units.map((j) => <option key={j.uuid} value={j.uuid}>{j.singkatan} — {j.nama_jenis}</option>)}</CustomSelect><PageToolbarActions onAdd={() => openAgenda()} addLabel="Tambah Rincian" showLabel /></div></div>
- <div className="management-table-wrap"><table className="management-table"><thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300"><tr><th>Urut</th><th>Jenis / Unit</th><th>Kelompok</th><th>Rincian Agenda</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
+ <div className="management-table-wrap"><table className="management-table"><thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300"><tr><th>Urut</th><th>Jenis / Unit</th><th>Kelompok</th><th>Rincian Agenda</th><th>Status</th><th></th></tr></thead><tbody>
  {agendas.map((agenda) => <tr key={agenda.id}><td>{agenda.sort_order}</td><td><b>{agenda.jenis_unit?.singkatan}</b><small>{agenda.unit?.name || 'Semua unit sejenis'}</small></td><td>{agenda.category}</td><td><b>{agenda.name}</b><small>{agenda.description}</small></td><td><span className={`state ${agenda.is_active ? 'active' : ''}`}>{agenda.is_active ? 'Aktif' : 'Nonaktif'}</span></td><td><div className="row-actions"><button onClick={() => openAgenda(agenda)}><Pencil size={16} /></button><button className="danger" onClick={() => removeAgenda(agenda)}><Trash2 size={16} /></button></div></td></tr>)}
  {!agendas.length && <tr><td colSpan="6"><div className="empty-box">Belum ada rincian agenda.</div></td></tr>}
  </tbody></table></div>
@@ -414,10 +416,10 @@ function LegacyMutabaahPage() {
  {agendaModal && <div className="modal-layer" onMouseDown={(e) => e.target === e.currentTarget && setAgendaModal(false)}><form className="agenda-modal" onSubmit={saveAgenda}><div className="modal-head"><div><h2>{agendaForm.id ? 'Ubah' : 'Tambah'} Rincian Agenda</h2><p>Rincian ditampilkan otomatis sesuai jenis unit siswa.</p></div><button type="button" onClick={() => setAgendaModal(false)}><X /></button></div><div className="form-grid">
  <label><span>Jenis Unit *</span><CustomSelect required value={agendaForm.jenis_unit_id} onChange={(e) => setAgendaForm({ ...agendaForm, jenis_unit_id: e.target.value, unit_id: '' })}>{options.jenis_units.map((j) => <option value={j.uuid} key={j.uuid}>{j.singkatan} — {j.nama_jenis}</option>)}</CustomSelect></label>
  <label><span>Unit Khusus (opsional)</span><CustomSelect value={agendaForm.unit_id} onChange={(e) => setAgendaForm({ ...agendaForm, unit_id: e.target.value })}><option value="">Semua unit dalam jenis ini</option>{options.units.filter((u) => !agendaForm.jenis_unit_id || u.jenis_unit_id === agendaForm.jenis_unit_id).map((u) => <option value={u.id} key={u.id}>{u.name}</option>)}</CustomSelect></label>
- <label><span>Kelompok Agenda *</span><input required value={agendaForm.category} onChange={(e) => setAgendaForm({ ...agendaForm, category: e.target.value })} placeholder="Contoh: Sholat, Adab, Tahfizh" /></label>
- <label><span>Nomor Urut</span><input type="number" min="0" value={agendaForm.sort_order} onChange={(e) => setAgendaForm({ ...agendaForm, sort_order: Number(e.target.value) })} /></label>
- <label className="full"><span>Rincian Agenda *</span><input required value={agendaForm.name} onChange={(e) => setAgendaForm({ ...agendaForm, name: e.target.value })} placeholder="Contoh: Sholat Subuh berjamaah" /></label>
- <label className="full"><span>Petunjuk / Deskripsi</span><textarea value={agendaForm.description || ''} onChange={(e) => setAgendaForm({ ...agendaForm, description: e.target.value })} /></label>
+ <label><span>Kelompok Agenda *</span><IconInput required value={agendaForm.category} onChange={(e) => setAgendaForm({ ...agendaForm, category: e.target.value })} placeholder="Contoh: Sholat, Adab, Tahfizh" /></label>
+ <label><span>Nomor Urut</span><IconInput type="number" min="0" value={agendaForm.sort_order} onChange={(e) => setAgendaForm({ ...agendaForm, sort_order: Number(e.target.value) })} /></label>
+ <label className="full"><span>Rincian Agenda *</span><IconInput required value={agendaForm.name} onChange={(e) => setAgendaForm({ ...agendaForm, name: e.target.value })} placeholder="Contoh: Sholat Subuh berjamaah" /></label>
+ <label className="full"><span>Petunjuk / Deskripsi</span><IconTextarea value={agendaForm.description || ''} onChange={(e) => setAgendaForm({ ...agendaForm, description: e.target.value })} /></label>
  <div><span className="block text-xs font-semibold mb-1">Berlaku Mulai</span><DatePicker value={agendaForm.effective_from || ''} onChange={(e) => setAgendaForm({ ...agendaForm, effective_from: e.target.value })} /></div>
  <div><span className="block text-xs font-semibold mb-1">Berlaku Sampai</span><DatePicker value={agendaForm.effective_until || ''} onChange={(e) => setAgendaForm({ ...agendaForm, effective_until: e.target.value })} /></div>
  <label className="toggle full"><input type="checkbox" checked={agendaForm.is_active} onChange={(e) => setAgendaForm({ ...agendaForm, is_active: e.target.checked })} /><span>Agenda aktif dan ditampilkan kepada pembimbing</span></label>
@@ -436,6 +438,8 @@ function nextStatus(status) {
  return order[(order.indexOf(status || '') + 1) % order.length]
 }
 function MutabaahOverviewPage({ view }) {
+  const [recapPage, setRecapPage] = useState(1)
+  const [recapPerPage, setRecapPerPage] = useState(10)
  const content = {
  dashboard: ['Dashboard Mutaba’ah', 'Ringkasan aktivitas, konfigurasi, dan progres Mutaba’ah seluruh unit.'],
  rekap: ['Rekap Mutaba’ah', 'Rekap capaian harian, mingguan, bulanan, semester, dan tahunan.'],
@@ -550,7 +554,7 @@ function MutabaahOverviewPage({ view }) {
  </MasterStatsGrid>
 
  {/* 🟢 MAIN TABLE & FILTER CARD (Target & Evaluasi) */}
- <section className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <section className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-sm dark:bg-[#1B2433]">
  {/* Header Baris 1: Title & Action Button */}
  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
  <div>
@@ -568,7 +572,7 @@ function MutabaahOverviewPage({ view }) {
  <div className="py-4 border-b border-emerald-200/80 dark:border-emerald-800/60">
  <div className="w-full max-w-md">
  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Pencarian</label>
- <input
+ <IconInput
  type="text"
  placeholder="Cari siswa atau kelas..."
  value={search}
@@ -591,7 +595,7 @@ function MutabaahOverviewPage({ view }) {
  <div className="overflow-x-auto mt-4">
  <table className="w-full text-left text-xs">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
- <tr className="border-b border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/80 font-bold text-slate-500 uppercase tracking-wider dark:border-emerald-800/60 dark:bg-slate-800/50 dark:text-slate-400">
+ <tr className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 border-b border-emerald-200/80 dark:border-emerald-800/60 font-bold text-slate-500 uppercase tracking-wider dark:border-emerald-800/60 dark:text-slate-400">
  <th className="px-3 py-3">Siswa</th>
  <th className="px-3 py-3">Kelas</th>
  <th className="px-3 py-3">Baik</th>
@@ -599,11 +603,11 @@ function MutabaahOverviewPage({ view }) {
  <th className="px-3 py-3">Belum</th>
  <th className="px-3 py-3">Progress</th>
  <th className="px-3 py-3">Status Target</th>
- <th className="px-3 py-3 text-center">Aksi</th>
+ <th className="px-3 py-3 text-center"></th>
  </tr>
  </thead>
  <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
- {filteredRecap.slice(0, 15).map((row, idx) => {
+ {(filteredRecap || []).slice(String(recapPerPage) === 'all' ? 0 : (recapPage - 1) * (Number(recapPerPage) || 10), String(recapPerPage) === 'all' ? (filteredRecap || []).length : recapPage * (Number(recapPerPage) || 10)).map((row, idx) => {
  const prog = row.progress ?? row.percentage ?? 80
  const isAchieved = prog >= 75
  return (
@@ -659,7 +663,19 @@ function MutabaahOverviewPage({ view }) {
  })}
  </tbody>
  </table>
- </div>
+ 
+  {(filteredRecap || []).length > 0 && (
+    <div className="border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3">
+      <AppPagination
+        currentPage={recapPage}
+        totalItems={(filteredRecap || []).length}
+        itemsPerPage={recapPerPage}
+        onPageChange={setRecapPage}
+        onItemsPerPageChange={(val) => { setRecapPerPage(val); setRecapPage(1) }}
+      />
+    </div>
+  )}
+</div>
  )}
  </section>
 
@@ -702,7 +718,7 @@ function MutabaahOverviewPage({ view }) {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  Nama Target Mutaba’ah *
  </label>
- <input
+ <IconInput
  type="text"
  required
  placeholder="Contoh: Target Shalat Berjamaah 100%"
@@ -731,7 +747,7 @@ function MutabaahOverviewPage({ view }) {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  Jenjang
  </label>
- <input
+ <IconInput
  type="text"
  value={targetForm.education_level}
  onChange={(e) => setTargetForm({ ...targetForm, education_level: e.target.value })}
@@ -743,7 +759,7 @@ function MutabaahOverviewPage({ view }) {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  Nilai Target %
  </label>
- <input
+ <IconInput
  type="number"
  min="1"
  max="100"
@@ -772,7 +788,7 @@ function MutabaahOverviewPage({ view }) {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  Keterangan & Indikator Target
  </label>
- <textarea
+ <IconTextarea
  rows={3}
  placeholder="Catatan mengenai target dan indikator pembiasaan..."
  value={targetForm.description}
@@ -858,7 +874,7 @@ function MutabaahOverviewPage({ view }) {
  </div>
 
  <div className="overview-panels" style={{ gridTemplateColumns: '1fr', marginTop: '1.5rem' }}>
- <section style={{ background: '#ffffff', padding: '1.5rem', borderRadius: '18px', boxShadow: '0 2px 10px rgba(0,0,0,0.04)' }}>
+ <section className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-6 shadow-md shadow-emerald-500/10">
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '1rem' }}>
  <h2>Status Paraf Digital & Catatan Orang Tua</h2>
  <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -871,7 +887,7 @@ function MutabaahOverviewPage({ view }) {
  <option value="signed">Sudah Di-Paraf</option>
  <option value="unsigned">Belum Di-Paraf</option>
  </CustomSelect>
- <input
+ <IconInput
  type="text"
  placeholder="Cari siswa atau kelas..."
  value={search}
@@ -900,7 +916,7 @@ function MutabaahOverviewPage({ view }) {
  <th style={{ padding: '0.75rem 1rem' }}>Status Paraf</th>
  <th style={{ padding: '0.75rem 1rem' }}>Tanggal Paraf</th>
  <th style={{ padding: '0.75rem 1rem' }}>Respons / Catatan</th>
- <th style={{ padding: '0.75rem 1rem' }}>Aksi</th>
+ <th style={{ padding: '0.75rem 1rem' }}></th>
  </tr>
  </thead>
  <tbody>

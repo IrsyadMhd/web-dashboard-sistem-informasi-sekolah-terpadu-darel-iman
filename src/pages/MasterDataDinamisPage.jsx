@@ -59,6 +59,8 @@ import AppDataTable from '../components/app/AppDataTable'
 import MobileDataCard from '../components/app/MobileDataCard'
 import { SquircleActionButton } from '../components/master-data'
 import AppBadge from '../components/app/AppBadge'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
+import PageContainer from '../components/app/PageContainer'
 
 const PRESET_GROUPS = [
  { key: 'parent_occupation', label: 'Pekerjaan Orang Tua / Wali' },
@@ -717,7 +719,7 @@ export default function MasterDataDinamisPage() {
   ], [])
 
  return (
- <div className="space-y-6 pb-12">
+ <PageContainer maxW="7xl" className="space-y-6 pb-12">
  {/* ── Breadcrumb ── */}
  <AppBreadcrumb
  items={[
@@ -839,7 +841,7 @@ export default function MasterDataDinamisPage() {
  {activeTab === 'generator' && (
  <div className="space-y-6">
  {/* Live Tester Simulator Card */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-sm dark:bg-[#1B2433]">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
  <div className="flex items-center gap-2 mb-3">
  <Sparkles className="w-5 h-5 text-emerald-600" />
  <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">
@@ -886,7 +888,7 @@ export default function MasterDataDinamisPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Token Tambahan / Jenjang
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="Contoh: SD, TK, KLS"
  value={testExtra}
@@ -900,7 +902,7 @@ export default function MasterDataDinamisPage() {
  type="button"
  onClick={handleRunLiveTest}
  disabled={isTestingCode}
- className="w-full py-2.5 px-4 rounded-lg bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center justify-center gap-2 border border-emerald-200/80 dark:border-emerald-800/60 h-9"
+ className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center justify-center gap-2 border border-emerald-200/80 dark:border-emerald-800/60 h-9"
  >
  {isTestingCode ? (
  <RefreshCw className="w-4 h-4 animate-spin" />
@@ -1019,7 +1021,7 @@ export default function MasterDataDinamisPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Nama Grup Kustom (snake_case)
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="contoh: alumni_track_category"
  value={optionForm.custom_group}
@@ -1034,7 +1036,7 @@ export default function MasterDataDinamisPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Nama Opsi / Label Dropdown <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="Contoh: Pegawai Negeri, Asrama, dll."
  value={optionForm.name}
@@ -1049,7 +1051,7 @@ export default function MasterDataDinamisPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Kode Kanonik (Opsional)
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="AUTO-SLUG"
  value={optionForm.code}
@@ -1062,7 +1064,7 @@ export default function MasterDataDinamisPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Urutan Tampilan
  </label>
- <input
+ <IconInput
  type="number"
  min="0"
  value={optionForm.order}
@@ -1076,7 +1078,7 @@ export default function MasterDataDinamisPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Deskripsi Keterangan
  </label>
- <textarea
+ <IconTextarea
  rows={2}
  placeholder="Keterangan singkat mengenai opsi ini..."
  value={optionForm.description}
@@ -1139,7 +1141,7 @@ export default function MasterDataDinamisPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Entitas Bisnis
  </label>
- <input
+ <IconInput
  type="text"
  value={ENTITY_TYPE_LABELS[configForm.entity_type] || configForm.entity_type}
  disabled
@@ -1152,7 +1154,7 @@ export default function MasterDataDinamisPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Prefix (Awalan)
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="Contoh: KLS, MDS"
  value={configForm.prefix}
@@ -1165,7 +1167,7 @@ export default function MasterDataDinamisPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Pemisah (Separator)
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="-, /, dll"
  maxLength={5}
@@ -1180,7 +1182,7 @@ export default function MasterDataDinamisPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Panjang Digit Angka (Padding)
  </label>
- <input
+ <IconInput
  type="number"
  min={1}
  max={10}
@@ -1195,7 +1197,7 @@ export default function MasterDataDinamisPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Pola Format Template (Pattern)
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="{PREFIX}{SEPARATOR}{EXTRA}{SEPARATOR}{SEQUENCE}"
  value={configForm.format_pattern}
@@ -1213,6 +1215,6 @@ export default function MasterDataDinamisPage() {
  targetId={activeTab === 'options' ? 'tabel-opsi-bisnis' : 'tabel-konfigurasi-generator'}
  downTooltip={activeTab === 'options' ? 'Langsung ke Tabel Opsi' : 'Langsung ke Tabel Aturan'}
  />
- </div>
+ </PageContainer>
  )
 }

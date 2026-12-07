@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import AppModal from '../components/app/AppModal'
 import { getSimNow, useSimulationClockStore } from '../stores/simulationClockStore'
@@ -512,7 +513,7 @@ export default function MutabaahAnalyticsPage({ view }) {
     const teacherUnitId = user?.education_unit_id || user?.education_unit?.id || user?.employee?.education_unit_id || user?.unit_id || ''
     const teacherUnitName = user?.education_unit_name || user?.education_unit?.name || user?.unit_name || user?.unit || ''
     const simLastIso = useSimulationClockStore((s) => (s.enabled && s.lastIso ? s.lastIso.slice(0, 10) : ''))
-    const [filters, setFilters] = useState(() => ({ ...getSimRange(), date_from: getSimRange().firstDay, date_to: getSimRange().today, page: 1, per_page: 15, search: '' }))
+    const [filters, setFilters] = useState(() => ({ ...getSimRange(), date_from: getSimRange().firstDay, date_to: getSimRange().today, page: 1, per_page: 10, search: '' }))
     useEffect(() => {
         if (!simLastIso) return
         const r = getSimRange()
@@ -1180,10 +1181,8 @@ export default function MutabaahAnalyticsPage({ view }) {
     ], [options.data?.supervisor_assignments, options.data?.employees])
 
     const perPageFilterOptions = useMemo(() => [
-        { value: 5, label: '5 per hal' },
         { value: 10, label: '10 per hal' },
-        { value: 15, label: '15 per hal' },
-        { value: 25, label: '25 per hal' },
+        { value: 20, label: '20 per hal' },
         { value: 50, label: '50 per hal' },
         { value: 100, label: '100 per hal' },
     ], [])
@@ -1310,7 +1309,7 @@ export default function MutabaahAnalyticsPage({ view }) {
             date_from: firstDay,
             date_to: today,
             page: 1,
-            per_page: 15,
+            per_page: 10,
             search: '',
             ...(isTeacher && teacherUnitId ? { education_unit_id: teacherUnitId } : {}),
         })
@@ -1583,7 +1582,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                 </div>
                                 <AppBadge variant="success" size="sm">Live Trend</AppBadge>
                             </div>
-                            <div className="h-64 w-full pt-2 text-slate-200 dark:text-slate-800">
+                            <div className="h-64 w-full pt-2 text-emerald-700 dark:text-emerald-300">
                                 <ResponsiveContainer width="100%" height="100%">
                                     <AreaChart data={analytics.data?.charts?.weekly_progress || []}>
                                         <defs>
@@ -1592,9 +1591,9 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                 <stop offset="95%" stopColor="#10B981" stopOpacity={0} />
                                             </linearGradient>
                                         </defs>
-                                        <CartesianGrid stroke="currentColor" strokeDasharray="3 3" vertical={false} opacity={0.6} />
-                                        <XAxis dataKey="date" tickLine={false} axisLine={false} tick={{ fill: 'currentColor', fontSize: 11 }} className="text-slate-400 dark:text-slate-500" />
-                                        <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fill: 'currentColor', fontSize: 11 }} className="text-slate-400 dark:text-slate-500" unit="%" />
+                                        <CartesianGrid stroke="#6ee7b7" strokeDasharray="3 3" vertical={false} opacity={0.85} />
+                                        <XAxis dataKey="date" tickLine={{ stroke: '#a7f3d0' }} axisLine={{ stroke: '#a7f3d0' }} tick={{ fill: '#047857', fontSize: 11, fontWeight: 600 }} />
+                                        <YAxis domain={[0, 100]} tickLine={{ stroke: '#a7f3d0' }} axisLine={{ stroke: '#a7f3d0' }} tick={{ fill: '#047857', fontSize: 11, fontWeight: 600 }} unit="%" />
                                         <Tooltip
                                             content={({ active, payload, label }) => {
                                                 if (!active || !payload?.length) return null
@@ -1634,13 +1633,13 @@ export default function MutabaahAnalyticsPage({ view }) {
                                 </div>
                                 <AppBadge variant="info" size="sm">Capaian Amalan</AppBadge>
                             </div>
-                            <div className="h-64 w-full pt-2 text-slate-200 dark:text-slate-800 flex items-center justify-center">
+                            <div className="h-64 w-full pt-2 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
                                 {(analytics.data?.charts?.target_realization || []).length > 0 ? (
                                     <ResponsiveContainer width="100%" height="100%">
                                         <BarChart data={analytics.data?.charts?.target_realization || []}>
-                                            <CartesianGrid stroke="currentColor" strokeDasharray="3 3" vertical={false} opacity={0.6} />
-                                            <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fill: 'currentColor', fontSize: 11 }} className="text-slate-400 dark:text-slate-500" />
-                                            <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fill: 'currentColor', fontSize: 11 }} className="text-slate-400 dark:text-slate-500" unit="%" />
+                                            <CartesianGrid stroke="#6ee7b7" strokeDasharray="3 3" vertical={false} opacity={0.85} />
+                                            <XAxis dataKey="name" tickLine={{ stroke: '#a7f3d0' }} axisLine={{ stroke: '#a7f3d0' }} tick={{ fill: '#047857', fontSize: 11, fontWeight: 600 }} />
+                                            <YAxis domain={[0, 100]} tickLine={{ stroke: '#a7f3d0' }} axisLine={{ stroke: '#a7f3d0' }} tick={{ fill: '#047857', fontSize: 11, fontWeight: 600 }} unit="%" />
                                             <Tooltip
                                                 content={({ active, payload, label }) => {
                                                     if (!active || !payload?.length) return null
@@ -1738,13 +1737,13 @@ export default function MutabaahAnalyticsPage({ view }) {
                                 </div>
                                 <AppBadge variant="warning" size="sm">Target Evaluasi</AppBadge>
                             </div>
-                            <div className="h-64 w-full pt-2 text-slate-200 dark:text-slate-800 flex items-center justify-center">
+                            <div className="h-64 w-full pt-2 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
                                 {(analytics.data?.charts?.target_vs_realization || analytics.data?.charts?.target_realization || []).length > 0 ? (
                                     <ResponsiveContainer width="100%" height="100%">
                                         <BarChart data={analytics.data?.charts?.target_vs_realization || analytics.data?.charts?.target_realization || []}>
-                                            <CartesianGrid stroke="currentColor" strokeDasharray="3 3" vertical={false} opacity={0.6} />
-                                            <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fill: 'currentColor', fontSize: 10 }} className="text-slate-400 dark:text-slate-500" />
-                                            <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fill: 'currentColor', fontSize: 11 }} className="text-slate-400 dark:text-slate-500" unit="%" />
+                                            <CartesianGrid stroke="#6ee7b7" strokeDasharray="3 3" vertical={false} opacity={0.85} />
+                                            <XAxis dataKey="name" tickLine={{ stroke: '#a7f3d0' }} axisLine={{ stroke: '#a7f3d0' }} tick={{ fill: '#047857', fontSize: 10, fontWeight: 600 }} />
+                                            <YAxis domain={[0, 100]} tickLine={{ stroke: '#a7f3d0' }} axisLine={{ stroke: '#a7f3d0' }} tick={{ fill: '#047857', fontSize: 11, fontWeight: 600 }} unit="%" />
                                             <Tooltip
                                                 content={({ active, payload, label }) => {
                                                     if (!active || !payload?.length) return null
@@ -1758,7 +1757,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                     )
                                                 }}
                                             />
-                                            <Bar dataKey="target" fill="#CBD5E1" radius={[4, 4, 0, 0]} name="Target" />
+                                            <Bar dataKey="target" fill="#6ee7b7" radius={[4, 4, 0, 0]} name="Target" />
                                             <Bar dataKey="realization" fill="#059669" radius={[4, 4, 0, 0]} name="Realisasi" />
                                         </BarChart>
                                     </ResponsiveContainer>
@@ -2219,13 +2218,18 @@ export default function MutabaahAnalyticsPage({ view }) {
                     <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 text-center sm:text-left">
                         Menampilkan <span className="font-semibold text-slate-700 dark:text-slate-200">{recapData?.from || (displayedStudents.length > 0 ? 1 : 0)}</span> s.d. <span className="font-semibold text-slate-700 dark:text-slate-200">{recapData?.to || displayedStudents.length}</span> dari <span className="font-semibold text-slate-700 dark:text-slate-200">{recapData?.total || displayedStudents.length}</span> santri
                     </div>
-                    {(recapData?.last_page || 1) > 1 && (
-                        <div className="flex items-center justify-center gap-2">
-                            <Pagination
+                    {Number(recapData?.total || 0) > 0 && (
+                        <div className="w-full">
+                            <AppPagination
                                 currentPage={Number(filters.page || 1)}
                                 totalPages={Number(recapData?.last_page || 1)}
+                                totalItems={Number(recapData?.total || 0)}
+                                itemsPerPage={filters.per_page || 10}
                                 onPageChange={(p) => update('page', p)}
-                                sideLayout="icon"
+                                onItemsPerPageChange={(val) => {
+                                    update('per_page', val === 'all' ? 9999 : Number(val) || 10)
+                                    update('page', 1)
+                                }}
                             />
                         </div>
                     )}
@@ -2466,7 +2470,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                 type="button"
                                                 disabled={matrixIsHoliday || matrixStudents.length === 0}
                                                 onClick={() => setMatrixBulk(matrixStudents, matrixItems, 'good')}
-                                                className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 text-[11px] font-black shadow-2xs transition-all active:scale-95 disabled:opacity-40 cursor-pointer"
+                                                className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 text-[11px] font-black shadow-2xs transition-all active:scale-95 disabled:opacity-40 cursor-pointer"
                                             >
                                                 <Check className="size-3.5" strokeWidth={2.5} />
                                                 <span>Tandai 1 Kelas Baik Semua</span>
@@ -2488,7 +2492,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                             Tidak ada santri aktif ditemukan pada kelas ini.
                                         </div>
                                     ) : (
-                                        <div className="overflow-x-auto max-h-[48vh] overflow-y-auto rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80">
+                                        <div className="overflow-x-auto max-h-[48vh] overflow-y-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
                                             <table className="w-full text-xs text-left border-collapse">
                                                 <thead className="sticky top-0 z-20 bg-gradient-to-r from-emerald-100/95 via-teal-50/90 to-emerald-100/95 border-b-2 border-emerald-200/90 text-[10px] font-extrabold uppercase tracking-wider text-emerald-950 dark:from-emerald-950 dark:via-teal-950 dark:to-emerald-950 dark:text-emerald-200">
                                                     <tr>
@@ -2861,7 +2865,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                         <button
                                             type="button"
                                             onClick={() => applyBulkCheck(allAddItems, scopeDays, true)}
-                                            className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 text-[11px] font-black shadow-2xs transition-all active:scale-95 cursor-pointer"
+                                            className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 text-[11px] font-black shadow-2xs transition-all active:scale-95 cursor-pointer"
                                         >
                                             <Check className="size-3" strokeWidth={2.5} />
                                             <span>{addInputMode === 'daily' ? 'Checklist Semua Hari Ini' : 'Checklist Semua Pekanan'}</span>
@@ -2973,7 +2977,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                 {activeDayHolidayCtx.reason || 'Hari Libur Fullday'} ({activeDayObj?.fullDate}) — Unit Fullday sedang libur / di rumah. Pengisian oleh guru/sekolah dinonaktifkan untuk tanggal ini.
                                             </div>
                                         )}
-                                        <div className="overflow-x-auto max-h-[52vh] overflow-y-auto rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80">
+                                        <div className="overflow-x-auto max-h-[52vh] overflow-y-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
                                             <table className="w-full text-left border-collapse text-xs">
                                                 <thead className="sticky top-0 z-10 bg-gradient-to-r from-emerald-100/95 via-teal-50/90 to-emerald-100/95 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950 dark:via-teal-950 dark:to-emerald-950 dark:text-emerald-200 font-extrabold uppercase text-[10px] tracking-wider">
                                                     <tr>
@@ -2985,7 +2989,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                         </th>
                                                     </tr>
                                                 </thead>
-                                                <tbody className="divide-y divide-emerald-100/80 dark:divide-slate-800/80 bg-white dark:bg-slate-900/60">
+                                                <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 bg-white dark:bg-slate-900/60">
                                                     {allAddItems.map((item) => {
                                                         const d = activeDayObj
                                                         const isHolidayDay = d ? isFulldayHoliday(d.fullDate) : false
@@ -3070,7 +3074,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                 </button>
                                             </div>
                                         </div>
-                                        <div className="overflow-x-auto max-h-[54vh] overflow-y-auto rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80">
+                                        <div className="overflow-x-auto max-h-[54vh] overflow-y-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
                                             <table className="w-full text-left border-collapse text-xs">
                                                 <thead className="sticky top-0 z-10 bg-gradient-to-r from-emerald-100/95 via-teal-50/90 to-emerald-100/95 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950 dark:via-teal-950 dark:to-emerald-950 dark:text-emerald-200 font-extrabold uppercase text-[10px] tracking-wider">
                                                     <tr>
@@ -3103,7 +3107,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                         })}
                                                     </tr>
                                                 </thead>
-                                                <tbody className="divide-y divide-emerald-100/80 dark:divide-slate-800/80 bg-white dark:bg-slate-900/60">
+                                                <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 bg-white dark:bg-slate-900/60">
                                                     {allAddItems.map((item) => {
                                                         const activeDaysForItem = addWeekDays.filter((d) => d.fullDate <= today && !isItemNA(item, d))
                                                         const allCheckedItem = activeDaysForItem.length > 0 && activeDaysForItem.every((d) => isCellChecked(item, d.fullDate))
@@ -3232,7 +3236,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                     Klik ✓ / ✕ untuk mengubah capaian harian
                                 </span>
                             </div>
-                            <div className="overflow-x-auto max-h-[38vh] overflow-y-auto rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80">
+                            <div className="overflow-x-auto max-h-[38vh] overflow-y-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
                                 <table className="w-full text-left border-collapse text-xs">
                                     <thead className="sticky top-0 z-10 bg-gradient-to-r from-emerald-100/95 via-teal-50/90 to-emerald-100/95 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950 dark:via-teal-950 dark:to-emerald-950 dark:text-emerald-200 font-extrabold uppercase text-[10px] tracking-wider">
                                         <tr>
@@ -3247,7 +3251,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                             ))}
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-emerald-100/80 dark:divide-slate-800/80 bg-white dark:bg-slate-900/60">
+                                    <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 bg-white dark:bg-slate-900/60">
                                         {[
                                             ...editSholat.map((it) => ({ ...it, groupLabel: 'Sholat' })),
                                             ...editYaumiyyah.map((it) => ({ ...it, groupLabel: 'Yaumiyyah' })),
@@ -3387,7 +3391,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                         </div>
 
                         {/* Tabel Mutaba'ah Mingguan 7 Hari Resmi */}
-                        <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm">
+                        <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
                             <table className="w-full text-left border-collapse text-xs">
                                 <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
                                     <tr className="bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] dark:text-white font-extrabold uppercase text-[10px] tracking-wider text-center">
@@ -3402,7 +3406,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                         ))}
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-emerald-100/80 dark:divide-slate-800/80 bg-white dark:bg-slate-900/60">
+                                <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 bg-white dark:bg-slate-900/60">
 
                                     {/* BAGIAN 1: SHOLAT (6 BUTIR) */}
                                     {detailSholat.map((item, idx) => (

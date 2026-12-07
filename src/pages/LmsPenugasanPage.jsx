@@ -70,6 +70,12 @@ import {
 } from '../stores/authStore'
 import LmsKpiDetailModal from '../components/lms/LmsKpiDetailModal'
 import {
+  PenugasanQuestionsPreview,
+  PenugasanQuestionsEditor,
+  StudentAnswersPreview,
+  parsePenugasanQuestions,
+} from '../components/lms/PenugasanJsonContent'
+import {
   useUnitStore
 } from '../stores/unitStore'
 import ActionDropdown from '../components/app/ActionDropdown'
@@ -101,6 +107,8 @@ import {
 import {
   downloadSpreadsheetTemplate
 } from '../utils/spreadsheetParser'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 // ── 1. DEFINISI TONE WARNA KARTU KPI MODERN ──
 const MODERN_CARD_TONES = {
@@ -405,9 +413,7 @@ function HeroUiModalSelect({
           }`}
       >
         <div className="flex items-center gap-2 truncate">
-          {IconComponent && (
-            <IconComponent className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-          )}
+          {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
           {selectedOption ? (
             <span className="truncate">{selectedOption.label}</span>
           ) : (
@@ -656,7 +662,7 @@ function HarmonizedBatchExportModal({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/80 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-600 dark:text-slate-200 transition cursor-pointer text-sm font-medium"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-200 hover:bg-slate-300 px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs dark:border-slate-700 dark:bg-emerald-600 dark:text-slate-200 transition cursor-pointer text-sm font-medium"
           >
             Batal
           </button>
@@ -868,7 +874,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
     current_page: 1,
     last_page: 1,
     total: 0,
-    per_page: 15,
+    per_page: 10,
   })
 
   // Print, Export & Import State
@@ -1085,7 +1091,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
     try {
       const params = {
         page,
-        per_page: 15,
+        per_page: 10,
         search: debouncedSearch,
         modul_ajar_id: selectedModulAjar,
         tipe: selectedTipe,
@@ -1801,7 +1807,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
           title={editId ? 'Edit Penugasan & Asesmen' : 'Buat Penugasan Baru'}
-          badge="Hero UI Form"
+          badge="Formulir Penugasan"
           description="Konfigurasi parameter tugas terpadu dengan 8 tipe pengerjaan dan lampiran in-app"
           icon={ClipboardList}
           variant={editId ? 'warning' : 'emerald'}
@@ -1821,7 +1827,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                 type="submit"
                 form="penugasanForm"
                 disabled={formLoading}
-                className="px-6 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-black shadow-sm transition-all duration-200 flex items-center gap-2 disabled:opacity-50 cursor-pointer text-white h-9 text-sm font-medium"
+                className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-black shadow-sm transition-all duration-200 flex items-center gap-2 disabled:opacity-50 cursor-pointer text-white h-9 text-sm font-medium"
               >
                 {formLoading && <RefreshCw size={14} className="animate-spin" />}
                 <span>{editId ? 'Simpan Perubahan' : 'Buat Penugasan'}</span>
@@ -1836,7 +1842,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                 Judul Penugasan <span className="text-rose-500">*</span>
               </label>
-              <input
+              <IconInput
                 type="text"
                 required
                 placeholder="Contoh: Penugasan 1: Analisis Hukum Newton / Setoran Surah Al-Mulk..."
@@ -1958,7 +1964,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Surah</label>
-                    <input
+                    <IconInput
                       type="text"
                       placeholder="Contoh: Al-Mulk / An-Naba"
                       value={formData.metadata?.surah || ''}
@@ -1973,7 +1979,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Ayat Awal</label>
-                    <input
+                    <IconInput
                       type="number"
                       min="1"
                       placeholder="1"
@@ -1989,7 +1995,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Ayat Akhir</label>
-                    <input
+                    <IconInput
                       type="number"
                       min="1"
                       placeholder="30"
@@ -2038,7 +2044,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                     <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                       Minimal Target Kata
                     </label>
-                    <input
+                    <IconInput
                       type="number"
                       min="50"
                       step="10"
@@ -2076,7 +2082,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                     <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                       Maksimal Anggota per Kelompok
                     </label>
-                    <input
+                    <IconInput
                       type="number"
                       min="2"
                       max="15"
@@ -2132,7 +2138,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Nilai Maksimal
                 </label>
-                <input
+                <IconInput
                   type="number"
                   min="0"
                   max="1000"
@@ -2146,7 +2152,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Bobot Nilai (%)
                 </label>
-                <input
+                <IconInput
                   type="number"
                   min="0"
                   max="100"
@@ -2163,7 +2169,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Tanggal Mulai
                 </label>
-                <input
+                <IconInput
                   type="datetime-local"
                   value={formData.tanggal_mulai}
                   onChange={(e) => setFormData({ ...formData, tanggal_mulai: e.target.value })}
@@ -2175,7 +2181,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Tanggal Selesai (Deadline)
                 </label>
-                <input
+                <IconInput
                   type="datetime-local"
                   value={formData.tanggal_selesai}
                   onChange={(e) => setFormData({ ...formData, tanggal_selesai: e.target.value })}
@@ -2187,22 +2193,29 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
             {/* Deskripsi & Instruksi */}
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                Deskripsi Tugas
+                {parsePenugasanQuestions(formData.deskripsi) ? 'Daftar Soal Tugas' : 'Deskripsi Tugas'}
               </label>
-              <textarea
-                rows="2"
-                placeholder="Ringkasan atau gambaran umum penugasan..."
-                value={formData.deskripsi}
-                onChange={(e) => setFormData({ ...formData, deskripsi: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-800/60 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              />
+              {parsePenugasanQuestions(formData.deskripsi) ? (
+                <PenugasanQuestionsEditor
+                  value={formData.deskripsi}
+                  onChange={(val) => setFormData({ ...formData, deskripsi: val })}
+                />
+              ) : (
+                <IconTextarea
+                  rows="2"
+                  placeholder="Ringkasan atau gambaran umum penugasan..."
+                  value={formData.deskripsi}
+                  onChange={(e) => setFormData({ ...formData, deskripsi: e.target.value })}
+                  className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-800/60 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              )}
             </div>
 
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                 Instruksi Pengerjaan
               </label>
-              <textarea
+              <IconTextarea
                 rows="3"
                 placeholder="Langkah-langkah pengerjaan, format berkas yang diminta, dsb..."
                 value={formData.instruksi}
@@ -2217,7 +2230,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   File Lampiran Berkas Guru (Path / URL)
                 </label>
-                <input
+                <IconInput
                   type="text"
                   placeholder="URL berkas lampiran (e.g. /storage/...)"
                   value={formData.lampiran}
@@ -2248,7 +2261,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                     </button>
                   )}
                 </div>
-                <input
+                <IconInput
                   type="url"
                   placeholder="https://drive.google.com/... atau YouTube"
                   value={formData.link_lampiran}
@@ -2292,9 +2305,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
               {/* Deskripsi & Instruksi Card */}
               <div className="bg-slate-50/80 dark:bg-slate-900/60 rounded-xl p-4 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2">
                 <h4 className="text-xs font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-400">Deskripsi &amp; Instruksi Pengerjaan</h4>
-                <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-line">
-                  {selectedPenugasan.deskripsi || 'Tidak ada deskripsi.'}
-                </p>
+                <PenugasanQuestionsPreview deskripsi={selectedPenugasan.deskripsi} />
                 {selectedPenugasan.instruksi && (
                   <div className="mt-3 pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60 text-xs text-slate-600 dark:text-slate-400">
                     <strong className="text-slate-800 dark:text-slate-200">Instruksi:</strong>
@@ -2426,8 +2437,11 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                         {/* Jawaban Siswa */}
                         {sub.jawaban_teks && (
                           <div className="text-xs text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/50 p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
-                            <strong className="text-slate-900 dark:text-white block mb-1">Jawaban Teks Siswa:</strong>
-                            <p className="whitespace-pre-line leading-relaxed">{sub.jawaban_teks}</p>
+                            <strong className="text-slate-900 dark:text-white block mb-1.5">Jawaban Teks Siswa:</strong>
+                            <StudentAnswersPreview
+                              jawabanTeks={sub.jawaban_teks}
+                              deskripsiSoal={selectedPenugasan.deskripsi}
+                            />
                           </div>
                         )}
 
@@ -2495,7 +2509,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                               <div className="p-3 bg-white/90 dark:bg-slate-800/80 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                                 <div>
                                   <span className="block text-[10px] font-bold text-slate-500">1. Kelancaran (0 - 40)</span>
-                                  <input
+                                  <IconInput
                                     type="number"
                                     min="0"
                                     max="40"
@@ -2513,7 +2527,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                                 </div>
                                 <div>
                                   <span className="block text-[10px] font-bold text-slate-500">2. Tajwid (0 - 40)</span>
-                                  <input
+                                  <IconInput
                                     type="number"
                                     min="0"
                                     max="40"
@@ -2531,7 +2545,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                                 </div>
                                 <div>
                                   <span className="block text-[10px] font-bold text-slate-500">3. Adab/Makhraj (0 - 20)</span>
-                                  <input
+                                  <IconInput
                                     type="number"
                                     min="0"
                                     max="20"
@@ -2555,7 +2569,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                                   Nilai Total (0 - {selectedPenugasan.nilai_maksimal || 100})
                                 </label>
-                                <input
+                                <IconInput
                                   type="number"
                                   step="0.1"
                                   required
@@ -2570,7 +2584,7 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
                                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                                   Catatan / Umpan Balik Guru
                                 </label>
-                                <input
+                                <IconInput
                                   type="text"
                                   placeholder="Apresiasi atau evaluasi untuk siswa..."
                                   value={gradingForm.catatan_guru}
@@ -2707,8 +2721,8 @@ export default function LmsPenugasanPage({ embedded = false, hideBreadcrumb = fa
               {/* Deskripsi */}
               {rowDetailItem.deskripsi && (
                 <div>
-                  <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Deskripsi</p>
-                  <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed line-clamp-4">{rowDetailItem.deskripsi}</p>
+                  <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Deskripsi / Soal</p>
+                  <PenugasanQuestionsPreview deskripsi={rowDetailItem.deskripsi} compact />
                 </div>
               )}
             </>

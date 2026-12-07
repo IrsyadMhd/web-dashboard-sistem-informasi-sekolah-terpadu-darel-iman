@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronDown, Check, Search } from 'lucide-react'
 import { cn } from '../../lib/utils'
+import { resolveFieldIcon } from '../../utils/fieldIconResolver'
 
 /**
  * CustomSelect - Standar tunggal pengganti <select> native HTML di seluruh aplikasi.
@@ -25,6 +26,8 @@ export const CustomSelect = React.forwardRef(function CustomSelect({
     isError = false,
     searchable = false,
     popoverWidth,
+    icon: ExplicitIcon = null,
+    hideIcon = false,
     ...props
 }, ref) {
     const [isOpen, setIsOpen] = useState(false)
@@ -181,8 +184,14 @@ export const CustomSelect = React.forwardRef(function CustomSelect({
                     className
                 )}
             >
-                <span className="truncate">
-                    {selectedOption ? selectedOption.label : (parsedOptions[0]?.label || placeholder)}
+                <span className="flex items-center gap-2 truncate">
+                    {!hideIcon && (() => {
+                        const IconComp = ExplicitIcon || resolveFieldIcon({ name, id, placeholder, ariaLabel: props['aria-label'], tag: 'select' })
+                        return <IconComp className="size-4 shrink-0 text-[#159B68] dark:text-emerald-400" strokeWidth={2} />
+                    })()}
+                    <span className="truncate">
+                        {selectedOption ? selectedOption.label : (parsedOptions[0]?.label || placeholder)}
+                    </span>
                 </span>
                 <ChevronDown
                     className={cn(

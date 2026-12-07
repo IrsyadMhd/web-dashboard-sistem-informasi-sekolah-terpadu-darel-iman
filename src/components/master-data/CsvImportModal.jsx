@@ -226,7 +226,7 @@ export default function CsvImportModal({
 
  {/* 4. Preview Datatable Mini (Jika file dipilih) */}
  {previewRows.length > 0 && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
+ <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
  <div className="bg-slate-50/50 dark:bg-slate-900/50 px-4 py-2 border-b border-emerald-200/80 dark:border-emerald-800/80 flex items-center justify-between">
  <span className="text-xs font-black text-emerald-900 dark:text-emerald-300 flex items-center gap-1.5">
  <CheckCircle2 className="size-3.5 text-emerald-600" />

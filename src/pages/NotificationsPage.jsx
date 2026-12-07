@@ -1,5 +1,6 @@
 import CustomSelect from "../components/ui/CustomSelect"
 import AppDataTable from "../components/app/AppDataTable"
+import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import {
   useCallback,
   useEffect,
@@ -44,9 +45,10 @@ import { SquircleActionButton } from '../components/master-data'
 import {
   DatePicker
 } from '@/components/ui/date-picker'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 export default function NotificationsPage() {
- const { data: daftarPengumuman } = useDaftarPengumumanSekolah({ per_page: 20 })
+ const { data: daftarPengumuman } = useDaftarPengumumanSekolah({ per_page: 10 })
  const aksiPengumuman = useAksiPengumumanSekolah()
  const [notifications, setNotifications] = useState([])
  const [loadingNotif, setLoadingNotif] = useState(true)
@@ -151,48 +153,23 @@ export default function NotificationsPage() {
  animate={{ opacity: 1, y: 0 }}
  transition={{ duration: 0.3 }}
  >
- <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
-
- <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
- <div className="flex items-center gap-4">
- <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
- 
-            <Bell className="size-6 sm:size-7 text-white" />
- </div>
- <div className="min-w-0">
- <div className="flex items-center gap-2.5 flex-wrap">
- <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
- 
-                  <Sparkles className="size-3 animate-pulse text-white" />
- Pusat Informasi & Notifikasi
- </span>
- {unreadCount > 0 && (
- <span className="inline-flex items-center rounded-full bg-rose-100 px-3 py-0.5 text-xs font-bold text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60">
- {unreadCount} Pesan Baru
- </span>
- )}
- </div>
- <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
- Notifikasi Sistem & Pengumuman Sekolah
- </h1>
- <p className="mt-0.5 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 w-full">
- Pantau riwayat pemberitahuan otomatis akun Anda dan kelola distribusi pengumuman resmi ke seluruh pengguna.
- </p>
- </div>
- </div>
-
- <div className="flex shrink-0 items-center gap-2">
- <SquircleActionButton
- variant="primary"
- icon={CheckCheck}
- label="Tandai Semua Dibaca"
- onClick={handleMarkAllRead}
- disabled={loadingNotif || unreadCount === 0}
- showLabel
+ <HeroUiHeader
+   title="Notifikasi Sistem & Pengumuman Sekolah"
+   description="Pantau riwayat pemberitahuan otomatis akun Anda dan kelola distribusi pengumuman resmi ke seluruh pengguna."
+   icon={Bell}
+   roleBadge={{ text: 'Pusat Informasi & Notifikasi', icon: Sparkles }}
+   chips={unreadCount > 0 ? [`${unreadCount} Pesan Baru`] : []}
+   actions={
+     <SquircleActionButton
+       variant="primary"
+       icon={CheckCheck}
+       label="Tandai Semua Dibaca"
+       onClick={handleMarkAllRead}
+       disabled={loadingNotif || unreadCount === 0}
+       showLabel
+     />
+   }
  />
- </div>
- </div>
- </div>
  </motion.div>
 
  {/* KPI Summary Cards */}
@@ -318,7 +295,7 @@ export default function NotificationsPage() {
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
  <div className="space-y-1">
  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Judul Pengumuman</label>
- <input
+ <IconInput
  type="text"
  placeholder="Contoh: Jadwal Libur Awal Ramadhan 1448 H"
  {...formPengumuman.register('judul_pengumuman', { required: true })}
@@ -343,7 +320,7 @@ export default function NotificationsPage() {
 
  <div className="space-y-1">
  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Isi Pengumuman Ringkas</label>
- <textarea
+ <IconTextarea
  rows={3}
  placeholder="Tuliskan isi pengumuman atau instruksi penting secara jelas..."
  {...formPengumuman.register('isi_pengumuman', { required: true })}
@@ -373,7 +350,7 @@ export default function NotificationsPage() {
 
  <div className="space-y-1">
  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Prioritas (1-10)</label>
- <input
+ <IconInput
  type="number"
  min="1"
  max="10"

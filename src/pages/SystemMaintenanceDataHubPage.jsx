@@ -58,6 +58,7 @@ import {
 import {
   systemMaintenanceService
 } from '../services/systemMaintenanceService'
+import { IconInput } from '@/components/ui/IconField'
 
 // Animation Variants
 const containerVariants = {
@@ -449,7 +450,7 @@ export default function SystemMaintenanceDataHubPage() {
         </motion.div>
 
         {/* 3. NAVIGATION TABS */}
-        <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-2 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3">
+        <motion.div variants={itemVariants} className="inline-flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full whitespace-nowrap border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3">
           <button
             type="button"
             onClick={() => setActiveTab('partial')}
@@ -667,7 +668,7 @@ export default function SystemMaintenanceDataHubPage() {
         {/* TAB 3: OPTIMASI & BERSIHKAN CACHE SERVER */}
         {activeTab === 'cache' && (
           <motion.div variants={itemVariants} className="space-y-6">
-            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-6 shadow-sm">
+            <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-6 shadow-md shadow-emerald-500/10">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60 pb-5">
                 <div>
                   <h3 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
@@ -683,7 +684,7 @@ export default function SystemMaintenanceDataHubPage() {
                   type="button"
                   onClick={handleOptimizeClear}
                   disabled={optimizing}
-                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 dark:bg-emerald-50 dark:text-slate-900 dark: px-4 py-2.5 text-xs font-black shadow-sm hover:from-emerald-700 hover:to-teal-800 transition cursor-pointer shrink-0 text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 dark:bg-emerald-50 dark:text-slate-900 dark: px-4 py-2.5 text-xs font-black shadow-sm hover:from-emerald-700 hover:to-teal-800 transition cursor-pointer shrink-0 text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
                 >
                   <RefreshCw className={`size-4 ${optimizing ? 'animate-spin' : ''}`} />
                   <span>{optimizing ? 'Sedang Membersihkan...' : 'Jalankan optimize:clear Sekarang'}</span>
@@ -737,7 +738,7 @@ export default function SystemMaintenanceDataHubPage() {
         {/* TAB 4: ZONA BAHAYA: RESET DATABASE (SUPER ADMIN ONLY) */}
         {activeTab === 'danger' && isSuperAdmin && (
           <motion.div variants={itemVariants} className="space-y-6">
-            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-6 shadow-sm">
+            <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-6 shadow-md shadow-emerald-500/10">
               <div className="flex items-start gap-4">
                 <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] shadow-sm border border-emerald-200/80 dark:border-emerald-800/60">
                   <AlertTriangle className="size-6" />
@@ -978,7 +979,7 @@ export default function SystemMaintenanceDataHubPage() {
               <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
                 Ketik <span className="font-mono text-rose-600 font-extrabold">RESET DATABASE</span> untuk mengonfirmasi:
               </label>
-              <input
+              <IconInput
                 type="text"
                 placeholder="RESET DATABASE"
                 value={resetModal.confirmText}

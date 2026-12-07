@@ -354,7 +354,7 @@ export default function JabatanImportModal({ isOpen, onClose, onImport, isSubmit
  </div>
 
  {/* Mini Preview Table */}
- <div className="mt-3 overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 max-h-36">
+ <div className="mt-3 overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 max-h-36 shadow-md shadow-emerald-500/10">
  <table className="w-full min-w-[500px] text-left text-[10px]">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
  <tr>

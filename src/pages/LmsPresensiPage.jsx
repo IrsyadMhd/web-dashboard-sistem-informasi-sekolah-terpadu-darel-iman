@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import { useState, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -45,6 +46,7 @@ import { SquircleActionButton, PrintOptionModal } from '../components/master-dat
 import { printCleanTable, downloadPdfTable } from '../utils/printHelper'
 import { lmsPresensiService } from '../services/lmsPresensiService'
 import AppModal from '../components/app/AppModal'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 // ── PALET WARNA RESMI MODERN KPI CARDS ──
 const MODERN_CARD_TONES = {
@@ -126,7 +128,7 @@ function ModernKpiCard({ icon: Icon, label, subtext, value, tag, tone = 'emerald
  </div>
  </div>
  </div>
- <p className={`text-2xl font-black tabular-nums tracking-tight ${t.val}`}>{value ?? 0}</p>
+ <p className={`${String(value ?? '').length > 8 ? 'text-xl sm:text-2xl' : 'text-3xl sm:text-4xl'} font-black tabular-nums tracking-tight ${t.val}`}>{value ?? 0}</p>
  {subtext && (
  <p className={`mt-1.5 text-xs font-semibold ${t.sub} truncate`}>
  {subtext}
@@ -145,7 +147,7 @@ export default function LmsPresensiPage() {
  const [pagination, setPagination] = useState({
  current_page: 1,
  last_page: 1,
- per_page: 15,
+ per_page: 10,
  total: 0,
  })
 
@@ -244,7 +246,7 @@ export default function LmsPresensiPage() {
  try {
  const params = {
  page,
- per_page: pagination.per_page,
+ per_page: nextPerPage === 'all' ? 9999 : Number(nextPerPage) || 10,
  search: debouncedSearch,
  jadwal_pelajaran_id: filters.jadwal_pelajaran_id,
  status_hadir: filters.status_hadir,
@@ -827,7 +829,7 @@ export default function LmsPresensiPage() {
  <button
  type="button"
  onClick={resetFilters}
- className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-emerald-200/80 dark:border-emerald-700/80 bg-white dark:bg-emerald-600 px-3 text-xs font-bold text-slate-600 dark:text-slate-300 dark: transition-colors ml-auto cursor-pointer font-medium"
+ className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-300 dark:border-emerald-700/80 bg-slate-200 hover:bg-slate-300 dark:bg-emerald-600 px-3 text-xs font-bold text-slate-600 dark:text-slate-300 dark: transition-colors ml-auto cursor-pointer font-medium"
  >
  <RotateCcw className="h-3.5 w-3.5" />
  <span>Reset Filter</span>
@@ -951,31 +953,19 @@ export default function LmsPresensiPage() {
 
  {/* Pagination Bar (Modern HeroUI Emerald Squircle) */}
  {pagination.total > 0 && (
- <div className="px-6 py-4 border-t border-emerald-100/80 dark:border-emerald-900/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 bg-emerald-50/20 dark:bg-emerald-950/10">
- <div>
- Menampilkan Data Halaman <span className="font-bold text-slate-800 dark:text-white">{pagination.current_page}</span> dari <span className="font-bold text-slate-800 dark:text-white">{pagination.last_page}</span> (Total {pagination.total} Data)
- </div>
- <div className="flex items-center gap-2">
- <button
- disabled={pagination.current_page <= 1}
- onClick={() => fetchPresensiList(pagination.current_page - 1)}
- className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
- title="Halaman Sebelumnya"
- >
- <ChevronLeft className="size-5" />
- </button>
- <span className="px-3 py-1 font-bold text-slate-700 dark:text-slate-300">
- {pagination.current_page} / {pagination.last_page}
- </span>
- <button
- disabled={pagination.current_page >= pagination.last_page}
- onClick={() => fetchPresensiList(pagination.current_page + 1)}
- className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
- title="Halaman Berikutnya"
- >
- <ChevronRight className="size-5" />
- </button>
- </div>
+ <div className="px-6 py-4 border-t border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/20 dark:bg-emerald-950/10">
+ <AppPagination
+ currentPage={pagination.current_page}
+ totalPages={pagination.last_page}
+ totalItems={pagination.total}
+ itemsPerPage={pagination.per_page || 10}
+ onPageChange={(p) => fetchPresensiList(p)}
+ onItemsPerPageChange={(val) => {
+ const next = val === 'all' ? 9999 : Number(val) || 10
+ setPagination((prev) => ({ ...prev, per_page: next }))
+ fetchPresensiList(1, next)
+ }}
+ />
  </div>
  )}
  </div>
@@ -998,7 +988,7 @@ export default function LmsPresensiPage() {
  <button
  onClick={handleSaveBulk}
  disabled={saving}
- className="px-5 py-2.5 bg-emerald-600 dark:bg-slate-100 dark:text-slate-900 dark: hover:from-emerald-700 hover:to-teal-700 font-bold text-xs rounded-lg transition-all shadow-md flex items-center gap-2 disabled:opacity-50 cursor-pointer text-white border border-emerald-600 h-9 text-sm font-medium"
+ className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 font-bold text-xs rounded-xl transition-all shadow-md flex items-center gap-2 disabled:opacity-50 cursor-pointer text-white border border-emerald-600 h-9 text-sm font-medium"
  >
  <Save className="w-4 h-4" />
  {saving ? 'Menyimpan...' : `Simpan Presensi (${bulkState.students.length} Siswa)`}
@@ -1040,7 +1030,7 @@ export default function LmsPresensiPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Pertemuan Ke-
  </label>
- <input
+ <IconInput
  type="number"
  min="1"
  value={bulkState.pertemuan_ke}
@@ -1135,7 +1125,7 @@ export default function LmsPresensiPage() {
                           </div>
                         </TableCell>
                         <TableCell className="px-5 py-4">
-                          <input
+                          <IconInput
                             type="text"
                             placeholder="Tambah keterangan..."
                             value={st.keterangan || ''}
@@ -1187,7 +1177,7 @@ export default function LmsPresensiPage() {
  type="submit"
  form="lms-presensi-single-form"
  disabled={saving}
- className="px-5 py-2 bg-emerald-600 dark:bg-slate-100 dark:text-slate-900 dark: hover:from-emerald-700 hover:to-teal-700 font-bold text-xs rounded-lg transition-all shadow-md disabled:opacity-50 cursor-pointer text-white border border-emerald-600 h-9 text-sm font-medium"
+ className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 font-bold text-xs rounded-xl transition-all shadow-md disabled:opacity-50 cursor-pointer text-white border border-emerald-600 h-9 text-sm font-medium"
  >
  {saving ? 'Simpan...' : 'Simpan Data'}
  </button>
@@ -1247,7 +1237,7 @@ export default function LmsPresensiPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Pertemuan Ke-
  </label>
- <input
+ <IconInput
  type="number"
  min="1"
  value={formData.pertemuan_ke}
@@ -1278,7 +1268,7 @@ export default function LmsPresensiPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Catatan / Keterangan
  </label>
- <textarea
+ <IconTextarea
  rows="2"
  value={formData.keterangan}
  onChange={(e) => setFormData((prev) => ({ ...prev, keterangan: e.target.value }))}

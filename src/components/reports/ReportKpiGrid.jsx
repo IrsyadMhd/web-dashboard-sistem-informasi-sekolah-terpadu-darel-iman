@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { ChevronRight, X, Search } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter } from '@/components/ui/dialog'
+import AppModal from '@/components/app/AppModal'
 
 const REPORT_KPI_TONES = {
   emerald: {
@@ -203,7 +204,7 @@ export function ReportKpiGrid({ items = [], details = [] }) {
                 {item.title}
               </span>
 
-              <strong className={`text-xl sm:text-2xl md:text-3xl font-black tabular-nums tracking-tight block ${t.val}`}>
+              <strong className={`${String(item.value ?? '').length > 8 ? 'text-xl sm:text-2xl' : 'text-3xl sm:text-4xl'} font-black tabular-nums tracking-tight block ${t.val}`}>
                 {typeof item.value === 'number' ? item.value.toLocaleString('id-ID') : (item.value || '0')}
               </strong>
             </div>
@@ -221,7 +222,7 @@ export function ReportKpiGrid({ items = [], details = [] }) {
 
  {/* KPI Detail Modal */}
  {activeKpi && (
- <Dialog
+ <AppModal
  isOpen={true}
  onOpenChange={(open) => !open && setActiveKpi(null)}
  modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5"
@@ -232,8 +233,8 @@ export function ReportKpiGrid({ items = [], details = [] }) {
  <DialogHeader className="flex flex-row items-center justify-between pb-4 border-b border-emerald-100/80 dark:border-emerald-800/60">
  <div className="flex items-center gap-3">
  {activeKpi.icon && (
- <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm`}>
- <activeKpi.icon className="h-5 w-5" />
+ <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
+ <activeKpi.icon className="h-5 w-5 text-white" />
  </div>
  )}
  <div>
@@ -273,7 +274,7 @@ export function ReportKpiGrid({ items = [], details = [] }) {
  <div className="overflow-x-auto">
  <table className="w-full text-left text-xs">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
- <tr className="bg-slate-50/80 border-b border-emerald-200/80 dark:bg-slate-900/80 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-200 text-[10px] font-extrabold uppercase tracking-wider">
+ <tr className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 border-b border-emerald-200/80 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-200 text-[10px] font-extrabold uppercase tracking-wider">
  <th className="py-2.5 px-3">No</th>
  <th className="py-2.5 px-3">Nama Pegawai & NIY</th>
  <th className="py-2.5 px-3">Unit Pendidikan</th>
@@ -349,7 +350,7 @@ export function ReportKpiGrid({ items = [], details = [] }) {
  </motion.button>
  </DialogFooter>
  </div>
- </Dialog>
+ </AppModal>
  )}
  </>
  )

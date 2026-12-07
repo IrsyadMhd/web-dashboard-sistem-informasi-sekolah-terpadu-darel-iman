@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import AppModal from '../components/app/AppModal'
 import { Pagination } from '../components/ui/pagination'
@@ -581,12 +582,12 @@ export default function GateAttendancePage() {
  )
  }, [kpiModal.data, kpiModal.search])
 
- const KPI_PAGE_SIZE = 10
- const kpiTotalPages = Math.max(1, Math.ceil(filteredKpiData.length / KPI_PAGE_SIZE))
+ const [kpiPageSize, setKpiPageSize] = useState(10)
+ const kpiTotalPages = Math.max(1, Math.ceil(filteredKpiData.length / kpiPageSize))
  const kpiSafePage = Math.min(kpiModal.page || 1, kpiTotalPages)
  const paginatedKpiData = useMemo(() => {
- const start = (kpiSafePage - 1) * KPI_PAGE_SIZE
- return filteredKpiData.slice(start, start + KPI_PAGE_SIZE)
+ const start = (kpiSafePage - 1) * kpiPageSize
+ return filteredKpiData.slice(start, start + kpiPageSize)
  }, [filteredKpiData, kpiSafePage])
 
  // Status Badge (§T.2 — AppBadge semantik)
@@ -701,7 +702,7 @@ export default function GateAttendancePage() {
  const res = await studentService.getDaftar({
  search: debouncedStudentSearch,
  unit_id: selectedUnit,
- per_page: 15,
+ per_page: 10,
  })
  const list = res?.data?.data || res?.data || []
  setStudentsList(list)
@@ -866,7 +867,7 @@ export default function GateAttendancePage() {
  const fetchLogs = async () => {
  setLoadingLogs(true)
  try {
- const res = await gateAttendanceService.getLogs({ unit_id: selectedUnit, per_page: 25 })
+ const res = await gateAttendanceService.getLogs({ unit_id: selectedUnit, per_page: 10 })
  const list = res?.data?.data?.data || res?.data?.data || []
  setLogs(list)
  } catch (e) {
@@ -1216,7 +1217,7 @@ export default function GateAttendancePage() {
  <button
  type="submit"
  disabled={processingScan}
- className="absolute right-1.5 z-10 inline-flex items-center gap-1.5 h-8 rounded-lg bg-emerald-600 hover:bg-emerald-700 border-2 border-emerald-600 text-white px-4 text-xs font-extrabold shadow-xs transition-all duration-150 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+ className="absolute right-1.5 z-10 inline-flex items-center gap-1.5 h-8 rounded-xl bg-emerald-600 hover:bg-emerald-700 border-2 border-emerald-600 text-white px-4 text-xs font-extrabold shadow-xs transition-all duration-150 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
  >
  {processingScan ? (
  <span className="size-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -1271,7 +1272,7 @@ export default function GateAttendancePage() {
  <button
  type="submit"
  disabled={processingScan}
- className="absolute right-1.5 z-10 inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-[#1B2433] px-4 py-2 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+ className="absolute right-1.5 z-10 inline-flex items-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-[#1B2433] px-4 py-2 text-xs font-extrabold border border-slate-300 dark:border-slate-700 hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
  >
  {processingScan ? (
  <span className="size-3.5 animate-spin rounded-full border-2 border-emerald-200/80 border-t-transparent" />
@@ -1444,7 +1445,7 @@ export default function GateAttendancePage() {
  ) : logs.length === 0 ? (
  <AppEmptyState title="Belum ada data presensi gerbang" description="Log pemindaian akan tampil di sini setelah ada aktivitas scan masuk atau pulang." />
  ) : (
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/80">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <TableRoot className="w-full text-left text-xs font-semibold text-slate-600 dark:text-slate-300">
  <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:from-emerald-950/80 dark:via-teal-950/60 dark:to-emerald-950/80 dark:border-emerald-800/60 text-xs uppercase font-black text-emerald-950 dark:text-emerald-200">
  <TableRow>
@@ -1653,7 +1654,7 @@ export default function GateAttendancePage() {
  <h4 className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
  <Layers className="h-4 w-4 text-emerald-600" /> Ringkasan Jam Absensi Seluruh Unit
  </h4>
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/80">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <TableRoot className="w-full text-left text-xs text-slate-600 dark:text-slate-300">
               <TableHeader>
                 <TableRow className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-emerald-950 dark:text-emerald-200">
@@ -1888,17 +1889,17 @@ export default function GateAttendancePage() {
  footer={
  <div className="flex flex-col sm:flex-row w-full items-center justify-between gap-2.5">
  <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
- Menampilkan {filteredKpiData.length === 0 ? 0 : (kpiSafePage - 1) * KPI_PAGE_SIZE + 1}–{Math.min(kpiSafePage * KPI_PAGE_SIZE, filteredKpiData.length)} dari {filteredKpiData.length} siswa (maks. 10/halaman)
+ Menampilkan {filteredKpiData.length === 0 ? 0 : (kpiSafePage - 1) * kpiPageSize + 1}–{Math.min(kpiSafePage * kpiPageSize, filteredKpiData.length)} dari {filteredKpiData.length} siswa (maks. 10/halaman)
  </span>
  <div className="flex items-center gap-2.5">
  {kpiTotalPages > 1 && (
- <Pagination
- currentPage={kpiSafePage}
- totalPages={kpiTotalPages}
- onPageChange={(page) => setKpiModal((prev) => ({ ...prev, page }))}
- sideLayout="icon"
- variant="compact"
- />
+ <AppPagination
+          currentPage={kpiSafePage}
+          totalItems={filteredKpiData.length}
+          itemsPerPage={kpiPageSize}
+          onPageChange={(page) => setKpiModal((prev) => ({ ...prev, page }))}
+          onItemsPerPageChange={(val) => { setKpiPageSize(val === 'all' ? 99999 : Number(val) || 10); setKpiModal((prev) => ({ ...prev, page: 1 })) }}
+        />
  )}
  <button
  type="button"
@@ -1950,7 +1951,7 @@ export default function GateAttendancePage() {
  onAction={kpiModal.search ? () => setKpiModal((prev) => ({ ...prev, search: '', page: 1 })) : undefined}
  />
  ) : (
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/80">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <TableRoot className="w-full text-left text-xs">
  <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:from-emerald-950/80 dark:via-teal-950/60 dark:to-emerald-950/80 dark:border-emerald-800/60 uppercase text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300">
  <TableRow>
@@ -1965,7 +1966,7 @@ export default function GateAttendancePage() {
  <TableBody className="divide-y divide-emerald-100/80 font-medium text-slate-700 dark:divide-emerald-900/40 dark:text-slate-300">
  {paginatedKpiData.map((item, idx) => (
  <TableRow key={item.student_id || item.id || idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition-colors">
- <TableCell className="px-4 py-3 font-bold text-slate-400 tabular-nums">{(kpiSafePage - 1) * KPI_PAGE_SIZE + idx + 1}</TableCell>
+ <TableCell className="px-4 py-3 font-bold text-slate-400 tabular-nums">{(kpiSafePage - 1) * kpiPageSize + idx + 1}</TableCell>
  <TableCell className="px-4 py-3">
  <p className="font-bold text-slate-900 dark:text-white line-clamp-2">{item.nama_lengkap || item.full_name || item.student?.nama_lengkap || 'Siswa'}</p>
  <p className="text-xs text-slate-400 font-mono line-clamp-1 mt-0.5">NIS: {item.nis || item.nisn || item.student?.nis || '-'}</p>

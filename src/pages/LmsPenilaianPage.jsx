@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import {
   KpiStatCard
@@ -124,6 +125,8 @@ import {
   XAxis,
   YAxis
 } from 'recharts'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 // ── TOAST NOTIFICATION STACK HOOK ──
 function useNotifications() {
@@ -207,9 +210,7 @@ function HeroUiModalSelect({
  }`}
  >
  <div className="flex items-center gap-2 truncate">
- {IconComponent && (
- <IconComponent className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
+ {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
  {selectedOption && selectedOption.value !== '' ? (
  <span className="truncate">{selectedOption.label}</span>
  ) : (
@@ -469,7 +470,7 @@ function HarmonizedBatchExportModal({
  <button
  type="button"
  onClick={onClose}
- className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/80 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-600 dark:text-slate-200 transition cursor-pointer text-sm font-medium"
+ className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-200 hover:bg-slate-300 px-4 py-2.5 text-xs font-bold text-slate-700 shadow-2xs dark:border-slate-700 dark:bg-emerald-600 dark:text-slate-200 transition cursor-pointer text-sm font-medium"
  >
  Batal
  </button>
@@ -878,6 +879,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  const [dataList, setDataList] = useState([])
  const [loading, setLoading] = useState(true)
  const [pagination, setPagination] = useState({ currentPage: 1, lastPage: 1, total: 0 })
+ const [perPage, setPerPage] = useState(10)
  const [stats, setStats] = useState({
  total_siswa: 0,
  total_lulus: 0,
@@ -962,6 +964,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  { value: '', label: 'Semua Status KKM' },
  { value: '1', label: 'Tuntas KKM' },
  { value: '0', label: 'Perlu Remedial' },
+
  ], [])
 
  const modalSubjectOptions = useMemo(() => [
@@ -1224,13 +1227,13 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  fetchData(1)
  }, [debouncedSearch, filters, selectedUnit, userUnitId])
 
- const fetchData = async (page = 1) => {
+ const fetchData = async (page = 1, nextPerPage = perPage) => {
  setLoading(true)
  try {
  const effectiveUnit = canSelectUnit ? (selectedUnit || undefined) : (userUnitId || undefined)
  const params = {
  page,
- per_page: 10,
+ per_page: nextPerPage === 'all' ? 9999 : Number(nextPerPage) || 10,
  search: debouncedSearch || undefined,
  unit_pendidikan_id: effectiveUnit,
  kelas_id: filters.kelas_id || undefined,
@@ -1708,7 +1711,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
  <div>
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Bobot Penugasan (%)</label>
- <input
+ <IconInput
  type="number"
  min="0"
  max="100"
@@ -1719,7 +1722,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </div>
  <div>
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Bobot CBT UH (%)</label>
- <input
+ <IconInput
  type="number"
  min="0"
  max="100"
@@ -1730,7 +1733,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </div>
  <div>
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Bobot CBT UTS (%)</label>
- <input
+ <IconInput
  type="number"
  min="0"
  max="100"
@@ -1741,7 +1744,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </div>
  <div>
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Bobot CBT UAS (%)</label>
- <input
+ <IconInput
  type="number"
  min="0"
  max="100"
@@ -1752,7 +1755,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </div>
  <div>
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Batas KKM Lulus</label>
- <input
+ <IconInput
  type="number"
  step="0.5"
  value={weights.nilai_kkm}
@@ -1770,7 +1773,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  type="button"
  onClick={handleRunAutoCalculation}
  disabled={calculating}
- className="w-full md:w-auto px-4 py-2.5 rounded-lg bg-emerald-600 dark:bg-slate-100 dark:text-slate-900 dark: hover:from-emerald-700 hover:to-teal-700 text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer disabled:opacity-50 text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="w-full md:w-auto px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer disabled:opacity-50 text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
  >
  {calculating ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Calculator className="w-4 h-4" />}
  Jalankan Auto-Kalkulasi CBT + Penugasan
@@ -1958,7 +1961,9 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
                   label: 'Konfigurasi Rumus',
                   icon: Sliders,
                   onClick: () => setShowConfigPanel(!showConfigPanel),
-                  className: showConfigPanel ? 'bg-emerald-600 text-white' : 'bg-white text-slate-700 dark:bg-slate-800 dark:text-slate-200 border-2 border-emerald-300 dark:border-emerald-700/80',
+                  className: showConfigPanel
+                    ? 'bg-emerald-700 hover:bg-emerald-800 text-white border-2 border-emerald-700 ring-2 ring-emerald-400/40 shadow-sm'
+                    : 'bg-teal-600 hover:bg-teal-700 text-white border-2 border-teal-600 shadow-sm',
                 }
               ]}
             />
@@ -2098,7 +2103,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <button
  type="button"
  onClick={handleResetFilters}
- className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white rounded-lg bg-emerald-600 transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white rounded-xl bg-emerald-600 transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
  >
  <RotateCcw className="size-3.5" /> Reset Filter
  </button>
@@ -2111,7 +2116,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  {dataList.map((item) => (
  <div
  key={item.id}
- className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 shadow-xs dark:border-emerald-800/60 dark:bg-[#1B2433]"
+ className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-4 shadow-xs dark:border-emerald-700/80 dark:bg-[#1B2433]"
  >
  <div className="flex items-start gap-3">
  <Avatar size="md">
@@ -2344,12 +2349,14 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <div className="text-xs font-semibold text-slate-600 dark:text-slate-400">
  Menampilkan <span className="font-bold text-slate-800 dark:text-slate-200">{(pagination.currentPage - 1) * 10 + 1}</span> - <span className="font-bold text-slate-800 dark:text-slate-200">{Math.min(pagination.currentPage * 10, pagination.total || dataList.length)}</span> dari <span className="font-bold text-slate-900 dark:text-white">{pagination.total || dataList.length}</span> rekap nilai
  </div>
- {pagination.lastPage > 1 && (
- <Pagination
+ {pagination.total > 0 && (
+ <AppPagination
  currentPage={pagination.currentPage}
  totalPages={pagination.lastPage}
+ totalItems={pagination.total}
+ itemsPerPage={perPage}
  onPageChange={(page) => fetchData(page)}
- sideLayout="full"
+ onItemsPerPageChange={(val) => { setPerPage(val); fetchData(1, val) }}
  />
  )}
  </div>
@@ -2369,40 +2376,41 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  }}
  />
 
- {/* ── Manual Input / Edit Modal ── */}
- {showModal && (
- <Dialog
+ {/* ── Manual Input / Edit Modal (HeroUI AppModal Standard) ── */}
+ <AppModal
  isOpen={showModal}
  onClose={() => setShowModal(false)}
- modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md"
- className="max-w-xl w-full rounded-xl bg-white dark:bg-[#1B2433] shadow-2xl overflow-hidden p-0 border border-emerald-200/80 dark:border-emerald-800/60"
+ title={editingItem ? 'Edit / Override Manual Nilai Siswa' : 'Input Nilai Siswa Baru'}
+ badge={editingItem ? 'Mode Edit' : 'Input Baru'}
+ description="Sesuaikan nilai tugas LMS, CBT UH, UTS, UAS, dan catatan evaluasi akademik siswa."
+ icon={editingItem ? Edit3 : Plus}
+ maxWidth="max-w-2xl"
+ zIndex={70}
+ footer={
+ <div className="flex w-full items-center justify-end gap-2.5">
+ <button
+ type="button"
+ onClick={() => setShowModal(false)}
+ className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
  >
- <div className="p-5 sm:p-6">
- <DialogHeader className="border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
- <div className="flex items-center gap-3">
- <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-md ${
- editingItem
- ? 'bg-white dark:bg-[#1B2433] shadow-sm'
- : 'bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm'
- }`}>
- {editingItem ? <Edit3 className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
+ <X className="size-4" strokeWidth={2} />
+ <span>Batal</span>
+ </button>
+ <button
+ type="submit"
+ form="lms-penilaian-form"
+ className="h-9.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer border-2 border-emerald-600 shadow-md shadow-emerald-600/20"
+ >
+ <Check className="size-4" strokeWidth={2.5} />
+ <span>Lanjut Simpan</span>
+ </button>
  </div>
- <div>
- <DialogTitle className="text-base font-black text-slate-900 dark:text-emerald-600">
- {editingItem ? 'Edit / Override Manual Nilai Siswa' : 'Input Nilai Siswa Baru'}
- </DialogTitle>
- <DialogDescription className="text-xs text-slate-400">
- Sesuaikan nilai tugas LMS, CBT UH, UTS, UAS, dan catatan evaluasi akademik siswa.
- </DialogDescription>
- </div>
- </div>
- </DialogHeader>
-
- <form onSubmit={handleFormSubmit}>
- <DialogBody className="space-y-4 py-4">
+ }
+ >
+ <form id="lms-penilaian-form" onSubmit={handleFormSubmit} className="space-y-4">
  {/* Siswa Identifier info if editing, selector if adding new */}
  {editingItem ? (
- <div className="p-3 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/80 flex items-center justify-between text-xs">
+ <div className="p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border-2 border-[#b6f6d9] dark:border-emerald-700/80 flex items-center justify-between gap-3 text-xs">
  <div>
  <span className="font-extrabold text-slate-900 dark:text-white block">
  {editingItem.student?.full_name}
@@ -2416,7 +2424,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </Badge>
  </div>
  ) : (
- <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
  <div>
  <HeroUiModalSelect
  label="Mata Pelajaran"
@@ -2452,15 +2460,15 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  required
  />
  </div>
- <div className="sm:col-span-2">
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">NIS Siswa</label>
- <input
+ <div>
+ <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">NIS Siswa</label>
+ <IconInput
  type="text"
  value={formData.student_id}
  onChange={(e) => setFormData((prev) => ({ ...prev, student_id: e.target.value }))}
  placeholder="Masukkan NIS atau ID siswa..."
  required
- className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-800/60 bg-white dark:bg-slate-900 focus:border-emerald-200/80 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20"
+ className="w-full h-10 px-3.5 text-xs font-bold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
  />
  </div>
  </div>
@@ -2469,78 +2477,70 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  {/* Divider */}
  <div className="flex items-center gap-2">
  <div className="flex-1 border-t border-emerald-200/80 dark:border-emerald-800/60" />
- <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Komponen Nilai</span>
+ <span className="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">Komponen Nilai</span>
  <div className="flex-1 border-t border-emerald-200/80 dark:border-emerald-800/60" />
  </div>
 
- <div className="grid grid-cols-2 gap-3">
+ <div className="grid grid-cols-2 gap-3.5">
  <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nilai Penugasan LMS</label>
- <div className="relative flex items-center">
- <input
+ <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nilai Penugasan LMS</label>
+ <IconInput
  type="number"
  step="0.1"
  min="0"
  max="100"
  value={formData.score_assignment}
  onChange={(e) => setFormData((prev) => ({ ...prev, score_assignment: parseFloat(e.target.value) || 0 }))}
- className="w-full px-3 py-2.5 text-xs font-semibold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-800/60 bg-white dark:bg-[#111827] focus:border-emerald-200/80 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20"
+ className="w-full h-10 px-3.5 text-xs font-bold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
  />
  </div>
- </div>
  <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nilai CBT UH</label>
- <div className="relative flex items-center">
- <input
+ <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nilai CBT UH</label>
+ <IconInput
  type="number"
  step="0.1"
  min="0"
  max="100"
  value={formData.score_quiz}
  onChange={(e) => setFormData((prev) => ({ ...prev, score_quiz: parseFloat(e.target.value) || 0 }))}
- className="w-full px-3 py-2.5 text-xs font-semibold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-800/60 bg-white dark:bg-[#111827] focus:border-emerald-200/80 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20"
+ className="w-full h-10 px-3.5 text-xs font-bold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
  />
  </div>
- </div>
  <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nilai CBT UTS</label>
- <div className="relative flex items-center">
- <input
+ <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nilai CBT UTS</label>
+ <IconInput
  type="number"
  step="0.1"
  min="0"
  max="100"
  value={formData.score_midterm}
  onChange={(e) => setFormData((prev) => ({ ...prev, score_midterm: parseFloat(e.target.value) || 0 }))}
- className="w-full px-3 py-2.5 text-xs font-semibold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-800/60 bg-white dark:bg-[#111827] focus:border-emerald-200/80 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20"
+ className="w-full h-10 px-3.5 text-xs font-bold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
  />
  </div>
- </div>
  <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nilai CBT UAS</label>
- <div className="relative flex items-center">
- <input
+ <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nilai CBT UAS</label>
+ <IconInput
  type="number"
  step="0.1"
  min="0"
  max="100"
  value={formData.score_final}
  onChange={(e) => setFormData((prev) => ({ ...prev, score_final: parseFloat(e.target.value) || 0 }))}
- className="w-full px-3 py-2.5 text-xs font-semibold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-800/60 bg-white dark:bg-[#111827] focus:border-emerald-200/80 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20"
+ className="w-full h-10 px-3.5 text-xs font-bold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
  />
- </div>
  </div>
  </div>
 
  {/* Live calculation preview */}
- <div className="p-3 rounded-xl bg-white dark:bg-[#1B2433] dark:from-emerald-950/30 dark:to-teal-950/20 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between text-xs">
- <div className="flex items-center gap-2">
- <div className="p-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/60">
- <Calculator className="size-3.5 text-emerald-700 dark:text-emerald-300" />
+ <div className="p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border-2 border-[#b6f6d9] dark:border-emerald-700/80 flex items-center justify-between text-xs">
+ <div className="flex items-center gap-2.5">
+ <div className="flex size-8 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
+ <Calculator className="size-4" />
  </div>
- <span className="font-semibold text-slate-600 dark:text-slate-300">Perkiraan Nilai Akhir (Auto-hitung):</span>
+ <span className="font-bold text-slate-700 dark:text-slate-200">Perkiraan Nilai Akhir (Auto-hitung):</span>
  </div>
- <span className="text-base font-black text-emerald-700 dark:text-emerald-300 tabular-nums">
+ <span className="text-lg font-black text-emerald-700 dark:text-emerald-300 tabular-nums">
  {Number(
  (formData.score_assignment * (weights.bobot_tugas / 100)) +
  (formData.score_quiz * (weights.bobot_uh / 100)) +
@@ -2551,34 +2551,17 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </div>
 
  <div>
- <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Catatan Evaluasi Guru <span className="font-medium text-slate-400">(opsional)</span></label>
- <textarea
+ <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Catatan Evaluasi Guru <span className="font-medium text-slate-400">(opsional)</span></label>
+ <IconTextarea
  rows={2}
  value={formData.notes}
  onChange={(e) => setFormData((prev) => ({ ...prev, notes: e.target.value }))}
- className="w-full px-3.5 py-2.5 text-xs font-medium rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-800/60 bg-white dark:bg-[#111827] focus:border-emerald-200/80 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 resize-none"
+ className="w-full p-3.5 text-xs font-medium rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 leading-relaxed resize-none"
  placeholder="Catatan kemajuan akademik siswa atau catatan remedial..."
  />
  </div>
- </DialogBody>
-
- <DialogFooter className="flex justify-end gap-2 border-t border-emerald-200/80 pt-4 dark:border-emerald-800/60">
- <Button
- appearance="outline"
- variant="ghost"
- type="button"
- onClick={() => setShowModal(false)}
- >
- Batal
- </Button>
- <Button variant="primary" type="submit">
- Lanjut Simpan
- </Button>
- </DialogFooter>
  </form>
- </div>
- </Dialog>
- )}
+ </AppModal>
 
  {/* ── Harmonized Save / Update Confirmation Modal (Elevation z-[80]) ── */}
  <AppModal
@@ -2605,7 +2588,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  type="button"
  onClick={executeSave}
  disabled={isSaving}
- className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-slate-100 dark:text-slate-900 dark: px-5 py-2 text-xs font-bold shadow-sm hover:brightness-105 disabled:opacity-50 transition-all cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2 text-xs font-bold shadow-sm hover:brightness-105 disabled:opacity-50 transition-all cursor-pointer text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
  >
  {isSaving && <RefreshCw className="h-4 w-4 animate-spin" />}
  <span>{isSaving ? 'Menyimpan...' : 'Ya, Simpan Nilai'}</span>
@@ -2632,38 +2615,51 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </div>
  </AppModal>
 
- {/* ── Grade Breakdown Detail Modal ── */}
- {showDetailModal && viewingItem && (
- <Dialog
- isOpen={showDetailModal}
+ {/* ── Grade Breakdown Detail Modal (HeroUI AppModal Standard) ── */}
+ <AppModal
+ isOpen={Boolean(showDetailModal && viewingItem)}
  onClose={() => setShowDetailModal(false)}
- modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md"
- className="max-w-md w-full rounded-xl bg-white dark:bg-[#1B2433] shadow-2xl overflow-hidden p-0 border border-emerald-200/80 dark:border-emerald-800/60"
+ title={viewingItem?.student?.full_name || 'Detail Nilai Siswa'}
+ badge={viewingItem ? (viewingItem.is_passed ? 'Tuntas KKM' : 'Remedial') : undefined}
+ description={viewingItem ? `${viewingItem.subject?.name || 'Mapel'} — ${viewingItem.kelas?.nama_kelas || '-'}` : ''}
+ icon={Award}
+ maxWidth="max-w-2xl"
+ zIndex={70}
+ footer={
+ viewingItem ? (
+ <div className="flex w-full items-center justify-between gap-2.5">
+ <button
+ type="button"
+ onClick={() => setShowDetailModal(false)}
+ className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
  >
- <div className="p-5 sm:p-6">
- <DialogHeader className="border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
- <div className="flex items-center gap-3">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
- <Award className="w-5 h-5" />
+ <X className="size-4" strokeWidth={2} />
+ <span>Tutup</span>
+ </button>
+ <button
+ type="button"
+ onClick={() => {
+ const itemToEdit = viewingItem
+ setShowDetailModal(false)
+ handleOpenModal(itemToEdit)
+ }}
+ className="h-9.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer border-2 border-emerald-600 shadow-md shadow-emerald-600/20"
+ >
+ <Edit3 className="size-4" />
+ <span>Edit Nilai</span>
+ </button>
  </div>
+ ) : null
+ }
+ >
+ {viewingItem && (
+ <div className="space-y-4">
+ <div className="bg-emerald-50/70 dark:bg-emerald-950/40 p-4 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 flex items-center justify-between gap-4">
  <div>
- <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider block">
- {viewingItem.subject?.name} — {viewingItem.kelas?.nama_kelas}
- </span>
- <DialogTitle className="text-base font-black text-slate-900 dark:text-white">
- {viewingItem.student?.full_name}
- </DialogTitle>
+ <span className="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider block">Nilai Akhir Terkalkulasi</span>
+ <span className="text-3xl sm:text-4xl font-black text-[#059669] dark:text-emerald-300 tabular-nums">{viewingItem.final_score}</span>
  </div>
- </div>
- </DialogHeader>
-
- <DialogBody className="space-y-4 py-4">
- <div className="bg-emerald-50/60 dark:bg-emerald-950/40 p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between">
- <div>
- <span className="text-xs font-medium text-slate-500 dark:text-slate-400 block">Nilai Akhir Terkalkulasi</span>
- <span className="text-3xl font-black text-[#059669] dark:text-emerald-400">{viewingItem.final_score}</span>
- </div>
- <div className="text-right space-y-1">
+ <div className="text-right space-y-1.5">
  {getGradeBadge(viewingItem.grade_letter)}
  <div>
  {viewingItem.is_passed ? (
@@ -2677,47 +2673,36 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
 
  {/* Formula Component Breakdown */}
  <div className="space-y-2 text-xs">
- <h4 className="font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Rincian Komponen &amp; Bobot:</h4>
- <div className="bg-slate-50 dark:bg-[#111827] p-3 rounded-xl space-y-2 border border-emerald-200/80 dark:border-emerald-800/60">
- <div className="flex justify-between items-center">
- <span>Tugas LMS ({viewingItem.weights_config?.bobot_tugas}%):</span>
- <span className="font-bold text-slate-800 dark:text-slate-200">{viewingItem.score_assignment}</span>
+ <h4 className="font-extrabold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider text-[11px]">Rincian Komponen &amp; Bobot</h4>
+ <div className="grid grid-cols-2 gap-2.5">
+ <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 flex items-center justify-between">
+ <span className="font-semibold text-slate-600 dark:text-slate-300">Tugas LMS ({viewingItem.weights_config?.bobot_tugas}%)</span>
+ <span className="font-black text-sm text-emerald-700 dark:text-emerald-300 tabular-nums">{viewingItem.score_assignment}</span>
  </div>
- <div className="flex justify-between items-center">
- <span>CBT UH ({viewingItem.weights_config?.bobot_uh}%):</span>
- <span className="font-bold text-slate-800 dark:text-slate-200">{viewingItem.score_quiz}</span>
+ <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 flex items-center justify-between">
+ <span className="font-semibold text-slate-600 dark:text-slate-300">CBT UH ({viewingItem.weights_config?.bobot_uh}%)</span>
+ <span className="font-black text-sm text-emerald-700 dark:text-emerald-300 tabular-nums">{viewingItem.score_quiz}</span>
  </div>
- <div className="flex justify-between items-center">
- <span>CBT UTS ({viewingItem.weights_config?.bobot_uts}%):</span>
- <span className="font-bold text-slate-800 dark:text-slate-200">{viewingItem.score_midterm}</span>
+ <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 flex items-center justify-between">
+ <span className="font-semibold text-slate-600 dark:text-slate-300">CBT UTS ({viewingItem.weights_config?.bobot_uts}%)</span>
+ <span className="font-black text-sm text-emerald-700 dark:text-emerald-300 tabular-nums">{viewingItem.score_midterm}</span>
  </div>
- <div className="flex justify-between items-center">
- <span>CBT UAS ({viewingItem.weights_config?.bobot_uas}%):</span>
- <span className="font-bold text-slate-800 dark:text-slate-200">{viewingItem.score_final}</span>
+ <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 flex items-center justify-between">
+ <span className="font-semibold text-slate-600 dark:text-slate-300">CBT UAS ({viewingItem.weights_config?.bobot_uas}%)</span>
+ <span className="font-black text-sm text-emerald-700 dark:text-emerald-300 tabular-nums">{viewingItem.score_final}</span>
  </div>
  </div>
  </div>
 
  {viewingItem.notes && (
- <div className="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-xs">
- <span className="font-bold text-amber-800 dark:text-amber-300 block mb-0.5">Catatan Guru:</span>
- <p className="text-slate-700 dark:text-slate-300">{viewingItem.notes}</p>
+ <div className="p-3.5 bg-amber-50/80 dark:bg-amber-950/30 rounded-2xl border-2 border-amber-200 dark:border-amber-800/60 text-xs">
+ <span className="font-extrabold text-amber-800 dark:text-amber-300 block mb-1">Catatan Guru</span>
+ <p className="text-slate-700 dark:text-slate-200 leading-relaxed">{viewingItem.notes}</p>
  </div>
  )}
- </DialogBody>
-
- <DialogFooter className="flex justify-end border-t border-emerald-200/80 pt-4 dark:border-emerald-800/60">
- <Button
- appearance="outline"
- variant="ghost"
- onClick={() => setShowDetailModal(false)}
- >
- Tutup Detail
- </Button>
- </DialogFooter>
  </div>
- </Dialog>
  )}
+ </AppModal>
 
  {/* ── KPI Card Drill-Down Detail Modal (HeroUI AppModal Standard) ── */}
  <AppModal
@@ -2841,12 +2826,12 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
  Menampilkan <span className="font-bold text-slate-700 dark:text-slate-200">{(cardModal.page - 1) * MODAL_PAGE_SIZE + 1}</span>–<span className="font-bold text-slate-700 dark:text-slate-200">{Math.min(cardModal.page * MODAL_PAGE_SIZE, modalRows.length)}</span> dari <span className="font-bold text-slate-900 dark:text-white">{modalRows.length}</span> siswa
  </span>
- <Pagination
+ <AppPagination
  currentPage={cardModal.page}
  totalPages={modalTotalPages}
+ totalItems={modalRows.length}
+ itemsPerPage={MODAL_PAGE_SIZE}
  onPageChange={(page) => setCardModal((prev) => ({ ...prev, page }))}
- sideLayout="icon"
- variant="compact"
  />
  </div>
  )}
@@ -2855,7 +2840,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
 
  {/* ── Print Filter & Student Selection Modal ── */}
  {isPrintFilterModalOpen && (
- <Dialog
+ <AppModal
  isOpen={isPrintFilterModalOpen}
  onClose={() => setIsPrintFilterModalOpen(false)}
  modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md"
@@ -2865,8 +2850,8 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <DialogHeader className="border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
  <div className="flex items-center justify-between w-full">
  <div className="flex items-center gap-3">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] shadow-sm">
- <Printer className="w-5 h-5 text-slate-600" />
+ <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
+ <Printer className="w-5 h-5 text-white" />
  </div>
  <div>
  <DialogTitle className="text-base font-black text-slate-900 dark:text-amber-600">
@@ -3077,12 +3062,12 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </div>
  </DialogFooter>
  </div>
- </Dialog>
+ </AppModal>
  )}
 
  {/* ── Harmonized Batch Import Modal (Emerald Accent Theme) ── */}
  {isImportModalOpen && (
- <Dialog
+ <AppModal
  isOpen={isImportModalOpen}
  onClose={() => { setIsImportModalOpen(false); setImportFile(null); setImportError(''); }}
  modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md"
@@ -3091,8 +3076,8 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <div className="p-5 sm:p-6">
  <DialogHeader className="pb-4 border-b border-emerald-200/80 dark:border-emerald-800/60">
  <div className="flex items-center gap-3">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-md shadow-xs">
- <Upload1 className="size-5 text-emerald-600" />
+ <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
+ <Upload1 className="size-5 text-white" />
  </div>
  <div>
  <DialogTitle className="text-base font-black text-slate-900 dark:text-slate-600">
@@ -3204,7 +3189,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </Button>
  </DialogFooter>
  </div>
- </Dialog>
+ </AppModal>
  )}
 
  {/* ── Harmonized Batch Export Modal ── */}

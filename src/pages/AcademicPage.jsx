@@ -1,3 +1,5 @@
+import React from 'react'
+import AppPagination from '../components/app/AppPagination'
 import ActionDropdown from "../components/app/ActionDropdown"
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import CustomSelect from "../components/ui/CustomSelect"
@@ -26,9 +28,12 @@ import AppBadge from '../components/app/AppBadge'
 import AppEmptyState from '../components/app/AppEmptyState'
 import AppSkeleton from '../components/app/AppSkeleton'
 import { SquircleActionButton } from '../components/master-data'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 export default function AcademicPage() {
- const { data: daftarLaporan, isLoading, isError, refetch } = useDaftarLaporanBulanan({ per_page: 20 })
+  const [repPage, setRepPage] = React.useState(1)
+  const [repPerPage, setRepPerPage] = React.useState(10)
+ const { data: daftarLaporan, isLoading, isError, refetch } = useDaftarLaporanBulanan({ per_page: 10 })
  const aksiLaporan = useAksiLaporanBulanan()
 
  const formLaporan = useForm({
@@ -158,7 +163,7 @@ export default function AcademicPage() {
  <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
  Bulan <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  type="number"
  min="1"
  max="12"
@@ -171,7 +176,7 @@ export default function AcademicPage() {
  <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
  Tahun <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  type="number"
  min="2000"
  max="2100"
@@ -187,7 +192,7 @@ export default function AcademicPage() {
  <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
  Judul Laporan <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="Contoh: Laporan Capaian Kurikulum Agustus"
  {...formLaporan.register('judul_laporan', { required: true })}
@@ -200,7 +205,7 @@ export default function AcademicPage() {
  <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
  Ringkasan Laporan <span className="text-rose-500">*</span>
  </label>
- <textarea
+ <IconTextarea
  rows={3}
  placeholder="Ringkasan poin utama perkembangan akademik..."
  {...formLaporan.register('ringkasan_laporan', { required: true })}
@@ -213,7 +218,7 @@ export default function AcademicPage() {
  <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
  Tindak Lanjut
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="Rencana aksi atau perbaikan berikutnya..."
  {...formLaporan.register('tindak_lanjut')}
@@ -309,7 +314,7 @@ export default function AcademicPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
-                    {reportsList.map((row) => (
+                    {(reportsList || []).slice(String(repPerPage) === 'all' ? 0 : (repPage - 1) * (Number(repPerPage) || 10), String(repPerPage) === 'all' ? (reportsList || []).length : repPage * (Number(repPerPage) || 10)).map((row) => (
                       <tr key={row.id} className="hover:bg-emerald-50/40 transition dark:hover:bg-emerald-950/20">
                         <td className="px-4 py-3.5 whitespace-nowrap font-bold text-slate-700 dark:text-slate-200">
                           <div className="flex items-center gap-1.5">
@@ -343,7 +348,19 @@ export default function AcademicPage() {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              
+  {(reportsList || []).length > 0 && (
+    <div className="border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3">
+      <AppPagination
+        currentPage={repPage}
+        totalItems={(reportsList || []).length}
+        itemsPerPage={repPerPage}
+        onPageChange={setRepPage}
+        onItemsPerPageChange={(val) => { setRepPerPage(val); setRepPage(1) }}
+      />
+    </div>
+  )}
+</div>
  )}
  </div>
  </div>

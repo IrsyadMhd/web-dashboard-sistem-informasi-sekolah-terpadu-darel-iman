@@ -198,6 +198,7 @@ export function ToastProvider({ children }) {
  fn.toast = toast
  fn.push = push
  fn.pushToast = push
+ fn.addToast = push
  fn.show = push
  fn.showToast = push
  fn.success = (title, description) => toast({ title, description: sanitizeDesc(description), type: 'success' })

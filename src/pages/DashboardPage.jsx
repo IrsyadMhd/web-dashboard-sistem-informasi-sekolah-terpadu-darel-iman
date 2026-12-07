@@ -889,7 +889,7 @@ export default function DashboardPage() {
  <th className="p-3.5">Kehadiran Siswa</th>
  <th className="p-3.5">Kehadiran Guru</th>
  <th className="p-3.5">Tahfiz</th>
- <th className="p-3.5 text-center">Aksi</th>
+ <th className="p-3.5 text-center"></th>
  </tr>
  </thead>
  <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40/80 font-medium">

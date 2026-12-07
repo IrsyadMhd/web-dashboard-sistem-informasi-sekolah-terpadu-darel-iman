@@ -465,7 +465,7 @@ export default function GradesWorkspace({
  </div>
 
  {/* Dynamic Status & Predikat Filter Tab Pills (100% data-driven) */}
- <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-emerald-200/80 dark:border-emerald-800/60 pt-3.5 dark:border-emerald-800/60">
+ <div className="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full whitespace-nowrap border-t border-emerald-200/80 dark:border-emerald-800/60 pt-3.5 dark:border-emerald-800/60">
  {filterTabs.map(({ id, label, count }) => {
  const isActive = activeTab === id
  return (

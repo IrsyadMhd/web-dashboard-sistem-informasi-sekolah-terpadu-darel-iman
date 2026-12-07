@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react'
+import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import {
   useNavigate,
   Link
@@ -555,68 +556,48 @@ export default function TeacherMonitoringDashboardPage() {
  )}
 
  {/* 1. HEROUI MODERN HERO CARD (GOLD BENCHMARK) */}
- <motion.div
- variants={itemVariants}
- className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden"
- >
- {/* Dual Multi-tone Ambient Glow Accent */}
+ <HeroUiHeader
+   variants={itemVariants}
+   title={`Ahlan wa Sahlan, ${teacher.name || user?.name || 'Ustadz / Ustadzah'}`}
+   description={
+     <>
+       {teacher.education_unit || 'Unit Pendidikan Terpadu'} • NIP/NIY:{' '}
+       <span className="font-mono font-bold text-slate-900 dark:text-white">{teacher.nip_niy || '-'}</span>
+     </>
+   }
+   icon={GraduationCap}
+   roleBadge={{ text: 'Portal Guru & Pendidik', icon: ShieldCheck }}
+   chips={[`TA ${academicContext.academic_year || '2026/2027'} (${academicContext.semester || 'Ganjil'})`]}
+   actions={
+     <div className="flex flex-wrap items-center gap-3 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white/80 p-3 backdrop-blur-md dark:bg-slate-900/80 shadow-xs shrink-0">
+       <div className="flex items-center gap-2.5">
+         <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">
+           <Clock className="h-4.5 w-4.5" />
+         </div>
+         <div>
+           <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Waktu Sekolah</div>
+           <div className="text-xs font-black text-slate-800 dark:text-slate-100 font-mono">
+             {formattedDate.split(',')[0]}, {formattedTime} WIB
+           </div>
+         </div>
+       </div>
 
- <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
- <div className="flex items-start gap-4 min-w-0">
- <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
- 
-            <GraduationCap className="size-6 sm:size-7 text-white" />
- </div>
- <div className="min-w-0">
- <div className="flex items-center gap-2.5 flex-wrap">
- <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
- 
-                  <ShieldCheck className="h-3.5 w-3.5 text-white" />
- Portal Guru &amp; Pendidik
- </span>
- <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-extrabold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
- TA {academicContext.academic_year || '2026/2027'} ({academicContext.semester || 'Ganjil'})
- </span>
- </div>
- <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
- Ahlan wa Sahlan, {teacher.name || user?.name || 'Ustadz / Ustadzah'}
- </h1>
- <p className="mt-0.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
- {teacher.education_unit || 'Unit Pendidikan Terpadu'} • NIP/NIY: <span className="font-mono font-bold text-slate-900 dark:text-white">{teacher.nip_niy || '-'}</span>
- </p>
- </div>
- </div>
+       <div className="h-7 w-px bg-slate-200 dark:bg-slate-700" />
 
- {/* Live Clock & Attendance Check-In Status Pill */}
- <div className="flex flex-wrap items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white/80 p-3 backdrop-blur-md dark:border-emerald-800/60 dark:bg-slate-900/80 shadow-xs shrink-0">
- <div className="flex items-center gap-2.5">
- <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">
- <Clock className="h-4.5 w-4.5" />
- </div>
- <div>
- <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Waktu Sekolah</div>
- <div className="text-xs font-black text-slate-800 dark:text-slate-100 font-mono">
- {formattedDate.split(',')[0]}, {formattedTime} WIB
- </div>
- </div>
- </div>
-
- <div className="h-7 w-px bg-slate-200 dark:bg-slate-700" />
-
- <div className="flex items-center gap-2.5">
- <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${todayLog ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'}`}>
- {todayLog ? <CheckCircle2 className="h-4.5 w-4.5" /> : <AlertCircle className="h-4.5 w-4.5" />}
- </div>
- <div>
- <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Presensi Guru</div>
- <div className="text-xs font-black text-slate-800 dark:text-slate-100">
- {todayLog ? (todayLog.check_in ? `Hadir (${todayLog.check_in})` : 'Hadir') : 'Belum Check-In'}
- </div>
- </div>
- </div>
- </div>
- </div>
- </motion.div>
+       <div className="flex items-center gap-2.5">
+         <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${todayLog ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'}`}>
+           {todayLog ? <CheckCircle2 className="h-4.5 w-4.5" /> : <AlertCircle className="h-4.5 w-4.5" />}
+         </div>
+         <div>
+           <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Presensi Guru</div>
+           <div className="text-xs font-black text-slate-800 dark:text-slate-100">
+             {todayLog ? (todayLog.check_in ? `Hadir (${todayLog.check_in})` : 'Hadir') : 'Belum Check-In'}
+           </div>
+         </div>
+       </div>
+     </div>
+   }
+ />
 
  {/* 2. SOFT PASTEL SQUIRCLE ACTION TOOLBAR HEADER (BENCHMARK HEROUI) */}
  <motion.div

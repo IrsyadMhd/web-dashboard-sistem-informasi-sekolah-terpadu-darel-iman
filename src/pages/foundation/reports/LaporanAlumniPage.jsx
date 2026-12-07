@@ -83,6 +83,7 @@ import {
 import {
   SmartScrollFab
 } from '../../../components/common'
+import PageContainer from '../../../components/app/PageContainer'
 
 const COLORS = ['#059669', '#0D9488', '#0D9488', '#10B981', '#1E8E5A', '#34D399', '#F59E0B']
 
@@ -102,7 +103,7 @@ const itemVariants = {
 
 export function LaporanAlumniPage() {
  const sitePengaturan = usePengaturanStore((state) => state.pengaturan)
- const [filters, setFilters] = useState({ period: 'year', page: 1, per_page: 15, search: '' })
+ const [filters, setFilters] = useState({ period: 'year', page: 1, per_page: 10, search: '' })
  const [loading, setLoading] = useState(true)
  const [error, setError] = useState(false)
  const [reportData, setReportData] = useState(null)
@@ -135,7 +136,7 @@ export function LaporanAlumniPage() {
  }
 
  const handleResetFilter = () => {
- setFilters({ period: 'year', page: 1, per_page: 15, search: '' })
+ setFilters({ period: 'year', page: 1, per_page: 10, search: '' })
  }
 
  const handleViewDetail = async (row) => {
@@ -253,6 +254,7 @@ export function LaporanAlumniPage() {
  ]
 
  return (
+ <PageContainer maxW="7xl" className="pb-12">
  <motion.div initial="hidden" animate="visible" variants={containerVariants} className="laporan-page-content space-y-6 pb-12">
  {/* 🧭 App Breadcrumbs Navigation */}
  <motion.div variants={itemVariants} className="print:hidden">
@@ -445,5 +447,6 @@ export function LaporanAlumniPage() {
  {/* Smart Floating Scroll Navigator */}
  <SmartScrollFab targetId="tabel-rekap-alumni" downTooltip="Langsung ke Tabel Alumni" />
  </motion.div>
+ </PageContainer>
  )
 }

@@ -10,6 +10,7 @@ import {
  GraduationCap,
  Hash,
  Palette,
+ Pencil,
  Power,
  RefreshCcw,
  Save,

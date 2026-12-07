@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react'
 import AppModal from '../components/app/AppModal'
+import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import {
   motion,
   AnimatePresence
@@ -358,7 +359,7 @@ function KpiTintedCard({
 
 export default function MonitoringDivisiPage() {
  const [page, setPage] = useState(1)
- const [perPage, setPerPage] = useState(15)
+ const [perPage, setPerPage] = useState(10)
  const [search, setSearch] = useState('')
  const debouncedSearch = useDebounce(search, 350)
  const [filterDivisi, setFilterDivisi] = useState('')
@@ -1192,7 +1193,7 @@ export default function MonitoringDivisiPage() {
 
  // Mobile Data Card Fallback Renderer
  const renderMobileCard = ({ row }) => (
- <div className="rounded-xl border border-emerald-200/80 bg-white p-4 shadow-xs dark:border-emerald-800/60 dark:bg-slate-900 space-y-3">
+ <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-4 shadow-xs dark:border-emerald-700/80 dark:bg-slate-900 space-y-3">
  <div className="flex items-start justify-between">
  <div className="flex items-center gap-2.5">
  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 font-bold">
@@ -1295,45 +1296,25 @@ export default function MonitoringDivisiPage() {
  </motion.div>
 
  {/* Header Halaman Modern Hero Card */}
- <motion.div variants={itemVariants} className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
-
- <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
- <div className="flex items-start gap-4 min-w-0">
- <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
- 
-            <Layers className="h-6 w-6 text-white" />
- </div>
- <div className="min-w-0">
- <div className="flex items-center gap-2.5 flex-wrap">
- <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
- Monitoring Divisi Sekolah
- </h1>
- <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
- 
-                  <ShieldCheck className="h-3.5 w-3.5 text-white" />
- {isKepalaSekolah
- ? (currentUserUnit || 'Unit Anda')
- : isDivisi
- ? (filterUnit || 'Semua Unit (Kepsek & Guru)')
- : (filterUnit || (educationUnits.length > 0 ? `${educationUnits.length} Unit Pendidikan` : 'Seluruh Unit'))}
- </span>
- </div>
- <p className="mt-1 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 w-full leading-relaxed">
- {isDivisi
- ? 'Supervisi dan pemantauan kinerja Kepala Sekolah serta Pegawai & Guru di seluruh unit pendidikan (SD IT, SMP IT, SMA IT, Ponpes).'
- : 'Pemantauan terpadu ketercapaian target divisi operasional di seluruh unit pendidikan.'}
- </p>
- </div>
- </div>
-
- <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
- <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-100 px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
- <Zap className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
- <span>Supervisi Divisi</span>
- </div>
- </div>
- </div>
- </motion.div>
+ <HeroUiHeader
+   variants={itemVariants}
+   title="Monitoring Divisi Sekolah"
+   description={
+     isDivisi
+       ? 'Supervisi dan pemantauan kinerja Kepala Sekolah serta Pegawai & Guru di seluruh unit pendidikan (SD IT, SMP IT, SMA IT, Ponpes).'
+       : 'Pemantauan terpadu ketercapaian target divisi operasional di seluruh unit pendidikan.'
+   }
+   icon={Layers}
+   roleBadge={{
+     text: isKepalaSekolah
+       ? (currentUserUnit || 'Unit Anda')
+       : isDivisi
+       ? (filterUnit || 'Semua Unit (Kepsek & Guru)')
+       : (filterUnit || (educationUnits.length > 0 ? `${educationUnits.length} Unit Pendidikan` : 'Seluruh Unit')),
+     icon: ShieldCheck,
+   }}
+   actionBadge={{ text: 'Supervisi Divisi', icon: Zap }}
+ />
 
  {/* Role Access Scope Info Alert */}
  {/* <motion.div variants={itemVariants} className="print:hidden">
@@ -1512,7 +1493,9 @@ export default function MonitoringDivisiPage() {
  itemsPerPage={perPage}
  onPageChange={setPage}
  renderMobileCard={renderMobileCard}
- />
+ 
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
+        />
  </motion.div>
 
  {/* Detail Modal (Hero UI Specification) */}
@@ -1566,7 +1549,7 @@ export default function MonitoringDivisiPage() {
  {selectedRecord && (
  <div className="space-y-4 text-sm">
  {/* Live Metric Banner Card */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 bg-white dark:bg-[#1B2433] p-4 shadow-xs dark:border-emerald-800/60 dark:bg-slate-900/60">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 bg-white dark:bg-[#1B2433] p-4 shadow-xs dark:border-emerald-700/80 dark:bg-slate-900/60">
  <div className="flex items-center justify-between gap-2">
  <div>
  <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">

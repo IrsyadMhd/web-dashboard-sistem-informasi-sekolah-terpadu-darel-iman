@@ -418,7 +418,7 @@ export function FoundationGraduationAlumniPage() {
  </section>
 
  {/* Seksi Analisis Lintas Unit & Grafik Analytics Kelulusan */}
- <section className="mb-6 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <section className="mb-6 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-sm dark:bg-[#1B2433]">
  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
  <div className="flex items-center gap-3">
  <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
@@ -534,10 +534,8 @@ export function FoundationGraduationAlumniPage() {
         countLabel={`${totalItems} ${activeTab}`}
         description="Data lulusan & alumni sesuai filter dan kewenangan pengguna."
         icon={<GraduationCap className="size-4.5 text-white" strokeWidth={2.2} />}
-        iconClassName="!bg-emerald-600 !text-white !border-emerald-600 !rounded-xl !size-8.5 shadow-xs"
         className="foundation-table scroll-mt-6 rounded-2xl border-2 border-emerald-500/25 dark:border-emerald-600/35 shadow-md shadow-emerald-500/10"
         fullBleed={true}
-        headerClassName="bg-emerald-500/10 dark:bg-emerald-950/40 border-b border-emerald-500/20 dark:border-emerald-800/40 px-5 py-4 min-h-[72px]"
         actions={
           <div className="flex items-center gap-2">
             <button
@@ -577,10 +575,8 @@ export function FoundationGraduationAlumniPage() {
               onChange={(e) => { setPerPage(Number(e.target.value)); setPage(1) }}
               aria-label="Tampilkan per halaman"
             >
-              <option value={5}>5 per Halaman</option>
               <option value={10}>10 per Halaman</option>
-              <option value={15}>15 per Halaman</option>
-              <option value={25}>25 per Halaman</option>
+              <option value={20}>20 per Halaman</option>
               <option value={50}>50 per Halaman</option>
               <option value={100}>100 per Halaman</option>
             </MasterFilterSelect>
@@ -631,7 +627,10 @@ export function FoundationGraduationAlumniPage() {
         totalCount={totalItems}
         onPageChange={setPage}
         onView={(a) => setSelectedStudentId(a.student_id || a.id)}
-      />
+      
+          itemsPerPage={perPage}
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
+        />
 
  <KpiDetailDrawer
  type="siswa"

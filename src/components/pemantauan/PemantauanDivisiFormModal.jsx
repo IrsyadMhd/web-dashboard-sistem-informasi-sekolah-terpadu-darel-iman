@@ -236,7 +236,7 @@ export default function PemantauanDivisiFormModal({
     >
       <form id="pemantauan-divisi-form" onSubmit={handleSubmit} className="space-y-4">
  {/* Hero Mini Banner Info Card */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-card-dark p-4 shadow-xs dark:border-emerald-800/60 dark:bg-slate-900/60">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-card-dark p-4 shadow-xs dark:border-emerald-700/80 dark:bg-slate-900/60">
  <div className="flex items-center justify-between gap-3 relative z-10">
  <div className="flex items-center gap-2.5">
  <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">

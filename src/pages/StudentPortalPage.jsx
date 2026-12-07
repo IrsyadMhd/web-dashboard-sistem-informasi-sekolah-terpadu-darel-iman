@@ -1,5 +1,9 @@
 import CustomSelect from "../components/ui/CustomSelect"
 import AppModal from "../components/app/AppModal"
+import PageContainer from "../components/app/PageContainer"
+import { KpiStatCard } from "../components/app/KpiStatCard"
+import { EducationUnitBadge } from "../components/app/EducationUnitBadge"
+import HeroUiHeader from "../components/ui/HeroUiHeader"
 import PortalGateLockBanner from "../components/portal/PortalGateLockBanner"
 import { isGateLocked, isPortalTabAllowed } from "../utils/portalGate"
 import {
@@ -81,6 +85,7 @@ import {
 import {
   isParentRole
 } from '../auth/portalResolver'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const tabs = [
  { id: 'ringkasan', label: 'Ringkasan', icon: LayoutDashboard, pastelColor: 'bg-emerald-100/90 text-emerald-700 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 hover:shadow-md hover:shadow-sm' },
@@ -322,8 +327,8 @@ function ExamWorkspace({ session, onClose, onFinished }) {
  <p className="whitespace-pre-wrap text-sm font-semibold leading-7 sm:text-base">{question.pertanyaan}</p>
  {question.tipe_soal === 'pg' && <div className="mt-6 space-y-3">{question.opsi.filter((option) => option.text).map((option) => <button key={option.key} onClick={() => selectAnswer(option.key)} className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left text-sm transition ${answers[question.id]?.value === option.key ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 ring-2 ring-emerald-100 dark:bg-emerald-950/40' : 'border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:border-emerald-700/80'}`}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 font-bold dark:bg-emerald-950/40">{option.key}</span><span className="pt-1">{option.text}</span></button>)}</div>}
  {question.tipe_soal === 'benar_salah' && <div className="mt-6 grid gap-3 sm:grid-cols-2">{['Benar', 'Salah'].map((value) => <button key={value} onClick={() => selectAnswer(value.toLowerCase())} className={`h-14 rounded-xl border font-bold ${answers[question.id]?.value === value.toLowerCase() ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 text-emerald-700 dark:bg-emerald-950' : 'border-emerald-200/80 dark:border-emerald-700/80'}`}>{value}</button>)}</div>}
- {question.tipe_soal === 'esai' && <textarea rows={8} value={answers[question.id]?.value || ''} onChange={(event) => selectAnswer(event.target.value)} placeholder="Tuliskan jawaban Anda dengan jelas..." className="mt-6 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50 p-4 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-emerald-700/80 dark:bg-slate-800" />}
- {question.tipe_soal === 'isian' && <input value={answers[question.id]?.value || ''} onChange={(event) => selectAnswer(event.target.value)} placeholder="Tuliskan jawaban singkat..." className="mt-6 h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50 px-4 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-emerald-700/80 dark:bg-slate-800" />}
+ {question.tipe_soal === 'esai' && <IconTextarea rows={8} value={answers[question.id]?.value || ''} onChange={(event) => selectAnswer(event.target.value)} placeholder="Tuliskan jawaban Anda dengan jelas..." className="mt-6 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50 p-4 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-emerald-700/80 dark:bg-slate-800" />}
+ {question.tipe_soal === 'isian' && <IconInput value={answers[question.id]?.value || ''} onChange={(event) => selectAnswer(event.target.value)} placeholder="Tuliskan jawaban singkat..." className="mt-6 h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50 px-4 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-emerald-700/80 dark:bg-slate-800" />}
  {question.tipe_soal === 'menjodohkan' && <MatchingAnswer items={question.pasangan_menjodohkan} value={answers[question.id]?.value || ''} onChange={selectAnswer} />}
  </div> : <Notice>Soal tidak tersedia. Hubungi pengawas ujian.</Notice>}
  </section>
@@ -655,10 +660,11 @@ const KpiCardPastelStyles = {
  ]
 
  return (
- <div className="portal-page min-w-0 space-y-6 pb-12 text-slate-800 dark:text-slate-100">
+ <PageContainer maxW="7xl" className="portal-page min-w-0 space-y-6 pb-12 text-slate-800 dark:text-slate-100">
  {session && <ExamWorkspace session={session} onClose={() => setSession(null)} onFinished={finish} />}
 
  {/* BREADCRUMB NAV */}
+ <div className="mb-4 print:hidden">
  <AppBreadcrumb
  items={[
  { label: 'Dashboard', href: '/dashboard' },
@@ -666,58 +672,39 @@ const KpiCardPastelStyles = {
  ...(activeTab !== 'ringkasan' ? [{ label: tabs.find((t) => t.id === activeTab)?.label || activeTab }] : []),
  ]}
  />
-
- {/* MODERN HERO CARD HEADER (MATCHING PORTAL ORANG TUA STYLE) */}
- <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
- <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
-
- <div className="relative z-10 flex flex-col gap-3">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
-                <GraduationCap className="size-6 sm:size-7 text-white" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
-                    <Sparkles className="size-3 animate-pulse text-white" />
-                    Portal Peserta Didik Terpadu
-                  </span>
-                  <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                    Siswa: {student?.full_name || student?.name || user?.name || 'Siswa'} ({student?.kelas?.nama_kelas || student?.unit?.name || 'Sekolah Terpadu'})
-                  </span>
-                </div>
-                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-                  {activeTab === 'ringkasan' ? 'Portal Siswa / Peserta Didik' : tabs.find((t) => t.id === activeTab)?.label || 'Portal Siswa'}
-                </h1>
-              </div>
-            </div>
-          </div>
-
-          {/* Row 2: Deskripsi Full Width */}
-          <div className="w-full pt-2 border-t border-emerald-500/20 dark:border-emerald-500/30">
-            <p className="w-full text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
-              Akses jadwal, tugas, materi, CBT, nilai, Tahfizh, dan Mutaba'ah dalam satu ruang belajar terpadu.
-            </p>
-          </div>
-        </div>
  </div>
- </motion.div>
+
+ {/* CANONICAL HEROUI HEADER */}
+ <HeroUiHeader
+ icon={GraduationCap}
+ badge="Portal Peserta Didik Terpadu"
+ title={activeTab === 'ringkasan' ? 'Portal Siswa / Peserta Didik' : tabs.find((t) => t.id === activeTab)?.label || 'Portal Siswa'}
+ subtitle={`Siswa: ${student?.full_name || student?.name || user?.name || 'Siswa'} (${student?.kelas?.nama_kelas || student?.unit?.name || 'Sekolah Terpadu'}) — Akses jadwal, tugas, materi, CBT, nilai, Tahfizh, dan Mutaba'ah dalam satu ruang belajar terpadu.`}
+ actions={
+ student?.unit?.name ? (
+ <EducationUnitBadge
+ unitType={student.unit.name}
+ label={student.unit.name}
+ variant="soft"
+ showIcon
+ />
+ ) : null
+ }
+ />
 
  {/* CARD NAVIGASI MENU PORTAL SISWA */}
- <Card className="overflow-hidden border border-emerald-200/80 bg-white shadow-sm dark:border-emerald-800/60 dark:bg-slate-900 rounded-xl">
- <CardContent className="p-5 sm:p-6 space-y-4">
- <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3 dark:border-emerald-800/60">
+ <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-5 transition-all">
+ <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4">
  <div className="flex items-center gap-2.5">
- <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 shadow-xs">
- <LayoutDashboard className="h-4 w-4" />
- </span>
+ <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 shrink-0">
+ <LayoutDashboard className="h-5 w-5" />
+ </div>
  <div>
- <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">
- Navigasi Menu Portal Siswa
+ <h2 className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200">
+ Aksi Cepat &amp; Navigasi Modul Siswa ({visibleTabs.length} Modul)
  </h2>
- <p className="text-xs text-slate-400">
- Pemanggilan menu modul via tombol di bawah ini:
+ <p className="text-xs text-slate-500 dark:text-slate-400">
+ Pilih modul layanan siswa melalui ikon cepat di bawah ini
  </p>
  </div>
  </div>
@@ -725,37 +712,54 @@ const KpiCardPastelStyles = {
  {visibleTabs.length} Menu Modul
  </Badge>
  </div>
- {/* TOMBOL BUTTON GRID WITH HEROUI PASTEL ACCENTS */}
- <div className="flex flex-wrap items-center gap-2.5 pt-1">
- {visibleTabs.map(({ id, label, icon: Icon, pastelColor }) => {
+
+ {/* SOFT PASTEL SQUIRCLE ICON BUTTONS (IDENTIK PORTAL ORANG TUA) */}
+ <div className="mt-4 flex flex-wrap items-center gap-3" role="tablist" aria-label="Navigasi Modul Portal Siswa">
+ {visibleTabs.map(({ id, label, icon: Icon }, idx) => {
  const isActive = activeTab === id
  const tabLocked = !isPortalTabAllowed(id, studentGate)
+ const pastelPalette = [
+ 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70',
+ 'bg-sky-50 text-sky-700 border-sky-200/80 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/70',
+ 'bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/70',
+ 'bg-purple-50 text-purple-700 border-purple-200/80 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800/70',
+ 'bg-teal-50 text-teal-700 border-teal-200/80 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800/70',
+ 'bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70',
+ 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/70',
+ 'bg-cyan-50 text-cyan-700 border-cyan-200/80 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-800/70',
+ 'bg-blue-50 text-blue-700 border-blue-200/80 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/70',
+ ]
+ const colorClass = pastelPalette[idx % pastelPalette.length]
  return (
- <div key={id} className="group relative inline-flex">
- <Button
+ <button
+ key={id}
  type="button"
- variant={isActive ? 'primary' : 'ghost'}
- appearance={isActive ? 'fill' : 'outline'}
- size="xs"
+ role="tab"
+ aria-selected={isActive}
  onClick={() => selectTab(id)}
- prefixIcon={<Icon className="h-4 w-4 shrink-0 transition-transform duration-200" />}
- suffixIcon={tabLocked ? <Lock className="h-3 w-3 shrink-0 text-rose-600" /> : undefined}
- className={`cursor-pointer transition-all duration-200 font-bold ${
- tabLocked
- ? 'bg-slate-100 text-slate-500 border-slate-200 dark:bg-slate-800/70 dark:text-slate-400 dark:border-slate-700'
- : isActive
- ? '!bg-white dark:bg-[#1B2433] !from-emerald-600 !to-teal-600 ! shadow-sm ring-2 ring-emerald-500/40 scale-[1.02]'
- : `${pastelColor} border-transparent`
- }`}
+ className={`group relative flex h-11 w-11 items-center justify-center rounded-xl border shadow-xs transition-all duration-200 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
+ isActive
+ ? 'ring-2 ring-emerald-500 scale-105 shadow-md ' + colorClass
+ : colorClass + ' hover:scale-105 hover:shadow-md'
+ } ${tabLocked ? 'opacity-65' : ''}`}
+ title={tabLocked ? `${label} (Terkunci)` : label}
+ aria-label={tabLocked ? `${label} (Terkunci)` : label}
  >
- {label}
- </Button>
- </div>
+ {Icon && <Icon className="h-5 w-5 transition-transform duration-200 group-hover:rotate-6" />}
+ {tabLocked && (
+ <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-white shadow-xs">
+ <Lock className="h-2.5 w-2.5" />
+ </span>
+ )}
+ {/* Floating Hover Tooltip */}
+ <span className="absolute bottom-full mb-2 hidden group-hover:flex items-center rounded-lg bg-slate-900 px-2.5 py-1 text-[10px] font-bold text-white shadow-lg whitespace-nowrap z-30 pointer-events-none">
+ {tabLocked ? `${label} (Terkunci)` : label}
+ </span>
+ </button>
  )
  })}
  </div>
- </CardContent>
- </Card>
+ </section>
 
  {error && (
  <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 p-4 text-xs font-bold text-rose-700 dark:border-emerald-800/60 dark:bg-rose-950/30">
@@ -797,88 +801,77 @@ const KpiCardPastelStyles = {
  <>
  {activeTab === 'ringkasan' && (
  <section className="space-y-5">
- <Card className="p-5 border border-emerald-200/80 bg-white shadow-xs dark:border-emerald-800/60 dark:bg-slate-900 rounded-xl">
- <div className="flex flex-wrap items-end justify-between gap-3">
+ <Card className="p-5 border-2 border-[#b6f6d9] bg-white shadow-sm dark:border-emerald-700/80 dark:bg-[#1B2433] rounded-[22px]">
+ <div className="flex flex-wrap items-center justify-between gap-3">
+ <div className="flex items-center gap-3">
+ <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm shrink-0">
+ <Sparkles className="h-5 w-5" />
+ </span>
  <div>
- <h2 className="text-base font-bold text-slate-900 dark:text-white">Dashboard Siswa</h2>
- <p className="mt-1 text-xs text-slate-500">Ringkasan baca-saja dari seluruh layanan portal. Pengelolaan data dilakukan oleh modul utama.</p>
+ <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Dashboard Siswa</h2>
+ <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">Ringkasan baca-saja dari seluruh layanan portal. Klik kartu KPI untuk langsung membuka modul terkait.</p>
  </div>
- <Badge color="sky" size="sm" className="font-extrabold uppercase">
+ </div>
+ <Badge color="success" size="sm" className="font-extrabold uppercase">
  PORTAL SISWA AKTIF
  </Badge>
  </div>
  </Card>
 
- <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
- {dashboardCards.map(([id, label, value, description, Icon, tone = 'emerald']) => {
- const pastel = KpiCardPastelStyles[tone] || KpiCardPastelStyles.emerald
- return (
- <Card
+ <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+ {dashboardCards.map(([id, label, value, description, Icon, tone = 'emerald']) => (
+ <KpiStatCard
  key={id}
- className={`flex min-h-44 flex-col rounded-xl border p-5 shadow-xs transition-all duration-200 hover:shadow-md cursor-pointer ${pastel.card}`}
- >
- <div className="flex items-start justify-between gap-3">
- <div className={`flex h-10 w-10 items-center justify-center rounded-xl font-bold ${pastel.iconBg}`}>
- <Icon className="h-5 w-5" />
- </div>
- <Button
- type="button"
- variant="ghost"
- appearance="outline"
- size="xs"
+ title={label}
+ value={value}
+ description={description}
+ icon={Icon}
+ tone={tone}
+ ctaText={`Buka ${label}`}
  onClick={() => selectTab(id)}
- className="!px-2.5 !py-1 text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 hover:text-emerald-700"
- >
- Buka
- </Button>
- </div>
- <p className={`mt-4 text-xs font-extrabold ${pastel.title}`}>{label}</p>
- <p className={`mt-1 line-clamp-1 text-xl font-black ${pastel.val}`}>{value}</p>
- <p className={`mt-1 text-xs ${pastel.sub}`}>{description}</p>
- <Button
- type="button"
- variant="ghost"
- appearance="outline"
- size="xs"
- onClick={() => selectTab(id)}
- className={`mt-auto pt-3 text-left text-xs font-bold !border-none !px-0 !justify-start ${pastel.btn}`}
- >
- Buka menu {label} →
- </Button>
- </Card>
- )
- })}
+ />
+ ))}
  </div>
 
  <div className="grid gap-4 lg:grid-cols-3">
- <Card className="p-5 border border-emerald-200/80 bg-white shadow-xs dark:border-emerald-800/60 dark:bg-slate-900 rounded-xl lg:col-span-2">
- <h3 className="text-sm font-bold text-slate-900 dark:text-white">Tugas Terdekat</h3>
+ <Card className="p-5 sm:p-6 border-2 border-[#b6f6d9] bg-white shadow-sm dark:border-emerald-700/80 dark:bg-[#1B2433] rounded-[22px] lg:col-span-2">
+ <div className="flex items-center justify-between gap-2 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3">
+ <h3 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+ <ClipboardList className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+ <span>Tugas Terdekat</span>
+ </h3>
+ <Badge color="primary" size="sm" className="font-bold">
+ {(dashboard?.active_assignments || []).length} Tugas
+ </Badge>
+ </div>
  <div className="mt-3 divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
  {(dashboard?.active_assignments || []).slice(0, 4).map((item) => (
  <div key={item.id} className="flex items-center justify-between gap-3 py-3">
  <div>
  <p className="text-xs font-bold text-slate-800 dark:text-slate-200">{item.judul}</p>
- <p className="mt-1 text-xs text-slate-500">{item.subject?.name || 'Mata pelajaran'}</p>
+ <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{item.subject?.name || 'Mata pelajaran'}</p>
  </div>
  <Badge color="warning" size="sm" className="font-bold">
  {formatDate(item.deadline)}
  </Badge>
  </div>
  ))}
- {!dashboard?.active_assignments?.length && <p className="py-8 text-center text-xs text-slate-400">Tidak ada tugas aktif.</p>}
+ {!dashboard?.active_assignments?.length && <p className="py-8 text-center text-xs font-medium text-slate-400">Tidak ada tugas aktif.</p>}
  </div>
  </Card>
 
- <Card className="p-5 bg-white dark:bg-[#1B2433] dark:from-emerald-950 dark:to-slate-900 border border-emerald-800/60 rounded-xl shadow-sm">
+ <Card className="p-5 sm:p-6 bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white border-2 border-emerald-500/50 rounded-[22px] shadow-md flex flex-col justify-between">
+ <div>
  <div className="flex items-center justify-between">
- <p className="text-xs text-slate-300">Kelas Aktif</p>
- <Badge color="success" size="sm" className="font-bold uppercase">
+ <p className="text-xs font-bold uppercase tracking-wider text-emerald-100">Kelas Aktif</p>
+ <span className="inline-flex items-center rounded-lg bg-white/20 backdrop-blur-xs border border-white/30 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-white">
  Aktif
- </Badge>
+ </span>
  </div>
- <p className="mt-1.5 text-lg font-black text-white">{student?.kelas?.nama_kelas || student?.kelas?.name || 'Belum ditentukan'}</p>
- <p className="mt-2 text-xs text-emerald-200/80 font-mono">NIS: {student?.nis || '-'}</p>
- <p className="mt-4 text-xs leading-relaxed text-slate-300/90 border-t border-emerald-800/80 pt-3">
+ <p className="mt-2 text-xl font-black text-white">{student?.kelas?.nama_kelas || student?.kelas?.name || 'Belum ditentukan'}</p>
+ <p className="mt-1.5 text-xs text-emerald-100 font-mono font-bold">NIS: {student?.nis || '-'}</p>
+ </div>
+ <p className="mt-4 text-xs leading-relaxed text-emerald-50/90 border-t border-white/20 pt-3">
  Portal Siswa memantau progres akademik, ibadah, tugas, dan ujian CBT secara terpadu.
  </p>
  </Card>
@@ -986,6 +979,6 @@ const KpiCardPastelStyles = {
  )}
  </>
  )}
- </div>
+ </PageContainer>
  )
 }

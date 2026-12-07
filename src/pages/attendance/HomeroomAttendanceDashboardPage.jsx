@@ -1,3 +1,4 @@
+import AppPagination from '../../components/app/AppPagination'
 import { HeroUiHeader } from "../../components/ui/HeroUiHeader"
 import {
   KpiStatCard
@@ -81,22 +82,14 @@ import {
 import {
   Backdrop
 } from '@/components/ui/dialog'
+import { getEducationUnitCategoryStyle } from '../../components/app/EducationUnitBadge'
+import { IconInput } from '@/components/ui/IconField'
+import AppModal from '@/components/app/AppModal'
+import PageContainer from '../../components/app/PageContainer'
 
-// ── Soft Pastel Color Mappings ───────────────────────────────────────────────
-const UNIT_BADGE_STYLES = {
-  TKIT: 'bg-emerald-100/90 text-emerald-800 border border-emerald-200/80 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/80',
-  TAUD: 'bg-emerald-100/90 text-emerald-800 border border-emerald-200/80 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/80',
-  SDIT: 'bg-sky-100/90 text-sky-800 border border-sky-200/80 dark:bg-sky-950/80 dark:text-sky-300 dark:border-sky-800/80',
-  SMPIT: 'bg-indigo-100/90 text-indigo-800 border border-indigo-200/80 dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-indigo-800/80',
-  SMAIT: 'bg-violet-100/90 text-violet-800 border border-violet-200/80 dark:bg-violet-950/80 dark:text-violet-300 dark:border-violet-800/80',
-  PONPES: 'bg-amber-100/90 text-amber-800 border border-amber-200/80 dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-800/80',
-  MAHAD: 'bg-amber-100/90 text-amber-800 border border-amber-200/80 dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-800/80',
-}
-
+// ── Centralized Unit Color Mapping via EducationUnitBadge.jsx ────────────────
 function getUnitBadgeStyle(unitName = '') {
-  const str = String(unitName).toUpperCase()
-  const key = Object.keys(UNIT_BADGE_STYLES).find((k) => str.includes(k))
-  return UNIT_BADGE_STYLES[key] || 'bg-emerald-100/90 text-emerald-800 border border-emerald-200/80 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/80'
+  return `border ${getEducationUnitCategoryStyle(unitName).soft}`
 }
 
 const SUBJECT_COLORS = [
@@ -169,6 +162,8 @@ function getFollowUpStatusVariant(status) {
 }
 
 export default function HomeroomAttendanceDashboardPage() {
+  const [clsPage, setClsPage] = useState(1)
+  const [clsPerPage, setClsPerPage] = useState(10)
   const navigate = useNavigate()
   const user = useAuthStore((state) => state.user)
   const pengaturan = usePengaturanStore((state) => state.pengaturan)
@@ -1062,6 +1057,7 @@ export default function HomeroomAttendanceDashboardPage() {
   }
 
   return (
+    <PageContainer maxW="7xl" className="pb-12">
     <motion.div initial="hidden" animate="visible" variants={containerVariants} className="space-y-6">
       {/* Main Dashboard Workspace (Hidden on Print so only Modal Report prints) */}
       <motion.div variants={itemVariants} className="space-y-6 print:hidden">
@@ -1152,7 +1148,7 @@ export default function HomeroomAttendanceDashboardPage() {
               <button
                 type="button"
                 onClick={handleOpenPermissionModal}
-                className="group flex items-center gap-3 rounded-lg border border-emerald-200/80 bg-slate-50/60 p-2.5 transition-all duration-200 hover:border-sky-300 hover:shadow-sm dark:border-emerald-800/60 dark:bg-emerald-600 dark:hover:border-sky-700/60 dark: text-left cursor-pointer text-white border border-emerald-600 h-9 text-sm font-medium"
+                className="group flex items-center gap-3 rounded-xl border border-emerald-200/80 bg-slate-50/60 p-2.5 transition-all duration-200 hover:border-sky-300 hover:shadow-sm dark:border-emerald-800/60 dark:bg-emerald-600 dark:hover:border-sky-700/60 dark: text-left cursor-pointer text-white border border-emerald-600 h-9 text-sm font-medium"
               >
                 <div className="flex h-9 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-100/80 text-sky-600 border border-sky-200/60 transition-transform duration-200 group-hover:scale-110 dark:bg-sky-950/60 dark:text-sky-400 dark:border-sky-800/60">
                   <FileCheck2 className="h-5 w-5" />
@@ -1167,7 +1163,7 @@ export default function HomeroomAttendanceDashboardPage() {
               <button
                 type="button"
                 onClick={handleOpenFollowUpModal}
-                className="group flex items-center gap-3 rounded-lg border border-emerald-200/80 bg-slate-50/60 p-2.5 transition-all duration-200 hover:border-rose-300 hover:shadow-sm dark:border-emerald-800/60 dark:bg-emerald-600 dark:hover:border-rose-700/60 dark: text-left cursor-pointer text-white border border-emerald-600 h-9 text-sm font-medium"
+                className="group flex items-center gap-3 rounded-xl border border-emerald-200/80 bg-slate-50/60 p-2.5 transition-all duration-200 hover:border-rose-300 hover:shadow-sm dark:border-emerald-800/60 dark:bg-emerald-600 dark:hover:border-rose-700/60 dark: text-left cursor-pointer text-white border border-emerald-600 h-9 text-sm font-medium"
               >
                 <div className="flex h-9 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100/80 text-rose-600 border border-rose-200/60 transition-transform duration-200 group-hover:scale-110 dark:bg-rose-950/60 dark:text-rose-400 dark:border-rose-800/60">
                   <HeartPulse className="h-5 w-5" />
@@ -1369,7 +1365,7 @@ export default function HomeroomAttendanceDashboardPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {filteredClasses.map((item, idx) => (
+                    {(filteredClasses || []).slice(String(clsPerPage) === 'all' ? 0 : (clsPage - 1) * (Number(clsPerPage) || 10), String(clsPerPage) === 'all' ? (filteredClasses || []).length : clsPage * (Number(clsPerPage) || 10)).map((item, idx) => (
                       <TableRow
                         key={item.id || idx}
                         className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors cursor-pointer"
@@ -1445,7 +1441,7 @@ export default function HomeroomAttendanceDashboardPage() {
                               type="button"
                               title="Lihat Detail Siswa & Rombel"
                               aria-label="Lihat Detail Siswa & Rombel"
-                              className="flex size-8 items-center justify-center rounded-lg bg-indigo-100/90 text-indigo-600 hover:text-white dark:bg-indigo-950/60 dark:text-indigo-300 dark: dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer shadow-2xs border border-emerald-600 h-9 px-4 text-sm font-medium"
+                              className="flex size-8 items-center justify-center rounded-xl bg-indigo-100/90 text-indigo-600 hover:text-white dark:bg-indigo-950/60 dark:text-indigo-300 dark: dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer shadow-2xs border border-emerald-600 h-9 px-4 text-sm font-medium"
                               onClick={() => handleViewClassDetail(item)}
                             >
                               <Eye className="size-4 transition-colors" />
@@ -1460,7 +1456,19 @@ export default function HomeroomAttendanceDashboardPage() {
                     ))}
                   </TableBody>
                 </TableRoot>
-              </div>
+              
+  {(filteredClasses || []).length > 0 && (
+    <div className="border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3">
+      <AppPagination
+        currentPage={clsPage}
+        totalItems={(filteredClasses || []).length}
+        itemsPerPage={clsPerPage}
+        onPageChange={setClsPage}
+        onItemsPerPageChange={(val) => { setClsPerPage(val); setClsPage(1) }}
+      />
+    </div>
+  )}
+</div>
             )}
           </motion.div>
         )}
@@ -1469,7 +1477,7 @@ export default function HomeroomAttendanceDashboardPage() {
 
       {/* ── 1. Pop-up Detail Modal for Class & Students ─────────────────────────────── */}
       <Backdrop isOpen={isDetailModalOpen} onOpenChange={setIsDetailModalOpen}>
-        <Dialog className="max-w-xl w-full">
+        <AppModal className="max-w-xl w-full">
           <DialogHeader className="print:hidden">
             <DialogTitle className="flex items-center gap-2 text-slate-900 dark:text-emerald-600 text-base sm:text-lg">
               <Eye className="h-5 w-5 text-indigo-600" /> Detail Rombel & Siswa {selectedClass?.nama_kelas}
@@ -1528,7 +1536,7 @@ export default function HomeroomAttendanceDashboardPage() {
                   <button
                     type="button"
                     title="Lihat Daftar Guru Pengampu"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-100/90 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:text-white transition-colors duration-200 shadow-2xs dark:bg-indigo-950/60 dark:text-indigo-300 dark: dark:hover:text-white cursor-pointer border border-emerald-600 h-9 text-sm font-medium"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-100/90 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:text-white transition-colors duration-200 shadow-2xs dark:bg-indigo-950/60 dark:text-indigo-300 dark: dark:hover:text-white cursor-pointer border border-emerald-600 h-9 text-sm font-medium"
                     onClick={handleOpenTeachersListModal}
                   >
                     <Users className="size-3.5 transition-colors" />
@@ -1585,7 +1593,7 @@ export default function HomeroomAttendanceDashboardPage() {
                         <TableHead className="text-xs font-bold text-slate-700 dark:text-slate-300">Nama Siswa</TableHead>
                         <TableHead className="text-center text-xs font-bold text-slate-700 dark:text-slate-300">L/P</TableHead>
                         <TableHead className="text-center text-xs font-bold text-slate-700 dark:text-slate-300">Status</TableHead>
-                        <TableHead className="w-16 text-center text-xs font-bold text-slate-700 dark:text-slate-300">Aksi</TableHead>
+                        <TableHead className="w-16 text-center text-xs font-bold text-slate-700 dark:text-slate-300"></TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -1672,12 +1680,12 @@ export default function HomeroomAttendanceDashboardPage() {
               <span>Rekap Kehadiran Rombel Ini</span>
             </button>
           </DialogFooter>
-        </Dialog>
+        </AppModal>
       </Backdrop>
 
       {/* ── 2. Pop-up Modal Riwayat Absensi Siswa ─────────────────────────────────── */}
       <Backdrop isOpen={isStudentHistoryModalOpen} onOpenChange={setIsStudentHistoryModalOpen}>
-        <Dialog className="max-w-xl w-full">
+        <AppModal className="max-w-xl w-full">
           <DialogHeader className="print:hidden">
             <DialogTitle className="flex items-center gap-2 text-slate-900 dark:text-white text-base">
               <FileText className="h-5 w-5 text-sky-600" /> Riwayat Presensi - {selectedStudent?.full_name || selectedStudent?.nama}
@@ -1787,12 +1795,12 @@ export default function HomeroomAttendanceDashboardPage() {
               <span>Tutup</span>
             </button>
           </DialogFooter>
-        </Dialog>
+        </AppModal>
       </Backdrop>
 
       {/* ── 3. Pop-up Modal Rekap Presensi Rombel ───────────────────────────────────── */}
       <Backdrop isOpen={isRombelRecapModalOpen} onOpenChange={setIsRombelRecapModalOpen}>
-        <Dialog className="max-w-xl w-full">
+        <AppModal className="max-w-xl w-full">
           <DialogHeader className="print:hidden">
             <DialogTitle className="flex items-center gap-2 text-slate-900 dark:text-slate-600 text-base sm:text-lg">
               <FileText className="h-5 w-5 text-emerald-600" /> Rekap Presensi Rombel {selectedClass?.nama_kelas}
@@ -1917,12 +1925,12 @@ export default function HomeroomAttendanceDashboardPage() {
               <span>Tutup</span>
             </button>
           </DialogFooter>
-        </Dialog>
+        </AppModal>
       </Backdrop>
 
       {/* ── 4. Pop-up Modal Pengajuan Izin Menunggu Verifikasi ──────────────────────── */}
       <Backdrop isOpen={isPermissionModalOpen} onOpenChange={setIsPermissionModalOpen}>
-        <Dialog className="max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+        <AppModal className="max-w-4xl w-full max-h-[90vh] overflow-y-auto">
           <DialogHeader className="border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
             <DialogTitle className="flex items-center gap-2 text-base font-black text-slate-900 dark:text-slate-600 sm:text-lg">
               <FileCheck2 className="h-5 w-5 text-emerald-600" /> Pengajuan Izin Menunggu Verifikasi
@@ -1956,7 +1964,7 @@ export default function HomeroomAttendanceDashboardPage() {
               <div className="max-h-[430px] overflow-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
                 <TableRoot fullBleed={false}>
                   <TableHeader className="sticky top-0 z-10 bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
-                    <TableRow className="bg-slate-50 dark:bg-slate-900/90">
+                    <TableRow className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 ">
                       <TableHead className="w-12 text-center text-xs font-bold text-slate-700 dark:text-slate-300">No</TableHead>
                       <TableHead className="min-w-[190px] text-xs font-bold text-slate-700 dark:text-slate-300">Siswa</TableHead>
                       <TableHead className="min-w-[110px] text-xs font-bold text-slate-700 dark:text-slate-300">Jenis</TableHead>
@@ -2001,12 +2009,12 @@ export default function HomeroomAttendanceDashboardPage() {
           <DialogFooter className="border-t border-emerald-200/80 dark:border-emerald-800/60">
             <DialogClose variant="ghost" appearance="outline" size="sm">Tutup</DialogClose>
           </DialogFooter>
-        </Dialog>
+        </AppModal>
       </Backdrop>
 
       {/* ── 5. Pop-up Modal Tindak Lanjut Absensi Siswa ─────────────────────────────── */}
       <Backdrop isOpen={isFollowUpModalOpen} onOpenChange={setIsFollowUpModalOpen}>
-        <Dialog className="max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+        <AppModal className="max-w-4xl w-full max-h-[90vh] overflow-y-auto">
           <DialogHeader className="border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
             <DialogTitle className="flex items-center gap-2 text-base font-black text-slate-900 dark:text-emerald-600 sm:text-lg">
               <HeartPulse className="h-5 w-5 text-rose-600" /> Tindak Lanjut Absensi Siswa
@@ -2040,7 +2048,7 @@ export default function HomeroomAttendanceDashboardPage() {
               <div className="max-h-[430px] overflow-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
                 <TableRoot fullBleed={false}>
                   <TableHeader className="sticky top-0 z-10 bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
-                    <TableRow className="bg-slate-50 dark:bg-slate-900/90">
+                    <TableRow className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 ">
                       <TableHead className="w-12 text-center text-xs font-bold text-slate-700 dark:text-slate-300">No</TableHead>
                       <TableHead className="min-w-[190px] text-xs font-bold text-slate-700 dark:text-slate-300">Siswa</TableHead>
                       <TableHead className="min-w-[160px] text-xs font-bold text-slate-700 dark:text-slate-300">Kasus</TableHead>
@@ -2091,12 +2099,12 @@ export default function HomeroomAttendanceDashboardPage() {
           <DialogFooter className="border-t border-emerald-200/80 dark:border-emerald-800/60">
             <DialogClose variant="ghost" appearance="outline" size="sm">Tutup</DialogClose>
           </DialogFooter>
-        </Dialog>
+        </AppModal>
       </Backdrop>
 
       {/* ── 6. Pop-up Modal Tambah Jadwal Pelajaran Rombel ──────────────────────────── */}
       <Backdrop isOpen={isAddScheduleModalOpen} onOpenChange={setIsAddScheduleModalOpen}>
-        <Dialog className="max-w-xl w-full">
+        <AppModal className="max-w-xl w-full">
           <DialogHeader className="border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
             <DialogTitle className="flex items-center gap-2 text-slate-900 dark:text-amber-600 text-base sm:text-lg font-black">
               <Plus className="h-5 w-5 text-amber-600" /> Tambah Jadwal Pelajaran - {selectedClass?.nama_kelas}
@@ -2151,7 +2159,7 @@ export default function HomeroomAttendanceDashboardPage() {
                   <button
                     type="button"
                     title="Lihat Daftar Guru Pengampu"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-100/90 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:text-white transition-colors duration-200 shadow-2xs dark:bg-indigo-950/60 dark:text-indigo-300 dark: dark:hover:text-white cursor-pointer shrink-0 border border-emerald-600 h-9 text-sm font-medium"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-100/90 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:text-white transition-colors duration-200 shadow-2xs dark:bg-indigo-950/60 dark:text-indigo-300 dark: dark:hover:text-white cursor-pointer shrink-0 border border-emerald-600 h-9 text-sm font-medium"
                     onClick={handleOpenTeachersListModal}
                   >
                     <Users className="size-3.5 transition-colors" />
@@ -2210,7 +2218,7 @@ export default function HomeroomAttendanceDashboardPage() {
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-slate-800 dark:text-slate-200 block">Waktu Pelaksanaan</label>
                   <div className="flex items-center gap-2">
-                    <input
+                    <IconInput
                       type="time"
                       value={scheduleForm.startTime}
                       onChange={(e) => setScheduleForm({ ...scheduleForm, startTime: e.target.value })}
@@ -2218,7 +2226,7 @@ export default function HomeroomAttendanceDashboardPage() {
                       className="w-full rounded-xl border border-emerald-200/80 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white"
                     />
                     <span className="text-xs text-slate-400 font-bold shrink-0">s.d</span>
-                    <input
+                    <IconInput
                       type="time"
                       value={scheduleForm.endTime}
                       onChange={(e) => setScheduleForm({ ...scheduleForm, endTime: e.target.value })}
@@ -2248,12 +2256,12 @@ export default function HomeroomAttendanceDashboardPage() {
               </button>
             </DialogFooter>
           </form>
-        </Dialog>
+        </AppModal>
       </Backdrop>
 
       {/* ── 7. Pop-up Modal Daftar Guru Pengampu ──────────────────────────────────── */}
       <Backdrop isOpen={isTeachersModalOpen} onOpenChange={setIsTeachersModalOpen}>
-        <Dialog className="max-w-xl w-full max-h-[85vh] overflow-y-auto">
+        <AppModal className="max-w-xl w-full max-h-[85vh] overflow-y-auto">
           <DialogHeader className="border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
             <DialogTitle className="flex items-center gap-2 text-slate-900 dark:text-slate-600 text-base sm:text-lg font-black">
               <Users className="h-5 w-5 text-indigo-600" /> Daftar Guru Pengampu & Tenaga Pengajar
@@ -2274,13 +2282,13 @@ export default function HomeroomAttendanceDashboardPage() {
               <div className="max-h-[380px] overflow-y-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
                 <TableRoot fullBleed={false}>
                   <TableHeader className="sticky top-0 z-10 bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
-                    <TableRow className="bg-slate-50 dark:bg-slate-900/90">
+                    <TableRow className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 ">
                       <TableHead className="w-10 text-center text-xs font-bold text-slate-700 dark:text-slate-300">No</TableHead>
                       <TableHead className="text-xs font-bold text-slate-700 dark:text-slate-300">Nama Guru Pengampu</TableHead>
                       <TableHead className="text-xs font-bold text-slate-700 dark:text-slate-300">NIY / NIP</TableHead>
                       <TableHead className="text-xs font-bold text-slate-700 dark:text-slate-300">Mata Pelajaran / Bidang</TableHead>
                       <TableHead className="text-center text-xs font-bold text-slate-700 dark:text-slate-300">Status</TableHead>
-                      <TableHead className="w-24 text-center text-xs font-bold text-slate-700 dark:text-slate-300">Aksi</TableHead>
+                      <TableHead className="w-24 text-center text-xs font-bold text-slate-700 dark:text-slate-300"></TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -2308,7 +2316,7 @@ export default function HomeroomAttendanceDashboardPage() {
                           {isAddScheduleModalOpen ? (
                             <button
                               type="button"
-                              className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white transition-colors shadow-2xs cursor-pointer border border-emerald-600 h-9 text-sm font-medium"
+                              className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white transition-colors shadow-2xs cursor-pointer border border-emerald-600 h-9 text-sm font-medium"
                               onClick={() => handleSelectTeacher(teacher)}
                             >
                               <span>Pilih</span>
@@ -2328,8 +2336,9 @@ export default function HomeroomAttendanceDashboardPage() {
           <DialogFooter className="border-t border-emerald-200/80 dark:border-emerald-800/60">
             <DialogClose variant="ghost" appearance="outline" size="sm">Tutup</DialogClose>
           </DialogFooter>
-        </Dialog>
+        </AppModal>
       </Backdrop>
     </motion.div>
+    </PageContainer>
   )
 }

@@ -1,6 +1,7 @@
 import {
   KpiStatCard
 } from '../../components/app'
+import { HeroUiHeader } from '../../components/ui/HeroUiHeader'
 import {
   useEffect,
   useMemo,
@@ -35,6 +36,7 @@ import {
 import {
   Button
 } from '@/components/ui/button'
+import PageContainer from '../../components/app/PageContainer'
 
 const today = new Date().toISOString().slice(0, 10)
 const unwrap = (response) => response?.data?.data || response?.data || []
@@ -325,62 +327,35 @@ export default function StudentAttendancePage() {
  )
 
  return (
+ <PageContainer maxW="7xl" className="pb-12">
  <motion.div initial="hidden" animate="visible" variants={containerVariants} className="space-y-6">
  {/* BREADCRUMB NAV */}
  <AppBreadcrumb items={[{ label: 'Absensi', href: '/absensi/rekap-kehadiran' }, { label: 'Kehadiran Saya' }]} />
 
- {/* MODERN HERO CARD HEADER (MATCHING PORTAL ORANG TUA / SISWA STYLE) */}
+ {/* MODERN HERO CARD HEADER (Canonical HeroUI Header) */}
  <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
- <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
-
- <div className="relative z-10 flex flex-col gap-3">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-4 min-w-0">
-              <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
- 
-            <CalendarCheck2 className="size-6 sm:size-7 text-white" />
- </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2.5 flex-wrap">
- <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
- 
-                  <Sparkles className="size-3 animate-pulse text-white" />
- Kehadiran Siswa Mandiri
- </span>
- <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
- Status Realtime
- </span>
- </div>
- <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
- Rekap & Kehadiran Saya
- </h1>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 shrink-0">
- <Button
- type="button"
- variant="primary"
- appearance="fill"
- size="sm"
- onClick={load}
- disabled={loading}
- prefixIcon={<RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />}
- className="!bg-white dark:bg-[#1B2433] !from-emerald-600 !to-teal-600 ! font-bold shadow-sm cursor-pointer"
- >
- Segarkan
- </Button>
-          </div>
-          </div>
-
-          <div className="w-full pt-2 border-t border-emerald-500/20 dark:border-emerald-500/30">
-            <p className="w-full text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
- Pantau catatan presensi harian per mata pelajaran, riwayat ketepatan waktu, dan status verifikasi guru secara mandiri.
- </p>
-          </div>
-        </div>
-      </div>
-    </motion.div>
+ <HeroUiHeader
+   title="Rekap & Kehadiran Saya"
+   description="Pantau catatan presensi harian per mata pelajaran, riwayat ketepatan waktu, dan status verifikasi guru secara mandiri."
+   icon={CalendarCheck2}
+   roleBadge={{ text: 'Kehadiran Siswa Mandiri', icon: Sparkles }}
+   chips={['Status Realtime']}
+   actions={
+     <Button
+       type="button"
+       variant="primary"
+       appearance="fill"
+       size="sm"
+       onClick={load}
+       disabled={loading}
+       prefixIcon={<RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />}
+       className="font-bold shadow-sm cursor-pointer"
+     >
+       Segarkan
+     </Button>
+   }
+ />
+ </motion.div>
 
  {/* HeroUI Card KPI Metric Grid */}
  <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
@@ -410,7 +385,7 @@ export default function StudentAttendancePage() {
  {/* Main Content Layout Grid */}
  <motion.div variants={itemVariants} className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_300px]">
  {/* Main Section: Presensi Hari Ini */}
- <section className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433]">
  <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50/50 dark:bg-slate-900/50 border-b border-emerald-200/80 dark:border-emerald-800/80 px-5 py-4">
  <div className="flex items-center gap-3">
  <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-100/80 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
@@ -494,7 +469,7 @@ export default function StudentAttendancePage() {
 
  {/* Sidebar Section: Ringkasan Hari Ini & Notice */}
  <aside className="space-y-4">
- <section className="rounded-xl border border-emerald-200/80 bg-white p-5 shadow-xs dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <section className="rounded-[22px] border-2 border-emerald-300 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <div className="flex items-center gap-2 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3 dark:border-emerald-800/60">
  <UserCheck className="size-4 text-emerald-600 dark:text-emerald-400" />
  <h2 className="text-sm font-bold text-slate-900 dark:text-white">Ringkasan Hari Ini</h2>
@@ -523,6 +498,7 @@ export default function StudentAttendancePage() {
  </aside>
  </motion.div>
  </motion.div>
+ </PageContainer>
  )
 }
 

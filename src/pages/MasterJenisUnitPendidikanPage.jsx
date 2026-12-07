@@ -1087,7 +1087,6 @@ export default function MasterJenisUnitPendidikanPage() {
  title="Daftar Jenis Unit Pendidikan"
  description="Kelola klasifikasi, jenjang, identitas visual, dan status jenis unit pendidikan."
  icon={Layers}
- iconClassName="bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 border-2 border-emerald-300 dark:border-emerald-800"
  actions={
  <PageToolbarActions
  onPrint={() => setPrintOptionModalOpen(true)}
@@ -1174,27 +1173,6 @@ export default function MasterJenisUnitPendidikanPage() {
  className="w-full sm:w-auto min-w-[140px]"
  />
 
- {/* Per Page filter */}
- <HeroUiFilterSelect
- value={perPage}
- onChange={(val) => {
- setPerPage(Number(val))
- setPage(1)
- }}
- options={[
- { value: '5', label: '5 per hal' },
- { value: '10', label: '10 per hal' },
- { value: '15', label: '15 per hal' },
- { value: '25', label: '25 per hal' },
- { value: '50', label: '50 per hal' },
- { value: '100', label: '100 per hal' },
- ]}
- placeholder="10 per hal"
- ariaLabel="Tampilkan per halaman"
- size="sm"
- className="w-full sm:w-auto min-w-[120px]"
- />
-
  {/* Reset button */}
  {!filtersAreClear && (
  <Button
@@ -1230,7 +1208,9 @@ export default function MasterJenisUnitPendidikanPage() {
  emptyDescription="Ubah pencarian atau filter, lalu coba kembali."
  hasActiveFilters={!filtersAreClear}
  onResetFilters={resetFilters}
- />
+ 
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
+        />
  </div>
  </motion.div>
  </motion.div>
@@ -1334,7 +1314,7 @@ export default function MasterJenisUnitPendidikanPage() {
  <th className="px-3.5 py-2.5">Keterangan</th>
  </tr>
  </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-slate-800 text-xs">
+ <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 text-xs">
  {duplicateModalData.duplicates.map((dup, idx) => (
  <tr key={idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
  <td className="px-3.5 py-2 font-mono text-slate-500">#{dup.baris || idx + 1}</td>
@@ -1663,7 +1643,7 @@ export default function MasterJenisUnitPendidikanPage() {
  <p className="text-sm font-bold text-slate-500">Tidak ada data jenis unit yang cocok dengan kriteria ini.</p>
  </div>
  ) : (
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <TableRoot className="w-full text-left text-xs">
  <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
  <TableRow>
@@ -1675,7 +1655,7 @@ export default function MasterJenisUnitPendidikanPage() {
  <TableHead className="px-4 py-3 text-right"></TableHead>
  </TableRow>
  </TableHeader>
- <TableBody className="divide-y divide-emerald-100/80 font-medium text-slate-700 dark:divide-slate-800 dark:text-slate-300">
+ <TableBody className="divide-y divide-emerald-100/80 font-medium text-slate-700 dark:divide-emerald-900/40 dark:text-slate-300">
  {filteredKpiItems.map((item, idx) => (
  <TableRow key={item.id || item.uuid || idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
  

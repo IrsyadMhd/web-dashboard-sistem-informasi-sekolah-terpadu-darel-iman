@@ -12,6 +12,7 @@ import {
   Users,
   Building2,
   CalendarDays,
+  CalendarClock,
   ShieldCheck,
   CreditCard,
   Layers,
@@ -43,8 +44,25 @@ import {
   ClipboardCheck,
   Sliders,
   Menu,
+  DoorOpen,
+  Laptop,
+  Wallet,
+  Bell,
+  BarChart3,
+  PieChart,
+  TrendingUp,
+  School,
+  Book,
+  Folder,
+  Mail,
+  Phone,
+  MapPin,
+  Key,
+  Lock,
+  List,
+  CheckCircle2,
+  AlertCircle,
 } from 'lucide-react'
-import * as LucideIcons from 'lucide-react'
 import { navigationService } from '../services/navigationService'
 import { useAuthStore } from '../stores/authStore'
 
@@ -61,6 +79,7 @@ const ICON_MAP = {
   Users,
   Building2,
   CalendarDays,
+  CalendarClock,
   ShieldCheck,
   CreditCard,
   Layers,
@@ -92,7 +111,29 @@ const ICON_MAP = {
   ClipboardCheck,
   Sliders,
   Menu,
+  DoorOpen,
+  Laptop,
+  Wallet,
+  Bell,
+  BarChart3,
+  PieChart,
+  TrendingUp,
+  School,
+  Book,
+  Folder,
+  Mail,
+  Phone,
+  MapPin,
+  Key,
+  Lock,
+  List,
+  CheckCircle2,
+  AlertCircle,
 }
+
+const NORMALIZED_ICON_MAP = Object.fromEntries(
+  Object.entries(ICON_MAP).map(([k, v]) => [k.toLowerCase(), v])
+)
 
 /**
  * Helper untuk me-resolve komponen Lucide Icon berdasarkan string icon name dari database
@@ -107,15 +148,13 @@ export function resolveSidebarIcon(iconName) {
   if (typeof iconName === 'function' || (typeof iconName === 'object' && iconName !== null)) {
     return iconName
   }
-  // Cek pada ICON_MAP terlebih dahulu
+  // Cek pada ICON_MAP terlebih dahulu (exact & normalized case-insensitive tanpa dash)
   if (ICON_MAP[iconName]) {
     return ICON_MAP[iconName]
   }
-  // Fallback dinamis langsung ke bundle lucide-react (mendukung PascalCase & dash-case)
   if (typeof iconName === 'string') {
-    if (LucideIcons[iconName]) return LucideIcons[iconName]
-    const sanitized = iconName.replace(/-/g, '')
-    if (LucideIcons[sanitized]) return LucideIcons[sanitized]
+    const normalized = iconName.replace(/[-_\s]+/g, '').toLowerCase()
+    if (NORMALIZED_ICON_MAP[normalized]) return NORMALIZED_ICON_MAP[normalized]
   }
   return Layers
 }

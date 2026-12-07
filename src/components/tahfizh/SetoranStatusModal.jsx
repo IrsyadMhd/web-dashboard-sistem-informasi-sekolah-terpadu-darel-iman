@@ -239,7 +239,7 @@ export default function SetoranStatusModal({
  {filteredSudah.map((item, idx) => (
  <div
  key={item.id || idx}
- className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-800/60 dark:bg-[#1B2433] transition-all shadow-xs"
+ className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-700/80 dark:bg-[#1B2433] transition-all shadow-xs"
  >
  {/* Santri Info */}
  <div className="flex items-start gap-3 min-w-0">
@@ -350,7 +350,7 @@ export default function SetoranStatusModal({
  {filteredBelum.map((item, idx) => (
  <div
  key={item.id || idx}
- className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-800/60 dark:bg-[#1B2433] transition-all shadow-xs"
+ className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-700/80 dark:bg-[#1B2433] transition-all shadow-xs"
  >
  {/* Santri Info */}
  <div className="flex items-start gap-3 min-w-0">

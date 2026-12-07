@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react'
+import { KpiStatCard, AppPagination } from '../app'
 import { motion, AnimatePresence } from 'framer-motion'
 import AppModal from '../app/AppModal'
 import {
@@ -148,6 +149,16 @@ export default function DisciplineSupervisionSection() {
  )
  }, [data?.student_rankings, debouncedStudentSearch])
 
+ const [rankingPage, setRankingPage] = useState(1)
+ const [rankingPerPage, setRankingPerPage] = useState(10)
+ useEffect(() => { setRankingPage(1) }, [debouncedStudentSearch, selectedUnitId, selectedClassId, rankingPerPage])
+ const paginatedRankings = useMemo(() => {
+   if (String(rankingPerPage) === 'all') return filteredRankings
+   const size = Number(rankingPerPage) || 10
+   const start = (rankingPage - 1) * size
+   return filteredRankings.slice(start, start + size)
+ }, [filteredRankings, rankingPage, rankingPerPage])
+
  if (loading && !data) {
  return (
  <div className="flex flex-col items-center justify-center p-12 rounded-xl bg-white border border-emerald-200/80 shadow-xs dark:bg-[#182232] dark:border-emerald-800/60">
@@ -173,7 +184,7 @@ export default function DisciplineSupervisionSection() {
  return (
  <div className="space-y-6">
  {/* ── 1. HERO SUPERVISI DIVISI PENDIDIKAN ── */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] p-5 sm:p-6 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:border-emerald-700/80 dark:bg-[#1B2433] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
 
  <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-5">
  <div className="flex items-start gap-4">
@@ -224,105 +235,44 @@ export default function DisciplineSupervisionSection() {
  </div>
  </div>
 
- {/* ── 2. MACRO SCORECARD GRID ── */}
+      {/* ── 2. MACRO SCORECARD GRID (HeroUI Standard KpiStatCard) ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-emerald-100/90 hover:!bg-emerald-200/70 p-4 shadow-sm transition-all duration-300 dark:border-emerald-800/60 dark:!bg-emerald-950/50">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-              Rata-Rata Kepatuhan
-            </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl !bg-emerald-600 !text-white shadow-sm dark:!bg-emerald-600 dark:!text-white">
-              <ShieldCheck className="h-4 w-4 text-white" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <p className="text-2xl font-black text-emerald-800 dark:text-emerald-200">
-              {macro_kpi?.overall_compliance_rate ?? 100}%
-            </p>
-            <span className="text-xs font-bold text-emerald-700/80 dark:text-emerald-400/80">Santri Tertib</span>
-          </div>
-          <div className="mt-2 flex items-center justify-between border-t border-emerald-200/80 dark:border-emerald-800/80 pt-2 dark:border-emerald-800/60">
-            <span className="text-[10px] text-emerald-800/80 dark:text-emerald-300/80 font-medium">
-              {macro_kpi?.clean_students ?? 0} dari {macro_kpi?.total_students ?? 0} Santri
-            </span>
-            <span className="inline-flex items-center rounded-md bg-emerald-200/80 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">
-              {selectedUnitId !== 'all' ? 'Unit Terpilih' : 'Se-Yayasan'}
-            </span>
-          </div>
-        </div>
-
-        <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-rose-100/90 hover:!bg-rose-200/70 p-4 shadow-sm transition-all duration-300 dark:border-emerald-800/60 dark:!bg-rose-950/50">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-rose-800 dark:text-rose-300">
-              Siswa Rawan (≥100 Poin)
-            </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl !bg-rose-600 !text-white shadow-sm dark:!bg-rose-600 dark:!text-white">
-              <AlertTriangle className="h-4 w-4 text-white" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-1.5">
-            <p className="text-2xl font-black text-rose-800 dark:text-rose-200">
-              {macro_kpi?.total_high_risk_students ?? 0}
-            </p>
-            <span className="text-xs font-bold text-rose-700/80 dark:text-rose-400/80">Santri Terpantau</span>
-          </div>
-          <div className="mt-2 flex items-center justify-between border-t border-emerald-200/80 dark:border-emerald-800/80 pt-2 dark:border-emerald-800/60">
-            <span className="text-[10px] text-rose-800/80 dark:text-rose-300/80 font-medium">Batas Sanksi ST/SP</span>
-            <span className="inline-flex items-center rounded-md bg-rose-200/80 px-2 py-0.5 text-[10px] font-bold text-rose-800 dark:bg-rose-900/60 dark:text-rose-200">
-              Perlu Intervensi
-            </span>
-          </div>
-        </div>
-
-        <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-amber-100/90 hover:!bg-amber-200/70 p-4 shadow-sm transition-all duration-300 dark:border-emerald-800/60 dark:!bg-amber-950/50">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">
-              Surat Peringatan Terbit
-            </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl !bg-amber-600 !text-white shadow-sm dark:!bg-amber-600 dark:text-white">
-              <FileText className="h-4 w-4 text-white" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-1.5">
-            <p className="text-2xl font-black text-amber-800 dark:text-amber-200">
-              {macro_kpi?.total_warning_letters ?? 0}
-            </p>
-            <span className="text-xs font-bold text-amber-700/80 dark:text-amber-400/80">Surat Resmi</span>
-          </div>
-          <div className="mt-2 flex items-center justify-between border-t border-emerald-200/80 dark:border-emerald-800/80 pt-2 dark:border-emerald-800/60">
-            <span className="text-[10px] text-amber-800/80 dark:text-amber-300/80 font-medium">Monitoring Divisi</span>
-            <span className="inline-flex items-center rounded-md bg-amber-200/80 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-900/60 dark:text-amber-200">
-              ST / SP1 / SP2
-            </span>
-          </div>
-        </div>
-
-        <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-indigo-100/90 hover:!bg-indigo-200/70 p-4 shadow-sm transition-all duration-300 dark:border-emerald-800/60 dark:!bg-indigo-950/50">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-800 dark:text-indigo-300">
-              Audit Pending Sanksi
-            </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl !bg-indigo-600 !text-white shadow-sm dark:!bg-indigo-600 dark:!text-white">
-              <Scale className="h-4 w-4 text-white" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-1.5">
-            <p className="text-2xl font-black text-indigo-800 dark:text-indigo-200">
-              {macro_kpi?.unissued_sp_count ?? 0}
-            </p>
-            <span className="text-xs font-bold text-indigo-700/80 dark:text-indigo-400/80">Belum Ada SP</span>
-          </div>
-          <div className="mt-2 flex items-center justify-between border-t border-emerald-200/80 dark:border-emerald-800/80 pt-2 dark:border-emerald-800/60">
-            <span className="text-[10px] text-indigo-800/80 dark:text-indigo-300/80 font-medium">Poin ≥100 tanpa surat</span>
-            <span className="inline-flex items-center rounded-md bg-indigo-200/80 px-2 py-0.5 text-[10px] font-bold text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
-              Audit SOP
-            </span>
-          </div>
-        </div>
+        <KpiStatCard
+          icon={ShieldCheck}
+          title="Rata-Rata Kepatuhan"
+          value={`${macro_kpi?.overall_compliance_rate ?? 100}%`}
+          description={`${macro_kpi?.clean_students ?? 0} dari ${macro_kpi?.total_students ?? 0} Santri Tertib`}
+          badge={selectedUnitId !== 'all' ? 'Unit Terpilih' : 'Se-Yayasan'}
+          tone="emerald"
+        />
+        <KpiStatCard
+          icon={AlertTriangle}
+          title="Siswa Rawan (≥100 Poin)"
+          value={macro_kpi?.total_high_risk_students ?? 0}
+          description="Batas Sanksi ST/SP • Santri Terpantau"
+          badge="Perlu Intervensi"
+          tone="rose"
+        />
+        <KpiStatCard
+          icon={FileText}
+          title="Surat Peringatan Terbit"
+          value={macro_kpi?.total_warning_letters ?? 0}
+          description="Monitoring Divisi • Surat Resmi"
+          badge="ST / SP1 / SP2"
+          tone="amber"
+        />
+        <KpiStatCard
+          icon={Scale}
+          title="Audit Pending Sanksi"
+          value={macro_kpi?.unissued_sp_count ?? 0}
+          description="Poin ≥100 tanpa surat (Belum Ada SP)"
+          badge="Audit SOP"
+          tone="indigo"
+        />
       </div>
 
       {/* ── 3. FILTER & SORTING TOOLBAR (HERO UI) ── */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
  <div className="flex flex-wrap items-center gap-2.5 flex-1">
  <div className="w-full sm:w-60">
@@ -396,7 +346,7 @@ export default function DisciplineSupervisionSection() {
  </div>
 
  {/* ── 4. TABEL RINCIAN SANTRI & RANKING POIN (HERO UI) ── */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:bg-[#1B2433]">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
  <div className="flex flex-col sm:flex-row sm:items-center justify-between px-5 py-4 border-b border-emerald-200/80 dark:border-emerald-800/80 bg-slate-50/50 dark:bg-slate-900/50 gap-2">
  <div className="flex items-center gap-2.5">
  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
@@ -440,7 +390,7 @@ export default function DisciplineSupervisionSection() {
  </td>
  </tr>
  ) : (
- filteredRankings.map((st) => (
+ paginatedRankings.map((st) => (
  <tr key={st.id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition">
  <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white">
  <div className="flex items-center gap-2.5">
@@ -537,10 +487,21 @@ export default function DisciplineSupervisionSection() {
  </tbody>
  </table>
  </div>
+ {filteredRankings.length > 0 && (
+ <div className="border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3">
+ <AppPagination
+ currentPage={rankingPage}
+ totalItems={filteredRankings.length}
+ itemsPerPage={rankingPerPage}
+ onPageChange={setRankingPage}
+ onItemsPerPageChange={(val) => { setRankingPerPage(val); setRankingPage(1) }}
+ />
+ </div>
+ )}
  </div>
 
  {/* ── 5. TABEL BENCHMARKING KOMPARATIF LINTAS UNIT PENDIDIKAN ── */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:bg-[#1B2433]">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
  <div className="flex items-center justify-between px-5 py-4 border-b border-emerald-200/80 dark:border-emerald-800/80 bg-slate-50/50 dark:bg-slate-900/50">
  <div className="flex items-center gap-2.5">
  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
@@ -634,6 +595,17 @@ export default function DisciplineSupervisionSection() {
  </tbody>
  </table>
  </div>
+ {filteredRankings.length > 0 && (
+ <div className="border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3">
+ <AppPagination
+ currentPage={rankingPage}
+ totalItems={filteredRankings.length}
+ itemsPerPage={rankingPerPage}
+ onPageChange={setRankingPage}
+ onItemsPerPageChange={(val) => { setRankingPerPage(val); setRankingPage(1) }}
+ />
+ </div>
+ )}
  </div>
 
  {/* ── 6. AUDIT KEPATUHAN PENANGANAN (SISWA ≥100 POIN TANPA SP) ── */}

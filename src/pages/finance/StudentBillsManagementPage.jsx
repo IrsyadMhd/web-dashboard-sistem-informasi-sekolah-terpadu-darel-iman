@@ -3,6 +3,7 @@ import {
 } from '../../components/ui/close-button'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import CustomSelect from '@/components/ui/CustomSelect'
+import { HeroUiHeader } from '../../components/ui/HeroUiHeader'
 import {
   motion,
   AnimatePresence
@@ -70,6 +71,8 @@ import {
 import {
   useAuthStore
 } from '../../stores/authStore'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
+import PageContainer from '../../components/app/PageContainer'
 
 const formatRupiah = (val) =>
     new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(
@@ -171,7 +174,7 @@ export default function StudentBillsManagementPage() {
     }, [user])
 
     const [bills, setBills] = useState([])
-    const [meta, setMeta] = useState({ current_page: 1, last_page: 1, total: 0, per_page: 20 })
+    const [meta, setMeta] = useState({ current_page: 1, last_page: 1, total: 0, per_page: 10 })
     const [stats, setStats] = useState({
         total_bills: 0,
         total_nominal: 0,
@@ -473,7 +476,7 @@ export default function StudentBillsManagementPage() {
     }
 
     return (
-        <div className="space-y-6 pb-12">
+        <PageContainer maxW="7xl" className="space-y-6 pb-12">
             {/* 1. BREADCRUMB */}
             <AppBreadcrumb
                 items={[
@@ -484,31 +487,13 @@ export default function StudentBillsManagementPage() {
             />
 
             {/* 2. MODERN HERO CARD HEADER (HEROUI STYLE) */}
-            <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex items-center gap-4">
-                        <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
-                            
-            <CreditCard className="h-7 w-7 text-white" />
-                        </div>
-                        <div>
-                            <div className="flex items-center gap-2">
-                                <span className="rounded-full bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] dark:text-white px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider">
-                                    MODUL KEUANGAN & TATA USAHA
-                                </span>
-                                <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-                                    {foundationName}
-                                </span>
-                            </div>
-                            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-                                Kelola Tagihan & Pembayaran SPP Siswa
-                            </h1>
-                            <p className="mt-0.5 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
-                                Penerbitan tagihan pendidikan, pencatatan transaksi kasir sekolah, dan penerbitan bukti kuitansi resmi.
-                            </p>
-                        </div>
-                    </div>
-
+            <HeroUiHeader
+                title="Kelola Tagihan & Pembayaran SPP Siswa"
+                description="Penerbitan tagihan pendidikan, pencatatan transaksi kasir sekolah, dan penerbitan bukti kuitansi resmi."
+                icon={CreditCard}
+                roleBadge="MODUL KEUANGAN & TATA USAHA"
+                chips={[foundationName]}
+                actions={
                     <PageToolbarActions
                         onRefresh={() => {
                             loadStats()
@@ -521,8 +506,8 @@ export default function StudentBillsManagementPage() {
                             onClick: handleOpenCreateModal,
                         }}
                     />
-                </div>
-            </div>
+                }
+            />
 
             {/* 3. MASTER STATS GRID (4 KPI CARDS) */}
             <KpiStatGrid columns={4}>
@@ -800,7 +785,7 @@ export default function StudentBillsManagementPage() {
                         <button
                             type="button"
                             onClick={() => setCreateForm((prev) => ({ ...prev, mode: 'single' }))}
-                            className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition-all ${createForm.mode === 'single' ? 'bg-white shadow-xs text-emerald-800 dark:bg-slate-700 dark:text-white' : 'text-slate-500'
+                            className={`flex-1 rounded-xl py-1.5 text-xs font-bold transition-all ${createForm.mode === 'single' ? 'bg-white shadow-xs text-emerald-800 dark:bg-slate-700 dark:text-white' : 'text-slate-500'
                                 }`}
                         >
                             Perorangan Siswa
@@ -808,7 +793,7 @@ export default function StudentBillsManagementPage() {
                         <button
                             type="button"
                             onClick={() => setCreateForm((prev) => ({ ...prev, mode: 'bulk_class' }))}
-                            className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition-all ${createForm.mode === 'bulk_class' ? 'bg-white shadow-xs text-emerald-800 dark:bg-slate-700 dark:text-white' : 'text-slate-500'
+                            className={`flex-1 rounded-xl py-1.5 text-xs font-bold transition-all ${createForm.mode === 'bulk_class' ? 'bg-white shadow-xs text-emerald-800 dark:bg-slate-700 dark:text-white' : 'text-slate-500'
                                 }`}
                         >
                             Massal Per Rombel
@@ -889,7 +874,7 @@ export default function StudentBillsManagementPage() {
                         <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                             Judul / Uraian Tagihan <span className="text-rose-500">*</span>
                         </label>
-                        <input
+                        <IconInput
                             type="text"
                             value={createForm.title}
                             onChange={(e) => setCreateForm((prev) => ({ ...prev, title: e.target.value }))}
@@ -905,7 +890,7 @@ export default function StudentBillsManagementPage() {
                             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                                 Nominal (Rp) <span className="text-rose-500">*</span>
                             </label>
-                            <input
+                            <IconInput
                                 type="number"
                                 value={createForm.amount}
                                 onChange={(e) => setCreateForm((prev) => ({ ...prev, amount: e.target.value }))}
@@ -981,7 +966,7 @@ export default function StudentBillsManagementPage() {
                                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                                     Jumlah Diterima (Rp) <span className="text-rose-500">*</span>
                                 </label>
-                                <input
+                                <IconInput
                                     type="number"
                                     value={payForm.paid_amount}
                                     onChange={(e) => setPayForm((prev) => ({ ...prev, paid_amount: e.target.value }))}
@@ -1024,7 +1009,7 @@ export default function StudentBillsManagementPage() {
                                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                                     Catatan Kasir / Keterangan (Opsional)
                                 </label>
-                                <textarea
+                                <IconTextarea
                                     value={payForm.notes}
                                     onChange={(e) => setPayForm((prev) => ({ ...prev, notes: e.target.value }))}
                                     rows={2}
@@ -1108,6 +1093,6 @@ export default function StudentBillsManagementPage() {
                 isSubmitting={deleteModal.isSubmitting}
                 error={deleteModal.error}
             />
-        </div>
+        </PageContainer>
     )
 }

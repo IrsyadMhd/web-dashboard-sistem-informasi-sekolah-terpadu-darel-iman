@@ -89,6 +89,7 @@ import {
 } from '../components/master-data'
 import AppDataTable from '../components/app/AppDataTable'
 import MobileDataCard from '../components/app/MobileDataCard'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const containerVariants = {
  hidden: { opacity: 0 },
@@ -510,7 +511,7 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
  current_page: 1,
  last_page: 1,
  total: 0,
- per_page: 15,
+ per_page: 10,
  })
 
  // Modal State & Form Data
@@ -641,7 +642,7 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
  search: debouncedSearch,
  cp_id: selectedCpFilter,
  status: selectedStatusFilter,
- per_page: 15,
+ per_page: 10,
  })
  if (response?.data) {
  setDataTp(response.data)
@@ -1055,7 +1056,6 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
             id="tabel-tujuan-pembelajaran"
             title="Data Tujuan Pembelajaran"
             icon={Target}
-            iconClassName="bg-emerald-50 border border-emerald-200/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm"
             countLabel={`${Number(pagination.total || dataTp.length).toLocaleString('id-ID')} TP`}
             description="Data sesuai filter dan kewenangan pengguna."
             actions={pageActions}
@@ -1142,7 +1142,7 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
               setDeleteItem(item)
               setIsDeleteModalOpen(true)
             }}
-            actionColumnLabel="AKSI"
+            actionColumnLabel=""
           />
         </motion.div>
 
@@ -1304,7 +1304,7 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
               6. Kode TP <span className="text-emerald-600 font-semibold">(Auto Generate)</span>
             </label>
-            <input
+            <IconInput
               type="text"
               readOnly
               value={formData.kode_tp}
@@ -1317,7 +1317,7 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
               7. Alokasi Waktu (JP)
             </label>
-            <input
+            <IconInput
               type="number"
               min={1}
               value={formData.alokasi_waktu_jp}
@@ -1331,7 +1331,7 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
               8. Deskripsi TP <span className="text-rose-500">*</span>
             </label>
-            <textarea
+            <IconTextarea
               rows={3}
               placeholder="Masukkan uraian spesifik indikator Tujuan Pembelajaran..."
               value={formData.deskripsi_tp}
@@ -1347,7 +1347,7 @@ export default function MasterTujuanPembelajaranPage({ embedded = false, hideBre
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                 9. Urutan
               </label>
-              <input
+              <IconInput
                 type="number"
                 min={1}
                 value={formData.urutan}

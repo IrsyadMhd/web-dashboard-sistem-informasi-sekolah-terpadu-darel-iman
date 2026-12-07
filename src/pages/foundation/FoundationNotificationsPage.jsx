@@ -47,6 +47,7 @@ import {
   SmartScrollFab
 } from '../../components/common'
 import HeroUiFilterSelect from '../../components/ui/HeroUiFilterSelect'
+import PageContainer from '../../components/app/PageContainer'
 
 const TAB_CATEGORIES = [
  { key: 'all', label: 'Semua' },
@@ -172,7 +173,7 @@ export function FoundationNotificationsPage() {
  }
 
   return (
-    <div className="space-y-6 animate-fade-in pb-12">
+    <PageContainer maxW="7xl" className="space-y-6 animate-fade-in pb-12">
       {/* 1. Hero Banner */}
       <HeroUiHeader
         title="Pusat Notifikasi & Aktivitas Unit"
@@ -250,7 +251,7 @@ export function FoundationNotificationsPage() {
  </div>
 
  {/* 3. Toolbar Dua Tingkat */}
- <div className="bg-white dark:bg-[#13221f] p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs space-y-4">
+ <div className="bg-white dark:bg-[#13221f] p-4 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs space-y-4">
  {/* Row 1: Search & Status Filter */}
  <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
  <div className="relative flex-1">
@@ -296,7 +297,7 @@ export function FoundationNotificationsPage() {
  </div>
 
  {/* 4. Notification Cards List */}
- <div id="daftar-notifikasi-yayasan" className="bg-white dark:bg-[#13221f] rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs overflow-hidden scroll-mt-6">
+ <div id="daftar-notifikasi-yayasan" className="bg-white dark:bg-[#13221f] rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs overflow-hidden scroll-mt-6">
  <div className="px-6 py-4 border-b border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between">
  <div>
  <h3 className="text-sm font-black text-slate-800 dark:text-white">Daftar Pemberitahuan</h3>
@@ -407,6 +408,6 @@ export function FoundationNotificationsPage() {
 
  {/* Smart Floating Scroll Navigator */}
  <SmartScrollFab targetId="daftar-notifikasi-yayasan" downTooltip="Langsung ke Notifikasi" />
- </div>
+ </PageContainer>
  )
 }

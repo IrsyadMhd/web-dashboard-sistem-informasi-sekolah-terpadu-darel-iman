@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import AppModal from '../components/app/AppModal'
 import {
@@ -61,6 +62,7 @@ import {
   SquircleActionButton,
   PrintOptionModal
 } from '../components/master-data'
+import { IconInput } from '@/components/ui/IconField'
 
 const EMPTY_OPTIONS = {
  units: [],
@@ -107,6 +109,8 @@ export default function AssessmentFormulaPage({
  hidePageHeader = false,
  hideBreadcrumb = false,
 }) {
+  const [afPage, setAfPage] = useState(1)
+  const [afPerPage, setAfPerPage] = useState(10)
  const user = useAuthStore((state) => state.user)
 
  const permissions = useMemo(
@@ -667,7 +671,7 @@ export default function AssessmentFormulaPage({
               </tr>
             </thead>
             <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 bg-white dark:bg-[#1B2433]">
-              {filteredItems.map((item) => {
+              {(filteredItems || []).slice(String(afPerPage) === 'all' ? 0 : (afPage - 1) * (Number(afPerPage) || 10), String(afPerPage) === 'all' ? (filteredItems || []).length : afPage * (Number(afPerPage) || 10)).map((item) => {
                 const typeMeta = TYPE_CONFIG[item.type] || TYPE_CONFIG.academic
                 const statusMeta = STATUS_CONFIG[item.status] || STATUS_CONFIG.draft
                 const TypeIcon = typeMeta.icon
@@ -807,6 +811,17 @@ export default function AssessmentFormulaPage({
             </tbody>
           </table>
         </div>
+  {(filteredItems || []).length > 0 && (
+    <div className="border-t border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3">
+      <AppPagination
+        currentPage={afPage}
+        totalItems={(filteredItems || []).length}
+        itemsPerPage={afPerPage}
+        onPageChange={setAfPage}
+        onItemsPerPageChange={(val) => { setAfPerPage(val); setAfPage(1) }}
+      />
+    </div>
+  )}
  </MasterDataSection>
  </MasterDataPage>
 
@@ -846,7 +861,7 @@ export default function AssessmentFormulaPage({
  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
  Nama Formula Rumus <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  required
  placeholder="Contoh: Standar Nilai Akhir Semester SDIT"
  value={form.name}
@@ -981,7 +996,7 @@ export default function AssessmentFormulaPage({
  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
  Nilai KKM Minimum
  </label>
- <input
+ <IconInput
  type="number"
  min="0"
  max="100"
@@ -1037,13 +1052,13 @@ export default function AssessmentFormulaPage({
  {form.components.map((item, index) => (
  <div
  key={item.key}
- className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3 shadow-sm dark:border-emerald-700/80 dark:bg-slate-800"
+ className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-3 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-slate-800"
  >
  <div className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">
  {item.label}
  </div>
  <div className="mt-1.5 flex items-center gap-1.5">
- <input
+ <IconInput
  type="number"
  min="0"
  max="100"

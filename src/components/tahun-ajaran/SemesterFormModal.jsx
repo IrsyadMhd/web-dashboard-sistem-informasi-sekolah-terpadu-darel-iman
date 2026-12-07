@@ -261,6 +261,7 @@ export default function SemesterFormModal({
                 options={[
                   { value: '1', label: 'Semester 1 (Ganjil)' },
                   { value: '2', label: 'Semester 2 (Genap)' },
+
                 ]}
                 placeholder="Pilih Tipe Semester"
                 icon={Layers}

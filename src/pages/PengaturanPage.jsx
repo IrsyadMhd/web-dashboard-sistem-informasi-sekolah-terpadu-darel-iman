@@ -94,6 +94,7 @@ import {
 import {
   Input
 } from '../components/ui/input'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const colorFields = [
  ['sidebar_color', 'Warna Latar Sidebar'],
@@ -525,16 +526,16 @@ export default function PengaturanPage() {
  }, [userRoles])
 
  // Clear Navigation Tabs for System Management (Super Admin & Admin Only)
- const tabs = useMemo(() => {
- return [
- { id: 'identitas', label: 'Identitas Sekolah & Aplikasi', icon: Image },
- { id: 'tema', label: 'Style & Tema Website', icon: Palette },
- { id: 'sipdei', label: 'Integrasi SIPDEI & VA', icon: CreditCard },
- { id: 'labels', label: 'Kustomisasi Label (JSON)', icon: Languages },
- { id: 'bantuan_faq', label: 'Kelola Bantuan & FAQ', icon: LifeBuoy },
- { id: 'operasional', label: 'Operasional & Kebijakan', icon: Sliders },
- ]
- }, [])
+  const tabs = useMemo(() => {
+    return [
+      { id: 'identitas', label: 'Identitas & Aplikasi', icon: Image },
+      { id: 'tema', label: 'Tema & Style', icon: Palette },
+      { id: 'sipdei', label: 'SIPDEI & VA', icon: CreditCard },
+      { id: 'labels', label: 'Label (JSON)', icon: Languages },
+      { id: 'bantuan_faq', label: 'Bantuan & FAQ', icon: LifeBuoy },
+      { id: 'operasional', label: 'Operasional', icon: Sliders },
+    ]
+  }, [])
 
  const [activeTab, setActiveTab] = useState('identitas')
  const [form, setForm] = useState(settings)
@@ -1145,7 +1146,7 @@ export default function PengaturanPage() {
               variant="ghost"
               size="sm"
               onClick={reset}
-              className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white/80 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 hover:text-slate-900 dark:border-emerald-800/60 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 shadow-2xs transition-all cursor-pointer"
+              className="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-emerald-700 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 shadow-2xs transition-all cursor-pointer"
             >
               <RotateCcw className="h-4 w-4 text-emerald-600 dark:text-slate-400" />
               <span>Reset Warna Semula</span>
@@ -1166,20 +1167,24 @@ export default function PengaturanPage() {
         }
       />
 
-      {/* 3. Main Configuration Workspace Grid */}
- <div className={`grid gap-6 ${activeTab === 'identitas' || activeTab === 'tema' ? 'lg:grid-cols-[1fr_340px]' : 'grid-cols-1'}`}>
- <section className="w-full overflow-hidden rounded-[22px] border-2 border-emerald-200/80 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
- {/* Navigation Tabs Bar */}
- <div className="border-b border-emerald-200/80 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent p-3 sm:p-4 dark:border-emerald-800/60">
- <AppTabs
- tabs={tabs}
- activeTab={activeTab}
- onChange={setActiveTab}
- ariaLabel="Kategori pengaturan sistem"
- />
- </div>
+      {/* 3. Full-Width Single-Row Navigation Tabs Bar */}
+      <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-2 sm:p-2.5 shadow-sm">
+        <AppTabs
+          tabs={tabs}
+          activeTab={activeTab}
+          onChange={setActiveTab}
+          size="sm"
+          fullWidth
+          ariaLabel="Kategori pengaturan sistem"
+          className="border-0 bg-transparent p-0 shadow-none"
+          tabClassName="flex-1 justify-center text-center px-3 py-2 text-xs gap-1.5"
+        />
+      </div>
 
- <div className="p-6">
+      {/* 4. Main Configuration Workspace Grid */}
+      <div className={`grid gap-6 ${activeTab === 'identitas' || activeTab === 'tema' ? 'lg:grid-cols-[1fr_340px]' : 'grid-cols-1'}`}>
+        <section className="w-full overflow-hidden rounded-[22px] border-2 border-emerald-200/80 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
+          <div className="p-6">
  {/* TAB 1: IDENTITAS SEKOLAH & APLIKASI */}
  {activeTab === 'identitas' && (
  <div className="space-y-6">
@@ -1209,7 +1214,7 @@ export default function PengaturanPage() {
  placeholder="Contoh: Yayasan Pendidikan Islam"
  />
  <Field
- label="Singkatan / Logo Teks (fallback)"
+ label="Singkatan / Logo Teks (Cadangan)"
  value={form.logo_text}
  maxLength={20}
  onChange={(v) => update('logo_text', v)}
@@ -1332,7 +1337,7 @@ export default function PengaturanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
  Tata Tertib Belakang Kartu Pelajar / Siswa (Gunakan enter untuk baris baru)
  </label>
- <textarea
+ <IconTextarea
  rows={4}
  value={form.card_rules_student || ''}
  onChange={(e) => update('card_rules_student', e.target.value)}
@@ -1344,7 +1349,7 @@ export default function PengaturanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
  Tata Tertib Belakang Kartu Pegawai / Guru (Gunakan enter untuk baris baru)
  </label>
- <textarea
+ <IconTextarea
  rows={4}
  value={form.card_rules_employee || ''}
  onChange={(e) => update('card_rules_employee', e.target.value)}
@@ -1475,7 +1480,7 @@ export default function PengaturanPage() {
  onChange={(e) => update('header_color', e.target.value.toUpperCase())}
  className="h-9 w-12 cursor-pointer rounded-lg border-0 bg-transparent"
  />
- <input
+ <IconInput
  value={form.header_color || '#FFFFFF'}
  onChange={(e) => update('header_color', e.target.value)}
  pattern="^#[0-9A-Fa-f]{6}$"
@@ -1510,7 +1515,7 @@ export default function PengaturanPage() {
  onChange={(e) => update('sidebar_color', e.target.value.toUpperCase())}
  className="h-9 w-12 cursor-pointer rounded-lg border-0 bg-transparent"
  />
- <input
+ <IconInput
  value={form.sidebar_color || '#059669'}
  onChange={(e) => update('sidebar_color', e.target.value)}
  pattern="^#[0-9A-Fa-f]{6}$"
@@ -1529,7 +1534,7 @@ export default function PengaturanPage() {
  onChange={(e) => update('sidebar_accent_color', e.target.value.toUpperCase())}
  className="h-9 w-12 cursor-pointer rounded-lg border-0 bg-transparent"
  />
- <input
+ <IconInput
  value={form.sidebar_accent_color || '#10B981'}
  onChange={(e) => update('sidebar_accent_color', e.target.value)}
  pattern="^#[0-9A-Fa-f]{6}$"
@@ -1561,7 +1566,7 @@ export default function PengaturanPage() {
  <SelectValue placeholder="Pilih kerapatan template..." />
  </SelectTrigger>
  <SelectContent>
- <SelectItem id="modern">Modern (Standar HeroUI)</SelectItem>
+ <SelectItem id="modern">Modern (Standar SIMSIT)</SelectItem>
  <SelectItem id="compact">Ringkas (High Data Density)</SelectItem>
  <SelectItem id="comfortable">Lapang (Spacious Padding)</SelectItem>
  </SelectContent>
@@ -1571,6 +1576,7 @@ export default function PengaturanPage() {
  <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 p-3.5 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-900/50">
  <Checkbox
  id="header_sticky"
+ aria-label="Header tetap di atas saat di-scroll"
  checked={Boolean(form.header_sticky)}
  onChange={(e) => update('header_sticky', e.target.checked)}
  />
@@ -1585,6 +1591,7 @@ export default function PengaturanPage() {
  <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 p-3.5 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-900/50">
  <Checkbox
  id="sidebar_collapsed"
+ aria-label="Sidebar mengecil secara default"
  checked={Boolean(form.sidebar_collapsed)}
  onChange={(e) => update('sidebar_collapsed', e.target.checked)}
  />
@@ -1621,7 +1628,7 @@ export default function PengaturanPage() {
  <SelectValue placeholder="Pilih pemisah..." />
  </SelectTrigger>
  <SelectContent>
- <SelectItem id="chevron">Chevron (›) — Rekomendasi HeroUI</SelectItem>
+ <SelectItem id="chevron">Chevron (›) — Rekomendasi</SelectItem>
  <SelectItem id="slash">Garis Miring (/) — Slash</SelectItem>
  <SelectItem id="dot">Titik Bulat (•) — Dot</SelectItem>
  </SelectContent>
@@ -1630,6 +1637,7 @@ export default function PengaturanPage() {
  <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 p-3.5 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-900/50">
  <Checkbox
  id="breadcrumb_show_home"
+ aria-label="Tampilkan Ikon Beranda di Awal Navigasi"
  checked={form.breadcrumb_show_home !== false}
  onChange={(e) => update('breadcrumb_show_home', e.target.checked)}
  />
@@ -1695,7 +1703,7 @@ export default function PengaturanPage() {
  variant="ghost"
  size="xs"
  onClick={handleResetLabels}
- className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200 shadow-2xs cursor-pointer transition-all shrink-0"
+ className="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 shadow-2xs cursor-pointer transition-all shrink-0"
  title="Kembalikan semua label ke teks bawaan default"
  >
  <RotateCcw className="h-3.5 w-3.5 text-slate-500" />
@@ -1730,7 +1738,7 @@ export default function PengaturanPage() {
  <div
  role="tablist"
  aria-label="Navigasi Sub-Tab Kustomisasi Label"
- className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border-2 border-emerald-300 dark:border-emerald-700/80 overflow-x-auto no-scrollbar max-w-full shrink-0 shadow-xs mb-2"
+ className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 overflow-x-auto no-scrollbar max-w-full shrink-0 shadow-2xs mb-2"
  >
  <button
  type="button"
@@ -1739,8 +1747,8 @@ export default function PengaturanPage() {
  onClick={() => setLabelsSubTab('terminology')}
  className={
  labelsSubTab === 'terminology'
- ? 'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none bg-emerald-600 text-white shadow-sm font-bold opacity-100'
- : 'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none text-slate-600 dark:text-slate-300 opacity-70 hover:opacity-100 hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40 hover:text-emerald-900 dark:hover:text-emerald-200'
+ ? 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border bg-emerald-600 text-white border-emerald-700 shadow-sm'
+ : 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
  }
  >
  <Sparkles className="h-4 w-4" />
@@ -1754,8 +1762,8 @@ export default function PengaturanPage() {
  onClick={() => setLabelsSubTab('categories')}
  className={
  labelsSubTab === 'categories'
- ? 'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none bg-emerald-600 text-white shadow-sm font-bold opacity-100'
- : 'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none text-slate-600 dark:text-slate-300 opacity-70 hover:opacity-100 hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40 hover:text-emerald-900 dark:hover:text-emerald-200'
+ ? 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border bg-emerald-600 text-white border-emerald-700 shadow-sm'
+ : 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
  }
  >
  <Layers className="h-4 w-4" />
@@ -1772,8 +1780,8 @@ export default function PengaturanPage() {
  }}
  className={
  labelsSubTab === 'json'
- ? 'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none bg-emerald-600 text-white shadow-sm font-bold opacity-100'
- : 'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none text-slate-600 dark:text-slate-300 opacity-70 hover:opacity-100 hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40 hover:text-emerald-900 dark:hover:text-emerald-200'
+ ? 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border bg-emerald-600 text-white border-emerald-700 shadow-sm'
+ : 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
  }
  >
  <Code2 className="h-4 w-4" />
@@ -2029,7 +2037,7 @@ export default function PengaturanPage() {
  variant="ghost"
  size="xs"
  onClick={handleCopyJson}
- className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200 shadow-2xs cursor-pointer transition-all"
+ className="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 px-3.5 py-1.5 text-xs font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 shadow-2xs cursor-pointer transition-all"
  >
  {copiedJson ? (
  <>
@@ -2063,7 +2071,7 @@ export default function PengaturanPage() {
  {jsonError ? '● Syntax Error' : '● Valid JSON'}
  </span>
  </div>
- <textarea
+ <IconTextarea
  value={rawJsonText}
  onChange={(e) => handleRawJsonChange(e.target.value)}
  rows={18}
@@ -2097,14 +2105,14 @@ export default function PengaturanPage() {
  <button
  type="button"
  onClick={handleResetFaqs}
- className="h-9 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-slate-700 transition cursor-pointer"
+ className="h-9 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 px-3.5 text-sm font-medium text-slate-700 dark:border-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-slate-700 transition cursor-pointer"
  >
  Reset Standard
  </button>
  <button
  type="button"
  onClick={openAddFaqModal}
- className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-600 px-4 text-sm font-medium text-white shadow-xs transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60"
+ className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-emerald-600 px-4 text-sm font-medium text-white shadow-xs transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60"
  >
  <Plus className="h-4 w-4 stroke-[2.5]" />
  <span>Tambah FAQ Baru</span>
@@ -2174,7 +2182,7 @@ export default function PengaturanPage() {
  <button
  type="button"
  onClick={openAddManualModal}
- className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-600 px-4 text-sm font-medium text-white shadow-xs transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60"
+ className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-emerald-600 px-4 text-sm font-medium text-white shadow-xs transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60"
  >
  <Plus className="h-4 w-4 stroke-[2.5]" />
  <span>Tambah Panduan PDF</span>
@@ -2267,7 +2275,7 @@ export default function PengaturanPage() {
  </div>
 
  {/* Form Fields */}
- <div className="rounded-xl border border-emerald-200/80 bg-white p-5 shadow-xs dark:border-emerald-800/60 dark:bg-slate-900 space-y-5">
+ <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-slate-900 space-y-5">
  <div className="border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3 dark:border-emerald-800/60">
  <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">
  Parameter Koneksi Server-to-Server
@@ -2317,7 +2325,7 @@ export default function PengaturanPage() {
  type="button"
  onClick={() => setShowSipdeiKey(!showSipdeiKey)}
  title={showSipdeiKey ? 'Sembunyikan Token' : 'Lihat Token'}
- className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 cursor-pointer"
+ className="flex h-7 w-7 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-200/70 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 cursor-pointer"
  >
  {showSipdeiKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
  </button>
@@ -2364,7 +2372,7 @@ export default function PengaturanPage() {
  type="button"
  onClick={() => setShowSipdeiWebhookSecret(!showSipdeiWebhookSecret)}
  title={showSipdeiWebhookSecret ? 'Sembunyikan Secret' : 'Lihat Secret'}
- className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 cursor-pointer"
+ className="flex h-7 w-7 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-200/70 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 cursor-pointer"
  >
  {showSipdeiWebhookSecret ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
  </button>
@@ -2740,7 +2748,7 @@ export default function PengaturanPage() {
  <button
  type="submit"
  form="faq-form"
- className="inline-flex h-9 items-center gap-2 rounded-lg bg-emerald-600 px-4 text-sm font-medium text-white shadow-xs active:scale-95 transition-all cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60"
+ className="inline-flex h-9 items-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-medium text-white shadow-xs active:scale-95 transition-all cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60"
  >
  <span className="flex size-5 items-center justify-center rounded-lg bg-white/20">
  <CheckCircle2 className="size-3.5" strokeWidth={2.5} />
@@ -2775,7 +2783,7 @@ export default function PengaturanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Judul Pertanyaan (FAQ) *
  </label>
- <input
+ <IconInput
  type="text"
  required
  placeholder="Contoh: Bagaimana cara mengunduh modul ajar LMS?"
@@ -2789,7 +2797,7 @@ export default function PengaturanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Jawaban & Solusi Detail *
  </label>
- <textarea
+ <IconTextarea
  rows={4}
  required
  placeholder="Tuliskan langkah-langkah penyelesaian secara jelas..."
@@ -2804,7 +2812,7 @@ export default function PengaturanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Path URL Pintasan (Opsional)
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="Contoh: /dashboard/profil-akun"
  value={faqForm.actionUrl}
@@ -2817,7 +2825,7 @@ export default function PengaturanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Label Tombol Pintasan (Opsional)
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="Contoh: Buka Halaman Profil"
  value={faqForm.actionLabel}
@@ -2831,7 +2839,7 @@ export default function PengaturanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Kata Kunci Tag Pencarian (Pisah koma)
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="Contoh: password, ganti, lupa, profil"
  value={faqForm.tags}
@@ -2865,7 +2873,7 @@ export default function PengaturanPage() {
  <button
  type="submit"
  form="manual-form"
- className="inline-flex h-9 items-center gap-2 rounded-lg bg-emerald-600 px-4 text-sm font-medium text-white shadow-xs active:scale-95 transition-all cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60"
+ className="inline-flex h-9 items-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-medium text-white shadow-xs active:scale-95 transition-all cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60"
  >
  <span className="flex size-5 items-center justify-center rounded-lg bg-white/20">
  <CheckCircle2 className="size-3.5" strokeWidth={2.5} />
@@ -2880,7 +2888,7 @@ export default function PengaturanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Judul Buku Panduan *
  </label>
- <input
+ <IconInput
  type="text"
  required
  placeholder="Contoh: Buku Panduan Guru & Wali Kelas 2026"
@@ -2895,7 +2903,7 @@ export default function PengaturanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Versi Dokumen
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="v2.4 (2026)"
  value={manualForm.version}
@@ -2908,7 +2916,7 @@ export default function PengaturanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Ukuran & Format File
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="3.5 MB • PDF"
  value={manualForm.size}
@@ -2922,7 +2930,7 @@ export default function PengaturanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Target Peran Pengguna
  </label>
- <input
+ <IconInput
  type="text"
  placeholder="Contoh: Guru Mata Pelajaran, Wali Kelas, Kepsek"
  value={manualForm.target}
@@ -2935,7 +2943,7 @@ export default function PengaturanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Deskripsi Ringkas Dokumen *
  </label>
- <textarea
+ <IconTextarea
  rows={3}
  required
  placeholder="Jelaskan secara singkat isi cakupan panduan ini..."
@@ -3001,7 +3009,7 @@ function Field({ label, value = '', onChange, icon: Icon, isTextarea = false, ..
  <span className="truncate">{label}</span>
  </div>
  {isTextarea ? (
- <textarea
+ <IconTextarea
  rows={3}
  {...props}
  value={value}

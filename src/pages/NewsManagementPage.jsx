@@ -2,6 +2,8 @@ import {
  KpiStatCard
 } from '../components/app'
 import AppModal from '../components/app/AppModal'
+import AppPagination from '../components/app/AppPagination'
+import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import CustomSelect from "../components/ui/CustomSelect"
 import React, { useState, useEffect, useMemo } from 'react'
 import {
@@ -93,6 +95,7 @@ import {
 import {
   SmartScrollFab
 } from '../components/common'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const STORAGE_KEY = 'school_news_announcements_db'
 
@@ -740,41 +743,21 @@ export default function NewsManagementPage() {
  </motion.div>
 
  {/* Header Halaman Modern Hero Card */}
- <motion.div variants={itemVariants} className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
-
- <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
- <div className="flex items-start gap-4 min-w-0">
- <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
- 
-            <Megaphone className="h-6 w-6 text-white" />
- </div>
- <div className="min-w-0">
- <div className="flex items-center gap-2.5 flex-wrap">
- <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
- Berita & Pengumuman Sekolah
- </h1>
- <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
- 
-                  <ShieldCheck className="h-3.5 w-3.5 text-white" />
- {roleAnalysis.isGlobalAdmin ? 'Lintas Unit Yayasan' : `Unit: ${roleAnalysis.assignedUnitName}`}
- </span>
- </div>
- <p className="mt-1 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 w-full leading-relaxed">
- {roleAnalysis.isGlobalAdmin
- ? 'Pusat pengumuman dan publikasi berita resmi terpadu seluruh unit sekolah dan lembaga yayasan.'
- : `Pusat pengumuman dan berita resmi khusus untuk unit ${roleAnalysis.assignedUnitName}.`}
- </p>
- </div>
- </div>
-
- <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
- <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-100 px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
- <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
- <span>Publikasi Resmi</span>
- </div>
- </div>
- </div>
- </motion.div>
+ <HeroUiHeader
+   variants={itemVariants}
+   title="Berita & Pengumuman Sekolah"
+   description={
+     roleAnalysis.isGlobalAdmin
+       ? 'Pusat pengumuman dan publikasi berita resmi terpadu seluruh unit sekolah dan lembaga yayasan.'
+       : `Pusat pengumuman dan berita resmi khusus untuk unit ${roleAnalysis.assignedUnitName}.`
+   }
+   icon={Megaphone}
+   roleBadge={{
+     text: roleAnalysis.isGlobalAdmin ? 'Lintas Unit Yayasan' : `Unit: ${roleAnalysis.assignedUnitName}`,
+     icon: ShieldCheck,
+   }}
+   actionBadge={{ text: 'Publikasi Resmi', icon: Sparkles }}
+ />
 
  {/* KPI STATS CARDS (HEROUI_CARD_COMPONENT) */}
  <motion.div variants={itemVariants} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 print:hidden">
@@ -904,10 +887,8 @@ export default function NewsManagementPage() {
  onChange={(e) => setFilters({ ...filters, per_page: Number(e.target.value), page: 1 })}
  className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
  >
- <option value={5}>5 / hal</option>
  <option value={10}>10 / hal</option>
- <option value={15}>15 / hal</option>
- <option value={25}>25 / hal</option>
+ <option value={20}>20 / hal</option>
  <option value={50}>50 / hal</option>
  <option value={100}>100 / hal</option>
  </CustomSelect>
@@ -929,9 +910,8 @@ export default function NewsManagementPage() {
           <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90">
             <TableRow className="border-b border-emerald-200/80 dark:border-emerald-800/60 bg-transparent hover:bg-transparent">
               <TableHead className="w-[36%] bg-transparent font-extrabold text-xs uppercase tracking-wider text-emerald-950 dark:text-emerald-200 py-3.5 px-4">
-                <div className="flex items-center gap-1.5 cursor-pointer">
+                <div className="flex items-center gap-1.5">
                   <span className="font-extrabold text-xs uppercase tracking-wider text-emerald-950 dark:text-emerald-200">Judul Berita & Kategori</span>
-                  <ArrowBothDirectionHorizontal2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                 </div>
               </TableHead>
               <TableHead className="w-[22%] bg-transparent font-extrabold text-xs uppercase tracking-wider text-emerald-950 dark:text-emerald-200 py-3.5 px-4">Target Unit Sekolah</TableHead>
@@ -1058,20 +1038,22 @@ export default function NewsManagementPage() {
  </div>
 
  {/* CONTAINER PAGINATION DI BAGIAN BAWAH CARD */}
- {totalPages > 1 && (
+ {newsList.length > 0 && (
  <div className="w-full border-t border-emerald-200/80 p-4 dark:border-emerald-800/60">
- <Pagination
+ <AppPagination
  currentPage={filters.page}
  totalPages={totalPages}
+ totalItems={stats?.total || newsList.length}
+ itemsPerPage={filters.per_page || 10}
  onPageChange={(page) => setFilters({ ...filters, page })}
- sideLayout="full"
+ onItemsPerPageChange={(val) => setFilters({ ...filters, per_page: val === 'all' ? 9999 : Number(val) || 10, page: 1 })}
  />
  </div>
  )}
  </motion.div>
 
  {/* MODAL FORM TAMBAH / EDIT BERITA */}
- <Dialog isOpen={isFormOpen} onOpenChange={setIsFormOpen}>
+ <AppModal isOpen={isFormOpen} onOpenChange={setIsFormOpen}>
  <DialogHeader>
  <DialogTitle>{editingItem ? 'Edit Berita & Pengumuman' : 'Buat Berita / Pengumuman Baru'}</DialogTitle>
  <DialogDescription>
@@ -1087,7 +1069,7 @@ export default function NewsManagementPage() {
  <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">
  Judul Berita / Pengumuman *
  </label>
- <input
+ <IconInput
  type="text"
  value={form.judul}
  onChange={(e) => setForm({ ...form, judul: e.target.value })}
@@ -1139,7 +1121,7 @@ export default function NewsManagementPage() {
  ))}
  </CustomSelect>
  ) : (
- <input
+ <IconInput
  type="text"
  disabled
  value={roleAnalysis.assignedUnitName}
@@ -1181,7 +1163,7 @@ export default function NewsManagementPage() {
  <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">
  Ringkasan Singkat *
  </label>
- <textarea
+ <IconTextarea
  rows={2}
  value={form.ringkasan}
  onChange={(e) => setForm({ ...form, ringkasan: e.target.value })}
@@ -1195,7 +1177,7 @@ export default function NewsManagementPage() {
  <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">
  Isi Lengkap Berita / Pengumuman *
  </label>
- <textarea
+ <IconTextarea
  rows={4}
  value={form.isi}
  onChange={(e) => setForm({ ...form, isi: e.target.value })}
@@ -1209,7 +1191,7 @@ export default function NewsManagementPage() {
  <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">
  URL Gambar / Banner (Opsional)
  </label>
- <input
+ <IconInput
  type="url"
  value={form.gambar_url}
  onChange={(e) => setForm({ ...form, gambar_url: e.target.value })}
@@ -1228,10 +1210,10 @@ export default function NewsManagementPage() {
  </Button>
  </DialogFooter>
  </form>
- </Dialog>
+ </AppModal>
 
  {/* MODAL DETAIL PRATINJAU BERITA */}
- <Dialog isOpen={isDetailOpen} onOpenChange={setIsDetailOpen}>
+ <AppModal isOpen={isDetailOpen} onOpenChange={setIsDetailOpen}>
  {detailItem && (
  <>
  <DialogHeader>
@@ -1278,7 +1260,7 @@ export default function NewsManagementPage() {
  </DialogFooter>
  </>
  )}
- </Dialog>
+ </AppModal>
 
  {/* ══════════════════════════════════════════════════════════════════
  KPI CARDS DRILL-DOWN MODAL — Interactive News Analytics Breakdown
@@ -1338,7 +1320,7 @@ export default function NewsManagementPage() {
  <p className="text-sm font-bold text-slate-500">Tidak ada berita yang cocok dengan kriteria filter ini.</p>
  </div>
  ) : (
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <table className="w-full text-left text-xs">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
  <tr>

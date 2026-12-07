@@ -466,10 +466,12 @@ export default function MasterJabatanPage() {
  const meta = jabatanData?.meta || {}
  const statistik = jabatanData?.statistik || {}
 
- // Dedicated query for KPI Cards drill-down modal to ensure full dataset
+ // Dedicated query for KPI Cards drill-down modal (lazy-loaded only when KPI modal opens)
  const { data: allJabatanResponse = {} } = useQuery({
  queryKey: ['all-jabatan-for-kpi'],
  queryFn: () => jabatanService.getDaftar({ per_page: 200, dengan_sampah: 'ya' }),
+ enabled: Boolean(activeKpiModal),
+ staleTime: 2 * 60 * 1000,
  })
  const allJabatanData = allJabatanResponse?.data || daftarJabatan
 
@@ -1188,7 +1190,6 @@ export default function MasterJabatanPage() {
  title="Data Jabatan"
  description="Daftar jabatan sesuai pencarian, cakupan unit, dan filter yang dipilih."
  icon={FaSitemap}
- iconClassName="bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 border-2 border-emerald-300 dark:border-emerald-800 shadow-sm"
  countLabel={`${Number(paginationInfo?.total || daftarJabatan.length).toLocaleString('id-ID')} Jabatan`}
  actions={
  <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap">
@@ -1309,23 +1310,7 @@ export default function MasterJabatanPage() {
  className="w-full sm:w-auto min-w-[140px]"
  />
 
- {/* Per Page filter */}
- <HeroUiFilterSelect
- value={perPage}
- onChange={(val) => { setPerPage(Number(val)); setPage(1) }}
- options={[
- { value: '5', label: '5 per halaman' },
- { value: '10', label: '10 per halaman' },
- { value: '15', label: '15 per halaman' },
- { value: '25', label: '25 per halaman' },
- { value: '50', label: '50 per halaman' },
- { value: '100', label: '100 per halaman' },
- ]}
- placeholder="10 per halaman"
- ariaLabel="Tampilkan per halaman"
- size="sm"
- className="w-full sm:w-auto min-w-[125px]"
- />
+
 
  {/* Reset button */}
  {!filtersAreClear && (
@@ -1361,7 +1346,9 @@ export default function MasterJabatanPage() {
  emptyDescription="Coba sesuaikan kata kunci pencarian atau filter yang diterapkan."
  hasActiveFilters={!filtersAreClear}
  onResetFilters={handleResetFilters}
- />
+ 
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
+        />
  </motion.div>
  </motion.div>
 
@@ -1463,7 +1450,7 @@ export default function MasterJabatanPage() {
  <th className="px-3.5 py-2.5">Keterangan</th>
  </tr>
  </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-slate-800 text-xs">
+ <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 text-xs">
  {duplicateModalData.duplicates.map((dup, idx) => (
  <tr key={idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
  <td className="px-3.5 py-2 font-mono text-slate-500">#{dup.baris || idx + 1}</td>
@@ -1560,7 +1547,7 @@ export default function MasterJabatanPage() {
  <p className="text-sm font-bold text-slate-500">Tidak ada data jabatan yang cocok dengan kriteria ini.</p>
  </div>
  ) : (
-                  <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+                  <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
                     <table className="w-full text-left text-xs">
                       <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-emerald-950 dark:text-emerald-200 font-extrabold uppercase tracking-wider text-xs">
                         <tr>

@@ -1181,7 +1181,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  <button
  type="button"
  onClick={handlePrintCalendar}
- className="inline-flex items-center gap-2 rounded-xl bg-white border border-emerald-200/80 px-4 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap"
+ className="inline-flex items-center gap-2 rounded-xl bg-slate-200 hover:bg-slate-300 border border-slate-300 px-4 py-1.5 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap"
  title="Cetak atau Ekspor Laporan ke PDF"
  >
  <Printer className="h-4 w-4 text-blue-600 dark:text-blue-400" />
@@ -1217,7 +1217,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  onClick={loadData}
  disabled={isLoading}
  className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 transition-colors cursor-pointer"
- title="Refresh Data API Backend"
+ title="Segarkan Data"
  >
  <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
  </button>
@@ -1552,7 +1552,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  )}
  <button
  type="submit"
- className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#1B2433] font-black px-5 py-2 shadow-md shadow-sm transition-all active:scale-95 cursor-pointer"
+ className="inline-flex items-center gap-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-[#1B2433] font-black px-5 py-2 shadow-md shadow-sm transition-all active:scale-95 cursor-pointer"
  >
  <CheckCircle2 className="h-4 w-4" />
  <span>{editingId ? 'Simpan Perubahan' : 'Tambahkan Agenda'}</span>
@@ -1728,7 +1728,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  {/* DYNAMIC CALENDAR WORKSPACE DEPENDING ON MAIN VIEW MODE */}
  {mainViewMode === 'bulan' ? (
  /* MONTH GRID VIEW */
- <div className="rounded-xl border border-emerald-200/80 bg-white p-3 sm:p-4 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433] space-y-4 overflow-x-auto scrollbar-thin">
+ <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-3 sm:p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433] space-y-4 overflow-x-auto scrollbar-thin">
  <div className="min-w-[760px] space-y-4 select-none">
  {/* Days Header */}
  <div className="grid grid-cols-7 text-center text-xs font-black uppercase text-slate-400 tracking-wider">
@@ -2041,7 +2041,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  </div>
  ) : (
  /* WEEKLY TIMETABLE GRID VIEW (DEFAULT MATCHING USER REFERENCE IMAGE) */
- <div className="rounded-xl border border-emerald-200/80 bg-white p-3 sm:p-4 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433] overflow-x-auto scrollbar-thin scrollbar-thumb-emerald-200 dark:scrollbar-thumb-emerald-900 space-y-2">
+ <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-3 sm:p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433] overflow-x-auto scrollbar-thin scrollbar-thumb-emerald-200 dark:scrollbar-thumb-emerald-900 space-y-2">
  <div className={`w-full ${displayedDays.length === 1 ? '' : 'min-w-[860px]'} select-none`}>
  {/* WEEK DAYS HEADER ROW */}
  <div className={`grid ${gridColClass} text-center text-xs font-black border-b border-emerald-200/80 pb-3 dark:border-emerald-800/60`}>

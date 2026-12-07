@@ -1,3 +1,4 @@
+import { HeroUiHeader } from '../../../components/ui/HeroUiHeader'
 import React, { useState, useEffect, useMemo, useRef } from 'react'
 import {
   Award,
@@ -92,6 +93,7 @@ import {
   DialogFooter,
   DialogClose
 } from '../../../components/ui/dialog'
+import AppPagination from '../../../components/app/AppPagination'
 import {
   Pagination
 } from '../../../components/ui/pagination'
@@ -127,6 +129,7 @@ import {
   printCleanTable,
   downloadPdfTable
 } from '../../../utils/printHelper'
+import AppModal from '@/components/app/AppModal'
 
 const CATEGORY_COLORS = {
  tahfizh: { bg: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60', badgeColor: 'emerald' },
@@ -518,7 +521,7 @@ export function LaporanPrestasiPage() {
  jenis_prestasi: 'all',
  tingkat_prestasi: 'all',
  page: 1,
- per_page: 15,
+ per_page: 10,
  })
 
  const [activeTab, setActiveTab] = useState(isFoundationRole ? 'unit' : 'details') // 'unit' | 'kepsek' | 'divisi' | 'details'
@@ -563,7 +566,7 @@ export function LaporanPrestasiPage() {
  jenis_prestasi: 'all',
  tingkat_prestasi: 'all',
  page: 1,
- per_page: 15,
+ per_page: 10,
  })
  }
 
@@ -736,58 +739,32 @@ export function LaporanPrestasiPage() {
  initial={{ opacity: 0, y: -10 }}
  animate={{ opacity: 1, y: 0 }}
  transition={{ duration: 0.3 }}
- className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden"
  >
-
- <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
- <div className="flex items-start gap-4 min-w-0">
- <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
- 
-            <Trophy className="size-6 sm:size-7 text-white" />
- </div>
- <div className="min-w-0">
- <div className="flex items-center gap-2.5 flex-wrap">
- <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
- 
-                  <Sparkles className="size-3 animate-pulse text-white" />
- {isFoundationRole ? 'Laporan Prestasi Siswa Yayasan' : `Laporan Prestasi Siswa Unit`}
- </span>
- {!isFoundationRole && (
- <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-100 px-3 py-0.5 text-xs font-black text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
- <Building2 className="size-3 text-teal-600 dark:text-teal-400" />
- {report?.unit_name || user?.unit_name || user?.unit?.name || 'Unit Pendidikan'}
- </span>
- )}
- <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-extrabold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
- Periode: {report?.period?.label || 'Tahun Berjalan'}
- </span>
- </div>
- <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
- {report?.title || 'Laporan Rekapitulasi Prestasi Siswa'}
- </h1>
- <p className="mt-0.5 w-full text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
- {isFoundationRole
- ? (report?.description || 'Rekapitulasi capaian prestasi siswa per Unit Pendidikan, Kepala Sekolah, dan Divisi Pendidikan dengan profil avatar siswa & kartu apresiasi.')
- : `Capaian dan rekapitulasi prestasi siswa di lingkungan ${report?.unit_name || 'unit pendidikan'} terintegrasi data yayasan.`}
- </p>
- </div>
- </div>
-
- <div className="flex items-center gap-2 shrink-0 self-start sm:self-center">
- <Button
- type="button"
- variant="primary"
- appearance="fill"
- size="sm"
- onClick={fetchReport}
- disabled={loading}
- prefixIcon={<RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />}
- className="!bg-white dark:bg-[#1B2433] !from-emerald-600 !to-teal-600 ! font-bold shadow-sm cursor-pointer"
- >
- Segarkan Data
- </Button>
- </div>
- </div>
+ <HeroUiHeader
+   title={report?.title || 'Laporan Rekapitulasi Prestasi Siswa'}
+   description={
+     isFoundationRole
+       ? (report?.description || 'Rekapitulasi capaian prestasi siswa per Unit Pendidikan, Kepala Sekolah, dan Divisi Pendidikan dengan profil avatar siswa & kartu apresiasi.')
+       : `Capaian dan rekapitulasi prestasi siswa di lingkungan ${report?.unit_name || 'unit pendidikan'} terintegrasi data yayasan.`
+   }
+   icon={Trophy}
+   roleBadge={{ text: isFoundationRole ? 'Laporan Prestasi Siswa Yayasan' : 'Laporan Prestasi Siswa Unit', icon: Sparkles }}
+   chips={[
+     ...(!isFoundationRole ? [report?.unit_name || user?.unit_name || user?.unit?.name || 'Unit Pendidikan'] : []),
+     `Periode: ${report?.period?.label || 'Tahun Berjalan'}`,
+   ]}
+   actions={
+     <button
+       type="button"
+       onClick={fetchReport}
+       disabled={loading}
+       className="h-9.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer border-2 border-emerald-600 shadow-md shadow-emerald-600/20 disabled:opacity-50"
+     >
+       <RefreshCw className={`h-4 w-4 shrink-0 text-white ${loading ? 'animate-spin' : ''}`} />
+       <span>{loading ? 'Menyegarkan...' : 'Segarkan Data'}</span>
+     </button>
+   }
+ />
  </motion.div>
 
  {/* ── 2. KPI STAT CARDS GRID (5 EQUAL & COLORED MODERN CARDS) ── */}
@@ -901,7 +878,7 @@ export function LaporanPrestasiPage() {
  {/* ── 3. 3-COLUMN EQUAL GRID: FILTER + TREND CHART + DONUT CHART ── */}
  <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch print:hidden">
  {/* Col 1: Kartu Filter Laporan + Reset */}
- <div className="relative rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433] flex flex-col justify-between">
+ <div className="relative rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433] flex flex-col justify-between">
  <div className="relative z-20">
  <div className="flex items-center justify-between mb-4 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3">
  <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -1212,17 +1189,17 @@ export function LaporanPrestasiPage() {
             <div
               role="tablist"
               aria-label="Tab View Laporan Prestasi"
-              className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border-2 border-emerald-300 dark:border-emerald-700/80 overflow-x-auto no-scrollbar max-w-full shrink-0 shadow-xs"
+              className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 overflow-x-auto no-scrollbar max-w-full shrink-0 shadow-2xs"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'unit'}
                 onClick={() => setActiveTab('unit')}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer shrink-0 select-none ${
+                className={`inline-flex items-center justify-center text-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border ${
                   activeTab === 'unit'
-                    ? 'bg-emerald-600 text-white shadow-sm font-bold opacity-100'
-                    : 'text-slate-600 dark:text-slate-300 opacity-70 hover:opacity-100 hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40 hover:text-emerald-900 dark:hover:text-emerald-200'
+                    ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+                    : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                 }`}
               >
                 <Building2 className="h-3.5 w-3.5" />
@@ -1234,10 +1211,10 @@ export function LaporanPrestasiPage() {
                 role="tab"
                 aria-selected={activeTab === 'kepsek'}
                 onClick={() => setActiveTab('kepsek')}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer shrink-0 select-none ${
+                className={`inline-flex items-center justify-center text-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border ${
                   activeTab === 'kepsek'
-                    ? 'bg-emerald-600 text-white shadow-sm font-bold opacity-100'
-                    : 'text-slate-600 dark:text-slate-300 opacity-70 hover:opacity-100 hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40 hover:text-emerald-900 dark:hover:text-emerald-200'
+                    ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+                    : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                 }`}
               >
                 <UserCheck className="h-3.5 w-3.5" />
@@ -1249,10 +1226,10 @@ export function LaporanPrestasiPage() {
                 role="tab"
                 aria-selected={activeTab === 'divisi'}
                 onClick={() => setActiveTab('divisi')}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer shrink-0 select-none ${
+                className={`inline-flex items-center justify-center text-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border ${
                   activeTab === 'divisi'
-                    ? 'bg-emerald-600 text-white shadow-sm font-bold opacity-100'
-                    : 'text-slate-600 dark:text-slate-300 opacity-70 hover:opacity-100 hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40 hover:text-emerald-900 dark:hover:text-emerald-200'
+                    ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+                    : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                 }`}
               >
                 <Layers className="h-3.5 w-3.5" />
@@ -1264,10 +1241,10 @@ export function LaporanPrestasiPage() {
                 role="tab"
                 aria-selected={activeTab === 'details'}
                 onClick={() => setActiveTab('details')}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer shrink-0 select-none ${
+                className={`inline-flex items-center justify-center text-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border ${
                   activeTab === 'details'
-                    ? 'bg-emerald-600 text-white shadow-sm font-bold opacity-100'
-                    : 'text-slate-600 dark:text-slate-300 opacity-70 hover:opacity-100 hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40 hover:text-emerald-900 dark:hover:text-emerald-200'
+                    ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+                    : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                 }`}
               >
                 <Users className="h-3.5 w-3.5" />
@@ -1514,7 +1491,7 @@ export function LaporanPrestasiPage() {
                   return (
                     <TableRow
                       key={row.id}
-                      className="transition hover:bg-emerald-50/30 dark:hover:bg-slate-800/50"
+                      className="transition hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30"
                     >
                       {/* Student Profil with HeroUI Avatar */}
                       <TableCell className="py-3 px-4">
@@ -1609,13 +1586,18 @@ export function LaporanPrestasiPage() {
  </div>
 
  {/* HeroUI Pagination */}
- {meta && meta.last_page > 1 && (
- <div className="w-full border-t border-emerald-200/80 dark:border-emerald-800/60 p-4 dark:border-emerald-800/60">
- <Pagination
+ {meta && Number(meta.total || 0) > 0 && (
+ <div className="w-full border-t border-emerald-200/80 dark:border-emerald-800/60 p-4">
+ <AppPagination
  currentPage={meta.current_page}
  totalPages={meta.last_page}
+ totalItems={meta.total}
+ itemsPerPage={filters.per_page || 10}
  onPageChange={(page) => handleFilterChange('page', page)}
- sideLayout="full"
+ onItemsPerPageChange={(val) => {
+ handleFilterChange('per_page', val === 'all' ? 9999 : Number(val) || 10)
+ handleFilterChange('page', 1)
+ }}
  />
  </div>
  )}
@@ -1638,7 +1620,7 @@ export function LaporanPrestasiPage() {
 
  {/* ── 7. STUDENT PROFILE DETAIL DIALOG MODAL ── */}
  {isDetailModalOpen && selectedStudentDetail && (
- <Dialog
+ <AppModal
  open={isDetailModalOpen}
  onOpenChange={setIsDetailModalOpen}
  modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5"
@@ -1647,8 +1629,8 @@ export function LaporanPrestasiPage() {
  <div className="p-6">
  <DialogHeader className="pb-4 border-b border-emerald-200/80 dark:border-emerald-800/60">
  <div className="flex items-center gap-3">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
- <Trophy className="h-5 w-5" />
+ <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
+ <Trophy className="h-5 w-5 text-white" />
  </div>
  <div>
  <DialogTitle className="text-base font-black text-slate-900 dark:text-emerald-600">
@@ -1739,7 +1721,7 @@ export function LaporanPrestasiPage() {
  </DialogClose>
  </DialogFooter>
  </div>
- </Dialog>
+ </AppModal>
  )}
 
  {/* ── 8. PRINT & EXPORT MODALS ── */}

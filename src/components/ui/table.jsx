@@ -11,7 +11,7 @@ export const Table = React.forwardRef(({ className, containerClassName, fullBlee
   <div
     className={cn(
       'w-full overflow-x-auto bg-white dark:bg-card-dark',
-      fullBleed ? 'rounded-none border-0 shadow-none' : 'rounded-none border-y border-emerald-200/90 dark:border-emerald-800/60',
+      fullBleed ? 'rounded-none border-0 shadow-none' : 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10',
       containerClassName
     )}
   >

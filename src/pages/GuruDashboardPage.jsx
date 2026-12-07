@@ -96,6 +96,8 @@ import {
 import {
   Label
 } from '@/components/ui/label'
+import { IconInput, IconTextarea } from '@/components/ui/IconField'
+import AppModal from '@/components/app/AppModal'
 
 export default function GuruDashboardPage() {
  const navigate = useNavigate()
@@ -381,7 +383,7 @@ export default function GuruDashboardPage() {
  },
 		{
 			key: 'actions',
-			label: 'Aksi',
+			label: '',
 			className: 'w-[80px] text-center',
 			render: (row) => (
 				<ActionDropdown onView={() => setSelectedScheduleDetail(row)} />
@@ -644,7 +646,7 @@ export default function GuruDashboardPage() {
 
  {/* 1. Modal Input Presensi Pembelajaran */}
  {quickModal === 'presensi' && (
- <Dialog
+ <AppModal
  isOpen={quickModal === 'presensi'}
  onOpenChange={(open) => !open && setQuickModal(null)}
  className="w-full max-w-xl"
@@ -722,7 +724,7 @@ export default function GuruDashboardPage() {
  type="button"
  aria-label="Set Semua Hadir"
  onClick={handleSetAllPresent}
- className="flex size-9 items-center justify-center rounded-lg bg-teal-100/90 text-teal-700 hover:text-white dark:bg-teal-950/60 dark:text-teal-300 dark: dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
+ className="flex size-9 items-center justify-center rounded-xl bg-teal-100/90 text-teal-700 hover:text-white dark:bg-teal-950/60 dark:text-teal-300 dark: dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
  >
  <Check className="size-4.5 transition-colors" />
  </button>
@@ -780,7 +782,7 @@ export default function GuruDashboardPage() {
  <label htmlFor="presensi-catatan" className="text-xs font-extrabold text-slate-700 dark:text-slate-300">
  Catatan / Keterangan Pertemuan
  </label>
- <textarea
+ <IconTextarea
  id="presensi-catatan"
  rows={2}
  value={presensiCatatan}
@@ -824,12 +826,12 @@ export default function GuruDashboardPage() {
  </div>
  </DialogFooter>
  </form>
- </Dialog>
+ </AppModal>
  )}
 
  {/* 2. Modal Tambah Materi Pembelajaran */}
  {quickModal === 'materi' && (
- <Dialog
+ <AppModal
  isOpen={quickModal === 'materi'}
  onOpenChange={(open) => !open && setQuickModal(null)}
  className="w-full max-w-xl"
@@ -871,7 +873,7 @@ export default function GuruDashboardPage() {
  <label htmlFor="materi-judul" className="text-xs font-extrabold text-slate-700 dark:text-slate-300">
  Judul Materi Pembelajaran <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  id="materi-judul"
  placeholder="Contoh: Modul 2 - Fungsi Kuadrat dan Penerapannya"
  value={materiJudul}
@@ -885,7 +887,7 @@ export default function GuruDashboardPage() {
  <label htmlFor="materi-deskripsi" className="text-xs font-extrabold text-slate-700 dark:text-slate-300">
  Ringkasan & Instruksi Materi
  </label>
- <textarea
+ <IconTextarea
  id="materi-deskripsi"
  rows={3}
  placeholder="Tuliskan pokok pembahasan, poin penting, atau petunjuk membaca modul..."
@@ -899,7 +901,7 @@ export default function GuruDashboardPage() {
  <label htmlFor="materi-link" className="text-xs font-extrabold text-slate-700 dark:text-slate-300">
  Tautan Dokumen / Modul PDF Lampiran
  </label>
- <input
+ <IconInput
  id="materi-link"
  placeholder="https://.../modul-pembelajaran.pdf atau link dokumen drive"
  value={materiAttachmentUrl}
@@ -912,7 +914,7 @@ export default function GuruDashboardPage() {
  <label htmlFor="materi-video" className="text-xs font-extrabold text-slate-700 dark:text-slate-300">
  URL Video Pembelajaran (YouTube / Embed)
  </label>
- <input
+ <IconInput
  id="materi-video"
  placeholder="https://www.youtube.com/watch?v=... (otomatis di-embed)"
  value={materiVideoUrl}
@@ -966,12 +968,12 @@ export default function GuruDashboardPage() {
  </div>
  </DialogFooter>
  </form>
- </Dialog>
+ </AppModal>
  )}
 
  {/* 3. Modal Buat Tugas Siswa */}
  {quickModal === 'penugasan' && (
- <Dialog
+ <AppModal
  isOpen={quickModal === 'penugasan'}
  onOpenChange={(open) => !open && setQuickModal(null)}
  className="w-full max-w-xl"
@@ -1013,7 +1015,7 @@ export default function GuruDashboardPage() {
  <label htmlFor="tugas-judul" className="text-xs font-extrabold text-slate-700 dark:text-slate-300">
  Judul Penugasan <span className="text-rose-500">*</span>
  </label>
- <input
+ <IconInput
  id="tugas-judul"
  placeholder="Contoh: Tugas Mandiri 1 - Latihan Soal Persamaan Kuadrat"
  value={tugasJudul}
@@ -1028,7 +1030,7 @@ export default function GuruDashboardPage() {
  <label htmlFor="tugas-deadline" className="text-xs font-extrabold text-slate-700 dark:text-slate-300">
  Tenggat Waktu (Deadline)
  </label>
- <input
+ <IconInput
  id="tugas-deadline"
  type="datetime-local"
  value={tugasDeadline}
@@ -1041,7 +1043,7 @@ export default function GuruDashboardPage() {
  <label htmlFor="tugas-max-score" className="text-xs font-extrabold text-slate-700 dark:text-slate-300">
  Nilai Maksimal
  </label>
- <input
+ <IconInput
  id="tugas-max-score"
  type="number"
  min={10}
@@ -1057,7 +1059,7 @@ export default function GuruDashboardPage() {
  <label htmlFor="tugas-instruksi" className="text-xs font-extrabold text-slate-700 dark:text-slate-300">
  Instruksi Pengerjaan Tugas
  </label>
- <textarea
+ <IconTextarea
  id="tugas-instruksi"
  rows={3}
  placeholder="Kerjakan di buku latihan, foto hasilnya dan upload dalam format PDF atau gambar yang jelas..."
@@ -1112,12 +1114,12 @@ export default function GuruDashboardPage() {
  </div>
  </DialogFooter>
  </form>
- </Dialog>
+ </AppModal>
  )}
 
  {/* 4. Modal Nilai Tugas Siswa */}
  {quickModal === 'pengumpulan-tugas' && (
- <Dialog
+ <AppModal
  isOpen={quickModal === 'pengumpulan-tugas'}
  onOpenChange={(open) => !open && setQuickModal(null)}
  className="w-full max-w-xl"
@@ -1150,7 +1152,7 @@ export default function GuruDashboardPage() {
  </div>
 
  {/* Student Submissions List Table */}
- <div className="max-h-72 overflow-x-auto overflow-y-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="max-h-72 overflow-x-auto overflow-y-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <table className="w-full min-w-[500px] text-left text-xs">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
  <tr>
@@ -1182,7 +1184,7 @@ export default function GuruDashboardPage() {
  )}
  </td>
  <td className="px-3 py-2">
- <input
+ <IconInput
  type="number"
  min={0}
  max={100}
@@ -1198,7 +1200,7 @@ export default function GuruDashboardPage() {
  />
  </td>
  <td className="px-3 py-2">
- <input
+ <IconInput
  placeholder="Catatan..."
  value={item.catatan}
  disabled={item.status !== 'Sudah Mengumpulkan'}
@@ -1252,12 +1254,12 @@ export default function GuruDashboardPage() {
  </div>
  </DialogFooter>
  </form>
- </Dialog>
+ </AppModal>
  )}
 
  {/* 5. Modal Lihat Jadwal Mengajar */}
  {quickModal === 'jadwal' && (
- <Dialog
+ <AppModal
  isOpen={quickModal === 'jadwal'}
  onOpenChange={(open) => !open && setQuickModal(null)}
  className="w-full max-w-xl"
@@ -1362,12 +1364,12 @@ export default function GuruDashboardPage() {
  </div>
  </div>
  </DialogFooter>
- </Dialog>
+ </AppModal>
  )}
 
  {/* 6. Modal Catat Pelanggaran & Poin Disiplin Santri (Tahap 1) */}
  {quickModal === 'pelanggaran' && (
- <Dialog
+ <AppModal
  isOpen={quickModal === 'pelanggaran'}
  onOpenChange={(open) => !open && !pelanggaranSaving && setQuickModal(null)}
  className="w-full max-w-xl"
@@ -1480,7 +1482,7 @@ export default function GuruDashboardPage() {
  <label htmlFor="pelanggaran-deskripsi" className="text-xs font-extrabold text-slate-700 dark:text-slate-300">
  Kronologi / Catatan Kejadian <span className="text-rose-500">*</span>
  </label>
- <textarea
+ <IconTextarea
  id="pelanggaran-deskripsi"
  rows={3}
  disabled={pelanggaranSaving}
@@ -1537,7 +1539,7 @@ export default function GuruDashboardPage() {
  </Button>
  </DialogFooter>
  </form>
- </Dialog>
+ </AppModal>
  )}
  </div>
  </PageContainer>

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import PropTypes from 'prop-types'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown, Search, Check, X } from 'lucide-react'
+import { resolveFieldIcon } from '../../utils/fieldIconResolver'
 
 /**
  * HeroUiFilterSelect - Canonical Hero UI dropdown filter component.
@@ -15,6 +16,7 @@ export default function HeroUiFilterSelect({
  options = [],
  placeholder = 'Pilih...',
  icon: IconComponent = null,
+ hideIcon = false,
  className = '',
  popoverWidth = 'w-full',
  searchable = false,
@@ -165,9 +167,13 @@ export default function HeroUiFilterSelect({
 				}`}
  >
  <div className="flex items-center gap-2 truncate">
- {IconComponent && (
- <IconComponent className={`size-3.5 shrink-0 ${hasValue ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'}`} />
- )}
+ {(() => {
+  if (hideIcon) return null
+  const ResolvedIcon = IconComponent || resolveFieldIcon({ placeholder, ariaLabel, id, tag: 'select' })
+  return (
+   <ResolvedIcon className={`size-4 shrink-0 ${hasValue ? 'text-[#159B68] dark:text-emerald-400' : 'text-[#159B68]/80 dark:text-emerald-400/80'}`} strokeWidth={2} />
+  )
+ })()}
  <span className="truncate">
  {selectedOption ? selectedOption.label : placeholder}
  </span>

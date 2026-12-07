@@ -1,3 +1,4 @@
+import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import React, { useEffect, useState } from 'react'
 import {
   BookOpen,
@@ -16,6 +17,7 @@ import {
   Link
 } from 'react-router-dom'
 import api from '../services/api'
+import PageContainer from '../components/app/PageContainer'
 
 const kpiToneStyles = {
   emerald: {
@@ -186,27 +188,13 @@ export default function TeacherPortalPage() {
 
  return (
  <div className="min-h-screen bg-[#F2FBF7] px-4 py-5 text-slate-800 dark:bg-[#0F172A] dark:text-slate-100 sm:px-6 lg:px-8">
- <div className="mx-auto flex max-w-7xl flex-col gap-5">
-        <section className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
-          <div className="relative z-10 flex flex-col gap-3">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-1 items-start gap-3.5 sm:gap-4 min-w-0">
-              <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
-                <BookOpen className="size-6 sm:size-7 text-white" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
-                    <Sparkles className="size-3.5 shrink-0 text-white" />
-                    <span>{teacher?.education_unit || 'Portal Guru Terpadu'}</span>
-                  </span>
-                </div>
-                <h1 className="mt-1 text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-                  Assalamu&apos;alaikum, {teacher?.name || 'Ustadz/Ustadzah'}
-                </h1>
-              </div>
-            </div>
-
+ <PageContainer maxW="7xl" className="flex flex-col gap-5 pb-12">
+        <HeroUiHeader
+          title={`Assalamu'alaikum, ${teacher?.name || 'Ustadz/Ustadzah'}`}
+          description={`Selamat mengajar hari ini. ${academic_context?.date || ''} | Tahun Ajaran ${academic_context?.academic_year || ''} (${academic_context?.semester || ''})`}
+          icon={BookOpen}
+          roleBadge={{ text: teacher?.education_unit || 'Portal Guru Terpadu', icon: Sparkles }}
+          actions={
             <Link
               to="/portal-guru/workspace"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm transition shrink-0"
@@ -214,16 +202,8 @@ export default function TeacherPortalPage() {
               <BookOpen className="size-4 text-white" />
               Workspace Mengajar
             </Link>
-          </div>
-
-          {/* Row 2: Deskripsi Full Width */}
-          <div className="w-full pt-2 border-t border-emerald-500/20 dark:border-emerald-500/30">
-            <p className="w-full text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
-              Selamat mengajar hari ini. {academic_context?.date} | Tahun Ajaran {academic_context?.academic_year} ({academic_context?.semester})
-            </p>
-          </div>
-        </div>
-        </section>
+          }
+        />
 
  <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
  {kpiItems.map(({ label, value, hint, icon: Icon, tone }) => {
@@ -241,7 +221,7 @@ export default function TeacherPortalPage() {
         })}
  </section>
 
- <section className="rounded-xl border border-emerald-200/80 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433] sm:p-5">
+ <section className="rounded-[22px] border-2 border-emerald-300 bg-white p-4 shadow-sm dark:border-emerald-700/80 dark:bg-[#1B2433] sm:p-5">
  <div className="mb-4 flex items-center justify-between gap-3">
  <h2 className="text-sm font-semibold uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">
  Quick Actions Guru
@@ -266,7 +246,7 @@ export default function TeacherPortalPage() {
  </section>
 
  <section className="grid grid-cols-1 gap-6 xl:grid-cols-[1.7fr_0.9fr]">
- <div className="rounded-xl border border-emerald-200/80 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
  <div>
  <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Jadwal Mengajar Hari Ini</h2>
@@ -314,7 +294,7 @@ export default function TeacherPortalPage() {
  )}
  </div>
 
- <div className="rounded-xl border border-emerald-200/80 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <div className="mb-4 flex items-center gap-2">
  <Sparkles className="h-5 w-5 text-amber-500" />
  <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Pengumuman Sekolah</h2>
@@ -336,7 +316,7 @@ export default function TeacherPortalPage() {
  )}
  </div>
  </section>
- </div>
+ </PageContainer>
  </div>
  )
 }

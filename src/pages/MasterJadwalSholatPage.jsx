@@ -4,6 +4,7 @@ import {
 import {
   useToast
 } from '../components/app/ToastProvider'
+import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import {
   motion,
@@ -71,6 +72,8 @@ import {
   SquircleActionButton,
   MasterDataPage
 } from '../components/master-data'
+import { resolveFieldIcon } from '@/utils/fieldIconResolver'
+import { IconInput } from '@/components/ui/IconField'
 
 // ── HEROUI FILTER BAR SELECT DROPDOWN COMPONENT ──
 function HeroUiFilterSelect({
@@ -135,9 +138,7 @@ function HeroUiFilterSelect({
  }`}
  >
  <div className="flex items-center gap-1.5 truncate">
- {IconComponent && (
- <IconComponent className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
+ {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
  <span className="truncate">
  {selectedOption ? selectedOption.label : placeholder}
  </span>
@@ -1115,43 +1116,22 @@ export default function MasterJadwalSholatPage() {
  </div>
 
  {/* Modern Hero Header Banner */}
- <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden mb-6">
-
- <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
- <div className="flex items-center gap-4">
- <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
- 
-            <Compass className="size-6 sm:size-7 text-white" />
- </div>
- <div className="min-w-0">
- <div className="flex items-center gap-2.5 flex-wrap">
- <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
- 
-                  <Sparkles className="size-3 animate-pulse text-white" />
- Master Data Ibadah
- </span>
- <span className="inline-flex items-center rounded-full bg-emerald-100/90 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
- Waktu Sholat
- </span>
- </div>
- <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
- Master Jadwal Sholat
- </h1>
- <p className="mt-0.5 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
- Pengelolaan data jadwal waktu sholat harian per kabupaten/kota seluruh Indonesia terintegrasi API EQuran.id.
- </p>
- </div>
- </div>
- </div>
- </div>
+ <HeroUiHeader
+   title="Master Jadwal Sholat"
+   description="Pengelolaan data jadwal waktu sholat harian per kabupaten/kota seluruh Indonesia terintegrasi API EQuran.id."
+   icon={Compass}
+   roleBadge={{ text: 'Master Data Ibadah', icon: Sparkles }}
+   chips={['Waktu Sholat']}
+   className="mb-6"
+ />
 
  <MasterDataPage className="sholat-master-page space-y-6" hideBreadcrumb>
  {/* Modern KPI Cards Grid */}
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
  <ModernKpiCard
- title="Rekord Jadwal Sholat"
+ title="Data Jadwal Sholat"
  value={`${masterStats.total_records || masterList.length} Hari`}
- subtext="Data jadwal dalam DB"
+ subtext="Data jadwal tersimpan"
  icon={Database}
  tone="emerald"
  tag="JADWAL SHOLAT"
@@ -1183,7 +1163,7 @@ export default function MasterJadwalSholatPage() {
  </div>
 
  {/* Interactive Testing & API Pull Panel (Postman-style) */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white shadow-sm dark:bg-[#1B2433]">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
  <div className="p-5 border-b border-emerald-200/80 dark:border-emerald-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-50/50 dark:bg-slate-900/50">
  <div className="flex items-center gap-3">
  <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
@@ -1191,7 +1171,7 @@ export default function MasterJadwalSholatPage() {
  </div>
  <div>
  <h2 className="text-base font-bold text-slate-800 dark:text-slate-100">Testing Interaktif & Tarik Data API EQuran.id</h2>
- <p className="text-xs text-slate-500 dark:text-slate-400">Uji semua endpoint secara real-time dan simpan hasilnya ke database master.</p>
+ <p className="text-xs text-slate-500 dark:text-slate-400">Uji sinkronisasi jadwal sholat secara langsung dan simpan hasilnya ke data master.</p>
  </div>
  </div>
 
@@ -1289,7 +1269,7 @@ export default function MasterJadwalSholatPage() {
  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
  Tahun
  </label>
- <input
+ <IconInput
  type="number"
  value={selectedTahun}
  onChange={(e) => setSelectedTahun(e.target.value)}
@@ -1385,7 +1365,7 @@ export default function MasterJadwalSholatPage() {
  </span>
  </div>
 
- <div className="overflow-x-auto rounded-xl border border-emerald-800/60">
+ <div className="overflow-x-auto rounded-[22px] border border-emerald-800/60 shadow-md shadow-emerald-500/10">
  <table className="w-full text-left text-xs">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
  <tr>
@@ -1438,7 +1418,6 @@ export default function MasterJadwalSholatPage() {
           id="tabel-jadwal-sholat"
           title="Master Jadwal Sholat"
           icon={Clock}
-          iconClassName="bg-emerald-50 border border-emerald-200/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm"
           countLabel={`${Number(masterList.length).toLocaleString('id-ID')} Tersimpan`}
           description="Jadwal sholat harian per wilayah yang siap digunakan modul Absensi & Mutaba'ah."
           actions={jadwalPageActions}
@@ -1471,7 +1450,7 @@ export default function MasterJadwalSholatPage() {
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-emerald-700 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 transition-colors cursor-pointer"
                   >
                     <RotateCcw className="size-3 text-emerald-600" />
                     <span>Reset Filter</span>
@@ -1490,7 +1469,7 @@ export default function MasterJadwalSholatPage() {
           onPageChange={setCurrentPage}
           isLoading={loadingMaster}
           onDelete={canManageMaster ? (row) => handleDeleteMaster(row) : undefined}
-          actionColumnLabel="AKSI"
+          actionColumnLabel=""
         />
 
  {/* Harmonized Delete Modal */}

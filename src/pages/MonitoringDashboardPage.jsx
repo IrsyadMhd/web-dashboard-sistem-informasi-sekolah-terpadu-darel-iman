@@ -1,6 +1,7 @@
 import {
   KpiStatCard
 } from '../components/app'
+import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import React, { useState, useEffect, useMemo } from 'react'
 import {
   Activity,
@@ -376,46 +377,23 @@ export default function MonitoringDashboardPage() {
  </motion.div>
 
  {/* Header Halaman Modern Hero Card */}
- <motion.div variants={itemVariants} className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
-
- <div className="relative z-10 flex flex-col gap-3">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-4 min-w-0">
-              <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
-                <Activity className="h-6 w-6 text-white" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-                    Dashboard Pemantauan Sekolah
-                  </h1>
-                  <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
-                    <ShieldCheck className="h-3.5 w-3.5 text-white" />
-                    Monitoring Terpadu
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
-              <SquircleActionButton
-                variant="refresh"
-                icon={RefreshCw}
-                label="Segarkan Data"
-                showLabel
-                loading={isTeacherLoading}
-                onClick={handleManualRefresh}
-              />
-            </div>
-          </div>
-
-          <div className="w-full pt-2 border-t border-emerald-500/20 dark:border-emerald-500/30">
-            <p className="w-full text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
-              Pusat pemantauan terpadu statistik kehadiran siswa, guru, indikator kinerja operasional, dan keaktifan divisi.
-            </p>
-          </div>
-        </div>
- </motion.div>
+ <HeroUiHeader
+   variants={itemVariants}
+   title="Dashboard Pemantauan Sekolah"
+   description="Pusat pemantauan terpadu statistik kehadiran siswa, guru, indikator kinerja operasional, dan keaktifan divisi."
+   icon={Activity}
+   roleBadge={{ text: 'Monitoring Terpadu', icon: ShieldCheck }}
+   actions={
+     <SquircleActionButton
+       variant="refresh"
+       icon={RefreshCw}
+       label="Segarkan Data"
+       showLabel
+       loading={isTeacherLoading}
+       onClick={handleManualRefresh}
+     />
+   }
+ />
 
  {isDashboardLoading ? (
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

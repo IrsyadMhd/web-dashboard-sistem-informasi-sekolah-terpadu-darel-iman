@@ -60,6 +60,7 @@ import { FAB } from '../components/ui/fab'
 import ActiveScheduleNotice from '../components/attendance/ActiveScheduleNotice'
 import FloatingChatWidget from '../components/portal/FloatingChatWidget'
 import PersonAvatar from '../components/ui/PersonAvatar'
+import HeroUiFilterSelect from '../components/ui/HeroUiFilterSelect'
 import GlobalSearchModal from '../components/GlobalSearchModal'
 import NotificationCenter from '../components/app/NotificationCenter'
 import AppBottomNavigation from '../components/app/AppBottomNavigation'
@@ -88,7 +89,10 @@ export default function DashboardLayout() {
       api.post('/chat/presence', { status }).catch(() => { })
     }
     sendPresence('online')
-    const presenceTimer = window.setInterval(() => sendPresence('online'), 60000)
+    const presenceTimer = window.setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return
+      sendPresence('online')
+    }, 120000)
     const handleUnload = () => sendPresence('offline')
     window.addEventListener('beforeunload', handleUnload)
 
@@ -125,6 +129,7 @@ export default function DashboardLayout() {
 
     let lastChatUnread = null
     const checkIncomingWebChat = async () => {
+      if (typeof document !== 'undefined' && document.hidden) return
       try {
         const res = await api.get('/notifications/unread-count', { skipGlobalErrorToast: true })
         const chatCount = Number(res?.data?.unread_chat_count ?? 0)
@@ -144,11 +149,18 @@ export default function DashboardLayout() {
     }
 
     checkIncomingWebChat()
-    const chatPollTimer = window.setInterval(checkIncomingWebChat, 10000)
+    const chatPollTimer = window.setInterval(checkIncomingWebChat, 45000)
+    const handleVisibility = () => {
+      if (typeof document !== 'undefined' && !document.hidden) {
+        checkIncomingWebChat()
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
 
     return () => {
       window.clearInterval(presenceTimer)
       window.clearInterval(chatPollTimer)
+      document.removeEventListener('visibilitychange', handleVisibility)
       window.removeEventListener('beforeunload', handleUnload)
     }
   }, [user?.id])
@@ -404,7 +416,7 @@ export default function DashboardLayout() {
     let lastCall = 0
     const handleUserActivity = () => {
       const now = Date.now()
-      if (now - lastCall > 4000) {
+      if (now - lastCall > 30000) {
         lastCall = now
         touchActivity()
       }
@@ -432,7 +444,7 @@ export default function DashboardLayout() {
           window.location.href = `/masuk?reason=${sessionStatus.reason}`
         })
       }
-    }, 10000)
+    }, 30000)
 
     return () => {
       events.forEach((evt) => window.removeEventListener(evt, handleUserActivity))
@@ -1042,9 +1054,14 @@ export default function DashboardLayout() {
           to: first.resolvedPath,
         })
       } else {
+        const rawModUpper = String(mod.name || '').toUpperCase()
+        const isOrtuDupLabel =
+          hasFullMenuAccess &&
+          String(mod.id || '').startsWith('portal-ortu-') &&
+          ['AKADEMIK & KBM', 'TAHFIZH & MUTABAAH', 'UJIAN ONLINE (CBT)', 'PRESENSI & LAYANAN'].includes(rawModUpper)
         result.push({
           key: mod.id,
-          label: mod.name.toUpperCase(),
+          label: isOrtuDupLabel ? `${rawModUpper} (WALI)` : rawModUpper,
           icon: ModIcon,
           submenus: uniqueItems.map((sub) => ({
             to: sub.resolvedPath,
@@ -1074,6 +1091,34 @@ export default function DashboardLayout() {
   ])
 
   const sidebarMenu = dynamicSidebarMenu
+  const [adminRoleScope, setAdminRoleScope] = useState('all')
+
+  const ADMIN_ROLE_SCOPE_OPTIONS = [
+    { value: 'all', label: 'Semua Role Menu' },
+    { value: 'admin', label: 'Admin & Master' },
+    { value: 'sekolah', label: 'Akademik & LMS' },
+    { value: 'tahfizh', label: 'Tahfizh & Asrama' },
+    { value: 'eksekutif', label: 'Laporan & Keuangan' },
+    { value: 'wali', label: 'Portal Wali Murid' },
+    { value: 'siswa', label: 'Portal Siswa' },
+  ]
+
+  const resolveAdminRoleScope = (key = '') => {
+    const k = String(key || '').toLowerCase()
+    if (k.startsWith('portal-ortu-')) return { id: 'wali', title: 'PORTAL WALI MURID' }
+    if (k.startsWith('portal-siswa-')) return { id: 'siswa', title: 'PORTAL SISWA' }
+    if (k === 'pengaturan') return { id: 'admin', title: 'PENGATURAN SISTEM' }
+    if (['dashboard', 'master-data'].includes(k)) return { id: 'admin', title: 'ADMIN & MASTER DATA' }
+    if (['akademik', 'lms', 'presensi'].includes(k)) return { id: 'sekolah', title: 'SEKOLAH, AKADEMIK & LMS' }
+    if (k === 'mutabaah') return { id: 'tahfizh', title: 'TAHFIZH, MUTABAAH & ASRAMA' }
+    if (['laporan', 'keuangan'].includes(k)) return { id: 'eksekutif', title: 'YAYASAN, LAPORAN & KEUANGAN' }
+    return { id: 'admin', title: 'LAINNYA' }
+  }
+
+  const visibleSidebarMenu = useMemo(() => {
+    if (!hasFullMenuAccess || adminRoleScope === 'all') return sidebarMenu
+    return sidebarMenu.filter((item) => resolveAdminRoleScope(item.key).id === adminRoleScope)
+  }, [hasFullMenuAccess, adminRoleScope, sidebarMenu])
 
   // Aktif jika path sama persis, ATAU target adalah "leaf" dalam grupnya
   // sehingga tidak ada dua submenu yang menyala bersamaan.
@@ -1093,6 +1138,33 @@ export default function DashboardLayout() {
         }
       }
       return false
+    }
+
+    // Pemetaan khusus sub-rute Mutabaah yang di-redirect atau berada di bawah MutabaahSubNav
+    const mutabaahAgendaRoutes = [
+      '/mutabaah/agenda',
+      '/dashboard/mutabaah/agenda',
+      '/dashboard/mutabaah/template-agenda',
+      '/dashboard/mutabaah/rincian-agenda',
+      '/dashboard/mutabaah/assign-template',
+      '/dashboard/mutabaah/assign-pembimbing',
+    ]
+    if (
+      (target === '/mutabaah/agenda' || target === '/dashboard/mutabaah/agenda') &&
+      mutabaahAgendaRoutes.some((r) => current === r || current.startsWith(r + '/'))
+    ) {
+      return true
+    }
+    if (
+      (target === '/mutabaah' || target === '/dashboard/mutabaah') &&
+      (current === '/mutabaah' ||
+        current === '/dashboard/mutabaah' ||
+        current === '/dashboard/mutabaah/rekap' ||
+        current.startsWith('/dashboard/mutabaah/rekap/') ||
+        current === '/dashboard/mutabaah/monitoring-orang-tua' ||
+        current.startsWith('/dashboard/mutabaah/monitoring-orang-tua/'))
+    ) {
+      return true
     }
 
     // Jika route beda dan bukan nested path
@@ -1259,9 +1331,42 @@ export default function DashboardLayout() {
                   </div>
                 )}
 
-                {sidebarMenu.map((item, idx) => {
+                {/* Dropdown Filter Kelompok Role Khusus Super Admin & Admin Sistem */}
+                {hasFullMenuAccess && !isEffectiveCollapsed && sidebarMenu.length > 0 && (
+                  <div className="mb-2.5 space-y-1">
+                    <div className="flex items-center justify-between px-1">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                        Kelompok Role Menu
+                      </span>
+                      {adminRoleScope !== 'all' && (
+                        <button
+                          type="button"
+                          onClick={() => setAdminRoleScope('all')}
+                          className="text-[10px] font-bold text-emerald-700 hover:underline dark:text-emerald-400 cursor-pointer"
+                        >
+                          Reset
+                        </button>
+                      )}
+                    </div>
+                    <HeroUiFilterSelect
+                      value={adminRoleScope}
+                      onChange={(val) => setAdminRoleScope(val || 'all')}
+                      options={ADMIN_ROLE_SCOPE_OPTIONS}
+                      placeholder="Semua Role Menu"
+                      icon={Layers}
+                      ariaLabel="Filter kelompok role menu sidebar"
+                      size="sm"
+                      className="w-full"
+                    />
+                  </div>
+                )}
+
+                {visibleSidebarMenu.map((item, idx) => {
                   const Icon = item.icon
                   const isPengaturan = item.key === 'pengaturan'
+                  const currRoleSection = hasFullMenuAccess ? resolveAdminRoleScope(item.key).title : null
+                  const prevRoleSection = hasFullMenuAccess && idx > 0 ? resolveAdminRoleScope(visibleSidebarMenu[idx - 1].key).title : null
+                  const showRoleSectionHeader = Boolean(hasFullMenuAccess && !isEffectiveCollapsed && currRoleSection && currRoleSection !== prevRoleSection)
                   const content = !item.submenus ? (
                     <div key={item.key} className="relative group">
                       <NavLink
@@ -1484,8 +1589,16 @@ export default function DashboardLayout() {
 
                   return (
                     <Fragment key={item.key}>
-                      {isPengaturan && idx > 0 && (
-                        <div className="my-2 border-t border-emerald-200/80 dark:border-emerald-800/60" />
+                      {showRoleSectionHeader ? (
+                        <div className={`px-2 ${idx > 0 ? 'pt-3 mt-2 border-t border-emerald-200/70 dark:border-emerald-800/50' : 'pt-0.5'} pb-1`}>
+                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700/90 dark:text-emerald-400/90">
+                            {currRoleSection}
+                          </span>
+                        </div>
+                      ) : (
+                        isPengaturan && idx > 0 && (
+                          <div className="my-2 border-t border-emerald-200/80 dark:border-emerald-800/60" />
+                        )
                       )}
                       {content}
                     </Fragment>

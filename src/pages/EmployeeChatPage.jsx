@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import {
   motion
 } from 'framer-motion'
@@ -76,50 +77,30 @@ export default function EmployeeChatPage() {
 
  {/* MODERN HERO CARD HEADER */}
  <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
- <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
-
- <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
- <div className="flex items-center gap-4">
- <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
- 
-            <MessageSquare className="size-6 sm:size-7 text-white" />
- </div>
- <div className="min-w-0">
- <div className="flex items-center gap-2.5 flex-wrap">
- <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50">
- 
-                  <Sparkles className="size-3 animate-pulse text-white" />
- Modul Komunikasi Terpadu
- </span>
- </div>
- <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
- Pusat Pesan &amp; Diskusi Sekolah
- </h1>
- <p className="mt-0.5 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 w-full">
- Layanan perpesanan internal antar pegawai, guru, staf, serta konsultasi wali kelas dan orang tua murid.
- </p>
- </div>
- </div>
-
- {/* Tab Switcher for Teachers who also deal with Parent Messages */}
- {isTeacher && (
- <AppTabs
- tabs={[
- { id: 'employee', label: 'Chat Pegawai', icon: Users },
- {
- id: 'teacher',
- label: 'Pesan Orang Tua',
- icon: HeartHandshake,
- badge: parentUnreadCount > 0 ? parentUnreadCount : undefined,
- },
- ]}
- activeTab={activeTabMode}
- onChange={setActiveTabMode}
- ariaLabel="Mode perpesanan"
+ <HeroUiHeader
+   title="Pusat Pesan & Diskusi Sekolah"
+   description="Layanan perpesanan internal antar pegawai, guru, staf, serta konsultasi wali kelas dan orang tua murid."
+   icon={MessageSquare}
+   roleBadge={{ text: 'Modul Komunikasi Terpadu', icon: Sparkles }}
+   actions={
+     isTeacher ? (
+       <AppTabs
+         tabs={[
+           { id: 'employee', label: 'Chat Pegawai', icon: Users },
+           {
+             id: 'teacher',
+             label: 'Pesan Orang Tua',
+             icon: HeartHandshake,
+             badge: parentUnreadCount > 0 ? parentUnreadCount : undefined,
+           },
+         ]}
+         activeTab={activeTabMode}
+         onChange={setActiveTabMode}
+         ariaLabel="Mode perpesanan"
+       />
+     ) : null
+   }
  />
- )}
- </div>
- </div>
  </motion.div>
 
  {/* Alert Banner for New Incoming Parent Messages */}

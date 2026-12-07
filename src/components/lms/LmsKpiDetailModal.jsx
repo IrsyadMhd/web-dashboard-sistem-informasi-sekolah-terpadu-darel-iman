@@ -1,3 +1,4 @@
+import AppPagination from '../../components/app/AppPagination'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Loader2, Search, X } from 'lucide-react'
 import AppModal from '../app/AppModal'
@@ -197,13 +198,13 @@ export default function LmsKpiDetailModal({
             dari <span className="font-bold text-slate-900 dark:text-white">{filteredRows.length}</span> data (maks. 10/halaman)
           </span>
           {totalPages > 1 && (
-            <Pagination
-              currentPage={safePage}
-              totalPages={totalPages}
-              onPageChange={setPage}
-              sideLayout="icon"
-              variant="compact"
-            />
+            <AppPagination
+            currentPage={safePage}
+            totalPages={totalPages}
+            totalItems={filteredRows.length}
+            itemsPerPage={10}
+            onPageChange={setPage}
+          />
           )}
         </div>
       </div>

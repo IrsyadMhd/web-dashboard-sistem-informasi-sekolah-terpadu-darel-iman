@@ -380,7 +380,7 @@ export function FoundationUnitsPage() {
       },
       {
         key: 'aksi',
-        label: 'Aksi',
+        label: '',
         align: 'center',
         className: 'w-[70px] text-center whitespace-nowrap',
         render: (row) => (
@@ -592,10 +592,8 @@ export function FoundationUnitsPage() {
             title="Daftar Unit Pendidikan"
             description="Data unit sekolah Islam terpadu sesuai kewenangan dan filter operasional."
             icon={<School className="size-4.5 text-white" strokeWidth={2.2} />}
-            iconClassName="!bg-emerald-600 !text-white !border-emerald-600 !rounded-xl !size-8.5 shadow-xs"
             className="rounded-2xl border-2 border-emerald-500/25 dark:border-emerald-600/35 shadow-md shadow-emerald-500/10"
             fullBleed={true}
-            headerClassName="bg-emerald-500/10 dark:bg-emerald-950/40 border-b border-emerald-500/20 dark:border-emerald-800/40 px-5 py-4 min-h-[72px]"
             columns={unitTableColumns}
             data={filteredUnits}
             countLabel={`${filteredUnits.length} Unit`}
@@ -608,7 +606,6 @@ export function FoundationUnitsPage() {
             isLoading={loading}
             isError={error}
             onRetry={handleRefresh}
-            density="compact"
             actions={
               <PageToolbarActions
                 onExport={() => setShowExport(true)}
@@ -673,10 +670,8 @@ export function FoundationUnitsPage() {
                     size="sm"
                     className="min-w-[85px]"
                     options={[
-                      { value: 5, label: '5' },
                       { value: 10, label: '10' },
-                      { value: 15, label: '15' },
-                      { value: 25, label: '25' },
+                      { value: 20, label: '20' },
                       { value: 50, label: '50' },
                       { value: 100, label: '100' },
                     ]}

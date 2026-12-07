@@ -46,6 +46,14 @@ export const kelasService = {
   },
 
   /**
+   * Alias backward-compatible untuk getDetail.
+   */
+  getById: async (id) => {
+    const { data } = await api.get(`/kelas/${id}`)
+    return data?.data || {}
+  },
+
+  /**
    * Tambah kelas / rombel baru.
    */
   tambah: async (payload) => {

@@ -94,7 +94,7 @@ export default function ConnectionStatusBanner() {
  // Jika internet online tapi response gagal, tandai server issue
  setServerIssue({
  type: 'server_error',
- message: 'Server backend belum merespons. Pastikan service Laravel sedang aktif.',
+ message: 'Koneksi ke layanan sedang terganggu. Silakan coba beberapa saat lagi.',
  })
  }
  } catch {
@@ -125,7 +125,7 @@ export default function ConnectionStatusBanner() {
  : serverIssue?.type === 'server_error'
  ? {
  type: 'server_error',
- title: 'Server Backend Tidak Terjangkau',
+ title: 'Koneksi Layanan Terputus',
  message: serverIssue.message || 'Tidak dapat terhubung ke server backend aplikasi.',
  icon: AlertCircle,
  gradient: 'from-rose-700 via-red-700 to-rose-800',
@@ -172,7 +172,7 @@ export default function ConnectionStatusBanner() {
  type="button"
  onClick={handleCheckConnection}
  disabled={isChecking}
- className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold shadow-xs backdrop-blur-sm transition-all hover:bg-white/25 active:scale-95 disabled:opacity-60 cursor-pointer"
+ className="inline-flex items-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 px-3 py-1.5 text-xs font-bold shadow-xs backdrop-blur-sm transition-all hover:bg-slate-200 hover:bg-slate-300 active:scale-95 disabled:opacity-60 cursor-pointer"
  >
  <RefreshCw className={`size-3.5 ${isChecking ? 'animate-spin' : ''}`} />
  <span>{isChecking ? 'Memeriksa...' : 'Coba Hubungkan Ulang'}</span>

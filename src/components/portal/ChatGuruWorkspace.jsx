@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import AppModal from '@/components/app/AppModal'
+import { useToast } from '@/components/app/ToastProvider'
 import CustomSelect from '@/components/ui/CustomSelect'
 import { resolveApiBaseUrl } from '@/services/api'
 
@@ -107,6 +108,7 @@ import Swal from '@/components/ui/compat/swal-heroui'
 import { educationUnitService } from '../../services/educationUnitService'
 import { useAuthStore } from '../../stores/authStore'
 import { getUserRoleLevel, ROLE_LEVELS } from '../../auth/portalResolver'
+import { IconInput } from '@/components/ui/IconField'
 
 const CATEGORIES = [
  'Akademik',
@@ -331,6 +333,7 @@ const ChatMessageBubble = React.memo(function ChatMessageBubble({
 
 // Isolated Message Composer component: keeps typed text state isolated so typing never re-renders messages
 const ChatMessageComposer = React.memo(function ChatMessageComposer({ onSend, sending, totalUnreadCount, initialText = '' }) {
+ const toast = useToast()
  const [text, setText] = useState(initialText || '')
  const [category, setCategory] = useState('')
  const [stagedAttachment, setStagedAttachment] = useState(null)
@@ -347,7 +350,7 @@ const ChatMessageComposer = React.memo(function ChatMessageComposer({ onSend, se
  e.target.value = ''
  if (!rawFile) return
  if (rawFile.size > MAX_CHAT_FILE_BYTES) {
- window.alert('Ukuran berkas maksimal 20 MB.')
+ toast.error('Ukuran berkas maksimal 20 MB.')
  return
  }
  const isImage = rawFile.type.startsWith('image/')
@@ -424,7 +427,7 @@ const ChatMessageComposer = React.memo(function ChatMessageComposer({ onSend, se
 
  {/* Curved Rounded Input Bar */}
  <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-800 px-4 py-1 shadow-inner focus-within:border-slate-500 focus-within:ring-2 focus-within:ring-emerald-500/20 transition-all">
- <input
+ <IconInput
  type="text"
  value={text}
  onChange={(e) => setText(e.target.value)}
@@ -1421,7 +1424,7 @@ export default function ChatGuruWorkspace({
  <button
  type="button"
  onClick={fetchContacts}
- className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white transition shadow-xs cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+ className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white transition shadow-xs cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
  >
  <RefreshCw className="h-3.5 w-3.5" /> Coba Lagi
  </button>
@@ -1856,7 +1859,7 @@ export default function ChatGuruWorkspace({
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Nama Grup (Opsional jika Chat 1-on-1):
  </label>
- <input
+ <IconInput
  type="text"
  value={groupName}
  onChange={(e) => setGroupName(e.target.value)}

@@ -884,7 +884,7 @@ export default function ParentBillsWorkspace({
                   type="button"
                   disabled={processingVa}
                   onClick={handleProcessVaPayment}
-                  className="h-9 px-5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-xs border border-emerald-200/80 dark:border-emerald-800/60 inline-flex items-center gap-2 cursor-pointer"
+                  className="h-9 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-xs border border-emerald-200/80 dark:border-emerald-800/60 inline-flex items-center gap-2 cursor-pointer"
                 >
                   {processingVa ? (
                     <>

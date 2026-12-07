@@ -25,6 +25,7 @@ import {
 import { AppButton, IconButton, AppInput, AppTextarea, AppCheckbox } from '../app'
 import HeroUiFilterSelect from '../ui/HeroUiFilterSelect'
 import AppModal from '../app/AppModal'
+import { IconInput } from '@/components/ui/IconField'
 
 // Validation Schema using Zod
 const jabatanSchema = z.object({
@@ -87,8 +88,10 @@ const LEVEL_JABATAN_OPTIONS = [
  { value: 6, label: 'Level 6 - Tata Usaha' },
  { value: 7, label: 'Level 7 - Operator Sekolah' },
  { value: 8, label: 'Level 8 - Guru' },
+
  { value: 9, label: 'Level 9 - Musyrif' },
  { value: 10, label: 'Level 10 - Staf Administrasi' },
+
 ]
 
 export default function JabatanFormModal({
@@ -103,6 +106,7 @@ export default function JabatanFormModal({
 }) {
  const isEdit = Boolean(initialData?.id)
  const [currentStep, setCurrentStep] = useState(1)
+ const [validationErrorBanner, setValidationErrorBanner] = useState('')
 
  const {
  register,
@@ -204,7 +208,21 @@ export default function JabatanFormModal({
  }
 
  const submitHandler = (data) => {
- onSubmit(data)
+  setValidationErrorBanner('')
+  onSubmit(data)
+ }
+
+ const handleInvalidSubmit = (formErrors) => {
+  const firstKey = Object.keys(formErrors || {})[0]
+  const firstMsg = formErrors?.[firstKey]?.message || 'Periksa kembali isian formulir yang wajib diisi.'
+  setValidationErrorBanner(firstMsg)
+  if (['nama_jabatan', 'kode_jabatan', 'satuan_kerja', 'scope_akses', 'deskripsi'].includes(firstKey)) {
+   setCurrentStep(1)
+  } else if (['level_jabatan', 'unit_sekolah_id', 'atasan_langsung_id', 'atasan_pegawai_id', 'role_sistem_id'].includes(firstKey)) {
+   setCurrentStep(2)
+  } else {
+   setCurrentStep(3)
+  }
  }
 
  const stepList = [
@@ -218,7 +236,7 @@ export default function JabatanFormModal({
     <AppModal
       isOpen={isOpen}
       onClose={() => !isSubmitting && onClose()}
-      title={isEdit ? 'Ubah Master Jabatan' : 'Tambah Jabatan Baru'}
+      title={isEdit ? 'Ubah Master Jabatan' : 'Tambah Jabatan'}
       badge={isEdit ? 'Perbarui' : 'Baru'}
       description="Atur identitas jabatan, kategori, hak akses, dan tingkat struktur."
       icon={Briefcase}
@@ -239,9 +257,9 @@ export default function JabatanFormModal({
             <span>Batal</span>
           </button>
           <button
-            type="submit"
-            form="jabatan-form"
+            type="button"
             disabled={isSubmitting}
+            onClick={handleSubmit(submitHandler, handleInvalidSubmit)}
             className="h-9.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center gap-2 transition-all active:scale-95 cursor-pointer border-2 border-emerald-600 shadow-md shadow-emerald-600/20 disabled:opacity-50"
           >
             <span>{isSubmitting ? 'Menyimpan...' : isEdit ? 'Simpan Perubahan' : 'Simpan Jabatan'}</span>
@@ -249,7 +267,12 @@ export default function JabatanFormModal({
         </>
       }
     >
-      <form id="jabatan-form" onSubmit={handleSubmit(submitHandler)} className="flex flex-col">
+      <form id="jabatan-form" onSubmit={handleSubmit(submitHandler, handleInvalidSubmit)} className="flex flex-col">
+        {validationErrorBanner && (
+          <div className="mx-5 mt-3 rounded-xl border-2 border-rose-300 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-700">
+            {validationErrorBanner}
+          </div>
+        )}
  <div className="modal-body flex min-h-0 flex-1 flex-col overflow-y-auto p-0">
  {/* Horizontal Wizard Stepper */}
  <div className="flex shrink-0 items-center justify-between gap-1 overflow-x-auto border-b border-emerald-100/80 bg-slate-50/60 p-3.5 dark:border-emerald-800/80 dark:bg-slate-900/40">
@@ -571,7 +594,7 @@ export default function JabatanFormModal({
  {...register('warna')}
  className="h-9 w-9 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 cursor-pointer p-0.5 shadow-2xs hover:scale-105 transition-transform dark:border-emerald-700/80"
  />
- <input
+ <IconInput
  type="text"
  {...register('warna')}
  placeholder="#3B82F6"

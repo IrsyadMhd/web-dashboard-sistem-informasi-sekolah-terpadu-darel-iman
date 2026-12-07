@@ -1,3 +1,4 @@
+import AppPagination from '../components/app/AppPagination'
 import React, { useState, useEffect, useCallback } from 'react'
 import PropTypes from 'prop-types'
 import { useNavigate } from 'react-router-dom'
@@ -548,18 +549,21 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
                     className="min-w-[105px]"
                     options={[
                       { value: 10, label: '10 / hal' },
-                      { value: 25, label: '25 / hal' },
+                      { value: 20, label: '20 / hal' },
                       { value: 50, label: '50 / hal' },
                       { value: 100, label: '100 / hal' },
                     ]}
                   />
                 </div>
 
-                <Pagination
-                  currentPage={effectivePaginationMeta.current_page}
-                  totalPages={effectivePaginationMeta.last_page}
-                  onPageChange={(newPage) => setPage(newPage)}
-                />
+                <AppPagination
+            currentPage={effectivePaginationMeta.current_page}
+            totalPages={effectivePaginationMeta.last_page}
+            totalItems={effectivePaginationMeta.total || 0}
+            itemsPerPage={perPage}
+            onPageChange={(newPage) => setPage(newPage)}
+            onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 9999 : Number(val) || 10); setPage(1) }}
+          />
               </div>
             )}
 
@@ -694,7 +698,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
  description={`Tidak ada record data ${config.title.toLowerCase()} yang sesuai dengan filter pencarian.`}
  />
  ) : (
- <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
               <RenderKpiTable type={resolvedType} items={displayItems} fromIndex={effectivePaginationMeta.from || 1} onViewDetail={handleOpenRowDetail} />
 
             </div>
@@ -724,7 +728,7 @@ function RenderKpiFormulaBanner({ config, canAccessDetail, onGoToDetail }) {
  if (!config || !config.formula) return null
 
  return (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-4 dark:border-emerald-800/60 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900 shadow-sm">
+ <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-4 dark:border-emerald-700/80 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900 shadow-md shadow-emerald-500/10">
  <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
  <div className="space-y-1.5">
  <div className="flex items-center gap-2">
@@ -981,7 +985,7 @@ function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail }) {
  <th className="px-4 py-3 text-center">Pegawai</th>
  <th className="px-4 py-3 text-center">Siswa</th>
  <th className="px-4 py-3 text-center">Status</th>
- <th className="px-4 py-3 text-center">Aksi</th>
+ <th className="px-4 py-3 text-center"></th>
  </tr>
  </thead>
  <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
@@ -1023,7 +1027,7 @@ function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail }) {
  <th className="px-4 py-3">Jabatan</th>
  <th className="px-4 py-3">Status Pegawai</th>
  <th className="px-4 py-3 text-center">Status</th>
- <th className="px-4 py-3 text-center">Aksi</th>
+ <th className="px-4 py-3 text-center"></th>
  </tr>
  </thead>
  <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
@@ -1058,7 +1062,7 @@ function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail }) {
  <th className="px-4 py-3">Jabatan</th>
  <th className="px-4 py-3">Unit</th>
  <th className="px-4 py-3 text-center">Status</th>
- <th className="px-4 py-3 text-center">Aksi</th>
+ <th className="px-4 py-3 text-center"></th>
  </tr>
  </thead>
  <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
@@ -1097,7 +1101,7 @@ function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail }) {
  <th className="px-4 py-3">Unit</th>
  <th className="px-4 py-3">Kelas</th>
  <th className="px-4 py-3 text-center">Status</th>
- <th className="px-4 py-3 text-center">Aksi</th>
+ <th className="px-4 py-3 text-center"></th>
  </tr>
  </thead>
  <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
@@ -1134,7 +1138,7 @@ function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail }) {
  <th className="px-4 py-3">Kontak</th>
  <th className="px-4 py-3">Anak Terdaftar</th>
  <th className="px-4 py-3">Unit Sekolah</th>
- <th className="px-4 py-3 text-center">Aksi</th>
+ <th className="px-4 py-3 text-center"></th>
  </tr>
  </thead>
  <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
@@ -1178,7 +1182,7 @@ function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail }) {
  <th className="px-4 py-3">Unit Terakhir</th>
  <th className="px-4 py-3">Tahun Lulus</th>
  <th className="px-4 py-3 text-center">Status</th>
- <th className="px-4 py-3 text-center">Aksi</th>
+ <th className="px-4 py-3 text-center"></th>
  </tr>
  </thead>
  <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
@@ -1215,7 +1219,7 @@ function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail }) {
  <th className="px-4 py-3">Wali Kelas</th>
  <th className="px-4 py-3 text-center">Jumlah Siswa</th>
  <th className="px-4 py-3 text-center">Kapasitas</th>
- <th className="px-4 py-3 text-center">Aksi</th>
+ <th className="px-4 py-3 text-center"></th>
  </tr>
  </thead>
  <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
