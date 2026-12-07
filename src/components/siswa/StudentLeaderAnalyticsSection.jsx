@@ -292,7 +292,9 @@ export default function StudentLeaderAnalyticsSection({
  const mutasiType = String(meta.mutasi_type || '').toLowerCase()
  const jenisDaftar = String(meta.jenis_pendaftaran || '').toLowerCase()
 
- if (jenisDaftar === 'baru' || meta.tahun_masuk === '2026' || meta.tahun_masuk === '2026/2027' || stRaw === 'baru' || s.raw?.is_baru || s.status === 'Aktif') {
+ const currentYearStr = String(new Date().getFullYear())
+ const currentTaStr = `${currentYearStr}/${Number(currentYearStr) + 1}`
+ if (jenisDaftar === 'baru' || String(meta.tahun_masuk || '') === currentYearStr || String(meta.tahun_masuk || '') === currentTaStr || stRaw === 'baru' || s.raw?.is_baru || s.status === 'Aktif') {
  baru++
  }
  if (stRaw === 'mutasi' || mutasiType === 'keluar' || stRaw === 'mutasi_keluar') {

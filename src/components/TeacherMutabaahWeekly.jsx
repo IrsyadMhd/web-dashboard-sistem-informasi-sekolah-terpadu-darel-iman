@@ -545,23 +545,27 @@ export default function TeacherMutabaahWeekly({
  const studentTotal = (studentItems.length || 1) * 7
  const studentProgressRate = Math.min(100, Math.round((studentFilled / studentTotal) * 100))
 
+ const activeTA = pengaturan?.tahun_ajaran_aktif || pengaturan?.tahun_ajaran || `${new Date().getFullYear()}/${new Date().getFullYear() + 1}`
+ const activeSemester = pengaturan?.semester_aktif || 'Ganjil'
+ const currentMonthLabel = new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })
+
  let periodData = {
  title: `Pekan: ${days[0]?.day}, ${days[0]?.label} – ${days[6]?.day}, ${days[6]?.label}`,
  weekLabel: `Pekan ${days[0]?.day}, ${days[0]?.label} – ${days[6]?.day}, ${days[6]?.label}`,
- academicYear: '2026/2027',
+ academicYear: activeTA,
  }
 
  if (rangeMode === 'bulanan') {
  periodData = {
- title: 'Bulan September 2026',
- weekLabel: 'Periode Bulan September 2026',
- academicYear: '2026/2027',
+ title: `Bulan ${currentMonthLabel}`,
+ weekLabel: `Periode Bulan ${currentMonthLabel}`,
+ academicYear: activeTA,
  }
  } else if (rangeMode === 'semester') {
  periodData = {
- title: 'Semester 1 (Ganjil) TA 2026/2027',
- weekLabel: 'Semester 1 (Ganjil) · Juli – Desember 2026',
- academicYear: '2026/2027',
+ title: `Semester ${activeSemester} TA ${activeTA}`,
+ weekLabel: `Semester ${activeSemester} · TA ${activeTA}`,
+ academicYear: activeTA,
  }
  }
 
@@ -1361,10 +1365,10 @@ export default function TeacherMutabaahWeekly({
  </h3>
  <p className="text-xs font-bold text-slate-600 mt-0.5">
  {printRangeMode === 'bulanan'
- ? 'Periode: Bulan September 2026 · Tahun Ajaran 2026/2027'
+ ? `Periode: Bulan ${new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })} · Tahun Ajaran ${pengaturan?.tahun_ajaran_aktif || pengaturan?.tahun_ajaran || `${new Date().getFullYear()}/${new Date().getFullYear() + 1}`}`
  : printRangeMode === 'semester'
- ? 'Periode: Semester 1 (Ganjil) · Tahun Ajaran 2026/2027 (Juli – Desember 2026)'
- : `Pekan: ${days[0]?.day}, ${days[0]?.label} – ${days[6]?.day}, ${days[6]?.label} (Tahun Ajaran 2026/2027)`}
+ ? `Periode: Semester ${pengaturan?.semester_aktif || 'Ganjil'} · Tahun Ajaran ${pengaturan?.tahun_ajaran_aktif || pengaturan?.tahun_ajaran || `${new Date().getFullYear()}/${new Date().getFullYear() + 1}`}`
+ : `Pekan: ${days[0]?.day}, ${days[0]?.label} – ${days[6]?.day}, ${days[6]?.label} (Tahun Ajaran ${pengaturan?.tahun_ajaran_aktif || pengaturan?.tahun_ajaran || `${new Date().getFullYear()}/${new Date().getFullYear() + 1}`})`}
  </p>
  </div>
 
