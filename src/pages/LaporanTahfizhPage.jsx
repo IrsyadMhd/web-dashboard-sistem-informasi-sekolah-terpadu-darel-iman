@@ -1,4 +1,5 @@
 import AppPagination from '../components/app/AppPagination'
+import { getActiveAcademicYear } from '../utils/documentIdentity'
 import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import {
   KpiStatCard
@@ -602,7 +603,7 @@ export default function LaporanTahfizhPage() {
  },
  period: {
  title: startDate && endDate ? `${startDate} s.d. ${endDate}` : 'Pekan Berjalan',
- academicYear: '2026/2027',
+ academicYear: getActiveAcademicYear(),
  },
  tahfizh: {
  lastSurah: surahStr,

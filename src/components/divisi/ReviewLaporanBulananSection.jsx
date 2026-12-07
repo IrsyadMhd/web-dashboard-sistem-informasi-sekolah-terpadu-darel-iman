@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react'
+import { getCurrentMonthYearLabel } from '../../utils/documentIdentity'
 import { KpiStatCard, AppPagination } from '../app'
 import PropTypes from 'prop-types'
 import {
@@ -58,7 +59,7 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  const [addForm, setAddForm] = useState({
  unit_id: '',
  judul_laporan: '',
- periode: 'November 2026',
+ periode: getCurrentMonthYearLabel(),
  kategori_laporan: 'Laporan Kinerja Manajerial & Akademik',
  ringkasan_laporan: '',
  status_validasi: 'menunggu',
@@ -154,7 +155,7 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  setAddForm({
  unit_id: units[0]?.id || '',
  judul_laporan: '',
- periode: 'November 2026',
+ periode: getCurrentMonthYearLabel(),
  kategori_laporan: 'Laporan Kinerja Manajerial & Akademik',
  ringkasan_laporan: '',
  status_validasi: 'menunggu',

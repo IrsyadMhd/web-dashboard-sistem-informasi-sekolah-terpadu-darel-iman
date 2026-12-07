@@ -1,5 +1,6 @@
 import React from 'react'
-import { resolveUnitDetails, resolveSystemLogoUrl, resolveFoundationName } from '../../utils/printHelper'
+import { resolveUnitDetails, resolveSystemLogoUrl, resolveFoundationName, canRenderUnitLogoForRole } from '../../utils/printHelper'
+import { getIdentityCompletenessWarnings } from '../../utils/documentIdentity'
 import { useUnitStore } from '../../stores/unitStore'
 import { usePengaturanStore } from '../../stores/pengaturanStore'
 
@@ -26,6 +27,16 @@ export function PrintHeader({
  const systemLogoUrl = resolveSystemLogoUrl(pengaturan?.logo_url)
  const foundationName = resolveFoundationName(pengaturan?.school_name)
  const isUnit = resolvedUnit.isUnitScope !== false
+ const showUnitLogo = isUnit && canRenderUnitLogoForRole(user)
+ const missingIdentity = getIdentityCompletenessWarnings({
+ foundationName,
+ systemLogoUrl,
+ isUnitScope: isUnit,
+ unitName: resolvedUnit.unitName || resolvedUnit.name,
+ unitLogoUrl: resolvedUnit.logoUrl,
+ showUnitLogo,
+ address: resolvedUnit.address || pengaturan?.address || '',
+ })
 
  const currentDateStr = printDate || new Date().toLocaleDateString('id-ID', {
  weekday: 'long',
@@ -38,10 +49,19 @@ export function PrintHeader({
 
  return (
  <header className={`dareliman-print-header-container font-sans text-slate-900 ${className}`}>
+ {missingIdentity.length > 0 && (
+ <div
+ data-missing-fields={missingIdentity.join(', ')}
+ className="mb-2 rounded-lg border border-amber-400 bg-amber-50 px-3 py-1.5 text-left text-[8pt] text-amber-900"
+ >
+ <strong>Peringatan Konfigurasi Identitas:</strong> Data database belum lengkap ({missingIdentity.join(', ')}).
+ </div>
+ )}
  {/* 3-Column Header Grid */}
  <div className="grid grid-cols-[80px_1fr_90px] items-center gap-3 pb-2 min-h-[52mm]">
- {/* Kolom Kiri: Logo Yayasan / Logo Sistem */}
+ {/* Kolom Kiri: Logo Yayasan / Logo Sistem (100% dari Database) */}
  <div className="flex items-center justify-center w-[76px] h-[76px]">
+ {systemLogoUrl ? (
  <img
  src={systemLogoUrl}
  alt="Logo Lembaga"
@@ -52,8 +72,9 @@ export function PrintHeader({
  if (fallback) fallback.style.display = 'flex'
  }}
  />
- <div className="hidden w-[76px] h-[76px] items-center justify-center bg-emerald-50 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 font-extrabold text-xs">
- {pengaturan?.logo_text || 'LOGO'}
+ ) : null}
+ <div className={`${systemLogoUrl ? 'hidden' : 'flex'} w-[76px] h-[76px] items-center justify-center bg-emerald-50 rounded-xl border border-dashed border-emerald-300 text-emerald-800 font-extrabold text-[10px] text-center p-1`}>
+ {pengaturan?.logo_text || 'LOGO DB'}
  </div>
  </div>
 
@@ -81,12 +102,9 @@ export function PrintHeader({
  </div>
  </div>
 
- {/* Kolom Kanan: Hanya Tampil jika Unit Pendidikan Spesifik */}
- <div
- className="flex flex-col items-center justify-center w-[90px] text-center"
- style={{ visibility: isUnit ? 'visible' : 'hidden' }}
- >
- {isUnit && resolvedUnit.logoUrl ? (
+ {/* Kolom Kanan: Logo Unit HANYA untuk Kepala Sekolah, Guru, Tata Usaha, Musyrif/Musyrifah */}
+ <div className="flex flex-col items-center justify-center w-[90px] text-center">
+ {showUnitLogo && resolvedUnit.logoUrl ? (
  <>
  <div className="flex items-center justify-center w-[74px] h-[74px]">
  <img
@@ -107,7 +125,7 @@ export function PrintHeader({
  {resolvedUnit.unitType}
  </div>
  </>
- ) : isUnit ? (
+ ) : showUnitLogo ? (
  <>
  <div className="flex flex-col items-center justify-center w-[74px] h-[74px] bg-emerald-50/90 rounded-xl border-2 border-dashed border-[#047857] text-[#047857] text-center p-1 shadow-2xs">
  <span className="text-[11pt] font-black leading-tight tracking-tight uppercase text-emerald-900">{resolvedUnit.unitType || resolvedUnit.code || 'UNIT'}</span>

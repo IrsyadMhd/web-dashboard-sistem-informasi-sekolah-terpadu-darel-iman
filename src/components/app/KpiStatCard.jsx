@@ -227,10 +227,10 @@ export function KpiStatCard({
         <strong
           className={cn(
             size === 'compact'
-              ? 'text-xl sm:text-2xl font-black tabular-nums tracking-tight block my-0.5'
+              ? 'text-lg sm:text-xl font-black tabular-nums tracking-tight block my-0.5'
               : String(effectiveValue ?? '').length > 8
-                ? 'text-xl sm:text-2xl font-black tabular-nums tracking-tight leading-snug block my-1'
-                : 'text-3xl sm:text-4xl font-black tabular-nums tracking-tight block my-1',
+                ? 'text-base sm:text-lg font-black tabular-nums tracking-tight leading-snug block my-1'
+                : 'text-xl sm:text-2xl font-black tabular-nums tracking-tight block my-1',
             currentTone.valueColor,
             valueClassName
           )}

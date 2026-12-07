@@ -19,6 +19,11 @@ import {
   getMutabaahAgendas,
   getMutabaahSigners,
 } from './mutabaahSheetHelper'
+import {
+  getActiveAcademicYear,
+  getActiveSemester,
+  getIdentityCompletenessWarnings,
+} from './documentIdentity'
 
 // ============================================================================
 // HELPER LOGO & ASSET URL RESOLVER
@@ -79,7 +84,7 @@ export function getResolvedYayasanConfig() {
   } catch (_) { }
 
   const schoolName = (savedPengaturan?.school_name || savedPengaturan?.application_name || '').trim()
-  const address = (savedPengaturan?.address || savedPengaturan?.footer_text || '').trim()
+  const address = (savedPengaturan?.address || '').trim()
   const phone = (savedPengaturan?.phone || '').trim()
   const skPendirian = (savedPengaturan?.sk_pendirian || '').trim()
   const motto = (savedPengaturan?.motto || '').trim()
@@ -345,15 +350,90 @@ export function isCentralOrYayasanRole(userParam = null) {
       const rawUser = localStorage.getItem('school_erp_user')
       if (rawUser) user = JSON.parse(rawUser)
     }
-    const roles = Array.isArray(user?.roles) ? user.roles : [user?.role || ''].filter(Boolean)
+    const roles = Array.isArray(user?.roles)
+      ? user.roles.map((r) => (typeof r === 'string' ? r : r?.name || ''))
+      : [user?.role || ''].filter(Boolean)
     const lowerRoles = roles.map((r) => String(r).toLowerCase())
     return lowerRoles.some(
       (r) =>
         r.includes('yayasan') ||
         r.includes('super admin') ||
         r.includes('superadmin') ||
+        r.includes('super_admin') ||
         r.includes('admin yayasan') ||
+        r.includes('divisi') ||
+        r.includes('kepala bidang') ||
         r === 'admin'
+    )
+  } catch (_) {
+    return false
+  }
+}
+
+/**
+ * STRICT BUSINESS RULE — Unit Logo Visibility by Role:
+ * ONLY Kepala Sekolah, Guru (incl. Wali Kelas, Guru Mapel, Guru PAI, Guru Tahfizh, Guru BK, Pembimbing),
+ * Tata Usaha, and Musyrif / Musyrifah may render the Unit Logo in print previews & printed documents.
+ * ALL other roles (Superadmin, Pengurus Yayasan, Divisi Pendidikan, Orang Tua, Siswa, etc.)
+ * MUST NOT render the unit logo in DOM/HTML (not merely hidden via CSS).
+ */
+export function canRenderUnitLogoForRole(userParam = null) {
+  try {
+    let user = userParam
+    if (!user && typeof localStorage !== 'undefined') {
+      const rawUser = localStorage.getItem('school_erp_user')
+      if (rawUser) user = JSON.parse(rawUser)
+    }
+    if (!user || user?.is_superadmin) return false
+
+    const rawRoles = Array.isArray(user?.roles)
+      ? user.roles.map((r) => (typeof r === 'string' ? r : r?.name || ''))
+      : [user?.role || '']
+    const lowerRoles = rawRoles
+      .map((r) => String(r || '').trim().toLowerCase())
+      .filter(Boolean)
+
+    if (lowerRoles.length === 0) return false
+
+    const isForbidden = lowerRoles.some(
+      (r) =>
+        r.includes('super admin') ||
+        r.includes('superadmin') ||
+        r.includes('super_admin') ||
+        r === 'admin' ||
+        r === 'administrator' ||
+        r.includes('yayasan') ||
+        r.includes('divisi') ||
+        r.includes('kepala bidang') ||
+        r.includes('orang tua') ||
+        r.includes('orang_tua') ||
+        r.includes('orang-tua') ||
+        r.includes('orangtua') ||
+        r.includes('wali murid') ||
+        r === 'parent' ||
+        r === 'siswa' ||
+        r === 'student' ||
+        r === 'alumni'
+    )
+    if (isForbidden) return false
+
+    return lowerRoles.some(
+      (r) =>
+        r.includes('kepala sekolah') ||
+        r === 'kepala_sekolah' ||
+        r === 'kepsek' ||
+        r.includes('guru') ||
+        r.includes('wali kelas') ||
+        r === 'wali_kelas' ||
+        r === 'walas' ||
+        r.includes('pembimbing') ||
+        r.includes('tata usaha') ||
+        r === 'tata_usaha' ||
+        r === 'tu' ||
+        r === 'staf_tu' ||
+        r === 'staff tu' ||
+        r === 'admin tu' ||
+        r.includes('musyrif')
     )
   } catch (_) {
     return false
@@ -581,49 +661,68 @@ export function generateOfficialPrintHeaderHtml({
   })
 
   const isUnit = resolvedUnit.isUnitScope !== false
-  const cleanLevel = (resolvedUnit.level || resolvedUnit.code || 'sdit').toLowerCase().replace(/[^a-z]/g, '')
-  const fallbackUnitLogo = resolvePrintAssetUrl(`/assets/logos/${cleanLevel}.svg`) || resolvePrintAssetUrl('/assets/logos/sdit.svg')
-  const unitLogoSrc = resolvedUnit.logoUrl || fallbackUnitLogo
+  const showUnitLogo = isUnit && canRenderUnitLogoForRole(user)
+  const unitLogoSrc = resolvedUnit.logoUrl || ''
 
   let defaultAddress = ''
   try {
     const savedPengaturan = typeof localStorage !== 'undefined' ? JSON.parse(localStorage.getItem('pengaturan_dashboard') || '{}') : {}
-    defaultAddress = (savedPengaturan?.address || savedPengaturan?.footer_text || '').trim()
+    defaultAddress = (savedPengaturan?.address || '').trim()
   } catch (_) { }
 
+  const resolvedAddress = resolvedUnit.address || defaultAddress || ''
   const addressLine = [
-    resolvedUnit.address || defaultAddress || '',
+    resolvedAddress,
     resolvedUnit.phone ? `Telp. ${resolvedUnit.phone}` : '',
   ].filter(Boolean).join(' | ')
 
+  const unitHeadline = (resolvedUnit.formalName || resolvedUnit.unitName || resolvedUnit.name || '').trim()
+  const showUnitHeadline = Boolean(unitHeadline) && (!foundation || unitHeadline.toUpperCase() !== foundation.toUpperCase())
+  const missingIdentity = getIdentityCompletenessWarnings({
+    foundationName: foundation,
+    systemLogoUrl,
+    isUnitScope: isUnit,
+    unitName: unitHeadline,
+    unitLogoUrl: unitLogoSrc,
+    showUnitLogo,
+    address: resolvedAddress,
+  })
+
   return `
+    ${missingIdentity.length > 0 ? `
+      <div class="print-identity-warning" data-missing-fields="${missingIdentity.join(', ')}" style="margin-bottom:8px;padding:6px 10px;border:1px solid #f59e0b;background:#fffbeb;color:#92400e;font-size:8pt;border-radius:6px;text-align:left;">
+        <strong>Peringatan Konfigurasi Identitas:</strong> Data database belum lengkap (${missingIdentity.join(', ')}). Lengkapi melalui Pengaturan Yayasan / Master Unit Pendidikan.
+      </div>
+    ` : ''}
     <div class="print-official-header">
-      <!-- 1. LOGO KIRI: LOGO YAYASAN / LOGO SISTEM (DARI PENGATURAN) -->
+      <!-- 1. LOGO KIRI: LOGO YAYASAN / LOGO SISTEM (100% DARI DATABASE PENGATURAN) -->
       <div class="print-logo-left-box">
-        <img
-          src="${systemLogoUrl}"
-          alt="Logo Lembaga"
-          class="print-logo-left-img"
-          onerror="this.onerror=null; this.src='/assets/logos/yayasan.svg';"
-        />
+        ${systemLogoUrl ? `
+          <img
+            src="${systemLogoUrl}"
+            alt="Logo Lembaga"
+            class="print-logo-left-img"
+            onerror="this.style.display='none';"
+          />
+        ` : `<div style="width:70px;height:70px;border:1px dashed #cbd5e1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:7pt;color:#64748b;text-align:center;">Logo DB Kosong</div>`}
       </div>
 
       <!-- 2. BAGIAN TENGAH: IDENTITAS RESMI (NAMA YAYASAN, NAMA UNIT LENGKAP, ALAMAT UNIT) -->
       <div class="print-center-box">
         ${foundation ? `<div class="print-org-name">${foundation}</div>` : ''}
-        <div class="print-school-unit">${resolvedUnit.formalName || resolvedUnit.unitName || resolvedUnit.name || ''}</div>
+        ${showUnitHeadline ? `<div class="print-school-unit">${unitHeadline}</div>` : ''}
         ${addressLine ? `<div class="print-address">${addressLine}</div>` : ''}
       </div>
 
-      <!-- 3. LOGO KANAN: LOGO UNIT PENDIDIKAN -->
-      <div class="print-logo-right-box" style="${!isUnit ? 'visibility: hidden;' : ''}">
-        ${isUnit ? `
+      <!-- 3. LOGO KANAN: LOGO UNIT PENDIDIKAN (HANYA UNTUK KEPALA SEKOLAH, GURU, TATA USAHA, MUSYRIF/AH — 100% DARI DATABASE) -->
+      <div class="print-logo-right-box">
+        ${showUnitLogo && unitLogoSrc ? `
           <div class="print-unit-logo-wrapper">
             <img
               src="${unitLogoSrc}"
               alt="Logo ${resolvedUnit.unitType || 'Unit'}"
               class="print-logo-right-img"
-              onerror="this.onerror=null; this.src='${fallbackUnitLogo || systemLogoUrl}';"
+              onerror="this.style.display='none';"
             />
           </div>
         ` : `<div style="width: 70px; height: 70px;"></div>`}
@@ -2690,8 +2789,9 @@ export function printMatrixSchedule(matrixData) {
   const { kop, kelas, time_slots = [], matrix_rows = [] } = matrixData
   const isBoarding = Boolean(kop.is_boarding)
 
-  const logoYayasan = resolvePrintAssetUrl(kop.logo_yayasan || '/assets/images/logo.png')
-  const logoUnit = resolvePrintAssetUrl(kop.logo_unit || '/assets/logos/sdit.svg')
+  const logoYayasan = kop.logo_yayasan ? resolvePrintAssetUrl(kop.logo_yayasan) : resolveSystemLogoUrl()
+  const showMatrixUnitLogo = typeof kop.show_unit_logo === 'boolean' ? kop.show_unit_logo : canRenderUnitLogoForRole()
+  const logoUnit = showMatrixUnitLogo && kop.logo_unit ? resolvePrintAssetUrl(kop.logo_unit) : ''
 
   const currentDateStr = new Intl.DateTimeFormat('id-ID', {
     day: 'numeric',
@@ -2906,8 +3006,8 @@ export function printMatrixSchedule(matrixData) {
               ${logoYayasan ? `<img src="${logoYayasan}" class="kop-logo" alt="Logo Yayasan" />` : ''}
             </td>
             <td class="kop-center">
-              <div class="kop-yayasan">${kop.yayasan_nama || 'YAYASAN DAR EL - IMAN'}</div>
-              <div class="kop-unit">${kop.unit_nama || 'UNIT PENDIDIKAN'}</div>
+              ${kop.yayasan_nama ? `<div class="kop-yayasan">${kop.yayasan_nama}</div>` : ''}
+              ${kop.unit_nama ? `<div class="kop-unit">${kop.unit_nama}</div>` : ''}
               <div class="kop-info">
                 ${[kop.unit_alamat || kop.yayasan_alamat, kop.unit_telepon ? `Telp: ${kop.unit_telepon}` : '', kop.unit_email ? `Email: ${kop.unit_email}` : ''].filter(Boolean).join(' | ')}
               </div>
@@ -2934,7 +3034,7 @@ export function printMatrixSchedule(matrixData) {
             <span style="margin-left: 12px;">WALI KELAS : </span><strong>${kelas?.wali_kelas || '-'}${kelas?.wali_kelas_niy ? ` (NIY ${kelas.wali_kelas_niy})` : ''}</strong>
           </div>
           <div>
-            <span>SEMESTER / T.A : </span><strong>${kelas?.semester || 'Ganjil'} ${kelas?.tahun_ajaran || '2026/2027'}</strong>
+            <span>SEMESTER / T.A : </span><strong>${kelas?.semester || getActiveSemester()} ${kelas?.tahun_ajaran || getActiveAcademicYear()}</strong>
             <span style="margin-left: 12px;">SISTEM : </span><strong>${isBoarding ? 'BOARDING' : 'FULL DAY'}</strong>
           </div>
         </div>

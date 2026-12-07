@@ -1,3 +1,4 @@
+import { getActiveAcademicYear, getActiveSemester } from '../utils/documentIdentity'
 import {
   HeroUiHeader,
   AppButton,
@@ -23,6 +24,7 @@ import {
 import {
   downloadFileFromApi
 } from '../utils/exportUtils'
+import { printCleanTable } from '../utils/printHelper'
 import {
   cn
 } from '../lib/utils'
@@ -408,7 +410,7 @@ function parseFromApi(item) {
         ...t,
         mapel: t.mapel || t.subject?.name || t.subject?.nama_mapel || t.metadata?.mapel || '',
         kelas: t.kelas || t.classroom?.name || t.classroom?.nama_kelas || t.metadata?.kelas || '',
-        tahun: t.tahun || t.metadata?.tahun || '2026/2027',
+        tahun: t.tahun || t.metadata?.tahun || getActiveAcademicYear(),
         semester: t.semester || t.metadata?.semester || 'Ganjil',
       }))
     })(),
@@ -733,7 +735,7 @@ export default function EmployeesPage() {
   const [page, setPage] = useState(1)
   const [perPage, setPerPage] = useState(10)
 
-  const [selectedAcademicYear, setSelectedAcademicYear] = useState('2026/2027')
+  const [selectedAcademicYear, setSelectedAcademicYear] = useState(() => getActiveAcademicYear())
 
   // Modal Controls
   const [isFormModalOpen, setIsFormModalOpen] = useState(false)
@@ -851,7 +853,7 @@ export default function EmployeesPage() {
   const [statCardSearch, setStatCardSearch] = useState('')
 
   // Quick New Sub-item States inside Detail Modal
-  const [newTeaching, setNewTeaching] = useState({ mapel: '', kelas: '', tahun: '2026/2027', semester: 'Ganjil' })
+  const [newTeaching, setNewTeaching] = useState(() => ({ mapel: '', kelas: '', tahun: getActiveAcademicYear(), semester: getActiveSemester() }))
   const [newCert, setNewCert] = useState({ nama: '', penerbit: '', tahun: '', no_sertifikat: '' })
   const [newDoc, setNewDoc] = useState({ nama: '', file_name: '' })
 
@@ -1039,7 +1041,7 @@ export default function EmployeesPage() {
           pengaturan?.school_name ||
           pengaturan?.institution_name ||
           pengaturan?.nama_yayasan ||
-          'YAYASAN DAR EL - IMAN'
+          ''
         const unitOrAppLabel = initialUnitLabel || pengaturan?.application_name || 'Dareliman Edu'
         setIdCardBackRules(
           pengaturan?.card_rules_employee ||
@@ -1636,7 +1638,7 @@ export default function EmployeesPage() {
     const updatedEmp = { ...detailEmployee, teachings: updatedTeachings }
     setDetailEmployee(updatedEmp)
     updateMutation.mutate({ id: detailEmployee.id, payload: makePayload(updatedEmp) })
-    setNewTeaching({ mapel: '', kelas: '', tahun: '2026/2027', semester: 'Ganjil' })
+    setNewTeaching({ mapel: '', kelas: '', tahun: getActiveAcademicYear(), semester: getActiveSemester() })
   }
 
   // Remove Teaching Assignment from Detail Pegawai
@@ -1778,73 +1780,37 @@ export default function EmployeesPage() {
   }
 
   const handlePrintMainTable = () => {
-    const currentDate = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
-    const unitName = selectedUnitName || 'Semua Unit'
-    const jabatanName = selectedJabatanName ? ` | Jabatan: ${selectedJabatanName}` : ''
+    const unitScope = selectedUnitName && selectedUnitName !== 'Semua Unit' ? selectedUnitName : 'semua'
+    const jabatanSubtitle = selectedJabatanName ? `Jabatan: ${selectedJabatanName}` : 'Seluruh Jabatan'
 
-    const rowsHtml = filteredItems.map((emp) => {
-      const fullName = `${emp.gelar_depan ? emp.gelar_depan + ' ' : ''}${emp.nama_lengkap}${emp.gelar_belakang ? ', ' + emp.gelar_belakang : ''}`
-      const contactInfo = [emp.no_hp, emp.email].filter(Boolean).join(' / ') || '-'
-      return `
- <tr>
- <td style="padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: bold;">
- ${fullName}<br/>
- <span style="font-size: 8pt; color: #64748b; font-family: monospace;">NIY: ${emp.niy || '-'}</span>
- </td>
- <td style="padding: 6px 8px; border: 1px solid #cbd5e1;">${emp.jabatan_name || '-'}</td>
- <td style="padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: bold; color: #047857;">${emp.unit_name || '-'}</td>
- <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center;">${emp.status_pegawai || 'Tetap'}</td>
- <td style="padding: 6px 8px; border: 1px solid #cbd5e1; font-size: 8pt; color: #334155;">${contactInfo}</td>
- <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; color: ${emp.status === 'Aktif' ? '#047857' : '#dc2626'};">${emp.status || 'Aktif'}</td>
- </tr>
- `
-    }).join('')
+    const columns = [
+      { label: 'NIY', key: 'niy', width: '13%' },
+      { label: 'Nama Pegawai', key: 'nama', width: '24%' },
+      { label: 'Jabatan', key: 'jabatan', width: '18%' },
+      { label: 'Unit Kerja', key: 'unit', width: '18%' },
+      { label: 'Status Pegawai', key: 'status_pegawai', width: '10%', align: 'center' },
+      { label: 'Kontak', key: 'kontak', width: '11%' },
+      { label: 'Status', key: 'status', width: '6%', align: 'center' },
+    ]
 
-    printContentSilently(`
- <!DOCTYPE html>
- <html>
- <head>
- <title>Laporan Direktori Data Pegawai SIT</title>
- <style>
- @page { size: A4 landscape; margin: 10mm; }
- body { font-family: system-ui, -apple-system, sans-serif; font-size: 9pt; color: #0f172a; margin: 0; padding: 10px; }
- .kop { border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 12px; }
- .kop h1 { font-size: 14pt; margin: 0; text-transform: uppercase; letter-spacing: 0.5px; color: #0f172a; }
- .kop p { font-size: 9.5pt; margin: 3px 0 0 0; color: #334155; font-weight: 600; }
- .meta { display: flex; justify-content: space-between; font-size: 8.5pt; color: #475569; margin-top: 5px; }
- table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 8.5pt; }
- th { background-color: #059669; color: #ffffff; padding: 7px 8px; font-size: 8.5pt; text-align: left; border: 1px solid #059669; font-weight: bold; }
- td { padding: 6px 8px; border: 1px solid #cbd5e1; vertical-align: middle; }
- tr:nth-child(even) { background-color: #f8fafc; }
- </style>
- </head>
- <body>
- <div class="kop">
- <h1>LAPORAN DIREKTORI & DATA PEGAWAI / TENDIK SIT</h1>
- <p>Sekolah Islam Terpadu — Unit: ${unitName}${jabatanName}</p>
- <div class="meta">
- <span>Tanggal Cetak: ${currentDate}</span>
- <span>Total Data Terfilter: ${filteredItems.length} Pegawai</span>
- </div>
- </div>
- <table>
- <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
- <tr>
- <th style="width: 25%;">NIY & Nama Pegawai</th>
- <th style="width: 18%;">Jabatan</th>
- <th style="width: 18%;">Unit Kerja</th>
- <th style="width: 12%; text-align: center;">Status Pegawai</th>
- <th style="width: 17%;">No. HP / Email</th>
- <th style="width: 10%; text-align: center;">Status</th>
- </tr>
- </thead>
- <tbody>
- ${rowsHtml || '<tr><td colSpan="6" style="text-align:center;">Tidak ada data pegawai</td></tr>'}
- </tbody>
- </table>
- </body>
- </html>
- `)
+    const data = filteredItems.map((emp) => ({
+      niy: emp.niy || '-',
+      nama: `${emp.gelar_depan ? emp.gelar_depan + ' ' : ''}${emp.nama_lengkap}${emp.gelar_belakang ? ', ' + emp.gelar_belakang : ''}`,
+      jabatan: emp.jabatan_name || '-',
+      unit: emp.unit_name || '-',
+      status_pegawai: emp.status_pegawai || 'Tetap',
+      kontak: [emp.no_hp, emp.email].filter(Boolean).join(' / ') || '-',
+      status: emp.status || 'Aktif',
+    }))
+
+    printCleanTable({
+      title: 'LAPORAN DIREKTORI & DATA PEGAWAI / TENDIK',
+      subtitle: jabatanSubtitle,
+      unit: unitScope,
+      columns,
+      data,
+      orientation: 'landscape',
+    })
   }
 
   const handlePrintStatCardModal = () => {

@@ -2,6 +2,7 @@ import React, { useState, useMemo, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useQuery } from '@tanstack/react-query'
+import { usePengaturanStore } from '../../stores/pengaturanStore'
 import {
   Building2,
   Users,
@@ -489,13 +490,14 @@ export function FoundationDashboardPage() {
     [unitsList]
   )
 
+  const activeAcademicYearLabel = usePengaturanStore((s) => s.pengaturan?.tahun_ajaran_aktif) || ''
   const periodFilterOptions = useMemo(
     () => [
-      { value: 'year', label: 'Tahun Berjalan (2026/2027)', badge: 'TAHUNAN', subtext: 'Akumulasi tahun ajaran aktif' },
+      { value: 'year', label: activeAcademicYearLabel ? `Tahun Berjalan (${activeAcademicYearLabel})` : 'Tahun Berjalan (TA Aktif)', badge: 'TAHUNAN', subtext: 'Akumulasi tahun ajaran aktif' },
       { value: 'semester', label: 'Semester Berjalan', badge: 'SEMESTER', subtext: 'Data semester ganjil/genap aktif' },
       { value: 'month', label: 'Bulan Ini', badge: 'BULANAN', subtext: 'Rekapitulasi 30 hari terakhir' },
     ],
-    []
+    [activeAcademicYearLabel]
   )
 
   const mobileCategoryOptions = useMemo(

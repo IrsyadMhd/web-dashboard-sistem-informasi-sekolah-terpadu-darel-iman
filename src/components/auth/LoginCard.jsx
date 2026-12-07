@@ -360,10 +360,10 @@ export default function LoginCard({ onNavigate, onLoginSuccess }) {
 								Pusat Pendidikan Islam Terpadu
 							</span>
 							<h2 className="text-lg font-black tracking-tight text-white drop-shadow-xs">
-								{namaSekolah || "YAYASAN DAR EL - IMAN"}
+								{namaSekolah || ""}
 							</h2>
 							<p className="text-xs font-bold text-emerald-200 tracking-widest uppercase mt-0.5">
-								{namaAplikasi || "DARELIMAN EDU"}
+								{namaAplikasi || ""}
 							</p>
 						</div>
 					</div>

@@ -1,4 +1,5 @@
 import AppPagination from '../../components/app/AppPagination'
+import { getActiveAcademicYear } from '../../utils/documentIdentity'
 import { HeroUiHeader } from "../../components/ui/HeroUiHeader"
 import {
   KpiStatCard
@@ -875,7 +876,7 @@ export default function HomeroomAttendanceDashboardPage() {
  ${generateOfficialPrintHeaderHtml({
       unit: selectedClass?.unit_name || selectedClass?.unit,
       title: reportTitle,
-      period: 'Tahun Ajaran 2026/2027',
+      period: `Tahun Ajaran ${getActiveAcademicYear()}`,
       showDivider: true,
     })}
 

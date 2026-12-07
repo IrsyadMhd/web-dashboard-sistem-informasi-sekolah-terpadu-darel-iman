@@ -1,4 +1,5 @@
 import { HeroUiHeader } from '../../../components/ui/HeroUiHeader'
+import { usePengaturanStore } from '../../../stores/pengaturanStore'
 import {
   KpiStatCard,
   AppPagination
@@ -504,12 +505,13 @@ export function LaporanLintasUnitPage() {
     setFilters({ period: 'year' })
   }
 
+  const activeAcademicYearLabel = usePengaturanStore((s) => s.pengaturan?.tahun_ajaran_aktif) || ''
   const periodOptions = useMemo(() => [
-    { value: 'year', label: 'Tahun Ajaran Penuh (2026/2027)' },
+    { value: 'year', label: activeAcademicYearLabel ? `Tahun Ajaran Penuh (${activeAcademicYearLabel})` : 'Tahun Ajaran Penuh (TA Aktif)' },
     { value: 'semester', label: 'Semester Ini' },
     { value: 'month', label: 'Bulan Ini' },
     { value: 'all', label: 'Seluruh Riwayat Data' },
-  ], [])
+  ], [activeAcademicYearLabel])
 
   const handleConfirmExport = ({ format, orientation }) => {
     setIsExportOpen(false)

@@ -33,7 +33,7 @@ import {
 } from 'lucide-react'
 import { Pagination } from '@/components/ui/pagination'
 import { mutabaahService } from '../services/mutabaahService'
-import { printWeeklyMutabaahSheet, resolveSystemLogoUrl } from '../utils/printHelper'
+import { printWeeklyMutabaahSheet, resolveSystemLogoUrl, resolveUnitDetails, canRenderUnitLogoForRole } from '../utils/printHelper'
 import { useDebounce } from '../hooks/useDebounce'
 import { usePengaturanStore } from '../stores/pengaturanStore'
 
@@ -136,6 +136,8 @@ export default function TeacherMutabaahWeekly({
  teacherProfile = null,
 }) {
  const { pengaturan } = usePengaturanStore()
+ const activeAcademicYear = pengaturan?.tahun_ajaran_aktif || pengaturan?.tahun_ajaran || `${new Date().getFullYear()}/${new Date().getFullYear() + 1}`
+ const activeSemesterLabel = pengaturan?.semester_aktif || pengaturan?.semester || 'Ganjil'
  const [weekStart, setWeekStart] = useState(() => startOfWeek())
  const [context, setContext] = useState(null)
  const [assignmentId, setAssignmentId] = useState('')
@@ -545,23 +547,27 @@ export default function TeacherMutabaahWeekly({
  const studentTotal = (studentItems.length || 1) * 7
  const studentProgressRate = Math.min(100, Math.round((studentFilled / studentTotal) * 100))
 
+ const activeTA = pengaturan?.tahun_ajaran_aktif || pengaturan?.tahun_ajaran || `${new Date().getFullYear()}/${new Date().getFullYear() + 1}`
+ const activeSemester = pengaturan?.semester_aktif || 'Ganjil'
+ const currentMonthLabel = new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })
+
  let periodData = {
  title: `Pekan: ${days[0]?.day}, ${days[0]?.label} – ${days[6]?.day}, ${days[6]?.label}`,
  weekLabel: `Pekan ${days[0]?.day}, ${days[0]?.label} – ${days[6]?.day}, ${days[6]?.label}`,
- academicYear: '2026/2027',
+ academicYear: activeTA,
  }
 
  if (rangeMode === 'bulanan') {
  periodData = {
- title: 'Bulan September 2026',
- weekLabel: 'Periode Bulan September 2026',
- academicYear: '2026/2027',
+ title: `Bulan ${currentMonthLabel}`,
+ weekLabel: `Periode Bulan ${currentMonthLabel}`,
+ academicYear: activeTA,
  }
  } else if (rangeMode === 'semester') {
  periodData = {
- title: 'Semester 1 (Ganjil) TA 2026/2027',
- weekLabel: 'Semester 1 (Ganjil) · Juli – Desember 2026',
- academicYear: '2026/2027',
+ title: `Semester ${activeSemester} TA ${activeTA}`,
+ weekLabel: `Semester ${activeSemester} · TA ${activeTA}`,
+ academicYear: activeTA,
  }
  }
 
@@ -606,10 +612,10 @@ export default function TeacherMutabaahWeekly({
  Jurnal Mutaba'ah Yaumiyyah
  </span>
  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/90 dark:bg-emerald-950/80 px-3 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
- Tahun Ajaran {pengaturan?.tahun_ajaran || '2026/2027'}
+ Tahun Ajaran {activeAcademicYear}
  </span>
  <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-100/90 dark:bg-teal-950/80 px-3 py-1 text-xs font-bold text-teal-800 dark:text-teal-300 border border-emerald-200/80 dark:border-emerald-800/60">
- Semester {pengaturan?.semester || 'Ganjil'}
+ Semester {activeSemesterLabel}
  </span>
  <span
  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold border ${
@@ -1304,17 +1310,18 @@ export default function TeacherMutabaahWeekly({
  <div className="mx-auto max-w-[780px] bg-white text-slate-900 p-6 sm:p-8 rounded-xl shadow-lg border border-emerald-200/80 dark:border-emerald-800/60">
  {/* KOP SURAT RESMI: 3 KOLOM SESUAI STANDAR INSTITUSI */}
  <div className="grid grid-cols-[70px_1fr_70px] items-center gap-3 pb-2 text-center">
- {/* Logo Kiri: Logo Yayasan / Logo Situs dari Pengaturan */}
+ {/* Logo Kiri: Logo Yayasan / Logo Situs dari Database Pengaturan */}
  <div className="flex size-[70px] items-center justify-center mx-auto">
+ {resolveSystemLogoUrl(pengaturan?.logo_url) ? (
  <img
  src={resolveSystemLogoUrl(pengaturan?.logo_url)}
  alt="Logo Yayasan"
  className="max-h-[68px] max-w-[68px] object-contain"
  onError={(e) => {
- e.currentTarget.onerror = null
- e.currentTarget.src = '/assets/logos/yayasan.svg'
+ e.currentTarget.style.display = 'none'
  }}
  />
+ ) : null}
  </div>
 
  {/* Tengah: Nama Yayasan, Nama Unit Lengkap, Alamat */}
@@ -1324,26 +1331,35 @@ export default function TeacherMutabaahWeekly({
  {pengaturan.school_name}
  </h4>
  )}
+ {currentAssignment?.unit_name && (
  <h5 className="text-[12pt] font-black uppercase tracking-tight text-emerald-800 leading-tight mt-0.5">
- {currentAssignment?.unit_name || 'SEKOLAH ISLAM TERPADU'}
+ {currentAssignment.unit_name}
  </h5>
+ )}
  <p className="text-[8pt] font-medium text-slate-600 leading-snug mt-1">
- {pengaturan?.address || ''}
- {pengaturan?.phone ? ` | Telp. ${pengaturan.phone}` : ''}
+ {resolveUnitDetails(currentAssignment?.unit_id || currentAssignment?.unit_name, user)?.address || pengaturan?.address || ''}
+ {(resolveUnitDetails(currentAssignment?.unit_id || currentAssignment?.unit_name, user)?.phone || pengaturan?.phone)
+ ? ` | Telp. ${resolveUnitDetails(currentAssignment?.unit_id || currentAssignment?.unit_name, user)?.phone || pengaturan?.phone}`
+ : ''}
  </p>
  </div>
 
- {/* Logo Kanan: Logo Unit */}
+ {/* Logo Kanan: Logo Unit (100% dari Database & Kebijakan Role) */}
  <div className="flex size-[70px] items-center justify-center mx-auto">
+ {(() => {
+ const resolvedMutabaahUnit = resolveUnitDetails(currentAssignment?.unit_id || currentAssignment?.unit_name, user)
+ const showRightLogo = canRenderUnitLogoForRole(user) && resolvedMutabaahUnit?.logoUrl
+ return showRightLogo ? (
  <img
- src="/assets/logos/smpit.svg"
+ src={resolvedMutabaahUnit.logoUrl}
  alt="Logo Unit"
  className="max-h-[68px] max-w-[68px] object-contain"
  onError={(e) => {
- e.currentTarget.onerror = null
- e.currentTarget.src = resolveSystemLogoUrl(pengaturan?.logo_url)
+ e.currentTarget.style.display = 'none'
  }}
  />
+ ) : null
+ })()}
  </div>
  </div>
 
@@ -1361,10 +1377,10 @@ export default function TeacherMutabaahWeekly({
  </h3>
  <p className="text-xs font-bold text-slate-600 mt-0.5">
  {printRangeMode === 'bulanan'
- ? 'Periode: Bulan September 2026 · Tahun Ajaran 2026/2027'
+ ? `Periode: Bulan ${new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })} · Tahun Ajaran ${pengaturan?.tahun_ajaran_aktif || pengaturan?.tahun_ajaran || `${new Date().getFullYear()}/${new Date().getFullYear() + 1}`}`
  : printRangeMode === 'semester'
- ? 'Periode: Semester 1 (Ganjil) · Tahun Ajaran 2026/2027 (Juli – Desember 2026)'
- : `Pekan: ${days[0]?.day}, ${days[0]?.label} – ${days[6]?.day}, ${days[6]?.label} (Tahun Ajaran 2026/2027)`}
+ ? `Periode: Semester ${pengaturan?.semester_aktif || 'Ganjil'} · Tahun Ajaran ${pengaturan?.tahun_ajaran_aktif || pengaturan?.tahun_ajaran || `${new Date().getFullYear()}/${new Date().getFullYear() + 1}`}`
+ : `Pekan: ${days[0]?.day}, ${days[0]?.label} – ${days[6]?.day}, ${days[6]?.label} (Tahun Ajaran ${pengaturan?.tahun_ajaran_aktif || pengaturan?.tahun_ajaran || `${new Date().getFullYear()}/${new Date().getFullYear() + 1}`})`}
  </p>
  </div>
 
@@ -1599,7 +1615,7 @@ export default function TeacherMutabaahWeekly({
  <strong>Catatan Pembimbing / Evaluasi {printRangeMode === 'bulanan' ? 'Bulanan' : printRangeMode === 'semester' ? 'Semester' : 'Pekanan'}:</strong>
  <p className="italic text-slate-600 mt-0.5">
  {printRangeMode === 'semester'
- ? `Ananda ${previewStudent.name} dinyatakan Tuntas dan Memenuhi Standar Kelulusan Karakter & Pembiasaan Ibadah Semester Ganjil TA 2026/2027. Dipertahankan dan senantiasa ditingkatkan pada semester berikutnya.`
+ ? `Ananda ${previewStudent.name} dinyatakan Tuntas dan Memenuhi Standar Kelulusan Karakter & Pembiasaan Ibadah Semester ${activeSemesterLabel} TA ${activeAcademicYear}. Dipertahankan dan senantiasa ditingkatkan pada semester berikutnya.`
  : printRangeMode === 'bulanan'
  ? `Alhamdulillah, sepanjang periode bulan ini ananda ${previewStudent.name} menunjukkan komitmen ibadah dan akhlak yang sangat baik. Kebiasaan shalat berjamaah dan tilawah Al-Qur'an terpantau konsisten baik di sekolah maupun bersama keluarga di rumah.`
  : `Alhamdulillah, ananda ${previewStudent.name} menunjukkan komitmen ibadah yang positif pada pekan ini. Semoga senantiasa istiqamah dalam menjaga shalat berjamaah dan adab harian.`}
