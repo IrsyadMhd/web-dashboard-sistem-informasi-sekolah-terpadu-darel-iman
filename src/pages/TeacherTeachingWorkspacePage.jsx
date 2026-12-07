@@ -386,19 +386,18 @@ const ATTENDANCE_PEKAN_OPTIONS = [
 ]
 
 const ATTENDANCE_BULAN_OPTIONS = [
-  { value: '07', label: 'Juli 2026 (Awal TA 2026/2027)' },
-  { value: '08', label: 'Agustus 2026' },
-  { value: '09', label: 'September 2026 (Bulan Berjalan)' },
-  { value: '10', label: 'Oktober 2026' },
-  { value: '11', label: 'November 2026' },
-  { value: '12', label: 'Desember 2026 (PAS 1)' },
-  { value: '01', label: 'Januari 2027 (Awal Semester 2)' },
-  { value: '02', label: 'Februari 2027 🌙 (Ramadhan 1448 H)' },
-
-  { value: '03', label: 'Maret 2027 🕌 (Idul Fitri 1448 H)' },
-  { value: '04', label: 'April 2027' },
-  { value: '05', label: 'Mei 2027' },
-  { value: '06', label: 'Juni 2027 (PAT & Rapor Kenaikan Kelas)' },
+  { value: '07', label: 'Juli (Awal Tahun Ajaran)' },
+  { value: '08', label: 'Agustus' },
+  { value: '09', label: 'September' },
+  { value: '10', label: 'Oktober' },
+  { value: '11', label: 'November' },
+  { value: '12', label: 'Desember (PAS Semester 1)' },
+  { value: '01', label: 'Januari (Awal Semester 2)' },
+  { value: '02', label: 'Februari' },
+  { value: '03', label: 'Maret' },
+  { value: '04', label: 'April' },
+  { value: '05', label: 'Mei' },
+  { value: '06', label: 'Juni (PAT & Kenaikan Kelas)' },
 
 ]
 
