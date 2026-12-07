@@ -442,6 +442,20 @@ export default function StudentPortalPage({ section = 'ringkasan' }) {
  const [panelLoading, setPanelLoading] = useState(false)
  const [dashboardModules, setDashboardModules] = useState({})
  const [studentGate, setStudentGate] = useState(null)
+ const isPrivilegedBypass = Boolean(
+ user?.is_superadmin ||
+ roles.some((r) => {
+ const n = String(typeof r === 'string' ? r : (r?.name || '')).trim().toLowerCase()
+ return [
+ 'super admin', 'superadmin', 'super_admin',
+ 'admin', 'administrator',
+ 'yayasan', 'ketua yayasan', 'pengurus yayasan', 'divisi pendidikan',
+ 'kepala sekolah', 'tata usaha', 'tu', 'operator',
+ 'orang tua', 'orang_tua', 'orang-tua', 'orangtua', 'wali murid', 'parent',
+ ].includes(n)
+ })
+ )
+ const effectiveStudentGate = isPrivilegedBypass ? null : studentGate
 
  const load = useCallback(async () => {
  setLoading(true); setError('')
@@ -717,7 +731,7 @@ const KpiCardPastelStyles = {
  <div className="mt-4 flex flex-wrap items-center gap-3" role="tablist" aria-label="Navigasi Modul Portal Siswa">
  {visibleTabs.map(({ id, label, icon: Icon }, idx) => {
  const isActive = activeTab === id
- const tabLocked = !isPortalTabAllowed(id, studentGate)
+ const tabLocked = !isPortalTabAllowed(id, effectiveStudentGate)
  const pastelPalette = [
  'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70',
  'bg-sky-50 text-sky-700 border-sky-200/80 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/70',
@@ -789,15 +803,15 @@ const KpiCardPastelStyles = {
  </div>
  )}
 
- {!panelLoading && isGateLocked(studentGate) && !isPortalTabAllowed(activeTab, studentGate) && (
+ {!panelLoading && isGateLocked(effectiveStudentGate) && !isPortalTabAllowed(activeTab, effectiveStudentGate) && (
  <PortalGateLockBanner
- gate={studentGate}
+ gate={effectiveStudentGate}
  onOpenBills={() => selectTab('bills')}
  onRefresh={load}
  />
  )}
 
- {isPortalTabAllowed(activeTab, studentGate) && (
+ {isPortalTabAllowed(activeTab, effectiveStudentGate) && (
  <>
  {activeTab === 'ringkasan' && (
  <section className="space-y-5">
