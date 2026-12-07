@@ -1,5 +1,5 @@
 import React from 'react'
-import { resolveUnitDetails, resolveSystemLogoUrl, resolveFoundationName } from '../../utils/printHelper'
+import { resolveUnitDetails, resolveSystemLogoUrl, resolveFoundationName, canRenderUnitLogoForRole } from '../../utils/printHelper'
 import { useUnitStore } from '../../stores/unitStore'
 import { usePengaturanStore } from '../../stores/pengaturanStore'
 
@@ -26,6 +26,7 @@ export function PrintHeader({
  const systemLogoUrl = resolveSystemLogoUrl(pengaturan?.logo_url)
  const foundationName = resolveFoundationName(pengaturan?.school_name)
  const isUnit = resolvedUnit.isUnitScope !== false
+ const showUnitLogo = isUnit && canRenderUnitLogoForRole(user)
 
  const currentDateStr = printDate || new Date().toLocaleDateString('id-ID', {
  weekday: 'long',
@@ -47,6 +48,11 @@ export function PrintHeader({
  alt="Logo Lembaga"
  className="max-w-[76px] max-h-[76px] w-auto h-auto object-contain block"
  onError={(e) => {
+ if (!e.target.dataset.fallbackApplied) {
+ e.target.dataset.fallbackApplied = '1'
+ e.target.src = '/assets/logos/yayasan.svg'
+ return
+ }
  e.target.style.display = 'none'
  const fallback = e.target.nextElementSibling
  if (fallback) fallback.style.display = 'flex'
@@ -81,12 +87,9 @@ export function PrintHeader({
  </div>
  </div>
 
- {/* Kolom Kanan: Hanya Tampil jika Unit Pendidikan Spesifik */}
- <div
- className="flex flex-col items-center justify-center w-[90px] text-center"
- style={{ visibility: isUnit ? 'visible' : 'hidden' }}
- >
- {isUnit && resolvedUnit.logoUrl ? (
+ {/* Kolom Kanan: Logo Unit HANYA untuk Kepala Sekolah, Guru, Tata Usaha, Musyrif/Musyrifah */}
+ <div className="flex flex-col items-center justify-center w-[90px] text-center">
+ {showUnitLogo && resolvedUnit.logoUrl ? (
  <>
  <div className="flex items-center justify-center w-[74px] h-[74px]">
  <img
@@ -94,6 +97,11 @@ export function PrintHeader({
  alt={`Logo ${resolvedUnit.unitType}`}
  className="max-w-[74px] max-h-[74px] w-auto h-auto object-contain block"
  onError={(e) => {
+ if (!e.target.dataset.fallbackApplied) {
+ e.target.dataset.fallbackApplied = '1'
+ e.target.src = '/assets/logos/yayasan.svg'
+ return
+ }
  e.target.style.display = 'none'
  const fallback = e.target.nextElementSibling
  if (fallback) fallback.style.display = 'flex'
@@ -107,7 +115,7 @@ export function PrintHeader({
  {resolvedUnit.unitType}
  </div>
  </>
- ) : isUnit ? (
+ ) : showUnitLogo ? (
  <>
  <div className="flex flex-col items-center justify-center w-[74px] h-[74px] bg-emerald-50/90 rounded-xl border-2 border-dashed border-[#047857] text-[#047857] text-center p-1 shadow-2xs">
  <span className="text-[11pt] font-black leading-tight tracking-tight uppercase text-emerald-900">{resolvedUnit.unitType || resolvedUnit.code || 'UNIT'}</span>

@@ -18,7 +18,7 @@ import {
 } from 'lucide-react'
 import { useUnitStore } from '../../stores/unitStore'
 import { useAuthStore } from '../../stores/authStore'
-import { resolveUnitDetails, isCentralOrYayasanRole } from '../../utils/printHelper'
+import { resolveUnitDetails, isCentralOrYayasanRole, canRenderUnitLogoForRole } from '../../utils/printHelper'
 import { PrintHeader } from '../common/PrintHeader'
 import AppModal from '../app/AppModal'
 import {
@@ -176,7 +176,7 @@ export function PrintOptionModal({
               <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="size-9 rounded-xl bg-white dark:bg-slate-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 p-1 flex items-center justify-center shrink-0 shadow-2xs">
-                    {currentUnit.isUnitScope !== false && currentUnit.logoUrl ? (
+                    {currentUnit.isUnitScope !== false && canRenderUnitLogoForRole(user) && currentUnit.logoUrl ? (
                       <img
                         src={currentUnit.logoUrl}
                         alt={currentUnit.unitType}
