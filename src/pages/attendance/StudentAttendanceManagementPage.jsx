@@ -225,6 +225,9 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  if (permRes.status === 'fulfilled') {
  const raw = permRes.value?.data?.data || permRes.value?.data || []
  setPermissions(Array.isArray(raw) ? raw : [])
+ } else if (activeTab === 'verifikasi' && permRes.reason?.response?.status === 403) {
+ setPermissions([])
+ toastError('Akses Ditolak (403)', permRes.reason?.response?.data?.message || 'Anda tidak memiliki hak akses untuk melihat daftar verifikasi izin.')
  }
  if (corrRes.status === 'fulfilled') {
  const raw = corrRes.value?.data?.data || corrRes.value?.data || []
@@ -318,7 +321,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  }
 
  const handleConfirmPermReview = async () => {
- if (!selectedItem) return
+ if (!selectedItem || busy) return
  setBusy(true)
  try {
  await lmsPresensiService.reviewPermission(selectedItem.id, {
@@ -1357,14 +1360,16 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  {getStatusBadge(item.status)}
  </TableCell>
  <TableCell className="text-right" onClick={(e) => e.stopPropagation()}>
+ {['pending', 'submitted', 'reviewing', 'needs_revision'].includes(String(item.status || '').toLowerCase()) ? (
  <div className="flex items-center justify-end gap-2">
  {/* Setujui Button */}
  <div className="group relative inline-flex">
  <button
  type="button"
+ disabled={busy}
  title="Setujui Izin"
  aria-label="Setujui Izin"
- className="flex size-8 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-600 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer"
+ className="flex size-8 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-600 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer disabled:opacity-50"
  onClick={(e) => {
  e.stopPropagation()
  handleOpenPermReview(item, 'approved')
@@ -1382,9 +1387,10 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  <div className="group relative inline-flex">
  <button
  type="button"
+ disabled={busy}
  title="Tolak Izin"
  aria-label="Tolak Izin"
- className="flex size-8 items-center justify-center rounded-xl bg-rose-100/90 text-rose-600 hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer"
+ className="flex size-8 items-center justify-center rounded-xl bg-rose-100/90 text-rose-600 hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer disabled:opacity-50"
  onClick={(e) => {
  e.stopPropagation()
  handleOpenPermReview(item, 'rejected')
@@ -1398,6 +1404,11 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  </div>
  </div>
  </div>
+ ) : (
+ <span className="inline-flex items-center rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+ Sudah Diproses
+ </span>
+ )}
  </TableCell>
  </TableRow>
  )

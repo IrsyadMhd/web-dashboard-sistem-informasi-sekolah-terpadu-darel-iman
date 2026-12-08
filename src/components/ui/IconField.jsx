@@ -22,6 +22,7 @@ export const IconInput = React.forwardRef(function IconInput(
   const shouldSkip =
     hideIcon ||
     SKIP_ICON_TYPES.has(normalizedType) ||
+    (!ExplicitIcon && normalizedType === 'number' && /\btext-center\b/.test(className)) ||
     (!ExplicitIcon && hasManualLeftIconPadding(className))
 
   if (shouldSkip) {

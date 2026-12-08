@@ -54,6 +54,7 @@ export function resolveFieldIcon({
   if (t === 'file') return Upload
 
   // 2. High-precision semantic keywords
+  if (/\b(urutkan|urutan|sortir|sort|order)\b/.test(haystack)) return Filter
   if (/\b(email|e mail|surel)\b/.test(haystack)) return Mail
   if (/\b(password|sandi|passphrase|pin|token|secret|api key|kunci)\b/.test(haystack)) return Lock
   if (/\b(username|user name|handle)\b/.test(haystack)) return AtSign
@@ -74,14 +75,14 @@ export function resolveFieldIcon({
   if (/\b(status|kondisi|kehadiran|presensi|verifikasi|persetujuan|approval|prioritas|aktif|publikasi)\b/.test(haystack)) return CircleDot
   if (/\b(catatan|keterangan|deskripsi|alasan|komentar|instruksi|notes|note|ringkasan|pembahasan|evaluasi|pesan|isi|konten|tindak lanjut|kendala|solusi|prestasi|pelanggaran|riwayat|saran|feedback|pertanyaan|jawaban|bio|visi|misi|motto)\b/.test(haystack)) return NotebookPen
   if (/\b(nis|nisn|nip|nik|nuptk|kk|akta|kode|code|no induk|nomor induk|sk|sertifikat|judul|title|perihal|slug|id)\b/.test(haystack)) return FileText
-  if (/\b(jumlah|kuota|kapasitas|nilai|skor|score|poin|point|bobot|kkm|persen|urutan|order|nomor|no |angka|limit|maks|min|max|anak ke|saudara|tinggi|berat|usia|umur|page|halaman|baris|total)\b/.test(haystack)) return Hash
+  if (/\b(jumlah|kuota|kapasitas|poin|point|bobot|kkm|persen|nomor|no |angka|limit|maks|min|max|anak ke|saudara|tinggi|berat|usia|umur|total)\b/.test(haystack)) return tag === 'select' ? Filter : Hash
   if (/\b(nama|name|panggilan|lengkap|author|penulis|penerima|pengirim|gender|kelamin|agama|pekerjaan|pendidikan)\b/.test(haystack)) return User
   if (/\b(kategori|jenis|tipe|type|label|tag|kelompok|grup|group|program|jalur|metode|sumber|filter)\b/.test(haystack)) return Tag
 
   // 3. Fallback by HTML type or element tag
+  if (tag === 'select') return Filter
   if (t === 'number') return Hash
   if (tag === 'textarea') return NotebookPen
-  if (tag === 'select') return Filter
   return FileText
 }
 
