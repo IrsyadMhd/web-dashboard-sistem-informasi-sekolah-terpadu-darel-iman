@@ -827,27 +827,28 @@ export default function NewsManagementPage() {
  />
  </div>
 
- {/* BARIS 2: CARD FILTER (DILENGKAPI DENGAN SEARCH, DROPDOWN UNIT DARI DATABASE & PERPAGE SELECTOR) */}
- <div className="flex flex-col gap-3 bg-slate-50/50 dark:bg-slate-900/50 p-4 dark:bg-emerald-950/20 lg:flex-row lg:items-center lg:justify-between border-b border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60">
+ {/* BARIS 2: CARD FILTER (HEROUI STANDARD — BORDER 2PX #b6f6d9 & TINGGI SERAGAM h-10) */}
+ <div className="flex flex-col gap-3 bg-emerald-50/35 dark:bg-emerald-950/20 px-5 py-4 lg:flex-row lg:items-center lg:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60">
  {/* Search Input */}
- <div className="relative min-w-[240px] flex-1 sm:w-72">
- <Search className="absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
+ <div className="relative min-w-[240px] flex-1 lg:max-w-md">
+ <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
  <input
  type="text"
  value={filters.search}
  onChange={(e) => setFilters({ ...filters, search: e.target.value, page: 1 })}
  placeholder="Cari judul, ringkasan, atau isi berita..."
- className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white pl-9 pr-3.5 py-2 text-xs font-semibold focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 pl-10 pr-3.5 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
  />
  </div>
 
  {/* Filters & perPage Selector */}
- <div className="flex flex-wrap items-center gap-2 lg:ml-auto">
+ <div className="flex flex-wrap items-center gap-2.5 lg:ml-auto">
  {roleAnalysis.isGlobalAdmin && (
  <CustomSelect
  value={filters.unit_id}
  onChange={(e) => setFilters({ ...filters, unit_id: e.target.value, page: 1 })}
- className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
+ aria-label="Filter Unit Sekolah"
+ className="h-10 min-w-[155px] rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
  >
  <option value="all">Semua Unit</option>
  {unitOptions.map((u) => (
@@ -861,7 +862,8 @@ export default function NewsManagementPage() {
  <CustomSelect
  value={filters.kategori}
  onChange={(e) => setFilters({ ...filters, kategori: e.target.value, page: 1 })}
- className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
+ aria-label="Filter Kategori Berita"
+ className="h-10 min-w-[145px] rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
  >
  <option value="all">Semua Kategori</option>
  {CATEGORY_OPTIONS.map((c) => (
@@ -874,7 +876,8 @@ export default function NewsManagementPage() {
  <CustomSelect
  value={filters.status}
  onChange={(e) => setFilters({ ...filters, status: e.target.value, page: 1 })}
- className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
+ aria-label="Filter Status Publikasi"
+ className="h-10 min-w-[135px] rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
  >
  <option value="all">Semua Status</option>
  <option value="Dipublikasikan">Dipublikasikan</option>
@@ -885,7 +888,8 @@ export default function NewsManagementPage() {
  <CustomSelect
  value={filters.per_page}
  onChange={(e) => setFilters({ ...filters, per_page: Number(e.target.value), page: 1 })}
- className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
+ aria-label="Jumlah Baris Per Halaman"
+ className="h-10 min-w-[105px] rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
  >
  <option value={10}>10 / hal</option>
  <option value={20}>20 / hal</option>

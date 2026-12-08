@@ -1435,6 +1435,7 @@ export default function TeacherTeachingWorkspacePage() {
   }, [showCommandPalette, showAttendanceMethodModal, showPresensiModal, showFaceModal, showModal, showDetailModal, showTahfizhDetail, showExportModal, showAktivitasModal])
 
   const [initialReady, setInitialReady] = useState(false)
+  const savingGradesRef = useRef(false)
 
   useEffect(() => {
     if (!initialReady) return
@@ -1442,12 +1443,23 @@ export default function TeacherTeachingWorkspacePage() {
       fetchSchedules()
       fetchStudentsForClass()
     }
-    if (activeTab === 'presensi') fetchStudentsForClass()
+    if (activeTab === 'presensi') {
+      Promise.resolve(fetchStudentsForClass()).then(() => {
+        const targetSch = presensiModalSchedule || getCurrentSchedule()
+        if (targetSch?.id) {
+          void fetchAttendanceForSchedule(targetSch)
+        }
+      })
+    }
     if (activeTab === 'penugasan') {
       fetchAssignments()
       if (materials.length === 0) fetchMaterials()
     }
-    if (activeTab === 'penilaian') { fetchStudentsForClass(); fetchGrades(); }
+    if (activeTab === 'penilaian') {
+      Promise.resolve(fetchStudentsForClass()).then(() => {
+        void fetchGrades()
+      })
+    }
     if (activeTab === 'tahfizh' || activeTab === 'rekapan-tahfizh') {
       if (!canAccessTahfizh) {
         setSearchParams((prev) => {
@@ -2282,12 +2294,12 @@ export default function TeacherTeachingWorkspacePage() {
 
     // 2. Find schedule matching current selected class
     const classId = getCurrentClassId()
-    if (classId) {
+    if (classId && classId !== 'all') {
       const matchingSchedule = pool.find((schedule) => {
         const scheduleClassId = schedule.class_id || schedule.kelas_id || schedule.kelas?.id || schedule.class?.id
         return scheduleClassId && (String(scheduleClassId) === String(classId) || String(schedule.kelas?.id) === String(classId) || String(schedule.class?.id) === String(classId))
       })
-      if (matchingSchedule) return matchingSchedule
+      return matchingSchedule || null
     }
 
     return activeOngoing || schedules[0] || pool[0] || null
@@ -2682,10 +2694,28 @@ export default function TeacherTeachingWorkspacePage() {
     return `${year}-${month}-${day}`
   }
 
-  const autoSaveAttendanceRecord = async (studentToSave, status = 'Hadir', method = 'QR Code Kartu Siswa', notes = '') => {
+  const autoSaveAttendanceRecord = async (studentToSave, status = 'Hadir', method = 'QR Code Kartu Siswa', notes = '', previousRow = null) => {
     if (!studentToSave?.id) return
     const activeSchedule = presensiModalSchedule || getCurrentSchedule()
-    if (!activeSchedule?.id) return
+    const rollbackRow = () => {
+      setAttendanceData((prev) => ({
+        ...prev,
+        [studentToSave.id]: previousRow || { status: 'Belum Dicatat', notes: '', check_in_time: '', method: '' },
+      }))
+    }
+    if (!activeSchedule?.id) {
+      rollbackRow()
+      setAutoSaveStatus('error')
+      addToast('warning', 'Jadwal Tidak Aktif', 'Tidak ada jadwal KBM yang cocok untuk rombel ini hari ini.')
+      return
+    }
+    const scheduleClassId = activeSchedule.kelas_id || activeSchedule.class_id || activeSchedule.kelas?.id || activeSchedule.class?.id
+    if (selectedClass && selectedClass !== 'all' && scheduleClassId && String(scheduleClassId) !== String(selectedClass)) {
+      rollbackRow()
+      setAutoSaveStatus('error')
+      addToast('warning', 'Jadwal Tidak Sesuai Rombel', 'Jadwal aktif berbeda dengan rombel yang dipilih. Silakan pilih jadwal sesuai rombel.')
+      return
+    }
 
     try {
       setAutoSaveStatus('saving')
@@ -2707,12 +2737,15 @@ export default function TeacherTeachingWorkspacePage() {
       setAutoSaveStatus('saved')
     } catch (err) {
       console.warn('Auto-save single attendance error:', err)
+      rollbackRow()
       setAutoSaveStatus('error')
+      addToast('error', 'Gagal Menyimpan Presensi', err?.response?.data?.message || 'Presensi tidak dapat disimpan ke server.')
     }
   }
 
   const markStudentAttendance = (student, method = 'Checklist Guru', status = 'Hadir') => {
     if (!student) return
+    const previousRow = attendanceData[student.id] ? { ...attendanceData[student.id] } : { status: 'Belum Dicatat', notes: '', check_in_time: '', method: '' }
     const checkInTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB'
     setAttendanceData((previous) => ({
       ...previous,
@@ -2724,8 +2757,8 @@ export default function TeacherTeachingWorkspacePage() {
         notes: `Dicatat melalui ${method}`,
       },
     }))
-    // Auto-save langsung ke server secara real-time
-    autoSaveAttendanceRecord(student, status, method, `Dicatat melalui ${method}`)
+    // Auto-save langsung ke server secara real-time dengan rollback jika ditolak
+    autoSaveAttendanceRecord(student, status, method, `Dicatat melalui ${method}`, previousRow)
   }
 
   const toggleStudentChecklist = (student, checked) => {
@@ -3845,6 +3878,7 @@ export default function TeacherTeachingWorkspacePage() {
   }
 
   const handleSaveGradesBulk = async () => {
+    if (savingGradesRef.current) return
     const classId = getCurrentClassId()
     const subjectId = getCurrentSubjectId()
 
@@ -3853,6 +3887,7 @@ export default function TeacherTeachingWorkspacePage() {
       return
     }
 
+    savingGradesRef.current = true
     try {
       const payload = {
         class_id: classId,
@@ -3882,7 +3917,20 @@ export default function TeacherTeachingWorkspacePage() {
               quiz_details: quizDetails,
             },
           }
-        }),
+        }).filter((row) =>
+          row.nilai_tugas !== null ||
+          row.nilai_kuis !== null ||
+          row.nilai_uts !== null ||
+          row.nilai_uas !== null ||
+          row.nilai_akhir !== null ||
+          (row.catatan && row.catatan.trim() !== '') ||
+          row.metadata.task_details.length > 0 ||
+          row.metadata.quiz_details.length > 0
+        ),
+      }
+      if (payload.grades.length === 0) {
+        addToast('warning', 'Belum Ada Nilai', 'Isi minimal satu nilai atau catatan siswa terlebih dahulu.')
+        return
       }
       const response = await api.post('/teacher/grades', payload)
       setUnlockedGradeRows({})
@@ -3891,6 +3939,8 @@ export default function TeacherTeachingWorkspacePage() {
     } catch (err) {
       const message = err?.response?.data?.message || 'Gagal menyimpan daftar nilai.'
       addToast('error', 'Gagal Simpan', message)
+    } finally {
+      savingGradesRef.current = false
     }
   }
 
@@ -5715,11 +5765,31 @@ export default function TeacherTeachingWorkspacePage() {
   // Handler interaksi 2-arah: saat memilih Rombel
   const handleWorkspaceClassChange = (newClassId) => {
     setSelectedClass(newClassId)
-    fetchStudentsForClass(newClassId)
+
+    // Sinkronkan jadwal aktif agar tidak terjadi stale class_schedule_id lintas rombel
+    const pool = (allTeacherSchedules && allTeacherSchedules.length > 0) ? allTeacherSchedules : schedules
+    const matchedSchedule = (newClassId && newClassId !== 'all')
+      ? (pool.find((s) => {
+          const sClassId = s.class_id || s.kelas_id || s.kelas?.id || s.class?.id
+          return String(sClassId) === String(newClassId) && calculateScheduleStatus(s, selectedDate).isActive
+        }) || pool.find((s) => {
+          const sClassId = s.class_id || s.kelas_id || s.kelas?.id || s.class?.id
+          return String(sClassId) === String(newClassId)
+        }) || null)
+      : null
+    setPresensiModalSchedule(matchedSchedule)
+
+    Promise.resolve(fetchStudentsForClass(newClassId)).then(() => {
+      if (activeTab === 'presensi' && matchedSchedule?.id) {
+        void fetchAttendanceForSchedule(matchedSchedule)
+      }
+      if (activeTab === 'penilaian') {
+        void fetchGrades()
+      }
+    })
 
     // Jika memilih kelas spesifik: cek mata pelajaran yang ada di kelas ini
     if (newClassId && newClassId !== 'all') {
-      const pool = (allTeacherSchedules && allTeacherSchedules.length > 0) ? allTeacherSchedules : schedules
       const classSubjects = []
       const seen = new Set()
       pool.forEach((s) => {
@@ -9312,6 +9382,7 @@ export default function TeacherTeachingWorkspacePage() {
                             <td className="p-3 text-center">
                               <IconInput
                                 type="number"
+                                hideIcon
                                 disabled={!isRowEditable}
                                 value={grade.nilai_tugas ?? ''}
                                 onChange={(e) => {
@@ -9326,6 +9397,7 @@ export default function TeacherTeachingWorkspacePage() {
                             <td className="p-3 text-center bg-violet-50/30 dark:bg-violet-950/10">
                               <IconInput
                                 type="number"
+                                hideIcon
                                 disabled={!isRowEditable}
                                 value={grade.nilai_kuis ?? ''}
                                 onChange={(e) => {
@@ -9340,6 +9412,7 @@ export default function TeacherTeachingWorkspacePage() {
                             <td className="p-3 text-center">
                               <IconInput
                                 type="number"
+                                hideIcon
                                 disabled={!isRowEditable}
                                 value={grade.nilai_uts ?? ''}
                                 onChange={(e) => {
@@ -9354,6 +9427,7 @@ export default function TeacherTeachingWorkspacePage() {
                             <td className="p-3 text-center">
                               <IconInput
                                 type="number"
+                                hideIcon
                                 disabled={!isRowEditable}
                                 value={grade.nilai_uas ?? ''}
                                 onChange={(e) => {
