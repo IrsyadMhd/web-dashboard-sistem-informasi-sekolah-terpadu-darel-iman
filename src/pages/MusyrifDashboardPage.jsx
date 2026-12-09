@@ -736,6 +736,50 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  }
  }
 
+ const handleReviewSubmittedPermit = async (permit, action) => {
+ const isApprove = action === 'approve'
+ const result = await Swal.fire({
+ icon: isApprove ? 'question' : 'warning',
+ title: isApprove ? 'Setujui Pengajuan Izin Asrama?' : 'Tolak Pengajuan Izin Asrama?',
+ text: `Santri: ${permit.student_name || permit.student?.full_name || '-'} (${permit.permit_number || '-'})`,
+ input: 'text',
+ inputLabel: isApprove ? 'Catatan Persetujuan (Opsional)' : 'Alasan Penolakan *',
+ inputPlaceholder: isApprove ? 'Catatan musyrif (opsional)...' : 'Tuliskan alasan penolakan izin...',
+ showCancelButton: true,
+ confirmButtonText: isApprove ? 'Ya, Setujui' : 'Ya, Tolak',
+ cancelButtonText: 'Batal',
+ confirmButtonColor: isApprove ? '#059669' : '#e11d48',
+ preConfirm: (val) => {
+ if (!isApprove && !String(val || '').trim()) {
+ Swal.showValidationMessage('Alasan penolakan wajib diisi.')
+ return false
+ }
+ return val || ''
+ },
+ })
+ if (!result.isConfirmed) return
+ try {
+ const res = await api.post(`/musyrif/permits/${permit.id}/review`, {
+ action,
+ notes: result.value || '',
+ })
+ Swal.fire({
+ icon: 'success',
+ title: isApprove ? 'Izin Asrama Disetujui' : 'Izin Asrama Ditolak',
+ text: res.data?.message || 'Status pengajuan izin berhasil diperbarui.',
+ timer: 2000,
+ showConfirmButton: false,
+ })
+ fetchDormitoryPermits()
+ } catch (err) {
+ Swal.fire({
+ icon: 'error',
+ title: 'Gagal Memproses Pengajuan',
+ text: err.response?.data?.message || 'Terjadi kesalahan sistem.',
+ })
+ }
+ }
+
  const handleReviewExtensionSubmit = async (e) => {
  e.preventDefault()
  if (!selectedPermitForReview) return
@@ -2837,8 +2881,19 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  sortable: true,
  render: (p) => {
  const isReturned = p.status === 'returned' || p.status === 'kembali'
+ const isSubmitted = p.status === 'diajukan'
+ const isRejected = p.status === 'ditolak'
  return (
  <div>
+ {isSubmitted ? (
+ <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+ ● Menunggu Approval
+ </span>
+ ) : isRejected ? (
+ <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">
+ ● Ditolak
+ </span>
+ ) : (
  <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold ${
  p.presence_status === 'berobat'
  ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
@@ -2850,6 +2905,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  }`}>
  ● {p.presence_status === 'berobat' ? 'Sedang Berobat' : p.presence_status === 'di_luar' ? 'Sedang di Luar' : p.presence_status === 'pulang' ? 'Pulang ke Rumah' : 'Di Pondok'}
  </span>
+ )}
  {isReturned && (
  <div className="mt-1">
  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800">
@@ -2868,6 +2924,24 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  const isCurrentlyOut = p.status === 'active' || p.status === 'approved' || p.status === 'keluar'
  return (
  <div className="flex items-center justify-end gap-1.5 flex-wrap">
+ {p.status === 'diajukan' && (
+ <>
+ <button
+ type="button"
+ onClick={() => handleReviewSubmittedPermit(p, 'approve')}
+ className="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-600 font-bold text-xs shadow-sm inline-flex items-center gap-1 transition active:scale-95 cursor-pointer"
+ >
+ <Check className="w-3 h-3" /> Setujui
+ </button>
+ <button
+ type="button"
+ onClick={() => handleReviewSubmittedPermit(p, 'reject')}
+ className="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 font-bold text-xs shadow-sm inline-flex items-center gap-1 transition active:scale-95 cursor-pointer"
+ >
+ <X className="w-3 h-3" /> Tolak
+ </button>
+ </>
+ )}
  {(p.status === 'disetujui' && (p.presence_status === 'di_pondok' || !p.actual_departure_at)) && (
  <button
  type="button"

@@ -1,7 +1,8 @@
 import AppPagination from '../../components/app/AppPagination'
 import CustomSelect from '../../components/ui/CustomSelect'
 import { HeroUiHeader } from '../../components/ui/HeroUiHeader'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useAuthStore } from '../../stores/authStore'
 import { useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -92,6 +93,19 @@ import PageContainer from '../../components/app/PageContainer'
 
 
 export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }) {
+ const authUser = useAuthStore((s) => s.user)
+ const canAccessCorrections = useMemo(() => {
+ const perms = Array.isArray(authUser?.permissions) ? authUser.permissions : []
+ const roles = Array.isArray(authUser?.roles)
+ ? authUser.roles.map((r) => String(typeof r === 'string' ? r : r?.name || '').toLowerCase())
+ : []
+ if (roles.some((r) => ['super_admin', 'super admin', 'admin', 'kepala_sekolah', 'kepala sekolah', 'wakur', 'waka kurikulum', 'guru', 'wali kelas', 'wali_kelas'].includes(r))) {
+ return true
+ }
+ return perms.some((p) => ['lesson_attendance.correct', 'lesson_attendance.unlock', 'homeroom_attendance.view'].includes(p))
+ }, [authUser])
+ const permReviewInFlightRef = useRef(false)
+ const corrReviewInFlightRef = useRef(false)
  const [searchParams, setSearchParams] = useSearchParams()
  const activeTab = searchParams.get('tab') || initialTab
  const toast = useToast()
@@ -205,9 +219,11 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  lmsPresensiService.getHomeroomPermissions({
  status: activeTab === 'verifikasi' && permStatusFilter !== 'all' ? permStatusFilter : undefined,
  }),
- lmsPresensiService.getCorrections({
+ canAccessCorrections
+ ? lmsPresensiService.getCorrections({
  status: activeTab === 'koreksi' && corrStatusFilter !== 'all' ? corrStatusFilter : undefined,
- }),
+ })
+ : Promise.resolve({ skipped: true }),
  lmsPresensiService.getFollowUps({
  status: activeTab === 'tindak-lanjut' && followUpStatusFilter !== 'all' ? followUpStatusFilter : undefined,
  }),
@@ -230,8 +246,12 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  toastError('Akses Ditolak (403)', permRes.reason?.response?.data?.message || 'Anda tidak memiliki hak akses untuk melihat daftar verifikasi izin.')
  }
  if (corrRes.status === 'fulfilled') {
+ if (corrRes.value?.skipped) {
+ setCorrections([])
+ } else {
  const raw = corrRes.value?.data?.data || corrRes.value?.data || []
  setCorrections(Array.isArray(raw) ? raw : [])
+ }
  }
  if (followUpRes.status === 'fulfilled') {
  const raw = followUpRes.value?.data?.data || followUpRes.value?.data || []
@@ -242,7 +262,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  } finally {
  setLoading(false)
  }
- }, [activeTab, selectedMonth, selectedSubjectId, selectedTeacherId, selectedClassId, selectedSessionDate, permStatusFilter, corrStatusFilter, followUpStatusFilter])
+ }, [activeTab, canAccessCorrections, selectedMonth, selectedSubjectId, selectedTeacherId, selectedClassId, selectedSessionDate, permStatusFilter, corrStatusFilter, followUpStatusFilter])
 
  useEffect(() => {
  loadData()
@@ -321,7 +341,8 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  }
 
  const handleConfirmPermReview = async () => {
- if (!selectedItem || busy) return
+ if (!selectedItem || permReviewInFlightRef.current || busy) return
+ permReviewInFlightRef.current = true
  setBusy(true)
  try {
  await lmsPresensiService.reviewPermission(selectedItem.id, {
@@ -341,6 +362,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  err.response?.data?.message || 'Terjadi kesalahan saat memproses izin.'
  )
  } finally {
+ permReviewInFlightRef.current = false
  setBusy(false)
  }
  }
@@ -353,7 +375,8 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  }
 
  const handleConfirmCorrReview = async () => {
- if (!selectedItem) return
+ if (!selectedItem || corrReviewInFlightRef.current || busy) return
+ corrReviewInFlightRef.current = true
  setBusy(true)
  try {
  await lmsPresensiService.reviewCorrection(selectedItem.id, {
@@ -372,6 +395,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  err.response?.data?.message || 'Terjadi kesalahan saat memproses koreksi presensi.'
  )
  } finally {
+ corrReviewInFlightRef.current = false
  setBusy(false)
  }
  }
@@ -789,6 +813,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  onClick={() => handleTabChange('verifikasi')}
  ctaText="Buka Tab"
  />
+ {canAccessCorrections && (
  <KpiStatCard
  icon={FileEdit}
  title="Koreksi Presensi"
@@ -799,6 +824,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  onClick={() => handleTabChange('koreksi')}
  ctaText="Buka Tab"
  />
+ )}
  <KpiStatCard
  icon={ShieldAlert}
  title="Tindak Lanjut"
@@ -820,7 +846,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
    { id: 'rekap', label: 'Rekap Matriks', icon: Users, count: metrics.recapTotal },
    { id: 'sesi-pelajaran', label: 'Sesi Pelajaran', icon: BookOpen, count: metrics.sessionTotal },
    { id: 'verifikasi', label: 'Verifikasi Izin', icon: FileCheck2, count: metrics.permPending },
-   { id: 'koreksi', label: 'Koreksi Presensi', icon: FileEdit, count: metrics.corrPending },
+   ...(canAccessCorrections ? [{ id: 'koreksi', label: 'Koreksi Presensi', icon: FileEdit, count: metrics.corrPending }] : []),
    { id: 'tindak-lanjut', label: 'Tindak Lanjut', icon: ShieldAlert, count: metrics.followUpOpen },
  ].map(({ id, label: tabLabel, icon: TabIcon, count }) => {
    const isActive = activeTab === id
@@ -1689,6 +1715,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  iconOnly
  className="rounded-xl"
  pending={busy}
+ disabled={busy}
  onClick={handleConfirmPermReview}
  aria-label={reviewAction === 'approved' ? 'Setujui Izin' : 'Tolak Izin'}
  >
@@ -1751,6 +1778,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  iconOnly
  className="rounded-xl"
  pending={busy}
+ disabled={busy}
  onClick={handleConfirmCorrReview}
  aria-label={reviewAction === 'approved' ? 'Setujui Koreksi' : 'Tolak Koreksi'}
  >
