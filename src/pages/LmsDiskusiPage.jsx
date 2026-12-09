@@ -1769,8 +1769,8 @@ export default function LmsDiskusiPage({ embedded = false, hideBreadcrumb = fals
           data={dataDiskusi}
           isLoading={loading}
           search={searchInput}
-          onSearchChange={(e) => {
-            setSearchInput(e.target.value)
+          onSearchChange={(val) => {
+            setSearchInput(typeof val === 'string' ? val : (val?.target?.value ?? ''))
             setPage(1)
           }}
           searchPlaceholder="Cari judul diskusi, deskripsi pemantik, atau kategori..."

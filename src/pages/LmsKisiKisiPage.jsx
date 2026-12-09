@@ -1280,7 +1280,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
             />
           }
           search={searchInput}
-          onSearchChange={(e) => setSearchInput(e.target.value)}
+          onSearchChange={(val) => setSearchInput(typeof val === 'string' ? val : (val?.target?.value ?? ''))}
           searchPlaceholder="Cari judul kisi-kisi, indikator CP/TP, KD, atau level kognitif..."
           filters={
             <div className="flex flex-wrap items-center gap-2 w-full">

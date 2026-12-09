@@ -797,7 +797,7 @@ export default function MasterDataDinamisPage() {
             ) : null
           }
           search={searchQuery}
-          onSearchChange={(e) => setSearchQuery(e.target.value)}
+          onSearchChange={(val) => setSearchQuery(typeof val === 'string' ? val : (val?.target?.value ?? ''))}
           searchPlaceholder="Cari nama opsi atau kode kanonik..."
           filters={
             <div className="w-full sm:w-64">

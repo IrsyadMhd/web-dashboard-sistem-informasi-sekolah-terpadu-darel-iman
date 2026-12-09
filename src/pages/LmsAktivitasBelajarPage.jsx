@@ -1214,8 +1214,8 @@ export default function LmsAktivitasBelajarPage({ embedded = false, hideBreadcru
           countLabel="data"
           actions={pageActions}
           search={search}
-          onSearchChange={(e) => {
-            setSearch(e.target.value)
+          onSearchChange={(val) => {
+            setSearch(typeof val === 'string' ? val : (val?.target?.value ?? ''))
             setPage(1)
           }}
           searchPlaceholder="Cari nama aktivitas, instruksi, atau modul..."

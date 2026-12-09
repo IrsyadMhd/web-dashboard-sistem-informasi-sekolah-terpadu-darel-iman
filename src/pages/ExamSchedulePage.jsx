@@ -1164,8 +1164,8 @@ export default function ExamSchedulePage() {
             </>
           }
           search={searchInput}
-          onSearchChange={(e) => {
-            setSearchInput(e.target.value)
+          onSearchChange={(val) => {
+            setSearchInput(typeof val === 'string' ? val : (val?.target?.value ?? ''))
             setPage(1)
           }}
           searchPlaceholder="Cari mapel, kelas, pengawas, ruang..."

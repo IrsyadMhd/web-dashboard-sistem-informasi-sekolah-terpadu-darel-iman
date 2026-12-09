@@ -1327,8 +1327,8 @@ export default function LmsMediaPage({ embedded = false, hideBreadcrumb = false,
           countLabel={`${pagination.total} Data`}
           actions={pageActions}
           search={search}
-          onSearchChange={(e) => {
-            setSearch(e.target.value)
+          onSearchChange={(val) => {
+            setSearch(typeof val === 'string' ? val : (val?.target?.value ?? ''))
             setPage(1)
           }}
           searchPlaceholder="Cari nama media, deskripsi, atau materi..."
