@@ -1013,8 +1013,8 @@ export default function LmsPengumpulanTugasPage({ embedded = false, hideBreadcru
           countLabel={`${pagination.total || dataPengumpulan.length} Data`}
           actions={pageActions}
           search={search}
-          onSearchChange={(e) => {
-            setSearch(e.target.value)
+          onSearchChange={(val) => {
+            setSearch(typeof val === 'string' ? val : (val?.target?.value ?? ''))
             setPage(1)
           }}
           searchPlaceholder="Cari siswa, tugas, catatan, berkas..."

@@ -1735,8 +1735,9 @@ export default function LmsUjianPage({
           data={dataList}
           isLoading={loading}
           search={filters.search}
-          onSearchChange={(e) => {
-            setFilters((prev) => ({ ...prev, search: e.target.value }))
+          onSearchChange={(val) => {
+            const nextVal = typeof val === 'string' ? val : (val?.target?.value ?? '')
+            setFilters((prev) => ({ ...prev, search: nextVal }))
           }}
           searchPlaceholder="Cari judul ujian CBT, kisi-kisi, mata pelajaran, atau instruksi..."
           serverControlled={true}
