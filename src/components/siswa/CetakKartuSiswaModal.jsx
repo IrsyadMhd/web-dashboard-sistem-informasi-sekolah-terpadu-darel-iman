@@ -484,7 +484,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  bodyClassName="p-0 space-y-0 flex flex-col min-h-0 overflow-hidden"
  headerActions={
  showSettings ? (
- <button type="button" onClick={saveTemplate} disabled={isSaving} className="hidden h-9 items-center gap-2 rounded-xl bg-slate-200 hover:bg-slate-300 hover:bg-slate-200 hover:bg-slate-300 px-4 text-xs font-black text-white disabled:opacity-60 sm:flex cursor-pointer transition-all border border-white/30 backdrop-blur-md shadow-xs">
+ <button type="button" onClick={saveTemplate} disabled={isSaving} className="hidden h-9 items-center gap-2 rounded-xl bg-white/20 hover:bg-white/30 px-4 text-xs font-black text-white disabled:opacity-60 sm:flex cursor-pointer transition-all border border-white/30 backdrop-blur-md shadow-xs">
  {isSaving ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <FaBookmark />} {isSaving ? 'Menyimpan...' : 'Simpan Pilihan'}
  </button>
  ) : null

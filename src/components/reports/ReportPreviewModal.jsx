@@ -27,7 +27,7 @@ export function ReportPreviewModal({ isOpen, onClose, reportData, onPrint, onExp
  <button
  type="button"
  onClick={onPrint}
- className="h-9 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 hover:bg-slate-200 hover:bg-slate-300 text-white border border-white/25 text-xs font-black transition-all inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
+ className="h-9 px-3 rounded-xl bg-white/20 hover:bg-white/30 text-white border border-white/25 text-xs font-black transition-all inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
  >
  <Printer className="h-3.5 w-3.5" />
  <span>Cetak</span>

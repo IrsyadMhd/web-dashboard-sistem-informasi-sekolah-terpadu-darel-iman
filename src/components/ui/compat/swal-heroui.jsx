@@ -2,6 +2,7 @@ import React from 'react'
 import CustomSelect from '@/components/ui/CustomSelect'
 import { createRoot } from 'react-dom/client'
 import { Modal as HeroModal } from '@heroui/react'
+import { AlertTriangle, CheckCircle2, Info, X, XCircle } from 'lucide-react'
 import { globalToast as toast } from '../../app/ToastProvider'
 import { Button } from '../button'
 import { IconInput } from '@/components/ui/IconField'
@@ -247,7 +248,35 @@ export const Swal = {
  })
  }
 
- const isDanger = isDestructive || (confirmButtonText && /hapus|delete|keluar|reset/i.test(confirmButtonText))
+ const isDanger = isDestructive || icon === 'error' || (confirmButtonText && /hapus|delete|keluar|reset/i.test(confirmButtonText))
+ const isWarning = !isDanger && icon === 'warning'
+ const isSuccess = !isDanger && !isWarning && icon === 'success'
+
+ const accentBarClass = isDanger
+   ? 'from-rose-500 via-rose-600 to-red-700'
+   : isWarning
+     ? 'from-amber-400 via-amber-500 to-orange-600'
+     : 'from-emerald-500 via-teal-400 to-emerald-600'
+
+ const headerGradientClass = isDanger
+   ? 'from-rose-600 via-rose-600 to-red-700'
+   : isWarning
+     ? 'from-amber-500 via-amber-600 to-orange-600'
+     : 'from-emerald-600 via-teal-600 to-emerald-700'
+
+ const containerBorderClass = isDanger
+   ? 'border-rose-300 dark:border-rose-700/80 shadow-rose-950/20'
+   : isWarning
+     ? 'border-amber-300 dark:border-amber-700/80 shadow-amber-950/20'
+     : 'border-emerald-300 dark:border-emerald-700/80 shadow-emerald-950/20'
+
+ const confirmBtnClass = isDanger
+   ? 'h-9.5 px-5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs border-2 border-rose-600 shadow-md shadow-rose-600/20 active:scale-95 transition-all cursor-pointer disabled:opacity-60'
+   : isWarning
+     ? 'h-9.5 px-5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-xs border-2 border-amber-600 shadow-md shadow-amber-600/20 active:scale-95 transition-all cursor-pointer disabled:opacity-60'
+     : 'h-9.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs border-2 border-emerald-600 shadow-md shadow-emerald-600/20 active:scale-95 transition-all cursor-pointer disabled:opacity-60'
+
+ const HeaderIcon = isDanger ? XCircle : isWarning ? AlertTriangle : isSuccess ? CheckCircle2 : Info
 
  return (
  <HeroModal
@@ -258,19 +287,34 @@ export const Swal = {
  >
  <HeroModal.Backdrop className="bg-slate-950/70 backdrop-blur-md fixed inset-0 z-[100] flex items-center justify-center p-4">
  <HeroModal.Container className="w-full flex items-center justify-center min-h-full">
- <HeroModal.Dialog className="relative w-full max-w-md overflow-hidden rounded-3xl pt-8 border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-6 sm:p-7 shadow-2xl shadow-emerald-950/20 text-slate-800 dark:bg-[#182232] dark:text-slate-100 space-y-4">
-              <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600 shrink-0 absolute top-0 left-0 right-0" />
- 
- <div>
- <h3 className="text-lg font-black text-slate-900 dark:text-white">
+ <HeroModal.Dialog className={`relative w-full max-w-md overflow-hidden rounded-3xl border-2 ${containerBorderClass} bg-white dark:bg-[#1B2433] shadow-2xl text-slate-800 dark:text-slate-100 p-0`}>
+ <div className={`h-1.5 w-full bg-gradient-to-r ${accentBarClass} shrink-0`} />
+
+ <div className={`bg-gradient-to-r ${headerGradientClass} px-5 py-4 text-white flex items-center justify-between gap-3`}>
+ <div className="flex items-center gap-3 min-w-0">
+ <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
+ <HeaderIcon className="h-5 w-5" />
+ </div>
+ <h3 className="text-base font-black text-white leading-snug truncate">
  {title || (showCancelButton ? 'Konfirmasi Tindakan' : 'Informasi')}
  </h3>
+ </div>
+ <button
+ type="button"
+ onClick={handleCancel}
+ aria-label="Tutup dialog"
+ className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-white/20 hover:bg-rose-500 text-white border border-white/25 shadow-xs active:scale-95 transition-all cursor-pointer"
+ >
+ <X className="h-4 w-4" />
+ </button>
+ </div>
+
+ <div className="p-5 space-y-4">
  {(text || html) && (
- <div className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+ <div className="text-sm font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
  {text || (html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : null)}
  </div>
  )}
- </div>
 
  {input === 'select' && (
  <div className="space-y-2">
@@ -278,7 +322,7 @@ export const Swal = {
  autoFocus
  value={inputValue}
  onChange={(e) => setInputValue(e.target.value)}
- className="w-full px-3.5 py-2.5 rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xl shadow-emerald-950/15 dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-sm font-semibold text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 outline-none cursor-pointer"
+ className="w-full h-10 px-3.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none cursor-pointer"
  >
  {Object.entries(inputOptions || {}).map(([val, label]) => (
  <option key={val} value={val}>
@@ -297,7 +341,7 @@ export const Swal = {
  value={inputValue}
  placeholder={inputPlaceholder}
  onChange={(e) => setInputValue(e.target.value)}
- className="w-full px-3 py-2 rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xl shadow-emerald-950/15 dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-sm focus:ring-2 focus:ring-emerald-500 outline-none"
+ className="w-full h-10 px-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
  />
  </div>
  )}
@@ -310,7 +354,7 @@ export const Swal = {
  value={inputValue}
  placeholder={inputPlaceholder}
  onChange={(e) => setInputValue(e.target.value)}
- className="w-full px-3 py-2 rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xl shadow-emerald-950/15 dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-sm focus:ring-2 focus:ring-emerald-500 outline-none"
+ className="w-full h-10 px-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
  />
  </div>
  )}
@@ -318,28 +362,29 @@ export const Swal = {
  {validationMsg && (
  <p className="text-xs font-semibold text-rose-500">{validationMsg}</p>
  )}
+ </div>
 
- <div className="flex items-center justify-end gap-2 pt-2 border-t border-emerald-100 dark:border-emerald-800/60">
+ <div className="flex items-center justify-end gap-2.5 bg-slate-100/90 dark:bg-slate-900/80 border-t border-emerald-200/80 dark:border-emerald-800/60 px-5 py-3.5">
  {showCancelButton && (
- <Button
- variant="ghost"
- size="sm"
+ <button
+ type="button"
  data-action="cancel"
  disabled={isSubmitting}
  onClick={handleCancel}
+ className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 font-black text-xs border border-slate-300 dark:border-slate-700 active:scale-95 transition-all cursor-pointer disabled:opacity-60"
  >
  {cancelButtonText}
- </Button>
+ </button>
  )}
- <Button
- variant={isDanger ? 'danger' : 'primary'}
- size="sm"
+ <button
+ type="button"
  data-action="confirm"
  disabled={isSubmitting}
  onClick={handleConfirm}
+ className={confirmBtnClass}
  >
  {confirmButtonText}
- </Button>
+ </button>
  </div>
  </HeroModal.Dialog>
  </HeroModal.Container>

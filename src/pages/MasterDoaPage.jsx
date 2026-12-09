@@ -1198,6 +1198,7 @@ export default function MasterDoaPage() {
             disabled={syncingAll || loadingRemote}
             onClick={handleSyncAllFromCatalog}
             className="inline-flex items-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 hover:bg-slate-200 hover:bg-slate-300 text-white border border-white/30 px-3.5 py-1.5 text-xs font-black backdrop-blur-md disabled:opacity-60 transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white border border-white/30 px-3.5 py-1.5 text-xs font-black backdrop-blur-md disabled:opacity-60 transition cursor-pointer"
           >
             <RefreshCw className={`size-3.5 ${syncingAll ? 'animate-spin' : ''}`} />
             <span>{syncingAll ? 'Sinkron Seluruh…' : 'Impor Semua Sekaligus'}</span>
