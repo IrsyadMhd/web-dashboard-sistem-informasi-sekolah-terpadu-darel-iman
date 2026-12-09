@@ -2836,7 +2836,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  label: 'Status Kehadiran',
  sortable: true,
  render: (p) => {
- const isReturned = p.status === 'returned'
+ const isReturned = p.status === 'returned' || p.status === 'kembali'
  return (
  <div>
  <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold ${
@@ -2865,7 +2865,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  key: 'aksi',
  label: '',
  render: (p) => {
- const isCurrentlyOut = p.status === 'active' || p.status === 'approved'
+ const isCurrentlyOut = p.status === 'active' || p.status === 'approved' || p.status === 'keluar'
  return (
  <div className="flex items-center justify-end gap-1.5 flex-wrap">
  {(p.status === 'disetujui' && (p.presence_status === 'di_pondok' || !p.actual_departure_at)) && (
