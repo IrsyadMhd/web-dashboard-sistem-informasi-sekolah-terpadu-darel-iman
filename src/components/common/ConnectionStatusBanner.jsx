@@ -172,7 +172,7 @@ export default function ConnectionStatusBanner() {
  type="button"
  onClick={handleCheckConnection}
  disabled={isChecking}
- className="inline-flex items-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 px-3 py-1.5 text-xs font-bold shadow-xs backdrop-blur-sm transition-all hover:bg-slate-200 hover:bg-slate-300 active:scale-95 disabled:opacity-60 cursor-pointer"
+ className="inline-flex items-center gap-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white border border-white/25 px-3 py-1.5 text-xs font-bold shadow-xs backdrop-blur-sm transition-all active:scale-95 disabled:opacity-60 cursor-pointer"
  >
  <RefreshCw className={`size-3.5 ${isChecking ? 'animate-spin' : ''}`} />
  <span>{isChecking ? 'Memeriksa...' : 'Coba Hubungkan Ulang'}</span>

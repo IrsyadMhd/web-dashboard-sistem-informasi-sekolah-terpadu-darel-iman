@@ -694,7 +694,7 @@ const MateriModalForm = React.memo(function MateriModalForm({
         <button
           type="button"
           onClick={onClose}
-          className="rounded-xl p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-200 hover:bg-slate-300 /60 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0 ml-2 h-9 px-3.5"
+          className="rounded-xl p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0 ml-2 h-9 px-3.5"
           title="Tutup (Esc)"
         >
           <X className="size-5" />
@@ -4590,6 +4590,7 @@ export default function TeacherTeachingWorkspacePage() {
     setSavingPelanggaran(true)
     try {
       const activeClassId = getCurrentClassId()
+      const activeSchedule = presensiModalSchedule || getCurrentSchedule()
       const payload = {
         student_id: pelanggaranForm.student_id,
         category_id: pelanggaranForm.category_id,
@@ -14875,13 +14876,10 @@ export default function TeacherTeachingWorkspacePage() {
                         })
                         .map((cat) => (
                           <option key={cat.id} value={cat.id}>
-                            {cat.code ? `[${cat.code}] ` : ''}{cat.name} ({cat.point_weight ? `-${Math.abs(cat.point_weight)} Poin` : '0 Poin'}) {cat.cluster ? `• ${cat.cluster}` : ''}
+                            {`${cat.code ? `[${cat.code}] ` : ''}${cat.name} (${cat.point_weight ? `-${Math.abs(cat.point_weight)} Poin` : '0 Poin'})${cat.cluster ? ` • ${cat.cluster}` : ''}`}
                           </option>
                         ))}
                     </CustomSelect>
-                    <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
-                      <ChevronDown className="h-4 w-4" />
-                    </div>
                   </div>
 
                   {/* Selected Category Detail Card */}
@@ -16290,7 +16288,7 @@ function CbtQuizRunnerModal({ quiz, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-xl bg-slate-200 hover:bg-slate-300 hover:bg-slate-200 hover:bg-slate-300 flex items-center justify-center transition border border-slate-300 dark:border-slate-700"
+            className="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition border border-white/25"
             title="Tutup Runner CBT"
           >
             <X className="w-5 h-5" />

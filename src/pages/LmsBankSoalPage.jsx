@@ -1942,8 +1942,9 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
             </div>
           }
           search={searchInput}
-          onSearchChange={(e) => {
-            setSearchInput(e.target.value)
+          onSearchChange={(val) => {
+            const nextVal = typeof val === 'string' ? val : (val?.target?.value ?? '')
+            setSearchInput(nextVal)
             setPage(1)
           }}
           searchPlaceholder="Cari butir soal, kode soal, indikator kompetensi..."

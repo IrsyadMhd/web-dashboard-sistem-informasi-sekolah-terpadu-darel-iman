@@ -273,7 +273,7 @@ export default function DisciplinePointManagementPage() {
 
  // 2. Load Transaksi Pelanggaran
  const fetchViolations = useCallback(
- async (page = 1) => {
+ async (page = 1, nextPerPage = violationsPerPage) => {
  try {
  setLoading(true)
  const params = {
@@ -301,7 +301,7 @@ export default function DisciplinePointManagementPage() {
  setLoading(false)
  }
  },
- [debouncedSearch, selectedCluster, selectedLevel, selectedUnitId, selectedClassId, sortBy]
+ [debouncedSearch, selectedCluster, selectedLevel, selectedUnitId, selectedClassId, sortBy, violationsPerPage]
  )
 
  useEffect(() => {
@@ -517,6 +517,7 @@ export default function DisciplinePointManagementPage() {
  student_id: selectedStudent.id,
  category_id: selectedCategory.id,
  points: violationForm.points ? parseInt(violationForm.points) : selectedCategory.point_weight,
+ points: Math.abs(parseInt(violationForm.points || selectedCategory.point_weight || 1, 10)) || 1,
  transaction_date: violationForm.transaction_date,
  incident_location: violationForm.incident_location,
  description: violationForm.description,
@@ -1758,6 +1759,7 @@ export default function DisciplinePointManagementPage() {
  ...prev,
  category_id: cat.id,
  points: cat.point_weight,
+ points: Math.abs(Number(cat.point_weight) || 0),
  direct_consequence_notes: cat.direct_consequence || '',
  }))
  } else {

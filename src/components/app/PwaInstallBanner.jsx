@@ -166,7 +166,7 @@ export default function PwaInstallBanner({ forceShow = false, onClose }) {
           <button
             type="button"
             onClick={handleInstallClick}
-            className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-emerald-950 font-black text-xs px-3.5 py-2.5 shadow-lg active:scale-95 transition cursor-pointer"
+            className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black text-xs px-3.5 py-2.5 shadow-lg active:scale-95 transition cursor-pointer"
           >
             <Download className="h-4 w-4 stroke-[2.5]" />
             <span>Pasang Sekarang</span>
@@ -175,7 +175,7 @@ export default function PwaInstallBanner({ forceShow = false, onClose }) {
           <button
             type="button"
             onClick={handleDismiss}
-            className="rounded-xl border border-white/20 bg-slate-200 hover:bg-slate-300 hover:bg-slate-200 hover:bg-slate-300 text-white font-bold text-xs px-3.5 py-2.5 transition cursor-pointer active:scale-95"
+            className="rounded-xl border border-white/30 bg-white/15 hover:bg-white/25 text-white font-bold text-xs px-3.5 py-2.5 transition cursor-pointer active:scale-95 backdrop-blur-sm"
           >
             Nanti
           </button>

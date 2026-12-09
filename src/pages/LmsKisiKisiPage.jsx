@@ -361,6 +361,7 @@ function HarmonizedDeleteModal({ isOpen, onClose, onConfirm, item, isSubmitting 
  onClick={onClose}
  disabled={isSubmitting}
  className="h-9 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-200 hover:bg-slate-300 dark:border-emerald-700/80 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-700 transition cursor-pointer"
+ className="h-9 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 text-xs font-bold text-slate-700 dark:border-emerald-700/80 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 transition cursor-pointer"
  >
  Batal
  </button>
