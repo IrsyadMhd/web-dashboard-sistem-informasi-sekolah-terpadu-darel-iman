@@ -143,7 +143,7 @@ const CONTAINERS = {
  },
  perencanaan: {
  title: 'Perencanaan Pembelajaran',
- description: 'Susun CP, TP, Modul Ajar, Kisi-Kisi, dan Bank Soal dalam alur yang ringkas dengan data dan relasi dari API yang sudah tersedia.',
+ description: 'Susun CP, TP, Modul Ajar, Kisi-Kisi, dan Bank Soal dalam alur yang ringkas dengan data dan relasi terpadu yang sudah tersedia.',
  hideHeaderCard: false,
  tabsBelowKpi: true,
  tabs: [

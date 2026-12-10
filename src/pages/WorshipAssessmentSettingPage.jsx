@@ -503,7 +503,7 @@ export default function WorshipAssessmentSettingPage() {
               <CustomSelect
                 value={filterProgramType}
                 onChange={(e) => setFilterProgramType(e.target.value)}
-                className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-1.5 text-xs text-slate-700 focus:border-emerald-200/80 focus:outline-none dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200"
+                className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-3 py-1.5 text-xs text-slate-700 focus:border-emerald-500 focus:outline-none dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200"
               >
                 <option value="">Semua Program Sekolah</option>
                 <option value="fullday">Full Day School</option>
@@ -515,7 +515,7 @@ export default function WorshipAssessmentSettingPage() {
               <CustomSelect
                 value={filterSource}
                 onChange={(e) => setFilterSource(e.target.value)}
-                className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-1.5 text-xs text-slate-700 focus:border-emerald-200/80 focus:outline-none dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200"
+                className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-3 py-1.5 text-xs text-slate-700 focus:border-emerald-500 focus:outline-none dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200"
               >
                 <option value="">Semua Pencatat</option>
                 <option value="school">Sekolah / Guru</option>
@@ -527,7 +527,7 @@ export default function WorshipAssessmentSettingPage() {
               <CustomSelect
                 value={filterLocation}
                 onChange={(e) => setFilterLocation(e.target.value)}
-                className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-1.5 text-xs text-slate-700 focus:border-emerald-200/80 focus:outline-none dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200"
+                className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-3 py-1.5 text-xs text-slate-700 focus:border-emerald-500 focus:outline-none dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200"
               >
                 <option value="">Semua Lokasi</option>
                 <option value="school">Di Sekolah / Asrama</option>
@@ -918,7 +918,7 @@ export default function WorshipAssessmentSettingPage() {
               required
               value={ruleForm.agenda_item_id}
               onChange={(e) => setRuleForm({ ...ruleForm, agenda_item_id: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
+              className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
             >
               <option value="">-- Pilih Amalan Ibadah --</option>
               {(options.agenda_items || []).map((x) => (
@@ -935,7 +935,7 @@ export default function WorshipAssessmentSettingPage() {
               <CustomSelect
                 value={ruleForm.program_type}
                 onChange={(e) => setRuleForm({ ...ruleForm, program_type: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
+                className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
               >
                 <option value="fullday">Full Day School</option>
                 <option value="boarding">Pesantren / Boarding</option>
@@ -949,7 +949,7 @@ export default function WorshipAssessmentSettingPage() {
               <CustomSelect
                 value={ruleForm.assessment_period_id}
                 onChange={(e) => setRuleForm({ ...ruleForm, assessment_period_id: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
+                className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
               >
                 <option value="">Aturan Reguler Harian</option>
                 {(data.periods || []).map((p) => (
@@ -967,7 +967,7 @@ export default function WorshipAssessmentSettingPage() {
               <CustomSelect
                 value={ruleForm.input_source}
                 onChange={(e) => setRuleForm({ ...ruleForm, input_source: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
+                className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
               >
                 <option value="school">Sekolah / Guru (Di Kelas)</option>
                 <option value="parent">Orang Tua / Wali (Di Rumah)</option>
@@ -982,7 +982,7 @@ export default function WorshipAssessmentSettingPage() {
               <CustomSelect
                 value={ruleForm.location}
                 onChange={(e) => setRuleForm({ ...ruleForm, location: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
+                className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
               >
                 <option value="school">Di Sekolah / Pondok</option>
                 <option value="home">Di Rumah Bersama Keluarga</option>
@@ -1050,7 +1050,7 @@ export default function WorshipAssessmentSettingPage() {
               required
               value={programForm.education_unit_id}
               onChange={(e) => setProgramForm({ ...programForm, education_unit_id: e.target.value, class_id: '' })}
-              className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
+              className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
             >
               {(options.units || []).map((x) => (
                 <option key={x.id} value={x.id}>
@@ -1066,7 +1066,7 @@ export default function WorshipAssessmentSettingPage() {
               <CustomSelect
                 value={programForm.class_id}
                 onChange={(e) => setProgramForm({ ...programForm, class_id: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
+                className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
               >
                 <option value="">Seluruh Rombel Unit</option>
                 {(options.classes || [])
@@ -1084,7 +1084,7 @@ export default function WorshipAssessmentSettingPage() {
               <CustomSelect
                 value={programForm.program_type}
                 onChange={(e) => setProgramForm({ ...programForm, program_type: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
+                className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
               >
                 <option value="fullday">Full Day School</option>
                 <option value="boarding">Pesantren / Boarding</option>
@@ -1169,7 +1169,7 @@ export default function WorshipAssessmentSettingPage() {
               <CustomSelect
                 value={periodForm.period_type}
                 onChange={(e) => setPeriodForm({ ...periodForm, period_type: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
+                className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
               >
                 <option value="ramadan">Bulan Suci Ramadan</option>
                 <option value="regular">Semester Reguler</option>
@@ -1181,7 +1181,7 @@ export default function WorshipAssessmentSettingPage() {
               <CustomSelect
                 value={periodForm.scope}
                 onChange={(e) => setPeriodForm({ ...periodForm, scope: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
+                className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
               >
                 <option value="global">Global (Semua Unit)</option>
                 <option value="unit">Per Unit Tertentu</option>
@@ -1216,7 +1216,7 @@ export default function WorshipAssessmentSettingPage() {
             <CustomSelect
               value={periodForm.template_id}
               onChange={(e) => setPeriodForm({ ...periodForm, template_id: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
+              className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-800"
             >
               <option value="">Gunakan template aktif unit</option>
               {(options.templates || []).map((t) => (

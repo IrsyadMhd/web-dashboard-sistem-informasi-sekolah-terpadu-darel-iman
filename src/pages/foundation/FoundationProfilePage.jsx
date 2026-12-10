@@ -762,7 +762,7 @@ export function FoundationProfilePage() {
           {activeTab === 'aktivitas' && (
             <div className="space-y-6">
               <div className="border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4">
-                <h3 className="text-base font-black text-emerald-950 dark:text-emerald-100">Log Aktivitas & Sesi Login</h3>
+                <h3 className="text-base font-black text-emerald-950 dark:text-emerald-100">Riwayat Aktivitas & Sesi Masuk</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Riwayat login akun Pengurus Yayasan.</p>
               </div>
 

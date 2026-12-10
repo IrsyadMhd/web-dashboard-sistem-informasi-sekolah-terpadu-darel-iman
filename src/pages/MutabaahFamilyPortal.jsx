@@ -274,12 +274,12 @@ const MODERN_CARD_TONES = {
     divider: 'border-teal-100 dark:border-teal-900/60',
   },
   slate: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
+    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -883,7 +883,7 @@ export default function MutabaahFamilyPortal({ mode }) {
                 }}
                 className="w-full sm:w-auto sm:ml-auto inline-flex items-center justify-center gap-1.5 h-9 rounded-xl border-2 border-emerald-300 bg-emerald-100/90 hover:bg-emerald-200 px-3.5 text-xs font-extrabold text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60 transition-all cursor-pointer"
               >
-                <RotateCcw className="size-3.5" /> Reset
+                <RotateCcw className="size-3.5" /> Atur Ulang
               </button>
             </div>
           </motion.div>
@@ -996,7 +996,7 @@ export default function MutabaahFamilyPortal({ mode }) {
                   }}
                   className="h-10 rounded-xl border-2 border-emerald-300 bg-emerald-100/90 hover:bg-emerald-200 px-3.5 text-xs font-extrabold text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 transition-all cursor-pointer"
                 >
-                  Reset
+                  Atur Ulang
                 </button>
               </div>
             </div>

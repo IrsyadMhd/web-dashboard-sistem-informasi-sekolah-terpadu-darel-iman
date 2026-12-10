@@ -139,19 +139,19 @@ const WORKSPACE_MODULES = [
  key: 'bahasa-mufradat',
  label: 'Program Bahasa',
  fullTitle: 'Program Pembiasaan Bahasa (Arab & Inggris)',
- tag: 'BILINGUAL',
+ tag: 'BAHASA',
  icon: Languages,
  tone: 'sky',
- subtext: 'Distribusi mufradat mingguan dan pengawasan pembiasaan bilingual',
+ subtext: 'Distribusi kosakata mingguan dan pengawasan pembiasaan berbahasa',
  },
  {
  key: 'pelatihan-guru',
  label: 'Pelatihan Guru',
- fullTitle: 'Pelatihan Guru & Upgrading SDM Pendidik',
- tag: 'UPGRADING',
+ fullTitle: 'Pelatihan Guru & Pengembangan Kompetensi Pendidik',
+ tag: 'PELATIHAN',
  icon: Sparkles,
  tone: 'pink',
- subtext: 'Rekap jam pelatihan pendidik (JP) dan workshop kurikulum terpadu',
+ subtext: 'Rekap jam pelatihan pendidik (JP) dan lokakarya kurikulum terpadu',
  },
  {
  key: 'revisi-laporan',
@@ -197,7 +197,7 @@ const MODULE_THEMES = {
  inactive: 'bg-purple-50/90 hover:bg-purple-100/90 text-purple-950 border-purple-300/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-purple-950/40 dark:text-purple-200 dark:border-emerald-800/60 dark:hover:bg-purple-900/60 shadow-xs shadow-sm',
  iconInactive: 'text-purple-600 dark:text-purple-400',
  iconBgInactive: 'bg-purple-100/80 dark:bg-purple-900/60',
- active: 'bg-white dark:bg-card-dark ring-2 ring-purple-400 shadow-sm scale-[1.02]',
+ active: 'bg-purple-600 hover:bg-purple-700 text-white ring-2 ring-purple-400 shadow-sm scale-[1.02]',
  badgeInactive: 'bg-purple-200/70 text-purple-900 dark:bg-purple-900/80 dark:text-purple-200 border border-emerald-200/80 dark:border-emerald-800/60',
  badgeActive: 'bg-white/25 border border-emerald-200/30',
  topStripe: 'from-purple-500 via-violet-400 to-indigo-600',
@@ -430,7 +430,7 @@ const MODERN_CARD_TONES = {
     sub: 'text-slate-700 dark:text-slate-400 font-bold',
     subtext: 'text-slate-700 dark:text-slate-400 font-bold',
     cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40/60',
+    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
   },
 }
 
@@ -716,9 +716,7 @@ export default function DivisiPendidikanDashboardPage() {
  onClick={() => setSelectedUnitFilter('')}
  className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 px-3.5 text-xs font-black shadow-2xs transition-all active:scale-95 cursor-pointer"
  >
- <RefreshCcw className="h-3.5 w-3.5" />
- Reset Filter
- </button>
+ <RefreshCcw className="h-3.5 w-3.5" />Atur Ulang Filter</button>
  )}
  </div>
  </div>
@@ -889,10 +887,10 @@ export default function DivisiPendidikanDashboardPage() {
  transition={{ type: 'spring', stiffness: 400, damping: 25 }}
  onClick={() => handleSelectTab(isActive ? '' : tab.key)}
  title={`${tab.fullTitle} (${tab.tag})`}
- className={`flex flex-col items-center justify-center p-3.5 rounded-xl border transition-all text-center group cursor-pointer ${
+ className={`flex flex-col items-center justify-center p-4 rounded-2xl border-2 transition-all text-center group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
  isActive
- ? 'border-emerald-600 dark:border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/40 shadow-md ring-2 ring-emerald-600/30'
- : 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/60 dark:hover:bg-emerald-950/40 hover:shadow-md'
+ ? 'border-emerald-600 dark:border-emerald-500 bg-gradient-to-b from-emerald-100/80 via-emerald-50/50 to-white dark:from-emerald-950/60 dark:to-[#1B2433] shadow-md ring-2 ring-emerald-500/30'
+ : 'border-[#b6f6d9] dark:border-emerald-700/80 bg-gradient-to-b from-emerald-50/40 via-white to-white dark:from-emerald-950/25 dark:via-[#1B2433] dark:to-[#1B2433] hover:border-emerald-400 hover:from-emerald-50/80 hover:shadow-md'
  }`}
  >
  <div className={`p-2.5 rounded-xl ${iconBoxByTone[tab.tone] || iconBoxByTone.emerald} mb-2 shrink-0 group-hover:scale-110 transition ${isActive ? 'ring-2 ring-emerald-500/40 shadow-xs' : ''}`}>

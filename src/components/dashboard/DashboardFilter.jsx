@@ -28,7 +28,7 @@ export default function DashboardFilter({
  <CustomSelect
  value={selectedUnit}
  onChange={(e) => onUnitChange?.(e.target.value)}
- className="h-9 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 px-3 text-xs font-medium text-slate-700 outline-hidden focus:border-[#059669] focus:ring-1 focus:ring-[#059669] dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200"
+ className="h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/50 px-3 text-xs font-medium text-slate-700 outline-hidden focus:border-[#059669] focus:ring-1 focus:ring-[#059669] dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200"
  >
  <option value="all">Semua Unit Pendidikan</option>
  {units.map((u) => (
@@ -43,7 +43,7 @@ export default function DashboardFilter({
  <CustomSelect
  value={selectedAcademicYear}
  onChange={(e) => onAcademicYearChange?.(e.target.value)}
- className="h-9 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 px-3 text-xs font-medium text-slate-700 outline-hidden focus:border-[#059669] focus:ring-1 focus:ring-[#059669] dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200"
+ className="h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/50 px-3 text-xs font-medium text-slate-700 outline-hidden focus:border-[#059669] focus:ring-1 focus:ring-[#059669] dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200"
  >
  <option value="">Tahun Ajaran Aktif</option>
  {academicYears.map((ay) => (
@@ -58,7 +58,7 @@ export default function DashboardFilter({
  <CustomSelect
  value={selectedSemester}
  onChange={(e) => onSemesterChange?.(e.target.value)}
- className="h-9 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 px-3 text-xs font-medium text-slate-700 outline-hidden focus:border-[#059669] focus:ring-1 focus:ring-[#059669] dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200"
+ className="h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/50 px-3 text-xs font-medium text-slate-700 outline-hidden focus:border-[#059669] focus:ring-1 focus:ring-[#059669] dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200"
  >
  <option value="">Semester Aktif</option>
  {semesters.map((s) => (
@@ -80,9 +80,7 @@ export default function DashboardFilter({
  icon={RefreshCw}
  onClick={onReset}
  className="shrink-0"
- >
- Reset Filter
- </AppButton>
+ >Atur Ulang Filter</AppButton>
  )}
  </AppFilterBar>
  )

@@ -1157,7 +1157,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                 title="Reset Filter"
               >
                 <RefreshCw className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <span>Reset</span>
+                <span>Atur Ulang</span>
               </button>
             </div>
           }
@@ -1202,7 +1202,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       const currIdx = tabs.indexOf(activeTab)
                       if (currIdx > 0) setActiveTab(tabs[currIdx - 1])
                     }}
-                    className="group inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/90 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-100 hover:text-slate-900 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 transition cursor-pointer"
+                    className="group inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-200 px-3.5 py-2 text-xs font-black text-slate-700 shadow-2xs hover:bg-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition cursor-pointer"
                   >
                     &larr; Kembali
                   </button>
@@ -1286,7 +1286,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <CustomSelect
                         value={formData.tahun_ajaran_id}
                         onChange={(e) => setFormData({ ...formData, tahun_ajaran_id: e.target.value })}
-                        className="w-full p-2.5 rounded-xl border border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium"
+                        className="w-full p-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium"
                       >
                         <option value="">-- Pilih Tahun Ajaran --</option>
                         {options.tahun_ajaran?.map((t) => (
@@ -1307,7 +1307,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <CustomSelect
                         value={formData.unit_pendidikan_id}
                         onChange={(e) => setFormData({ ...formData, unit_pendidikan_id: e.target.value })}
-                        className="w-full p-2.5 rounded-xl border border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium"
+                        className="w-full p-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium"
                       >
                         <option value="">-- Pilih Unit Pendidikan --</option>
                         {availableUnitOptions?.map((u) => (
@@ -1327,7 +1327,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <CustomSelect
                         value={formData.semester_id}
                         onChange={(e) => setFormData({ ...formData, semester_id: e.target.value })}
-                        className="w-full p-2.5 rounded-xl border border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium"
+                        className="w-full p-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium"
                       >
                         <option value="">-- Pilih Semester --</option>
                         {filteredSemesterList.map((s) => (
@@ -1356,7 +1356,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                         <CustomSelect
                           value={formData.kelas_id}
                           onChange={(e) => setFormData({ ...formData, kelas_id: e.target.value })}
-                          className="w-full p-2.5 rounded-xl border border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium text-xs sm:text-sm"
+                          className="w-full p-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium text-xs sm:text-sm"
                         >
                           <option value="">-- Pilih Kelas ({filteredKelasList.length}) --</option>
                           {filteredKelasList.map((k) => (
@@ -1405,7 +1405,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                         <CustomSelect
                           value={formData.mata_pelajaran_id}
                           onChange={(e) => setFormData({ ...formData, mata_pelajaran_id: e.target.value })}
-                          className="w-full p-2.5 rounded-xl border border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium text-xs sm:text-sm"
+                          className="w-full p-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium text-xs sm:text-sm"
                         >
                           <option value="">-- Pilih Mata Pelajaran ({filteredSubjectList.length}) --</option>
                           {filteredSubjectList.map((m) => (
@@ -1494,7 +1494,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                           <CustomSelect
                             value={formData.guru_id}
                             onChange={(e) => setFormData({ ...formData, guru_id: e.target.value })}
-                            className="w-full p-2.5 rounded-xl border border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium text-xs sm:text-sm"
+                            className="w-full p-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium text-xs sm:text-sm"
                           >
                             <option value="">-- Pilih Guru Pengampu ({filteredGuruList.length}) --</option>
                             {filteredGuruList.map((g) => (
@@ -1535,7 +1535,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <CustomSelect
                         value={formData.kurikulum}
                         onChange={(e) => setFormData({ ...formData, kurikulum: e.target.value })}
-                        className="w-full p-2.5 rounded-xl border border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium"
+                        className="w-full p-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium"
                       >
                         {options.kurikulum?.map((k, idx) => (
                           <option key={idx} value={k}>
@@ -1576,7 +1576,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <CustomSelect
                         value={formData.status}
                         onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                        className="w-full p-2.5 rounded-xl border border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium"
+                        className="w-full p-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium"
                       >
                         <option value="Aktif">Aktif</option>
                         <option value="Nonaktif">Nonaktif</option>
@@ -1696,7 +1696,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                       <CustomSelect
                         value={formData.model_pembelajaran}
                         onChange={(e) => setFormData({ ...formData, model_pembelajaran: e.target.value })}
-                        className="w-full p-2.5 rounded-xl border border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                        className="w-full p-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
                       >
                         {options.model_pembelajaran?.map((m, idx) => (
                           <option key={idx} value={m}>
@@ -2147,7 +2147,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                   onClick={() => setKelasSearchModal('')}
                   className="text-rose-500 hover:underline flex items-center gap-1 font-semibold"
                 >
-                  <X className="w-3 h-3" /> Reset
+                  <X className="w-3 h-3" /> Atur Ulang
                 </button>
               )}
             </div>
@@ -2254,7 +2254,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                   onClick={() => setSubjectSearchModal('')}
                   className="text-rose-500 hover:underline flex items-center gap-1 font-semibold"
                 >
-                  <X className="w-3 h-3" /> Reset
+                  <X className="w-3 h-3" /> Atur Ulang
                 </button>
               )}
             </div>
@@ -2361,7 +2361,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                 <CustomSelect
                   value={guruStatusModalFilter}
                   onChange={(e) => setGuruStatusModalFilter(e.target.value)}
-                  className="w-full py-2.5 px-3 rounded-xl border border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-medium"
+                  className="w-full py-2.5 px-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-medium"
                 >
                   <option value="">Semua Status Pegawai</option>
                   <option value="Aktif">Aktif</option>

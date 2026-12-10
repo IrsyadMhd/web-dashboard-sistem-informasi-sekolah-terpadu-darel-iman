@@ -244,7 +244,7 @@ export const PERMISSION_LABELS = {
   'kehadiran.siswa.absensi_digital': 'Input Absensi Digital Siswa',
   'kehadiran.siswa.barcode_kartu': 'Cetak & Scan Barcode Kartu Siswa',
   'kehadiran.siswa.izin_sakit': 'Pencatatan Izin/Sakit Siswa',
-  'kehadiran.siswa.monitoring': 'Monitoring Kehadiran Siswa Real-Time',
+  'kehadiran.siswa.monitoring': 'Monitoring Kehadiran Siswa Terkini',
   'kehadiran.siswa.rekap_keterlambatan': 'Rekapitulasi Keterlambatan Siswa',
   'kehadiran.siswa.rekap_ketidakhadiran': 'Rekapitulasi Ketidakhadiran Siswa',
 

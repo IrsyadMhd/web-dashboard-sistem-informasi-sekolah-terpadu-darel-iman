@@ -62,6 +62,16 @@ const THEME_STYLES = {
   },
 }
 
+const CHIP_COLOR_STYLES = {
+  success: 'bg-emerald-100 text-emerald-900 border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-200 dark:border-emerald-700/80',
+  primary: 'bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/80 dark:text-sky-200 dark:border-sky-700/80',
+  info: 'bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/80 dark:text-sky-200 dark:border-sky-700/80',
+  warning: 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950/80 dark:text-amber-200 dark:border-amber-700/80',
+  danger: 'bg-rose-100 text-rose-900 border-rose-300 dark:bg-rose-950/80 dark:text-rose-200 dark:border-rose-700/80',
+  violet: 'bg-violet-100 text-violet-900 border-violet-300 dark:bg-violet-950/80 dark:text-violet-200 dark:border-violet-700/80',
+  default: 'bg-white/90 text-emerald-900 border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-200 dark:border-emerald-700/80',
+}
+
 /**
  * Renders an icon from either a Component, an instantiated React element, or null
  */
@@ -192,14 +202,15 @@ export function HeroUiHeader({
                   chips.map((chipItem, index) => {
                     if (typeof chipItem === 'string') {
                       return (
-                        <HeroChip
+                        <span
                           key={index}
-                          size="sm"
-                          color="default"
-                          className="rounded-full border border-emerald-300 dark:border-emerald-700 bg-white/70 text-xs font-bold text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200"
+                          className={cn(
+                            'inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-extrabold shadow-2xs',
+                            CHIP_COLOR_STYLES.default
+                          )}
                         >
                           {chipItem}
-                        </HeroChip>
+                        </span>
                       )
                     }
                     if (React.isValidElement(chipItem)) {
@@ -207,16 +218,18 @@ export function HeroUiHeader({
                     }
                     if (chipItem && typeof chipItem === 'object') {
                       const iconNode = renderIcon(chipItem.icon, 'size-3 shrink-0')
+                      const chipTone = CHIP_COLOR_STYLES[chipItem.color] || CHIP_COLOR_STYLES.success
                       return (
-                        <HeroChip
+                        <span
                           key={index}
-                          size="sm"
-                          color={chipItem.color || 'success'}
-                          className="inline-flex items-center gap-1 rounded-full text-xs font-bold"
+                          className={cn(
+                            'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-extrabold shadow-2xs',
+                            chipTone
+                          )}
                         >
                           {iconNode}
                           <span>{chipItem.label || chipItem.text}</span>
-                        </HeroChip>
+                        </span>
                       )
                     }
                     return null

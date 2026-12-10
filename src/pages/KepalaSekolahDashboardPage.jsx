@@ -898,7 +898,7 @@ export default function KepalaSekolahDashboardPage() {
  </div>
  <div className="min-w-0 flex-1">
  <div className="flex items-center gap-2.5 flex-wrap">
- <h1 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
+ <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
  Dashboard Kepala Sekolah
  </h1>
  <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-3.5 py-1 text-xs font-extrabold shadow-xs border-0">
@@ -941,7 +941,7 @@ export default function KepalaSekolahDashboardPage() {
  <span>T.A. {schoolInfo.tahun_ajaran || '2026/2027'} • {schoolInfo.semester || 'Semester Ganjil'}</span>
  </div>
  {unitsList.length > 0 && (
- <div className="w-full sm:w-[240px]">
+ <div className="w-full sm:w-[310px]">
  <HeroUiFilterSelect
  size="sm"
  value={String(selectedUnitId || context.unit?.id || '')}
@@ -1455,7 +1455,7 @@ export default function KepalaSekolahDashboardPage() {
  </div>
  </div>
 
- <div className="mt-3 pt-2.5 border-t border-emerald-100/80 dark:border-emerald-900/40/80 flex items-center justify-between">
+ <div className="mt-3 pt-2.5 border-t border-emerald-100/80 dark:border-emerald-900/40 flex items-center justify-between">
  <span className="text-[10px] font-semibold text-slate-400">
  {hasJournal ? 'Jurnal terisi' : 'Belum ada catatan jurnal'}
  </span>
@@ -1568,7 +1568,7 @@ export default function KepalaSekolahDashboardPage() {
  </div>
 
  {/* Action Buttons: Chat */}
- <div className="mt-3 pt-2.5 border-t border-emerald-100/80 dark:border-emerald-900/40/80 flex items-center gap-2">
+ <div className="mt-3 pt-2.5 border-t border-emerald-100/80 dark:border-emerald-900/40 flex items-center gap-2">
  <button
  type="button"
  onClick={() => setActiveChatUser(guru)}
@@ -1671,7 +1671,7 @@ export default function KepalaSekolahDashboardPage() {
  {tendik.activity || 'Pelayanan administrasi'}
  </span>
  </div>
- <div className="flex items-center justify-between text-slate-400 pt-1 border-t border-emerald-200/80/50 dark:border-emerald-800/60">
+ <div className="flex items-center justify-between text-slate-400 pt-1 border-t border-emerald-200/80 dark:border-emerald-800/60">
  <span>Keaktifan:</span>
  <span className="font-semibold">{tendik.lastSeen || '—'}</span>
  </div>
@@ -1679,7 +1679,7 @@ export default function KepalaSekolahDashboardPage() {
  </div>
 
  {/* Action Buttons: Chat */}
- <div className="mt-3 pt-2.5 border-t border-emerald-100/80 dark:border-emerald-900/40/80 flex items-center gap-2">
+ <div className="mt-3 pt-2.5 border-t border-emerald-100/80 dark:border-emerald-900/40 flex items-center gap-2">
  <button
  type="button"
  onClick={() => setActiveChatUser(tendik)}
@@ -1770,7 +1770,7 @@ export default function KepalaSekolahDashboardPage() {
  </div>
 
  {/* Action Button: Cetak Evaluasi */}
- <div className="mt-3 pt-2.5 border-t border-emerald-100/80 dark:border-emerald-900/40/80 flex items-center gap-1.5">
+ <div className="mt-3 pt-2.5 border-t border-emerald-100/80 dark:border-emerald-900/40 flex items-center gap-1.5">
  <button
  type="button"
  title="Cetak Evaluasi Pekanan"
@@ -2082,7 +2082,7 @@ export default function KepalaSekolahDashboardPage() {
  )}
  </div>
 
- <div className="pt-3 border-t border-emerald-100/80 dark:border-emerald-900/40/80 flex items-center justify-between text-xs text-slate-400">
+ <div className="pt-3 border-t border-emerald-100/80 dark:border-emerald-900/40 flex items-center justify-between text-xs text-slate-400">
  <span>Total: <strong className="text-slate-700 dark:text-slate-200 font-bold">{filteredByDaySessions.length}</strong> sesi mengajar {kbmDayFilter === 'all' ? 'seluruh hari' : kbmDayFilter === 'today' ? 'hari ini' : `hari ${dayNamesMap[kbmDayFilter] || ''}`}</span>
  <span className="text-emerald-600 dark:text-emerald-400 font-extrabold text-[10.5px]">Sinkron Otomatis</span>
  </div>
@@ -2204,7 +2204,7 @@ export default function KepalaSekolahDashboardPage() {
  </div>
  </div>
 
- <div className="pt-3 border-t border-emerald-100/80 dark:border-emerald-900/40/80 flex items-center justify-between text-xs">
+ <div className="pt-3 border-t border-emerald-100/80 dark:border-emerald-900/40 flex items-center justify-between text-xs">
  <span className="text-slate-400 font-medium">
  Total Log: <strong className="text-slate-700 dark:text-slate-200 font-bold">{filteredActivityLogs.length}</strong> aktivitas
  </span>
@@ -2292,7 +2292,7 @@ export default function KepalaSekolahDashboardPage() {
  tone="slate"
  icon={RefreshCw}
  title="Segarkan Data"
- subtitle="Update Real-Time"
+ subtitle="Pembaruan Terkini"
  onClick={fetchDashboard}
  loading={loading}
  className="w-full"
@@ -2400,7 +2400,7 @@ export default function KepalaSekolahDashboardPage() {
  if (active && payload && payload.length) {
  const item = payload[0].payload
  return (
- <div className="rounded-xl border border-emerald-200/80/90 bg-white/95 backdrop-blur-sm p-3 shadow-xl dark:border-emerald-800/60 dark:bg-card-dark/95 text-xs space-y-1.5">
+ <div className="rounded-xl border border-emerald-200/80 bg-white/95 backdrop-blur-sm p-3 shadow-xl dark:border-emerald-800/60 dark:bg-card-dark/95 text-xs space-y-1.5">
  <p className="font-extrabold text-slate-900 dark:text-white border-b border-emerald-100/80 dark:border-emerald-900/40 pb-1">
  {item.day_name || label} ({item.date})
  </p>
@@ -2474,7 +2474,7 @@ export default function KepalaSekolahDashboardPage() {
  </div>
  </div>
 
- <div className="pt-3 border-t border-emerald-100/80 dark:border-emerald-900/40/80 flex items-center justify-between text-xs text-slate-400">
+ <div className="pt-3 border-t border-emerald-100/80 dark:border-emerald-900/40 flex items-center justify-between text-xs text-slate-400">
  <span>Pemantauan Kehadiran Mingguan</span>
  <span className="font-bold text-emerald-600 dark:text-emerald-400">Presensi Kesiswaan</span>
  </div>
@@ -2542,7 +2542,7 @@ export default function KepalaSekolahDashboardPage() {
  </List>
  </div>
 
- <div className="pt-3 border-t border-emerald-100/80 dark:border-emerald-900/40/80 flex items-center justify-between text-xs text-slate-400">
+ <div className="pt-3 border-t border-emerald-100/80 dark:border-emerald-900/40 flex items-center justify-between text-xs text-slate-400">
  <span>Edaran Resmi Lembaga</span>
  <span className="font-bold text-amber-600 dark:text-amber-400">Informasi Terpadu</span>
  </div>
@@ -2643,7 +2643,7 @@ export default function KepalaSekolahDashboardPage() {
  </div>
 
  {(pPhone || pEmail) && (
- <div className="pt-2 border-t border-emerald-100/80 dark:border-emerald-900/40/80 flex items-center justify-between text-[10.5px]">
+ <div className="pt-2 border-t border-emerald-100/80 dark:border-emerald-900/40 flex items-center justify-between text-[10.5px]">
  {pEmail && <span className="text-slate-400 truncate max-w-[130px]">{pEmail}</span>}
  {pPhone && <span className="text-slate-500 dark:text-slate-400 font-semibold truncate">{pPhone}</span>}
  </div>
@@ -2664,32 +2664,32 @@ export default function KepalaSekolahDashboardPage() {
  onOpenChange={(open) => {
  if (!open) setSelectedAnnouncement(null)
  }}
- className="max-w-xl w-full p-6 border border-emerald-200/80/80 bg-white dark:border-emerald-800/60 dark:bg-card-dark rounded-2xl shadow-2xl"
+ className="max-w-xl w-full"
  >
- <DialogHeader className="pb-4 border-b border-emerald-100/80 dark:border-emerald-900/40">
+ <DialogHeader>
  <div className="flex items-start gap-3">
- <span className="flex h-9 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400">
- <FileText className="h-5 w-5" />
+ <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
+ <FileText className="h-5 w-5 text-white" />
  </span>
  <div className="min-w-0 flex-1 space-y-1">
- <div className="flex items-center gap-2">
- <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">
+ <div className="flex items-center gap-2 flex-wrap">
+ <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-white/20 text-white border border-white/30">
  Edaran Resmi Unit
  </span>
  {selectedAnnouncement?.prioritas && (
  <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${
  selectedAnnouncement.prioritas === 'tinggi'
- ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border-rose-200/60 dark:border-rose-800/60'
- : 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200/60 dark:border-amber-800/60'
+ ? 'bg-rose-500/80 text-white border-rose-300/60'
+ : 'bg-amber-400/30 text-white border-amber-200/50'
  }`}>
  Prioritas {selectedAnnouncement.prioritas}
  </span>
  )}
  </div>
- <DialogTitle className="text-base font-black text-slate-900 dark:text-emerald-600 leading-snug">
+ <DialogTitle className="text-base font-black text-white leading-snug">
  {selectedAnnouncement?.judul}
  </DialogTitle>
- <DialogDescription className="text-xs text-slate-400 flex items-center gap-2">
+ <DialogDescription className="text-xs text-emerald-100 flex items-center gap-2">
  <span>Dipublikasikan: {selectedAnnouncement?.created_at ? new Date(selectedAnnouncement.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}</span>
  <span>•</span>
  <span>Target: {selectedAnnouncement?.target || 'Semua Unit'}</span>
@@ -2699,7 +2699,7 @@ export default function KepalaSekolahDashboardPage() {
  </DialogHeader>
 
  <DialogBody className="py-5 space-y-4">
- <div className="rounded-xl border border-emerald-200/70 bg-slate-50/70 p-4 dark:border-emerald-800/60/80 dark:bg-slate-900/50">
+ <div className="rounded-xl border border-emerald-200/70 bg-slate-50/70 p-4 dark:border-emerald-800/60 dark:bg-slate-900/50">
  <h5 className="text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
  Isi Edaran / Pengumuman
  </h5>
@@ -2728,10 +2728,9 @@ export default function KepalaSekolahDashboardPage() {
  <DialogFooter className="pt-4 border-t border-emerald-100/80 dark:border-emerald-900/40 flex justify-end">
  <Button
  variant="ghost"
- appearance="outline"
  size="sm"
  onClick={() => setSelectedAnnouncement(null)}
- className="rounded-xl font-bold"
+ className="rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700"
  >
  Tutup
  </Button>
@@ -2742,18 +2741,18 @@ export default function KepalaSekolahDashboardPage() {
  <AppModal
  isOpen={isAttendanceModalOpen}
  onOpenChange={setIsAttendanceModalOpen}
- className="max-w-4xl w-full p-6 border border-emerald-200/80/80 bg-white dark:border-emerald-800/60 dark:bg-card-dark rounded-2xl shadow-2xl"
+ className="max-w-4xl w-full"
  >
- <DialogHeader className="pb-4 border-b border-emerald-100/80 dark:border-emerald-900/40">
- <div className="flex items-center gap-2">
- <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400">
- <CheckCircle2 className="h-4.5 w-4.5" />
+ <DialogHeader>
+ <div className="flex items-center gap-3">
+ <span className="flex size-10 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm shrink-0">
+ <CheckCircle2 className="h-5 w-5" />
  </span>
  <div>
- <DialogTitle className="text-base font-extrabold text-slate-900 dark:text-emerald-600">
+ <DialogTitle className="text-base font-extrabold text-white">
  Monitoring Kehadiran Siswa Lintas Unit Pendidikan
  </DialogTitle>
- <DialogDescription className="text-xs text-slate-500 dark:text-slate-400">
+ <DialogDescription className="text-xs text-emerald-100 mt-0.5">
  Rekapitulasi dan pencarian presensi harian kesiswaan Divisi Pendidikan
  </DialogDescription>
  </div>
@@ -2769,7 +2768,7 @@ export default function KepalaSekolahDashboardPage() {
  value={attendanceSearchTerm}
  onChange={(e) => setAttendanceSearchTerm(e.target.value)}
  placeholder="Cari nama siswa, NISN, atau kelas..."
- className="w-full h-9.5 rounded-xl border-2 border-[#b6f6d9] bg-slate-50/50 pl-3 pr-8 text-xs font-bold text-slate-700 outline-none focus:border-emerald-500 focus:bg-white dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-emerald-500"
+ className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] bg-slate-50/50 pl-3 pr-8 text-xs font-bold text-slate-700 outline-none focus:border-emerald-500 focus:bg-white dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-emerald-500"
  />
  </div>
 
@@ -2778,7 +2777,7 @@ export default function KepalaSekolahDashboardPage() {
  <CustomSelect
  value={attendanceFilterUnit}
  onChange={(e) => setAttendanceFilterUnit(e.target.value)}
- className="h-9.5 rounded-xl border border-emerald-200/80 bg-white px-3 text-xs font-bold text-slate-700 outline-none focus:border-emerald-500 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200"
+ className="h-10 rounded-xl border-2 border-[#b6f6d9] bg-white px-3 text-xs font-bold text-slate-700 outline-none focus:border-emerald-500 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200"
  >
  <option value="all">Semua Unit Pendidikan</option>
  {unitsList.map((u) => (
@@ -2890,7 +2889,7 @@ export default function KepalaSekolahDashboardPage() {
  <StudentAchievementRecapSection
  achievements={tables?.rekap_prestasi || data?.rekap_prestasi || data?.tables?.rekap_prestasi || []}
  title={`Rekapitulasi Prestasi Siswa ${schoolInfo.nama}`}
- subtitle="Daftar pencapaian Tahfizh Al-Qur’an, Santri Pesantren, Sepakbola/Olahraga, dan Lomba Akademik dari database backend"
+ subtitle="Daftar pencapaian Tahfizh Al-Qur’an, Santri Pesantren, Sepakbola/Olahraga, dan Lomba Akademik dari pangkalan data terpadu"
  onRefresh={fetchDashboard}
  />
 
@@ -3179,7 +3178,7 @@ export default function KepalaSekolahDashboardPage() {
  {chatError}
  </div>
  )}
- <div className="px-4 py-2 bg-white dark:bg-card-dark border-t border-emerald-100/80 dark:border-emerald-900/40/80 flex items-center gap-1.5 overflow-x-auto scrollbar-none shadow-md shadow-emerald-500/10">
+ <div className="px-4 py-2 bg-white dark:bg-card-dark border-t border-emerald-100/80 dark:border-emerald-900/40 flex items-center gap-1.5 overflow-x-auto scrollbar-none shadow-md shadow-emerald-500/10">
  {["Assalamu'alaikum", 'Bisa koordinasi sebentar?', 'Mohon konfirmasi presensi hari ini'].map((quickTxt, qIdx) => (
  <button
  key={qIdx}

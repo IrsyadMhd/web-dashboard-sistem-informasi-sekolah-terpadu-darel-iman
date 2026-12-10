@@ -292,9 +292,7 @@ export default function LaporanAkademikPage() {
  setCurrentPage(1)
  }}
  className="rounded-lg bg-emerald-50 border border-emerald-200/80 dark:bg-emerald-950/60 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer"
- >
- Reset Filter
- </button>
+ >Atur Ulang Filter</button>
  </div>
  )}
  </div>
@@ -328,7 +326,7 @@ export default function LaporanAkademikPage() {
  setFilters({ ...filters, kelas_id: e.target.value })
  setCurrentPage(1)
  }}
- className="h-9 text-xs"
+ className="h-10 text-xs font-bold border-2 border-[#b6f6d9] dark:border-emerald-700/80"
  />
  <Input
  type="text"
@@ -338,7 +336,7 @@ export default function LaporanAkademikPage() {
  setFilters({ ...filters, semester_id: e.target.value })
  setCurrentPage(1)
  }}
- className="h-9 text-xs"
+ className="h-10 text-xs font-bold border-2 border-[#b6f6d9] dark:border-emerald-700/80"
  />
  </div>
  }

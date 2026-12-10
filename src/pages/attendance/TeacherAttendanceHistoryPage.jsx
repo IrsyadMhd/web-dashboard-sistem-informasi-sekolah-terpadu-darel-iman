@@ -181,7 +181,7 @@ export default function TeacherAttendanceHistoryPage() {
  setStatusFilter(e.target.value)
  setCurrentPage(1)
  }}
- className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
+ className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
  >
  <option value="all">Semua Status</option>
  <option value="finalized">Finalized</option>

@@ -20,9 +20,7 @@ export function ReportEmptyState({ onReset }) {
  onClick={onReset}
  className="inline-flex items-center gap-2 rounded-xl bg-[#059669] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#0B4936] transition"
  >
- <RotateCcw className="h-4 w-4" />
- Reset Filter
- </button>
+ <RotateCcw className="h-4 w-4" />Atur Ulang Filter</button>
  )}
  </div>
  )

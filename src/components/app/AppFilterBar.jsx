@@ -47,7 +47,7 @@ export default function AppFilterBar({
               onClick={onReset}
               className="sm:hidden text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40"
             >
-              Reset
+              Atur Ulang
             </AppButton>
           )}
         </div>
@@ -65,9 +65,7 @@ export default function AppFilterBar({
           icon={RotateCcw}
           onClick={onReset}
           className="hidden sm:inline-flex shrink-0 text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-rose-950/40"
-        >
-          Reset Filter
-        </AppButton>
+        >Atur Ulang Filter</AppButton>
       )}
     </section>
   )

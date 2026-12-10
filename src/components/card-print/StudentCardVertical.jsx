@@ -324,7 +324,7 @@ export default function StudentCardVertical({
  <line x1="0" y1="1.5" x2="340" y2="1.5" stroke={accentColor} strokeWidth="3" />
  </svg>
 
- <div className="relative z-10 grid grid-cols-[1fr_auto] w-full items-center divide-x divide-emerald-200/80/20 text-xs">
+ <div className="relative z-10 grid grid-cols-[1fr_auto] w-full items-center divide-x divide-emerald-200/80 text-xs">
  {/* Left: Custom School Slogan / Motto */}
  <div className="flex items-center gap-2 pr-2.5 min-w-0">
  <BookOpen className="h-4 w-4 shrink-0" style={{ color: accentColor }} />

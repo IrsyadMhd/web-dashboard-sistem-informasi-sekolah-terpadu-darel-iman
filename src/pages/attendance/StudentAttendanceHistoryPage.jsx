@@ -222,12 +222,12 @@ const MODERN_CARD_TONES = {
     divider: 'border-teal-100 dark:border-teal-900/60',
   },
   slate: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
+    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -454,7 +454,7 @@ export default function StudentAttendanceHistoryPage() {
  aria-label="Filter status kehadiran"
  value={filters.status}
  onChange={(e) => setFilters({ ...filters, status: e.target.value })}
- className="h-9 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 text-xs font-medium text-slate-900 outline-none transition focus:border-emerald-200/80 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-white"
+ className="h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-3 text-xs font-medium text-slate-900 outline-none transition focus:border-emerald-500 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-white"
  >
  <option value="">Semua Status</option>
  {['hadir', 'terlambat', 'izin', 'sakit', 'alpa'].map((s) => (
@@ -507,7 +507,7 @@ export default function StudentAttendanceHistoryPage() {
  ))}
  </div>
  ) : filtered.length ? (
- <div className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40/80">
+ <div className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
  {filtered.map((item) => {
  const subjectName =
  item.jadwal_pelajaran?.subject?.name || item.session?.subject?.name || 'Mata Pelajaran'

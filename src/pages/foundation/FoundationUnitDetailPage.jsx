@@ -84,7 +84,7 @@ export function FoundationUnitDetailPage() {
 
  <MasterPageHeader
  title={loading ? 'Memuat Detail Unit...' : (unit.nama || unit.name || 'Detail Unit Pendidikan')}
- description={unit.description || unit.location || 'Pantau statistik dan informasi operasional unit pendidikan secara real-time.'}
+ description={unit.description || unit.location || 'Pantau statistik dan informasi operasional unit pendidikan secara terkini.'}
  tone="brand"
  icon={School}
  actions={(

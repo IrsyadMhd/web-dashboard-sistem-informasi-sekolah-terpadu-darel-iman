@@ -195,7 +195,7 @@ export default function SupervisiKbmSection({ onDataMutate }) {
    unitId={filterUnit !== 'all' ? filterUnit : ''}
    canManageSubstitute
    title="Pantauan Kehadiran Guru Mapel di Kelas (Lintas Unit)"
-   subtitle="Monitoring real-time keterlaksanaan KBM, deteksi belum masuk >15 menit, dan penugasan guru pengganti"
+   subtitle="Pemantauan langsung keterlaksanaan KBM, deteksi belum masuk >15 menit, dan penugasan guru pengganti"
  />
  {/* Top Action & Filter Toolbar */}
  <Card className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/80 shadow-sm bg-white dark:bg-[#1B2433] dark:bg-slate-900">
@@ -327,7 +327,7 @@ export default function SupervisiKbmSection({ onDataMutate }) {
  </div>
 
  <div className="relative z-10 py-2 space-y-2.5 text-xs">
- <div className="p-3.5 rounded-xl bg-white/90 dark:bg-slate-800/90 backdrop-blur-xs border border-emerald-200/80 dark:border-emerald-700/80/60 space-y-2.5 shadow-2xs">
+ <div className="p-3.5 rounded-xl bg-white/90 dark:bg-slate-800/90 backdrop-blur-xs border border-emerald-200/80 dark:border-emerald-700/80 space-y-2.5 shadow-2xs">
  <div>
  <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-400 block">
  Mata Pelajaran
@@ -337,7 +337,7 @@ export default function SupervisiKbmSection({ onDataMutate }) {
  </p>
  </div>
 
- <div className="grid grid-cols-2 gap-2 pt-2 border-t border-emerald-100/80 dark:border-emerald-700/80/50">
+ <div className="grid grid-cols-2 gap-2 pt-2 border-t border-emerald-100/80 dark:border-emerald-700/80">
  <div>
  <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-400 block">
  Kelas & Rombel
@@ -356,7 +356,7 @@ export default function SupervisiKbmSection({ onDataMutate }) {
  </div>
  </div>
 
- <div className="pt-2 border-t border-emerald-100/80 dark:border-emerald-700/80/50">
+ <div className="pt-2 border-t border-emerald-100/80 dark:border-emerald-700/80">
  <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-400 block">
  Supervisor Penilai
  </span>

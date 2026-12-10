@@ -231,12 +231,12 @@ const MODERN_CARD_TONES = {
     divider: 'border-teal-100 dark:border-teal-900/60',
   },
   slate: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
+    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -362,7 +362,7 @@ export default function OperatorDashboardPage() {
  >
  {/* ── Breadcrumb ── */}
  <motion.div variants={itemVariants}>
- <AppBreadcrumb items={[{ label: 'Dashboard Admin Operations' }]} />
+ <AppBreadcrumb items={[{ label: 'Dashboard Operator Sekolah' }]} />
  </motion.div>
 
         {/* ── Modern Hero Card HeroUI ── */}
@@ -371,7 +371,7 @@ export default function OperatorDashboardPage() {
             icon={SlidersHorizontal}
             title="Dashboard Admin / Operator Sistem"
             tag={{ text: 'Administrator Platform', icon: ShieldCheck }}
-            description="Manajemen data terpadu, pemeliharaan master data sekolah, audit log aktivitas operator, dan monitoring operasional harian."
+            description="Manajemen data terpadu, pemeliharaan master data sekolah, riwayat aktivitas operator, dan pemantauan operasional harian."
             chips={[
               context.tahun_ajaran?.nama ? { label: `TA ${context.tahun_ajaran.nama}`, color: 'success' } : null,
               context.semester?.nama ? { label: /^semester\b/i.test(String(context.semester.nama)) ? context.semester.nama : `Semester ${context.semester.nama}`, color: 'primary' } : null,
@@ -441,6 +441,7 @@ export default function OperatorDashboardPage() {
  value={formatNumber(kpis.active_classes?.total)}
  tag="Kelas"
  tone="amber"
+ onClick={() => navigate('/dashboard/master/kelas')}
  />
  </div>
  </motion.div>
@@ -457,7 +458,7 @@ export default function OperatorDashboardPage() {
  </div>
  <div>
  <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
- Aksi Pintas Admin Operations
+ Aksi Pintas Operator Sekolah
  </h3>
  <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
  Akses cepat pemeliharaan master data dan otorisasi aplikasi
@@ -488,7 +489,7 @@ export default function OperatorDashboardPage() {
  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-emerald-950/40 dark:text-slate-200 dark:hover:bg-slate-700 transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80"
  >
  <ShieldCheck className="size-3.5 text-emerald-600" />
- <span>Hak Akses & Role</span>
+ <span>Hak Akses & Peran</span>
  </button>
  <button
  type="button"
@@ -496,7 +497,7 @@ export default function OperatorDashboardPage() {
  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer"
  >
  <Activity className="size-3.5" />
- <span>Audit Notifikasi</span>
+ <span>Riwayat Notifikasi</span>
  </button>
  </div>
  </div>
@@ -518,7 +519,7 @@ export default function OperatorDashboardPage() {
  Volume Master Data
  </h3>
  <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
- Kepadatan record dalam database
+ Kepadatan data tersimpan pada sistem
  </p>
  </div>
  </div>
@@ -547,7 +548,7 @@ export default function OperatorDashboardPage() {
  </div>
  <div>
  <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
- Log Aktivitas & Audit Operator
+ Riwayat Aktivitas Operator
  </h3>
  <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
  Catatan riwayat pengubahan data dan otorisasi sistem

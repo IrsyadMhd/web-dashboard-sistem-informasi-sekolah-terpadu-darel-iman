@@ -220,7 +220,7 @@ class PageErrorBoundary extends Component {
                 this.setState({ hasError: false, error: null })
                 window.location.reload()
               }}
-              className="h-9 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-sm font-medium transition-all active:scale-95 cursor-pointer shadow-xs dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+              className="h-9 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition-all active:scale-95 cursor-pointer shadow-xs dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
             >
               Muat Ulang Halaman
             </button>
@@ -379,7 +379,16 @@ function PermissionElement({ any = [], roles: allowedRoles = [], deniedRoles = [
     const dest = portalDestination(user || roles)
     const currentPath = location.pathname
     if (dest === currentPath || currentPath.startsWith(dest)) {
-      return <Navigate to="/dashboard" replace />
+      return (
+        <div className="min-h-[60vh] flex items-center justify-center p-6">
+          <div className="max-w-md w-full rounded-2xl border-2 border-emerald-200 bg-white dark:bg-[#1B2433] p-6 text-center shadow-sm">
+            <h2 className="text-lg font-black text-slate-900 dark:text-white">Akses Halaman Dibatasi</h2>
+            <p className="mt-2 text-xs font-medium text-slate-600 dark:text-slate-300">
+              Akun Anda belum memiliki hak akses untuk membuka modul ini ({currentPath}). Hubungi administrator jika role Anda perlu disesuaikan.
+            </p>
+          </div>
+        </div>
+      )
     }
     return <Navigate to={dest} replace />
   }
@@ -854,8 +863,8 @@ const router = createBrowserRouter([
               </PermissionElement>
             ),
           },
-          { path: 'waka-kurikulum', element: <PermissionElement any={['dashboard.waka-kurikulum.view']}><BungkusLazy><WakaKurikulumDashboardPage /></BungkusLazy></PermissionElement> },
-          { path: 'waka-kesiswaan', element: <PermissionElement any={['dashboard.waka-kesiswaan.view']}><BungkusLazy><WakaKesiswaanDashboardPage /></BungkusLazy></PermissionElement> },
+          { path: 'waka-kurikulum', element: <PermissionElement roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.WAKA_KURIKULUM]} any={['dashboard.waka-kurikulum.view']}><BungkusLazy><WakaKurikulumDashboardPage /></BungkusLazy></PermissionElement> },
+          { path: 'waka-kesiswaan', element: <PermissionElement roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.WAKA_KESISWAAN]} any={['dashboard.waka-kesiswaan.view']}><BungkusLazy><WakaKesiswaanDashboardPage /></BungkusLazy></PermissionElement> },
           { path: 'tata-usaha', element: <PermissionElement any={['dashboard.tata-usaha.view']}><BungkusLazy><TataUsahaDashboardPage /></BungkusLazy></PermissionElement> },
           { path: 'guru-tahfizh', element: <PermissionElement roles={['Guru Tahfizh', 'guru_tahfizh', 'Musyrif', 'musyrif', 'Musyrifah', 'musyrifah', 'Musyrif / Musyrifah', ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.KEPALA_SEKOLAH]} deniedRoles={['Yayasan', 'Ketua Yayasan', 'ketua_yayasan', 'sekretaris_yayasan', 'bendahara_yayasan', 'pengurus_yayasan', 'Pengurus Yayasan', 'Pengurus', 'Tata Usaha', 'TU', 'tu', 'tata_usaha', 'Operator', 'operator', 'Orang Tua', 'orang_tua', 'Siswa', 'siswa']} any={['dashboard.guru-tahfizh.view', 'dashboard.kepala-sekolah.view']}><BungkusLazy><GuruTahfizhDashboardPage /></BungkusLazy></PermissionElement> },
           { path: 'guru-bk', element: <PermissionElement any={['dashboard.guru-bk.view']}><BungkusLazy><GuruBkDashboardPage /></BungkusLazy></PermissionElement> },

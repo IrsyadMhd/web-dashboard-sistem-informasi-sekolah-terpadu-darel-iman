@@ -331,7 +331,7 @@ export default function JenisUnitFormModal({
  </div>
 
  {/* Warna Badge Preset */}
- <div className="space-y-2 rounded-xl border border-emerald-200/80 bg-slate-50/50 p-4 dark:border-emerald-700/80/80 dark:bg-slate-900/40">
+ <div className="space-y-2 rounded-xl border border-emerald-200/80 bg-slate-50/50 p-4 dark:border-emerald-700/80 dark:bg-slate-900/40">
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
  <Palette className="size-4 text-[#059669] dark:text-[#10B981]" /> Warna Badge Identitas
  </label>
@@ -372,7 +372,7 @@ export default function JenisUnitFormModal({
  className={`flex items-center justify-between p-4 rounded-xl border transition-all duration-200 cursor-pointer ${
  formData.status
  ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 hover:bg-emerald-50/80 dark:border-emerald-800/60 dark:bg-emerald-950/20'
- : 'border-emerald-200/80 bg-slate-50/50 hover:bg-slate-100/60 dark:border-emerald-700/80/80 dark:bg-slate-900/30'
+ : 'border-emerald-200/80 bg-slate-50/50 hover:bg-slate-100/60 dark:border-emerald-700/80 dark:bg-slate-900/30'
  }`}
  >
  <div className="flex items-center gap-3.5 min-w-0">

@@ -540,8 +540,8 @@ export default function MasterHakAksesPage() {
  : allPermsForAssignment.filter((p) => !GLOBAL_ACCESS_PERMISSIONS.includes(p))
 
  // Construct complete roles list combining backend DB roles & default roles
- const dbRoleNamesSet = new Set(backendRoles.map((r) => r.name))
- const defaultSeededRoles = PROJECT_DEFAULT_ROLES.filter((name) => !dbRoleNamesSet.has(name)).map((name) => {
+ const allDbRoleNamesSet = new Set(allRoleRecords.map((r) => (typeof r === 'string' ? r : r?.name)).filter(Boolean))
+ const defaultSeededRoles = PROJECT_DEFAULT_ROLES.filter((name) => !allDbRoleNamesSet.has(name)).map((name) => {
  const group = getRoleCategoryGroup(name)
  const tier = getTierForRole(name)
  return {
@@ -557,6 +557,7 @@ export default function MasterHakAksesPage() {
  })
 
  const mergedAllRoles = [...backendRoles, ...defaultSeededRoles]
+ const totalMergedRoleCount = allDbRoleNamesSet.size + defaultSeededRoles.length
 
  const filteredRoles = mergedAllRoles.filter((r) => {
  if (debouncedSearch && !r.name.toLowerCase().includes(debouncedSearch.toLowerCase())) return false
@@ -772,9 +773,9 @@ export default function MasterHakAksesPage() {
  {
  key: 'roles',
  label: 'Matriks Peran & Role', sortable: true,
- count: `${stats.total_role || 0} Role`,
+ count: `${totalMergedRoleCount || stats.total_role || 0} Role`,
  icon: Shield,
- description: 'Struktur kelompok peran (RBAC) dan pemetaan izin sistem',
+ description: 'Struktur kelompok peran dan pemetaan izin sistem',
  },
  {
  key: 'permissions',
@@ -881,7 +882,7 @@ export default function MasterHakAksesPage() {
         title="Manajemen Hak Akses & Matriks Role"
         subtitle="Kelola penugasan peran (role), izin modul (permissions), matriks otoritas sistem, serta akun login civitas sekolah secara terpusat."
         icon={ShieldCheck}
-        roleTag="RBAC Keamanan"
+        roleTag="Matriks Keamanan"
         badge="Matriks Akses"
       />
 
@@ -893,7 +894,7 @@ export default function MasterHakAksesPage() {
  label="Total Role Sistem"
  value={stats.total_role ?? 0}
  subtext="Kelompok peran terdaftar"
- tag="RBAC"
+ tag="Otoritas"
  variant="emerald"
  icon={Shield}
  onClick={() => setActiveTab('roles')}
@@ -908,7 +909,7 @@ export default function MasterHakAksesPage() {
  onClick={() => setActiveTab('permissions')}
  />
  <ModernKpiCard
- label="Pegawai Tercover"
+ label="Pegawai Terdata"
  value={metaPegawai.total !== undefined ? metaPegawai.total : (stats.total_pegawai_unit ?? 0)}
  subtext="Civitas staf & guru yayasan"
  tag="Civitas"
@@ -945,7 +946,7 @@ export default function MasterHakAksesPage() {
  <AppDataTable
  title="Akses Pegawai"
  description="Penetapan peran, otoritas akun, dan hak akses staf civitas sekolah."
- badge={`${metaPegawai.total !== undefined ? metaPegawai.total : listPegawai.length} pegawai`}
+ countLabel={`${metaPegawai.total !== undefined ? metaPegawai.total : listPegawai.length} pegawai`}
  icon={Users}
  actions={
  <PageToolbarActions
@@ -953,13 +954,13 @@ export default function MasterHakAksesPage() {
  onRefresh={() => refetchPegawai()}
  />
  }
- searchValue={search}
+ search={search}
  onSearchChange={(v) => {
  setSearch(v)
  setPage(1)
  }}
  searchPlaceholder="Cari nama pegawai, NIY, atau email..."
- filterOptions={
+ filters={
  <>
  <MasterFilterSelect
  aria-label="Filter Unit Pendidikan"
@@ -1158,8 +1159,8 @@ export default function MasterHakAksesPage() {
  {activeTab === 'roles' && canViewGlobalAccess && (
  <AppDataTable
  title="Matriks Peran & Role"
- description="Definisi kelompok peran (RBAC), tier otoritas, dan pemetaan izin akses sistem."
- badge={`${mergedAllRoles.length} role`}
+ description="Definisi kelompok peran, tier otoritas, dan pemetaan izin akses sistem."
+ countLabel={`${filteredRoles.length} role`}
  icon={Shield}
  actions={
  <PageToolbarActions
@@ -1175,10 +1176,10 @@ export default function MasterHakAksesPage() {
  }
  />
  }
- searchValue={search}
+ search={search}
  onSearchChange={(v) => setSearch(v)}
  searchPlaceholder="Cari nama role sistem..."
- filterOptions={
+ filters={
  <MasterFilterSelect
  aria-label="Filter Kelompok Role"
  value={roleCategoryFilter}
@@ -1376,7 +1377,7 @@ export default function MasterHakAksesPage() {
  <AppDataTable
  title="Katalog Hak Akses (Permissions)"
  description="Katalog seluruh hak akses granular dan kontrol otoritas per modul pada aplikasi."
- badge={`${allPerms.length} izin`}
+ countLabel={`${allPerms.length} izin`}
  icon={Key}
  actions={
  <PageToolbarActions
@@ -1392,7 +1393,7 @@ export default function MasterHakAksesPage() {
  }
  />
  }
- searchValue={search}
+ search={search}
  onSearchChange={(v) => setSearch(v)}
  searchPlaceholder="Cari nama izin akses (misal: siswa.view, rapor.cetak)..."
  onResetFilters={resetFilters}
@@ -1409,7 +1410,7 @@ export default function MasterHakAksesPage() {
  <div className="p-4 sm:p-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
  {permissionsGrouped.map((group) => {
  const modulName = group.modul || 'Lainnya'
- const perms = group.permissions || []
+ const perms = group.permissions || group.izin || []
 
  return (
  <div
@@ -2078,7 +2079,7 @@ function RoleFormModal({
  />
  <label htmlFor="role-is-read-only" className="cursor-pointer select-none">
  <span className="block text-xs font-black text-slate-800 dark:text-slate-100">Mode Baca Saja (Read-Only)</span>
- <span className="block text-xs text-slate-500 dark:text-slate-400">Blokir seluruh aksi tambah/ubah/hapus data operasional melalui API.</span>
+ <span className="block text-xs text-slate-500 dark:text-slate-400">Blokir seluruh aksi tambah, ubah, dan hapus data operasional oleh pengguna ini.</span>
  </label>
  </div>
 

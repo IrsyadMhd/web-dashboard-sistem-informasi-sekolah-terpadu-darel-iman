@@ -161,7 +161,7 @@ export default function ReportDashboard({
  <div className="report-card__title"><h2>Filter Laporan</h2></div>
  <div className="report-filter-fields">{filters}</div>
  <div className="report-filter-actions">
- <button type="button" onClick={onReset}><RotateCcw size={15} /> Reset</button>
+ <button type="button" onClick={onReset}><RotateCcw size={15} /> Atur Ulang</button>
  <button type="button" className="report-primary-button" onClick={onApply}>Terapkan</button>
  </div>
  </article>

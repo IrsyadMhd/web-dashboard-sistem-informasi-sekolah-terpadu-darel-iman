@@ -305,7 +305,7 @@ export default function PrincipalReportEscalationSection({ unitId = null, unitNa
     <section aria-labelledby="heading-laporan-divisi" className="space-y-4">
       <AppDataTable
         title="Laporan Unit & Eskalasi ke Divisi Pendidikan / Yayasan"
-        description="Kirim laporan bulanan unit, catatan eskalasi SDM/kesiswaan, dan pantau status tanggapan secara real-time."
+        description="Kirim laporan bulanan unit, catatan eskalasi SDM/kesiswaan, dan pantau status tanggapan secara langsung."
         icon={Send}
         countLabel={`${filteredItems.length} laporan`}
         actionColumnLabel=""

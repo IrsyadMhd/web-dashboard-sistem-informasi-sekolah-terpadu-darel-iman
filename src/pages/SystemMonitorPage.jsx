@@ -247,7 +247,7 @@ export default function SystemMonitorPage() {
 
       <HeroUiHeader
         title="Pusat Monitoring Sistem & Log"
-        subtitle="Pantau kesehatan server, antrean background, jadwal otomatis, log error aplikasi, dan aktivitas login secara real-time tanpa membuka konsol VPS."
+        subtitle="Pantau kesehatan sistem, antrean tugas, jadwal otomatis, catatan kendala, dan aktivitas masuk secara langsung."
         icon={Activity}
         roleBadge={{ text: overallBadgeText, icon: Sparkles }}
         theme={overview.overall_status === 'degraded' ? 'rose' : overview.overall_status === 'warning' ? 'amber' : 'emerald'}
@@ -263,7 +263,7 @@ export default function SystemMonitorPage() {
               }`}
             >
               <Clock className="size-4" />
-              <span>{autoRefresh ? 'Auto-Refresh: 30d' : 'Auto-Refresh: Mati'}</span>
+              <span>{autoRefresh ? 'Segarkan Otomatis: 30d' : 'Segarkan Otomatis: Mati'}</span>
             </button>
             <button
               type="button"
@@ -518,7 +518,7 @@ export default function SystemMonitorPage() {
                     setLogSearch(e.target.value)
                     setLogPage(1)
                   }}
-                  placeholder="Cari pesan error / endpoint..."
+                  placeholder="Cari pesan kendala / layanan..."
                   aria-label="Cari log aplikasi"
                   className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 pl-9 pr-3 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                 />

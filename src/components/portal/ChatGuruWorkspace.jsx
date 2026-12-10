@@ -1251,7 +1251,7 @@ export default function ChatGuruWorkspace({
  title="Reset Filter"
  >
  <Filter className="h-3.5 w-3.5" />
- <span className="text-xs">Reset</span>
+ <span className="text-xs">Atur Ulang</span>
  </button>
  ) : null}
  </div>
@@ -1265,7 +1265,7 @@ export default function ChatGuruWorkspace({
  setSelectedUnit(val)
  fetchContacts(search, val, selectedStatus)
  }}
- className="h-8 w-full rounded-xl border border-emerald-200/80 bg-slate-50/80 px-2 text-xs font-bold text-slate-700 shadow-2xs outline-none focus:border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 cursor-pointer truncate"
+ className="h-8 w-full rounded-xl border-2 border-[#b6f6d9] bg-slate-50/80 px-2 text-xs font-bold text-slate-700 shadow-2xs outline-none focus:border-emerald-500 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 cursor-pointer truncate"
  >
  <option value="all">Semua Unit</option>
  {availableUnits.map((u) => (
@@ -1280,7 +1280,7 @@ export default function ChatGuruWorkspace({
  setSelectedStatus(val)
  fetchContacts(search, selectedUnit, val)
  }}
- className="h-8 w-full rounded-xl border border-emerald-200/80 bg-slate-50/80 px-2 text-xs font-bold text-slate-700 shadow-2xs outline-none focus:border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 cursor-pointer truncate"
+ className="h-8 w-full rounded-xl border-2 border-[#b6f6d9] bg-slate-50/80 px-2 text-xs font-bold text-slate-700 shadow-2xs outline-none focus:border-emerald-500 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 cursor-pointer truncate"
  >
  <option value="all">Status: Semua</option>
  <option value="online">Status: Online</option>

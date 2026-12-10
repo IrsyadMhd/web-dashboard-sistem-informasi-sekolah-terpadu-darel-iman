@@ -307,7 +307,7 @@ export function PrintOptionModal({
                           onClick={onClearAllColumns}
                           className="font-bold text-slate-500 dark:text-slate-400 hover:underline cursor-pointer"
                         >
-                          Reset
+                          Atur Ulang
                         </button>
                       )}
                     </div>

@@ -1,3 +1,4 @@
+import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
 import { HeroUiHeader } from '../../../components/ui/HeroUiHeader'
 import React, { useState, useEffect, useMemo, useRef } from 'react'
 import {
@@ -308,12 +309,12 @@ const MODERN_CARD_TONES = {
     divider: 'border-teal-100 dark:border-teal-900/60',
   },
   slate: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
+    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -325,167 +326,6 @@ const MODERN_CARD_TONES = {
   },
 }
 
-// ── HEROUI FILTER BAR SELECT DROPDOWN COMPONENT ──
-function HeroUiFilterSelect({
- value,
- onChange,
- options = [],
- placeholder = 'Pilih...',
- icon: IconComponent = null,
- className = '',
- popoverWidth = 'w-full',
- searchable = false,
- ariaLabel = '',
- disabled = false,
-}) {
- const [isOpen, setIsOpen] = useState(false)
- const [openUpwards, setOpenUpwards] = useState(false)
- const [search, setSearch] = useState('')
- const containerRef = useRef(null)
-
- useEffect(() => {
- function handleClickOutside(event) {
- if (containerRef.current && !containerRef.current.contains(event.target)) {
- setIsOpen(false)
- }
- }
- if (isOpen) {
- document.addEventListener('mousedown', handleClickOutside)
- }
- return () => {
- document.removeEventListener('mousedown', handleClickOutside)
- }
- }, [isOpen])
-
- const handleToggle = () => {
- if (disabled) return
- if (!isOpen && containerRef.current) {
- const rect = containerRef.current.getBoundingClientRect()
- const spaceBelow = window.innerHeight - rect.bottom
- const spaceAbove = rect.top
- setOpenUpwards(spaceBelow < 240 && spaceAbove > spaceBelow)
- setSearch('')
- }
- setIsOpen((prev) => !prev)
- }
-
- const selectedOption = useMemo(() => {
- return options.find((opt) => String(opt.value) === String(value))
- }, [options, value])
-
- const filteredOptions = useMemo(() => {
- if (!searchable || !search.trim()) return options
- const q = search.toLowerCase()
- return options.filter((opt) =>
- (opt.label && String(opt.label).toLowerCase().includes(q)) ||
- (opt.subtext && String(opt.subtext).toLowerCase().includes(q))
- )
- }, [options, search, searchable])
-
- const hasValue = value !== '' && value !== 'semua' && value !== 'all' && value !== undefined && value !== null
-
- return (
- <div className={`relative ${isOpen ? 'z-[60]' : 'z-10'} ${className}`} ref={containerRef}>
- <button
- type="button"
- aria-label={ariaLabel}
- disabled={disabled}
- onClick={handleToggle}
- className={`h-9 w-full flex items-center justify-between gap-2 rounded-lg border px-3 text-xs font-semibold transition-all duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${
- isOpen
- ? 'border-slate-600 bg-white ring-2 ring-emerald-500/20 dark:border-emerald-800/60 dark:bg-slate-800 dark:ring-emerald-400/20 text-slate-900 dark:text-white shadow-xs'
- : hasValue
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/80 text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-200 font-bold'
- : 'border-emerald-300 dark:border-emerald-700/80 bg-white text-slate-700 hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-emerald-600/80'
- }`}
- >
- <div className="flex items-center gap-2 truncate">
- {IconComponent && (
- <IconComponent className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
- <span className="truncate">
- {selectedOption ? selectedOption.label : placeholder}
- </span>
- </div>
- <ChevronDown
- className={`size-3.5 text-slate-400 dark:text-slate-500 shrink-0 transition-transform duration-200 ${
- isOpen ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''
- }`}
- />
- </button>
-
- <AnimatePresence>
- {isOpen && (
- <motion.div
- initial={{ opacity: 0, scale: 0.96, y: openUpwards ? 6 : -6 }}
- animate={{ opacity: 1, scale: 1, y: 0 }}
- exit={{ opacity: 0, scale: 0.96, y: openUpwards ? 6 : -6 }}
- transition={{ duration: 0.15, ease: 'easeOut' }}
- className={`absolute left-0 ${
- openUpwards ? 'bottom-full mb-1.5' : 'top-full mt-1.5'
- } z-[100] ${popoverWidth} min-w-[200px] overflow-hidden rounded-xl border border-emerald-200/80 bg-white/95 dark:bg-[#182232]/95 backdrop-blur-md p-1.5 shadow-2xl shadow-sm dark:border-emerald-800/60 dark:shadow-black/60`}
- >
- {(searchable || options.length > 5) && (
- <div className="p-1.5 border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80/60 mb-1">
- <div className="relative">
- <Search className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
- <input
- type="text"
- value={search}
- onChange={(e) => setSearch(e.target.value)}
- placeholder="Cari..."
- className="w-full rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900/60 pl-8 pr-2.5 py-1 text-xs text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
- autoFocus
- />
- </div>
- </div>
- )}
-
- <div className="max-h-56 overflow-y-auto space-y-0.5 pr-0.5">
- {filteredOptions.length === 0 ? (
- <div className="px-3 py-3 text-center text-xs text-slate-400 dark:text-slate-500">
- Tidak ada data
- </div>
- ) : (
- filteredOptions.map((opt) => {
- const isSelected = String(opt.value) === String(value)
- return (
- <button
- key={String(opt.value)}
- type="button"
- onClick={() => {
- onChange(opt.value)
- setIsOpen(false)
- setSearch('')
- }}
- className={`w-full flex items-center justify-between rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors text-left cursor-pointer ${
- isSelected
- ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-bold'
- : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-200 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300'
- }`}
- >
- <div className="truncate pr-2">
- <div className="truncate">{opt.label}</div>
- {opt.subtext && (
- <div className="text-[10px] text-slate-400 dark:text-slate-500 font-normal truncate mt-0.5">
- {opt.subtext}
- </div>
- )}
- </div>
- {isSelected && (
- <Check className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
- </button>
- )
- })
- )}
- </div>
- </motion.div>
- )}
- </AnimatePresence>
- </div>
- )
-}
 
 export function LaporanPrestasiPage() {
  const user = useAuthStore((state) => state.user)
@@ -890,9 +730,7 @@ export function LaporanPrestasiPage() {
  onClick={handleResetFilters}
  className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer flex items-center gap-1"
  >
- <RotateCcw className="h-3 w-3" />
- Reset Filter
- </button>
+ <RotateCcw className="h-3 w-3" />Atur Ulang Filter</button>
  </div>
 
  <div className="space-y-3">
@@ -1621,13 +1459,12 @@ export function LaporanPrestasiPage() {
  {/* ── 7. STUDENT PROFILE DETAIL DIALOG MODAL ── */}
  {isDetailModalOpen && selectedStudentDetail && (
  <AppModal
- open={isDetailModalOpen}
+ isOpen={isDetailModalOpen}
  onOpenChange={setIsDetailModalOpen}
  modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5"
- className="w-full max-w-xl p-0 rounded-xl overflow-hidden bg-white dark:bg-[#1B2433] border border-emerald-200/80 shadow-2xl"
+ className="w-full max-w-xl"
  >
- <div className="p-6">
- <DialogHeader className="pb-4 border-b border-emerald-200/80 dark:border-emerald-800/60">
+ <DialogHeader>
  <div className="flex items-center gap-3">
  <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
  <Trophy className="h-5 w-5 text-white" />
@@ -1713,14 +1550,13 @@ export function LaporanPrestasiPage() {
  </div>
  </DialogBody>
 
- <DialogFooter className="pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60">
+ <DialogFooter>
  <DialogClose asChild>
- <Button variant="ghost" size="sm" className="rounded-xl font-bold cursor-pointer">
+ <Button variant="ghost" size="sm" className="rounded-xl h-9.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700 cursor-pointer">
  Tutup Profil
  </Button>
  </DialogClose>
  </DialogFooter>
- </div>
  </AppModal>
  )}
 

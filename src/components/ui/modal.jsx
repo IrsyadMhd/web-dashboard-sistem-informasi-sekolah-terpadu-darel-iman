@@ -67,7 +67,7 @@ export function Modal({ isOpen, onClose, title, description, children, maxWidth 
 
           {/* Modal Header */}
           {title && (
-            <div className="sticky top-0 z-20 flex items-center justify-between bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white px-5 py-4 sm:px-6 sm:py-4.5 shrink-0">
+            <div className="sticky top-0 z-20 flex items-center justify-between bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white px-5 py-4.5 sm:px-6 sm:py-5 shrink-0">
               <div className="min-w-0 pr-3 flex-1">
                 {typeof title === 'string' ? (
                   <div className="flex items-center gap-3.5">

@@ -29,6 +29,7 @@ import ActionDropdown from '../components/app/ActionDropdown'
 import PageContainer from '../components/app/PageContainer'
 import HeroUiHeader from '../components/ui/HeroUiHeader'
 import AppBreadcrumb from '../components/app/AppBreadcrumb'
+import KpiStatCard from '../components/app/KpiStatCard'
 import AppDataTable from '../components/app/AppDataTable'
 import PageToolbarActions from '../components/app/PageToolbarActions'
 import CsvImportModal from '../components/master-data/CsvImportModal'
@@ -243,57 +244,46 @@ export default function ParentsPage() {
 
  {/* Ringkasan Statistik KPI Modern */}
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-6">
- <div className="relative overflow-hidden rounded-xl border-2 border-emerald-200/80 bg-white dark:border-emerald-700/80 dark:bg-[#1B2433] dark:border-emerald-700/50 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900 p-5 shadow-xs">
- <div className="flex items-center justify-between mb-3">
- <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Total Orang Tua / Wali</span>
- <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
- <Users className="size-4.5" />
- </div>
- </div>
- <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
- {Number(summary.total ?? parentList.length).toLocaleString('id-ID')}
- </div>
- <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 font-medium">Tercatat dalam pangkalan data</p>
- </div>
-
- <div className="relative overflow-hidden rounded-xl border-2 border-emerald-200/80 bg-white dark:border-emerald-700/80 dark:bg-[#1B2433] dark:border-sky-700/50 dark:from-sky-950/40 dark:via-blue-950/20 dark:to-slate-900 p-5 shadow-xs">
- <div className="flex items-center justify-between mb-3">
- <span className="text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-400">Relasi Ayah Kandung</span>
- <div className="flex size-9 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] shadow-sm border border-sky-300/40">
- <UserCheck className="size-4.5" />
- </div>
- </div>
- <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
- {Number(summary.ayah ?? 0).toLocaleString('id-ID')}
- </div>
- <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 font-medium">Tercatat dalam pangkalan data</p>
- </div>
-
- <div className="relative overflow-hidden rounded-xl border-2 border-emerald-200/80 bg-white dark:border-emerald-700/80 dark:bg-[#1B2433] dark:border-amber-700/50 dark:from-amber-950/40 dark:via-orange-950/20 dark:to-slate-900 p-5 shadow-xs">
- <div className="flex items-center justify-between mb-3">
- <span className="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">Relasi Ibu Kandung</span>
- <div className="flex size-9 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] shadow-sm border border-amber-300/40">
- <HeartHandshake className="size-4.5" />
- </div>
- </div>
- <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
- {Number(summary.ibu ?? 0).toLocaleString('id-ID')}
- </div>
- <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 font-medium">Tercatat dalam pangkalan data</p>
- </div>
-
- <div className="relative overflow-hidden rounded-xl border-2 border-emerald-200/80 bg-white dark:border-emerald-700/80 dark:bg-[#1B2433] dark:border-teal-700/50 dark:from-teal-950/40 dark:via-emerald-950/20 dark:to-slate-900 p-5 shadow-xs">
- <div className="flex items-center justify-between mb-3">
- <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-400">Relasi Wali Siswa</span>
- <div className="flex size-9 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] shadow-sm border border-teal-300/40">
- <GraduationCap className="size-4.5" />
- </div>
- </div>
- <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
- {Number(summary.wali ?? 0).toLocaleString('id-ID')}
- </div>
- <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 font-medium">Tercatat dalam pangkalan data</p>
- </div>
+ <KpiStatCard
+ title="Total Orang Tua / Wali"
+ value={Number(summary.total ?? parentList.length).toLocaleString('id-ID')}
+ description="Tercatat dalam pangkalan data"
+ badge="Total"
+ icon={Users}
+ tone="emerald"
+ onClick={() => setHubunganFilter('Semua')}
+ ctaText="Tampilkan semua"
+ />
+ <KpiStatCard
+ title="Relasi Ayah Kandung"
+ value={Number(summary.ayah ?? 0).toLocaleString('id-ID')}
+ description="Tercatat dalam pangkalan data"
+ badge="Ayah"
+ icon={UserCheck}
+ tone="sky"
+ onClick={() => setHubunganFilter('Ayah')}
+ ctaText="Saring ayah"
+ />
+ <KpiStatCard
+ title="Relasi Ibu Kandung"
+ value={Number(summary.ibu ?? 0).toLocaleString('id-ID')}
+ description="Tercatat dalam pangkalan data"
+ badge="Ibu"
+ icon={HeartHandshake}
+ tone="amber"
+ onClick={() => setHubunganFilter('Ibu')}
+ ctaText="Saring ibu"
+ />
+ <KpiStatCard
+ title="Relasi Wali Siswa"
+ value={Number(summary.wali ?? 0).toLocaleString('id-ID')}
+ description="Tercatat dalam pangkalan data"
+ badge="Wali"
+ icon={GraduationCap}
+ tone="teal"
+ onClick={() => setHubunganFilter('Wali')}
+ ctaText="Saring wali"
+ />
  </div>
 
  {/* Canonical AppDataTable Emerald Outer Container */}
@@ -526,7 +516,7 @@ export default function ParentsPage() {
  <CustomSelect
  value={formData.hubungan}
  onChange={(e) => setFormData({ ...formData, hubungan: e.target.value })}
- className="w-full rounded-xl border border-emerald-200/80 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+ className="w-full rounded-xl border-2 border-[#b6f6d9] px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
  >
  <option value="Ayah">Ayah</option>
  <option value="Ibu">Ibu</option>

@@ -230,7 +230,7 @@ const MODERN_CARD_TONES = {
     sub: 'text-slate-700 dark:text-slate-400 font-bold',
     subtext: 'text-slate-700 dark:text-slate-400 font-bold',
     cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40/60',
+    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
   },
 }
 
@@ -694,8 +694,8 @@ export default function WakaKurikulumDashboardPage() {
 
       {/* ── Section 4: Sub-Tab Data Kurikulum Inline (Langsung di Halaman Ini) ── */}
       <motion.div variants={itemVariants} ref={workspaceRef} className="pt-2 space-y-4">
-        {/* HeroUI Solid Button Tabs (4x2 Simetris Penuh, Rata Tengah) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs">
+        {/* HeroUI Segmented Tabs (Mint Pill Strip, Zero Focus Blue Outline) */}
+        <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/40 border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-xs">
           {Object.values(TAB_CONFIGS).map((tab) => {
             const TabIcon = tab.icon
             const isTabActive = activeTab === tab.key
@@ -707,11 +707,10 @@ export default function WakaKurikulumDashboardPage() {
                   setActiveTab(tab.key)
                   setTableSearch('')
                 }}
-                title={tab.label}
-                className={`w-full h-10 rounded-xl px-3 text-xs font-black transition-all flex items-center justify-center text-center gap-1.5 min-w-0 cursor-pointer active:scale-95 border ${
+                className={`h-9.5 rounded-xl px-3.5 text-xs font-black transition-all flex items-center justify-center text-center gap-1.5 min-w-0 cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
                   isTabActive
-                    ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                    : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+                    ? 'bg-emerald-600 text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-emerald-100/80 hover:text-emerald-800 dark:text-slate-300 dark:hover:bg-slate-800'
                 }`}
               >
                 <TabIcon className="size-3.5 shrink-0" />

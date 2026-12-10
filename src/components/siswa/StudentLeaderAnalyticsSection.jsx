@@ -376,7 +376,7 @@ export default function StudentLeaderAnalyticsSection({
  Analisis Grafik Pergerakan Siswa
  </h3>
  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100/80 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
- <Sparkles className="size-3" /> Tren Real-time
+ <Sparkles className="size-3" /> Tren Terkini
  </span>
  </div>
  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
@@ -610,7 +610,7 @@ export default function StudentLeaderAnalyticsSection({
  </div>
 
  {/* Achievement Details Box */}
- <div className="mt-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3.5 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80/60 space-y-1.5 text-xs">
+ <div className="mt-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3.5 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 space-y-1.5 text-xs">
  <div className="flex items-center justify-between">
  <span className="text-slate-500 dark:text-slate-400 font-medium">Capaian:</span>
  <span className="font-extrabold text-emerald-800 dark:text-emerald-300">

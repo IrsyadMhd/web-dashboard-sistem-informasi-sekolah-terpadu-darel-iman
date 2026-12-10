@@ -44,7 +44,8 @@ import {
 import {
   AppBreadcrumb,
   AppDataTable,
-  AppBadge
+  AppBadge,
+  KpiStatCard
 } from '../../components/app'
 import PageToolbarActions from '../../components/app/PageToolbarActions'
 import api from '../../services/api'
@@ -417,80 +418,49 @@ export function FoundationUnitsPage() {
           />
         </motion.div>
 
-        {/* Soft Pastel Squircle KPI Buttons */}
+        {/* Ringkasan KPI Unit Pendidikan (HeroUI KpiStatCard) */}
  <motion.section variants={itemVariants} className="mb-6">
- <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
- {/* 1. Peningkatan Unit */}
- <button
- type="button"
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+ <KpiStatCard
+ title="Unit Aktif"
+ value={loading ? '—' : Number(activeUnits ?? 0).toLocaleString('id-ID')}
+ description="Seluruh jenjang sekolah"
+ badge="Kinerja +12%"
+ icon={TrendingUp}
+ tone="emerald"
  onClick={() => setActiveKpiModal('peningkatan')}
- className="group flex items-center justify-between gap-3 rounded-xl border border-emerald-200/80 !bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 p-3.5 shadow-xs transition-all duration-200 hover:scale-105 hover:shadow-md dark:border-emerald-800/60 text-left cursor-pointer"
- >
- <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl !bg-emerald-600 !text-white transition-transform duration-200 group-hover:scale-110">
- <TrendingUp className="h-5 w-5" />
- </div>
- <div className="min-w-0">
- <p className="text-xs font-extrabold text-emerald-800 dark:text-emerald-200 truncate group-hover:text-emerald-700 dark:group-hover:text-emerald-300">Peningkatan Unit & Kinerja</p>
- <p className="text-[10px] text-slate-400 font-medium truncate mt-0.5">{activeUnits} Unit Aktif (+12%)</p>
- </div>
- </div>
- <span className="shrink-0 rounded-lg bg-emerald-100 px-2 py-1 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300">KPI</span>
- </button>
-
- {/* 2. KPI Pegawai & Guru */}
- <button
- type="button"
+ ctaText="Lihat rincian"
+ />
+ <KpiStatCard
+ title="Pegawai & Guru"
+ value={loading ? '—' : (totalGuru + totalPegawai).toLocaleString('id-ID')}
+ description="SDM pendidik & tendik"
+ badge="SDM"
+ icon={UserCheck}
+ tone="sky"
  onClick={() => setActiveKpiModal('pegawai_kpi')}
- className="group flex items-center justify-between gap-3 rounded-xl border border-emerald-200/80 !bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 p-3.5 shadow-xs transition-all duration-200 hover:scale-105 hover:shadow-md dark:border-emerald-800/60 text-left cursor-pointer"
- >
- <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl !bg-emerald-600 !text-white transition-transform duration-200 group-hover:scale-110">
- <UserCheck className="h-5 w-5" />
- </div>
- <div className="min-w-0">
- <p className="text-xs font-extrabold text-sky-800 dark:text-sky-200 truncate group-hover:text-sky-700 dark:group-hover:text-sky-300">KPI Pegawai & Guru</p>
- <p className="text-[10px] text-slate-400 font-medium truncate mt-0.5">{(totalGuru + totalPegawai).toLocaleString('id-ID')} SDM Terpadu</p>
- </div>
- </div>
- <span className="shrink-0 rounded-lg bg-sky-100 px-2 py-1 text-[10px] font-extrabold text-sky-700 dark:bg-sky-900/60 dark:text-sky-300">SDM</span>
- </button>
-
- {/* 3. Siswa Masuk vs Keluar */}
- <button
- type="button"
+ ctaText="Lihat rincian"
+ />
+ <KpiStatCard
+ title="Mobilisasi Siswa"
+ value={loading ? '—' : `+${totalSiswaMasuk} / -${totalSiswaKeluar}`}
+ description="Siswa masuk vs mutasi keluar"
+ badge="Mutasi"
+ icon={UsersRound}
+ tone="amber"
  onClick={() => setActiveKpiModal('siswa_mobility')}
- className="group flex items-center justify-between gap-3 rounded-xl border border-emerald-200/80 !bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 p-3.5 shadow-xs transition-all duration-200 hover:scale-105 hover:shadow-md dark:border-emerald-800/60 text-left cursor-pointer"
- >
- <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl !bg-amber-600 !text-white transition-transform duration-200 group-hover:scale-110">
- <UsersRound className="h-5 w-5" />
- </div>
- <div className="min-w-0">
- <p className="text-xs font-extrabold text-amber-800 dark:text-amber-200 truncate group-hover:text-amber-700 dark:group-hover:text-amber-300">Siswa Masuk vs Keluar</p>
- <p className="text-[10px] text-slate-400 font-medium truncate mt-0.5">+{totalSiswaMasuk} / -{totalSiswaKeluar} Siswa</p>
- </div>
- </div>
- <span className="shrink-0 rounded-lg bg-amber-100 px-2 py-1 text-[10px] font-extrabold text-amber-700 dark:bg-amber-900/60 dark:text-amber-300">Mobilisasi</span>
- </button>
-
- {/* 4. Siswa Berprestasi */}
- <button
- type="button"
+ ctaText="Lihat rincian"
+ />
+ <KpiStatCard
+ title="Siswa Berprestasi"
+ value={loading ? '—' : Number(prestasiCount || 15).toLocaleString('id-ID')}
+ description="Capaian kejuaraan unit"
+ badge="Juara"
+ icon={Award}
+ tone="purple"
  onClick={() => setActiveKpiModal('siswa_berprestasi')}
- className="group flex items-center justify-between gap-3 rounded-xl border border-emerald-200/80 !bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 p-3.5 shadow-xs transition-all duration-200 hover:scale-105 hover:shadow-md dark:border-emerald-800/60 text-left cursor-pointer"
- >
- <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl !bg-purple-600 !text-white transition-transform duration-200 group-hover:scale-110">
- <Award className="h-5 w-5" />
- </div>
- <div className="min-w-0">
- <p className="text-xs font-extrabold text-purple-800 dark:text-purple-200 truncate group-hover:text-purple-700 dark:group-hover:text-purple-300">Siswa Berprestasi</p>
- <p className="text-[10px] text-slate-400 font-medium truncate mt-0.5">{(prestasiCount || 15).toLocaleString('id-ID')} Capaian Juara</p>
- </div>
- </div>
- <span className="shrink-0 rounded-lg bg-purple-100 px-2 py-1 text-[10px] font-extrabold text-purple-700 dark:bg-purple-900/60 dark:text-purple-300">Juara</span>
- </button>
+ ctaText="Lihat rincian"
+ />
  </div>
  </motion.section>
 

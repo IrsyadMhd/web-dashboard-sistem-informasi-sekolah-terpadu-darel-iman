@@ -732,7 +732,7 @@ export default function BantuanPage() {
  <CustomSelect
  value={ticketForm.role}
  onChange={(e) => setTicketForm({ ...ticketForm, role: e.target.value })}
- className="w-full rounded-xl border border-emerald-200/80 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
+ className="w-full rounded-xl border-2 border-[#b6f6d9] bg-white px-3.5 py-2.5 text-xs font-medium text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
  >
  <option value="Guru">Guru Mata Pelajaran / Walas</option>
  <option value="Musyrif">Musyrif / Guru Tahfizh</option>
@@ -749,7 +749,7 @@ export default function BantuanPage() {
  <CustomSelect
  value={ticketForm.category}
  onChange={(e) => setTicketForm({ ...ticketForm, category: e.target.value })}
- className="w-full rounded-xl border border-emerald-200/80 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
+ className="w-full rounded-xl border-2 border-[#b6f6d9] bg-white px-3.5 py-2.5 text-xs font-medium text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
  >
  <option value="Akademik & LMS">Akademik & LMS</option>
  <option value="Absensi Digital">Absensi Digital & Gerbang</option>

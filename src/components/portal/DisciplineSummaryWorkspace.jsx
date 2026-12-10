@@ -243,57 +243,45 @@ export default function DisciplineSummaryWorkspace({ childId }) {
  </div>
  </div>
 
- {/* ── 2. MASTER STATS GRID (4 KARTU KPI BERWARNA DENGAN SQUIRCLE ICON) ── */}
+ {/* ── 2. MASTER STATS GRID (4 KARTU KPI SERAGAM HEROUI) ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Card 1: Batas Maksimal Sanksi TU */}
-        <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 !bg-indigo-100/90 hover:!bg-indigo-200/70 p-4 shadow-xs transition hover:shadow-md dark:border-emerald-800/60 dark:!bg-indigo-950/50 dark:hover:!bg-indigo-950/70 hover:border-emerald-300 dark:hover:border-emerald-700">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-800 dark:text-indigo-300">
-              Batas Maksimal Sanksi
-            </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl !bg-indigo-600 !text-white shadow-sm dark:!bg-indigo-600 dark:!text-white">
-              <ShieldCheck className="h-4 w-4 text-white" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <p className="text-2xl font-black text-indigo-800 dark:text-indigo-200">{maxStandardPoints}</p>
-            <span className="text-xs font-bold text-indigo-700/80 dark:text-indigo-300/80">Poin</span>
-          </div>
-          <div className="mt-2 flex items-center justify-between border-t border-emerald-200/80 dark:border-emerald-800/60 pt-2 dark:border-emerald-800/60">
-            <span className="text-[10px] text-indigo-700/90 dark:text-indigo-300/90">Ambang Level 6 Master TU</span>
-            <span className="inline-flex items-center rounded-md bg-white/90 px-2 py-0.5 text-[10px] font-bold text-indigo-800 dark:bg-indigo-900/80 dark:text-indigo-200 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
-              Standar TU
-            </span>
-          </div>
-        </div>
+        <KpiStatCard
+          icon={ShieldCheck}
+          title="Batas Maksimal Sanksi"
+          value={`${maxStandardPoints} Poin`}
+          badge="Standar TU"
+          description="Ambang Level 6 Master TU"
+          leftFooterText="Referensi tata tertib"
+          tone="indigo"
+        />
 
-        {/* Card 2: Total Pelanggaran */}
         <KpiStatCard
           icon={TrendingDown}
           title="Total Pelanggaran"
           value={`-${violationPoints} Poin`}
           badge={`${data?.total_violations_count || 0} Kasus`}
-          description="Pengurangan kedisiplinan"
+          description="Pengurangan poin kedisiplinan"
+          leftFooterText="Akumulasi pelanggaran"
           tone="rose"
         />
 
-        {/* Card 3: Total Prestasi */}
         <KpiStatCard
           icon={TrendingUp}
           title="Total Prestasi"
           value={`+${achievementPoints} Poin`}
           badge={`${data?.total_achievements_count || 0} Apresiasi`}
           description="Apresiasi adab & capaian"
+          leftFooterText="Catatan prestasi santri"
           tone="emerald"
         />
 
-        {/* Card 4: Surat Peringatan */}
         <KpiStatCard
           icon={FileText}
           title="Surat Peringatan (SP)"
           value={`${data?.warning_letters?.length || 0} Surat`}
           badge={data?.warning_letters?.length ? 'Ada SP Aktif' : 'Nihil SP'}
-          description="Diterbitkan Kesiswaan/TU"
+          description="Diterbitkan Kesiswaan / TU"
+          leftFooterText="Status surat peringatan"
           tone="amber"
         />
       </div>

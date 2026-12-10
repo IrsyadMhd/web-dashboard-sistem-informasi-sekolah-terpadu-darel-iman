@@ -45,6 +45,7 @@ import {
   LuRefreshCw
 } from 'react-icons/lu'
 import PageContainer from '../components/app/PageContainer'
+import KpiStatCard from '../components/app/KpiStatCard'
 
 export default function StudentCrudPage() {
   const [search, setSearch] = useState('')
@@ -315,7 +316,7 @@ export default function StudentCrudPage() {
           <PageToolbarActions
             className="shrink-0"
             onRefresh={() => refetch()}
-            refreshLabel="Refresh Data"
+            refreshLabel="Segarkan Data"
             refreshing={isFetching}
             onAdd={handleOpenCreateModal}
             addLabel="Tambah Siswa"
@@ -325,59 +326,38 @@ export default function StudentCrudPage() {
 
       {/* Summary Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card>
-          <CardContent className="p-4 flex items-center space-x-4">
-            <div className="p-3 bg-emerald-950/60 text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl">
-              <LuUsers className="h-6 w-6" />
-            </div>
-            <div>
-              <p className="text-xs font-medium text-slate-400">Total Siswa</p>
-              <h3 className="text-xl font-bold text-white">{displayData.length}</h3>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4 flex items-center space-x-4">
-            <div className="p-3 bg-blue-950/60 text-blue-400 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl">
-              <LuUserCheck className="h-6 w-6" />
-            </div>
-            <div>
-              <p className="text-xs font-medium text-slate-400">Status Aktif</p>
-              <h3 className="text-xl font-bold text-white">
-                {displayData.filter((s) => s.status === 'Aktif').length}
-              </h3>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4 flex items-center space-x-4">
-            <div className="p-3 bg-amber-950/60 text-amber-400 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl">
-              <LuSchool className="h-6 w-6" />
-            </div>
-            <div>
-              <p className="text-xs font-medium text-slate-400">Unit SDIT</p>
-              <h3 className="text-xl font-bold text-white">
-                {displayData.filter((s) => s.unit_pendidikan === 'SDIT').length}
-              </h3>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4 flex items-center space-x-4">
-            <div className="p-3 bg-purple-950/60 text-purple-400 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl">
-              <LuGraduationCap className="h-6 w-6" />
-            </div>
-            <div>
-              <p className="text-xs font-medium text-slate-400">SMP / SMA</p>
-              <h3 className="text-xl font-bold text-white">
-                {displayData.filter((s) => ['SMPIT', 'SMAIT'].includes(s.unit_pendidikan)).length}
-              </h3>
-            </div>
-          </CardContent>
-        </Card>
+        <KpiStatCard
+          title="Total Siswa"
+          value={displayData.length}
+          description="Terdata dalam sistem"
+          badge="Siswa"
+          icon={LuUsers}
+          tone="emerald"
+        />
+        <KpiStatCard
+          title="Status Aktif"
+          value={displayData.filter((s) => s.status === 'Aktif').length}
+          description="Peserta didik aktif"
+          badge="Aktif"
+          icon={LuUserCheck}
+          tone="sky"
+        />
+        <KpiStatCard
+          title="Unit SDIT"
+          value={displayData.filter((s) => s.unit_pendidikan === 'SDIT').length}
+          description="Jenjang sekolah dasar"
+          badge="SDIT"
+          icon={LuSchool}
+          tone="amber"
+        />
+        <KpiStatCard
+          title="SMP / SMA"
+          value={displayData.filter((s) => ['SMPIT', 'SMAIT'].includes(s.unit_pendidikan)).length}
+          description="Jenjang menengah"
+          badge="Menengah"
+          icon={LuGraduationCap}
+          tone="purple"
+        />
       </div>
 
       {/* Main Table Card */}
@@ -401,7 +381,7 @@ export default function StudentCrudPage() {
                 <CustomSelect
                   value={unitFilter}
                   onChange={(e) => setUnitFilter(e.target.value)}
-                  className="h-9 rounded-lg border border-emerald-800/60 bg-slate-950/60 px-3 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="h-10 rounded-lg border border-emerald-800/60 bg-slate-950/60 px-3 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 >
                   <option value="">Semua Unit</option>
                   {educationUnits.map((u) => (
@@ -414,7 +394,7 @@ export default function StudentCrudPage() {
                 <CustomSelect
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="h-9 rounded-lg border border-emerald-800/60 bg-slate-950/60 px-3 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="h-10 rounded-lg border border-emerald-800/60 bg-slate-950/60 px-3 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 >
                   <option value="">Semua Status</option>
                   <option value="Aktif">Aktif</option>

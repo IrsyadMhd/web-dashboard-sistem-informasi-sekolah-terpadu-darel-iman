@@ -184,7 +184,7 @@ function calculatePekanFromDate(dateStr) {
   }
 }
 
-// ── HEROUI SELECT DROPDOWN COMPONENT (FOR WORKSPACE FILTER BAR & MODULES) ──
+// ── HEROUI SELECT DROPDOWN COMPONENT (DELEGATES TO PORTAL HEROUI FILTER SELECT) ──
 function HeroUiWorkspaceSelect({
   id,
   value,
@@ -194,37 +194,13 @@ function HeroUiWorkspaceSelect({
   icon: IconComponent = null,
   label = null,
   className = '',
-  buttonClassName = '',
   popoverWidth = 'w-64',
   searchable = false,
   disabled = false,
-  badge = null,
   align = 'left',
   placement = 'bottom-start',
   popoverProps = {},
 }) {
-  const [isOpen, setIsOpen] = useState(false)
-  const [search, setSearch] = useState('')
-  const containerRef = useRef(null)
-
-  const effectivePlacement = popoverProps?.placement || placement
-  const effectiveAlign = popoverProps?.align || align
-
-  useEffect(() => {
-    function handleClickOutside(event) {
-      if (containerRef.current && !containerRef.current.contains(event.target)) {
-        setIsOpen(false)
-      }
-    }
-    if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside)
-    }
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
-    }
-  }, [isOpen])
-
-  // Normalize options into { value, label, subtext }
   const normalizedOptions = useMemo(() => {
     return options.map((opt) => {
       if (typeof opt === 'object' && opt !== null) {
@@ -232,149 +208,30 @@ function HeroUiWorkspaceSelect({
           value: opt.value !== undefined ? opt.value : opt.id,
           label: opt.label || opt.nama_kelas || opt.name || String(opt.value ?? opt.id),
           subtext: opt.subtext || (opt.kode_kelas ? `Kode: ${opt.kode_kelas}` : undefined),
+          badge: opt.badge,
         }
       }
       return { value: opt, label: String(opt), subtext: undefined }
     })
   }, [options])
 
-  const selectedOption = useMemo(() => {
-    return normalizedOptions.find((opt) => String(opt.value) === String(value))
-  }, [normalizedOptions, value])
-
-  const shouldSearch = searchable || normalizedOptions.length > 7
-
-  const filteredOptions = useMemo(() => {
-    if (!shouldSearch || !search.trim()) return normalizedOptions
-    const q = search.toLowerCase()
-    return normalizedOptions.filter((opt) =>
-      (opt.label && String(opt.label).toLowerCase().includes(q)) ||
-      (opt.subtext && String(opt.subtext).toLowerCase().includes(q))
-    )
-  }, [normalizedOptions, search, shouldSearch])
-
-  const hasValue = value !== '' && value !== 'all' && value !== 'semua' && value !== undefined && value !== null
-
   return (
-    <div className={`relative ${isOpen ? 'z-50' : 'z-10'} ${className}`} ref={containerRef} id={id ? `${id}-container` : undefined}>
-      <button
-        type="button"
-        id={id}
-        disabled={disabled}
-        onClick={() => {
-          if (!disabled) {
-            setIsOpen((prev) => !prev)
-            setSearch('')
-          }
-        }}
-        className={`h-9.5 flex items-center justify-between gap-2.5 rounded-xl border px-3 text-xs font-bold transition-all duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 shadow-2xs ${isOpen
-          ? 'border-slate-600 bg-white ring-2 ring-emerald-500/25 dark:border-emerald-800/60 dark:bg-slate-900 dark:ring-emerald-400/25 text-slate-900 dark:text-white shadow-xs'
-          : hasValue
-            ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-card-dark text-emerald-950 dark:border-emerald-800/60 dark:bg-card-dark dark:text-emerald-200 font-extrabold shadow-sm'
-            : 'border-emerald-200/80 dark:border-emerald-800/60 bg-white text-slate-700 hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:bg-[#111827] dark:text-slate-200 dark:hover:border-emerald-700/80'
-          } ${buttonClassName}`}
-      >
-        <div className="flex items-center gap-2 min-w-0">
-          {IconComponent && (
-            <IconComponent className={`size-3.5 shrink-0 ${hasValue ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'}`} />
-          )}
-          {label && (
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 shrink-0">
-              {label}:
-            </span>
-          )}
-          <span className="truncate font-extrabold text-xs text-emerald-900 dark:text-emerald-100 max-w-[200px]">
-            {selectedOption ? selectedOption.label : placeholder}
-          </span>
-          {badge && (
-            <span className="shrink-0 rounded-md bg-emerald-100/90 text-emerald-800 dark:bg-emerald-900/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 px-1.5 py-0.2 text-[9px] font-black uppercase tracking-wider">
-              {badge}
-            </span>
-          )}
-        </div>
-        <ChevronDown
-          className={`size-3.5 text-slate-400 dark:text-slate-500 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''
-            }`}
-        />
-      </button>
-
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: effectivePlacement.startsWith('top') ? 4 : -4 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: effectivePlacement.startsWith('top') ? 4 : -4 }}
-            transition={{ duration: 0.15, ease: 'easeOut' }}
-            className={`absolute ${effectiveAlign === 'right' ? 'right-0' : 'left-0'} ${effectivePlacement.startsWith('top') ? 'bottom-full mb-1.5' : 'top-full mt-1.5'
-              } z-[100] ${popoverWidth} min-w-[200px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-emerald-200/80 bg-white/95 dark:bg-surface-dark-inner/95 backdrop-blur-md p-1.5 shadow-2xl shadow-sm dark:border-emerald-800/60 dark:shadow-black/60`}
-          >
-            {shouldSearch && (
-              <div className="p-1.5 border-b border-emerald-200/80 dark:border-emerald-800/60 mb-1">
-                <div className="relative">
-                  <Search className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
-                  <input
-                    type="text"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Ketik untuk mencari..."
-                    className="w-full rounded-3xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 dark:border-emerald-700/80 bg-slate-50/80 dark:bg-slate-900/80 pl-8 pr-2.5 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600 shadow-2xs"
-                    autoFocus
-                  />
-                </div>
-              </div>
-            )}
-
-            <div className="max-h-60 overflow-y-auto space-y-0.5 pr-0.5">
-              {filteredOptions.length === 0 ? (
-                <div className="px-3 py-4 text-center text-xs text-slate-400 dark:text-slate-500 font-medium">
-                  Tidak ada data yang cocok
-                </div>
-              ) : (
-                filteredOptions.map((opt) => {
-                  const isSelected = String(opt.value) === String(value)
-                  return (
-                    <button
-                      key={String(opt.value)}
-                      type="button"
-                      onClick={() => {
-                        onChange(opt.value)
-                        setIsOpen(false)
-                        setSearch('')
-                      }}
-                      className={`w-full flex items-center justify-between rounded-xl px-2.5 py-2 text-xs font-bold transition-all text-left cursor-pointer ${isSelected
-                        ? 'bg-white dark:bg-card-dark text-emerald-950 dark:from-emerald-950/80 dark:to-teal-950/50 dark:text-emerald-200 font-black'
-                        : 'text-slate-700 hover:bg-emerald-50/60 hover:text-emerald-900 dark:text-slate-200 dark:hover:bg-slate-800/80 dark:hover:text-emerald-300'
-                        }`}
-                    >
-                      <div className="truncate pr-2 flex-1">
-                        <div className="truncate flex items-center gap-1.5">
-                          <span className="truncate">{opt.label}</span>
-                          {opt.badge && (
-                            <span className="shrink-0 text-[9.5px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-100/80 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                              {opt.badge}
-                            </span>
-                          )}
-                        </div>
-                        {opt.subtext && (
-                          <div className="text-[10.5px] text-slate-400 dark:text-slate-500 font-medium truncate mt-0.5">
-                            {opt.subtext}
-                          </div>
-                        )}
-                      </div>
-                      {isSelected && (
-                        <div className="size-5 rounded-md bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
-                          <Check className="size-3.5" strokeWidth={3} />
-                        </div>
-                      )}
-                    </button>
-                  )
-                })
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+    <HeroUiFilterSelect
+      id={id}
+      value={value}
+      onChange={onChange}
+      options={normalizedOptions}
+      placeholder={placeholder}
+      icon={IconComponent}
+      label={label || placeholder}
+      widthClass={className || 'w-auto'}
+      popoverWidth={popoverWidth}
+      searchable={searchable || normalizedOptions.length > 7}
+      disabled={disabled}
+      align={align}
+      placement={placement}
+      popoverProps={popoverProps}
+    />
   )
 }
 
@@ -566,12 +423,12 @@ const MODERN_KPI_TONES = {
     divider: 'border-teal-100 dark:border-teal-900/60',
   },
   slate: {
-    card: 'rounded-container border-2 border-emerald-300 dark:border-emerald-700/80/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
+    card: 'rounded-container border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -2395,7 +2252,7 @@ export default function TeacherTeachingWorkspacePage() {
       cardClass: 'border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-card-dark hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/60 dark:hover:bg-emerald-950/40 hover:shadow-md transition-all',
       count: 'Sesi',
       badge: 'Sesi Aktif',
-      badgeColor: 'bg-emerald-50 text-emerald-700 dark:text-emerald-300  dark:bg-emerald-50 text-emerald-700  dark:text-emerald-700 dark:text-emerald-300  border border-emerald-200/80 dark:border-emerald-800/60',
+      badgeColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60',
       sub: 'Mulai Sesi Kelas',
       progress: 100,
       quickText: 'Mulai Mengajar',
@@ -2493,7 +2350,7 @@ export default function TeacherTeachingWorkspacePage() {
           count: 'Dinamis',
           badge: 'Sesuai Template',
           badgeColor: 'bg-pink-100 text-pink-800 dark:bg-pink-950 dark:text-pink-300 border border-emerald-200/80 dark:border-emerald-800/60',
-          sub: 'Worship Checklist',
+          sub: 'Daftar Periksa Ibadah',
           progress: 0,
           quickText: 'Input Mutabaah',
         },
@@ -2520,7 +2377,7 @@ export default function TeacherTeachingWorkspacePage() {
       cardClass: 'border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-card-dark hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/60 dark:hover:bg-emerald-950/40 hover:shadow-md transition-all',
       count: 'Pesan',
       badge: 'Chat Guru',
-      badgeColor: 'bg-emerald-50 text-emerald-700 dark:text-emerald-300  dark:bg-emerald-50 text-emerald-700  dark:text-emerald-700 dark:text-emerald-300  border border-emerald-200/80 dark:border-emerald-800/60',
+      badgeColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60',
       sub: 'Pesan Masuk & Diskusi',
       progress: 100,
       quickText: 'Buka Chat',
@@ -2533,7 +2390,7 @@ export default function TeacherTeachingWorkspacePage() {
       cardClass: 'border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-card-dark hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/60 dark:hover:bg-emerald-950/40 hover:shadow-md transition-all',
       count: `${teacherLogAbsensi.length} Hari`,
       badge: teacherLogAbsensi.length > 0 ? 'Tercatat' : 'Belum Ada',
-      badgeColor: 'bg-emerald-50 text-emerald-700 dark:text-emerald-300  dark:bg-emerald-50 text-emerald-700  dark:text-emerald-700 dark:text-emerald-300  border border-emerald-200/80 dark:border-emerald-800/60',
+      badgeColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60',
       sub: 'Log Kehadiran Saya',
       progress: teacherLogAbsensi.length > 0 ? 100 : 0,
       quickText: 'Lihat Log Absen',
@@ -2729,7 +2586,7 @@ export default function TeacherTeachingWorkspacePage() {
           {
             student_id: studentToSave.id,
             status: status === 'Belum Dicatat' ? 'Belum Dicatat' : status,
-            notes: notes || `Tercatat via ${method} (Auto-Save Real-time)`,
+            notes: notes || `Tercatat via ${method} (Tersimpan Otomatis)`,
           },
         ],
       }
@@ -2795,7 +2652,7 @@ export default function TeacherTeachingWorkspacePage() {
           students: students.map((st) => ({
             student_id: st.id,
             status: 'Hadir',
-            notes: 'Dicatat melalui Checklist Guru (Auto-Save)',
+            notes: 'Dicatat melalui Daftar Periksa Guru (Otomatis)',
           })),
         })
         setAutoSaveStatus('saved')
@@ -2935,7 +2792,7 @@ export default function TeacherTeachingWorkspacePage() {
       if (!isBarcodeDetectorSupported()) {
         setQrCameraErrorInfo({
           title: 'Pemindaian Otomatis QR Belum Aktif',
-          message: 'Browser ini belum mendukung fitur pendeteksi barcode otomatis langsung (BarcodeDetector API). Stream kamera tetap aktif.',
+          message: 'Browser ini belum mendukung fitur pindai kode batang otomatis langsung. Kamera tetap aktif untuk pratinjau.',
           actionType: 'notice',
           isPermissionDenied: false,
           instructions: [
@@ -5771,12 +5628,12 @@ export default function TeacherTeachingWorkspacePage() {
     const pool = (allTeacherSchedules && allTeacherSchedules.length > 0) ? allTeacherSchedules : schedules
     const matchedSchedule = (newClassId && newClassId !== 'all')
       ? (pool.find((s) => {
-          const sClassId = s.class_id || s.kelas_id || s.kelas?.id || s.class?.id
-          return String(sClassId) === String(newClassId) && calculateScheduleStatus(s, selectedDate).isActive
-        }) || pool.find((s) => {
-          const sClassId = s.class_id || s.kelas_id || s.kelas?.id || s.class?.id
-          return String(sClassId) === String(newClassId)
-        }) || null)
+        const sClassId = s.class_id || s.kelas_id || s.kelas?.id || s.class?.id
+        return String(sClassId) === String(newClassId) && calculateScheduleStatus(s, selectedDate).isActive
+      }) || pool.find((s) => {
+        const sClassId = s.class_id || s.kelas_id || s.kelas?.id || s.class?.id
+        return String(sClassId) === String(newClassId)
+      }) || null)
       : null
     setPresensiModalSchedule(matchedSchedule)
 
@@ -6721,55 +6578,54 @@ export default function TeacherTeachingWorkspacePage() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: -8 }}
             transition={{ duration: 0.3 }}
-            className="relative overflow-hidden rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 bg-white dark:bg-card-dark p-4 sm:p-5 shadow-lg shadow-sm dark:border-emerald-800/60 dark:bg-card-dark"
+            className="relative overflow-hidden rounded-[22px] border-2 border-amber-300 dark:border-amber-700/80 bg-gradient-to-b from-amber-50/75 via-white to-white dark:from-amber-950/35 dark:via-[#1B2433] dark:to-[#1B2433] p-4 sm:p-5 shadow-md shadow-amber-950/5"
           >
-            {/* Ambient Multi-tone Glow */}
-
-            <div className="relative z-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex items-start sm:items-center gap-3.5">
-                <div className="flex size-11 sm:size-12 shrink-0 items-center justify-center rounded-xl !bg-amber-600 !text-white shadow-md border border-emerald-200/80 dark:border-emerald-800/60">
-                  <AlertTriangle className="size-5 sm:size-6 text-white animate-pulse" />
+            <div className="relative z-10 flex flex-col gap-3.5">
+              {/* Baris 1: Ikon + Lencana + Judul & Keterangan Utuh (Tidak Terjepit) */}
+              <div className="flex items-start gap-3.5 min-w-0">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-amber-600 text-white shadow-md border border-white/30">
+                  <AlertTriangle className="size-5 text-white animate-pulse" />
                 </div>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white dark:bg-card-dark px-3 py-0.5 text-xs font-extrabold shadow-xs">
-                      <Clock className="size-3" />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 px-2.5 py-0.5 text-[11px] font-extrabold whitespace-nowrap">
+                      <Clock className="size-3 shrink-0" />
                       Tanggung Jawab Jurnal Belum Selesai
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 dark:bg-rose-950/80 px-2.5 py-0.5 text-xs font-bold text-rose-800 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 dark:bg-rose-950/80 px-2.5 py-0.5 text-[11px] font-bold text-rose-800 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 whitespace-nowrap">
                       {pendingJournals.length} Pertemuan Tertunda
                     </span>
                   </div>
-                  <h3 className="mt-1 text-sm sm:text-base font-black text-slate-900 dark:text-white">
+                  <h3 className="mt-1.5 text-sm sm:text-base font-black text-slate-900 dark:text-white leading-snug">
                     Peringatan: Terdapat Rangkuman Pelajaran yang Belum Anda Lengkapi
                   </h3>
-                  <p className="text-xs font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <p className="mt-0.5 text-xs font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
                     Jam pertemuan telah selesai, namun ringkasan materi dan catatan hasil KBM belum diisi. Tanggung jawab pengisian tetap wajib dilengkapi.
                   </p>
                 </div>
               </div>
 
-              {/* Action Pills for Pending Sessions */}
-              <div className="flex items-center gap-2 flex-wrap shrink-0">
-                <div className="flex items-center gap-2 overflow-x-auto max-w-full pb-1">
+              {/* Baris 2: Daftar Pertemuan Tertunda + Tombol Aksi Utama (Utuh & Responsif) */}
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-3 border-t border-amber-200/70 dark:border-amber-800/50">
+                <div className="flex items-center gap-2 flex-wrap min-w-0">
                   {pendingJournals.slice(0, 3).map((sess) => (
                     <button
                       key={sess.id}
                       type="button"
                       onClick={() => handleOpenPendingJournalModal(sess)}
-                      className="group flex items-center gap-2 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-sm bg-white/90 dark:bg-slate-800/90 px-3 py-1.5 text-xs font-extrabold text-slate-800 dark:text-slate-100 shadow-xs hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-amber-50/80 dark:hover:bg-amber-950/40 transition-all cursor-pointer"
+                      className="group inline-flex items-center gap-2 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-extrabold text-slate-800 dark:text-slate-100 shadow-xs hover:border-amber-400 hover:bg-amber-50/70 dark:hover:bg-amber-950/40 transition-all cursor-pointer"
                     >
-                      <BookOpen className="size-3.5 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform" />
-                      <span className="truncate max-w-[130px]">
+                      <BookOpen className="size-3.5 text-amber-600 dark:text-amber-400 shrink-0 group-hover:scale-110 transition-transform" />
+                      <span className="truncate max-w-[160px]">
                         {sess.schedule?.subject?.name || 'Mapel'} ({sess.schedule?.kelas?.nama_kelas || 'Kelas'})
                       </span>
-                      <span className="rounded-md bg-amber-500/15 px-1.5 py-0.5 text-[10px] text-amber-700 dark:text-amber-300">
+                      <span className="rounded-md bg-amber-100 dark:bg-amber-950/80 px-1.5 py-0.5 text-[10px] font-black text-amber-800 dark:text-amber-300">
                         P#{sess.meeting_number || 1}
                       </span>
                     </button>
                   ))}
                   {pendingJournals.length > 3 && (
-                    <span className="text-xs font-bold text-amber-700 dark:text-amber-400">
+                    <span className="inline-flex items-center rounded-lg bg-amber-100/80 dark:bg-amber-950/60 px-2.5 py-1 text-xs font-extrabold text-amber-800 dark:text-amber-300 whitespace-nowrap">
                       +{pendingJournals.length - 3} lainnya
                     </span>
                   )}
@@ -6778,9 +6634,9 @@ export default function TeacherTeachingWorkspacePage() {
                 <button
                   type="button"
                   onClick={() => handleOpenPendingJournalModal(pendingJournals[0])}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white dark:bg-[#1B2433] px-4 py-2 text-xs font-extrabold shadow-sm hover:from-amber-500 hover:to-rose-600 transition-all cursor-pointer shrink-0 border border-emerald-200/80 dark:border-emerald-800/60"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white px-4 text-xs font-black shadow-md shadow-amber-600/20 border-2 border-amber-600 transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
                 >
-                  <Edit3 className="size-3.5 text-amber-600" />
+                  <Edit3 className="size-3.5 text-white shrink-0" />
                   <span>Isi Rangkuman Sekarang</span>
                 </button>
               </div>
@@ -6798,12 +6654,12 @@ export default function TeacherTeachingWorkspacePage() {
           <div
             key={toast.id}
             className={`pointer-events-auto flex items-start gap-3 p-4 rounded-xl shadow-[var(--shadow-soft-xl)] border backdrop-blur-md transition-all animate-in slide-in-from-bottom duration-300 ${toast.type === 'success'
-              ? 'bg-emerald-900/90 text-emerald-100 border-emerald-700/80/80'
+              ? 'bg-emerald-900/90 text-emerald-100 border-emerald-700/80'
               : toast.type === 'error'
                 ? 'bg-rose-900/90 text-rose-100 border-rose-700/80'
                 : toast.type === 'warning'
                   ? 'bg-amber-900/90 text-amber-100 border-amber-700/80'
-                  : 'bg-slate-900/90 text-slate-100 border-emerald-700/80/80'
+                  : 'bg-slate-900/90 text-slate-100 border-emerald-700/80'
               }`}
           >
             {toast.type === 'success' && <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />}
@@ -6903,42 +6759,50 @@ export default function TeacherTeachingWorkspacePage() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
-        className="relative overflow-hidden rounded-xl border border-emerald-200/80 bg-white p-4 sm:p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433] z-20"
+        className="relative overflow-hidden rounded-[22px] border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-gradient-to-b from-emerald-50/50 via-white to-white dark:from-emerald-950/30 dark:via-[#1B2433] dark:to-[#1B2433] p-4 sm:p-5 shadow-md shadow-emerald-950/5 z-20"
       >
-        <div className="relative z-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          {/* Sisi Kiri: Ikon Squircle, Judul, Pill Aktif, dan Penjelasan */}
-          <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-            <div className="flex size-11 sm:size-12 shrink-0 items-center justify-center rounded-xl !bg-emerald-600 !text-white shadow-md border border-emerald-200/80 dark:border-emerald-800/60">
-              <Layers className="size-5 sm:size-6" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-sm sm:text-base font-black tracking-tight text-slate-900 dark:text-white">
-                  Filter Rombel &amp; Mata Pelajaran
-                </h3>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 px-2.5 py-0.5 text-[10px] font-extrabold border border-emerald-200/80 dark:border-emerald-800/60">
-                  <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Aktif
-                </span>
-                {selectedClass && selectedClass !== 'all' && (
-                  <span className="hidden md:inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 px-2.5 py-0.5 text-[10px] font-bold border border-emerald-200/80 dark:border-emerald-800/60">
-                    Rombel: {selectedClassName || selectedClass}
-                  </span>
-                )}
+        <div className="relative z-10 flex flex-col gap-3.5">
+          {/* Baris 1: Judul, Lencana Status, & Penjelasan Utuh */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+              <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-md border border-white/30">
+                <Layers className="size-5" />
               </div>
-              <p className="text-xs font-medium text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
-                Pilih rombel dan mata pelajaran untuk memfilter jadwal, presensi, materi, tugas, nilai, &amp; mutaba'ah siswa secara terpadu.
-              </p>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h3 className="text-sm sm:text-base font-black tracking-tight text-slate-900 dark:text-white">
+                    Filter Rombel &amp; Mata Pelajaran
+                  </h3>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 px-2.5 py-0.5 text-[10px] font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 whitespace-nowrap">
+                    <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    Aktif
+                  </span>
+                  {selectedClass && selectedClass !== 'all' && (
+                    <span className="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 px-2.5 py-0.5 text-[10px] font-bold border border-emerald-200/80 dark:border-emerald-800/60 whitespace-nowrap">
+                      Rombel: {selectedClassName || selectedClass}
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs font-medium text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+                  Pilih rombel dan mata pelajaran untuk memfilter jadwal, presensi, materi, tugas, nilai, &amp; mutaba&apos;ah siswa secara terpadu.
+                </p>
+              </div>
+            </div>
+
+            {/* Pill Siswa Terdaftar */}
+            <div className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-emerald-100/90 dark:bg-emerald-950/70 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-black text-emerald-900 dark:text-emerald-200 shadow-2xs shrink-0 self-start sm:self-center">
+              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <span>{students.length} Siswa</span>
             </div>
           </div>
 
-          {/* Sisi Kanan: Kontrol Filter Presisi & Rapi */}
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          {/* Baris 2: Kontrol Dropdown & Tombol Atur Ulang Sejajar Rapi (h-10) */}
+          <div className="flex flex-wrap items-center gap-2.5 pt-3 border-t border-emerald-100 dark:border-emerald-800/60">
             {/* Filter Rombel */}
-            <div className="w-full sm:w-[220px]">
+            <div className="w-full sm:w-60">
               <HeroUiFilterSelect
                 id="workspace-rombel-select"
-                size="md"
+                size="sm"
                 value={activeWorkspaceClassValue}
                 onChange={(val) => handleWorkspaceClassChange(val)}
                 options={[
@@ -6957,10 +6821,10 @@ export default function TeacherTeachingWorkspacePage() {
             </div>
 
             {/* Filter Mata Pelajaran */}
-            <div className="w-full sm:w-[220px]">
+            <div className="w-full sm:w-64">
               <HeroUiFilterSelect
                 id="workspace-mapel-select"
-                size="md"
+                size="sm"
                 value={activeWorkspaceMapelValue}
                 onChange={(val) => handleWorkspaceMapelChange(val)}
                 options={[
@@ -6977,7 +6841,7 @@ export default function TeacherTeachingWorkspacePage() {
               />
             </div>
 
-            {/* Tombol Reset Filter jika ada filter aktif */}
+            {/* Tombol Atur Ulang Filter jika ada filter aktif */}
             {(selectedClass !== 'all' || materialMapelFilter !== 'all') && (
               <button
                 type="button"
@@ -6985,19 +6849,12 @@ export default function TeacherTeachingWorkspacePage() {
                   handleWorkspaceClassChange('all')
                   handleWorkspaceMapelChange('all')
                 }}
-                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-rose-50/80 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-xs font-bold transition-all cursor-pointer"
-                title="Reset filter ke Semua Rombel & Semua Mapel"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-black transition-all active:scale-95 cursor-pointer"
               >
                 <RefreshCw className="size-3.5" />
-                <span>Reset</span>
+                <span>Atur Ulang</span>
               </button>
             )}
-
-            {/* Pill Siswa Terdaftar */}
-            <div className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-white dark:bg-[#1B2433] border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-black text-emerald-900 dark:text-emerald-200 shadow-2xs">
-              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span>{students.length} Siswa</span>
-            </div>
           </div>
         </div>
       </motion.div>
@@ -7028,33 +6885,46 @@ export default function TeacherTeachingWorkspacePage() {
         </div>
 
         <div className="relative z-10 p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3" role="tablist" aria-label="Modul pengajaran">
-          {cardModulesList.map((mod) => {
+          {cardModulesList.map((mod, idx) => {
             const Icon = mod.icon
             const isActive = activeTab === mod.id
+            const isFullWidthOrphan = idx === cardModulesList.length - 1 && cardModulesList.length % 6 === 1
             return (
               <motion.button
                 type="button"
                 key={mod.id}
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.97 }}
+                whileHover={{ scale: 1.02, y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 25 }}
                 onClick={() => handleCardClick(mod)}
                 role="tab"
                 aria-selected={isActive}
-                className={`flex flex-col items-center justify-center p-3.5 rounded-xl border transition-all text-center group cursor-pointer ${isActive
-                  ? 'border-emerald-600 dark:border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/40 shadow-md ring-2 ring-emerald-600/30'
-                  : (mod.cardClass || 'border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/60 dark:hover:bg-emerald-950/40 hover:shadow-md')
+                className={`flex transition-all group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 rounded-2xl border-2 ${
+                  isFullWidthOrphan
+                    ? 'col-span-2 sm:col-span-3 md:col-span-4 lg:col-span-6 flex-row items-center justify-between px-4 py-3 text-left'
+                    : 'flex-col items-center justify-center p-3.5 text-center'
+                } ${isActive
+                  ? 'border-emerald-600 dark:border-emerald-500 bg-gradient-to-b from-emerald-100/80 via-emerald-50/50 to-white dark:from-emerald-950/60 dark:to-[#1B2433] shadow-md ring-2 ring-emerald-500/30'
+                  : 'border-[#b6f6d9] dark:border-emerald-700/80 bg-gradient-to-b from-emerald-50/40 via-white to-white dark:from-emerald-950/20 dark:via-[#1B2433] dark:to-[#1B2433] hover:border-emerald-400 hover:from-emerald-50/80 hover:shadow-md'
                   }`}
               >
-                <div className={`p-2.5 rounded-xl ${mod.iconBox || 'bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm'} mb-2 shrink-0 group-hover:scale-110 transition ${isActive ? 'ring-2 ring-emerald-500/40 shadow-xs' : ''}`}>
-                  <Icon className="w-5 h-5 text-white" />
+                <div className={isFullWidthOrphan ? 'flex items-center gap-3' : 'flex flex-col items-center'}>
+                  <div className={`p-2.5 rounded-xl ${mod.iconBox || 'bg-emerald-600 text-white shadow-sm'} ${isFullWidthOrphan ? '' : 'mb-2'} shrink-0 group-hover:scale-110 transition ${isActive ? 'ring-2 ring-emerald-500/40 shadow-xs' : ''}`}>
+                    <Icon className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <span className={`font-bold text-xs leading-tight block transition-colors ${isActive ? 'text-emerald-900 dark:text-emerald-200 font-black' : 'text-slate-800 dark:text-slate-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-400'}`}>
+                      {mod.title}
+                    </span>
+                    {isFullWidthOrphan && mod.sub && (
+                      <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block mt-0.5">
+                        {mod.sub}
+                      </span>
+                    )}
+                  </div>
                 </div>
-                <span className={`font-bold text-xs leading-tight transition-colors ${isActive ? 'text-emerald-900 dark:text-emerald-200 font-black' : 'text-slate-800 dark:text-slate-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-400'
-                  }`}>
-                  {mod.title}
-                </span>
                 {mod.badge && (
-                  <span className={`mt-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${mod.badgeColor || 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'}`}>
+                  <span className={`${isFullWidthOrphan ? '' : 'mt-1.5'} inline-flex items-center px-2.5 py-0.5 rounded-full text-[9.5px] font-extrabold ${mod.badgeColor || 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'}`}>
                     {mod.badge}
                   </span>
                 )}
@@ -7185,7 +7055,7 @@ export default function TeacherTeachingWorkspacePage() {
                           onClick={() => setTimelineFilter('hari_ini')}
                           className={`rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${timelineFilter === 'hari_ini'
                             ? 'bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] dark:text-white shadow-xs shadow-sm'
-                            : 'border border-emerald-200/80 bg-slate-100/80 text-slate-700 hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/70 hover:text-emerald-800 dark:border-emerald-700/80/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-slate-700'
+                            : 'border border-emerald-200/80 bg-slate-100/80 text-slate-700 hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/70 hover:text-emerald-800 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-slate-700'
                             }`}
                         >
                           Hari Ini ({selectedDateDay}: {selectedDaySchedules.length})
@@ -7195,7 +7065,7 @@ export default function TeacherTeachingWorkspacePage() {
                           onClick={() => setTimelineFilter('semua')}
                           className={`rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${timelineFilter === 'semua' || (timelineFilter === 'auto' && selectedDaySchedules.length === 0)
                             ? 'bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] dark:text-white shadow-xs shadow-sm'
-                            : 'border border-emerald-200/80 bg-slate-100/80 text-slate-700 hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/70 hover:text-emerald-800 dark:border-emerald-700/80/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-slate-700'
+                            : 'border border-emerald-200/80 bg-slate-100/80 text-slate-700 hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/70 hover:text-emerald-800 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-slate-700'
                             }`}
                         >
                           Semua Hari ({sortedSchedules.length})
@@ -7471,7 +7341,7 @@ export default function TeacherTeachingWorkspacePage() {
 
           {/* TAB 2: PRESENSI SISWA */}
           {activeTab === 'presensi' && (
-            <div className="space-y-5 rounded-xl border border-emerald-200/80 bg-white p-5 shadow-[var(--shadow-soft-xl)] dark:border-emerald-700/80/80 dark:bg-[#1B2433]">
+            <div className="space-y-5 rounded-xl border border-emerald-200/80 bg-white p-5 shadow-[var(--shadow-soft-xl)] dark:border-emerald-700/80 dark:bg-[#1B2433]">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4">
                 <div>
                   <h3 className="font-extrabold text-lg text-slate-900 dark:text-white">Presensi Pembelajaran Siswa</h3>
@@ -7807,7 +7677,7 @@ export default function TeacherTeachingWorkspacePage() {
                       <CustomSelect
                         value={attendanceStatusFilter}
                         onChange={(e) => setAttendanceStatusFilter(e.target.value)}
-                        className="h-9 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-white px-3 text-xs font-semibold text-slate-700 outline-none transition focus:border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
+                        className="h-10 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-white px-3 text-xs font-semibold text-slate-700 outline-none transition focus:border-emerald-500 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
                       >
                         <option value="">Semua Status Presensi</option>
                         {['Belum Dicatat', 'Hadir', 'Terlambat', 'Izin', 'Sakit', 'Alpha'].map((status) => (
@@ -7826,7 +7696,7 @@ export default function TeacherTeachingWorkspacePage() {
                           title="Reset Filter"
                         >
                           <X className="h-3.5 w-3.5" />
-                          Reset
+                          Atur Ulang
                         </button>
                       )}
                     </div>
@@ -8493,8 +8363,7 @@ export default function TeacherTeachingWorkspacePage() {
                           onClick={() => { setMaterialSearch(''); setMaterialMapelFilter('all'); setMaterialStatusFilter('semua') }}
                           className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 px-2.5 py-1 text-[10px] font-bold text-rose-600 transition hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-400 cursor-pointer"
                         >
-                          <X className="h-3 w-3" /> Reset Filter
-                        </button>
+                          <X className="h-3 w-3" />Atur Ulang Filter</button>
                       )}
                     </div>
 
@@ -8866,7 +8735,7 @@ export default function TeacherTeachingWorkspacePage() {
                       setSelectedClass(val)
                       fetchStudentsForClass(val)
                     }}
-                    className="h-9 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-white px-3 text-xs font-semibold text-slate-700 outline-none transition focus:border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
+                    className="h-10 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-white px-3 text-xs font-semibold text-slate-700 outline-none transition focus:border-emerald-500 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
                   >
                     {classes.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -8880,7 +8749,7 @@ export default function TeacherTeachingWorkspacePage() {
                   <CustomSelect
                     value={assignmentJenisFilter}
                     onChange={(e) => setAssignmentJenisFilter(e.target.value)}
-                    className="h-9 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-white px-3 text-xs font-semibold text-slate-700 outline-none transition focus:border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
+                    className="h-10 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-white px-3 text-xs font-semibold text-slate-700 outline-none transition focus:border-emerald-500 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
                   >
                     <option value="all">Semua Format & Tipe</option>
                     <option value="quiz">⚡ Kuis Interaktif CBT</option>
@@ -8894,7 +8763,7 @@ export default function TeacherTeachingWorkspacePage() {
                   <CustomSelect
                     value={assignmentStatusFilter}
                     onChange={(e) => setAssignmentStatusFilter(e.target.value)}
-                    className="h-9 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-white px-3 text-xs font-semibold text-slate-700 outline-none transition focus:border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
+                    className="h-10 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-white px-3 text-xs font-semibold text-slate-700 outline-none transition focus:border-emerald-500 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
                   >
                     <option value="all">Semua Deadline</option>
                     <option value="active">🟢 Deadline Aktif</option>
@@ -8910,7 +8779,7 @@ export default function TeacherTeachingWorkspacePage() {
                     className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-slate-200 hover:bg-slate-300 px-3 text-xs font-bold text-slate-600 transition focus-visible:ring-2 focus-visible:ring-emerald-700/20 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-slate-700"
                   >
                     <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-                    <span className="hidden sm:inline">Refresh</span>
+                    <span className="hidden sm:inline">Segarkan</span>
                   </button>
                 </div>
               </div>
@@ -9761,11 +9630,10 @@ export default function TeacherTeachingWorkspacePage() {
                                   {surahDetails.map((sd) => (
                                     <span
                                       key={sd.surahNumber}
-                                      className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9.5px] font-bold border ${
-                                        sd.isCompleted
-                                          ? 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/70'
-                                          : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
-                                      }`}
+                                      className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9.5px] font-bold border ${sd.isCompleted
+                                        ? 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/70'
+                                        : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+                                        }`}
                                     >
                                       <span>{sd.surahName}:</span>
                                       <span className="font-black">
@@ -10102,12 +9970,11 @@ export default function TeacherTeachingWorkspacePage() {
                     className: 'w-16 text-center',
                     render: (row) => (
                       <div className="flex justify-center">
-                        <span className={`inline-flex size-7 items-center justify-center rounded-full text-xs font-black ${
-                          row.isTop1 ? 'bg-amber-100 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs' :
+                        <span className={`inline-flex size-7 items-center justify-center rounded-full text-xs font-black ${row.isTop1 ? 'bg-amber-100 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs' :
                           row.isTop2 ? 'bg-slate-200 text-slate-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs' :
-                          row.isTop3 ? 'bg-orange-100 text-orange-800 border border-emerald-200/80 shadow-xs' :
-                          'bg-slate-100 text-slate-600 dark:bg-emerald-950/60 dark:text-emerald-300'
-                        }`}>
+                            row.isTop3 ? 'bg-orange-100 text-orange-800 border border-emerald-200/80 shadow-xs' :
+                              'bg-slate-100 text-slate-600 dark:bg-emerald-950/60 dark:text-emerald-300'
+                          }`}>
                           {row.isTop1 ? '🥇' : row.isTop2 ? '🥈' : row.isTop3 ? '🥉' : `#${row.rankNumber ?? (row.absoluteIndex + 1)}`}
                         </span>
                       </div>
@@ -10130,12 +9997,11 @@ export default function TeacherTeachingWorkspacePage() {
                     sortable: true,
                     render: (row) => (
                       <div className="space-y-1">
-                        <span className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-extrabold border ${
-                          row.unitName.includes('SMA') ? 'bg-blue-50 text-blue-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/40 dark:text-blue-300' :
+                        <span className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-extrabold border ${row.unitName.includes('SMA') ? 'bg-blue-50 text-blue-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/40 dark:text-blue-300' :
                           row.unitName.includes('SMP') ? 'bg-indigo-50 text-indigo-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950/40 dark:text-indigo-300' :
-                          row.unitName.includes('SD') ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300' :
-                          'bg-amber-50 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300'
-                        }`}>
+                            row.unitName.includes('SD') ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300' :
+                              'bg-amber-50 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300'
+                          }`}>
                           {row.unitName}
                         </span>
                         <p className="text-[11px] font-bold text-slate-700 dark:text-slate-200">{row.className}</p>
@@ -10188,11 +10054,10 @@ export default function TeacherTeachingWorkspacePage() {
                               <span
                                 key={sd.surahNumber}
                                 title={`${sd.surahName}: ${sd.ayats}${sd.totalAyatSurah ? ` / ${sd.totalAyatSurah}` : ''} ayat`}
-                                className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9.5px] font-bold border ${
-                                  sd.isCompleted
-                                    ? 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/70'
-                                    : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
-                                }`}
+                                className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9.5px] font-bold border ${sd.isCompleted
+                                  ? 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/70'
+                                  : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+                                  }`}
                               >
                                 <span>{sd.surahName}:</span>
                                 <span className="font-black">
@@ -10209,70 +10074,69 @@ export default function TeacherTeachingWorkspacePage() {
                 renderMobileCard={({ row }) => {
                   if (!row?.student) return null
                   return (
-                  <article key={row.id} className="space-y-3 p-4 border-b border-emerald-100/80 dark:border-emerald-900/40 last:border-b-0">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <span className={`inline-flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-black ${
-                          row.isTop1 ? 'bg-amber-100 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs' :
-                          row.isTop2 ? 'bg-slate-200 text-slate-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs' :
-                          row.isTop3 ? 'bg-orange-100 text-orange-800 border border-emerald-200/80 shadow-xs' :
-                          'bg-slate-100 text-slate-600 dark:bg-emerald-950/60 dark:text-emerald-300'
-                        }`}>
-                          {row.isTop1 ? '🥇' : row.isTop2 ? '🥈' : row.isTop3 ? '🥉' : `#${row.rankNumber ?? (row.absoluteIndex + 1)}`}
-                        </span>
-                        <div className="min-w-0">
-                          <h4 className="text-sm font-black text-slate-900 dark:text-white">{row.student.nama_lengkap}</h4>
-                          <p className="text-[10px] text-slate-500">{row.student.nis || row.student.nisn || 'NIS N/A'} · {row.className}</p>
+                    <article key={row.id} className="space-y-3 p-4 border-b border-emerald-100/80 dark:border-emerald-900/40 last:border-b-0">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span className={`inline-flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-black ${row.isTop1 ? 'bg-amber-100 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs' :
+                            row.isTop2 ? 'bg-slate-200 text-slate-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs' :
+                              row.isTop3 ? 'bg-orange-100 text-orange-800 border border-emerald-200/80 shadow-xs' :
+                                'bg-slate-100 text-slate-600 dark:bg-emerald-950/60 dark:text-emerald-300'
+                            }`}>
+                            {row.isTop1 ? '🥇' : row.isTop2 ? '🥈' : row.isTop3 ? '🥉' : `#${row.rankNumber ?? (row.absoluteIndex + 1)}`}
+                          </span>
+                          <div className="min-w-0">
+                            <h4 className="text-sm font-black text-slate-900 dark:text-white">{row.student.nama_lengkap}</h4>
+                            <p className="text-[10px] text-slate-500">{row.student.nis || row.student.nisn || 'NIS N/A'} · {row.className}</p>
+                          </div>
                         </div>
+                        <span className="shrink-0 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-0.5 text-xs font-black">
+                          {row.totalAyat} ayat
+                        </span>
                       </div>
-                      <span className="shrink-0 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-0.5 text-xs font-black">
-                        {row.totalAyat} ayat
-                      </span>
-                    </div>
-                    <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60 text-xs">
-                      {row.latest ? (
-                        <>
-                          <p className="font-bold text-slate-800 dark:text-slate-100">
-                            Juz {row.latest.metadata?.juz || row.latest.calculated_juz || (resolveTahfizhSurahNumber(row.latest) > 0 ? getQuranJuz(resolveTahfizhSurahNumber(row.latest), row.latest.hafalan_ayah_start) : null) || '-'} · <span className="text-[#059669] dark:text-[#10B981]">{row.latest.hafalan_surah_name}</span>
-                          </p>
-                          <p className="mt-1 text-xs text-slate-500">
-                            Ayat {row.latest.hafalan_ayah_start}–{row.latest.hafalan_ayah_end} · {row.latest.record_date}
-                          </p>
-                          {Array.isArray(row.surahDetails) && row.surahDetails.length > 0 && (
-                            <div className="mt-2 flex flex-wrap gap-1">
-                              {row.surahDetails.map((sd) => (
-                                <span
-                                  key={sd.surahNumber}
-                                  className="inline-flex items-center gap-1 rounded-md bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 px-1.5 py-0.5 text-[10px] font-bold text-slate-700 dark:text-slate-300"
-                                >
-                                  {sd.surahName}: {sd.totalAyatSurah ? `${sd.ayats}/${sd.totalAyatSurah}` : `${sd.ayats}`}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                        </>
-                      ) : (
-                        <p className="text-slate-400">Belum ada setoran Tahfizh.</p>
-                      )}
-                      <p className="mt-2 text-[10px] text-slate-500 font-semibold">{row.completedSurahs} surah · {row.totalSetoran} setoran</p>
-                    </div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={() => openTahfizhDetail(row.student)}
-                        className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-sky-50 text-xs font-bold text-sky-700 hover:bg-sky-100 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 transition-all cursor-pointer"
-                      >
-                        <Eye className="size-3.5" /> Lihat Detail
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => openTahfizhForm(row.student)}
-                        className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-emerald-50 text-xs font-bold text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 transition-all cursor-pointer"
-                      >
-                        <Plus className="size-3.5 text-emerald-600" /> Input Tahfizh
-                      </button>
-                    </div>
-                  </article>
+                      <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80 text-xs">
+                        {row.latest ? (
+                          <>
+                            <p className="font-bold text-slate-800 dark:text-slate-100">
+                              Juz {row.latest.metadata?.juz || row.latest.calculated_juz || (resolveTahfizhSurahNumber(row.latest) > 0 ? getQuranJuz(resolveTahfizhSurahNumber(row.latest), row.latest.hafalan_ayah_start) : null) || '-'} · <span className="text-[#059669] dark:text-[#10B981]">{row.latest.hafalan_surah_name}</span>
+                            </p>
+                            <p className="mt-1 text-xs text-slate-500">
+                              Ayat {row.latest.hafalan_ayah_start}–{row.latest.hafalan_ayah_end} · {row.latest.record_date}
+                            </p>
+                            {Array.isArray(row.surahDetails) && row.surahDetails.length > 0 && (
+                              <div className="mt-2 flex flex-wrap gap-1">
+                                {row.surahDetails.map((sd) => (
+                                  <span
+                                    key={sd.surahNumber}
+                                    className="inline-flex items-center gap-1 rounded-md bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 px-1.5 py-0.5 text-[10px] font-bold text-slate-700 dark:text-slate-300"
+                                  >
+                                    {sd.surahName}: {sd.totalAyatSurah ? `${sd.ayats}/${sd.totalAyatSurah}` : `${sd.ayats}`}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+                          </>
+                        ) : (
+                          <p className="text-slate-400">Belum ada setoran Tahfizh.</p>
+                        )}
+                        <p className="mt-2 text-[10px] text-slate-500 font-semibold">{row.completedSurahs} surah · {row.totalSetoran} setoran</p>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => openTahfizhDetail(row.student)}
+                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-sky-50 text-xs font-bold text-sky-700 hover:bg-sky-100 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 transition-all cursor-pointer"
+                        >
+                          <Eye className="size-3.5" /> Lihat Detail
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openTahfizhForm(row.student)}
+                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs bg-emerald-50 text-xs font-bold text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 transition-all cursor-pointer"
+                        >
+                          <Plus className="size-3.5 text-emerald-600" /> Input Tahfizh
+                        </button>
+                      </div>
+                    </article>
                   )
                 }}
               />
@@ -10453,135 +10317,135 @@ export default function TeacherTeachingWorkspacePage() {
                 {catatanStudents
                   .slice((catatanPage - 1) * catatanPerPage, catatanPage * catatanPerPage)
                   .map((student, index) => {
-                  const absoluteIndex = (catatanPage - 1) * catatanPerPage + index + 1;
-                  const notes = studentNotes.filter((note) => note.student_id === student.id);
-                  const latest = notes[0];
-                  const isSigned = latest?.signature_status === 'signed' || Boolean(latest?.signed_by_user_id && latest?.signed_at);
-                  const isStale = latest?.signature_status === 'signed_updated';
+                    const absoluteIndex = (catatanPage - 1) * catatanPerPage + index + 1;
+                    const notes = studentNotes.filter((note) => note.student_id === student.id);
+                    const latest = notes[0];
+                    const isSigned = latest?.signature_status === 'signed' || Boolean(latest?.signed_by_user_id && latest?.signed_at);
+                    const isStale = latest?.signature_status === 'signed_updated';
 
-                  return (
-                    <div
-                      key={student.id}
-                      className="rounded-2xl border-2 border-emerald-200/80 bg-white p-3.5 mb-2.5 shadow-xs dark:border-emerald-800/60 dark:bg-[#151F2E]"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
-                            {absoluteIndex}
-                          </span>
-                          <div className="min-w-0">
-                            <p className="truncate text-xs font-bold text-slate-900 dark:text-white">
-                              {student.nama_lengkap || student.full_name}
-                            </p>
-                            <p className="truncate text-[10px] text-slate-500">
-                              {student.nis || student.nisn || 'NIS -'}
-                            </p>
-                          </div>
-                        </div>
-                        <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
-                          {student.kelas?.nama_kelas || student.kelas?.name || selectedClassName}
-                        </span>
-                      </div>
-
-                      {/* Catatan Terakhir */}
-                      <div className="mt-2.5 rounded-xl bg-slate-50 p-2.5 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60">
-                        {latest ? (
-                          <>
-                            <div className="flex items-center justify-between gap-1.5 flex-wrap">
-                              <p className="truncate text-xs font-semibold text-slate-800 dark:text-slate-200">
-                                {latest.title}
+                    return (
+                      <div
+                        key={student.id}
+                        className="rounded-2xl border-2 border-emerald-200/80 bg-white p-3.5 mb-2.5 shadow-xs dark:border-emerald-800/60 dark:bg-[#151F2E]"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                              {absoluteIndex}
+                            </span>
+                            <div className="min-w-0">
+                              <p className="truncate text-xs font-bold text-slate-900 dark:text-white">
+                                {student.nama_lengkap || student.full_name}
                               </p>
-                              {isSigned && !isStale ? (
-                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
-                                  <CheckCircle2 className="w-2.5 h-2.5" /> Ditandatangani
-                                </span>
-                              ) : isStale ? (
-                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-50 text-amber-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300">
-                                  <AlertTriangle className="w-2.5 h-2.5" /> Revisi
-                                </span>
-                              ) : (
-                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-slate-100 text-slate-600 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-slate-700 dark:text-slate-300">
-                                  <Clock className="w-2.5 h-2.5" /> Menunggu
-                                </span>
-                              )}
+                              <p className="truncate text-[10px] text-slate-500">
+                                {student.nis || student.nisn || 'NIS -'}
+                              </p>
                             </div>
-                            <p className="mt-1 text-[10px] text-slate-500">
-                              {latest.category} · {latest.date} {latest.follow_up ? ` · Respon: "${latest.follow_up}"` : ''}
-                            </p>
-                          </>
-                        ) : (
-                          <span className="text-xs text-slate-400">Belum ada catatan</span>
-                        )}
-                      </div>
+                          </div>
+                          <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                            {student.kelas?.nama_kelas || student.kelas?.name || selectedClassName}
+                          </span>
+                        </div>
 
-                      {/* Action buttons */}
-                      <div className="mt-3 flex items-center justify-between border-t border-emerald-200/80 pt-2 dark:border-emerald-800/60">
-                        <span className="text-xs font-semibold text-slate-500">
-                          Total: <b className="text-emerald-700 dark:text-emerald-400">{notes.length}</b> catatan
-                        </span>
-                        <div className="flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => openStudentDetail(student)}
-                            title={`Lihat Riwayat Catatan (${notes.length})`}
-                            className="relative inline-flex size-8 items-center justify-center rounded-xl bg-sky-600 hover:bg-sky-700 text-white shadow-xs transition active:scale-95"
-                          >
-                            <Eye className="h-3.5 w-3.5" />
-                            {notes.length > 0 && (
-                              <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full bg-amber-400 text-slate-950 text-[9px] font-black shadow-xs">
-                                {notes.length}
-                              </span>
-                            )}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handlePrintWeeklyEvaluation(student)}
-                            title="Cetak Evaluasi Mingguan"
-                            className="inline-flex size-8 items-center justify-center rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition active:scale-95"
-                          >
-                            <Printer className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => openCatatanForm(null, student)}
-                            title="Tambah Catatan Siswa"
-                            className="inline-flex size-8 items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition active:scale-95"
-                          >
-                            <Plus className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => openPelanggaranModal(student)}
-                            title="Catat Penilaian Perilaku / Tata Tertib TU"
-                            className="inline-flex size-8 items-center justify-center rounded-xl bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition active:scale-95"
-                          >
-                            <ShieldAlert className="h-3.5 w-3.5" />
-                          </button>
-                          {latest?.teacher_id === teacherProfile?.id && (
+                        {/* Catatan Terakhir */}
+                        <div className="mt-2.5 rounded-xl bg-slate-50 p-2.5 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60">
+                          {latest ? (
                             <>
-                              <button
-                                type="button"
-                                onClick={() => openCatatanForm(latest)}
-                                title="Edit Catatan Terakhir"
-                                className="inline-flex size-8 items-center justify-center rounded-xl bg-amber-500 hover:bg-amber-600 text-white shadow-xs transition active:scale-95"
-                              >
-                                <Edit3 className="h-3.5 w-3.5" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => confirmDeleteModal('catatan', latest.id, latest.title)}
-                                title="Hapus Catatan Terakhir"
-                                className="inline-flex size-8 items-center justify-center rounded-xl bg-rose-700 hover:bg-rose-800 text-white shadow-xs transition active:scale-95"
-                              >
-                                <Trash2 className="h-3.5 w-3.5" />
-                              </button>
+                              <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                                <p className="truncate text-xs font-semibold text-slate-800 dark:text-slate-200">
+                                  {latest.title}
+                                </p>
+                                {isSigned && !isStale ? (
+                                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+                                    <CheckCircle2 className="w-2.5 h-2.5" /> Ditandatangani
+                                  </span>
+                                ) : isStale ? (
+                                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-50 text-amber-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300">
+                                    <AlertTriangle className="w-2.5 h-2.5" /> Revisi
+                                  </span>
+                                ) : (
+                                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-slate-100 text-slate-600 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-slate-700 dark:text-slate-300">
+                                    <Clock className="w-2.5 h-2.5" /> Menunggu
+                                  </span>
+                                )}
+                              </div>
+                              <p className="mt-1 text-[10px] text-slate-500">
+                                {latest.category} · {latest.date} {latest.follow_up ? ` · Respon: "${latest.follow_up}"` : ''}
+                              </p>
                             </>
+                          ) : (
+                            <span className="text-xs text-slate-400">Belum ada catatan</span>
                           )}
                         </div>
+
+                        {/* Action buttons */}
+                        <div className="mt-3 flex items-center justify-between border-t border-emerald-200/80 pt-2 dark:border-emerald-800/60">
+                          <span className="text-xs font-semibold text-slate-500">
+                            Total: <b className="text-emerald-700 dark:text-emerald-400">{notes.length}</b> catatan
+                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => openStudentDetail(student)}
+                              title={`Lihat Riwayat Catatan (${notes.length})`}
+                              className="relative inline-flex size-8 items-center justify-center rounded-xl bg-sky-600 hover:bg-sky-700 text-white shadow-xs transition active:scale-95"
+                            >
+                              <Eye className="h-3.5 w-3.5" />
+                              {notes.length > 0 && (
+                                <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full bg-amber-400 text-slate-950 text-[9px] font-black shadow-xs">
+                                  {notes.length}
+                                </span>
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handlePrintWeeklyEvaluation(student)}
+                              title="Cetak Evaluasi Mingguan"
+                              className="inline-flex size-8 items-center justify-center rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition active:scale-95"
+                            >
+                              <Printer className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => openCatatanForm(null, student)}
+                              title="Tambah Catatan Siswa"
+                              className="inline-flex size-8 items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition active:scale-95"
+                            >
+                              <Plus className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => openPelanggaranModal(student)}
+                              title="Catat Penilaian Perilaku / Tata Tertib TU"
+                              className="inline-flex size-8 items-center justify-center rounded-xl bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition active:scale-95"
+                            >
+                              <ShieldAlert className="h-3.5 w-3.5" />
+                            </button>
+                            {latest?.teacher_id === teacherProfile?.id && (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => openCatatanForm(latest)}
+                                  title="Edit Catatan Terakhir"
+                                  className="inline-flex size-8 items-center justify-center rounded-xl bg-amber-500 hover:bg-amber-600 text-white shadow-xs transition active:scale-95"
+                                >
+                                  <Edit3 className="h-3.5 w-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => confirmDeleteModal('catatan', latest.id, latest.title)}
+                                  title="Hapus Catatan Terakhir"
+                                  className="inline-flex size-8 items-center justify-center rounded-xl bg-rose-700 hover:bg-rose-800 text-white shadow-xs transition active:scale-95"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" />
+                                </button>
+                              </>
+                            )}
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
               </div>
 
               {/* Datatable Body (Desktop / Tablet view >= lg) */}
@@ -10622,148 +10486,148 @@ export default function TeacherTeachingWorkspacePage() {
                     {catatanStudents
                       .slice((catatanPage - 1) * catatanPerPage, catatanPage * catatanPerPage)
                       .map((student, index) => {
-                      const absoluteIndex = (catatanPage - 1) * catatanPerPage + index + 1;
-                      const notes = studentNotes.filter((note) => note.student_id === student.id);
-                      const latest = notes[0];
-                      const isSigned = latest?.signature_status === 'signed' || Boolean(latest?.signed_by_user_id && latest?.signed_at);
-                      const isStale = latest?.signature_status === 'signed_updated';
-                      return (
-                        <tr key={student.id} className="h-[76px] hover:bg-emerald-50/40 transition-colors dark:hover:bg-emerald-950/30">
-                          <td className="p-3 text-center font-mono text-slate-400">{absoluteIndex}</td>
-                          <td className="overflow-hidden p-3">
-                            <p className="truncate font-bold text-slate-900 dark:text-white" title={student.nama_lengkap || student.full_name}>
-                              {student.nama_lengkap || student.full_name}
-                            </p>
-                            <p className="mt-0.5 truncate text-[10px] text-slate-500">
-                              {student.nis || student.nisn || 'NIS belum tersedia'}
-                            </p>
-                          </td>
-                          <td className="overflow-hidden p-3">
-                            <span className="block truncate rounded-full bg-emerald-50 px-2.5 py-1 text-center text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" title={student.kelas?.nama_kelas || student.kelas?.name || selectedClassName}>
-                              {student.kelas?.nama_kelas || student.kelas?.name || selectedClassName}
-                            </span>
-                          </td>
-                          <td className="overflow-hidden p-3">
-                            {latest ? (
-                              <>
-                                <div className="flex items-center gap-1.5 flex-wrap">
-                                  <p className="truncate font-semibold text-slate-700 dark:text-slate-200" title={latest.title}>
-                                    {latest.title}
+                        const absoluteIndex = (catatanPage - 1) * catatanPerPage + index + 1;
+                        const notes = studentNotes.filter((note) => note.student_id === student.id);
+                        const latest = notes[0];
+                        const isSigned = latest?.signature_status === 'signed' || Boolean(latest?.signed_by_user_id && latest?.signed_at);
+                        const isStale = latest?.signature_status === 'signed_updated';
+                        return (
+                          <tr key={student.id} className="h-[76px] hover:bg-emerald-50/40 transition-colors dark:hover:bg-emerald-950/30">
+                            <td className="p-3 text-center font-mono text-slate-400">{absoluteIndex}</td>
+                            <td className="overflow-hidden p-3">
+                              <p className="truncate font-bold text-slate-900 dark:text-white" title={student.nama_lengkap || student.full_name}>
+                                {student.nama_lengkap || student.full_name}
+                              </p>
+                              <p className="mt-0.5 truncate text-[10px] text-slate-500">
+                                {student.nis || student.nisn || 'NIS belum tersedia'}
+                              </p>
+                            </td>
+                            <td className="overflow-hidden p-3">
+                              <span className="block truncate rounded-full bg-emerald-50 px-2.5 py-1 text-center text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" title={student.kelas?.nama_kelas || student.kelas?.name || selectedClassName}>
+                                {student.kelas?.nama_kelas || student.kelas?.name || selectedClassName}
+                              </span>
+                            </td>
+                            <td className="overflow-hidden p-3">
+                              {latest ? (
+                                <>
+                                  <div className="flex items-center gap-1.5 flex-wrap">
+                                    <p className="truncate font-semibold text-slate-700 dark:text-slate-200" title={latest.title}>
+                                      {latest.title}
+                                    </p>
+                                    {isSigned && !isStale ? (
+                                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+                                        <CheckCircle2 className="w-2.5 h-2.5" /> Ditandatangani
+                                      </span>
+                                    ) : isStale ? (
+                                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-50 text-amber-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300">
+                                        <AlertTriangle className="w-2.5 h-2.5" /> Revisi
+                                      </span>
+                                    ) : (
+                                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-slate-100 text-slate-600 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-slate-700 dark:text-slate-300">
+                                        <Clock className="w-2.5 h-2.5" /> Menunggu
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className="mt-0.5 truncate text-[10px] text-slate-500">
+                                    {latest.category} · {latest.date}
+                                    {latest.follow_up ? ` · Respon: "${latest.follow_up}"` : ''}
                                   </p>
-                                  {isSigned && !isStale ? (
-                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
-                                      <CheckCircle2 className="w-2.5 h-2.5" /> Ditandatangani
-                                    </span>
-                                  ) : isStale ? (
-                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-50 text-amber-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300">
-                                      <AlertTriangle className="w-2.5 h-2.5" /> Revisi
-                                    </span>
-                                  ) : (
-                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-slate-100 text-slate-600 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-slate-700 dark:text-slate-300">
-                                      <Clock className="w-2.5 h-2.5" /> Menunggu
+                                </>
+                              ) : (
+                                <span className="text-slate-400">Belum ada catatan</span>
+                              )}
+                            </td>
+                            <td className="p-3 text-center">
+                              <span className="font-black text-[#059669]">{notes.length}</span>
+                            </td>
+                            <td className="whitespace-nowrap p-3 text-right pr-5">
+                              <div className="inline-flex items-center justify-end gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => openStudentDetail(student)}
+                                  title={`Lihat Catatan (${notes.length})`}
+                                  aria-label={`Lihat Catatan (${notes.length})`}
+                                  className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-sky-600 hover:bg-sky-700 text-white shadow-xs transition-all active:scale-95"
+                                >
+                                  <Eye className="h-3.5 w-3.5" />
+                                  {notes.length > 0 && (
+                                    <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full bg-amber-400 text-slate-950 text-[9px] font-black shadow-xs">
+                                      {notes.length}
                                     </span>
                                   )}
-                                </div>
-                                <p className="mt-0.5 truncate text-[10px] text-slate-500">
-                                  {latest.category} · {latest.date}
-                                  {latest.follow_up ? ` · Respon: "${latest.follow_up}"` : ''}
-                                </p>
-                              </>
-                            ) : (
-                              <span className="text-slate-400">Belum ada catatan</span>
-                            )}
-                          </td>
-                          <td className="p-3 text-center">
-                            <span className="font-black text-[#059669]">{notes.length}</span>
-                          </td>
-                          <td className="whitespace-nowrap p-3 text-right pr-5">
-                            <div className="inline-flex items-center justify-end gap-1.5">
-                              <button
-                                type="button"
-                                onClick={() => openStudentDetail(student)}
-                                title={`Lihat Catatan (${notes.length})`}
-                                aria-label={`Lihat Catatan (${notes.length})`}
-                                className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-sky-600 hover:bg-sky-700 text-white shadow-xs transition-all active:scale-95"
-                              >
-                                <Eye className="h-3.5 w-3.5" />
-                                {notes.length > 0 && (
-                                  <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full bg-amber-400 text-slate-950 text-[9px] font-black shadow-xs">
-                                    {notes.length}
+                                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
+                                    Lihat ({notes.length})
                                   </span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handlePrintWeeklyEvaluation(student)}
+                                  title="Cetak Evaluasi Mingguan"
+                                  aria-label="Cetak Evaluasi Mingguan"
+                                  className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-all active:scale-95"
+                                >
+                                  <Printer className="h-3.5 w-3.5" />
+                                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
+                                    Cetak Evaluasi
+                                  </span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => openCatatanForm(null, student)}
+                                  title="Tambah Catatan Siswa"
+                                  aria-label="Tambah Catatan Siswa"
+                                  className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-all active:scale-95"
+                                >
+                                  <Plus className="h-3.5 w-3.5" />
+                                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
+                                    Tambah Catatan
+                                  </span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => openPelanggaranModal(student)}
+                                  title="Penilaian Perilaku / Tata Tertib TU"
+                                  aria-label="Penilaian Perilaku / Tata Tertib TU"
+                                  className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition-all active:scale-95"
+                                >
+                                  <ShieldAlert className="h-3.5 w-3.5" />
+                                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
+                                    Penilaian Perilaku
+                                  </span>
+                                </button>
+                                {latest?.teacher_id === teacherProfile?.id && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={() => openCatatanForm(latest)}
+                                      title="Edit Catatan Terakhir"
+                                      aria-label="Edit Catatan Terakhir"
+                                      className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-amber-500 hover:bg-amber-600 text-white shadow-xs transition-all active:scale-95"
+                                    >
+                                      <Edit3 className="h-3.5 w-3.5" />
+                                      <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
+                                        Edit Catatan
+                                      </span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => confirmDeleteModal('catatan', latest.id, latest.title)}
+                                      title="Hapus Catatan Terakhir"
+                                      aria-label="Hapus Catatan Terakhir"
+                                      className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-rose-700 hover:bg-rose-800 text-white shadow-xs transition-all active:scale-95"
+                                    >
+                                      <Trash2 className="h-3.5 w-3.5" />
+                                      <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
+                                        Hapus Catatan
+                                      </span>
+                                    </button>
+                                  </>
                                 )}
-                                <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
-                                  Lihat ({notes.length})
-                                </span>
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handlePrintWeeklyEvaluation(student)}
-                                title="Cetak Evaluasi Mingguan"
-                                aria-label="Cetak Evaluasi Mingguan"
-                                className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-all active:scale-95"
-                              >
-                                <Printer className="h-3.5 w-3.5" />
-                                <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
-                                  Cetak Evaluasi
-                                </span>
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => openCatatanForm(null, student)}
-                                title="Tambah Catatan Siswa"
-                                aria-label="Tambah Catatan Siswa"
-                                className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-all active:scale-95"
-                              >
-                                <Plus className="h-3.5 w-3.5" />
-                                <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
-                                  Tambah Catatan
-                                </span>
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => openPelanggaranModal(student)}
-                                title="Penilaian Perilaku / Tata Tertib TU"
-                                aria-label="Penilaian Perilaku / Tata Tertib TU"
-                                className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition-all active:scale-95"
-                              >
-                                <ShieldAlert className="h-3.5 w-3.5" />
-                                <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
-                                  Penilaian Perilaku
-                                </span>
-                              </button>
-                              {latest?.teacher_id === teacherProfile?.id && (
-                                <>
-                                  <button
-                                    type="button"
-                                    onClick={() => openCatatanForm(latest)}
-                                    title="Edit Catatan Terakhir"
-                                    aria-label="Edit Catatan Terakhir"
-                                    className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-amber-500 hover:bg-amber-600 text-white shadow-xs transition-all active:scale-95"
-                                  >
-                                    <Edit3 className="h-3.5 w-3.5" />
-                                    <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
-                                      Edit Catatan
-                                    </span>
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => confirmDeleteModal('catatan', latest.id, latest.title)}
-                                    title="Hapus Catatan Terakhir"
-                                    aria-label="Hapus Catatan Terakhir"
-                                    className="group relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-rose-700 hover:bg-rose-800 text-white shadow-xs transition-all active:scale-95"
-                                  >
-                                    <Trash2 className="h-3.5 w-3.5" />
-                                    <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white opacity-0 shadow-md transition-all group-hover:opacity-100 z-20">
-                                      Hapus Catatan
-                                    </span>
-                                  </button>
-                                </>
-                              )}
-                            </div>
-                          </td>
-                        </tr>
-                      );
-                    })}
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
                   </tbody>
                 </table>
                 {!loading && catatanStudents.length === 0 && <div className="py-12 text-center"><Users className="mx-auto h-9 w-9 text-slate-300" /><p className="mt-2 text-xs font-semibold text-slate-500">Tidak ada siswa pada rombel atau filter ini.</p></div>}
@@ -10808,7 +10672,7 @@ export default function TeacherTeachingWorkspacePage() {
                 {/* ── MODERN HERO CARD BANNER LOG ABSENSI ────────────────── */}
                 <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
 
-                  <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+                  <div className="relative z-10 flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
                     <div className="flex items-start gap-4">
                       <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
 
@@ -11130,7 +10994,7 @@ export default function TeacherTeachingWorkspacePage() {
                 {/* ── MODERN HERO CARD BANNER JADWAL LENGKAP ────────────────── */}
                 <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 !bg-[#D5F2E3] p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:border-emerald-600/40 dark:!bg-[#112a22] print:hidden">
 
-                  <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+                  <div className="relative z-10 flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
                     <div className="flex items-start gap-4">
                       <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
 
@@ -11197,7 +11061,7 @@ export default function TeacherTeachingWorkspacePage() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5 rounded-xl bg-emerald-100/60 dark:bg-slate-800/80 p-1 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80/80">
+                    <div className="flex items-center gap-1.5 rounded-xl bg-emerald-100/60 dark:bg-slate-800/80 p-1 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80">
                       {['Hari', 'Minggu', 'Bulan', 'Semester'].map((subt) => (
                         <button
                           key={subt}
@@ -11340,7 +11204,7 @@ export default function TeacherTeachingWorkspacePage() {
                                     {daySchedules.map((s, idx) => (
                                       <div
                                         key={s.id || idx}
-                                        className="p-2.5 rounded-xl bg-white dark:bg-slate-800/80 border border-emerald-200/60 dark:border-emerald-700/80/60 shadow-2xs space-y-1"
+                                        className="p-2.5 rounded-xl bg-white dark:bg-slate-800/80 border border-emerald-200/60 dark:border-emerald-700/80 shadow-2xs space-y-1"
                                       >
                                         <div className="flex items-center justify-between text-[10px]">
                                           <span className="font-mono font-extrabold text-emerald-700 dark:text-emerald-400">
@@ -11564,18 +11428,19 @@ export default function TeacherTeachingWorkspacePage() {
         maxWidth="max-w-xl"
         bodyClassName="p-4 space-y-3"
       >
-        <div className="flex items-center gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3">
-          <Search className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-          <IconInput
-            type="text"
-            autoFocus
-            value={commandQuery}
-            onChange={(e) => setCommandQuery(e.target.value)}
-            placeholder="Cari siswa, kelas, materi, atau navigasi workspace (Ctrl + K)..."
-            className="w-full text-sm font-semibold bg-transparent outline-none text-slate-900 dark:text-white"
-          />
-          <button type="button" onClick={() => setShowCommandPalette(false)} className="text-slate-400 hover:text-slate-600">
-            <X className="w-5 h-5" />
+        <div className="flex items-center gap-2.5 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3">
+          <div className="flex-1 min-w-0">
+            <IconInput
+              type="text"
+              autoFocus
+              value={commandQuery}
+              onChange={(e) => setCommandQuery(e.target.value)}
+              placeholder="Cari siswa, kelas, materi, atau navigasi workspace (Ctrl + K)..."
+              className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 pr-3 text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+            />
+          </div>
+          <button type="button" onClick={() => setShowCommandPalette(false)} className="rounded-xl p-2 bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer transition">
+            <X className="w-4 h-4" />
           </button>
         </div>
 
@@ -11904,7 +11769,7 @@ export default function TeacherTeachingWorkspacePage() {
                 </div>
               )}
               {/* Profil & Status Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200/80 bg-slate-50/70 p-4 dark:border-emerald-700/80/80 dark:bg-slate-900/50">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200/80 bg-slate-50/70 p-4 dark:border-emerald-700/80 dark:bg-slate-900/50">
                 <div className="flex items-center gap-3.5">
                   <Avatar size="lg" className="ring-2 ring-emerald-500/30 shrink-0">
                     <AvatarFallback className="bg-emerald-100 font-black text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-xs">
@@ -11941,7 +11806,7 @@ export default function TeacherTeachingWorkspacePage() {
 
               {/* 5 Summary KPI Cards (Tahfizh Cards Style) */}
               <div className="grid gap-3 grid-cols-2 sm:grid-cols-5">
-                <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-3.5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80/80 dark:bg-card-dark">
+                <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-3.5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-card-dark">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pertemuan KBM</p>
                   <p className="mt-1 text-lg font-black text-slate-800 dark:text-slate-200">{terlaksanaCount} Sesi</p>
                   <p className="mt-0.5 text-[10px] text-slate-400">dari {displayHistory.length} sesi {studentDetailPeriodFilter}</p>
@@ -11969,7 +11834,7 @@ export default function TeacherTeachingWorkspacePage() {
               </div>
 
               {/* Tingkat Kehadiran Progress Bar */}
-              <div className="rounded-xl border border-emerald-200/80 bg-white p-3.5 dark:border-emerald-700/80/80 dark:bg-card-dark">
+              <div className="rounded-xl border border-emerald-200/80 bg-white p-3.5 dark:border-emerald-700/80 dark:bg-card-dark">
                 <div className="flex items-center justify-between text-xs font-bold">
                   <span className="text-slate-700 dark:text-slate-300">
                     Tingkat Kehadiran ({periodLabelMap[studentDetailPeriodFilter]}):
@@ -12433,7 +12298,7 @@ export default function TeacherTeachingWorkspacePage() {
                                     },
                                   }))
                                 }}
-                                className="rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-black text-emerald-950 dark:text-white outline-none cursor-pointer focus:ring-2 focus:ring-emerald-400"
+                                className="rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-black text-emerald-950 dark:text-white outline-none cursor-pointer focus:ring-2 focus:ring-emerald-400"
                               >
                                 <option value="Hadir">Hadir</option>
                                 <option value="Terlambat">Terlambat</option>
@@ -12810,7 +12675,7 @@ export default function TeacherTeachingWorkspacePage() {
                       ? 'Menyimpan Otomatis...'
                       : autoSaveStatus === 'error'
                         ? 'Gagal Menyimpan'
-                        : 'Auto-Save Aktif: Tersimpan ke Server'}
+                        : 'Tersimpan Otomatis'}
                   </span>
                 </div>
               </div>
@@ -12818,7 +12683,7 @@ export default function TeacherTeachingWorkspacePage() {
           </div>
 
           {/* Sub Navigation Tabs */}
-          <div className="flex overflow-x-auto border-b border-emerald-200/80 text-xs font-bold dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
+          <div className="inline-flex max-w-full items-center gap-1.5 overflow-x-auto no-scrollbar rounded-xl border border-emerald-200/80 bg-emerald-50/80 p-1 text-xs font-bold dark:border-emerald-800/60 dark:bg-emerald-950/40 shadow-2xs">
             {[
               ['presensi', 'Data Presensi'],
               ['verifikasi', 'Verifikasi Guru'],
@@ -12829,9 +12694,9 @@ export default function TeacherTeachingWorkspacePage() {
                 key={id}
                 type="button"
                 onClick={() => setAttendanceCenterTab(id)}
-                className={`shrink-0 border-b-2 px-4 pb-2.5 font-extrabold transition ${attendanceCenterTab === id
-                  ? 'border-slate-600 text-emerald-700 dark:text-emerald-400'
-                  : 'border-transparent text-slate-400 hover:text-slate-600'
+                className={`shrink-0 rounded-lg px-3 py-1.5 font-black transition-all active:scale-95 cursor-pointer ${attendanceCenterTab === id
+                  ? 'bg-emerald-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
                   }`}
               >
                 {label}
@@ -13337,13 +13202,13 @@ export default function TeacherTeachingWorkspacePage() {
             {modalType === 'tugas' && (
               <form id="form-tugas" onSubmit={handleSaveTugas} className="space-y-3.5 text-xs">
                 {/* Format Selector: Tugas PR vs Kuis CBT */}
-                <div className="p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 flex items-center gap-1">
+                <div className="p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => setTugasForm({ ...tugasForm, jenis_tugas: 'tugas' })}
-                    className={`flex-1 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${tugasForm.jenis_tugas !== 'quiz'
-                      ? 'bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-xs'
-                      : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'
+                    className={`flex-1 py-2 rounded-lg text-xs font-black transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 ${tugasForm.jenis_tugas !== 'quiz'
+                      ? 'bg-emerald-600 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
                       }`}
                   >
                     <FileText className="w-3.5 h-3.5" />
@@ -13352,9 +13217,9 @@ export default function TeacherTeachingWorkspacePage() {
                   <button
                     type="button"
                     onClick={() => setTugasForm({ ...tugasForm, jenis_tugas: 'quiz', tipe_tugas: 'online' })}
-                    className={`flex-1 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${tugasForm.jenis_tugas === 'quiz'
-                      ? 'bg-white dark:bg-card-dark shadow-sm font-black'
-                      : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'
+                    className={`flex-1 py-2 rounded-lg text-xs font-black transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 ${tugasForm.jenis_tugas === 'quiz'
+                      ? 'bg-emerald-600 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
                       }`}
                   >
                     <Zap className="w-3.5 h-3.5" />
@@ -13420,7 +13285,7 @@ export default function TeacherTeachingWorkspacePage() {
                           subject_id: matchSch?.subject_id || matchSch?.subject?.id || tugasForm.subject_id || '',
                         })
                       }}
-                      className="h-9 w-full border rounded-xl bg-white px-3 dark:bg-slate-800 border-emerald-200/80 dark:border-emerald-700/80 font-semibold"
+                      className="h-10 w-full border rounded-xl bg-white px-3 dark:bg-slate-800 border-emerald-200/80 dark:border-emerald-700/80 font-semibold"
                     >
                       {classes.map((c) => (
                         <option key={c.id} value={c.id}>
@@ -13434,7 +13299,7 @@ export default function TeacherTeachingWorkspacePage() {
                     <CustomSelect
                       value={tugasForm.subject_id || getCurrentSubjectId()}
                       onChange={(e) => setTugasForm({ ...tugasForm, subject_id: e.target.value })}
-                      className="h-9 w-full border rounded-xl bg-white px-3 dark:bg-slate-800 border-emerald-200/80 dark:border-emerald-700/80 font-semibold"
+                      className="h-10 w-full border rounded-xl bg-white px-3 dark:bg-slate-800 border-emerald-200/80 dark:border-emerald-700/80 font-semibold"
                     >
                       {(() => {
                         const pool = schedules.length > 0 ? schedules : allTeacherSchedules
@@ -13521,7 +13386,7 @@ export default function TeacherTeachingWorkspacePage() {
                             }
                           })
                         }}
-                        className="h-9 w-full border rounded-xl bg-white px-3 dark:bg-slate-800 border-emerald-200/80 dark:border-emerald-700/80 font-medium text-xs text-slate-700 dark:text-slate-200 cursor-pointer focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 outline-none"
+                        className="h-10 w-full border rounded-xl bg-white px-3 dark:bg-slate-800 border-emerald-200/80 dark:border-emerald-700/80 font-medium text-xs text-slate-700 dark:text-slate-200 cursor-pointer focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 outline-none"
                       >
                         <option value="">
                           {availableMaterials.length === 0 && currentIds.length > 0
@@ -14037,7 +13902,7 @@ export default function TeacherTeachingWorkspacePage() {
                     <CustomSelect
                       value={tugasForm.tipe_tugas || 'both'}
                       onChange={(e) => setTugasForm({ ...tugasForm, tipe_tugas: e.target.value })}
-                      className="h-9 w-full border rounded-xl bg-white px-3 dark:bg-slate-800 border-emerald-200/80 dark:border-emerald-700/80 font-semibold"
+                      className="h-10 w-full border rounded-xl bg-white px-3 dark:bg-slate-800 border-emerald-200/80 dark:border-emerald-700/80 font-semibold"
                     >
                       <option value="both">Teks & Upload File/Foto</option>
                       <option value="online_text">Hanya Teks Online</option>
@@ -14480,7 +14345,7 @@ export default function TeacherTeachingWorkspacePage() {
                           fetchStudentsForClass(newClass)
                         }
                       }}
-                      className="h-9 rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 bg-white px-3 text-xs font-bold text-slate-700 outline-none focus:border-emerald-600 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200 shrink-0"
+                      className="h-10 rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 bg-white px-3 text-xs font-bold text-slate-700 outline-none focus:border-emerald-600 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200 shrink-0"
                     >
                       <option value="all">Semua Rombel ({classes.length})</option>
                       {classes.map((cls) => (
@@ -14795,7 +14660,7 @@ export default function TeacherTeachingWorkspacePage() {
                     <CustomSelect
                       value={pelanggaranForm.student_id}
                       onChange={(e) => setPelanggaranForm({ ...pelanggaranForm, student_id: e.target.value })}
-                      className="h-9 w-full appearance-none rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 bg-white pl-3 pr-9 text-xs font-bold text-slate-800 transition hover:border-emerald-300 focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
+                      className="h-10 w-full appearance-none rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 bg-white pl-3 pr-9 text-xs font-bold text-slate-800 transition hover:border-emerald-300 focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
                     >
                       <option value="" disabled>-- Pilih Siswa dari Rombel {selectedClassName} --</option>
                       {students.map((st) => (
@@ -14860,7 +14725,7 @@ export default function TeacherTeachingWorkspacePage() {
                     <CustomSelect
                       value={pelanggaranForm.category_id}
                       onChange={(e) => handlePelanggaranCategoryChange(e.target.value)}
-                      className="h-9 w-full appearance-none rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 bg-white pl-3 pr-9 text-xs font-bold text-slate-800 transition hover:border-emerald-300 focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
+                      className="h-10 w-full appearance-none rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 bg-white pl-3 pr-9 text-xs font-bold text-slate-800 transition hover:border-emerald-300 focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
                     >
                       <option value="" disabled>-- Pilih Pasal Tata Tertib Resmi TU --</option>
                       {disciplineCategories
@@ -14987,7 +14852,7 @@ export default function TeacherTeachingWorkspacePage() {
 
         {/* Quick Stats Banner */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60">
+          <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80">
             <span className="text-[10px] uppercase font-bold text-slate-400">Total Mengumpulkan</span>
             <p className="text-lg font-black text-slate-800 dark:text-slate-200 mt-0.5">{submissionsList.length} <span className="text-xs font-normal text-slate-500">Siswa</span></p>
           </div>
@@ -15027,7 +14892,7 @@ export default function TeacherTeachingWorkspacePage() {
           <CustomSelect
             value={submissionStatusFilter}
             onChange={(e) => setSubmissionStatusFilter(e.target.value)}
-            className="h-9 rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 dark:border-emerald-700/80 bg-white dark:bg-slate-800 px-3 text-xs font-semibold outline-none focus:border-emerald-600"
+            className="h-10 rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 dark:border-emerald-700/80 bg-white dark:bg-slate-800 px-3 text-xs font-semibold outline-none focus:border-emerald-600"
           >
             <option value="all">Semua Status</option>
             <option value="dinilai">Sudah Dinilai</option>
@@ -15517,28 +15382,28 @@ export default function TeacherTeachingWorkspacePage() {
               {/* Info Bar Jadwal */}
               <div className="shrink-0 bg-slate-50/70 dark:bg-slate-900/40 border-b border-emerald-200/80 dark:border-emerald-800/60 p-3 sm:p-4">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-                  <div className="rounded-xl bg-white dark:bg-slate-800/80 p-2.5 border border-emerald-200/80 dark:border-emerald-700/80/80 shadow-2xs">
+                  <div className="rounded-xl bg-white dark:bg-slate-800/80 p-2.5 border border-emerald-200/80 dark:border-emerald-700/80 shadow-2xs">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Hari & Jam</span>
                     <strong className="text-slate-900 dark:text-white mt-0.5 block truncate">
                       {getScheduleDay(schedule)} • {(schedule.start_time || schedule.time_start || '00:00').slice(0, 5)} - {(schedule.end_time || schedule.time_end || '00:00').slice(0, 5)} WIB
                     </strong>
                   </div>
 
-                  <div className="rounded-xl bg-white dark:bg-slate-800/80 p-2.5 border border-emerald-200/80 dark:border-emerald-700/80/80 shadow-2xs">
+                  <div className="rounded-xl bg-white dark:bg-slate-800/80 p-2.5 border border-emerald-200/80 dark:border-emerald-700/80 shadow-2xs">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Rombel / Kelas</span>
                     <strong className="text-emerald-700 dark:text-emerald-300 mt-0.5 block truncate">
                       {getScheduleClass(schedule)}
                     </strong>
                   </div>
 
-                  <div className="rounded-xl bg-white dark:bg-slate-800/80 p-2.5 border border-emerald-200/80 dark:border-emerald-700/80/80 shadow-2xs">
+                  <div className="rounded-xl bg-white dark:bg-slate-800/80 p-2.5 border border-emerald-200/80 dark:border-emerald-700/80 shadow-2xs">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Ruangan</span>
                     <strong className="text-slate-900 dark:text-white mt-0.5 block truncate">
                       {getScheduleRoom(schedule)}
                     </strong>
                   </div>
 
-                  <div className="rounded-xl bg-white dark:bg-slate-800/80 p-2.5 border border-emerald-200/80 dark:border-emerald-700/80/80 shadow-2xs">
+                  <div className="rounded-xl bg-white dark:bg-slate-800/80 p-2.5 border border-emerald-200/80 dark:border-emerald-700/80 shadow-2xs">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Guru Pengampu</span>
                     <strong className="text-slate-900 dark:text-white mt-0.5 block truncate">
                       {teacherName}
@@ -16013,7 +15878,7 @@ export default function TeacherTeachingWorkspacePage() {
             <CustomSelect
               value={faceStudentId}
               onChange={(e) => setFaceStudentId(e.target.value)}
-              className="w-full h-9 rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-800 px-3.5 text-xs font-semibold text-slate-800 dark:text-slate-100"
+              className="w-full h-10 rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-2xl shadow-emerald-950/20 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-800 px-3.5 text-xs font-semibold text-slate-800 dark:text-slate-100"
             >
               <option value="">-- Pilih Siswa --</option>
               {students.map((st) => (
@@ -16640,30 +16505,35 @@ function CbtQuizRunnerModal({ quiz, onClose }) {
 
       {/* CONFIRM FINISH MODAL OVERLAY */}
       {showConfirmModal && (
-        <div className="absolute inset-0 z-20 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-card-dark rounded-xl p-5 sm:p-6 max-w-sm w-full shadow-2xl border border-emerald-200/80 dark:border-emerald-800/60 text-center space-y-3">
-            <div className="w-12 h-9 rounded-full bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center mx-auto">
-              <AlertTriangle className="w-6 h-6" />
+        <div className="absolute inset-0 z-20 bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#1B2433] rounded-3xl max-w-sm w-full shadow-2xl shadow-emerald-950/20 border-2 border-emerald-300 dark:border-emerald-700/80 overflow-hidden">
+            <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600" />
+            <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white px-5 py-4 flex items-center gap-3">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
+                <AlertTriangle className="w-5 h-5" />
+              </div>
+              <h3 className="text-sm sm:text-base font-black text-white">
+                Kumpulkan Lembar Jawaban?
+              </h3>
             </div>
-            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-              Kumpulkan Lembar Jawaban?
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Anda telah menjawab <strong>{answeredCount}</strong> dari {totalQuestions} soal.
-              {doubtfulCount > 0 && ` Masih ada ${doubtfulCount} soal bertanda ragu-ragu.`}
-            </p>
-            <div className="flex justify-center gap-2 pt-2">
+            <div className="p-5 text-center space-y-3">
+              <p className="text-xs font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+                Anda telah menjawab <strong>{answeredCount}</strong> dari {totalQuestions} soal.
+                {doubtfulCount > 0 && ` Masih ada ${doubtfulCount} soal bertanda ragu-ragu.`}
+              </p>
+            </div>
+            <div className="flex justify-end gap-2.5 bg-slate-100/90 dark:bg-slate-900/80 border-t border-emerald-200/80 dark:border-emerald-800/60 px-5 py-3.5">
               <button
                 type="button"
                 onClick={() => setShowConfirmModal(false)}
-                className="px-4 py-2 border rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black border border-slate-300 dark:border-slate-700 cursor-pointer active:scale-95 transition-all"
               >
                 Periksa Lagi
               </button>
               <button
                 type="button"
                 onClick={handleFinishExam}
-                className="px-5 py-2 bg-emerald-600 text-white text-xs font-bold rounded-xl shadow-md border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+                className="h-9.5 px-5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black rounded-xl shadow-md shadow-emerald-600/20 border-2 border-emerald-600 cursor-pointer active:scale-95 transition-all"
               >
                 Ya, Kumpulkan
               </button>

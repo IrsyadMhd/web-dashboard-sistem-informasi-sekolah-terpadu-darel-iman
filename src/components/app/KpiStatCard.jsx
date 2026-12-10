@@ -148,6 +148,7 @@ export function KpiStatCard({
   modalData,
   modalContent,
   modalWidth,
+  loading: _ignoredLoading = false,
   isClickable: _ignoredIsClickable,
   ...props
 }) {
@@ -171,8 +172,12 @@ export function KpiStatCard({
   }
   const isCardActive = active || isActive
 
-  const leftFooterText = leftFooterTextProp || footerLabel || footerAction?.label || ctaText || card?.ctaText || card?.footerLabel || (isClickable ? 'Lihat Rincian' : (effectiveSubtitle || 'Statistik'))
-  const rightFooterText = footerAction?.ctaText || 'Detail'
+  const rawCtaText = footerAction?.ctaText || 'Detail'
+  const rawLeftFooter = leftFooterTextProp || footerLabel || footerAction?.label || ctaText || card?.ctaText || card?.footerLabel || (isClickable ? 'Lihat Rincian' : (effectiveSubtitle || 'Statistik'))
+  const leftFooterText = rawLeftFooter.replace(/[→\s]+$/g, '').toLowerCase() === rawCtaText.replace(/[→\s]+$/g, '').toLowerCase()
+    ? (effectiveSubtitle || 'Lihat Rincian')
+    : rawLeftFooter
+  const rightFooterText = rawCtaText
 
   return (
     <>
@@ -271,7 +276,7 @@ export function KpiStatCard({
         onClose={() => setIsModalOpen(false)}
         title={modalTitle || title}
         badge={badge || 'Terpadu'}
-        description="Rincian Metrik & Integrasi Real-Time"
+        description="Rincian Data & Pemantauan Terkini"
         icon={Icon || Info}
         maxWidth={modalWidth || (modalData && modalData.length > 5 ? 'max-w-2xl' : 'max-w-lg')}
         zIndex={80}

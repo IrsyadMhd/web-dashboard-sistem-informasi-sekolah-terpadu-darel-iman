@@ -622,7 +622,7 @@ export default function SuperAdminDashboardPage() {
                             <div className="flex items-center gap-2 print:hidden flex-wrap">
                                 <PageToolbarActions
                                     onRefresh={() => refetch()}
-                                    refreshLabel="Segarkan Data Realtime"
+                                    refreshLabel="Segarkan Data Terkini"
                                     refreshing={isFetching}
                                     showLabel
                                 />
@@ -812,13 +812,13 @@ export default function SuperAdminDashboardPage() {
                             <SquircleActionButton
                                 variant="sync"
                                 icon={RefreshCw}
-                                label="Reset Filter"
+                                label="Atur Ulang Filter"
                                 onClick={resetFilter}
                                 showLabel
                             />
                         </div>
 
-                        <div className="p-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
+                        <div className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                             {/* Dropdown Unit Pendidikan */}
                             <div className="min-w-0">
                                 <SelectLabel>Pilihan Unit Sekolah</SelectLabel>
@@ -828,7 +828,7 @@ export default function SuperAdminDashboardPage() {
                                         setSelectedUnit(val ? String(val) : 'semua')
                                     }}
                                 >
-                                    <SelectTrigger className="w-full h-8.5 px-2.5 text-[11px] rounded-xl border border-emerald-200/90 bg-emerald-50/70 hover:bg-emerald-100/70 hover:border-emerald-300 text-emerald-950 dark:bg-emerald-950/40 dark:border-emerald-800/80 dark:text-emerald-100 font-medium shadow-2xs cursor-pointer min-w-0">
+                                    <SelectTrigger className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white hover:border-emerald-400 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-bold shadow-xs cursor-pointer min-w-0">
                                         <SelectValue placeholder="Semua Unit Pendidikan" />
                                     </SelectTrigger>
                                     <SelectContent className="z-50 overflow-y-auto bg-white dark:bg-card-dark border border-emerald-200/90 dark:border-emerald-800/80 rounded-xl shadow-xl p-1 min-w-[var(--trigger-width)] w-auto max-w-[min(calc(100vw-2rem),24rem)]">
@@ -864,7 +864,7 @@ export default function SuperAdminDashboardPage() {
                                         setSelectedAcademicYear(val ? String(val) : 'semua')
                                     }}
                                 >
-                                    <SelectTrigger className="w-full h-8.5 px-2.5 text-[11px] rounded-xl border border-emerald-200/90 bg-emerald-50/70 hover:bg-emerald-100/70 hover:border-emerald-300 text-emerald-950 dark:bg-emerald-950/40 dark:border-emerald-800/80 dark:text-emerald-100 font-medium shadow-2xs cursor-pointer min-w-0">
+                                    <SelectTrigger className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white hover:border-emerald-400 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-bold shadow-xs cursor-pointer min-w-0">
                                         <SelectValue placeholder="Semua Tahun Ajaran" />
                                     </SelectTrigger>
                                     <SelectContent className="z-50 overflow-y-auto bg-white dark:bg-card-dark border border-emerald-200/90 dark:border-emerald-800/80 rounded-xl shadow-xl p-1 min-w-[var(--trigger-width)] w-auto max-w-[min(calc(100vw-2rem),24rem)]">
@@ -900,7 +900,7 @@ export default function SuperAdminDashboardPage() {
                                         setSelectedSemester(val ? String(val) : 'semua')
                                     }}
                                 >
-                                    <SelectTrigger className="w-full h-8.5 px-2.5 text-[11px] rounded-xl border border-emerald-200/90 bg-emerald-50/70 hover:bg-emerald-100/70 hover:border-emerald-300 text-emerald-950 dark:bg-emerald-950/40 dark:border-emerald-800/80 dark:text-emerald-100 font-medium shadow-2xs cursor-pointer min-w-0">
+                                    <SelectTrigger className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white hover:border-emerald-400 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-bold shadow-xs cursor-pointer min-w-0">
                                         <SelectValue placeholder="Semua Semester" />
                                     </SelectTrigger>
                                     <SelectContent className="z-50 overflow-y-auto bg-white dark:bg-card-dark border border-emerald-200/90 dark:border-emerald-800/80 rounded-xl shadow-xl p-1 min-w-[var(--trigger-width)] w-auto max-w-[min(calc(100vw-2rem),24rem)]">
@@ -936,7 +936,7 @@ export default function SuperAdminDashboardPage() {
                                         setPeriodOption(val ? String(val) : 'minggu')
                                     }}
                                 >
-                                    <SelectTrigger className="w-full h-8.5 px-2.5 text-[11px] rounded-xl border border-emerald-200/90 bg-emerald-50/70 hover:bg-emerald-100/70 hover:border-emerald-300 text-emerald-950 dark:bg-emerald-950/40 dark:border-emerald-800/80 dark:text-emerald-100 font-medium shadow-2xs cursor-pointer min-w-0">
+                                    <SelectTrigger className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white hover:border-emerald-400 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-bold shadow-xs cursor-pointer min-w-0">
                                         <SelectValue placeholder="Pilih Periode..." />
                                     </SelectTrigger>
                                     <SelectContent className="z-50 overflow-y-auto bg-white dark:bg-card-dark border border-emerald-200/90 dark:border-emerald-800/80 rounded-xl shadow-xl p-1 min-w-[var(--trigger-width)] w-auto max-w-[min(calc(100vw-2rem),24rem)]">
@@ -958,7 +958,7 @@ export default function SuperAdminDashboardPage() {
                                         setSelectedStatus(val ? String(val) : 'semua')
                                     }}
                                 >
-                                    <SelectTrigger className="w-full h-8.5 px-2.5 text-[11px] rounded-xl border border-emerald-200/90 bg-emerald-50/70 hover:bg-emerald-100/70 hover:border-emerald-300 text-emerald-950 dark:bg-emerald-950/40 dark:border-emerald-800/80 dark:text-emerald-100 font-medium shadow-2xs cursor-pointer min-w-0">
+                                    <SelectTrigger className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white hover:border-emerald-400 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-bold shadow-xs cursor-pointer min-w-0">
                                         <SelectValue placeholder="Semua Status Operasional" />
                                     </SelectTrigger>
                                     <SelectContent className="z-50 overflow-y-auto bg-white dark:bg-card-dark border border-emerald-200/90 dark:border-emerald-800/80 rounded-xl shadow-xl p-1 min-w-[var(--trigger-width)] w-auto max-w-[min(calc(100vw-2rem),24rem)]">
@@ -1486,7 +1486,12 @@ export default function SuperAdminDashboardPage() {
 
                         <DialogFooter>
                             <div className="flex items-center justify-between w-full">
-                                <DialogClose variant="ghost" size="sm" onClick={() => setSelectedLoginAudit(null)}>
+                                <DialogClose
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => setSelectedLoginAudit(null)}
+                                    className="rounded-xl h-9.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700"
+                                >
                                     Tutup
                                 </DialogClose>
                                 <Button

@@ -316,7 +316,7 @@ export default function BahasaWorkspace({ student, loading: parentLoading }) {
 
  {/* Catatan / Feedback Penguji */}
  {sub.notes && (
- <div className="mt-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3 border border-emerald-200/80 dark:border-emerald-700/80/60">
+ <div className="mt-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3 border border-emerald-200/80 dark:border-emerald-700/80">
  <span className="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
  <MessageCircle className="h-3 w-3 text-emerald-600" />
  Catatan Guru Penguji:

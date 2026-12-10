@@ -317,7 +317,7 @@ const MODERN_CARD_TONES = {
     sub: 'text-slate-700 dark:text-slate-400 font-bold',
     subtext: 'text-slate-700 dark:text-slate-400 font-bold',
     cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40/60',
+    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
   },
 }
 
@@ -626,7 +626,7 @@ export default function MonitoringDivisiPage() {
  queryClient.invalidateQueries({ queryKey: ['divisions-dropdown-monitoring-divisi'] }),
  refetch(),
  ])
- toast.success('Data pemantauan divisi berhasil disegarkan secara real-time')
+ toast.success('Data pemantauan divisi berhasil disegarkan.')
  } catch (err) {
  console.error('Gagal menyegarkan data:', err)
  toast.error('Gagal menyegarkan data pemantauan divisi')
@@ -1032,8 +1032,8 @@ export default function MonitoringDivisiPage() {
  <div className="group relative inline-flex">
  <button
  type="button"
- title="Segarkan Data Real-Time"
- aria-label="Segarkan Data Real-Time"
+ title="Segarkan Data Terkini"
+ aria-label="Segarkan Data Terkini"
  onClick={handleRefresh}
  disabled={isRefreshing || isFetching}
  className="flex size-10 items-center justify-center rounded-xl bg-violet-600 text-white hover:bg-violet-700 dark:bg-violet-600 dark:text-white dark:hover:bg-violet-500 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-sm border border-violet-500 disabled:opacity-60 disabled:cursor-not-allowed"
@@ -1042,7 +1042,7 @@ export default function MonitoringDivisiPage() {
  </button>
  <div className="pointer-events-none absolute top-full left-1/2 mt-2 -translate-x-1/2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 ease-out z-50 whitespace-nowrap rounded-lg bg-emerald-950/95 border border-emerald-700/60 px-2.5 py-1 text-xs font-bold shadow-xl text-emerald-100 dark:bg-emerald-900/90 dark:text-emerald-100">
  <div className="absolute bottom-full left-1/2 -mb-1 -translate-x-1/2 border-4 border-transparent border-b-slate-900 dark:border-b-slate-100" />
- {isRefreshing || isFetching ? 'Menyegarkan Data...' : 'Segarkan Data Real-Time'}
+ {isRefreshing || isFetching ? 'Menyegarkan Data...' : 'Segarkan Data Terkini'}
  </div>
  </div>
 
@@ -1078,7 +1078,7 @@ export default function MonitoringDivisiPage() {
  setPage(1)
  }}
  >
- <SelectTrigger className="h-9 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 px-3.5 text-xs font-bold text-emerald-900 shadow-2xs transition-all hover:border-emerald-300 dark:hover:border-emerald-200/80 focus:border-emerald-200/80 focus:ring-2 focus:ring-emerald-600/20 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200">
+ <SelectTrigger className="h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white px-3.5 text-xs font-bold text-emerald-900 shadow-xs transition-all hover:border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:bg-emerald-950/40 dark:text-emerald-200">
  <SelectValue placeholder="Semua Unit Pendidikan" />
  </SelectTrigger>
  <SelectContent className="z-50 max-h-72 overflow-y-auto bg-white dark:bg-[#1B2433] border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl shadow-2xl p-1.5 animate-in fade-in zoom-in-95">
@@ -1109,7 +1109,7 @@ export default function MonitoringDivisiPage() {
  setPage(1)
  }}
  >
- <SelectTrigger className="h-9 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 text-xs font-semibold text-slate-700 shadow-2xs transition-all hover:border-emerald-300 focus:border-emerald-200/80 focus:ring-2 focus:ring-emerald-600/20 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200">
+ <SelectTrigger className="h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-xs transition-all hover:border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-slate-100">
  <SelectValue placeholder={`Semua Divisi ${divisionOptions.length > 0 ? `(${divisionOptions.length})` : ''}`} />
  </SelectTrigger>
  <SelectContent className="z-50 max-h-72 overflow-y-auto bg-white dark:bg-[#1B2433] border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl shadow-2xl p-1.5 animate-in fade-in zoom-in-95">
@@ -1134,7 +1134,7 @@ export default function MonitoringDivisiPage() {
  setPage(1)
  }}
  >
- <SelectTrigger className="h-9 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 text-xs font-semibold text-slate-700 shadow-2xs transition-all hover:border-emerald-300 focus:border-emerald-200/80 focus:ring-2 focus:ring-emerald-600/20 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200">
+ <SelectTrigger className="h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-xs transition-all hover:border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-slate-100">
  <SelectValue placeholder="Semua Status Supervisi" />
  </SelectTrigger>
  <SelectContent className="z-50 max-h-72 overflow-y-auto bg-white dark:bg-[#1B2433] border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl shadow-2xl p-1.5 animate-in fade-in zoom-in-95">
@@ -1156,7 +1156,7 @@ export default function MonitoringDivisiPage() {
  setPage(1)
  }}
  >
- <SelectTrigger className="h-9 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 text-xs font-semibold text-slate-700 shadow-2xs transition-all hover:border-emerald-300 focus:border-emerald-200/80 focus:ring-2 focus:ring-emerald-600/20 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200">
+ <SelectTrigger className="h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-xs transition-all hover:border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-slate-100">
  <SelectValue placeholder="10 Per Halaman" />
  </SelectTrigger>
  <SelectContent className="z-50 max-h-72 overflow-y-auto bg-white dark:bg-[#1B2433] border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl shadow-2xl p-1.5 animate-in fade-in zoom-in-95">
@@ -1183,9 +1183,7 @@ export default function MonitoringDivisiPage() {
  <RefreshCcw className="size-5" />
  </button>
  <div className="pointer-events-none absolute top-full left-1/2 mt-2 -translate-x-1/2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 ease-out z-50 whitespace-nowrap rounded-lg bg-emerald-950/95 border border-emerald-700/60 px-2.5 py-1 text-xs font-bold shadow-xl text-emerald-100 dark:bg-emerald-900/90 dark:text-emerald-100">
- <div className="absolute bottom-full left-1/2 -mb-1 -translate-x-1/2 border-4 border-transparent border-b-slate-900 dark:border-b-slate-100" />
- Reset Filter
- </div>
+ <div className="absolute bottom-full left-1/2 -mb-1 -translate-x-1/2 border-4 border-transparent border-b-slate-900 dark:border-b-slate-100" />Atur Ulang Filter</div>
  </div>
  )}
  </>
@@ -1384,7 +1382,7 @@ export default function MonitoringDivisiPage() {
  setPage(1)
  }}
  >
- <SelectTrigger className="w-full h-9 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-2xs transition-all hover:border-emerald-300 dark:hover:border-emerald-200/80 focus:border-emerald-200/80 focus:ring-2 focus:ring-emerald-600/20 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-100">
+ <SelectTrigger className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-xs transition-all hover:border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-slate-100">
  <SelectValue placeholder={`Semua Divisi (${combinedItems.length} Laporan)`} />
  </SelectTrigger>
  <SelectContent className="z-50 max-h-72 overflow-y-auto bg-white dark:bg-[#1B2433] border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl shadow-2xl p-1.5 animate-in fade-in zoom-in-95">
@@ -1417,7 +1415,7 @@ export default function MonitoringDivisiPage() {
  className="h-9 px-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-bold transition-all duration-150 cursor-pointer shadow-2xs shrink-0 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300"
  title="Reset filter divisi"
  >
- Reset
+ Atur Ulang
  </button>
  )}
  </div>

@@ -48,7 +48,7 @@ import {
 
 export const masterStyles = {
  card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]',
- control: 'h-10 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white text-xs font-semibold text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-900 dark:text-slate-200',
+ control: 'h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white text-xs font-bold text-slate-800 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-xs disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-900 dark:text-slate-100',
  label: 'mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-100',
  error: 'mt-1.5 text-xs font-medium text-rose-600',
 }
@@ -146,9 +146,9 @@ const actionIcons = {
 
 const actionVariantClasses = {
   primary:
-    'bg-[#059669] hover:bg-[#047857] dark:bg-[#18A972] dark:hover:bg-[#059669] text-white font-semibold shadow-xs border border-[#059669] dark:border-[#18A972]',
+    'bg-[#059669] hover:bg-[#047857] dark:bg-[#18A972] dark:hover:bg-[#059669] text-white font-semibold shadow-xs border-2 border-[#059669] dark:border-[#18A972]',
   emerald:
-    'bg-[#059669] hover:bg-[#047857] dark:bg-[#18A972] dark:hover:bg-[#059669] text-white font-semibold shadow-xs border border-[#059669] dark:border-[#18A972]',
+    'bg-[#059669] hover:bg-[#047857] dark:bg-[#18A972] dark:hover:bg-[#059669] text-white font-semibold shadow-xs border-2 border-[#059669] dark:border-[#18A972]',
   view:
     'border border-emerald-200/80 dark:border-emerald-800/60 bg-indigo-50 text-indigo-700 hover:bg-indigo-100/80 dark:border-emerald-800/60 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 shadow-xs font-semibold',
   export:
@@ -952,8 +952,11 @@ export function MasterLoadingState({ label = 'Memuat data...' }) {
  )
 }
 
-export function MasterEmptyState({ title = 'Data Tidak Ditemukan', description = 'Belum ada data yang sesuai dengan kriteria.', action }) {
- return <AppEmptyState title={title} description={description} action={action} />
+export function MasterEmptyState({ title = 'Data Tidak Ditemukan', description, message, loading = false, action }) {
+ if (loading) {
+ return <MasterLoadingState label={message || description || 'Memuat data...'} />
+ }
+ return <AppEmptyState title={title} description={description || message || 'Belum ada data yang sesuai dengan kriteria.'} action={action} />
 }
 
 export function MasterErrorState({ title = 'Data gagal dimuat', description = 'Terjadi kesalahan saat mengambil data.', onRetry }) {

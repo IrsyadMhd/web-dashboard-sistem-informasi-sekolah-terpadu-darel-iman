@@ -169,7 +169,7 @@ export default function AcademicPage() {
  max="12"
  placeholder="Bulan (1-12)"
  {...formLaporan.register('bulan', { required: true })}
- className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-3.5 py-2 text-xs font-medium text-slate-800 transition focus:border-[#059669] focus:outline-none focus:ring-2 focus:ring-[#059669]/20 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white px-3.5 text-xs font-bold text-slate-800 transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-slate-100 shadow-xs"
  />
  </div>
  <div>
@@ -182,7 +182,7 @@ export default function AcademicPage() {
  max="2100"
  placeholder="Tahun (2026)"
  {...formLaporan.register('tahun', { required: true })}
- className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-3.5 py-2 text-xs font-medium text-slate-800 transition focus:border-[#059669] focus:outline-none focus:ring-2 focus:ring-[#059669]/20 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white px-3.5 text-xs font-bold text-slate-800 transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-slate-100 shadow-xs"
  />
  </div>
  </div>
@@ -196,7 +196,7 @@ export default function AcademicPage() {
  type="text"
  placeholder="Contoh: Laporan Capaian Kurikulum Agustus"
  {...formLaporan.register('judul_laporan', { required: true })}
- className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-3.5 py-2 text-xs font-medium text-slate-800 transition focus:border-[#059669] focus:outline-none focus:ring-2 focus:ring-[#059669]/20 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white px-3.5 text-xs font-bold text-slate-800 transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-slate-100 shadow-xs"
  />
  </div>
 
@@ -222,7 +222,7 @@ export default function AcademicPage() {
  type="text"
  placeholder="Rencana aksi atau perbaikan berikutnya..."
  {...formLaporan.register('tindak_lanjut')}
- className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-3.5 py-2 text-xs font-medium text-slate-800 transition focus:border-[#059669] focus:outline-none focus:ring-2 focus:ring-[#059669]/20 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white px-3.5 text-xs font-bold text-slate-800 transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-slate-100 shadow-xs"
  />
  </div>
 
@@ -233,7 +233,7 @@ export default function AcademicPage() {
  </label>
  <CustomSelect
  {...formLaporan.register('status_validasi', { required: true })}
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition focus:border-[#059669] focus:outline-none focus:ring-2 focus:ring-[#059669]/20 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
+ className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white px-3.5 text-xs font-bold text-slate-800 transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs dark:bg-slate-900 dark:text-slate-100"
  >
  <option value="draf">Draf</option>
  <option value="diajukan">Diajukan</option>

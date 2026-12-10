@@ -40,10 +40,9 @@ import {
 import {
   ArrowRightLeft as ArrowBothDirectionHorizontal2
 } from 'lucide-react'
-import AppBreadcrumb from '../../components/app/AppBreadcrumb'
+import { AppBadge, AppBreadcrumb, KpiStatCard } from '../../components/app'
 import AppDataTable from '../../components/app/AppDataTable'
 import { PageToolbarActions } from '../../components/app/PageToolbarActions'
-import { AppBadge } from '../../components/app'
 import HeroUiFilterSelect from '../../components/ui/HeroUiFilterSelect'
 import {
   Pagination
@@ -97,6 +96,8 @@ const itemVariants = {
 
 export function FoundationStudentsPage() {
  const [students, setStudents] = useState([])
+ const [studentSummary, setStudentSummary] = useState(null)
+ const [serverMeta, setServerMeta] = useState({ total: 0, last_page: 1, current_page: 1, per_page: 10 })
  const [units, setUnits] = useState([])
  const [loading, setLoading] = useState(true)
  const [error, setError] = useState(false)
@@ -144,17 +145,29 @@ export function FoundationStudentsPage() {
  unit_id: selectedUnit !== 'all' ? selectedUnit : undefined,
  academic_year_id: selectedYear !== 'all' ? selectedYear : undefined,
  gender: selectedGender !== 'all' ? selectedGender : undefined,
- per_page: 100,
+ page,
+ per_page: perPage,
  }
  const res = await api.get('/foundation/students', { params })
  const resData = res.data
  let list = []
+ let meta = null
  if (Array.isArray(resData)) {
  list = resData
+ } else if (resData?.data && Array.isArray(resData.data.data)) {
+ list = resData.data.data
+ meta = {
+ total: Number(resData.data.total ?? list.length),
+ last_page: Number(resData.data.last_page ?? 1),
+ current_page: Number(resData.data.current_page ?? page),
+ per_page: Number(resData.data.per_page ?? perPage),
+ }
  } else if (resData?.data) {
- list = Array.isArray(resData.data) ? resData.data : resData.data.data || []
+ list = Array.isArray(resData.data) ? resData.data : []
  }
  setStudents(list)
+ setStudentSummary(resData?.summary || null)
+ setServerMeta(meta || { total: resData?.summary?.total ?? list.length, last_page: 1, current_page: 1, per_page: perPage })
  } catch (err) {
  console.error('Failed to fetch foundation students:', err)
  setError(true)
@@ -162,7 +175,7 @@ export function FoundationStudentsPage() {
  setLoading(false)
  setIsFetching(false)
  }
- }, [debouncedSearch, selectedUnit, selectedYear, selectedGender])
+ }, [debouncedSearch, selectedUnit, selectedYear, selectedGender, page, perPage])
 
  useEffect(() => {
  fetchStudents()
@@ -210,14 +223,14 @@ export function FoundationStudentsPage() {
  })
  }, [students, sortKey, sortOrder])
 
- const totalItems = sortedStudents.length
- const lastPage = Math.max(1, Math.ceil(totalItems / perPage))
- const paginatedStudents = sortedStudents.slice((page - 1) * perPage, page * perPage)
+ const totalItems = serverMeta?.total ?? sortedStudents.length
+ const lastPage = Math.max(1, serverMeta?.last_page ?? Math.ceil(totalItems / perPage))
+ const paginatedStudents = sortedStudents
 
- const totalStudents = students.length
- const maleCount = students.filter((s) => s.gender === 'male' || s.gender === 'L').length
- const femaleCount = students.filter((s) => s.gender === 'female' || s.gender === 'P').length
- const activeCount = students.filter((s) => s.is_active || s.status === 'aktif').length
+ const totalStudents = studentSummary?.total ?? totalItems
+ const maleCount = studentSummary?.male ?? students.filter((s) => s.gender === 'male' || s.gender === 'L').length
+ const femaleCount = studentSummary?.female ?? students.filter((s) => s.gender === 'female' || s.gender === 'P').length
+ const activeCount = studentSummary?.active ?? students.filter((s) => s.is_active || s.status === 'aktif').length
 
  const handleRefresh = () => {
  setPage(1)
@@ -281,7 +294,7 @@ export function FoundationStudentsPage() {
             actions={
               <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-100 px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
                 <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span>Siswa Realtime</span>
+                <span>Siswa Terkini</span>
               </div>
             }
           />
@@ -290,153 +303,118 @@ export function FoundationStudentsPage() {
         {/* Stat Cards Ringkasan Siswa (HeroUI Card dengan Warna Semantik) */}
  <motion.div variants={itemVariants}>
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
- {[
- {
- label: 'Total Siswa',
- value: totalStudents,
- description: 'Terdata di sistem',
- icon: GraduationCap,
- cardClass: 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-200/80 hover:shadow-sm dark:border-emerald-800/60 dark:from-emerald-950/50 dark:via-teal-950/25 dark:to-[#1B2433]',
- iconClass: 'from-emerald-500 via-emerald-600 to-teal-700 shadow-sm',
- glowClass: 'bg-emerald-500/20',
- labelClass: 'text-emerald-800 dark:text-emerald-300',
- valueClass: 'text-emerald-950 dark:text-emerald-100',
- descClass: 'text-emerald-700/80 dark:text-emerald-400/80',
- },
- {
- label: 'Laki-Laki',
- value: maleCount,
- description: 'Siswa laki-laki',
- icon: UserRound,
- cardClass: 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-200/80 hover:shadow-sky-500/15 dark:border-emerald-800/60 dark:from-sky-950/50 dark:via-blue-950/25 dark:to-[#1B2433]',
- iconClass: 'from-sky-400 via-sky-500 to-blue-600 shadow-sky-500/30',
- glowClass: 'bg-sky-500/20',
- labelClass: 'text-sky-800 dark:text-sky-300',
- valueClass: 'text-sky-950 dark:text-sky-100',
- descClass: 'text-sky-700/80 dark:text-sky-400/80',
- },
- {
- label: 'Perempuan',
- value: femaleCount,
- description: 'Siswi perempuan',
- icon: UserCheck,
- cardClass: 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-200/80 hover:shadow-sm dark:border-emerald-800/60 dark:from-rose-950/50 dark:via-pink-950/25 dark:to-[#1B2433]',
- iconClass: 'from-rose-500 via-pink-500 to-rose-600 shadow-sm',
- glowClass: 'bg-rose-500/20',
- labelClass: 'text-rose-800 dark:text-rose-300',
- valueClass: 'text-rose-950 dark:text-rose-100',
- descClass: 'text-rose-700/80 dark:text-rose-400/80',
- },
- {
- label: 'Siswa Aktif',
- value: activeCount,
- description: 'Status aktif',
- icon: UsersRound,
- cardClass: 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-200/80 hover:shadow-sm dark:border-emerald-800/60 dark:from-indigo-950/50 dark:via-violet-950/25 dark:to-[#1B2433]',
- iconClass: 'from-indigo-500 via-indigo-600 to-violet-700 shadow-sm',
- glowClass: 'bg-indigo-500/20',
- labelClass: 'text-indigo-800 dark:text-indigo-300',
- valueClass: 'text-indigo-950 dark:text-indigo-100',
- descClass: 'text-indigo-700/80 dark:text-indigo-400/80',
- },
- ].map((stat) => {
- const StatIcon = stat.icon
- return (
- <Card
- key={stat.label}
- className={`group relative overflow-hidden rounded-xl border-2 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${stat.cardClass}`}
- >
- <Card.Content className="relative z-10 flex flex-row items-center gap-3.5 p-4">
- <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] shadow-md border border-emerald-200/30 transition-transform duration-200 group-hover:scale-105 ${stat.iconClass}`}>
- <StatIcon className="h-5 w-5" strokeWidth={2.2} />
- </div>
- <div className="min-w-0 flex-1">
- <p className={`text-xs font-black uppercase tracking-wider truncate ${stat.labelClass}`}>{stat.label}</p>
- <p className={`text-2xl font-black tracking-tight leading-tight mt-0.5 ${stat.valueClass}`}>
- {loading ? '—' : Number(stat.value ?? 0).toLocaleString('id-ID')}
- </p>
- <p className={`text-xs font-semibold truncate mt-0.5 ${stat.descClass}`}>{stat.description}</p>
- </div>
- </Card.Content>
- </Card>
- )
- })}
+ <KpiStatCard
+ title="Total Siswa"
+ value={loading ? '—' : totalStudents.toLocaleString('id-ID')}
+ description="Terdata di sistem"
+ badge="Seluruh Unit"
+ icon={GraduationCap}
+ tone="emerald"
+ onClick={() => setActiveKpiModal('peningkatan')}
+ ctaText="Lihat rincian"
+ />
+ <KpiStatCard
+ title="Laki-Laki"
+ value={loading ? '—' : maleCount.toLocaleString('id-ID')}
+ description="Siswa laki-laki"
+ badge="Ikhwan"
+ icon={UserRound}
+ tone="sky"
+ onClick={() => { setFilterGender('L'); setPage(1) }}
+ ctaText="Saring data"
+ />
+ <KpiStatCard
+ title="Perempuan"
+ value={loading ? '—' : femaleCount.toLocaleString('id-ID')}
+ description="Siswi perempuan"
+ badge="Akhwat"
+ icon={UserCheck}
+ tone="rose"
+ onClick={() => { setFilterGender('P'); setPage(1) }}
+ ctaText="Saring data"
+ />
+ <KpiStatCard
+ title="Siswa Aktif"
+ value={loading ? '—' : activeCount.toLocaleString('id-ID')}
+ description="Status aktif berjalan"
+ badge="Aktif"
+ icon={UsersRound}
+ tone="indigo"
+ onClick={() => setActiveKpiModal('peningkatan')}
+ ctaText="Lihat rincian"
+ />
  </div>
  </motion.div>
 
- {/* Quick Action KPI Cards (HeroUI Card dengan Warna Semantik Penuh) */}
+ {/* Quick Action KPI Cards */}
  <motion.section variants={itemVariants} className="mb-6">
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
- {/* 1. Siswa Aktif (Tahun Ajaran) */}
  <Card
  onClick={() => setActiveKpiModal('peningkatan')}
- className="group relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 bg-white dark:bg-[#1B2433] shadow-md shadow-emerald-500/10 transition-all duration-200 hover:scale-[1.02] hover:border-emerald-500/50 hover:shadow-lg cursor-pointer"
+ className="group relative overflow-hidden rounded-2xl border-2 border-emerald-200/90 bg-emerald-50/50 dark:bg-[#1B2433] dark:border-emerald-800/60 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md cursor-pointer"
  >
- <Card.Content className="flex flex-row items-center justify-between gap-3 p-3.5">
+ <Card.Content className="flex flex-row items-center justify-between gap-2.5 p-3.5">
  <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-[15px] bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs transition-transform duration-200 group-hover:scale-110">
+ <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
  <GraduationCap className="h-5 w-5" />
  </div>
  <div className="min-w-0 text-left">
- <p className="text-xs font-extrabold text-emerald-950 dark:text-white truncate group-hover:text-emerald-700 dark:group-hover:text-emerald-300">Siswa Aktif (Tahun Ajaran)</p>
- <p className="text-xs text-emerald-700/80 dark:text-emerald-400/80 font-semibold truncate mt-0.5">{activeCount} Siswa Terdaftar</p>
+ <p className="text-xs font-extrabold text-emerald-950 dark:text-white leading-snug group-hover:text-emerald-700 dark:group-hover:text-emerald-300">Siswa Aktif</p>
+ <p className="text-[11px] text-emerald-700/85 dark:text-emerald-400/80 font-semibold leading-tight mt-0.5">{activeCount.toLocaleString('id-ID')} Terdaftar</p>
  </div>
  </div>
  <Chip size="sm" color="success" variant="soft" className="font-extrabold text-[10px] shrink-0">Aktif</Chip>
  </Card.Content>
  </Card>
 
- {/* 2. Siswa Masuk (Baru) */}
  <Card
  onClick={() => setActiveKpiModal('siswa_mobility')}
- className="group relative overflow-hidden rounded-2xl border-2 border-sky-500/30 bg-white dark:bg-[#1B2433] shadow-md shadow-sky-500/10 transition-all duration-200 hover:scale-[1.02] hover:border-sky-500/50 hover:shadow-lg cursor-pointer"
+ className="group relative overflow-hidden rounded-2xl border-2 border-sky-200/90 bg-sky-50/50 dark:bg-[#1B2433] dark:border-sky-800/60 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-md cursor-pointer"
  >
- <Card.Content className="flex flex-row items-center justify-between gap-3 p-3.5">
+ <Card.Content className="flex flex-row items-center justify-between gap-2.5 p-3.5">
  <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-[15px] bg-white dark:bg-[#1B2433] shadow-sm shadow-sky-500/25 border border-emerald-200/80 dark:border-emerald-800/60 transition-transform duration-200 group-hover:scale-110">
+ <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
  <UserCheck className="h-5 w-5" />
  </div>
  <div className="min-w-0 text-left">
- <p className="text-xs font-extrabold text-sky-950 dark:text-white truncate group-hover:text-sky-700 dark:group-hover:text-sky-300">Siswa Masuk (Baru)</p>
- <p className="text-xs text-sky-700/80 dark:text-sky-400/80 font-semibold truncate mt-0.5">Pendaftaran Siswa Baru</p>
+ <p className="text-xs font-extrabold text-sky-950 dark:text-white leading-snug group-hover:text-sky-700 dark:group-hover:text-sky-300">Siswa Masuk</p>
+ <p className="text-[11px] text-sky-700/85 dark:text-sky-400/80 font-semibold leading-tight mt-0.5">Penerimaan Baru</p>
  </div>
  </div>
  <Chip size="sm" color="accent" variant="soft" className="font-extrabold text-[10px] shrink-0">Baru</Chip>
  </Card.Content>
  </Card>
 
- {/* 3. Siswa Keluar (Mutasi) */}
  <Card
  onClick={() => setActiveKpiModal('siswa_mobility')}
- className="group relative overflow-hidden rounded-2xl border-2 border-amber-500/30 bg-white dark:bg-[#1B2433] shadow-md shadow-amber-500/10 transition-all duration-200 hover:scale-[1.02] hover:border-amber-500/50 hover:shadow-lg cursor-pointer"
+ className="group relative overflow-hidden rounded-2xl border-2 border-amber-200/90 bg-amber-50/50 dark:bg-[#1B2433] dark:border-amber-800/60 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md cursor-pointer"
  >
- <Card.Content className="flex flex-row items-center justify-between gap-3 p-3.5">
+ <Card.Content className="flex flex-row items-center justify-between gap-2.5 p-3.5">
  <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-[15px] bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs transition-transform duration-200 group-hover:scale-110">
+ <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
  <UserMinus className="h-5 w-5" />
  </div>
  <div className="min-w-0 text-left">
- <p className="text-xs font-extrabold text-amber-950 dark:text-white truncate group-hover:text-amber-700 dark:group-hover:text-amber-300">Siswa Keluar (Mutasi)</p>
- <p className="text-xs text-amber-700/80 dark:text-amber-400/80 font-semibold truncate mt-0.5">Riwayat Mutasi Siswa</p>
+ <p className="text-xs font-extrabold text-amber-950 dark:text-white leading-snug group-hover:text-amber-700 dark:group-hover:text-amber-300">Mutasi Keluar</p>
+ <p className="text-[11px] text-amber-700/85 dark:text-amber-400/80 font-semibold leading-tight mt-0.5">Riwayat Mutasi</p>
  </div>
  </div>
  <Chip size="sm" color="warning" variant="soft" className="font-extrabold text-[10px] shrink-0">Mutasi</Chip>
  </Card.Content>
  </Card>
 
- {/* 4. Kelulusan & Alumni */}
  <Card
  onClick={() => setActiveKpiModal('alumni')}
- className="group relative overflow-hidden rounded-2xl border-2 border-purple-500/30 bg-white dark:bg-[#1B2433] shadow-md shadow-purple-500/10 transition-all duration-200 hover:scale-[1.02] hover:border-purple-500/50 hover:shadow-lg cursor-pointer"
+ className="group relative overflow-hidden rounded-2xl border-2 border-purple-200/90 bg-purple-50/50 dark:bg-[#1B2433] dark:border-purple-800/60 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:shadow-md cursor-pointer"
  >
- <Card.Content className="flex flex-row items-center justify-between gap-3 p-3.5">
+ <Card.Content className="flex flex-row items-center justify-between gap-2.5 p-3.5">
  <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-[15px] bg-white dark:bg-[#1B2433] shadow-xs transition-transform duration-200 group-hover:scale-110">
+ <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
  <Award className="h-5 w-5" />
  </div>
  <div className="min-w-0 text-left">
- <p className="text-xs font-extrabold text-purple-950 dark:text-white truncate group-hover:text-purple-700 dark:group-hover:text-purple-300">Kelulusan & Alumni</p>
- <p className="text-xs text-purple-700/80 dark:text-purple-400/80 font-semibold truncate mt-0.5">Data Lulusan & Alumni</p>
+ <p className="text-xs font-extrabold text-purple-950 dark:text-white leading-snug group-hover:text-purple-700 dark:group-hover:text-purple-300">Lulusan & Alumni</p>
+ <p className="text-[11px] text-purple-700/85 dark:text-purple-400/80 font-semibold leading-tight mt-0.5">Rekap Kelulusan</p>
  </div>
  </div>
  <Chip size="sm" color="default" variant="soft" className="font-extrabold text-[10px] shrink-0 bg-purple-100 text-purple-700 dark:bg-purple-900/60 dark:text-purple-300">Alumni</Chip>
@@ -590,7 +568,7 @@ export function FoundationStudentsPage() {
  }}
  className="font-bold text-xs"
  >
- Reset
+ Atur Ulang
  </Button>
  )}
  </div>
@@ -711,7 +689,7 @@ export function FoundationStudentsPage() {
           totalItems={totalItems}
           itemsPerPage={perPage}
           onPageChange={(p) => setPage(p)}
-          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 99999 : Number(val) || 10); setPage(1) }}
+          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 500 : Number(val) || 10); setPage(1) }}
         />
  </div>
  )}

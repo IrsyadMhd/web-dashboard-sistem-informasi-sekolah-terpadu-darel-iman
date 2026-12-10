@@ -532,7 +532,7 @@ const MODERN_CARD_TONES = {
     sub: 'text-slate-700 dark:text-slate-400 font-bold',
     subtext: 'text-slate-700 dark:text-slate-400 font-bold',
     cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40/60',
+    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
   },
 }
 
@@ -1753,7 +1753,7 @@ export default function EducationUnitsPage() {
                     className="h-9 cursor-pointer rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-white hover:bg-emerald-50 text-emerald-800 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-emerald-300 font-bold text-xs gap-1.5 px-3 transition-colors inline-flex items-center"
                   >
                     <RefreshCcw className="size-3.5" />
-                    <span>Reset</span>
+                    <span>Atur Ulang</span>
                   </HeroButton>
                 )}
               </div>

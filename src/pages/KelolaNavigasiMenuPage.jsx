@@ -1,3 +1,4 @@
+import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
 import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import React, { useState, useMemo, useEffect, useRef } from 'react'
@@ -189,157 +190,6 @@ const COLOR_PRESETS = [
  { color: '#64748B', bg: '#F1F5F9', label: 'Slate' },
 ]
 
-// ── HEROUI FILTER BAR SELECT DROPDOWN COMPONENT ──
-function HeroUiFilterSelect({
- value,
- onChange,
- options = [],
- placeholder = 'Pilih...',
- icon: IconComponent = null,
- className = '',
- popoverWidth = 'w-full',
- searchable = false,
- ariaLabel = '',
- disabled = false,
-}) {
- const [isOpen, setIsOpen] = useState(false)
- const [search, setSearch] = useState('')
- const containerRef = useRef(null)
-
- useEffect(() => {
- function handleClickOutside(event) {
- if (containerRef.current && !containerRef.current.contains(event.target)) {
- setIsOpen(false)
- }
- }
- if (isOpen) {
- document.addEventListener('mousedown', handleClickOutside)
- }
- return () => {
- document.removeEventListener('mousedown', handleClickOutside)
- }
- }, [isOpen])
-
- const selectedOption = useMemo(() => {
- return options.find((opt) => String(opt.value) === String(value))
- }, [options, value])
-
- const filteredOptions = useMemo(() => {
- if (!searchable || !search.trim()) return options
- const q = search.toLowerCase()
- return options.filter((opt) =>
- (opt.label && String(opt.label).toLowerCase().includes(q)) ||
- (opt.subtext && String(opt.subtext).toLowerCase().includes(q))
- )
- }, [options, search, searchable])
-
- const hasValue = value !== '' && value !== 'semua' && value !== 'all' && value !== undefined && value !== null
-
- return (
- <div className={`relative ${className}`} ref={containerRef}>
- <button
- type="button"
- aria-label={ariaLabel}
- disabled={disabled}
- onClick={() => {
- if (!disabled) {
- setIsOpen((prev) => !prev)
- setSearch('')
- }
- }}
- className={`h-9.5 w-full flex items-center justify-between gap-2 rounded-xl border px-3 text-xs font-semibold transition-all duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${
- isOpen
- ? 'border-emerald-600 bg-white ring-2 ring-emerald-500/20 dark:border-emerald-400 dark:bg-slate-800 dark:ring-emerald-400/20 text-slate-900 dark:text-white shadow-xs'
- : hasValue
- ? 'border-emerald-400/80 bg-emerald-50/80 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-200 font-bold'
- : 'border-emerald-300 dark:border-emerald-700/80 bg-white text-slate-700 hover:border-emerald-400 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-emerald-600/80'
- }`}
- >
- <div className="flex items-center gap-2 truncate">
- {IconComponent && (
- <IconComponent className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
- <span className="truncate">
- {selectedOption ? selectedOption.label : placeholder}
- </span>
- </div>
- <ChevronDown
- className={`size-3.5 text-slate-400 dark:text-slate-500 shrink-0 transition-transform duration-200 ${
- isOpen ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''
- }`}
- />
- </button>
-
- <AnimatePresence>
- {isOpen && (
- <motion.div
- initial={{ opacity: 0, scale: 0.96, y: -4 }}
- animate={{ opacity: 1, scale: 1, y: 0 }}
- exit={{ opacity: 0, scale: 0.96, y: -4 }}
- transition={{ duration: 0.15, ease: 'easeOut' }}
- className={`absolute left-0 top-full mt-1.5 z-[90] ${popoverWidth} min-w-[200px] overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-700/80 bg-white dark:bg-slate-800 p-1.5 shadow-xl shadow-slate-900/10 dark:shadow-black/40`}
- >
- {searchable && options.length > 5 && (
- <div className="p-1.5 border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80/60 mb-1">
- <div className="relative">
- <Search className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
- <input
- type="text"
- value={search}
- onChange={(e) => setSearch(e.target.value)}
- placeholder="Cari..."
- className="w-full rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900/60 pl-8 pr-2.5 py-1 text-xs text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
- autoFocus
- />
- </div>
- </div>
- )}
-
- <div className="max-h-56 overflow-y-auto space-y-0.5">
- {filteredOptions.length === 0 ? (
- <div className="px-3 py-3 text-center text-xs text-slate-400 dark:text-slate-500">
- Tidak ada data
- </div>
- ) : (
- filteredOptions.map((opt) => {
- const isSelected = String(opt.value) === String(value)
- return (
- <button
- key={String(opt.value)}
- type="button"
- onClick={() => {
- onChange(opt.value)
- setIsOpen(false)
- setSearch('')
- }}
- className={`w-full flex items-center justify-between rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors text-left cursor-pointer ${
- isSelected
- ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-bold'
- : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-200 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300'
- }`}
- >
- <div className="truncate pr-2">
- <div className="truncate">{opt.label}</div>
- {opt.subtext && (
- <div className="text-[10px] text-slate-400 dark:text-slate-500 font-normal truncate mt-0.5">
- {opt.subtext}
- </div>
- )}
- </div>
- {isSelected && (
- <Check className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
- </button>
- )
- })
- )}
- </div>
- </motion.div>
- )}
- </AnimatePresence>
- </div>
- )
-}
 
 export default function KelolaNavigasiMenuPage() {
   const [modPage, setModPage] = useState(1)
@@ -944,7 +794,7 @@ export default function KelolaNavigasiMenuPage() {
  {/* Hero Header */}
       <HeroUiHeader
         title="Pusat Manajemen Navigasi & Menu Terpadu"
-        subtitle="Atur label, ikon Lucide/Material, urutan tampil, dan pembatasan role akses untuk Web-Dashboard dan Mobile-App secara real-time."
+        subtitle="Atur label, ikon Lucide/Material, urutan tampil, dan pembatasan role akses untuk Portal Web dan Aplikasi Seluler secara langsung."
         badge="Web & Mobile"
         icon={Menu}
         actions={

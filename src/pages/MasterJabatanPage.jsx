@@ -294,7 +294,7 @@ const MODERN_CARD_TONES = {
     sub: 'text-slate-700 dark:text-slate-400 font-bold',
     subtext: 'text-slate-700 dark:text-slate-400 font-bold',
     cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40/60',
+    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
   },
 }
 
@@ -1322,7 +1322,7 @@ export default function MasterJabatanPage() {
  className="w-full sm:w-auto sm:ml-auto justify-center h-9 px-3 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 border-emerald-200/80 dark:border-emerald-800/60 flex items-center gap-1.5 cursor-pointer"
  >
  <RefreshCcw className="size-3.5" />
- <span>Reset</span>
+ <span>Atur Ulang</span>
  </Button>
  )}
  </div>

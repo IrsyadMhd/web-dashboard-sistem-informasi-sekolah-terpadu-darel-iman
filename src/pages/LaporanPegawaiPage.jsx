@@ -57,6 +57,7 @@ import {
  MasterStatusBadge,
  MasterErrorState,
  MasterEmptyState,
+ MasterLoadingState,
  PrintOptionModal,
  SquircleActionButton,
 } from '../components/master-data'
@@ -341,7 +342,7 @@ export default function LaporanPegawaiPage() {
  if (loading) {
  return (
  <PageContainer maxW="7xl">
- <MasterEmptyState loading message="Memuat laporan data pegawai & guru..." />
+ <MasterLoadingState label="Memuat laporan data pegawai & guru..." />
  </PageContainer>
  )
  }
@@ -559,9 +560,7 @@ export default function LaporanPegawaiPage() {
  type="button"
  onClick={() => { setStatus('semua'); setSearch(''); setJabatan('semua'); }}
  className="rounded-lg bg-emerald-50 border border-emerald-200/80 dark:bg-emerald-950/60 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer"
- >
- Reset Filter
- </button>
+ >Atur Ulang Filter</button>
  </div>
  )}
  </div>
@@ -574,9 +573,7 @@ export default function LaporanPegawaiPage() {
  <div>
  <div className="flex items-center justify-between mb-4 pb-3 border-b border-emerald-200/80 dark:border-emerald-800/60">
  <h2 className="text-base font-bold text-slate-900 dark:text-white">Filter Laporan Pegawai</h2>
- <button type="button" onClick={resetFilter} className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer">
- Reset Filter
- </button>
+ <button type="button" onClick={resetFilter} className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer">Atur Ulang Filter</button>
  </div>
 
  <div className="space-y-3">
@@ -585,7 +582,7 @@ export default function LaporanPegawaiPage() {
  <CustomSelect
  value={unit}
  onChange={(e) => { setUnit(e.target.value); setHalaman(1); }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="semua">Semua Unit Kerja</option>
  {daftarUnit.map((u) => <option key={u} value={u}>{u}</option>)}
@@ -597,7 +594,7 @@ export default function LaporanPegawaiPage() {
  <CustomSelect
  value={jabatan}
  onChange={(e) => { setJabatan(e.target.value); setHalaman(1); }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="semua">Semua Jabatan</option>
  {daftarJabatan.map((j) => <option key={j} value={j}>{j}</option>)}
@@ -609,7 +606,7 @@ export default function LaporanPegawaiPage() {
  <CustomSelect
  value={jenisKelamin}
  onChange={(e) => { setJenisKelamin(e.target.value); setHalaman(1); }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="semua">Semua Gender</option>
  <option value="L">Laki-laki (L)</option>
@@ -622,7 +619,7 @@ export default function LaporanPegawaiPage() {
  <CustomSelect
  value={status}
  onChange={(e) => { setStatus(e.target.value); setHalaman(1); }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="semua">Semua Status</option>
  <option value="aktif">Aktif</option>
@@ -647,7 +644,7 @@ export default function LaporanPegawaiPage() {
  }
  setHalaman(1)
  }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="semua">Semua Periode</option>
  <option value="hari">Hari Ini</option>
@@ -764,7 +761,7 @@ export default function LaporanPegawaiPage() {
                 <CustomSelect
                   value={perHalaman}
                   onChange={(e) => { setPerHalaman(Number(e.target.value)); setHalaman(1); }}
-                  className="h-9 cursor-pointer appearance-none rounded-xl border border-emerald-200/90 bg-emerald-50/20 pl-3 pr-8 text-xs font-semibold text-slate-700 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:text-slate-200"
+                  className="h-10 cursor-pointer appearance-none rounded-xl border-2 border-[#b6f6d9] bg-emerald-50/20 pl-3 pr-8 text-xs font-semibold text-slate-700 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:text-slate-200"
                 >
                   <option value={10}>10</option>
                   <option value={20}>20</option>

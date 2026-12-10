@@ -586,7 +586,7 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
  onClick={reset}
  className="border border-emerald-200/80 dark:border-emerald-800/60 text-slate-500 hover:text-rose-600 hover:bg-rose-50 font-bold rounded-xl dark:border-emerald-700/80"
  >
- Reset
+ Atur Ulang
  </Button>
  </div>
  {filtersOpen && (
@@ -595,7 +595,7 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
  aria-label="Kategori"
  value={filters.category}
  onChange={(e) => setFilters({ ...filters, category: e.target.value })}
- className="h-11 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 text-xs font-medium dark:border-emerald-700/80 dark:bg-slate-800"
+ className="h-11 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-3 text-xs font-medium dark:border-emerald-700/80 dark:bg-slate-800"
  >
  <option value="">Semua kategori</option>
  {['Umum', 'Akademik', 'Keuangan', 'Kegiatan', 'Keamanan', 'PPDB'].map((x) => (
@@ -606,7 +606,7 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
  aria-label="Prioritas"
  value={filters.priority}
  onChange={(e) => setFilters({ ...filters, priority: e.target.value.toLowerCase() })}
- className="h-11 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 text-xs font-medium dark:border-emerald-700/80 dark:bg-slate-800"
+ className="h-11 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-3 text-xs font-medium dark:border-emerald-700/80 dark:bg-slate-800"
  >
  <option value="">Semua prioritas</option>
  {['Mendesak', 'Penting', 'Akademik', 'Umum'].map((x) => (
@@ -617,7 +617,7 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
  aria-label="Status baca"
  value={filters.read_status}
  onChange={(e) => setFilters({ ...filters, read_status: e.target.value })}
- className="h-11 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 text-xs font-medium dark:border-emerald-700/80 dark:bg-slate-800"
+ className="h-11 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-3 text-xs font-medium dark:border-emerald-700/80 dark:bg-slate-800"
  >
  <option value="">Semua status baca</option>
  <option value="unread">Belum dibaca</option>
@@ -977,7 +977,7 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
  <div className="whitespace-pre-wrap text-sm leading-7 text-slate-700 dark:text-slate-300 font-normal">
  {detail.content}
  </div>
- <dl className="grid gap-3 rounded-xl border border-emerald-200/80 bg-slate-50/80 p-4 text-xs sm:grid-cols-2 dark:border-emerald-700/80/80 dark:bg-slate-800">
+ <dl className="grid gap-3 rounded-xl border border-emerald-200/80 bg-slate-50/80 p-4 text-xs sm:grid-cols-2 dark:border-emerald-700/80 dark:bg-slate-800">
  <div>
  <dt className="text-slate-400 font-semibold">Penerbit</dt>
  <dd className="mt-1 font-bold text-slate-800 dark:text-slate-100">{detail.publisher}</dd>

@@ -1256,7 +1256,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  className="inline-flex items-center gap-1.5 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 px-3 py-1.5 text-xs font-bold transition-colors dark:bg-rose-950/50 dark:text-rose-300 cursor-pointer"
  >
  <RefreshCw className="h-3.5 w-3.5" />
- <span>Muat Ulang API</span>
+ <span>Muat Ulang Data</span>
  </button>
  </div>
 
@@ -2307,30 +2307,34 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  </div>
  </div>
 
- {/* RIGHT EVENT DETAIL DRAWER PANEL (MATCHING REFERENCE IMAGE SIDEBAR) */}
+ {/* EVENT DETAIL MODAL (< 2XL) / SIDEBAR PANEL (2XL+) */}
  {currentDetailEvent && (
  <>
  <div
- className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-[75] 2xl:hidden"
+ className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[75] 2xl:hidden"
  onClick={() => setSelectedEventDetail(null)}
  />
- <div className="fixed inset-y-0 right-0 z-[80] w-full max-w-sm sm:max-w-md 2xl:static 2xl:inset-auto 2xl:z-auto 2xl:w-80 2xl:shrink-0 border-l border-emerald-200/80 dark:border-emerald-800/60 p-4 pb-16 space-y-4 bg-white dark:bg-[#182232] shadow-2xl 2xl:shadow-none overflow-y-auto transition-all animate-[slideInRight_0.2s_ease-out] print:hidden">
+ <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[80] w-[calc(100%-2rem)] max-w-md max-h-[85vh] rounded-3xl border-2 border-emerald-300 dark:border-emerald-700/80 2xl:static 2xl:left-auto 2xl:top-auto 2xl:translate-x-0 2xl:translate-y-0 2xl:z-auto 2xl:w-80 2xl:max-h-none 2xl:rounded-none 2xl:border-0 2xl:border-l 2xl:shrink-0 bg-white dark:bg-[#1B2433] shadow-2xl 2xl:shadow-none overflow-hidden flex flex-col print:hidden">
+ <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600 shrink-0" />
  {/* DETAIL HEADER */}
- <div className="flex items-start justify-between gap-3 border-b border-emerald-100/80 pb-3 dark:border-emerald-800/60">
- <div className="flex items-center gap-2.5">
- <span className="h-3 w-3 rounded-full bg-emerald-600 shrink-0" />
- <h3 className="text-sm font-black text-slate-900 dark:text-white leading-tight">
+ <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white px-4 py-3.5 shrink-0">
+ <div className="flex items-center gap-2.5 min-w-0">
+ <span className="h-2.5 w-2.5 rounded-full bg-emerald-200 shrink-0" />
+ <h3 className="text-sm font-black text-white leading-tight truncate">
  {currentDetailEvent.title}
  </h3>
  </div>
  <button
  type="button"
  onClick={() => setSelectedEventDetail(null)}
- className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+ aria-label="Tutup rincian agenda"
+ className="size-8 flex items-center justify-center rounded-xl bg-white/20 hover:bg-rose-500 text-white border border-white/25 active:scale-95 transition-all cursor-pointer shrink-0"
  >
  <X className="h-4 w-4" />
  </button>
  </div>
+
+ <div className="p-4 pb-6 space-y-4 overflow-y-auto flex-1">
 
  {/* TIME & DATE SUBTITLE */}
  <div className="space-y-1 text-xs text-slate-600 dark:text-slate-300">
@@ -2459,14 +2463,14 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  )}
 
  {/* DETAIL TABS (DETAIL, SASARAN, LAMPIRAN) */}
- <div className="flex border-b border-emerald-200/80 dark:border-emerald-800/60 text-xs font-black">
+ <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs w-fit">
  <button
  type="button"
  onClick={() => setActiveDetailTab('detail')}
- className={`pb-2 px-3 border-b-2 transition-colors cursor-pointer ${
+ className={`rounded-lg px-3 py-1.5 text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 ${
  activeDetailTab === 'detail'
- ? 'border-blue-600 text-blue-600 dark:text-blue-400'
- : 'border-transparent text-slate-500 hover:text-slate-800'
+ ? 'bg-emerald-600 text-white shadow-xs'
+ : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
  }`}
  >
  Detail
@@ -2474,10 +2478,10 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  <button
  type="button"
  onClick={() => setActiveDetailTab('peserta')}
- className={`pb-2 px-3 border-b-2 transition-colors cursor-pointer ${
+ className={`rounded-lg px-3 py-1.5 text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 ${
  activeDetailTab === 'peserta'
- ? 'border-blue-600 text-blue-600 dark:text-blue-400'
- : 'border-transparent text-slate-500 hover:text-slate-800'
+ ? 'bg-emerald-600 text-white shadow-xs'
+ : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
  }`}
  >
  Sasaran
@@ -2485,10 +2489,10 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  <button
  type="button"
  onClick={() => setActiveDetailTab('lampiran')}
- className={`pb-2 px-3 border-b-2 transition-colors cursor-pointer ${
+ className={`rounded-lg px-3 py-1.5 text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 ${
  activeDetailTab === 'lampiran'
- ? 'border-blue-600 text-blue-600 dark:text-blue-400'
- : 'border-transparent text-slate-500 hover:text-slate-800'
+ ? 'bg-emerald-600 text-white shadow-xs'
+ : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
  }`}
  >
  Lampiran
@@ -2631,6 +2635,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
  )}
  </div>
  )}
+ </div>
  </div>
  </>
  )}

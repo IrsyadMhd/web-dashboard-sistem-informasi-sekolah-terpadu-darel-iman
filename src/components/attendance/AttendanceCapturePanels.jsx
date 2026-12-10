@@ -533,7 +533,7 @@ export function AttendanceCapturePanel({ method, session, onRecorded, captureAct
  </div>
  <div className="pt-2 border-t border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60 flex flex-wrap items-center justify-between gap-2">
  <span className="text-xs text-rose-700 dark:text-rose-300">
- Klik ikon 🔒 di address bar → set Camera ke <b>Allow</b> → Refresh.
+ Klik ikon 🔒 di address bar → set Camera ke <b>Allow</b> → Muat Ulang.
  </span>
  <button
  type="button"

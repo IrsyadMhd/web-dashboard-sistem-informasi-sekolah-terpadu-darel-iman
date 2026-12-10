@@ -89,11 +89,11 @@ const toneMap = {
     divider: 'border-indigo-100 dark:border-indigo-900/60',
   },
   slate: {
-    cardBg: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
+    cardBg: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
     iconBg: '!bg-slate-600 !text-white shadow-md border border-white/30 rounded-xl',
     titleColor: 'text-slate-800 dark:text-slate-300',
     valueColor: 'text-slate-900 dark:text-white',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     subColor: 'text-slate-700 dark:text-slate-400 font-bold',
     ctaColor: 'text-slate-700 dark:text-slate-400 font-bold',
     divider: 'border-emerald-100/80 dark:border-emerald-800/60',
@@ -230,7 +230,7 @@ export default function SummaryCard({
         onClose={() => setIsModalOpen(false)}
         title={modalTitle || title}
         badge={badge || 'Terpadu'}
-        description="Rincian Metrik & Integrasi Real-Time"
+        description="Rincian Data & Pemantauan Terkini"
         icon={Icon || Info}
         maxWidth={modalWidth || (modalData && modalData.length > 5 ? 'max-w-2xl' : 'max-w-lg')}
         zIndex={80}

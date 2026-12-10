@@ -186,7 +186,7 @@ function MatchingAnswer({ items, value, onChange }) {
     const usedByOthers = selected.filter((pair) => pair.kiri !== left).map((pair) => pair.kanan)
     return <div key={left} className="grid items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 p-4 dark:border-emerald-700/80 sm:grid-cols-[1fr_auto_1fr]">
       <span className="text-sm font-semibold">{itemIndex + 1}. {left}</span><ChevronRight className="hidden h-4 w-4 text-slate-400 sm:block" />
-      <CustomSelect value={current} onChange={(event) => update(left, event.target.value)} className="h-9 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 px-3 text-sm outline-none focus:border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800">
+      <CustomSelect value={current} onChange={(event) => update(left, event.target.value)} className="h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50 px-3 text-sm outline-none focus:border-emerald-500 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800">
         <option value="">-- Pilih pasangan --</option>{rightItems.map((right) => <option key={right} value={right} disabled={usedByOthers.includes(right)}>{right}</option>)}
       </CustomSelect>
     </div>

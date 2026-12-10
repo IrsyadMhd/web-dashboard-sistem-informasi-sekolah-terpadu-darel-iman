@@ -59,6 +59,7 @@ export default function AppDataTable({
   page,
   totalPages,
   totalItems,
+  totalCount,
   itemsPerPage = 10,
   onPageChange,
   onItemsPerPageChange,
@@ -199,7 +200,7 @@ export default function AppDataTable({
   const handleClientPageSizeChange = (nextSize) => {
     setInternalClientPageSize(nextSize)
     setClientPage(1)
-    ;(onItemsPerPageChange || onPerPageChange)?.(nextSize)
+      ; (onItemsPerPageChange || onPerPageChange)?.(nextSize)
   }
   const resolvedIsEmpty = typeof isEmpty === 'boolean' ? isEmpty : !hasCustomTable && sortedData.length === 0
   const isFilteredEmpty = typeof hasActiveFilters === 'boolean' ? hasActiveFilters : Boolean(searchValue)
@@ -545,7 +546,7 @@ export default function AppDataTable({
           <AppPagination
             currentPage={isClientPaginated ? resolvedClientPage : (meta?.current_page ?? page ?? 1)}
             totalPages={isClientPaginated ? clientTotalPages : (meta?.last_page ?? totalPages ?? 1)}
-            totalItems={isClientPaginated ? sortedData.length : (meta?.total ?? totalItems ?? sortedData.length)}
+            totalItems={isClientPaginated ? sortedData.length : (meta?.total ?? totalItems ?? totalCount ?? sortedData.length)}
             itemsPerPage={isClientPaginated ? activeClientPageSize : (meta?.per_page ?? itemsPerPage ?? 10)}
             onPageChange={isClientPaginated ? setClientPage : onPageChange}
             onItemsPerPageChange={isClientPaginated ? handleClientPageSizeChange : (onItemsPerPageChange || onPerPageChange)}

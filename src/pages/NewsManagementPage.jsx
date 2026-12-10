@@ -261,12 +261,12 @@ const MODERN_CARD_TONES = {
     divider: 'border-teal-100 dark:border-teal-900/60',
   },
   slate: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
+    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -1091,7 +1091,7 @@ export default function NewsManagementPage() {
  <CustomSelect
  value={form.kategori}
  onChange={(e) => setForm({ ...form, kategori: e.target.value })}
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 px-3.5 py-2 text-xs font-semibold focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
+ className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 px-3.5 py-2 text-xs font-semibold focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
  >
  {CATEGORY_OPTIONS.map((c) => (
  <option key={c.id} value={c.id}>
@@ -1116,7 +1116,7 @@ export default function NewsManagementPage() {
  target_unit_name: u?.name || 'Seluruh Unit (Yayasan)',
  })
  }}
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 px-3.5 py-2 text-xs font-semibold focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
+ className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 px-3.5 py-2 text-xs font-semibold focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
  >
  {unitOptions.map((u) => (
  <option key={u.id} value={u.id}>
@@ -1155,7 +1155,7 @@ export default function NewsManagementPage() {
  <CustomSelect
  value={form.status}
  onChange={(e) => setForm({ ...form, status: e.target.value })}
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 px-3.5 py-2 text-xs font-semibold focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
+ className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 px-3.5 py-2 text-xs font-semibold focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
  >
  <option value="Dipublikasikan">Dipublikasikan (Tampil di Portal)</option>
  <option value="Draf">Draf (Disimpan Internal)</option>
@@ -1206,7 +1206,7 @@ export default function NewsManagementPage() {
  </DialogBody>
 
  <DialogFooter className="gap-2.5 pt-4 border-t border-emerald-200/80 dark:border-emerald-800/80">
- <DialogClose appearance="outline" size="sm" type="button">
+ <DialogClose size="sm" type="button" className="rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700">
  Batal
  </DialogClose>
  <Button variant="primary" appearance="fill" size="sm" type="submit" className="font-bold px-5">
@@ -1258,7 +1258,7 @@ export default function NewsManagementPage() {
  </DialogBody>
 
  <DialogFooter className="gap-2.5 pt-4 border-t border-emerald-200/80 dark:border-emerald-800/80">
- <DialogClose appearance="outline" size="sm" type="button">
+ <DialogClose size="sm" type="button" className="rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700">
  Tutup Pratinjau
  </DialogClose>
  </DialogFooter>

@@ -332,7 +332,7 @@ const MODERN_CARD_TONES = {
     sub: 'text-slate-700 dark:text-slate-400 font-bold',
     subtext: 'text-slate-700 dark:text-slate-400 font-bold',
     cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40/60',
+    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
   },
 }
 
@@ -841,7 +841,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  {/* MODERN HERO CARD HEADER (§B / §7.7) */}
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="print:hidden">
           <HeroUiHeader
-            title="Monitoring Tahfizh & Mutaba'''ah Siswa Non-Pesantren"
+            title="Monitoring Tahfizh & Mutaba'ah Siswa Non-Pesantren"
             subtitle="Pusat pemantauan terpadu setoran tahfizh, amalan ibadah yaumiyyah, kedisiplinan shalat 5 waktu, dan verifikasi guru unit sekolah non-ponpes."
             badge="Monitoring Lintas Sekolah"
             icon={BookHeart}
@@ -948,7 +948,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  value={isScopedToLedUnit ? principalUnitCode : top10UnitFilter}
  disabled={isScopedToLedUnit}
  onChange={(e) => setTop10UnitFilter(e.target.value)}
- className="appearance-none rounded-xl border border-emerald-200/80 bg-white py-1.5 pl-3 pr-8 text-xs font-bold text-slate-800 focus:border-[#059669] focus:outline-none focus:ring-2 focus:ring-[#059669]/20 transition-all disabled:bg-slate-100 disabled:text-slate-700 disabled:cursor-not-allowed shadow-2xs dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200"
+ className="w-full sm:w-64 h-10 appearance-none rounded-xl border-2 border-[#b6f6d9] bg-white px-3 text-xs font-bold text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all disabled:bg-slate-100 disabled:text-slate-700 disabled:cursor-not-allowed shadow-xs dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
  >
  {isScopedToLedUnit ? (
  <option value={principalUnitCode}>{principalUnitName} (Unit Dipimpin)</option>
@@ -963,7 +963,6 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  </>
  )}
  </CustomSelect>
- <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
  </div>
  </div>
 
@@ -980,7 +979,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  id="top10-class-filter"
  value={top10ClassFilter}
  onChange={(e) => setTop10ClassFilter(e.target.value)}
- className="appearance-none rounded-xl border border-emerald-200/80 bg-white py-1.5 pl-3 pr-8 text-xs font-bold text-slate-800 focus:border-[#059669] focus:outline-none focus:ring-2 focus:ring-[#059669]/20 transition-all shadow-2xs dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200"
+ className="w-full sm:w-44 h-10 appearance-none rounded-xl border-2 border-[#b6f6d9] bg-white px-3 text-xs font-bold text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all shadow-xs dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
  >
  <option value="">Semua Kelas</option>
  {uniqueClassesWithUnit.map((item) => (
@@ -989,7 +988,6 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  </option>
  ))}
  </CustomSelect>
- <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
  </div>
  </div>
  </div>
@@ -1191,7 +1189,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  setAlertFeedback({
  type: 'info',
  title: 'Sinkronisasi Log Data',
- message: 'Berhasil mensinkronkan log mutabaah & tahfizh siswa terkini dari server backend.',
+ message: 'Berhasil menyinkronkan catatan mutabaah & tahfizh siswa terkini.',
  })
  setTimeout(() => setAlertFeedback(null), 3000)
  }}
@@ -1210,9 +1208,9 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
 
  {/* Baris 2: Search Input + Filters + perPage Selector (§7.9 + §J.3) */}
  <div className="-mx-4 -mb-4 sm:-mx-5 sm:-mb-5 px-4 py-3.5 sm:px-5 border-t border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20">
- <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center w-full">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 items-center w-full">
  {/* Search Input */}
- <div className="sm:col-span-2 lg:col-span-4">
+ <div className="sm:col-span-2 lg:col-span-1">
  <label htmlFor="mon-search" className="sr-only">Cari siswa, NIS, atau surah</label>
  <div className="relative flex items-center">
  <div className="pointer-events-none absolute left-3.5 flex items-center text-slate-400 dark:text-slate-500">
@@ -1230,7 +1228,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  </div>
 
  {/* Filter Unit Sekolah */}
- <div className="lg:col-span-2">
+ <div>
  <HeroUiFilterSelect
  value={isScopedToLedUnit ? principalUnitCode : filterUnit}
  disabled={isScopedToLedUnit}
@@ -1257,7 +1255,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  </div>
 
  {/* Filter Kelas */}
- <div className="lg:col-span-2">
+ <div>
  <HeroUiFilterSelect
  value={filterKelas}
  onChange={(val) => { setFilterKelas(val); setPage(1) }}
@@ -1279,7 +1277,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  </div>
 
  {/* Filter Status Verifikasi */}
- <div className="lg:col-span-2">
+ <div>
  <HeroUiFilterSelect
  value={filterStatus}
  onChange={(val) => { setFilterStatus(val); setPage(1) }}
@@ -1299,7 +1297,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  </div>
 
  {/* Select perPage + Reset */}
- <div className={`${(search || filterUnit || filterKelas || filterStatus) ? 'lg:col-span-1' : 'lg:col-span-2'}`}>
+ <div>
  <HeroUiFilterSelect
  value={perPage}
  onChange={(val) => {
@@ -1322,14 +1320,14 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  </div>
 
  {(search || filterUnit || filterKelas || filterStatus) && (
- <div className="lg:col-span-1">
+ <div>
  <button
  type="button"
  onClick={() => { setSearch(''); setFilterUnit(''); setFilterKelas(''); setFilterStatus(''); setPage(1) }}
  className="w-full inline-flex items-center justify-center gap-1.5 h-10 rounded-xl border-2 border-emerald-300 bg-emerald-100 hover:bg-emerald-200 px-3 text-xs font-extrabold text-emerald-900 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 dark:text-emerald-200 transition-all active:scale-95 cursor-pointer shadow-xs"
  >
  <RotateCcw className="h-3.5 w-3.5 shrink-0" />
- <span>Reset</span>
+ <span>Atur Ulang</span>
  </button>
  </div>
  )}
@@ -2143,7 +2141,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
  <DialogBody className="space-y-3">
  <div>
  <label className="block text-xs font-medium text-slate-700 mb-1">Status Verifikasi Guru</label>
- <CustomSelect className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white py-2 px-3 text-xs sm:text-sm text-slate-800 focus:border-emerald-200/80 focus:outline-none">
+ <CustomSelect className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-xs transition-all focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none">
  <option value="verified_teacher">Disetujui & Diverifikasi (Lancar/Sesuai)</option>
  <option value="pending">Perlu Pengulangan / Evaluasi</option>
  </CustomSelect>

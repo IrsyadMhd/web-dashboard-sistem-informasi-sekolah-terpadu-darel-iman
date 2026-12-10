@@ -329,10 +329,8 @@ export default function DisciplinePointManagementPage() {
  }, [debouncedMasterSearch, masterCluster])
 
  useEffect(() => {
- if (activeTab === 'rules' || isInputModalOpen) {
  fetchCategories()
- }
- }, [fetchCategories, activeTab, isInputModalOpen])
+ }, [fetchCategories])
 
  const masterTypeCounts = useMemo(() => {
  let violation = 0
@@ -979,7 +977,7 @@ export default function DisciplinePointManagementPage() {
  />
  </div>
 
- <div className="w-full sm:w-36">
+ <div className="w-full sm:w-44">
  <HeroUiFilterSelect
  value={selectedLevel}
  onChange={(val) => {
@@ -1103,9 +1101,7 @@ export default function DisciplinePointManagementPage() {
  setSelectedUnitId('all')
  setSortBy('date_desc')
  }}
- >
- Reset Filter
- </HeroButton>
+ >Atur Ulang Filter</HeroButton>
  )}
  </div>
  </div>
@@ -2023,7 +2019,7 @@ export default function DisciplinePointManagementPage() {
  />
  </div>
 
- <div className="flex justify-between text-[10px] text-slate-400 font-bold pt-1 border-t border-emerald-700/80/60">
+ <div className="flex justify-between text-[10px] text-slate-400 font-bold pt-1 border-t border-emerald-700/80">
  <span>1 Poin (Ringan)</span>
  <span>31 Poin (Sedang)</span>
  <span>100 Poin (ST)</span>

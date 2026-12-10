@@ -1139,7 +1139,7 @@ export default function StudentFormModal({
  ? 'bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50'
  : isDone
  ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 hover:bg-emerald-100/80 border border-emerald-200/80 dark:border-emerald-800/60'
- : 'bg-white text-slate-400 border border-emerald-200/80 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-800/60 dark:border-emerald-700/80/60 dark:text-slate-500'
+ : 'bg-white text-slate-400 border border-emerald-200/80 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-800/60 dark:border-emerald-700/80 dark:text-slate-500'
  }`}
  >
  <StepIcon className={`size-3.5 shrink-0 ${isActive ? 'text-white' : isDone ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`} />

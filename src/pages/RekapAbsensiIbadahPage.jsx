@@ -752,9 +752,7 @@ export default function RekapAbsensiIbadahPage() {
  type="button"
  onClick={resetFilter}
  className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
- >
- Reset Filter
- </button>
+ >Atur Ulang Filter</button>
  </div>
 
  <div className="space-y-3">
@@ -768,7 +766,7 @@ export default function RekapAbsensiIbadahPage() {
  setSelectedIbadah(e.target.value)
  setHalaman(1)
  }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="semua">Semua Sesi Ibadah</option>
  {daftarIbadah.map((i) => (
@@ -789,7 +787,7 @@ export default function RekapAbsensiIbadahPage() {
  setStatus(e.target.value)
  setHalaman(1)
  }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="semua">Semua Status Kehadiran</option>
  <option value="hadir_berjamaah">Hadir Berjamaah</option>
@@ -818,7 +816,7 @@ export default function RekapAbsensiIbadahPage() {
  }
  setHalaman(1)
  }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="semua">Semua Periode Data</option>
  <option value="hari">Hari Ini (Per Hari)</option>
@@ -830,9 +828,9 @@ export default function RekapAbsensiIbadahPage() {
  </CustomSelect>
  </div>
 
- <div className="grid grid-cols-2 gap-2 pt-1">
+ <div className="grid grid-cols-1 2xl:grid-cols-2 gap-2.5 pt-1">
  <div>
- <label className="block text-xs font-medium text-slate-500 mb-0.5">Tanggal Mulai</label>
+ <label className="block text-xs font-medium text-slate-500 mb-1">Tanggal Mulai</label>
  <DatePicker
  value={dateFrom}
  onChange={(e) => {
@@ -841,11 +839,11 @@ export default function RekapAbsensiIbadahPage() {
  setHalaman(1)
  }}
  placeholder="Mulai..."
- inputClassName="h-8 text-xs"
+ inputClassName="text-xs"
  />
  </div>
  <div>
- <label className="block text-xs font-medium text-slate-500 mb-0.5">Tanggal Selesai</label>
+ <label className="block text-xs font-medium text-slate-500 mb-1">Tanggal Selesai</label>
  <DatePicker
  value={dateTo}
  onChange={(e) => {
@@ -854,7 +852,7 @@ export default function RekapAbsensiIbadahPage() {
  setHalaman(1)
  }}
  placeholder="Selesai..."
- inputClassName="h-8 text-xs"
+ inputClassName="text-xs"
  />
  </div>
  </div>
@@ -868,7 +866,7 @@ export default function RekapAbsensiIbadahPage() {
  placeholder="Nama, NIS, atau Sesi Ibadah..."
  value={search}
  onChange={(e) => setSearch(e.target.value)}
- className="w-full h-9 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs font-bold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-xs"
  />
  </div>
  </div>
@@ -1000,7 +998,7 @@ export default function RekapAbsensiIbadahPage() {
  setPerHalaman(Number(e.target.value))
  setHalaman(1)
  }}
- className="h-9 cursor-pointer appearance-none rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white pl-3 pr-8 text-xs font-semibold text-slate-800 shadow-2xs focus:border-[#059669] focus:outline-none dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200"
+ className="h-10 cursor-pointer appearance-none rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white pl-3 pr-8 text-xs font-semibold text-slate-800 shadow-2xs focus:border-[#059669] focus:outline-none dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200"
  >
  <option value={10}>10</option>
  <option value={20}>20</option>
@@ -1172,10 +1170,9 @@ export default function RekapAbsensiIbadahPage() {
  <AppModal
  isOpen={cardModal.isOpen}
  onOpenChange={(open) => !open && closeCardModal()}
- showCloseButton={false}
- className="w-full max-w-4xl max-h-[90vh] flex flex-col p-6 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl"
+ className="w-full max-w-4xl max-h-[90vh] flex flex-col"
  >
- <DialogHeader className="flex flex-row items-center justify-between pb-4 border-b border-emerald-200/80 dark:border-emerald-800/60">
+ <DialogHeader className="flex flex-row items-center justify-between">
  <div>
  <div className="flex items-center gap-3">
  <DialogTitle className="text-xl font-bold text-slate-900 dark:text-slate-100">
@@ -1303,7 +1300,11 @@ export default function RekapAbsensiIbadahPage() {
  <ChevronRight className="h-4 w-4" />
  </button>
  </div>
- <Button variant="ghost" onClick={closeCardModal}>
+ <Button
+ variant="ghost"
+ onClick={closeCardModal}
+ className="rounded-xl h-9.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700"
+ >
  Tutup
  </Button>
  </div>

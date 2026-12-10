@@ -135,7 +135,7 @@ const toneMap = {
     divider: 'border-indigo-100 dark:border-indigo-900/60',
   },
   slate: {
-    cardBg: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
+    cardBg: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
     iconBg: 'bg-emerald-700 text-white shadow-xs',
     titleColor: 'text-slate-800 dark:text-slate-300',
     valueColor: 'text-slate-900 dark:text-white',
@@ -333,7 +333,7 @@ export default function KpiCard({
         onClose={() => setIsModalOpen(false)}
         title={modalTitle || effectiveTitle}
         badge={effectiveBadge || 'Terpadu'}
-        description="Rincian Metrik & Integrasi Real-Time"
+        description="Rincian Data & Pemantauan Terkini"
         icon={Icon || Info}
         maxWidth={modalWidth || (modalData && modalData.length > 5 ? 'max-w-2xl' : 'max-w-lg')}
         zIndex={80}

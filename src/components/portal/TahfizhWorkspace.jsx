@@ -1244,9 +1244,7 @@ export default function TahfizhWorkspace({
                     setSearchQuery('')
                   }}
                   className="mt-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800/60 dark:text-emerald-300 font-bold cursor-pointer"
-                >
-                  Reset Filter
-                </HeroButton>
+                >Atur Ulang Filter</HeroButton>
               )}
             </div>
           )}
@@ -1624,7 +1622,7 @@ export default function TahfizhWorkspace({
                     value={activeSourceRecord?.id || ''}
                     onChange={(e) => handleSwitchTargetHafalan(e.target.value)}
                     disabled={submittingMurajaah}
-                    className="h-9 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-2.5 text-xs font-semibold text-slate-800 outline-none focus:border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
+                    className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-2.5 text-xs font-semibold text-slate-800 outline-none focus:border-emerald-500 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
                   >
                     {murajaahRecords.map((rec) => (
                       <option key={rec.id} value={rec.id}>

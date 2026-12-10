@@ -57,13 +57,13 @@ export function PageToolbarActions({
         <Tooltip content={refreshLabel}>
           <Button
             type="button"
-            variant="outline"
+            variant="ghost"
             onClick={onRefresh}
             disabled={refreshing}
             size={isIconOnly ? "icon" : "default"}
             className={cn(
-              "h-9 rounded-xl transition-all cursor-pointer inline-flex items-center justify-center border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 dark:text-emerald-200 shadow-xs active:scale-95",
-              isIconOnly ? "w-9 p-0 shrink-0" : "px-3.5 gap-2 text-sm font-medium"
+              "h-9 rounded-xl transition-all cursor-pointer inline-flex items-center justify-center border-2 border-sky-200 dark:border-sky-800 bg-sky-100 hover:bg-sky-200 text-sky-800 dark:bg-sky-950/60 dark:hover:bg-sky-900/80 dark:text-sky-200 shadow-xs active:scale-95",
+              isIconOnly ? "w-9 p-0 shrink-0" : "px-3.5 gap-2 text-xs font-bold"
             )}
           >
             <RefreshCw className={cn('w-4 h-4 shrink-0', refreshing && 'animate-spin')} />

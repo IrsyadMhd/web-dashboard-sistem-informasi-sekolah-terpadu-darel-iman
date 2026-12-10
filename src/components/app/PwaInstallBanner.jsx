@@ -5,101 +5,101 @@ import { usePengaturanStore } from '../../stores/pengaturanStore'
 import { resolveSystemLogoUrl } from '../../utils/printHelper'
 
 function isPWAStandalone() {
- if (typeof window === 'undefined') return false
- return (
- window.matchMedia('(display-mode: standalone)').matches ||
- window.navigator.standalone === true ||
- document.referrer.includes('android-app://')
- )
+  if (typeof window === 'undefined') return false
+  return (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true ||
+    document.referrer.includes('android-app://')
+  )
 }
 
 let deferredPrompt = null
 const listeners = new Set()
 
 if (typeof window !== 'undefined') {
- window.addEventListener('beforeinstallprompt', (e) => {
- e.preventDefault()
- deferredPrompt = e
- listeners.forEach((cb) => cb(deferredPrompt))
- })
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault()
+    deferredPrompt = e
+    listeners.forEach((cb) => cb(deferredPrompt))
+  })
 
- window.addEventListener('appinstalled', () => {
- deferredPrompt = null
- listeners.forEach((cb) => cb(null))
- })
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null
+    listeners.forEach((cb) => cb(null))
+  })
 }
 
 function usePwaInstall() {
- const [prompt, setPrompt] = useState(deferredPrompt)
- const [isStandalone, setIsStandalone] = useState(false)
+  const [prompt, setPrompt] = useState(deferredPrompt)
+  const [isStandalone, setIsStandalone] = useState(false)
 
- useEffect(() => {
- setIsStandalone(isPWAStandalone())
- const update = (p) => setPrompt(p)
- listeners.add(update)
- return () => listeners.delete(update)
- }, [])
+  useEffect(() => {
+    setIsStandalone(isPWAStandalone())
+    const update = (p) => setPrompt(p)
+    listeners.add(update)
+    return () => listeners.delete(update)
+  }, [])
 
- const triggerInstall = async () => {
- if (deferredPrompt) {
- deferredPrompt.prompt()
- const { outcome } = await deferredPrompt.userChoice
- if (outcome === 'accepted') {
- deferredPrompt = null
- setPrompt(null)
- }
- return outcome
- }
- return null
- }
+  const triggerInstall = async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt()
+      const { outcome } = await deferredPrompt.userChoice
+      if (outcome === 'accepted') {
+        deferredPrompt = null
+        setPrompt(null)
+      }
+      return outcome
+    }
+    return null
+  }
 
- return {
- canInstall: !!prompt && !isStandalone,
- isStandalone,
- triggerInstall,
- }
+  return {
+    canInstall: !!prompt && !isStandalone,
+    isStandalone,
+    triggerInstall,
+  }
 }
 
 export default function PwaInstallBanner({ forceShow = false, onClose }) {
- const { canInstall, isStandalone, triggerInstall } = usePwaInstall()
- const pengaturan = usePengaturanStore((state) => state.pengaturan)
- const [dismissed, setDismissed] = useState(false)
- const [isIos, setIsIos] = useState(false)
- const [showIosGuide, setShowIosGuide] = useState(false)
+  const { canInstall, isStandalone, triggerInstall } = usePwaInstall()
+  const pengaturan = usePengaturanStore((state) => state.pengaturan)
+  const [dismissed, setDismissed] = useState(false)
+  const [isIos, setIsIos] = useState(false)
+  const [showIosGuide, setShowIosGuide] = useState(false)
 
- useEffect(() => {
- if (typeof window !== 'undefined') {
- const userAgent = window.navigator.userAgent.toLowerCase()
- setIsIos(/iphone|ipad|ipod/.test(userAgent))
- const lastDismissed = localStorage.getItem('sims_pwa_banner_dismissed')
- if (lastDismissed && Date.now() - parseInt(lastDismissed, 10) < 24 * 60 * 60 * 1000) {
- setDismissed(true)
- }
- }
- }, [])
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const userAgent = window.navigator.userAgent.toLowerCase()
+      setIsIos(/iphone|ipad|ipod/.test(userAgent))
+      const lastDismissed = localStorage.getItem('sims_pwa_banner_dismissed')
+      if (lastDismissed && Date.now() - parseInt(lastDismissed, 10) < 24 * 60 * 60 * 1000) {
+        setDismissed(true)
+      }
+    }
+  }, [])
 
- if (isStandalone) return null
- if (dismissed && !forceShow) return null
- if (!canInstall && !isIos && !forceShow) return null
+  if (isStandalone) return null
+  if (dismissed && !forceShow) return null
+  if (!canInstall && !isIos && !forceShow) return null
 
- const handleDismiss = () => {
- setDismissed(true)
- localStorage.setItem('sims_pwa_banner_dismissed', String(Date.now()))
- if (onClose) onClose()
- }
+  const handleDismiss = () => {
+    setDismissed(true)
+    localStorage.setItem('sims_pwa_banner_dismissed', String(Date.now()))
+    if (onClose) onClose()
+  }
 
- const handleInstallClick = async () => {
- if (isIos && !canInstall) {
- setShowIosGuide(true)
- return
- }
- const outcome = await triggerInstall()
- if (outcome === 'accepted' && onClose) {
- onClose()
- }
- }
+  const handleInstallClick = async () => {
+    if (isIos && !canInstall) {
+      setShowIosGuide(true)
+      return
+    }
+    const outcome = await triggerInstall()
+    if (outcome === 'accepted' && onClose) {
+      onClose()
+    }
+  }
 
- return (
+  return (
     <div className="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 animate-bounce-in">
       <div className="relative rounded-2xl bg-gradient-to-br from-[#059669] via-emerald-800 to-emerald-950 p-4 text-white shadow-2xl shadow-emerald-950/40 border border-emerald-500/40 backdrop-blur-xl overflow-hidden">
         {/* Subtle Ambient Decorative Glow */}
@@ -137,7 +137,7 @@ export default function PwaInstallBanner({ forceShow = false, onClose }) {
           <div className="space-y-1">
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] font-black text-amber-300 uppercase tracking-widest bg-amber-400/20 px-2 py-0.5 rounded-full border border-amber-300/30">
-                Aplikasi Resmi PWA
+                Aplikasi Resmi Sekolah
               </span>
             </div>
             <h4 className="text-sm font-extrabold tracking-tight text-white leading-snug">
@@ -153,7 +153,7 @@ export default function PwaInstallBanner({ forceShow = false, onClose }) {
         <div className="relative z-10 mt-3 grid grid-cols-2 gap-1.5 pt-2.5 border-t border-emerald-500/30 text-[10.5px]">
           <div className="flex items-center gap-1.5 text-emerald-100">
             <CheckCircle2 className="h-3.5 w-3.5 text-amber-300 shrink-0" />
-            <span>Sesi 3 Hari Auto-Sync</span>
+            <span>Sesi 3 Hari Sinkron Otomatis</span>
           </div>
           <div className="flex items-center gap-1.5 text-emerald-100">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-300 shrink-0" />

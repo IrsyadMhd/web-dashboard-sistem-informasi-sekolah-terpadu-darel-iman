@@ -423,17 +423,17 @@ export default function GradesWorkspace({
 
       {/* 3. FILTER & PENCARIAN NILAI */}
  <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-4 sm:p-5 shadow-sm dark:border-emerald-800/60 dark:bg-slate-900" aria-label="Filter dan Pencarian Nilai">
- <div className="flex flex-col gap-3 lg:flex-row">
+ <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
  {/* Full-width Search Bar with Debounce */}
- <label className="relative flex-1">
+ <label className="relative flex-1 min-w-[240px]">
  <span className="sr-only">Cari mata pelajaran atau nilai</span>
- <Search className="absolute left-4 top-3.5 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+ <Search className="absolute left-3.5 top-3 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
  <input
  type="text"
  value={draftSearch}
  onChange={(e) => setDraftSearch(e.target.value)}
  placeholder="Cari nama mata pelajaran, kode mapel, atau predikat nilai..."
- className="h-11 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/70 pl-11 pr-4 text-xs font-medium outline-none transition-all focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/15 dark:border-emerald-800/60 dark:bg-slate-800 dark:focus:bg-slate-900"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-10 pr-4 text-xs font-bold text-slate-800 outline-none transition-all focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-slate-100 shadow-xs"
  />
  </label>
 
@@ -442,7 +442,8 @@ export default function GradesWorkspace({
  aria-label="Pilih Mata Pelajaran"
  value={selectedSubject}
  onChange={(e) => setSelectedSubject(e.target.value)}
- className="h-11 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/70 px-3.5 text-xs font-bold text-slate-700 outline-none transition-all focus:border-emerald-200/80 dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200"
+ wrapperClassName="w-full lg:w-60 shrink-0"
+ className="h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white px-3.5 text-xs font-bold text-slate-800 outline-none transition-all focus:border-emerald-500 dark:bg-slate-900 dark:text-slate-100 shadow-xs"
  >
  <option value="">Semua Mapel ({subjects.length})</option>
  {subjects.map((sub) => (
@@ -458,9 +459,9 @@ export default function GradesWorkspace({
  appearance="outline"
  size="sm"
  onClick={resetFilters}
- className="h-11 border border-emerald-200/80 dark:border-emerald-800/60 text-slate-500 hover:text-rose-600 hover:bg-rose-50 font-bold rounded-xl dark:border-emerald-700/80"
+ className="h-10 shrink-0 border-2 border-[#b6f6d9] dark:border-emerald-700/80 text-slate-600 hover:text-rose-600 hover:bg-rose-50 font-bold rounded-xl"
  >
- Reset
+ Atur Ulang
  </Button>
  </div>
 
@@ -659,9 +660,7 @@ export default function GradesWorkspace({
  size="sm"
  onClick={resetFilters}
  className="mt-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 font-bold text-emerald-700 hover:bg-emerald-50"
- >
- Reset Filter
- </Button>
+ >Atur Ulang Filter</Button>
  </div>
  )}
  </div>
@@ -788,7 +787,7 @@ export default function GradesWorkspace({
  <MessageSquare className="h-4 w-4 text-emerald-600" />
  <span>Catatan Umpan Balik Guru Pengampu:</span>
  </div>
- <p className="text-xs text-slate-700 dark:text-slate-300 italic leading-relaxed bg-white dark:bg-slate-850 p-3 rounded-xl border border-emerald-200/60 dark:border-emerald-700/80/60">
+ <p className="text-xs text-slate-700 dark:text-slate-300 italic leading-relaxed bg-white dark:bg-slate-850 p-3 rounded-xl border border-emerald-200/60 dark:border-emerald-700/80">
  "{selectedDetail.notes}"
  </p>
  </div>

@@ -362,7 +362,7 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
  </div>
  </div>
 
- <div className="p-3.5 bg-white/90 dark:bg-slate-800/90 rounded-xl border border-emerald-200/80 dark:border-emerald-700/80/60 space-y-2.5 text-xs shadow-2xs">
+ <div className="p-3.5 bg-white/90 dark:bg-slate-800/90 rounded-xl border border-emerald-200/80 dark:border-emerald-700/80 space-y-2.5 text-xs shadow-2xs">
  <div>
  <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-400 block">
  Masa Berlaku Akreditasi
@@ -372,7 +372,7 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
  {currentUnit.habis_berlaku}
  </p>
  </div>
- <div className="pt-2 border-t border-emerald-100/80 dark:border-emerald-700/80/50 flex justify-between items-center">
+ <div className="pt-2 border-t border-emerald-100/80 dark:border-emerald-700/80 flex justify-between items-center">
  <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-400">
  Sisa Masa Aktif
  </span>

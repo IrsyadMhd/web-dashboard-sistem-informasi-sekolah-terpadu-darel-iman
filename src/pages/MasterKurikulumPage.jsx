@@ -275,7 +275,7 @@ const MODERN_CARD_TONES = {
     sub: 'text-slate-700 dark:text-slate-400 font-bold',
     subtext: 'text-slate-700 dark:text-slate-400 font-bold',
     cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40/60',
+    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
   },
 }
 
@@ -1093,7 +1093,7 @@ export default function MasterKurikulumPage({ embedded = false, hidePageHeader =
  className="h-9 w-full sm:w-auto sm:ml-auto justify-center px-3 inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 transition cursor-pointer"
  >
  <RefreshCcw className="size-3.5" />
- <span>Reset</span>
+ <span>Atur Ulang</span>
  </button>
  )}
  </div>

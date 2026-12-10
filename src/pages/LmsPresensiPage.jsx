@@ -832,7 +832,7 @@ export default function LmsPresensiPage() {
  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-300 dark:border-emerald-700/80 bg-slate-200 hover:bg-slate-300 dark:bg-emerald-600 px-3 text-xs font-bold text-slate-600 dark:text-slate-300 dark: transition-colors ml-auto cursor-pointer font-medium"
  >
  <RotateCcw className="h-3.5 w-3.5" />
- <span>Reset Filter</span>
+ <span>Atur Ulang Filter</span>
  </button>
  )}
  </div>

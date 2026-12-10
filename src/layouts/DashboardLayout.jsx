@@ -1344,7 +1344,7 @@ export default function DashboardLayout() {
                           onClick={() => setAdminRoleScope('all')}
                           className="text-[10px] font-bold text-emerald-700 hover:underline dark:text-emerald-400 cursor-pointer"
                         >
-                          Reset
+                          Atur Ulang
                         </button>
                       )}
                     </div>
@@ -1388,9 +1388,9 @@ export default function DashboardLayout() {
                       {/* Hover Tooltip when Collapsed */}
                       {isEffectiveCollapsed && (
                         <div className="pointer-events-none absolute left-full top-1/2 ml-3 -translate-y-1/2 opacity-0 group-hover:opacity-100 group-hover:translate-x-0 -translate-x-2 transition-all duration-150 z-50">
-                          <div className="relative rounded-xl bg-slate-900 dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-white shadow-xl shadow-slate-950/25 border border-emerald-700/80/80 whitespace-nowrap">
+                          <div className="relative rounded-xl bg-slate-900 dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-white shadow-xl shadow-slate-950/25 border border-emerald-700/80 whitespace-nowrap">
                             {item.label}
-                            <div className="absolute top-1/2 -left-1 -mt-1 h-2 w-2 rotate-45 bg-slate-900 dark:bg-slate-800 border-l border-b border-emerald-700/80/80" />
+                            <div className="absolute top-1/2 -left-1 -mt-1 h-2 w-2 rotate-45 bg-slate-900 dark:bg-slate-800 border-l border-b border-emerald-700/80" />
                           </div>
                         </div>
                       )}
