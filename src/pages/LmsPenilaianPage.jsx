@@ -908,6 +908,14 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  const [search, setSearch] = useState('')
  const debouncedSearch = useDebounce(search, 350)
 
+ const isGradePassed = (row) => {
+   if (!row || row.final_score === null || row.final_score === undefined || row.final_score === '') {
+     return false
+   }
+   const kkm = Number(row?.weights_config?.nilai_kkm ?? row?.subject?.kkm ?? 75)
+   return Boolean(row?.is_passed) && Number(row.final_score) >= kkm
+ }
+
  const [filters, setFilters] = useState({
  kelas_id: '',
  subject_id: '',
@@ -1131,7 +1139,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  columns.push({ title: 'Grade', render: (r) => r.grade_letter || '-' })
  }
  if (selectedScoreFields.status) {
- columns.push({ title: 'Status KKM', render: (r) => (r.is_passed ? 'TUNTAS' : 'REMEDIAL') })
+ columns.push({ title: 'Status KKM', render: (r) => (isGradePassed(r) ? 'TUNTAS' : 'REMEDIAL') })
  }
 
  if (format === 'print') {
@@ -1176,9 +1184,9 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  let list = [...dataList]
 
  if (cardModal.statusKey === '1') {
- list = list.filter((r) => r.is_passed)
+ list = list.filter((r) => isGradePassed(r))
  } else if (cardModal.statusKey === '0') {
- list = list.filter((r) => !r.is_passed)
+ list = list.filter((r) => !isGradePassed(r))
  }
 
  if (cardModal.searchQuery.trim()) {
@@ -1442,7 +1450,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  uas: r.score_final ?? 0,
  final: r.final_score ?? 0,
  grade: r.grade_letter || '-',
- status: r.is_passed ? 'Tuntas KKM' : 'Perlu Remedial',
+ status: isGradePassed(r) ? 'Tuntas KKM' : 'Perlu Remedial',
  }))
 
  await downloadSpreadsheetTemplate({
@@ -1498,7 +1506,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  { label: 'CBT UAS', export: (r) => r.score_final ?? 0 },
  { label: 'Nilai Akhir', export: (r) => r.final_score ?? 0 },
  { label: 'Grade', export: (r) => r.grade_letter || '-' },
- { label: 'Status KKM', export: (r) => (r.is_passed ? 'TUNTAS KKM' : 'REMEDIAL') },
+ { label: 'Status KKM', export: (r) => (isGradePassed(r) ? 'TUNTAS KKM' : 'REMEDIAL') },
  { label: 'Catatan Guru', export: (r) => r.notes || '-' },
  ]
 
@@ -2134,7 +2142,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  NIS: {item.student?.nis || '-'}
  </p>
  </div>
- {item.is_passed ? (
+ {isGradePassed(item) ? (
  <Badge color="success" size="sm">TUNTAS KKM</Badge>
  ) : (
  <Badge color="error" size="sm">REMEDIAL</Badge>
@@ -2195,7 +2203,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  { label: 'CBT UAS', val: item.score_final },
  { label: 'Nilai Akhir Terkalkulasi', val: item.final_score },
  { label: 'Predikat / Grade', val: item.grade_letter },
- { label: 'Status KKM', val: item.is_passed ? 'TUNTAS KKM' : 'REMEDIAL' },
+ { label: 'Status KKM', val: isGradePassed(item) ? 'TUNTAS KKM' : 'REMEDIAL' },
  ],
  })
  },
@@ -2289,7 +2297,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <TableCell className="py-3 px-3 text-center align-top space-y-1">
  <div>{getGradeBadge(item.grade_letter)}</div>
  <div>
- {item.is_passed ? (
+ {isGradePassed(item) ? (
  <Badge color="success" size="sm">TUNTAS KKM</Badge>
  ) : (
  <Badge color="error" size="sm">REMEDIAL</Badge>
@@ -2326,7 +2334,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  { label: 'CBT UAS', val: item.score_final },
  { label: 'Nilai Akhir Terkalkulasi', val: item.final_score },
  { label: 'Predikat / Grade', val: item.grade_letter },
- { label: 'Status KKM', val: item.is_passed ? 'TUNTAS KKM' : 'REMEDIAL' },
+ { label: 'Status KKM', val: isGradePassed(item) ? 'TUNTAS KKM' : 'REMEDIAL' },
  ],
  })
  },
@@ -2620,7 +2628,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  isOpen={Boolean(showDetailModal && viewingItem)}
  onClose={() => setShowDetailModal(false)}
  title={viewingItem?.student?.full_name || 'Detail Nilai Siswa'}
- badge={viewingItem ? (viewingItem.is_passed ? 'Tuntas KKM' : 'Remedial') : undefined}
+ badge={viewingItem ? (isGradePassed(viewingItem) ? 'Tuntas KKM' : 'Remedial') : undefined}
  description={viewingItem ? `${viewingItem.subject?.name || 'Mapel'} — ${viewingItem.kelas?.nama_kelas || '-'}` : ''}
  icon={Award}
  maxWidth="max-w-2xl"
@@ -2662,7 +2670,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <div className="text-right space-y-1.5">
  {getGradeBadge(viewingItem.grade_letter)}
  <div>
- {viewingItem.is_passed ? (
+ {isGradePassed(viewingItem) ? (
  <Badge color="success" size="sm">TUNTAS KKM</Badge>
  ) : (
  <Badge color="error" size="sm">REMEDIAL</Badge>
@@ -2743,7 +2751,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-purple-50/70 dark:bg-purple-950/30 p-3">
  <div className="text-[10px] font-extrabold uppercase tracking-wider text-purple-700 dark:text-purple-300">Tuntas / Remedial</div>
  <div className="text-lg font-black text-purple-900 dark:text-white mt-0.5">
- {modalRows.filter((r) => r.is_passed).length} / {modalRows.filter((r) => !r.is_passed).length}
+ {modalRows.filter((r) => isGradePassed(r)).length} / {modalRows.filter((r) => !isGradePassed(r)).length}
  </div>
  </div>
  </div>
@@ -2806,7 +2814,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  {getGradeBadge(row.grade_letter)}
  </td>
  <td className="py-2.5 px-3 text-center">
- {row.is_passed ? (
+ {isGradePassed(row) ? (
  <Badge color="success" size="sm">TUNTAS</Badge>
  ) : (
  <Badge color="error" size="sm">REMEDIAL</Badge>
