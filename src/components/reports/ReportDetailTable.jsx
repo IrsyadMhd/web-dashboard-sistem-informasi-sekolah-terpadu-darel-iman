@@ -101,7 +101,7 @@ export function ReportDetailTable({
  <CustomSelect
  value={filters?.jenis_sdm || 'all'}
  onChange={(e) => onFilterChange({ jenis_sdm: e.target.value })}
- className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/60 px-3 py-1.5 text-xs font-medium text-slate-700 outline-none transition hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-slate-900/60 dark:text-slate-200 cursor-pointer"
+ className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/60 px-3 py-1.5 text-xs font-medium text-slate-700 outline-none transition hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-slate-900/60 dark:text-slate-200 cursor-pointer"
  >
  <option value="all">Semua Jenis SDM</option>
  <option value="guru">Guru / Pendidik</option>
@@ -114,7 +114,7 @@ export function ReportDetailTable({
  <CustomSelect
  value={filters?.status_pegawai || 'all'}
  onChange={(e) => onFilterChange({ status_pegawai: e.target.value })}
- className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/60 px-3 py-1.5 text-xs font-medium text-slate-700 outline-none transition hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-slate-900/60 dark:text-slate-200 cursor-pointer"
+ className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/60 px-3 py-1.5 text-xs font-medium text-slate-700 outline-none transition hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-slate-900/60 dark:text-slate-200 cursor-pointer"
  >
  <option value="all">Semua Status Pegawai</option>
  <option value="Tetap">Tetap</option>
@@ -129,7 +129,7 @@ export function ReportDetailTable({
  <CustomSelect
  value={perPage || 10}
  onChange={(e) => onPerPageChange && onPerPageChange(Number(e.target.value))}
- className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/60 px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none transition hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-slate-900/60 dark:text-slate-200 cursor-pointer"
+ className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/60 px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none transition hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-slate-900/60 dark:text-slate-200 cursor-pointer"
  >
  <option value={10}>10 baris</option>
  <option value={20}>20 baris</option>
@@ -166,7 +166,7 @@ export function ReportDetailTable({
  </TableRow>
  </TableHeader>
 
- <TableBody className="divide-y divide-emerald-100/80/80 bg-white dark:divide-emerald-900/40/60 dark:bg-[#111827]">
+ <TableBody className="divide-y divide-emerald-100/80 bg-white dark:divide-emerald-900/40 dark:bg-[#111827]">
  {data.length === 0 ? (
  <TableRow>
  <TableCell colSpan={columns.length + 1} className="p-8 text-center text-slate-500">

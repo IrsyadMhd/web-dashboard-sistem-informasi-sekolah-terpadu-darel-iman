@@ -38,7 +38,8 @@ import {
 
 import {
   PageContainer,
-  AppBreadcrumb
+  AppBreadcrumb,
+  KpiStatCard
 } from '../components/app'
 import {
   Button
@@ -201,7 +202,7 @@ export default function SystemMaintenanceDataHubPage() {
     try {
       const res = await systemMaintenanceService.optimizeClear()
       if (res?.success) {
-        showToast('Pembersihan cache & optimasi backend berhasil dijalankan!', 'success')
+        showToast('Penyegaran & optimasi sistem berhasil dijalankan!', 'success')
         setOptimizeLogs(res.data?.logs || ['Pembersihan cache berhasil'])
         fetchStatus(true)
       } else {
@@ -347,8 +348,8 @@ export default function SystemMaintenanceDataHubPage() {
 
         {/* 1. HEROUI MODERN HERO CARD (GOLD BENCHMARK) */}
         <HeroUiHeader
-          title="Pusat Integrasi Data & Pemeliharaan Server"
-          subtitle="Manajemen impor/ekspor massal (Siswa, Pegawai, Jabatan, Rombel, Mapel), optimasi cache, dan kontrol basis data."
+          title="Pusat Integrasi Data & Pemeliharaan Sistem"
+          subtitle="Manajemen impor/ekspor massal (Siswa, Pegawai, Jabatan, Rombel, Mapel), penyegaran layanan, dan pemeliharaan pangkalan data."
           badge="Pusat Data & Pemeliharaan Sistem"
           icon={Database}
           actions={
@@ -357,7 +358,7 @@ export default function SystemMaintenanceDataHubPage() {
                 type="button"
                 onClick={() => fetchStatus(true)}
                 disabled={refreshing}
-                className="inline-flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white/90 px-3.5 py-2 text-xs font-black text-emerald-800 hover:bg-emerald-50 dark:border-emerald-800/60 dark:bg-slate-900/90 dark:text-emerald-300 transition cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-sky-200 dark:border-sky-800 bg-sky-100 hover:bg-sky-200 px-3.5 py-2 text-xs font-black text-sky-800 dark:bg-sky-950/60 dark:text-sky-200 transition cursor-pointer shadow-xs active:scale-95"
               >
                 <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} />
                 <span>Segarkan Status</span>
@@ -376,128 +377,97 @@ export default function SystemMaintenanceDataHubPage() {
 
         {/* 2. 4 MASTER KPI CARDS GRID */}
         <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Siswa Card */}
-          <div className="rounded-xl border border-emerald-200/80 !bg-emerald-100/90 hover:!bg-emerald-200/70 dark:border-emerald-800/60 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 hover:border-emerald-300 dark:hover:border-emerald-700/80 p-4 shadow-xs transition-all duration-200">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-white/90 dark:bg-emerald-900/80 px-2 py-0.5 rounded-md border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
-                MASTER SISWA
-              </span>
-              <div className="flex size-8 items-center justify-center rounded-xl !bg-emerald-600 !text-white shadow-sm dark:!bg-emerald-600 dark:!text-white">
-                <GraduationCap className="size-4 text-white" />
-              </div>
-            </div>
-            <p className="mt-3 text-2xl font-black text-emerald-800 dark:text-emerald-200 leading-none">
-              {metrics.students?.total ?? 0}
-            </p>
-            <p className="mt-1 text-xs text-emerald-700/90 dark:text-emerald-300/90 font-medium">
-              {metrics.students?.male ?? 0} Ikhwan • {metrics.students?.female ?? 0} Akhwat
-            </p>
-          </div>
-
-          {/* Pegawai Card */}
-          <div className="rounded-xl border border-emerald-200/80 !bg-teal-100/90 hover:!bg-teal-200/70 dark:border-emerald-800/60 dark:!bg-teal-950/50 dark:hover:!bg-teal-950/70 hover:border-emerald-300 dark:hover:border-emerald-700/80 p-4 shadow-xs transition-all duration-200">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-wider text-teal-800 dark:text-teal-300 bg-white/90 dark:bg-teal-900/80 px-2 py-0.5 rounded-md border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
-                PEGAWAI &amp; GURU
-              </span>
-              <div className="flex size-8 items-center justify-center rounded-xl !bg-teal-600 !text-white shadow-sm dark:!bg-teal-600 dark:!text-white">
-                <Users className="size-4 text-white" />
-              </div>
-            </div>
-            <p className="mt-3 text-2xl font-black text-teal-800 dark:text-teal-200 leading-none">
-              {metrics.employees?.total ?? 0}
-            </p>
-            <p className="mt-1 text-xs text-teal-700/90 dark:text-teal-300/90 font-medium">
-              {metrics.positions?.total ?? 0} Jabatan • {metrics.employees?.active ?? 0} Status Aktif
-            </p>
-          </div>
-
-          {/* Unit & Kelas Card */}
-          <div className="rounded-xl border border-emerald-200/80 !bg-amber-100/90 hover:!bg-amber-200/70 dark:border-emerald-800/60 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 hover:border-emerald-300 dark:hover:border-emerald-700/80 p-4 shadow-xs transition-all duration-200">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-800 dark:text-amber-300 bg-white/90 dark:bg-amber-900/80 px-2 py-0.5 rounded-md border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
-                UNIT &amp; KELAS
-              </span>
-              <div className="flex size-8 items-center justify-center rounded-xl !bg-amber-600 !text-white shadow-sm dark:!bg-amber-600 dark:!text-white">
-                <Building2 className="size-4 text-white" />
-              </div>
-            </div>
-            <p className="mt-3 text-2xl font-black text-amber-800 dark:text-amber-200 leading-none">
-              {metrics.education_units?.total ?? 0} Unit
-            </p>
-            <p className="mt-1 text-xs text-amber-700/90 dark:text-amber-300/90 font-medium">
-              {metrics.classes?.total ?? 0} Rombel • {metrics.subjects?.total ?? 0} Mata Pelajaran
-            </p>
-          </div>
-
-          {/* Cache & Engine Card */}
-          <div className="rounded-xl border border-emerald-200/80 !bg-indigo-100/90 hover:!bg-indigo-200/70 dark:border-emerald-800/60 dark:!bg-indigo-950/50 dark:hover:!bg-indigo-950/70 hover:border-emerald-300 dark:hover:border-emerald-700/80 p-4 shadow-xs transition-all duration-200">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-wider text-indigo-800 dark:text-indigo-300 bg-white/90 dark:bg-indigo-900/80 px-2 py-0.5 rounded-md border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
-                ENGINE SERVER
-              </span>
-              <div className="flex size-8 items-center justify-center rounded-xl !bg-indigo-600 !text-white shadow-sm dark:!bg-indigo-600 dark:!text-white">
-                <Cpu className="size-4 text-white" />
-              </div>
-            </div>
-            <p className="mt-3 text-2xl font-black text-indigo-800 dark:text-indigo-200 leading-none uppercase">
-              {server.cache_driver || 'Database'}
-            </p>
-            <p className="mt-1 text-xs text-indigo-700/90 dark:text-indigo-300/90 font-medium">
-              PHP {server.php_version || '8.2'} • {server.environment || 'Production'}
-            </p>
-          </div>
+          <KpiStatCard
+            title="Data Siswa"
+            value={metrics.students?.total ?? 0}
+            description={`${metrics.students?.male ?? 0} Ikhwan • ${metrics.students?.female ?? 0} Akhwat`}
+            badge="Master Siswa"
+            icon={GraduationCap}
+            tone="emerald"
+            onClick={() => setActiveTab('partial')}
+            ctaText="Kelola ekspor"
+          />
+          <KpiStatCard
+            title="Pegawai & Guru"
+            value={metrics.employees?.total ?? 0}
+            description={`${metrics.positions?.total ?? 0} Jabatan • ${metrics.employees?.active ?? 0} Status Aktif`}
+            badge="SDM"
+            icon={Users}
+            tone="teal"
+            onClick={() => setActiveTab('partial')}
+            ctaText="Kelola ekspor"
+          />
+          <KpiStatCard
+            title="Unit & Kelas"
+            value={`${metrics.education_units?.total ?? 0} Unit`}
+            description={`${metrics.classes?.total ?? 0} Rombel • ${metrics.subjects?.total ?? 0} Mata Pelajaran`}
+            badge="Akademik"
+            icon={Building2}
+            tone="amber"
+            onClick={() => setActiveTab('all')}
+            ctaText="Lihat pencadangan"
+          />
+          <KpiStatCard
+            title="Status Sistem"
+            value="Aktif & Siap"
+            description="Pemeliharaan & pencadangan data"
+            badge="Layanan"
+            icon={Cpu}
+            tone="indigo"
+            onClick={() => setActiveTab('cache')}
+            ctaText="Buka pemeliharaan"
+          />
         </motion.div>
 
         {/* 3. NAVIGATION TABS */}
-        <motion.div variants={itemVariants} className="inline-flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full whitespace-nowrap border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3">
+        <motion.div variants={itemVariants} className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar max-w-full whitespace-nowrap">
           <button
             type="button"
             onClick={() => setActiveTab('partial')}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition cursor-pointer ${activeTab === 'partial'
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'bg-emerald-50/50 dark:bg-emerald-950/20 text-slate-700 dark:text-slate-300 hover:bg-emerald-100/60 border-2 border-emerald-300 dark:border-emerald-700/80 opacity-70 hover:opacity-100'
+            className={`flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-black transition-all cursor-pointer active:scale-95 ${activeTab === 'partial'
+                ? 'bg-emerald-600 text-white shadow-xs'
+                : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
           >
             <FileSpreadsheet className="size-4" />
-            <span>Impor &amp; Ekspor Parsial (Per Tabel)</span>
+            <span>Impor &amp; Ekspor Per Data</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('all')}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition cursor-pointer ${activeTab === 'all'
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'bg-emerald-50/50 dark:bg-emerald-950/20 text-slate-700 dark:text-slate-300 hover:bg-emerald-100/60 border-2 border-emerald-300 dark:border-emerald-700/80 opacity-70 hover:opacity-100'
+            className={`flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-black transition-all cursor-pointer active:scale-95 ${activeTab === 'all'
+                ? 'bg-emerald-600 text-white shadow-xs'
+                : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
           >
             <HardDrive className="size-4" />
-            <span>Impor &amp; Ekspor Semua Tabel Sekaligus</span>
+            <span>Impor &amp; Ekspor Semua Data</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('cache')}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition cursor-pointer ${activeTab === 'cache'
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'bg-emerald-50/50 dark:bg-emerald-950/20 text-slate-700 dark:text-slate-300 hover:bg-emerald-100/60 border-2 border-emerald-300 dark:border-emerald-700/80 opacity-70 hover:opacity-100'
+            className={`flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-black transition-all cursor-pointer active:scale-95 ${activeTab === 'cache'
+                ? 'bg-emerald-600 text-white shadow-xs'
+                : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
           >
             <RefreshCw className="size-4" />
-            <span>Optimasi &amp; Bersihkan Cache Server</span>
+            <span>Pemeliharaan &amp; Penyegaran Sistem</span>
           </button>
 
           {isSuperAdmin && (
             <button
               type="button"
               onClick={() => setActiveTab('danger')}
-              className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition cursor-pointer ${activeTab === 'danger'
-                  ? 'bg-rose-600 text-white shadow-sm'
-                  : 'bg-white dark:bg-[#1B2433] text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60'
+              className={`flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-black transition-all cursor-pointer active:scale-95 ${activeTab === 'danger'
+                  ? 'bg-rose-600 text-white shadow-xs'
+                  : 'text-rose-600 dark:text-rose-400 hover:bg-rose-100/70 dark:hover:bg-rose-950/40'
                 }`}
             >
               <Trash2 className="size-4" />
-              <span>Zona Bahaya: Reset Database</span>
+              <span>Zona Bahaya: Atur Ulang Data</span>
             </button>
           )}
         </motion.div>
@@ -510,7 +480,7 @@ export default function SystemMaintenanceDataHubPage() {
                 <div>
                   <h3 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
                     <FileSpreadsheet className="size-5 text-emerald-600" />
-                    Manajemen Impor &amp; Ekspor Parsial per Jenis Tabel
+                    Manajemen Impor &amp; Ekspor Per Jenis Data
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     Format telah diselaraskan dengan spreadsheet data riil yayasan tanpa mengubah atau menghilangkan field yang sudah ada.

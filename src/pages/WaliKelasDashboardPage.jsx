@@ -249,7 +249,7 @@ const MODERN_CARD_TONES = {
     sub: 'text-slate-700 dark:text-slate-400 font-bold',
     subtext: 'text-slate-700 dark:text-slate-400 font-bold',
     cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40/60',
+    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
   },
 }
 
@@ -434,7 +434,7 @@ export default function WaliKelasDashboardPage() {
             description="Monitoring presensi, akademik, tahfizh, mutabaah, dan kelengkapan catatan siswa rombel binaan."
             chips={[
               { label: `Rombel: ${context.rombel?.nama || 'Binaan'}`, icon: Layers, color: 'success' },
-              { label: `TA ${context.tahun_ajaran?.nama || '2026/2027'} • Sem. ${context.semester?.nama || 'Ganjil'}`, icon: Calendar, color: 'primary' },
+              { label: `TA ${context.tahun_ajaran?.nama || '2026/2027'} • ${/^semester/i.test(String(context.semester?.nama || '')) ? context.semester.nama : `Sem. ${context.semester?.nama || 'Ganjil'}`}`, icon: Calendar, color: 'primary' },
               { label: `${formatNumber(kpis.total_siswa_rombel?.total)} Siswa`, icon: Users, color: 'default' },
             ]}
             actions={
@@ -443,7 +443,7 @@ export default function WaliKelasDashboardPage() {
                   <CustomSelect
                     value={selectedClassId || context.rombel?.id || ''}
                     onChange={(e) => handleClassChange(e.target.value)}
-                    className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white/90 px-3.5 py-1.5 text-xs font-extrabold text-slate-800 shadow-sm focus:border-emerald-200/80 focus:outline-none dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-100 cursor-pointer"
+                    className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white/90 px-3.5 py-1.5 text-xs font-extrabold text-slate-800 shadow-sm focus:border-emerald-500 focus:outline-none dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-100 cursor-pointer"
                   >
                     {rombelOptions.map((r) => (
                       <option key={r.id} value={r.id}>

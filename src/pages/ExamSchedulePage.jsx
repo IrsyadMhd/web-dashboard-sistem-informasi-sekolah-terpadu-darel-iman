@@ -274,7 +274,7 @@ const MODERN_CARD_TONES = {
     sub: 'text-slate-700 dark:text-slate-400 font-bold',
     subtext: 'text-slate-700 dark:text-slate-400 font-bold',
     cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40/60',
+    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
   },
 }
 
@@ -1007,7 +1007,7 @@ export default function ExamSchedulePage() {
  {/* ── MODERN HERO BANNER CARD ── */}
         <HeroUiHeader
           title="Jadwal Ujian & Monitoring Pengawas Terpadu"
-          subtitle="Kelola matriks jadwal ujian periodik, monitoring alokasi pengawas (guru & tendik), supervisi rombel peserta, serta cegah bentrok ruang secara realtime."
+          subtitle="Kelola matriks jadwal ujian periodik, monitoring alokasi pengawas (guru & tendik), supervisi rombel peserta, serta cegah bentrok ruang secara terpadu."
           icon={CalendarDays}
           roleTag="Supervisi Ujian"
           badge="PTS • PAS • PAT"
@@ -1142,7 +1142,7 @@ export default function ExamSchedulePage() {
         <AppDataTable
           id="tabel-matriks-jadwal-ujian"
           title="Matriks Pelaksanaan Jadwal Ujian"
-          subtitle="Daftar sesi ujian periodik dengan status pelaksanaan realtime, ruang, dan guru/tendik pengawas."
+          subtitle="Daftar sesi ujian periodik dengan status pelaksanaan terkini, ruang, dan guru/tendik pengawas."
           icon={Calendar}
           countLabel="jadwal"
           actions={
@@ -1310,7 +1310,7 @@ export default function ExamSchedulePage() {
                   className="h-9 px-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 dark:border-emerald-800/60 dark:text-slate-300 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 transition-all cursor-pointer flex items-center gap-1.5"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
-                  <span>Reset Filter</span>
+                  <span>Atur Ulang Filter</span>
                 </button>
               )}
             </div>

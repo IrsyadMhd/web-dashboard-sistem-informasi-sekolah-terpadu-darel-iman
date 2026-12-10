@@ -63,9 +63,9 @@ export function Tabs({
 			aria-label={ariaLabel}
 			className={cn(
 				isButtonMode
-					? 'inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 max-w-full overflow-x-auto no-scrollbar shrink-0 shadow-2xs'
+					? 'inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 max-w-full overflow-x-auto no-scrollbar shrink-0 shadow-2xs'
 					: isPill
-						? 'flex w-full items-center gap-1.5 p-1.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border-2 border-emerald-300 dark:border-emerald-700/80 max-w-full overflow-x-auto no-scrollbar shadow-xs'
+						? 'flex w-full items-center gap-1.5 p-1.5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 max-w-full overflow-x-auto no-scrollbar shadow-2xs'
 						: cn(
 								'flex items-center gap-1.5 border-b border-emerald-200/80 dark:border-emerald-800/60 w-full',
 								wrap ? 'flex-wrap' : 'overflow-x-auto no-scrollbar'
@@ -106,7 +106,7 @@ export function Tabs({
 								size === 'sm' ? 'px-3 py-1.5 text-xs' : 'px-4 py-2 text-xs sm:text-sm',
 								isButtonMode
 									? cn(
-											'rounded-xl font-bold border',
+											'rounded-xl font-black border',
 											isActive
 												? 'bg-emerald-600 text-white shadow-sm border-emerald-700 dark:bg-emerald-600 dark:text-white dark:border-emerald-500'
 												: 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40',
@@ -114,9 +114,9 @@ export function Tabs({
 										)
 									: isPill
 										? cn(
-												'rounded-xl font-semibold border border-transparent',
+												'rounded-xl font-black border border-transparent',
 												isActive
-													? 'bg-emerald-600 text-white shadow-sm font-bold opacity-100 border-emerald-700 dark:bg-emerald-600 dark:text-white dark:border-emerald-500'
+													? 'bg-emerald-600 text-white shadow-sm font-black opacity-100 border-emerald-700 dark:bg-emerald-600 dark:text-white dark:border-emerald-500'
 													: 'text-slate-600 hover:text-emerald-800 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:text-slate-100 dark:hover:bg-emerald-900/30',
 												isActive ? activeTabClassName : inactiveTabClassName
 											)
@@ -135,7 +135,7 @@ export function Tabs({
  <span className={cn('inline-flex items-center justify-center shrink-0', size === 'sm' ? 'size-3.5' : 'size-4')}>
  {React.isValidElement(Icon) ? (
  Icon
- ) : typeof Icon === 'function' ? (
+ ) : (typeof Icon === 'function' || (typeof Icon === 'object' && Icon !== null && Icon.$$typeof)) ? (
  <Icon className={size === 'sm' ? 'size-3.5' : 'size-4'} />
  ) : null}
  </span>
@@ -147,8 +147,8 @@ export function Tabs({
  'rounded-full px-2 py-0.5 text-[10px] font-black transition-colors',
 							!isUnderline
 								? isActive
-									? 'bg-white/20 text-white'
-									: 'bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
+									? 'bg-white text-emerald-800'
+									: 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
 								: isActive
  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
  : 'bg-slate-100 text-slate-600 dark:bg-sky-950/60 dark:text-sky-300'

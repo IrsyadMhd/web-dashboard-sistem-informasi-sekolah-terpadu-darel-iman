@@ -800,13 +800,13 @@ export default function AcademicCalendarPage() {
 
  {/* Search Input Ter-debounce */}
  <div className="relative w-full sm:w-52">
- <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+ <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
  <input
  type="text"
  placeholder="Cari agenda kegiatan..."
  value={searchTerm}
  onChange={(e) => setSearchTerm(e.target.value)}
- className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+ className="h-10 w-full pl-9 pr-3 text-xs font-bold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-800 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-xs"
  />
  </div>
  </div>
@@ -1574,7 +1574,7 @@ export default function AcademicCalendarPage() {
          variant="emerald"
          badge="Sinkronisasi Lokal"
          title="Hasil Migrasi Agenda Lokal"
-         description="Ringkasan verifikasi per item dari localStorage ke Central Calendar (backup lokal tetap dipertahankan)."
+         description="Ringkasan verifikasi per item dari penyimpanan peramban ke Kalender Pusat (salinan lokal tetap dipertahankan)."
          icon={CheckCircle2}
          maxWidth="max-w-lg"
          zIndex={70}

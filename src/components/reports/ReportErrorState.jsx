@@ -20,16 +20,16 @@ export function ReportErrorState({ onRetry, error, title, description }) {
  computedDesc = description || serverMessage || 'Anda tidak memiliki hak akses untuk melihat data laporan pada cakupan unit ini.'
  alertStatus = 'warning'
  } else if (status === 404) {
- computedTitle = title || 'Data / Endpoint Tidak Ditemukan'
- computedDesc = description || serverMessage || 'Data laporan atau endpoint yang diminta tidak ditemukan di server.'
+ computedTitle = title || 'Data Tidak Ditemukan'
+ computedDesc = description || serverMessage || 'Data laporan yang diminta tidak ditemukan pada sistem.'
  alertStatus = 'info'
  } else if (status === 422) {
  computedTitle = title || 'Parameter Filter Tidak Valid'
  computedDesc = description || serverMessage || 'Filter atau parameter laporan yang dikirimkan tidak sesuai format yang diharapkan.'
  alertStatus = 'warning'
  } else if (status === 500) {
- computedTitle = title || 'Kesalahan Server Internal'
- computedDesc = description || serverMessage || 'Terjadi kegagalan pemrosesan data internal pada server. Silakan hubungi administrator.'
+ computedTitle = title || 'Kendala Layanan Sistem'
+ computedDesc = description || serverMessage || 'Terjadi kegagalan pemrosesan data pada sistem. Silakan hubungi administrator.'
  alertStatus = 'error'
  } else if (typeof navigator !== 'undefined' && !navigator.onLine || error?.code === 'ERR_NETWORK') {
  computedTitle = title || 'Koneksi Terputus'

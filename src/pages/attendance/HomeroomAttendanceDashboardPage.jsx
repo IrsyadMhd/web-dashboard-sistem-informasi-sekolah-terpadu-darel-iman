@@ -2008,7 +2008,7 @@ export default function HomeroomAttendanceDashboardPage() {
           </DialogBody>
 
           <DialogFooter className="border-t border-emerald-200/80 dark:border-emerald-800/60">
-            <DialogClose variant="ghost" appearance="outline" size="sm">Tutup</DialogClose>
+            <DialogClose variant="ghost" size="sm" className="rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700">Tutup</DialogClose>
           </DialogFooter>
         </AppModal>
       </Backdrop>
@@ -2098,7 +2098,7 @@ export default function HomeroomAttendanceDashboardPage() {
           </DialogBody>
 
           <DialogFooter className="border-t border-emerald-200/80 dark:border-emerald-800/60">
-            <DialogClose variant="ghost" appearance="outline" size="sm">Tutup</DialogClose>
+            <DialogClose variant="ghost" size="sm" className="rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700">Tutup</DialogClose>
           </DialogFooter>
         </AppModal>
       </Backdrop>
@@ -2140,7 +2140,7 @@ export default function HomeroomAttendanceDashboardPage() {
                   onChange={(e) => setScheduleForm({ ...scheduleForm, subjectId: e.target.value })}
                   required
                   disabled={loadingScheduleOptions}
-                  className="w-full rounded-xl border border-emerald-200/80 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white"
+                  className="w-full rounded-xl border-2 border-[#b6f6d9] bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white"
                 >
                   <option value="">{loadingScheduleOptions ? 'Memuat mata pelajaran...' : '-- Pilih Mata Pelajaran --'}</option>
                   {(scheduleOptions.mata_pelajaran || [])
@@ -2172,7 +2172,7 @@ export default function HomeroomAttendanceDashboardPage() {
                   onChange={(e) => setScheduleForm({ ...scheduleForm, employeeId: e.target.value })}
                   required
                   disabled={loadingScheduleOptions}
-                  className="w-full rounded-xl border border-emerald-200/80 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white"
+                  className="w-full rounded-xl border-2 border-[#b6f6d9] bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white"
                 >
                   <option value="">{loadingScheduleOptions ? 'Memuat guru...' : '-- Pilih Guru Pengampu --'}</option>
                   {teachersList.map((t) => (
@@ -2186,14 +2186,14 @@ export default function HomeroomAttendanceDashboardPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-slate-800 dark:text-slate-200 block">Tahun Ajaran <span className="text-rose-500">*</span></label>
-                  <CustomSelect value={scheduleForm.academicYearId} onChange={(e) => setScheduleForm({ ...scheduleForm, academicYearId: e.target.value, semesterId: '' })} required disabled={loadingScheduleOptions} className="w-full rounded-xl border border-emerald-200/80 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-amber-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white">
+                  <CustomSelect value={scheduleForm.academicYearId} onChange={(e) => setScheduleForm({ ...scheduleForm, academicYearId: e.target.value, semesterId: '' })} required disabled={loadingScheduleOptions} className="w-full rounded-xl border-2 border-[#b6f6d9] bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-amber-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white">
                     <option value="">-- Pilih Tahun Ajaran --</option>
                     {(scheduleOptions.tahun_ajaran || scheduleOptions.academic_years || []).map((year) => <option key={year.id} value={year.id}>{year.name}</option>)}
                   </CustomSelect>
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-slate-800 dark:text-slate-200 block">Semester <span className="text-rose-500">*</span></label>
-                  <CustomSelect value={scheduleForm.semesterId} onChange={(e) => setScheduleForm({ ...scheduleForm, semesterId: e.target.value })} required disabled={loadingScheduleOptions} className="w-full rounded-xl border border-emerald-200/80 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-amber-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white">
+                  <CustomSelect value={scheduleForm.semesterId} onChange={(e) => setScheduleForm({ ...scheduleForm, semesterId: e.target.value })} required disabled={loadingScheduleOptions} className="w-full rounded-xl border-2 border-[#b6f6d9] bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-amber-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white">
                     <option value="">-- Pilih Semester --</option>
                     {(scheduleOptions.semester || []).filter((semester) => !scheduleForm.academicYearId || semester.academic_year_id === scheduleForm.academicYearId).map((semester) => <option key={semester.id} value={semester.id}>{semester.name}</option>)}
                   </CustomSelect>
@@ -2209,7 +2209,7 @@ export default function HomeroomAttendanceDashboardPage() {
                     onChange={(e) => setScheduleForm({ ...scheduleForm, dayOfWeek: e.target.value })}
                     required
                     disabled={loadingScheduleOptions}
-                    className="w-full rounded-xl border border-emerald-200/80 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white"
+                    className="w-full rounded-xl border-2 border-[#b6f6d9] bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white"
                   >
                     <option value="">-- Pilih Hari --</option>
                     {(scheduleOptions.hari || []).map((day) => <option key={day.id} value={day.id}>{day.name}</option>)}
@@ -2335,7 +2335,7 @@ export default function HomeroomAttendanceDashboardPage() {
           </DialogBody>
 
           <DialogFooter className="border-t border-emerald-200/80 dark:border-emerald-800/60">
-            <DialogClose variant="ghost" appearance="outline" size="sm">Tutup</DialogClose>
+            <DialogClose variant="ghost" size="sm" className="rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700">Tutup</DialogClose>
           </DialogFooter>
         </AppModal>
       </Backdrop>

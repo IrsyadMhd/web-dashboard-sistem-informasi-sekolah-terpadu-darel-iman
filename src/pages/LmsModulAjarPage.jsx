@@ -85,6 +85,7 @@ import {
   useDebounce
 } from '../hooks/useDebounce'
 import HeroUiFilterSelect from '../components/ui/HeroUiFilterSelect'
+import HeroUiModalSelect from '@/components/ui/HeroUiModalSelect'
 import {
   PrintOptionModal
 } from '../components/master-data'
@@ -276,7 +277,7 @@ const MODERN_CARD_TONES = {
     sub: 'text-slate-700 dark:text-slate-400 font-bold',
     subtext: 'text-slate-700 dark:text-slate-400 font-bold',
     cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40/60',
+    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
   },
 }
 
@@ -360,170 +361,6 @@ const formatFileSize = (bytes) => {
  if (bytes < 1024) return `${bytes} B`
  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
-}
-
-// ── HEROUI SELECT DROPDOWN COMPONENT (CLEAN, ACCESSIBLE & ANIMATED) ──
-function HeroUiModalSelect({
- label,
- value,
- onChange,
- options = [],
- placeholder = '-- Pilih Opsi --',
- disabled = false,
- required = false,
- helperText = '',
- icon: IconComponent = null,
- searchable = false,
-}) {
- const [isOpen, setIsOpen] = useState(false)
- const [search, setSearch] = useState('')
- const containerRef = useRef(null)
-
- useEffect(() => {
- function handleClickOutside(event) {
- if (containerRef.current && !containerRef.current.contains(event.target)) {
- setIsOpen(false)
- }
- }
- if (isOpen) {
- document.addEventListener('mousedown', handleClickOutside)
- }
- return () => {
- document.removeEventListener('mousedown', handleClickOutside)
- }
- }, [isOpen])
-
- const selectedOption = useMemo(() => {
- return options.find((opt) => String(opt.value) === String(value))
- }, [options, value])
-
- const filteredOptions = useMemo(() => {
- if (!searchable || !search.trim()) return options
- const q = search.toLowerCase()
- return options.filter(
- (opt) =>
- (opt.label && String(opt.label).toLowerCase().includes(q)) ||
- (opt.subtext && String(opt.subtext).toLowerCase().includes(q))
- )
- }, [options, search, searchable])
-
- return (
- <div className="relative w-full" ref={containerRef}>
- {label && (
- <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
- {label} {required && <span className="text-rose-500">*</span>}
- </label>
- )}
-
- {/* Button Trigger HeroUI */}
- <button
- type="button"
- disabled={disabled}
- onClick={() => {
- if (!disabled) {
- setIsOpen((prev) => !prev)
- setSearch('')
- }
- }}
- className={`w-full flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-all duration-200 text-left cursor-pointer ${
- disabled
- ? 'bg-slate-100 dark:bg-slate-800/60 border-emerald-200/80 dark:border-emerald-800/60 text-slate-400 cursor-not-allowed'
- : isOpen
- ? 'border-[#059669] bg-white ring-4 ring-[#059669]/12 dark:border-[#10B981] dark:bg-slate-900 dark:ring-[#10B981]/20 text-slate-800 dark:text-slate-100 shadow-sm'
- : 'border-emerald-200/80 bg-slate-50/50 hover:bg-white hover:border-emerald-300 dark:border-emerald-800/80 dark:bg-slate-900/50 dark:hover:bg-slate-900 dark:hover:border-emerald-200/80 text-slate-800 dark:text-slate-100'
- }`}
- >
- <div className="flex items-center gap-2 truncate">
- {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
- {selectedOption ? (
- <span className="truncate">{selectedOption.label}</span>
- ) : (
- <span className="text-slate-400 dark:text-slate-500 truncate">{placeholder}</span>
- )}
- </div>
- <ChevronDown
- className={`size-4 text-slate-400 dark:text-slate-500 shrink-0 transition-transform duration-200 ${
- isOpen ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''
- }`}
- />
- </button>
-
- {/* Dropdown Popover Panel HeroUI */}
- <AnimatePresence>
- {isOpen && (
- <motion.div
- initial={{ opacity: 0, scale: 0.96, y: -4 }}
- animate={{ opacity: 1, scale: 1, y: 0 }}
- exit={{ opacity: 0, scale: 0.96, y: -4 }}
- transition={{ duration: 0.15, ease: 'easeOut' }}
- className="absolute left-0 right-0 top-full mt-1.5 z-[90] overflow-hidden rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white/95 backdrop-blur-md shadow-2xl dark:border-emerald-800/80 dark:bg-[#182232]/95"
- >
- {/* Search Input jika searchable */}
- {searchable && options.length > 5 && (
- <div className="p-2 border-b border-emerald-200/80 dark:border-emerald-800/60">
- <div className="relative">
- <Search className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
- <input
- type="text"
- value={search}
- onChange={(e) => setSearch(e.target.value)}
- placeholder="Ketik untuk mencari..."
- className="w-full rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/60 pl-8 pr-2.5 py-1.5 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-[#059669] focus:outline-none dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-100"
- autoFocus
- />
- </div>
- </div>
- )}
-
- {/* List options */}
- <div className="max-h-56 overflow-y-auto p-1.5 space-y-0.5">
- {filteredOptions.length === 0 ? (
- <div className="px-3 py-4 text-center text-xs text-slate-400 dark:text-slate-500">
- Tidak ada data yang cocok
- </div>
- ) : (
- filteredOptions.map((opt) => {
- const isSelected = String(opt.value) === String(value)
- return (
- <button
- key={opt.value}
- type="button"
- disabled={opt.disabled}
- onClick={() => {
- onChange(opt.value)
- setIsOpen(false)
- }}
- className={`w-full flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition-colors text-left cursor-pointer ${
- isSelected
- ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-bold'
- : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-200 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300'
- }`}
- >
- <div className="truncate pr-2">
- <div>{opt.label}</div>
- {opt.subtext && (
- <div className="text-[10px] text-slate-400 font-normal">{opt.subtext}</div>
- )}
- </div>
- {isSelected && (
- <Check className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
- </button>
- )
- })
- )}
- </div>
- </motion.div>
- )}
- </AnimatePresence>
-
- {helperText && (
- <p className="mt-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
- {helperText}
- </p>
- )}
- </div>
- )
 }
 
 const STATUS_LIST = ['Draft', 'Review', 'Publish', 'Arsip']
@@ -1746,7 +1583,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  title="Reset Filter"
  >
  <RefreshCw className="size-3.5" />
- <span>Reset Filter</span>
+ <span>Atur Ulang Filter</span>
  </button>
  )}
  </div>
@@ -2974,7 +2811,7 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
  <button
  type="button"
  onClick={() => setIsImportModalOpen(false)}
- className="h-9 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 cursor-pointer"
+ className="h-9.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 px-5 text-xs font-black text-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer transition active:scale-95"
  >
  Batal
  </button>

@@ -906,32 +906,32 @@ th {
   box-shadow: var(--shadow-soft-xl);
 }
 
-.master-data-page input[type='text'],
-.master-data-page input[type='search'] {
-  height: 36px;
-  min-height: 36px;
-  border-radius: 8px;
-  border-color: #e5e7eb;
+:where(.master-data-page input[type='text']:not([class*="h-"]):not([class*="border-"]),
+.master-data-page input[type='search']:not([class*="h-"]):not([class*="border-"])) {
+  height: 40px;
+  min-height: 40px;
+  border-radius: 12px;
+  border: 2px solid #b6f6d9;
   background: #fff;
 }
 
-.master-data-page select {
-  height: 36px;
-  min-height: 36px;
-  border-radius: 8px;
-  border-color: #e5e7eb;
+:where(.master-data-page select:not([class*="h-"]):not([class*="border-"])) {
+  height: 40px;
+  min-height: 40px;
+  border-radius: 12px;
+  border: 2px solid #b6f6d9;
   background-color: #fff;
   cursor: pointer;
   transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
 
-.master-data-page select:hover {
-  border-color: #9fd1ba;
+:where(.master-data-page select:not([class*="border-"]):hover) {
+  border-color: #34d399;
   background-color: #fbfefc;
 }
 
-.master-data-page input:focus,
-.master-data-page select:focus {
+:where(.master-data-page input:not([class*="focus:border-"]):focus,
+.master-data-page select:not([class*="focus:border-"]):focus) {
   border-color: var(--master-secondary);
   box-shadow: 0 0 0 3px rgba(30, 142, 90, 0.14);
 }

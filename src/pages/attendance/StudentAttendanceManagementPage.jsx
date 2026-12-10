@@ -934,8 +934,8 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
     size="md"
     className="!bg-sky-600 hover:!bg-sky-700 !text-white !border-0 shadow-xs"
     onClick={loadData}
-    tooltip="Segarkan Data Real-Time"
-    aria-label="Segarkan Data Real-Time"
+    tooltip="Segarkan Data Terkini"
+    aria-label="Segarkan Data Terkini"
    />
    <IconButton
     icon={Printer}
@@ -1160,9 +1160,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
       setCurrentPage(1)
      }}
      className="h-9 px-3 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 dark:border-rose-800/60 dark:text-rose-400 dark:hover:bg-rose-950/30 font-bold text-xs shrink-0"
-    >
-     Reset Filter
-    </Button>
+    >Atur Ulang Filter</Button>
    )}
   </div>
  </div>
@@ -1328,7 +1326,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  >
  <BookOpen className="size-4 transition-colors" />
  </button>
- <div className="pointer-events-none absolute bottom-full right-0 mb-2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 ease-out z-[9999] whitespace-nowrap rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold shadow-2xl dark:bg-slate-100 dark:text-slate-900 border border-emerald-700/80/50 dark:border-emerald-300">
+ <div className="pointer-events-none absolute bottom-full right-0 mb-2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 ease-out z-[9999] whitespace-nowrap rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold shadow-2xl dark:bg-slate-100 dark:text-slate-900 border border-emerald-700/80 dark:border-emerald-300">
  <div className="absolute top-full right-3 -mt-1 border-4 border-transparent border-t-slate-900 dark:border-t-slate-100" />
  Lihat Detail Absen Sesi
  </div>
@@ -1403,7 +1401,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  >
  <CheckCircle1 className="size-4 transition-colors" />
  </button>
- <div className="pointer-events-none absolute bottom-full right-0 mb-2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 ease-out z-[9999] whitespace-nowrap rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold shadow-2xl dark:bg-slate-100 dark:text-slate-900 border border-emerald-700/80/50 dark:border-emerald-300">
+ <div className="pointer-events-none absolute bottom-full right-0 mb-2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 ease-out z-[9999] whitespace-nowrap rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold shadow-2xl dark:bg-slate-100 dark:text-slate-900 border border-emerald-700/80 dark:border-emerald-300">
  <div className="absolute top-full right-3 -mt-1 border-4 border-transparent border-t-slate-900 dark:border-t-slate-100" />
  Setujui Izin
  </div>
@@ -1424,7 +1422,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  >
  <Xmark2x className="size-4 transition-colors" />
  </button>
- <div className="pointer-events-none absolute bottom-full right-0 mb-2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 ease-out z-[9999] whitespace-nowrap rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold shadow-2xl dark:bg-slate-100 dark:text-slate-900 border border-emerald-700/80/50 dark:border-emerald-300">
+ <div className="pointer-events-none absolute bottom-full right-0 mb-2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 ease-out z-[9999] whitespace-nowrap rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold shadow-2xl dark:bg-slate-100 dark:text-slate-900 border border-emerald-700/80 dark:border-emerald-300">
  <div className="absolute top-full right-3 -mt-1 border-4 border-transparent border-t-slate-900 dark:border-t-slate-100" />
  Tolak Izin
  </div>
@@ -1517,7 +1515,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  >
  <CheckCircle1 className="size-4 transition-colors" />
  </button>
- <div className="pointer-events-none absolute bottom-full right-0 mb-2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 ease-out z-[9999] whitespace-nowrap rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold shadow-2xl dark:bg-slate-100 dark:text-slate-900 border border-emerald-700/80/50 dark:border-emerald-300">
+ <div className="pointer-events-none absolute bottom-full right-0 mb-2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 ease-out z-[9999] whitespace-nowrap rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold shadow-2xl dark:bg-slate-100 dark:text-slate-900 border border-emerald-700/80 dark:border-emerald-300">
  <div className="absolute top-full right-3 -mt-1 border-4 border-transparent border-t-slate-900 dark:border-t-slate-100" />
  Setujui Koreksi
  </div>
@@ -1537,7 +1535,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  >
  <Xmark2x className="size-4 transition-colors" />
  </button>
- <div className="pointer-events-none absolute bottom-full right-0 mb-2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 ease-out z-[9999] whitespace-nowrap rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold shadow-2xl dark:bg-slate-100 dark:text-slate-900 border border-emerald-700/80/50 dark:border-emerald-300">
+ <div className="pointer-events-none absolute bottom-full right-0 mb-2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 ease-out z-[9999] whitespace-nowrap rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold shadow-2xl dark:bg-slate-100 dark:text-slate-900 border border-emerald-700/80 dark:border-emerald-300">
  <div className="absolute top-full right-3 -mt-1 border-4 border-transparent border-t-slate-900 dark:border-t-slate-100" />
  Tolak Koreksi
  </div>
@@ -1654,7 +1652,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  <DialogFooter className="flex items-center justify-end gap-2">
  <div className="group relative inline-flex">
  <DialogClose asChild>
- <Button variant="ghost" appearance="outline" size="sm" iconOnly className="rounded-xl" aria-label="Tutup">
+ <Button variant="ghost" size="sm" iconOnly className="rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700" aria-label="Tutup">
  <Xmark2x className="size-5 transition-colors" />
  </Button>
  </DialogClose>
@@ -1697,7 +1695,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  <DialogFooter className="flex items-center justify-end gap-2">
  <div className="group relative inline-flex">
  <DialogClose asChild>
- <Button variant="ghost" appearance="outline" size="sm" iconOnly className="rounded-xl" disabled={busy} aria-label="Batal">
+ <Button variant="ghost" size="sm" iconOnly className="rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700" disabled={busy} aria-label="Batal">
  <Xmark2x className="size-5 transition-colors" />
  </Button>
  </DialogClose>
@@ -1760,7 +1758,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  <DialogFooter className="flex items-center justify-end gap-2">
  <div className="group relative inline-flex">
  <DialogClose asChild>
- <Button variant="ghost" appearance="outline" size="sm" iconOnly className="rounded-xl" disabled={busy} aria-label="Batal">
+ <Button variant="ghost" size="sm" iconOnly className="rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700" disabled={busy} aria-label="Batal">
  <Xmark2x className="size-5 transition-colors" />
  </Button>
  </DialogClose>
@@ -1813,7 +1811,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  required
  value={followUpForm.student_id}
  onChange={(e) => setFollowUpForm({ ...followUpForm, student_id: e.target.value })}
- className="w-full rounded-2xl border border-emerald-300 bg-white p-2.5 text-xs text-slate-900 shadow-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white"
+ className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] bg-white px-3 text-xs font-bold text-slate-800 shadow-xs focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white"
  >
  <option value="">-- Pilih Siswa --</option>
  {studentOptions.map((s) => (
@@ -1831,7 +1829,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  <CustomSelect
  value={followUpForm.action_type}
  onChange={(e) => setFollowUpForm({ ...followUpForm, action_type: e.target.value })}
- className="w-full rounded-2xl border border-emerald-300 bg-white p-2.5 text-xs text-slate-900 shadow-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white"
+ className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] bg-white px-3 text-xs font-bold text-slate-800 shadow-xs focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white"
  >
  <option value="panggilan_orang_tua">Panggilan Orang Tua / Wali</option>
  <option value="konseling_bk">Konseling Bimbingan Konseling (BK)</option>
@@ -1870,7 +1868,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  <DialogFooter className="flex items-center justify-end gap-2">
  <div className="group relative inline-flex">
  <DialogClose asChild>
- <Button variant="ghost" appearance="outline" size="sm" iconOnly className="rounded-xl" disabled={busy} aria-label="Batal">
+ <Button variant="ghost" size="sm" iconOnly className="rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700" disabled={busy} aria-label="Batal">
  <Xmark2x className="size-5 transition-colors" />
  </Button>
  </DialogClose>

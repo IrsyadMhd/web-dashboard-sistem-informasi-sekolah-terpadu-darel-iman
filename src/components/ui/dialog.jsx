@@ -90,7 +90,7 @@ export function Dialog({
 }
 
 export function DialogHeader({ className, ...props }) {
-  return <div className={cn('sticky top-0 z-10 px-6 py-4.5 border-b border-emerald-500/30 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white [&_[data-slot=dialog-title]]:!text-white [&_[data-slot=dialog-description]]:!text-emerald-100 flex flex-col space-y-1 text-left shrink-0', className)} {...props} />
+  return <div className={cn('sticky top-0 z-10 px-6 py-4.5 border-b border-emerald-500/30 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white [&_[data-slot=dialog-title]]:!text-white [&_[data-slot=dialog-title]_svg]:!text-white [&_[data-slot=dialog-description]]:!text-emerald-100 flex flex-col space-y-1 text-left shrink-0', className)} {...props} />
 }
 
 export function DialogTitle({ className, ...props }) {

@@ -273,7 +273,7 @@ function RenderDetailContent({ type, data }) {
 
           {/* 4. Statistik Unit */}
           <div className="space-y-2">
-            <h5 className="font-extrabold text-emerald-950 dark:text-emerald-100 text-xs">Statistik Real-Time Unit</h5>
+            <h5 className="font-extrabold text-emerald-950 dark:text-emerald-100 text-xs">Statistik Terkini Unit</h5>
             <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 text-center">
               <div className="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 border-2 border-blue-200 dark:border-blue-800">
                 <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400">Guru</span>

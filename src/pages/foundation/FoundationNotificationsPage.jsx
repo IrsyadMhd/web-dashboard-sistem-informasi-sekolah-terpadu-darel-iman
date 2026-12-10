@@ -41,7 +41,8 @@ import {
 } from '../../components/ui/empty-state'
 import AppTabs from '../../components/app/AppTabs'
 import {
-  useToast
+  useToast,
+  KpiStatCard
 } from '../../components/app'
 import {
   SmartScrollFab
@@ -183,13 +184,13 @@ export function FoundationNotificationsPage() {
         actions={
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap">
             <Button
-              variant="outline"
+              variant="ghost"
               onClick={fetchNotifications}
               disabled={loading}
-              className="border-emerald-300 dark:border-emerald-800/60 bg-white/80 dark:bg-slate-800/80 hover:bg-white text-slate-800 dark:text-slate-200 shadow-xs"
+              className="rounded-xl border border-sky-200 bg-sky-100 text-sky-800 hover:bg-sky-200 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-200 font-bold shadow-xs"
             >
               <RefreshCw className={loading ? "w-4 h-4 mr-2 animate-spin" : "w-4 h-4 mr-2"} />
-              Refresh
+              Muat Ulang
             </Button>
             <Button
               onClick={handleMarkAllRead}
@@ -204,50 +205,47 @@ export function FoundationNotificationsPage() {
       />
 
       {/* 2. KPI Cards */}
- <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
- <div className="!bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 p-5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 shadow-xs flex items-center gap-4">
- <div className="w-12 h-9 rounded-xl !bg-emerald-600 !text-white flex items-center justify-center shrink-0">
- <Inbox className="w-6 h-6" />
- </div>
- <div>
- <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">Total Notifikasi</p>
- <h3 className="text-2xl font-black text-emerald-800 dark:text-emerald-200">{loading ? '...' : totalCount}</h3>
- <p className="text-xs text-emerald-700 dark:text-emerald-300 mt-0.5">Semua rekaman</p>
- </div>
- </div>
-
- <div className="!bg-rose-100/90 hover:!bg-rose-200/70 dark:!bg-rose-950/50 p-5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs flex items-center gap-4">
- <div className="w-12 h-9 rounded-xl !bg-rose-600 !text-white flex items-center justify-center shrink-0">
- <Bell className="w-6 h-6" />
- </div>
- <div>
- <p className="text-xs font-extrabold uppercase tracking-wider text-rose-800 dark:text-rose-300">Belum Dibaca</p>
- <h3 className="text-2xl font-black text-rose-800 dark:text-rose-200">{loading ? '...' : unreadCount}</h3>
- <p className="text-xs text-rose-700 dark:text-rose-300 mt-0.5">Membutuhkan perhatian</p>
- </div>
- </div>
-
- <div className="!bg-blue-100/90 hover:!bg-blue-200/70 dark:!bg-blue-950/50 p-5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs flex items-center gap-4">
- <div className="w-12 h-9 rounded-xl !bg-blue-600 !text-white flex items-center justify-center shrink-0">
- <CheckCircle2 className="w-6 h-6" />
- </div>
- <div>
- <p className="text-xs font-extrabold uppercase tracking-wider text-blue-800 dark:text-blue-300">Sudah Dibaca</p>
- <h3 className="text-2xl font-black text-blue-800 dark:text-blue-200">{loading ? '...' : readCount}</h3>
- <p className="text-xs text-blue-700 dark:text-blue-300 mt-0.5">Tersimpan dalam arsip</p>
- </div>
- </div>
-
- <div className="!bg-amber-100/90 hover:!bg-amber-200/70 dark:!bg-amber-950/50 p-5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs flex items-center gap-4">
- <div className="w-12 h-9 rounded-xl !bg-amber-600 !text-white flex items-center justify-center shrink-0">
- <Clock className="w-6 h-6" />
- </div>
- <div>
- <p className="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">Hari Ini</p>
- <h3 className="text-2xl font-black text-amber-800 dark:text-amber-200">{loading ? '...' : todayCount}</h3>
- <p className="text-xs text-amber-700 dark:text-amber-300 mt-0.5">Notifikasi baru hari ini</p>
- </div>
- </div>
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+ <KpiStatCard
+ title="Total Notifikasi"
+ value={loading ? '—' : totalCount.toLocaleString('id-ID')}
+ description="Semua rekaman"
+ badge="Arsip"
+ icon={Inbox}
+ tone="emerald"
+ onClick={() => setActiveTab('all')}
+ ctaText="Lihat semua"
+ />
+ <KpiStatCard
+ title="Belum Dibaca"
+ value={loading ? '—' : unreadCount.toLocaleString('id-ID')}
+ description="Membutuhkan perhatian"
+ badge="Baru"
+ icon={Bell}
+ tone="rose"
+ onClick={() => setActiveTab('unread')}
+ ctaText="Saring"
+ />
+ <KpiStatCard
+ title="Sudah Dibaca"
+ value={loading ? '—' : readCount.toLocaleString('id-ID')}
+ description="Tersimpan dalam arsip"
+ badge="Selesai"
+ icon={CheckCircle2}
+ tone="sky"
+ onClick={() => setActiveTab('all')}
+ ctaText="Lihat arsip"
+ />
+ <KpiStatCard
+ title="Hari Ini"
+ value={loading ? '—' : todayCount.toLocaleString('id-ID')}
+ description="Notifikasi baru hari ini"
+ badge="Hari Ini"
+ icon={Clock}
+ tone="amber"
+ onClick={() => setActiveTab('all')}
+ ctaText="Lihat rincian"
+ />
  </div>
 
  {/* 3. Toolbar Dua Tingkat */}

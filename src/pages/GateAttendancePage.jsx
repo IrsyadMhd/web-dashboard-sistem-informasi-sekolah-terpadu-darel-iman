@@ -271,7 +271,7 @@ const MODERN_CARD_TONES = {
     sub: 'text-slate-700 dark:text-slate-400 font-bold',
     subtext: 'text-slate-700 dark:text-slate-400 font-bold',
     cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40/60',
+    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
   },
 }
 
@@ -975,7 +975,7 @@ export default function GateAttendancePage() {
 
       <HeroUiHeader
         title="Absensi Gerbang Kedatangan & Pulang Sekolah"
-        subtitle="Terminal pemindaian real-time kartu siswa, QR Code, RFID, dan verifikasi kepulangan santri/siswa."
+        subtitle="Terminal pemindaian langsung kartu siswa, QR Code, RFID, dan verifikasi kepulangan santri/siswa."
         badge="Terminal Absensi Gerbang"
         icon={QrCode}
         className="mb-6"
@@ -1053,7 +1053,7 @@ export default function GateAttendancePage() {
  <AppTabs
  tabs={[
  { id: 'scan', label: 'Terminal Pemindaian', icon: QrCode },
- { id: 'logs', label: 'Log Real-Time Kedatangan & Pulang', icon: Clock },
+ { id: 'logs', label: 'Log Terkini Kedatangan & Pulang', icon: Clock },
  ]}
  activeTab={activeTab}
  onChange={setActiveTab}
@@ -1190,7 +1190,7 @@ export default function GateAttendancePage() {
  <button
  type="button"
  onClick={openCameraModal}
- className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-4 py-2.5 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap"
+ className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-4 py-2.5 text-xs font-extrabold hover:scale-[1.03] transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap"
  >
  <div className="flex size-5 items-center justify-center rounded-lg bg-white/20">
  <Camera className="size-3.5 text-emerald-600" strokeWidth={2.2} />
@@ -1428,13 +1428,13 @@ export default function GateAttendancePage() {
  Daftar Kehadiran Kedatangan & Pulang Hari Ini
  </h3>
  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
- Log aktivitas pemindaian presensi siswa di gerbang secara langsung.
+ Catatan aktivitas pemindaian presensi siswa di gerbang secara langsung.
  </p>
  </div>
  </div>
  <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap">
  <MasterActionButton variant="secondary" icon={RefreshCw} onClick={fetchLogs} disabled={loadingLogs}>
- Refresh Log
+ Segarkan Catatan
  </MasterActionButton>
  </div>
  </div>
@@ -1443,7 +1443,7 @@ export default function GateAttendancePage() {
  {loadingLogs ? (
  <AppSkeleton variant="table" rows={5} cols={4} />
  ) : logs.length === 0 ? (
- <AppEmptyState title="Belum ada data presensi gerbang" description="Log pemindaian akan tampil di sini setelah ada aktivitas scan masuk atau pulang." />
+ <AppEmptyState title="Belum ada data presensi gerbang" description="Catatan pemindaian akan tampil di sini setelah ada aktivitas pindai masuk atau pulang." />
  ) : (
  <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <TableRoot className="w-full text-left text-xs font-semibold text-slate-600 dark:text-slate-300">
@@ -1635,7 +1635,7 @@ export default function GateAttendancePage() {
  <button
  type="submit"
  disabled={savingSchedule}
- className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-5 py-2.5 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer shadow-sm"
+ className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-5 py-2.5 text-xs font-extrabold hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer shadow-sm"
  >
  {savingSchedule ? (
  <span className="size-3.5 animate-spin rounded-full border-2 border-emerald-200/80 border-t-transparent" />
@@ -1860,7 +1860,7 @@ export default function GateAttendancePage() {
  <button
  type="submit"
  disabled={processingScan}
- className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-5 py-2.5 text-xs sm:text-sm font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer whitespace-nowrap shadow-sm"
+ className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-5 py-2.5 text-xs sm:text-sm font-extrabold hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer whitespace-nowrap shadow-sm"
  >
  {processingScan ? (
  <span className="size-3.5 animate-spin rounded-full border-2 border-emerald-200/80 border-t-transparent" />

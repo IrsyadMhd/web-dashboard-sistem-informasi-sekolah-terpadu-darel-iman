@@ -48,6 +48,7 @@ import {
 } from '../../components/common'
 import HeroUiFilterSelect from '../../components/ui/HeroUiFilterSelect'
 import {
+  MasterDeleteDialog,
   PrintOptionModal,
   SquircleActionButton
 } from '../../components/master-data'
@@ -268,7 +269,7 @@ const MODERN_CARD_TONES = {
     sub: 'text-slate-700 dark:text-slate-400 font-bold',
     subtext: 'text-slate-700 dark:text-slate-400 font-bold',
     cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40/60',
+    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
   },
 }
 
@@ -332,6 +333,8 @@ export function FoundationInformationPage() {
   const [isManageModalOpen, setIsManageModalOpen] = useState(false)
   const [isSubmittingInfo, setIsSubmittingInfo] = useState(false)
   const [printOptionModalOpen, setPrintOptionModalOpen] = useState(false)
+  const [deleteTarget, setDeleteTarget] = useState(null)
+  const [isDeletingInfo, setIsDeletingInfo] = useState(false)
   const [educationUnits, setEducationUnits] = useState([])
   const [infoForm, setInfoForm] = useState({
     judul: '',
@@ -391,7 +394,10 @@ export function FoundationInformationPage() {
         activeTab === 'all' ||
         (activeTab === 'pengumuman' && type.includes('pengumuman')) ||
         (activeTab === 'berita' && (type.includes('berita') || type === 'news')) ||
-        (activeTab === 'agenda' && (type.includes('agenda') || type === 'event'))
+        (activeTab === 'agenda' && (type.includes('agenda') || type === 'event')) ||
+        (activeTab === 'ppdb' && type.includes('ppdb')) ||
+        (activeTab === 'akademik' && type.includes('akademik')) ||
+        (activeTab === 'prestasi' && type.includes('prestasi'))
 
       const matchesUnit =
         selectedTargetUnit === 'all' ||
@@ -421,13 +427,19 @@ export function FoundationInformationPage() {
     const c = extractCategory(i).toLowerCase()
     return c.includes('agenda') || c === 'event'
   }).length
+  const ppdbCount = information.filter((i) => extractCategory(i).toLowerCase().includes('ppdb')).length
+  const akademikCount = information.filter((i) => extractCategory(i).toLowerCase().includes('akademik')).length
+  const prestasiCount = information.filter((i) => extractCategory(i).toLowerCase().includes('prestasi')).length
 
   const categoryFilterOptions = useMemo(() => [
     { value: 'all', label: `Semua Kategori (${totalCount})` },
     { value: 'pengumuman', label: `Pengumuman Resmi (${pengumumanCount})` },
     { value: 'berita', label: `Berita & Kabar (${beritaCount})` },
     { value: 'agenda', label: `Agenda Terpadu (${agendaCount})` },
-  ], [totalCount, pengumumanCount, beritaCount, agendaCount])
+    { value: 'ppdb', label: `PPDB & Pendaftaran (${ppdbCount})` },
+    { value: 'akademik', label: `Pengumuman Akademik (${akademikCount})` },
+    { value: 'prestasi', label: `Capaian Prestasi (${prestasiCount})` },
+  ], [totalCount, pengumumanCount, beritaCount, agendaCount, ppdbCount, akademikCount, prestasiCount])
 
   const targetUnitFilterOptions = useMemo(() => [
     { value: 'all', label: 'Semua Sasaran Unit' },
@@ -505,15 +517,23 @@ export function FoundationInformationPage() {
     setIsManageModalOpen(true)
   }
 
-  const handleDeleteInfo = async (item) => {
-    const title = item.judul_pengumuman || item.judul || item.title || 'Informasi ini'
-    if (!window.confirm(`Hapus permanen "${title}"?`)) return
+  const handleDeleteInfo = (item) => {
+    setDeleteTarget(item)
+  }
+
+  const handleConfirmDeleteInfo = async () => {
+    if (!deleteTarget) return
+    const title = deleteTarget.judul_pengumuman || deleteTarget.judul || deleteTarget.title || 'Informasi ini'
+    setIsDeletingInfo(true)
     try {
-      await dashboardPemantauanService.hapusPengumumanSekolah(item.id)
+      await dashboardPemantauanService.hapusPengumumanSekolah(deleteTarget.id)
       toast.success('Informasi Dihapus', `"${title}" berhasil dihapus dari server.`)
+      setDeleteTarget(null)
       await fetchInformation(true)
     } catch (err) {
       toast.error('Gagal Menghapus', err?.response?.data?.message || 'Tidak dapat menghapus informasi ini.')
+    } finally {
+      setIsDeletingInfo(false)
     }
   }
 
@@ -628,7 +648,7 @@ export function FoundationInformationPage() {
             actions={
               <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-100 px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
                 <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span>Terhubung Real-Time</span>
+                <span>Terhubung Terkini</span>
               </div>
             }
           />
@@ -1041,6 +1061,16 @@ export function FoundationInformationPage() {
           })
           setPrintOptionModalOpen(false)
         }}
+      />
+
+      {/* Modal Konfirmasi Hapus Informasi */}
+      <MasterDeleteDialog
+        isOpen={Boolean(deleteTarget)}
+        onClose={() => !isDeletingInfo && setDeleteTarget(null)}
+        onConfirm={handleConfirmDeleteInfo}
+        title="Hapus Informasi Sekolah?"
+        description={`Hapus permanen "${deleteTarget?.judul_pengumuman || deleteTarget?.judul || deleteTarget?.title || 'informasi ini'}" dari daftar pengumuman yayasan?`}
+        isLoading={isDeletingInfo}
       />
 
       {/* Smart Floating Scroll Navigator */}

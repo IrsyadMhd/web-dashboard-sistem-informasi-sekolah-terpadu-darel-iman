@@ -56,7 +56,7 @@ const kpiToneStyles = {
     hint: 'text-rose-700/90 dark:text-rose-300/80',
   },
   slate: {
-    card: '!bg-slate-100/90 hover:!bg-slate-200/70 dark:!bg-slate-900/60 dark:hover:!bg-slate-900/80 border-emerald-200/80 dark:border-emerald-800/60 hover:border-slate-400 dark:hover:border-emerald-700/80/50',
+    card: '!bg-slate-100/90 hover:!bg-slate-200/70 dark:!bg-slate-900/60 dark:hover:!bg-slate-900/80 border-emerald-200/80 dark:border-emerald-800/60 hover:border-slate-400 dark:hover:border-emerald-700/80',
     icon: '!bg-slate-600 !text-white shadow-sm dark:!bg-slate-600 dark:!text-white',
     label: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-800 dark:text-slate-200',

@@ -259,12 +259,12 @@ const MODERN_CARD_TONES = {
     divider: 'border-teal-100 dark:border-teal-900/60',
   },
   slate: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
+    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -679,7 +679,7 @@ export default function TeacherMonitoringDashboardPage() {
  <div className="group relative inline-flex">
  <button
  type="button"
- title="Segarkan Data Real-Time"
+ title="Segarkan Data Terkini"
  onClick={() => fetchDashboardData(true)}
  className="flex size-10 items-center justify-center rounded-xl bg-purple-100/90 text-purple-700 hover:bg-purple-200 dark:bg-purple-950/60 dark:text-purple-300 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
  >
@@ -810,7 +810,7 @@ export default function TeacherMonitoringDashboardPage() {
  ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-card-dark dark:border-emerald-800/60 dark:bg-emerald-950/40 shadow-xs'
  : isPassed
  ? 'border-emerald-200/60 bg-slate-50/50 dark:border-emerald-800/60 dark:bg-slate-900/40 opacity-75'
- : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:border-emerald-700/80/80 dark:bg-slate-800/60'
+ : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:border-emerald-700/80 dark:bg-slate-800/60'
  }`}
  >
  <div className="flex items-start gap-3.5">
@@ -914,7 +914,7 @@ export default function TeacherMonitoringDashboardPage() {
  </div>
 
  {/* Tab Navigasi Pilihan Doa */}
- <div className="mt-4 flex flex-wrap gap-1.5 border-b border-emerald-200/80 dark:border-emerald-800/80 pb-3 dark:border-emerald-700/80/60">
+ <div className="mt-4 flex flex-wrap gap-1.5 border-b border-emerald-200/80 dark:border-emerald-800/80 pb-3 dark:border-emerald-700/80">
  {doaCollection.map((item, idx) => (
  <button
  key={item.id || idx}

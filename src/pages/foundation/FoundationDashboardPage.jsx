@@ -628,7 +628,7 @@ export function FoundationDashboardPage() {
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-emerald-900 dark:text-emerald-200 leading-tight">Aktivitas Sistem Terbaru</h3>
-                    <p className="text-xs text-emerald-700/80 dark:text-emerald-400/80 font-medium mt-0.5">Log presensi, nilai & mutaba'ah real-time</p>
+                    <p className="text-xs text-emerald-700/80 dark:text-emerald-400/80 font-medium mt-0.5">Catatan presensi, nilai & mutaba'ah terkini</p>
                   </div>
                 </div>
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-black text-white shadow-xs">
@@ -700,9 +700,7 @@ export function FoundationDashboardPage() {
                   onClick={handleResetFilter}
                   prefixIcon={<RefreshCw className="size-3.5" />}
                   className="rounded-xl font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/90 dark:bg-rose-950/40 dark:border-rose-900/60 dark:text-rose-300 shadow-xs transition cursor-pointer text-xs h-8 px-3.5"
-                >
-                  Reset Filter
-                </Button>
+                >Atur Ulang Filter</Button>
               )}
             </div>
 
@@ -827,14 +825,14 @@ export function FoundationDashboardPage() {
               ctaText: 'Status Operasional',
             },
             {
-              title: 'Total Pegawai & Tendik',
+              title: 'Total Pegawai (Semua SDM)',
               formattedValue: formatNumber(kpis.pegawai?.total ?? kpis.total_pegawai ?? 0),
               icon: UserCheck,
               tone: 'violet',
               modalKey: 'total_employees',
-              badgeText: 'SDM Staf',
-              subtext: 'Tenaga Kependidikan',
-              ctaText: 'Rincian Tendik',
+              badgeText: 'Semua SDM',
+              subtext: `${formatNumber(kpis.guru?.total ?? kpis.total_guru ?? 0)} Guru · ${formatNumber(kpis.total_tendik ?? 0)} Tendik`,
+              ctaText: 'Rincian SDM',
             },
             {
               title: 'Total Guru Pengajar',
@@ -923,7 +921,7 @@ export function FoundationDashboardPage() {
                     <Zap className="size-4 text-emerald-600 dark:text-emerald-400" />
                     Metrik Utama Sistem & Unit Yayasan
                   </h2>
-                  <span className="text-[10px] sm:text-xs text-slate-400 font-bold">Updated Realtime</span>
+                  <span className="text-[10px] sm:text-xs text-slate-400 font-bold">Diperbarui Terkini</span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
                   {primaryCards.map((card) => (
@@ -965,7 +963,7 @@ export function FoundationDashboardPage() {
             icon={Activity}
             title="Monitoring Operasional & Akademik"
             subtitle="Kondisi presensi guru & siswa, input nilai LMS, setoran tahfizh, dan mutaba'ah ibadah"
-            badge="Harian & Real-time"
+            badge="Harian & Terkini"
           />
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
@@ -1180,16 +1178,16 @@ export function FoundationDashboardPage() {
 
             {/* Chart 2: Monitoring Mutaba'ah Ibadah */}
             <div className="relative overflow-hidden rounded-container border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-sm dark:border-emerald-600/35 dark:bg-card-dark lg:col-span-3 flex flex-col justify-between h-full">
-              <div className="flex items-center justify-between border-b border-emerald-500/20 bg-emerald-500/10 dark:bg-emerald-950/40 px-3.5 sm:px-4 py-3 min-h-[72px] h-[72px]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-500/20 bg-emerald-500/10 dark:bg-emerald-950/40 px-3.5 sm:px-4 py-3 min-h-[72px]">
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                     <HeartHandshake className="size-4 text-white" strokeWidth={2.2} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-bold text-emerald-900 dark:text-emerald-200 leading-tight truncate" title="Ibadah Harian">
+                    <h3 className="text-sm font-bold text-emerald-900 dark:text-emerald-200 leading-snug" title="Ibadah Harian">
                       Ibadah Harian
                     </h3>
-                    <p className="text-[11px] text-emerald-700/80 dark:text-emerald-400/80 font-medium mt-0.5 truncate leading-tight" title="Tingkat kelengkapan mutaba'ah siswa">
+                    <p className="text-[11px] text-emerald-700/80 dark:text-emerald-400/80 font-medium mt-0.5 leading-snug" title="Tingkat kelengkapan mutaba'ah siswa">
                       Tingkat kelengkapan mutaba'ah siswa
                     </p>
                   </div>
@@ -1289,16 +1287,16 @@ export function FoundationDashboardPage() {
 
             {/* Chart 3: Distribusi Prestasi Siswa */}
             <div className="relative overflow-hidden rounded-container border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-sm dark:border-emerald-600/35 dark:bg-card-dark lg:col-span-3 flex flex-col justify-between h-full">
-              <div className="flex items-center justify-between border-b border-emerald-500/20 bg-emerald-500/10 dark:bg-emerald-950/40 px-3.5 sm:px-4 py-3 min-h-[72px] h-[72px]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-500/20 bg-emerald-500/10 dark:bg-emerald-950/40 px-3.5 sm:px-4 py-3 min-h-[72px]">
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                     <Award className="size-4 text-white" strokeWidth={2.2} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-bold text-emerald-900 dark:text-emerald-200 leading-tight truncate" title="Distribusi Prestasi Siswa">
+                    <h3 className="text-sm font-bold text-emerald-900 dark:text-emerald-200 leading-snug" title="Distribusi Prestasi Siswa">
                       Distribusi Prestasi Siswa
                     </h3>
-                    <p className="text-[11px] text-emerald-700/80 dark:text-emerald-400/80 font-medium mt-0.5 truncate leading-tight" title="Kategori capaian prestasi terdaftar">
+                    <p className="text-[11px] text-emerald-700/80 dark:text-emerald-400/80 font-medium mt-0.5 leading-snug" title="Kategori capaian prestasi terdaftar">
                       Kategori capaian prestasi terdaftar
                     </p>
                   </div>

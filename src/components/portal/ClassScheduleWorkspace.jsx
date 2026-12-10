@@ -454,9 +454,9 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  </div>
 
  {/* 4 Tombol Segmentasi HeroUI Style */}
- <div className="flex items-center gap-1.5 p-1.5 rounded-[22px] bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-300 dark:border-emerald-700/80/70 overflow-x-auto no-scrollbar shadow-md shadow-emerald-500/10">
+ <div className="flex items-center gap-1.5 p-1.5 rounded-[22px] bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-300 dark:border-emerald-700/80 overflow-x-auto no-scrollbar shadow-md shadow-emerald-500/10">
  {[
- { id: 'kbm', label: 'Jadwal Harian', icon: CalendarDays, desc: 'Per Hari & Realtime' },
+ { id: 'kbm', label: 'Jadwal Harian', icon: CalendarDays, desc: 'Per Hari & Terkini' },
  { id: 'semua', label: 'Semua Jadwal', icon: LayoutGrid, desc: 'Tabel Matriks Mingguan' },
  { id: 'exam', label: 'Jadwal Ujian (PTS/PAS)', icon: FileCheck2, desc: 'Jadwal Evaluasi' },
  { id: 'rekap', label: 'Rekap Jam Belajar (JP)', icon: Clock, desc: 'Alokasi Semester' },
@@ -594,8 +594,8 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  setSelectedDay(newD.getDay())
  }
  }}
- className="w-40"
- inputClassName="h-8 text-xs font-black text-emerald-950 dark:text-emerald-200"
+ className="w-52"
+ inputClassName="text-xs font-bold text-emerald-950 dark:text-emerald-200"
  />
  </div>
  </div>
@@ -688,25 +688,25 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  onPress={() => setSelectedSubject('all')}
  className="font-bold text-xs h-7"
  >
- Reset Mapel
+ Atur Ulang Mapel
  </HeroButton>
  )}
  </div>
 
  <div className="relative min-w-[240px]">
- <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+ <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
  <input
  type="text"
  value={search}
  onChange={(e) => setSearch(e.target.value)}
  placeholder="Cari pelajaran, guru, atau ruang..."
- className="h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50 pl-8 pr-3 text-xs outline-none focus:border-emerald-500 focus:bg-white dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-9 pr-8 text-xs font-bold text-slate-800 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-800 dark:text-slate-200 shadow-xs"
  />
  {search && (
  <button
  type="button"
  onClick={() => setSearch('')}
- className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600"
+ className="absolute right-2.5 top-3 text-slate-400 hover:text-slate-600"
  >
  <X className="h-3.5 w-3.5" />
  </button>
@@ -738,7 +738,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
 
  <div className="flex items-center gap-2">
  <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-black text-xs">
- Realtime Monitoring
+ Pemantauan Langsung
  </span>
  </div>
  </div>
@@ -1210,7 +1210,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  </div>
 
  {/* Legend & Tips Matriks Semua Jadwal */}
- <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-emerald-200/80 dark:border-emerald-700/80/60 text-xs">
+ <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-emerald-200/80 dark:border-emerald-700/80 text-xs">
  <div className="flex flex-wrap items-center gap-3">
  <span className="font-black text-slate-700 dark:text-slate-300">Kategori Warna:</span>
  <div className="flex items-center gap-1.5">

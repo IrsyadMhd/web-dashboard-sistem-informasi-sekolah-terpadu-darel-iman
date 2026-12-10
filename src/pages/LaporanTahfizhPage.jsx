@@ -643,7 +643,7 @@ export default function LaporanTahfizhPage() {
         <motion.div variants={itemVariants} initial="hidden" animate="visible" className="print:hidden">
           <HeroUiHeader
             title="Laporan Rekap Tahfizh & Mutabaah"
-            subtitle="Rekapitulasi setoran hafalan Al-Qur’an harian, tilawah, murajaah, dan capaian santri dari data backend."
+            subtitle="Rekapitulasi setoran hafalan Al-Qur’an harian, tilawah, murajaah, dan capaian santri dari sistem terpadu."
             badge="Laporan Tahfizh & Mutabaah"
             icon={BookOpen}
             actions={
@@ -770,7 +770,7 @@ export default function LaporanTahfizhPage() {
  value={search}
  onChange={(e) => setSearch(e.target.value)}
  placeholder="Ketik nama santri, NIS, atau surah..."
- className="w-full rounded-xl border-2 border-[#b6f6d9] bg-white pl-10 pr-4 py-2 text-xs font-semibold text-slate-800 placeholder:text-slate-400/80 transition-all duration-200 hover:border-emerald-300 focus:border-[#059669] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#059669]/12 dark:border-emerald-700/80/80 dark:bg-slate-900/50 dark:text-slate-100 dark:hover:border-emerald-600/80 dark:focus:border-[#10B981] dark:focus:bg-slate-900 dark:focus:ring-[#10B981]/20"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-white pl-10 pr-4 text-xs font-bold text-slate-800 placeholder:text-slate-400/80 transition-all duration-200 hover:border-emerald-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-700/80 dark:bg-slate-900/50 dark:text-slate-100 dark:hover:border-emerald-600/80 dark:focus:border-emerald-500 dark:focus:bg-slate-900 dark:focus:ring-emerald-500/20 shadow-xs"
  />
  </div>
  </div>
@@ -805,7 +805,7 @@ export default function LaporanTahfizhPage() {
  className="w-full sm:w-auto sm:ml-auto inline-flex items-center justify-center gap-1.5 h-9 rounded-xl border-2 border-emerald-300 bg-emerald-100/90 hover:bg-emerald-200 px-3.5 text-xs font-extrabold text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 transition-colors cursor-pointer"
  >
  <RotateCcw className="h-3.5 w-3.5 shrink-0" />
- <span>Reset</span>
+ <span>Atur Ulang</span>
  </button>
  </div>
  </div>
@@ -929,7 +929,7 @@ export default function LaporanTahfizhPage() {
  value={perPage}
  onChange={(e) => setPerPage(Number(e.target.value))}
  aria-label="Baris per halaman"
- className="h-9 cursor-pointer appearance-none rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white pl-2.5 pr-8 text-xs font-bold text-slate-700 focus:border-[#059669] focus:outline-none focus:ring-2 focus:ring-[#059669]/20 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200"
+ className="h-10 cursor-pointer appearance-none rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white pl-2.5 pr-8 text-xs font-bold text-slate-700 focus:border-[#059669] focus:outline-none focus:ring-2 focus:ring-[#059669]/20 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200"
  >
  <option value={10}>10</option>
  <option value={20}>20</option>

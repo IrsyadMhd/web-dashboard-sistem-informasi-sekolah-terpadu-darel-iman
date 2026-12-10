@@ -127,7 +127,7 @@ export default function SetoranStatusModal({
       zIndex={70}
       subHeader={
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50/80 dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 px-6 py-3">
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-white/80 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 w-fit">
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 w-fit shadow-2xs">
             <button
               type="button"
               onClick={() => setActiveTab('sudah')}
@@ -166,7 +166,7 @@ export default function SetoranStatusModal({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={activeTab === 'sudah' ? 'Cari santri, NIS, kelas, atau surah...' : 'Cari santri atau wali...'}
-              className="h-9.5 w-full pl-9 pr-8 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 focus:outline-none focus:border-emerald-500 text-slate-900 dark:text-white placeholder:text-slate-400"
+              className="h-10 w-full pl-9 pr-8 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-900 dark:text-white placeholder:text-slate-400 shadow-xs"
             />
             {search && (
               <button

@@ -327,9 +327,7 @@ export default function DisciplineSupervisionSection() {
  setSelectedClassId('all')
  setSortBy('points_desc')
  }}
- >
- Reset Filter
- </HeroButton>
+ >Atur Ulang Filter</HeroButton>
  )}
  </div>
 

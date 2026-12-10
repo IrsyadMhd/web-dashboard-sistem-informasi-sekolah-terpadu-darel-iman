@@ -1,3 +1,4 @@
+import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
 import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import { SmartScrollFab } from "../components/common"
@@ -284,142 +285,6 @@ const getAttendanceBadgeVariant = (status) => {
  return 'secondary'
 }
 
-function HeroUiFilterSelect({
- value,
- onChange,
- options = [],
- placeholder = 'Pilih...',
- disabled = false,
- searchable = false,
- widthClass = 'min-w-[150px]',
- icon: Icon = null,
-}) {
- const [isOpen, setIsOpen] = useState(false)
- const [openUpwards, setOpenUpwards] = useState(false)
- const [search, setSearch] = useState('')
- const containerRef = useRef(null)
-
- useEffect(() => {
- const handleClickOutside = (e) => {
- if (containerRef.current && !containerRef.current.contains(e.target)) {
- setIsOpen(false)
- }
- }
- document.addEventListener('mousedown', handleClickOutside)
- return () => document.removeEventListener('mousedown', handleClickOutside)
- }, [])
-
- const handleToggle = () => {
- if (disabled) return
- if (!isOpen && containerRef.current) {
- const rect = containerRef.current.getBoundingClientRect()
- const spaceBelow = window.innerHeight - rect.bottom
- const spaceAbove = rect.top
- // Bila ruang di bawah < 240px dan ruang di atas lebih leluasa, buka ke atas
- setOpenUpwards(spaceBelow < 240 && spaceAbove > spaceBelow)
- setSearch('')
- }
- setIsOpen((prev) => !prev)
- }
-
- const selectedOption = options.find((opt) => String(opt.value) === String(value))
- const filteredOptions = searchable || options.length > 5
- ? options.filter((opt) => String(opt.label).toLowerCase().includes(search.toLowerCase()))
- : options
-
- const hasValue = value !== '' && value !== 'semua' && value !== undefined && value !== null
-
- return (
- <div ref={containerRef} className={`relative ${isOpen ? 'z-[60]' : 'z-10'} ${widthClass}`}>
- <button
- type="button"
- disabled={disabled}
- onClick={handleToggle}
- className={`w-full h-10 flex items-center justify-between gap-2 rounded-xl border-2 px-3 text-xs font-bold shadow-xs transition-all duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${
- isOpen
- ? 'border-emerald-500 bg-white ring-2 ring-emerald-500/20 dark:border-emerald-500 dark:bg-slate-900 dark:ring-emerald-400/20 text-slate-900 dark:text-white'
- : hasValue
- ? 'border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/70 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200'
- : 'border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:border-emerald-400'
- }`}
- >
- <span className="flex items-center gap-2 truncate">
- {Icon && (
- <Icon
- className={`size-3.5 shrink-0 transition-colors ${
- hasValue ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'
- }`}
- />
- )}
- <span className="truncate">{selectedOption ? selectedOption.label : placeholder}</span>
- </span>
- <ChevronDown
- className={`size-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${
- isOpen ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''
- }`}
- />
- </button>
-
- <AnimatePresence>
- {isOpen && (
- <motion.div
- initial={{ opacity: 0, y: openUpwards ? 6 : -6, scale: 0.98 }}
- animate={{ opacity: 1, y: 0, scale: 1 }}
- exit={{ opacity: 0, y: openUpwards ? 6 : -6, scale: 0.98 }}
- transition={{ duration: 0.15, ease: 'easeOut' }}
- className={`absolute left-0 ${
- openUpwards ? 'bottom-full mb-1.5' : 'top-full mt-1.5'
- } z-[100] w-full min-w-[210px] overflow-hidden rounded-xl border border-emerald-200/80 bg-white/95 dark:bg-[#182232]/95 backdrop-blur-md p-1.5 shadow-2xl shadow-sm dark:border-emerald-800/60 dark:shadow-black/60`}
- >
- {(searchable || options.length > 5) && (
- <div className="mb-1.5 px-1 pt-1 border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-1.5">
- <div className="relative">
- <Search className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
- <input
- type="text"
- value={search}
- onChange={(e) => setSearch(e.target.value)}
- placeholder="Cari..."
- className="w-full rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-900/60 pl-8 pr-2.5 py-1 text-xs text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:border-emerald-200/80 focus:outline-none focus:ring-1 focus:ring-emerald-500"
- autoFocus
- />
- </div>
- </div>
- )}
- <div className="max-h-56 overflow-y-auto space-y-0.5 pr-0.5">
- {filteredOptions.length === 0 ? (
- <div className="py-3 text-center text-xs text-slate-400 font-medium">Tidak ada pilihan</div>
- ) : (
- filteredOptions.map((opt) => {
- const isSelected = String(opt.value) === String(value)
- return (
- <button
- key={String(opt.value)}
- type="button"
- onClick={() => {
- onChange(opt.value)
- setIsOpen(false)
- setSearch('')
- }}
- className={`flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer ${
- isSelected
- ? 'bg-emerald-50 text-emerald-800 font-bold dark:bg-emerald-950/70 dark:text-emerald-300'
- : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-200 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 font-medium'
- }`}
- >
- <span className="truncate">{opt.label}</span>
- {isSelected && <Check className="size-3.5 text-emerald-600 shrink-0" />}
- </button>
- )
- })
- )}
- </div>
- </motion.div>
- )}
- </AnimatePresence>
- </div>
- )
-}
 
 export default function RekapAbsensiGerbangPage() {
  const { user } = useAuthStore()
@@ -1308,7 +1173,7 @@ export default function RekapAbsensiGerbangPage() {
 
  <HeroUiHeader
         title="Rekapitulasi & Scanner Presensi Gerbang"
-        subtitle="Terminal pemindaian langsung (RFID / Barcode / QR Code) serta rekapitulasi data kehadiran dan kepulangan siswa secara real-time."
+        subtitle="Terminal pemindaian langsung (RFID / Barcode / QR Code) serta rekapitulasi data kehadiran dan kepulangan siswa secara langsung."
         badge="Rekap & Scanner Gerbang"
         icon={Clock}
         className="mb-6"
@@ -1747,7 +1612,7 @@ export default function RekapAbsensiGerbangPage() {
  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-3.5 dark:border-emerald-800/60 dark:bg-slate-900/50 text-xs text-slate-600 dark:text-slate-300">
  <div className="flex items-center gap-2 font-bold text-emerald-800 dark:text-emerald-300 mb-1">
  <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
- <span>Sinkronisasi Otomatis Real-Time</span>
+ <span>Sinkronisasi Otomatis Terkini</span>
  </div>
  <p className="leading-relaxed">
  Setiap kali pemindaian berhasil, rekapitulasi data tabel di bawah serta grafik kehadiran akan terbarui secara instan tanpa perlu memuat ulang halaman.
@@ -1814,14 +1679,14 @@ export default function RekapAbsensiGerbangPage() {
  {/* Col 1: Filter Laporan */}
  <article className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] space-y-4 flex flex-col justify-between h-full">
  <div>
-                  <div className="flex items-center justify-between gap-2 mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-xs">
                         <Filter className="size-4" />
                       </div>
                       <div className="min-w-0">
-                        <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">Filter Laporan Gerbang</h2>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 truncate">Periode, unit, kelas &amp; data siswa</p>
+                        <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">Filter Laporan Gerbang</h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Periode, unit, kelas &amp; data siswa</p>
                       </div>
                     </div>
                     <button
@@ -1830,13 +1695,13 @@ export default function RekapAbsensiGerbangPage() {
                       className="inline-flex items-center gap-1.5 h-8 rounded-lg border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 dark:text-emerald-200 px-2.5 text-xs font-extrabold transition active:scale-95 shrink-0 cursor-pointer shadow-xs"
                     >
                       <RefreshCcw className="size-3 text-emerald-700 dark:text-emerald-400" />
-                      <span>Reset</span>
+                      <span>Atur Ulang</span>
                     </button>
                   </div>
 
  <div className="space-y-3">
  {/* Baris 1: Periode Waktu & Status Presensi */}
- <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <div className="grid grid-cols-1 2xl:grid-cols-2 gap-2.5">
  <div>
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
  Periode Waktu
@@ -1881,7 +1746,7 @@ export default function RekapAbsensiGerbangPage() {
  </div>
 
  {/* Baris 2: Tanggal Mulai & Tanggal Selesai */}
- <div className="grid grid-cols-2 gap-2.5">
+ <div className="grid grid-cols-1 2xl:grid-cols-2 gap-2.5">
  <div className="relative z-20">
  <label htmlFor="gerbang-from" className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Tanggal Mulai</label>
  <DatePicker
@@ -2058,14 +1923,14 @@ export default function RekapAbsensiGerbangPage() {
  {/* Col 3: Distribusi Status Gerbang */}
  <article className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] flex flex-col justify-between h-full">
  <div>
-                  <div className="flex items-center justify-between gap-2 mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-xs">
                         <ChartPieIcon className="size-4" />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">Distribusi Absensi</h3>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 truncate">Proporsi status scan siswa</p>
+                        <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">Distribusi Absensi</h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Proporsi status scan siswa</p>
                       </div>
                     </div>
                     <AppBadge variant={loading ? 'secondary' : error ? 'danger' : metrics.hasData ? 'success' : 'secondary'} size="sm" className="shrink-0">
@@ -2494,7 +2359,7 @@ export default function RekapAbsensiGerbangPage() {
  {/* Modal Datatable */}
  <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <TableRoot className="w-full text-left text-xs">
- <TableHeader className="bg-white dark:bg-[#1B2433] border-b border-emerald-200/80 dark:border-emerald-800/60 dark:from-emerald-950/80 dark:via-teal-950/60 dark:to-emerald-950/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 font-extrabold uppercase">
+ <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/80 dark:via-teal-950/60 dark:to-emerald-950/80 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-300 font-extrabold uppercase">
  <TableRow>
  
  <TableHead className="py-2.5 px-4 text-xs">Siswa</TableHead>

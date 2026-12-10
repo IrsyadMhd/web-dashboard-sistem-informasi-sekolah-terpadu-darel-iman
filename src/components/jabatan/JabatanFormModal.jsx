@@ -275,7 +275,7 @@ export default function JabatanFormModal({
         )}
  <div className="modal-body flex min-h-0 flex-1 flex-col overflow-y-auto p-0">
  {/* Horizontal Wizard Stepper */}
- <div className="flex shrink-0 items-center justify-between gap-1 overflow-x-auto border-b border-emerald-100/80 bg-slate-50/60 p-3.5 dark:border-emerald-800/80 dark:bg-slate-900/40">
+ <div className="flex shrink-0 items-center justify-between gap-1.5 overflow-x-auto border-b border-emerald-200/80 bg-emerald-50/90 px-4 py-2.5 dark:border-emerald-800/60 dark:bg-emerald-950/40">
  {stepList.map((s) => {
  const isActive = currentStep === s.step
  const isDone = currentStep > s.step
@@ -284,16 +284,16 @@ export default function JabatanFormModal({
  key={s.step}
  type="button"
  onClick={() => setCurrentStep(s.step)}
- className={`flex flex-1 min-w-max items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold transition-all duration-200 cursor-pointer ${
+ className={`flex flex-1 min-w-max items-center justify-center gap-2 rounded-xl px-3 py-1.5 text-xs font-black transition-all duration-200 cursor-pointer active:scale-95 ${
  isActive
- ? 'bg-white dark:bg-[#1B2433] shadow-md'
+ ? 'bg-emerald-600 text-white shadow-xs'
  : isDone
- ? 'bg-emerald-50/80 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60'
- : 'bg-white text-slate-500 border border-emerald-200/80 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-900 dark:border-emerald-800/60 dark:text-slate-400'
+ ? 'bg-emerald-100/80 text-emerald-800 hover:bg-emerald-200/70 dark:bg-emerald-900/50 dark:text-emerald-200'
+ : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
  }`}
  >
- <span className={`flex h-5 w-5 items-center justify-center rounded-full text-xs font-extrabold ${
- isActive ? 'bg-white/20' : isDone ? 'bg-emerald-200 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200' : 'bg-slate-100 text-slate-600 dark:bg-emerald-950/60 dark:text-emerald-300'
+ <span className={`flex h-5 w-5 items-center justify-center rounded-md text-[10px] font-black ${
+ isActive ? 'bg-white text-emerald-800' : isDone ? 'bg-emerald-600 text-white' : 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
  }`}>
  {s.step}
  </span>

@@ -22,8 +22,8 @@ export function StandardSubTabs({
 			aria-label="Navigasi Sub-Tab"
 			className={cn(
 				isButtonMode
-					? 'inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar max-w-full shrink-0'
-					: 'flex w-full items-center gap-1.5 p-1.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs overflow-x-auto no-scrollbar max-w-full',
+					? 'inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar max-w-full shrink-0'
+					: 'flex w-full items-center gap-1.5 p-1.5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar max-w-full',
 				className
 			)}
 			{...props}

@@ -1,3 +1,4 @@
+import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
 import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import {
   motion,
@@ -71,144 +72,6 @@ import {
   MasterStatCard
 } from '../components/master-data'
 
-// ── HEROUI FILTER BAR SELECT DROPDOWN COMPONENT ──
-function HeroUiFilterSelect({
- value,
- onChange,
- options = [],
- placeholder = 'Pilih...',
- icon: IconComponent = null,
- className = '',
- popoverWidth = 'min-w-[180px]',
- searchable = false,
- disabled = false,
-}) {
- const [isOpen, setIsOpen] = useState(false)
- const [search, setSearch] = useState('')
- const containerRef = React.useRef(null)
-
- useEffect(() => {
- function handleClickOutside(event) {
- if (containerRef.current && !containerRef.current.contains(event.target)) {
- setIsOpen(false)
- }
- }
- if (isOpen) {
- document.addEventListener('mousedown', handleClickOutside)
- }
- return () => {
- document.removeEventListener('mousedown', handleClickOutside)
- }
- }, [isOpen])
-
- const selectedOption = useMemo(() => {
- return options.find((opt) => String(opt.value) === String(value))
- }, [options, value])
-
- const filteredOptions = useMemo(() => {
- if (!searchable || !search.trim()) return options
- const q = search.toLowerCase()
- return options.filter((opt) =>
- opt.label && String(opt.label).toLowerCase().includes(q)
- )
- }, [options, search, searchable])
-
- return (
- <div className={`relative ${className}`} ref={containerRef}>
- <button
- type="button"
- disabled={disabled}
- onClick={() => {
- if (!disabled) {
- setIsOpen((prev) => !prev)
- setSearch('')
- }
- }}
- className={`h-10 w-full flex items-center justify-between gap-2 rounded-xl border-2 px-3 text-xs font-bold transition-all duration-200 cursor-pointer ${disabled
- ? 'border-[#b6f6d9]/60 bg-slate-100 text-slate-400 dark:border-emerald-800/60 dark:bg-slate-800/60 cursor-not-allowed'
- : isOpen
- ? 'border-emerald-500 bg-white ring-2 ring-emerald-500/20 dark:border-[#10B981] dark:bg-[#111827] dark:ring-[#10B981]/20 text-slate-900 dark:text-white shadow-xs'
- : value !== '' && value !== undefined && value !== null && value !== 'all'
- ? 'border-[#b6f6d9] bg-emerald-50/50 text-emerald-900 dark:border-emerald-700/80 dark:bg-emerald-950/40 dark:text-emerald-200'
- : 'border-[#b6f6d9] bg-white text-slate-800 hover:border-emerald-400 dark:border-emerald-700/80 dark:bg-[#111827] dark:text-slate-100 dark:hover:border-emerald-600/80'
- }`}
- >
- <div className="flex items-center gap-1.5 truncate">
- {IconComponent && (
- <IconComponent className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
- <span className="truncate">
- {selectedOption ? selectedOption.label : placeholder}
- </span>
- </div>
- <ChevronDown
- className={`size-3.5 text-slate-400 dark:text-slate-500 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''
- }`}
- />
- </button>
-
- <AnimatePresence>
- {isOpen && (
- <motion.div
- initial={{ opacity: 0, scale: 0.96, y: -4 }}
- animate={{ opacity: 1, scale: 1, y: 0 }}
- exit={{ opacity: 0, scale: 0.96, y: -4 }}
- transition={{ duration: 0.15, ease: 'easeOut' }}
- className={`absolute left-0 top-full mt-1.5 z-[90] ${popoverWidth} overflow-hidden rounded-xl border border-emerald-200/80 bg-white/95 backdrop-blur-md shadow-2xl dark:border-emerald-700/80/80 dark:bg-[#182232]/95`}
- >
- {searchable && options.length > 5 && (
- <div className="p-2 border-b border-emerald-200/80 dark:border-emerald-800/60">
- <div className="relative">
- <Search className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
- <input
- type="text"
- value={search}
- onChange={(e) => setSearch(e.target.value)}
- placeholder="Cari..."
- className="w-full rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/60 pl-8 pr-2.5 py-1 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-[#059669] focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
- autoFocus
- />
- </div>
- </div>
- )}
-
- <div className="max-h-56 overflow-y-auto p-1.5 space-y-0.5">
- {filteredOptions.length === 0 ? (
- <div className="px-3 py-3 text-center text-xs text-slate-400">
- Tidak ada data
- </div>
- ) : (
- filteredOptions.map((opt) => {
- const isSelected = String(opt.value) === String(value)
- return (
- <button
- key={String(opt.value)}
- type="button"
- disabled={opt.disabled}
- onClick={() => {
- onChange(opt.value)
- setIsOpen(false)
- }}
- className={`w-full flex items-center justify-between rounded-xl px-2.5 py-2 text-xs font-semibold transition-colors text-left cursor-pointer ${isSelected
- ? 'bg-emerald-500/15 text-emerald-900 font-bold dark:bg-emerald-500/20 dark:text-emerald-300'
- : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-300 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300'
- }`}
- >
- <span className="truncate">{opt.label}</span>
- {isSelected && (
- <Check className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 ml-1.5" />
- )}
- </button>
- )
- })
- )}
- </div>
- </motion.div>
- )}
- </AnimatePresence>
- </div>
- )
-}
 
 // ── DEFINISI TONE WARNA KARTU KPI MODERN (HEROUI SPEC) ──
 const MODERN_CARD_TONES = {
@@ -373,12 +236,12 @@ const MODERN_CARD_TONES = {
     divider: 'border-teal-100 dark:border-teal-900/60',
   },
   slate: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
+    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -433,14 +296,14 @@ function ModernKpiCard({
 }
 
 const emptyDoa = {
- id: '',
- nama: '',
- grup: 'Doa Harian',
- ar: '',
- tr: '',
- idn: '',
- tentang: '',
- tagInput: '',
+  id: '',
+  nama: '',
+  grup: 'Doa Harian',
+  ar: '',
+  tr: '',
+  idn: '',
+  tentang: '',
+  tagInput: '',
 }
 
 function HarmonizedDeleteModal({ isOpen, onClose, onConfirm, item, isSubmitting }) {
@@ -551,333 +414,333 @@ function HarmonizedDeleteAllModal({ isOpen, onClose, onConfirm, isSubmitting }) 
 }
 
 export default function MasterDoaPage() {
- const user = useAuthStore((state) => state.user)
- const canManageMaster = useMemo(() => {
- if (!user) return false
- const level = getUserRoleLevel(user)
- const perms = Array.isArray(user?.permissions) ? user.permissions : []
- return level <= ROLE_LEVELS.ADMIN || perms.includes('sistem.master_data')
- }, [user])
+  const user = useAuthStore((state) => state.user)
+  const canManageMaster = useMemo(() => {
+    if (!user) return false
+    const level = getUserRoleLevel(user)
+    const perms = Array.isArray(user?.permissions) ? user.permissions : []
+    return level <= ROLE_LEVELS.ADMIN || perms.includes('sistem.master_data')
+  }, [user])
 
- const [doas, setDoas] = useState([])
- const pengaturan = usePengaturanStore((state) => state.pengaturan)
- const foundationName = resolveFoundationName(pengaturan)
- const [grupOptions, setGrupOptions] = useState([])
- const [tagOptions, setTagOptions] = useState([])
- const [stats, setStats] = useState({ total_doa: 0, total_grup: 0, total_tag: 0 })
- const [loading, setLoading] = useState(true)
- const [remoteDoas, setRemoteDoas] = useState([])
- const [showRemoteCatalog, setShowRemoteCatalog] = useState(false)
- const [loadingRemote, setLoadingRemote] = useState(false)
- const [importingId, setImportingId] = useState(null)
- const [syncingAll, setSyncingAll] = useState(false)
+  const [doas, setDoas] = useState([])
+  const pengaturan = usePengaturanStore((state) => state.pengaturan)
+  const foundationName = resolveFoundationName(pengaturan)
+  const [grupOptions, setGrupOptions] = useState([])
+  const [tagOptions, setTagOptions] = useState([])
+  const [stats, setStats] = useState({ total_doa: 0, total_grup: 0, total_tag: 0 })
+  const [loading, setLoading] = useState(true)
+  const [remoteDoas, setRemoteDoas] = useState([])
+  const [showRemoteCatalog, setShowRemoteCatalog] = useState(false)
+  const [loadingRemote, setLoadingRemote] = useState(false)
+  const [importingId, setImportingId] = useState(null)
+  const [syncingAll, setSyncingAll] = useState(false)
 
- // Filters for Master Data
- const [search, setSearch] = useState('')
- const [grupFilter, setGrupFilter] = useState('all')
- const [tagFilter, setTagFilter] = useState('all')
- const [currentPage, setCurrentPage] = useState(1)
- const [perPage, setPerPage] = useState(10)
+  // Filters for Master Data
+  const [search, setSearch] = useState('')
+  const [grupFilter, setGrupFilter] = useState('all')
+  const [tagFilter, setTagFilter] = useState('all')
+  const [currentPage, setCurrentPage] = useState(1)
+  const [perPage, setPerPage] = useState(10)
 
- const formattedGrupOptions = useMemo(() => [
- { value: 'all', label: 'Semua Kategori / Grup' },
- ...grupOptions.map((g) => ({ value: g, label: g })),
- ], [grupOptions])
+  const formattedGrupOptions = useMemo(() => [
+    { value: 'all', label: 'Semua Kategori / Grup' },
+    ...grupOptions.map((g) => ({ value: g, label: g })),
+  ], [grupOptions])
 
- const formattedTagOptions = useMemo(() => [
- { value: 'all', label: 'Semua Tag' },
- ...tagOptions.map((t) => ({ value: t, label: `#${t}` })),
- ], [tagOptions])
+  const formattedTagOptions = useMemo(() => [
+    { value: 'all', label: 'Semua Tag' },
+    ...tagOptions.map((t) => ({ value: t, label: `#${t}` })),
+  ], [tagOptions])
 
- const perPageOptions = useMemo(() => [
- { value: 10, label: '10 Baris' },
- { value: 20, label: '20 Baris' },
- { value: 50, label: '50 Baris' },
- { value: 100, label: '100 Baris' },
- ], [])
+  const perPageOptions = useMemo(() => [
+    { value: 10, label: '10 Baris' },
+    { value: 20, label: '20 Baris' },
+    { value: 50, label: '50 Baris' },
+    { value: 100, label: '100 Baris' },
+  ], [])
 
- // Modal State for Add / Edit
- const [showModal, setShowModal] = useState(false)
- const [editingItem, setEditingItem] = useState(null)
- const [formData, setFormData] = useState(emptyDoa)
- const [saving, setSaving] = useState(false)
+  // Modal State for Add / Edit
+  const [showModal, setShowModal] = useState(false)
+  const [editingItem, setEditingItem] = useState(null)
+  const [formData, setFormData] = useState(emptyDoa)
+  const [saving, setSaving] = useState(false)
 
- // Modal State for Reader Detail Doa
- const [showDetailModal, setShowDetailModal] = useState(false)
- const [selectedDoa, setSelectedDoa] = useState(null)
- const [loadingDetail, setLoadingDetail] = useState(false)
+  // Modal State for Reader Detail Doa
+  const [showDetailModal, setShowDetailModal] = useState(false)
+  const [selectedDoa, setSelectedDoa] = useState(null)
+  const [loadingDetail, setLoadingDetail] = useState(false)
 
- // Modal State for Delete
- const [deleteItem, setDeleteItem] = useState(null)
- const [isDeleteOpen, setIsDeleteOpen] = useState(false)
- const [isDeleting, setIsDeleting] = useState(false)
- const [isDeleteAllOpen, setIsDeleteAllOpen] = useState(false)
- const [isDeletingAll, setIsDeletingAll] = useState(false)
+  // Modal State for Delete
+  const [deleteItem, setDeleteItem] = useState(null)
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false)
+  const [isDeleting, setIsDeleting] = useState(false)
+  const [isDeleteAllOpen, setIsDeleteAllOpen] = useState(false)
+  const [isDeletingAll, setIsDeletingAll] = useState(false)
 
- // Global Toast
- const { pushToast } = useToast()
+  // Global Toast
+  const { pushToast } = useToast()
 
- // Fetch Doa list from Backend Database
- const fetchDoas = async () => {
- setLoading(true)
- try {
- const res = await equranService.getDoas({
- grup: grupFilter !== 'all' ? grupFilter : undefined,
- tag: tagFilter !== 'all' ? tagFilter : undefined,
- search: search || undefined,
- })
+  // Fetch Doa list from Backend Database
+  const fetchDoas = async () => {
+    setLoading(true)
+    try {
+      const res = await equranService.getDoas({
+        grup: grupFilter !== 'all' ? grupFilter : undefined,
+        tag: tagFilter !== 'all' ? tagFilter : undefined,
+        search: search || undefined,
+      })
 
- if (res && res.data) {
- setDoas(res.data || [])
- setGrupOptions(res.grup_options || [])
- setTagOptions(res.tag_options || [])
- if (res.stats) {
- setStats(res.stats)
- }
- }
- } catch (e) {
- console.error('Failed loading doa data', e)
- pushToast('Gagal memuat data doa dari database', 'error')
- } finally {
- setLoading(false)
- }
- }
+      if (res && res.data) {
+        setDoas(res.data || [])
+        setGrupOptions(res.grup_options || [])
+        setTagOptions(res.tag_options || [])
+        if (res.stats) {
+          setStats(res.stats)
+        }
+      }
+    } catch (e) {
+      console.error('Failed loading doa data', e)
+      pushToast('Gagal memuat data doa dari database', 'error')
+    } finally {
+      setLoading(false)
+    }
+  }
 
- useEffect(() => {
- fetchDoas()
- }, [grupFilter, tagFilter])
+  useEffect(() => {
+    fetchDoas()
+  }, [grupFilter, tagFilter])
 
- // Load source-only catalogue. Nothing is saved until a row is imported.
- const handleOpenRemoteCatalog = async () => {
- setShowRemoteCatalog(true)
- setLoadingRemote(true)
- try {
- const res = await equranService.getRemoteDoaCatalog()
- setRemoteDoas(res.data || [])
- } catch (e) {
- console.error(e)
- pushToast('Gagal memuat katalog dari EQuran.id', 'error')
- } finally {
- setLoadingRemote(false)
- }
- }
+  // Load source-only catalogue. Nothing is saved until a row is imported.
+  const handleOpenRemoteCatalog = async () => {
+    setShowRemoteCatalog(true)
+    setLoadingRemote(true)
+    try {
+      const res = await equranService.getRemoteDoaCatalog()
+      setRemoteDoas(res.data || [])
+    } catch (e) {
+      console.error(e)
+      pushToast('Gagal memuat katalog dari EQuran.id', 'error')
+    } finally {
+      setLoadingRemote(false)
+    }
+  }
 
- const handleImportRemoteDoa = async (remoteDoa) => {
- setImportingId(remoteDoa.id)
- try {
- await equranService.importRemoteDoa(remoteDoa.id)
- await fetchDoas()
- pushToast(`“${remoteDoa.nama}” telah ditambahkan ke database.`, 'success')
- } catch (e) {
- pushToast(e.response?.data?.message || 'Gagal mengimpor data dari EQuran.id.', 'error')
- } finally {
- setImportingId(null)
- }
- }
+  const handleImportRemoteDoa = async (remoteDoa) => {
+    setImportingId(remoteDoa.id)
+    try {
+      await equranService.importRemoteDoa(remoteDoa.id)
+      await fetchDoas()
+      pushToast(`“${remoteDoa.nama}” telah ditambahkan ke database.`, 'success')
+    } catch (e) {
+      pushToast(e.response?.data?.message || 'Gagal mengimpor data dari EQuran.id.', 'error')
+    } finally {
+      setImportingId(null)
+    }
+  }
 
- const handleSyncAllFromCatalog = async () => {
- setSyncingAll(true)
- try {
- const res = await equranService.syncDoas()
- await fetchDoas()
- pushToast(res?.message || 'Seluruh koleksi doa berhasil disinkronkan.', 'success')
- setShowRemoteCatalog(false)
- } catch (e) {
- pushToast(e.response?.data?.message || 'Gagal menyinkronkan seluruh koleksi doa.', 'error')
- } finally {
- setSyncingAll(false)
- }
- }
+  const handleSyncAllFromCatalog = async () => {
+    setSyncingAll(true)
+    try {
+      const res = await equranService.syncDoas()
+      await fetchDoas()
+      pushToast(res?.message || 'Seluruh koleksi doa berhasil disinkronkan.', 'success')
+      setShowRemoteCatalog(false)
+    } catch (e) {
+      pushToast(e.response?.data?.message || 'Gagal menyinkronkan seluruh koleksi doa.', 'error')
+    } finally {
+      setSyncingAll(false)
+    }
+  }
 
- const handleDeleteAll = () => {
- setIsDeleteAllOpen(true)
- }
+  const handleDeleteAll = () => {
+    setIsDeleteAllOpen(true)
+  }
 
- const handleConfirmDeleteAll = async () => {
- setIsDeletingAll(true)
- try {
- const res = await equranService.deleteAllDoas()
- setDoas([])
- setGrupOptions([])
- setTagOptions([])
- setStats({ total_doa: 0, total_grup: 0, total_tag: 0 })
- setIsDeleteAllOpen(false)
- pushToast(res.message || 'Seluruh data doa berhasil dikosongkan.', 'success')
- } catch (e) {
- pushToast(e.response?.data?.message || 'Gagal menghapus seluruh data doa.', 'error')
- } finally {
- setIsDeletingAll(false)
- }
- }
+  const handleConfirmDeleteAll = async () => {
+    setIsDeletingAll(true)
+    try {
+      const res = await equranService.deleteAllDoas()
+      setDoas([])
+      setGrupOptions([])
+      setTagOptions([])
+      setStats({ total_doa: 0, total_grup: 0, total_tag: 0 })
+      setIsDeleteAllOpen(false)
+      pushToast(res.message || 'Seluruh data doa berhasil dikosongkan.', 'success')
+    } catch (e) {
+      pushToast(e.response?.data?.message || 'Gagal menghapus seluruh data doa.', 'error')
+    } finally {
+      setIsDeletingAll(false)
+    }
+  }
 
- // Open Detail Reader Modal
- const handleOpenDetail = async (doa) => {
- setSelectedDoa(doa)
- setShowDetailModal(true)
- setLoadingDetail(true)
+  // Open Detail Reader Modal
+  const handleOpenDetail = async (doa) => {
+    setSelectedDoa(doa)
+    setShowDetailModal(true)
+    setLoadingDetail(true)
 
- try {
- const res = await equranService.getDoaDetail(doa.id)
- if (res && res.data) {
- setSelectedDoa(res.data)
- }
- } catch (e) {
- console.error('Failed fetching doa detail:', e)
- } finally {
- setLoadingDetail(false)
- }
- }
+    try {
+      const res = await equranService.getDoaDetail(doa.id)
+      if (res && res.data) {
+        setSelectedDoa(res.data)
+      }
+    } catch (e) {
+      console.error('Failed fetching doa detail:', e)
+    } finally {
+      setLoadingDetail(false)
+    }
+  }
 
- // Open Add Modal
- const handleOpenAdd = () => {
- setEditingItem(null)
- const nextId = doas.length > 0 ? Math.max(...doas.map((d) => Number(d.id) || 0)) + 1 : 1
- setFormData({
- ...emptyDoa,
- id: nextId,
- })
- setShowModal(true)
- }
+  // Open Add Modal
+  const handleOpenAdd = () => {
+    setEditingItem(null)
+    const nextId = doas.length > 0 ? Math.max(...doas.map((d) => Number(d.id) || 0)) + 1 : 1
+    setFormData({
+      ...emptyDoa,
+      id: nextId,
+    })
+    setShowModal(true)
+  }
 
- // Open Edit Modal
- const handleOpenEdit = (doa, e) => {
- e?.stopPropagation()
- setEditingItem(doa)
- const tagsArr = Array.isArray(doa.tag) ? doa.tag : []
- setFormData({
- id: doa.id,
- nama: doa.nama || '',
- grup: doa.grup || 'Doa Harian',
- ar: doa.ar || '',
- tr: doa.tr || '',
- idn: doa.idn || '',
- tentang: doa.tentang || '',
- tagInput: tagsArr.join(', '),
- })
- setShowModal(true)
- }
+  // Open Edit Modal
+  const handleOpenEdit = (doa, e) => {
+    e?.stopPropagation()
+    setEditingItem(doa)
+    const tagsArr = Array.isArray(doa.tag) ? doa.tag : []
+    setFormData({
+      id: doa.id,
+      nama: doa.nama || '',
+      grup: doa.grup || 'Doa Harian',
+      ar: doa.ar || '',
+      tr: doa.tr || '',
+      idn: doa.idn || '',
+      tentang: doa.tentang || '',
+      tagInput: tagsArr.join(', '),
+    })
+    setShowModal(true)
+  }
 
- // Submit Handler for Modal
- const handleSave = async (e) => {
- e.preventDefault()
- setSaving(true)
+  // Submit Handler for Modal
+  const handleSave = async (e) => {
+    e.preventDefault()
+    setSaving(true)
 
- try {
- const tagsArray = formData.tagInput
- ? formData.tagInput.split(',').map((t) => t.trim()).filter(Boolean)
- : []
+    try {
+      const tagsArray = formData.tagInput
+        ? formData.tagInput.split(',').map((t) => t.trim()).filter(Boolean)
+        : []
 
- const payload = {
- id: Number(formData.id),
- nama: formData.nama,
- grup: formData.grup,
- ar: formData.ar,
- tr: formData.tr,
- idn: formData.idn,
- tentang: formData.tentang,
- tag: tagsArray,
- }
+      const payload = {
+        id: Number(formData.id),
+        nama: formData.nama,
+        grup: formData.grup,
+        ar: formData.ar,
+        tr: formData.tr,
+        idn: formData.idn,
+        tentang: formData.tentang,
+        tag: tagsArray,
+      }
 
- if (editingItem) {
- await equranService.updateDoa(editingItem.id, payload)
- pushToast('Data doa berhasil diperbarui', 'success')
- } else {
- await equranService.createDoa(payload)
- pushToast('Doa baru berhasil ditambahkan ke database', 'success')
- }
+      if (editingItem) {
+        await equranService.updateDoa(editingItem.id, payload)
+        pushToast('Data doa berhasil diperbarui', 'success')
+      } else {
+        await equranService.createDoa(payload)
+        pushToast('Doa baru berhasil ditambahkan ke database', 'success')
+      }
 
- setShowModal(false)
- fetchDoas()
- } catch (e) {
- console.error(e)
- const errMessage = e.response?.data?.message || 'Gagal menyimpan data doa. Periksa form input.'
- pushToast(errMessage, 'error')
- } finally {
- setSaving(false)
- }
- }
+      setShowModal(false)
+      fetchDoas()
+    } catch (e) {
+      console.error(e)
+      const errMessage = e.response?.data?.message || 'Gagal menyimpan data doa. Periksa form input.'
+      pushToast(errMessage, 'error')
+    } finally {
+      setSaving(false)
+    }
+  }
 
- // Delete Doa
- const handleDelete = (doa, e) => {
- e?.stopPropagation()
- setDeleteItem(doa)
- setIsDeleteOpen(true)
- }
+  // Delete Doa
+  const handleDelete = (doa, e) => {
+    e?.stopPropagation()
+    setDeleteItem(doa)
+    setIsDeleteOpen(true)
+  }
 
- const handleConfirmDelete = async () => {
- if (!deleteItem) return
- setIsDeleting(true)
- try {
- await equranService.deleteDoa(deleteItem.id)
- pushToast('Doa berhasil dihapus dari database', 'success')
- setIsDeleteOpen(false)
- setDeleteItem(null)
- fetchDoas()
- } catch (e) {
- console.error(e)
- pushToast('Gagal menghapus data doa', 'error')
- } finally {
- setIsDeleting(false)
- }
- }
+  const handleConfirmDelete = async () => {
+    if (!deleteItem) return
+    setIsDeleting(true)
+    try {
+      await equranService.deleteDoa(deleteItem.id)
+      pushToast('Doa berhasil dihapus dari database', 'success')
+      setIsDeleteOpen(false)
+      setDeleteItem(null)
+      fetchDoas()
+    } catch (e) {
+      console.error(e)
+      pushToast('Gagal menghapus data doa', 'error')
+    } finally {
+      setIsDeleting(false)
+    }
+  }
 
- // Debounced search for smooth typing without jitter
- const debouncedSearch = useDebounce(search, 350)
+  // Debounced search for smooth typing without jitter
+  const debouncedSearch = useDebounce(search, 350)
 
- // Filtered Doa List for Search Input
- const filteredDoas = useMemo(() => {
- const s = debouncedSearch.trim().toLowerCase()
- return doas.filter((d) => {
- const matchSearch =
- !s ||
- d.nama?.toLowerCase().includes(s) ||
- d.grup?.toLowerCase().includes(s) ||
- d.tr?.toLowerCase().includes(s) ||
- d.idn?.toLowerCase().includes(s) ||
- d.tentang?.toLowerCase().includes(s) ||
- String(d.id).includes(s) ||
- (Array.isArray(d.tag) && d.tag.some((t) => t.toLowerCase().includes(s)))
+  // Filtered Doa List for Search Input
+  const filteredDoas = useMemo(() => {
+    const s = debouncedSearch.trim().toLowerCase()
+    return doas.filter((d) => {
+      const matchSearch =
+        !s ||
+        d.nama?.toLowerCase().includes(s) ||
+        d.grup?.toLowerCase().includes(s) ||
+        d.tr?.toLowerCase().includes(s) ||
+        d.idn?.toLowerCase().includes(s) ||
+        d.tentang?.toLowerCase().includes(s) ||
+        String(d.id).includes(s) ||
+        (Array.isArray(d.tag) && d.tag.some((t) => t.toLowerCase().includes(s)))
 
- const matchGrup = grupFilter === 'all' || d.grup?.toLowerCase() === grupFilter.toLowerCase()
- const matchTag = tagFilter === 'all' || (Array.isArray(d.tag) && d.tag.includes(tagFilter))
+      const matchGrup = grupFilter === 'all' || d.grup?.toLowerCase() === grupFilter.toLowerCase()
+      const matchTag = tagFilter === 'all' || (Array.isArray(d.tag) && d.tag.includes(tagFilter))
 
- return matchSearch && matchGrup && matchTag
- })
- }, [doas, debouncedSearch, grupFilter, tagFilter])
+      return matchSearch && matchGrup && matchTag
+    })
+  }, [doas, debouncedSearch, grupFilter, tagFilter])
 
- // Pagination calculation
- const totalPages = Math.max(1, Math.ceil(filteredDoas.length / perPage))
- const paginatedDoas = useMemo(() => {
- const start = (currentPage - 1) * perPage
- return filteredDoas.slice(start, start + perPage)
- }, [filteredDoas, currentPage, perPage])
+  // Pagination calculation
+  const totalPages = Math.max(1, Math.ceil(filteredDoas.length / perPage))
+  const paginatedDoas = useMemo(() => {
+    const start = (currentPage - 1) * perPage
+    return filteredDoas.slice(start, start + perPage)
+  }, [filteredDoas, currentPage, perPage])
 
- const handleResetFilter = () => {
- setSearch('')
- setGrupFilter('all')
- setTagFilter('all')
- setCurrentPage(1)
- }
+  const handleResetFilter = () => {
+    setSearch('')
+    setGrupFilter('all')
+    setTagFilter('all')
+    setCurrentPage(1)
+  }
 
- // Computed Stats
- const displayStats = useMemo(() => {
- const totalHadits = doas.filter((d) => d.tentang && d.tentang.trim().length > 0).length
- return {
- totalDoa: doas.length,
- totalGrup: grupOptions.length || [...new Set(doas.map((d) => d.grup).filter(Boolean))].length,
- totalTag: tagOptions.length || [...new Set(doas.flatMap((d) => d.tag || []).filter(Boolean))].length,
- totalHadits,
- }
- }, [doas, grupOptions, tagOptions])
+  // Computed Stats
+  const displayStats = useMemo(() => {
+    const totalHadits = doas.filter((d) => d.tentang && d.tentang.trim().length > 0).length
+    return {
+      totalDoa: doas.length,
+      totalGrup: grupOptions.length || [...new Set(doas.map((d) => d.grup).filter(Boolean))].length,
+      totalTag: tagOptions.length || [...new Set(doas.flatMap((d) => d.tag || []).filter(Boolean))].length,
+      totalHadits,
+    }
+  }, [doas, grupOptions, tagOptions])
 
- const filteredRemoteDoas = useMemo(() => {
- const term = search.trim().toLowerCase()
- if (!term) return remoteDoas
- return remoteDoas.filter((doa) => [doa.id, doa.nama, doa.grup, doa.kategori, doa.tr, doa.idn]
- .some((value) => String(value || '').toLowerCase().includes(term)))
- }, [remoteDoas, search])
+  const filteredRemoteDoas = useMemo(() => {
+    const term = search.trim().toLowerCase()
+    if (!term) return remoteDoas
+    return remoteDoas.filter((doa) => [doa.id, doa.nama, doa.grup, doa.kategori, doa.tr, doa.idn]
+      .some((value) => String(value || '').toLowerCase().includes(term)))
+  }, [remoteDoas, search])
 
- const importedDoaIds = useMemo(() => new Set(doas.map((doa) => Number(doa.id))), [doas])
+  const importedDoaIds = useMemo(() => new Set(doas.map((doa) => Number(doa.id))), [doas])
 
   const doaColumns = useMemo(
     () => [
@@ -1041,11 +904,11 @@ export default function MasterDoaPage() {
     [canManageMaster, doas, filteredDoas, foundationName, handleOpenRemoteCatalog, handleOpenAdd, handleDeleteAll, pushToast]
   )
 
- return (
- <PageContainer maxW="7xl">
- <AppBreadcrumb className="mb-6" items={[{ label: 'Master Data', href: '/dashboard' }, { label: 'Doa Harian' }]} />
+  return (
+    <PageContainer maxW="7xl">
+      <AppBreadcrumb className="mb-6" items={[{ label: 'Master Data', href: '/dashboard' }, { label: 'Doa Harian' }]} />
 
- {/* Modern Hero Header Banner */}
+      {/* Modern Hero Header Banner */}
       <HeroUiHeader
         title="Master Doa & Dzikir Yaumiyah"
         subtitle="Kumpulan doa harian santri/siswa beserta teks Arab, transliterasi Latin, terjemahan Indonesia, dan referensi hadits."
@@ -1055,47 +918,47 @@ export default function MasterDoaPage() {
         className="mb-6"
       />
 
- <MasterDataPage className="doa-master-page space-y-6" hideBreadcrumb>
- {/* Summary Cards Grid (ModernKpiCard with MODERN_CARD_TONES & Ambient Glow) */}
- <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
- <ModernKpiCard
- label="Total Doa DB"
- value={displayStats.totalDoa}
- subtext="Tersimpan di database"
- tag="Database"
- icon={Layers}
- tone="emerald"
- ctaText="Semua Doa"
- onClick={() => { setGrupFilter('all'); setTagFilter('all'); setCurrentPage(1) }}
- />
- <ModernKpiCard
- label="Kategori / Grup"
- value={displayStats.totalGrup}
- subtext="Grup doa harian santri"
- tag="Grup Doa"
- icon={Bookmark}
- tone="blue"
- ctaText="Daftar Grup"
- />
- <ModernKpiCard
- label="Total Tag Unik"
- value={displayStats.totalTag}
- subtext="Tag kata kunci pencarian"
- tag="Keywords"
- icon={Tag}
- tone="purple"
- ctaText="Semua Tag"
- />
- <ModernKpiCard
- label="Referensi Hadits"
- value={displayStats.totalHadits}
- subtext="Disertai sumber hadits shahih"
- tag="Shahih"
- icon={ShieldCheck}
- tone="amber"
- ctaText="Doa Berhadits"
- />
- </div>
+      <MasterDataPage className="doa-master-page space-y-6" hideBreadcrumb>
+        {/* Summary Cards Grid (ModernKpiCard with MODERN_CARD_TONES & Ambient Glow) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <ModernKpiCard
+            label="Total Doa DB"
+            value={displayStats.totalDoa}
+            subtext="Tersimpan di database"
+            tag="Database"
+            icon={Layers}
+            tone="emerald"
+            ctaText="Semua Doa"
+            onClick={() => { setGrupFilter('all'); setTagFilter('all'); setCurrentPage(1) }}
+          />
+          <ModernKpiCard
+            label="Kategori / Grup"
+            value={displayStats.totalGrup}
+            subtext="Grup doa harian santri"
+            tag="Grup Doa"
+            icon={Bookmark}
+            tone="blue"
+            ctaText="Daftar Grup"
+          />
+          <ModernKpiCard
+            label="Total Tag Unik"
+            value={displayStats.totalTag}
+            subtext="Tag kata kunci pencarian"
+            tag="Keywords"
+            icon={Tag}
+            tone="purple"
+            ctaText="Semua Tag"
+          />
+          <ModernKpiCard
+            label="Referensi Hadits"
+            value={displayStats.totalHadits}
+            subtext="Disertai sumber hadits shahih"
+            tag="Shahih"
+            icon={ShieldCheck}
+            tone="amber"
+            ctaText="Doa Berhadits"
+          />
+        </div>
 
         {/* ── Master Datatable Panel (AppDataTable — Canonical Emerald Standard) ── */}
         <AppDataTable
@@ -1159,7 +1022,7 @@ export default function MasterDoaPage() {
                   className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 px-3 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 cursor-pointer transition-all self-start sm:self-auto"
                 >
                   <RotateCcw className="size-3.5" />
-                  <span>Reset Filter</span>
+                  <span>Atur Ulang Filter</span>
                 </button>
               )}
             </div>
@@ -1178,364 +1041,364 @@ export default function MasterDoaPage() {
           onEdit={canManageMaster ? (doa) => handleOpenEdit(doa) : undefined}
           onDelete={canManageMaster ? (doa) => handleDelete(doa) : undefined}
           actionColumnLabel=""
-        
+
           onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setCurrentPage(1); }}
         />
 
- {/* MODAL PILIH & IMPOR KATALOG EQURAN.ID (Harmonized Remote Modal - z-[70]) */}
-      <AppModal
-        isOpen={showRemoteCatalog}
-        onClose={() => setShowRemoteCatalog(false)}
-        title="Pilih & Impor Koleksi Doa"
-        badge="Katalog Sumber EQuran.id"
-        description="Pilih satu atau sinkronkan seluruh doa resmi ke database sekolah."
-        icon={RefreshCw}
-        maxWidth="max-w-3xl"
-        zIndex={70}
-        headerActions={
-          <button
-            type="button"
-            disabled={syncingAll || loadingRemote}
-            onClick={handleSyncAllFromCatalog}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 hover:bg-slate-200 hover:bg-slate-300 text-white border border-white/30 px-3.5 py-1.5 text-xs font-black backdrop-blur-md disabled:opacity-60 transition cursor-pointer"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white border border-white/30 px-3.5 py-1.5 text-xs font-black backdrop-blur-md disabled:opacity-60 transition cursor-pointer"
-          >
-            <RefreshCw className={`size-3.5 ${syncingAll ? 'animate-spin' : ''}`} />
-            <span>{syncingAll ? 'Sinkron Seluruh…' : 'Impor Semua Sekaligus'}</span>
-          </button>
-        }
-        subHeader={
-          <div className="bg-emerald-50/90 dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 px-6 py-2.5 text-xs font-bold text-emerald-900 dark:text-emerald-200">
-            {loadingRemote ? 'Mengambil katalog EQuran.id…' : `${filteredRemoteDoas.length} item sumber tersedia. Item yang sudah ada dapat diimpor ulang untuk memperbarui isinya.`}
-          </div>
-        }
-        bodyClassName="bg-slate-50/50 dark:bg-slate-900/30 p-4 sm:p-5"
-        footer={
-          <div className="flex w-full items-center justify-between gap-3">
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              Data resmi Kementerian Agama RI via EQuran.id
-            </span>
+        {/* MODAL PILIH & IMPOR KATALOG EQURAN.ID (Harmonized Remote Modal - z-[70]) */}
+        <AppModal
+          isOpen={showRemoteCatalog}
+          onClose={() => setShowRemoteCatalog(false)}
+          title="Pilih & Impor Koleksi Doa"
+          badge="Katalog Sumber EQuran.id"
+          description="Pilih satu atau sinkronkan seluruh doa resmi ke database sekolah."
+          icon={RefreshCw}
+          maxWidth="max-w-3xl"
+          zIndex={70}
+          headerActions={
             <button
               type="button"
-              onClick={() => setShowRemoteCatalog(false)}
-              className="h-9.5 px-5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
+              disabled={syncingAll || loadingRemote}
+              onClick={handleSyncAllFromCatalog}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 hover:bg-slate-200 hover:bg-slate-300 text-white border border-white/30 px-3.5 py-1.5 text-xs font-black backdrop-blur-md disabled:opacity-60 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white border border-white/30 px-3.5 py-1.5 text-xs font-black backdrop-blur-md disabled:opacity-60 transition cursor-pointer"
             >
-              <X className="size-4" strokeWidth={2} />
-              <span>Tutup Katalog</span>
+              <RefreshCw className={`size-3.5 ${syncingAll ? 'animate-spin' : ''}`} />
+              <span>{syncingAll ? 'Sinkron Seluruh…' : 'Impor Semua Sekaligus'}</span>
             </button>
-          </div>
-        }
-      >
- {loadingRemote ? (
- <div className="flex items-center justify-center gap-2 p-12 text-slate-500">
- <Loader2 className="size-5 animate-spin text-sky-600" />
- <span className="text-xs font-medium">Memuat katalog resmi…</span>
- </div>
- ) : (
- <div className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-[#1B2433]">
- {filteredRemoteDoas.map((doa) => {
- const id = Number(doa.id)
- const imported = importedDoaIds.has(id)
- return (
- <div key={id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between hover:bg-sky-50/30 dark:hover:bg-slate-800/40 transition-colors">
- <div className="min-w-0">
- <p className="font-extrabold text-slate-900 dark:text-white text-sm">#{id} · {doa.nama || doa.judul || 'Tanpa judul'}</p>
- <p className="mt-1 text-xs font-semibold text-sky-700 dark:text-sky-300">{doa.grup || doa.kategori || 'Doa Harian'}</p>
- </div>
- <button
- type="button"
- disabled={importingId === id}
- onClick={() => handleImportRemoteDoa(doa)}
- className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3.5 py-2 text-xs font-extrabold text-white transition disabled:cursor-wait disabled:opacity-60 cursor-pointer shadow-xs"
- >
- {importingId === id ? <Loader2 className="size-3.5 animate-spin" /> : <Plus className="size-3.5" />}
- {imported ? 'Impor Ulang' : 'Impor ke DB'}
- </button>
- </div>
- )
- })}
- </div>
- )}
-      </AppModal>
-
-
- {/* MODAL READER DETAIL DOA (Harmonized Reader Detail Modal - z-[70]) */}
-      <AppModal
-        isOpen={Boolean(showDetailModal && selectedDoa)}
-        onClose={() => setShowDetailModal(false)}
-        title={selectedDoa?.nama}
-        badge={selectedDoa ? `ID Doa #${selectedDoa.id}` : undefined}
-        description={selectedDoa?.grup || 'Doa Harian'}
-        icon={Bookmark}
-        maxWidth="max-w-2xl"
-        zIndex={70}
-        bodyClassName="space-y-4 bg-slate-50/50 dark:bg-slate-900/30"
-        footer={
-          <div className="flex w-full items-center justify-between gap-3">
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              Konten Referensi Doa Resmi EQuran.id
-            </span>
-            <button
-              type="button"
-              onClick={() => setShowDetailModal(false)}
-              className="h-9.5 px-5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
-            >
-              <X className="size-4" strokeWidth={2} />
-              <span>Tutup Pembaca Doa</span>
-            </button>
-          </div>
-        }
-      >
-        {selectedDoa && (
-          loadingDetail ? (
-            <div className="p-12 text-center text-slate-400 flex flex-col items-center gap-2">
-              <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
-              <span className="text-sm font-medium">Memuat rincian doa...</span>
+          }
+          subHeader={
+            <div className="bg-emerald-50/90 dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 px-6 py-2.5 text-xs font-bold text-emerald-900 dark:text-emerald-200">
+              {loadingRemote ? 'Mengambil katalog EQuran.id…' : `${filteredRemoteDoas.length} item sumber tersedia. Item yang sudah ada dapat diimpor ulang untuk memperbarui isinya.`}
+            </div>
+          }
+          bodyClassName="bg-slate-50/50 dark:bg-slate-900/30 p-4 sm:p-5"
+          footer={
+            <div className="flex w-full items-center justify-between gap-3">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
+                Data resmi Kementerian Agama RI via EQuran.id
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowRemoteCatalog(false)}
+                className="h-9.5 px-5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
+              >
+                <X className="size-4" strokeWidth={2} />
+                <span>Tutup Katalog</span>
+              </button>
+            </div>
+          }
+        >
+          {loadingRemote ? (
+            <div className="flex items-center justify-center gap-2 p-12 text-slate-500">
+              <Loader2 className="size-5 animate-spin text-sky-600" />
+              <span className="text-xs font-medium">Memuat katalog resmi…</span>
             </div>
           ) : (
+            <div className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-[#1B2433]">
+              {filteredRemoteDoas.map((doa) => {
+                const id = Number(doa.id)
+                const imported = importedDoaIds.has(id)
+                return (
+                  <div key={id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between hover:bg-sky-50/30 dark:hover:bg-slate-800/40 transition-colors">
+                    <div className="min-w-0">
+                      <p className="font-extrabold text-slate-900 dark:text-white text-sm">#{id} · {doa.nama || doa.judul || 'Tanpa judul'}</p>
+                      <p className="mt-1 text-xs font-semibold text-sky-700 dark:text-sky-300">{doa.grup || doa.kategori || 'Doa Harian'}</p>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={importingId === id}
+                      onClick={() => handleImportRemoteDoa(doa)}
+                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3.5 py-2 text-xs font-extrabold text-white transition disabled:cursor-wait disabled:opacity-60 cursor-pointer shadow-xs"
+                    >
+                      {importingId === id ? <Loader2 className="size-3.5 animate-spin" /> : <Plus className="size-3.5" />}
+                      {imported ? 'Impor Ulang' : 'Impor ke DB'}
+                    </button>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </AppModal>
+
+
+        {/* MODAL READER DETAIL DOA (Harmonized Reader Detail Modal - z-[70]) */}
+        <AppModal
+          isOpen={Boolean(showDetailModal && selectedDoa)}
+          onClose={() => setShowDetailModal(false)}
+          title={selectedDoa?.nama}
+          badge={selectedDoa ? `ID Doa #${selectedDoa.id}` : undefined}
+          description={selectedDoa?.grup || 'Doa Harian'}
+          icon={Bookmark}
+          maxWidth="max-w-2xl"
+          zIndex={70}
+          bodyClassName="space-y-4 bg-slate-50/50 dark:bg-slate-900/30"
+          footer={
+            <div className="flex w-full items-center justify-between gap-3">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
+                Konten Referensi Doa Resmi EQuran.id
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowDetailModal(false)}
+                className="h-9.5 px-5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
+              >
+                <X className="size-4" strokeWidth={2} />
+                <span>Tutup Pembaca Doa</span>
+              </button>
+            </div>
+          }
+        >
+          {selectedDoa && (
+            loadingDetail ? (
+              <div className="p-12 text-center text-slate-400 flex flex-col items-center gap-2">
+                <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
+                <span className="text-sm font-medium">Memuat rincian doa...</span>
+              </div>
+            ) : (
+              <>
+                {/* Teks Arab (Large Right Aligned) */}
+                <div className="bg-white dark:bg-[#1C2637] p-6 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-xs text-right text-3xl font-serif leading-loose text-slate-900 dark:text-white tracking-wide font-medium">
+                  {selectedDoa.ar}
+                </div>
+
+                {/* Transliterasi Latin */}
+                <div className="bg-emerald-50/80 dark:bg-emerald-950/30 border-l-4 border-emerald-500 p-4 rounded-r-2xl text-emerald-900 dark:text-emerald-200 text-sm font-semibold italic shadow-xs">
+                  "{selectedDoa.tr}"
+                </div>
+
+                {/* Terjemahan Indonesia */}
+                <div className="bg-white dark:bg-[#1C2637] p-5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-xs space-y-1.5">
+                  <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                    Terjemahan Bahasa Indonesia:
+                  </div>
+                  <div className="text-slate-700 dark:text-slate-300 text-sm leading-relaxed font-normal">
+                    {selectedDoa.idn}
+                  </div>
+                </div>
+
+                {/* Referensi Sumber Hadits */}
+                {selectedDoa.tentang && (
+                  <div className="bg-amber-50/80 dark:bg-amber-950/30 border-2 border-[#b6f6d9] dark:border-emerald-700/80 p-4 rounded-xl text-amber-900 dark:text-amber-200 text-xs leading-relaxed space-y-1 shadow-xs">
+                    <div className="font-extrabold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                      <ShieldCheck className="w-4 h-4 text-amber-600" />
+                      <span>Referensi Sumber Hadits / Keterangan:</span>
+                    </div>
+                    <div>{selectedDoa.tentang}</div>
+                  </div>
+                )}
+
+                {/* Tags Badges */}
+                {Array.isArray(selectedDoa.tag) && selectedDoa.tag.length > 0 && (
+                  <div className="flex items-center gap-2 flex-wrap pt-2">
+                    <span className="text-xs font-bold text-slate-400">Tag Keyword:</span>
+                    {selectedDoa.tag.map((t, i) => (
+                      <span
+                        key={i}
+                        className="px-2.5 py-1 bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs"
+                      >
+                        #{t}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </>
+            )
+          )}
+        </AppModal>
+
+
+        {/* MODAL FORM ADD / EDIT DOA (Harmonized Form Modal - z-[70]) */}
+        <AppModal
+          isOpen={showModal}
+          onClose={() => !saving && setShowModal(false)}
+          title={editingItem ? `Edit Doa: ${editingItem.nama}` : 'Tambah Doa Baru Manual'}
+          badge={editingItem ? 'Perbarui Data' : 'Doa Baru'}
+          description="Kelola teks Arab, transliterasi latin, terjemahan, serta kata kunci pencarian doa."
+          icon={BookOpen}
+          maxWidth="max-w-lg"
+          zIndex={70}
+          disableBackdropClose={saving}
+          hideCloseButton={saving}
+          footer={
             <>
- {/* Teks Arab (Large Right Aligned) */}
- <div className="bg-white dark:bg-[#1C2637] p-6 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-xs text-right text-3xl font-serif leading-loose text-slate-900 dark:text-white tracking-wide font-medium">
- {selectedDoa.ar}
- </div>
+              <button
+                type="button"
+                disabled={saving}
+                onClick={() => setShowModal(false)}
+                className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700 disabled:opacity-50"
+              >
+                <X className="size-4" strokeWidth={2} />
+                <span>Batal</span>
+              </button>
+              <button
+                type="submit"
+                form="master-doa-form"
+                disabled={saving}
+                className="h-9.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer border-2 border-emerald-600 shadow-md shadow-emerald-600/20 disabled:opacity-50"
+              >
+                {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
+                <span>{editingItem ? 'Simpan Perubahan' : 'Tambah Doa'}</span>
+              </button>
+            </>
+          }
+        >
+          <form id="master-doa-form" onSubmit={handleSave} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="space-y-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+                  ID Doa <span className="text-rose-500">*</span>
+                </label>
+                <div className="relative flex items-center">
+                  <Hash className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
+                  <input
+                    type="number"
+                    required
+                    min="1"
+                    value={formData.id}
+                    onChange={(e) => setFormData({ ...formData, id: e.target.value })}
+                    className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+                  />
+                </div>
+              </div>
 
- {/* Transliterasi Latin */}
- <div className="bg-emerald-50/80 dark:bg-emerald-950/30 border-l-4 border-emerald-500 p-4 rounded-r-2xl text-emerald-900 dark:text-emerald-200 text-sm font-semibold italic shadow-xs">
- "{selectedDoa.tr}"
- </div>
-
- {/* Terjemahan Indonesia */}
- <div className="bg-white dark:bg-[#1C2637] p-5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-xs space-y-1.5">
- <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
- Terjemahan Bahasa Indonesia:
- </div>
- <div className="text-slate-700 dark:text-slate-300 text-sm leading-relaxed font-normal">
- {selectedDoa.idn}
- </div>
- </div>
-
- {/* Referensi Sumber Hadits */}
- {selectedDoa.tentang && (
- <div className="bg-amber-50/80 dark:bg-amber-950/30 border-2 border-[#b6f6d9] dark:border-emerald-700/80 p-4 rounded-xl text-amber-900 dark:text-amber-200 text-xs leading-relaxed space-y-1 shadow-xs">
- <div className="font-extrabold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
- <ShieldCheck className="w-4 h-4 text-amber-600" />
- <span>Referensi Sumber Hadits / Keterangan:</span>
- </div>
- <div>{selectedDoa.tentang}</div>
- </div>
- )}
-
- {/* Tags Badges */}
- {Array.isArray(selectedDoa.tag) && selectedDoa.tag.length > 0 && (
- <div className="flex items-center gap-2 flex-wrap pt-2">
- <span className="text-xs font-bold text-slate-400">Tag Keyword:</span>
- {selectedDoa.tag.map((t, i) => (
- <span
- key={i}
- className="px-2.5 py-1 bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs"
- >
- #{t}
- </span>
- ))}
- </div>
- )}
-          </>
-          )
-        )}
-      </AppModal>
-
-
- {/* MODAL FORM ADD / EDIT DOA (Harmonized Form Modal - z-[70]) */}
-      <AppModal
-        isOpen={showModal}
-        onClose={() => !saving && setShowModal(false)}
-        title={editingItem ? `Edit Doa: ${editingItem.nama}` : 'Tambah Doa Baru Manual'}
-        badge={editingItem ? 'Perbarui Data' : 'Doa Baru'}
-        description="Kelola teks Arab, transliterasi latin, terjemahan, serta kata kunci pencarian doa."
-        icon={BookOpen}
-        maxWidth="max-w-lg"
-        zIndex={70}
-        disableBackdropClose={saving}
-        hideCloseButton={saving}
-        footer={
-          <>
-            <button
-              type="button"
-              disabled={saving}
-              onClick={() => setShowModal(false)}
-              className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700 disabled:opacity-50"
-            >
-              <X className="size-4" strokeWidth={2} />
-              <span>Batal</span>
-            </button>
-            <button
-              type="submit"
-              form="master-doa-form"
-              disabled={saving}
-              className="h-9.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer border-2 border-emerald-600 shadow-md shadow-emerald-600/20 disabled:opacity-50"
-            >
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
-              <span>{editingItem ? 'Simpan Perubahan' : 'Tambah Doa'}</span>
-            </button>
-          </>
-        }
-      >
-        <form id="master-doa-form" onSubmit={handleSave} className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="space-y-1.5">
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
-                ID Doa <span className="text-rose-500">*</span>
-              </label>
-              <div className="relative flex items-center">
-                <Hash className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
-                <input
-                  type="number"
-                  required
-                  min="1"
-                  value={formData.id}
-                  onChange={(e) => setFormData({ ...formData, id: e.target.value })}
-                  className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
-                />
+              <div className="sm:col-span-2 space-y-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+                  Kategori / Grup Doa <span className="text-rose-500">*</span>
+                </label>
+                <div className="relative flex items-center">
+                  <Layers className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
+                  <input
+                    type="text"
+                    required
+                    value={formData.grup}
+                    onChange={(e) => setFormData({ ...formData, grup: e.target.value })}
+                    placeholder="Contoh: Doa Sebelum dan Sesudah Tidur"
+                    className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="sm:col-span-2 space-y-1.5">
+            <div className="space-y-1.5">
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
-                Kategori / Grup Doa <span className="text-rose-500">*</span>
+                Nama Judul Doa <span className="text-rose-500">*</span>
               </label>
               <div className="relative flex items-center">
-                <Layers className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
+                <BookOpen className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
                 <input
                   type="text"
                   required
-                  value={formData.grup}
-                  onChange={(e) => setFormData({ ...formData, grup: e.target.value })}
-                  placeholder="Contoh: Doa Sebelum dan Sesudah Tidur"
+                  value={formData.nama}
+                  onChange={(e) => setFormData({ ...formData, nama: e.target.value })}
+                  placeholder="Contoh: Doa Sebelum Tidur"
                   className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
                 />
               </div>
             </div>
-          </div>
 
-          <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
-              Nama Judul Doa <span className="text-rose-500">*</span>
-            </label>
-            <div className="relative flex items-center">
-              <BookOpen className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
-              <input
-                type="text"
-                required
-                value={formData.nama}
-                onChange={(e) => setFormData({ ...formData, nama: e.target.value })}
-                placeholder="Contoh: Doa Sebelum Tidur"
-                className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
-              />
+            <div className="space-y-1.5">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+                Teks Arab (dengan Harakat)
+              </label>
+              <div className="relative flex items-start">
+                <Sparkles className="pointer-events-none absolute left-3.5 top-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
+                <textarea
+                  rows="2"
+                  dir="rtl"
+                  value={formData.ar}
+                  onChange={(e) => setFormData({ ...formData, ar: e.target.value })}
+                  placeholder="بِسْمِكَ اللَّهُمَّ..."
+                  className="w-full pl-10 pr-3.5 py-2.5 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl font-serif font-bold text-right text-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 leading-relaxed focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+                />
+              </div>
             </div>
-          </div>
 
-          <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
-              Teks Arab (dengan Harakat)
-            </label>
-            <div className="relative flex items-start">
-              <Sparkles className="pointer-events-none absolute left-3.5 top-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
-              <textarea
-                rows="2"
-                dir="rtl"
-                value={formData.ar}
-                onChange={(e) => setFormData({ ...formData, ar: e.target.value })}
-                placeholder="بِسْمِكَ اللَّهُمَّ..."
-                className="w-full pl-10 pr-3.5 py-2.5 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl font-serif font-bold text-right text-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 leading-relaxed focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
-              />
+            <div className="space-y-1.5">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+                Transliterasi Latin
+              </label>
+              <div className="relative flex items-center">
+                <Bookmark className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
+                <input
+                  type="text"
+                  value={formData.tr}
+                  onChange={(e) => setFormData({ ...formData, tr: e.target.value })}
+                  placeholder="Bismikallāhumma aḥyā..."
+                  className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+                />
+              </div>
             </div>
-          </div>
 
-          <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
-              Transliterasi Latin
-            </label>
-            <div className="relative flex items-center">
-              <Bookmark className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
-              <input
-                type="text"
-                value={formData.tr}
-                onChange={(e) => setFormData({ ...formData, tr: e.target.value })}
-                placeholder="Bismikallāhumma aḥyā..."
-                className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
-              />
+            <div className="space-y-1.5">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+                Terjemahan Bahasa Indonesia
+              </label>
+              <div className="relative flex items-start">
+                <Edit2 className="pointer-events-none absolute left-3.5 top-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
+                <textarea
+                  rows="2"
+                  value={formData.idn}
+                  onChange={(e) => setFormData({ ...formData, idn: e.target.value })}
+                  placeholder="Dengan nama-Mu ya Allah..."
+                  className="w-full pl-10 pr-3.5 py-2.5 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 leading-relaxed focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+                />
+              </div>
             </div>
-          </div>
 
-          <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
-              Terjemahan Bahasa Indonesia
-            </label>
-            <div className="relative flex items-start">
-              <Edit2 className="pointer-events-none absolute left-3.5 top-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
-              <textarea
-                rows="2"
-                value={formData.idn}
-                onChange={(e) => setFormData({ ...formData, idn: e.target.value })}
-                placeholder="Dengan nama-Mu ya Allah..."
-                className="w-full pl-10 pr-3.5 py-2.5 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 leading-relaxed focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
-              />
+            <div className="space-y-1.5">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+                Referensi Sumber Hadits (Opsional)
+              </label>
+              <div className="relative flex items-center">
+                <ShieldCheck className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
+                <input
+                  type="text"
+                  value={formData.tentang}
+                  onChange={(e) => setFormData({ ...formData, tentang: e.target.value })}
+                  placeholder="Contoh: HR. Bukhari no. 6312"
+                  className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+                />
+              </div>
             </div>
-          </div>
 
-          <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
-              Referensi Sumber Hadits (Opsional)
-            </label>
-            <div className="relative flex items-center">
-              <ShieldCheck className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
-              <input
-                type="text"
-                value={formData.tentang}
-                onChange={(e) => setFormData({ ...formData, tentang: e.target.value })}
-                placeholder="Contoh: HR. Bukhari no. 6312"
-                className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
-              />
+            <div className="space-y-1.5">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+                Tag Keywords (pisahkan dengan koma)
+              </label>
+              <div className="relative flex items-center">
+                <Tag className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
+                <input
+                  type="text"
+                  value={formData.tagInput}
+                  onChange={(e) => setFormData({ ...formData, tagInput: e.target.value })}
+                  placeholder="Contoh: tidur, malam, sebelum tidur"
+                  className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
+                />
+              </div>
             </div>
-          </div>
+          </form>
+        </AppModal>
 
-          <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
-              Tag Keywords (pisahkan dengan koma)
-            </label>
-            <div className="relative flex items-center">
-              <Tag className="pointer-events-none absolute left-3.5 size-4 text-emerald-600 dark:text-emerald-400" />
-              <input
-                type="text"
-                value={formData.tagInput}
-                onChange={(e) => setFormData({ ...formData, tagInput: e.target.value })}
-                placeholder="Contoh: tidur, malam, sebelum tidur"
-                className="h-10 w-full pl-10 pr-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
-              />
-            </div>
-          </div>
-        </form>
-      </AppModal>
+        <HarmonizedDeleteModal
+          isOpen={isDeleteOpen}
+          onClose={() => {
+            setIsDeleteOpen(false)
+            setDeleteItem(null)
+          }}
+          onConfirm={handleConfirmDelete}
+          item={deleteItem}
+          isSubmitting={isDeleting}
+        />
 
-      <HarmonizedDeleteModal
-        isOpen={isDeleteOpen}
-        onClose={() => {
-          setIsDeleteOpen(false)
-          setDeleteItem(null)
-        }}
-        onConfirm={handleConfirmDelete}
-        item={deleteItem}
-        isSubmitting={isDeleting}
-      />
+        <HarmonizedDeleteAllModal
+          isOpen={isDeleteAllOpen}
+          onClose={() => setIsDeleteAllOpen(false)}
+          onConfirm={handleConfirmDeleteAll}
+          isSubmitting={isDeletingAll}
+        />
 
-      <HarmonizedDeleteAllModal
-        isOpen={isDeleteAllOpen}
-        onClose={() => setIsDeleteAllOpen(false)}
-        onConfirm={handleConfirmDeleteAll}
-        isSubmitting={isDeletingAll}
-      />
-
- </MasterDataPage>
- </PageContainer>
- )
+      </MasterDataPage>
+    </PageContainer>
+  )
 }

@@ -579,7 +579,7 @@ export default function GuruTahfizhDashboardPage() {
  </div>
 
  {/* RIWAYAT SETORAN TERBARU DATATABLE */}
- <div className="lg:col-span-7">
+ <div className="lg:col-span-7 min-w-0">
  <AppDataTable
  title="Riwayat Setoran Terbaru"
  description="Catatan hafalan dan murajaah siswa binaan halaqah"

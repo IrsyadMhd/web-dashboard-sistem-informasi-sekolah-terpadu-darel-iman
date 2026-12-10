@@ -1,3 +1,5 @@
+import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
+import HeroUiModalSelect from '@/components/ui/HeroUiModalSelect'
 import {
   KpiStatCard
 } from '../components/app'
@@ -75,292 +77,6 @@ import {
 import { resolveFieldIcon } from '@/utils/fieldIconResolver'
 import { IconInput } from '@/components/ui/IconField'
 
-// ── HEROUI FILTER BAR SELECT DROPDOWN COMPONENT ──
-function HeroUiFilterSelect({
- value,
- onChange,
- options = [],
- placeholder = 'Pilih...',
- icon: IconComponent = null,
- className = '',
- popoverWidth = 'min-w-[180px]',
- searchable = false,
- disabled = false,
-}) {
- const [isOpen, setIsOpen] = useState(false)
- const [search, setSearch] = useState('')
- const containerRef = React.useRef(null)
-
- useEffect(() => {
- function handleClickOutside(event) {
- if (containerRef.current && !containerRef.current.contains(event.target)) {
- setIsOpen(false)
- }
- }
- if (isOpen) {
- document.addEventListener('mousedown', handleClickOutside)
- }
- return () => {
- document.removeEventListener('mousedown', handleClickOutside)
- }
- }, [isOpen])
-
- const selectedOption = useMemo(() => {
- return options.find((opt) => String(opt.value) === String(value))
- }, [options, value])
-
- const filteredOptions = useMemo(() => {
- if (!searchable || !search.trim()) return options
- const q = search.toLowerCase()
- return options.filter((opt) =>
- opt.label && String(opt.label).toLowerCase().includes(q)
- )
- }, [options, search, searchable])
-
- return (
- <div className={`relative ${className}`} ref={containerRef}>
- <button
- type="button"
- disabled={disabled}
- onClick={() => {
- if (!disabled) {
- setIsOpen((prev) => !prev)
- setSearch('')
- }
- }}
- className={`h-9 w-full flex items-center justify-between gap-2 rounded-lg border px-3 text-xs font-semibold transition-all duration-200 cursor-pointer ${disabled
- ? 'border-emerald-200/80 bg-slate-100 text-slate-400 dark:border-emerald-800/60 dark:bg-slate-800/60 cursor-not-allowed'
- : isOpen
- ? 'border-[#059669] bg-white ring-2 ring-[#059669]/15 dark:border-[#10B981] dark:bg-[#111827] dark:ring-[#10B981]/20 text-slate-900 dark:text-white shadow-xs'
- : value !== '' && value !== undefined && value !== null && value !== 'all'
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200'
- : 'border-emerald-200/80 bg-white text-slate-800 hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-[#111827] dark:text-slate-100 dark:hover:border-emerald-600/80'
- }`}
- >
- <div className="flex items-center gap-1.5 truncate">
- {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
- <span className="truncate">
- {selectedOption ? selectedOption.label : placeholder}
- </span>
- </div>
- <ChevronDown
- className={`size-3.5 text-slate-400 dark:text-slate-500 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''
- }`}
- />
- </button>
-
- <AnimatePresence>
- {isOpen && (
- <motion.div
- initial={{ opacity: 0, scale: 0.96, y: -4 }}
- animate={{ opacity: 1, scale: 1, y: 0 }}
- exit={{ opacity: 0, scale: 0.96, y: -4 }}
- transition={{ duration: 0.15, ease: 'easeOut' }}
- className={`absolute left-0 top-full mt-1.5 z-[90] ${popoverWidth} overflow-hidden rounded-xl border border-emerald-200/80 bg-white/95 backdrop-blur-md shadow-2xl dark:border-emerald-700/80/80 dark:bg-[#182232]/95`}
- >
- {searchable && options.length > 5 && (
- <div className="p-2 border-b border-emerald-200/80 dark:border-emerald-800/60">
- <div className="relative">
- <Search className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
- <input
- type="text"
- value={search}
- onChange={(e) => setSearch(e.target.value)}
- placeholder="Cari..."
- className="w-full rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/60 pl-8 pr-2.5 py-1 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-[#059669] focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
- autoFocus
- />
- </div>
- </div>
- )}
-
- <div className="max-h-56 overflow-y-auto p-1.5 space-y-0.5">
- {filteredOptions.length === 0 ? (
- <div className="px-3 py-3 text-center text-xs text-slate-400">
- Tidak ada data
- </div>
- ) : (
- filteredOptions.map((opt) => {
- const isSelected = String(opt.value) === String(value)
- return (
- <button
- key={String(opt.value)}
- type="button"
- disabled={opt.disabled}
- onClick={() => {
- onChange(opt.value)
- setIsOpen(false)
- }}
- className={`w-full flex items-center justify-between rounded-xl px-2.5 py-2 text-xs font-semibold transition-colors text-left cursor-pointer ${isSelected
- ? 'bg-emerald-500/15 text-emerald-900 font-bold dark:bg-emerald-500/20 dark:text-emerald-300'
- : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-300 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300'
- }`}
- >
- <span className="truncate">{opt.label}</span>
- {isSelected && (
- <Check className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 ml-1.5" />
- )}
- </button>
- )
- })
- )}
- </div>
- </motion.div>
- )}
- </AnimatePresence>
- </div>
- )
-}
-
-// ── HEROUI MODAL/FORM SELECT DROPDOWN COMPONENT ──
-function HeroUiModalSelect({
- value,
- onChange,
- options = [],
- placeholder = 'Pilih...',
- label = null,
- required = false,
- icon: IconComponent = null,
- disabled = false,
- searchable = false,
- className = '',
-}) {
- const [isOpen, setIsOpen] = useState(false)
- const [search, setSearch] = useState('')
- const containerRef = React.useRef(null)
-
- useEffect(() => {
- function handleClickOutside(event) {
- if (containerRef.current && !containerRef.current.contains(event.target)) {
- setIsOpen(false)
- }
- }
- if (isOpen) {
- document.addEventListener('mousedown', handleClickOutside)
- }
- return () => {
- document.removeEventListener('mousedown', handleClickOutside)
- }
- }, [isOpen])
-
- const selectedOption = useMemo(() => {
- return options.find((opt) => String(opt.value) === String(value))
- }, [options, value])
-
- const filteredOptions = useMemo(() => {
- if (!searchable || !search.trim()) return options
- const q = search.toLowerCase()
- return options.filter(
- (opt) =>
- (opt.label && String(opt.label).toLowerCase().includes(q)) ||
- (opt.subtext && String(opt.subtext).toLowerCase().includes(q))
- )
- }, [options, search, searchable])
-
- return (
- <div className={`relative w-full ${className}`} ref={containerRef}>
- {label && (
- <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
- {label} {required && <span className="text-rose-500">*</span>}
- </label>
- )}
-
- {/* Button Trigger HeroUI */}
- <button
- type="button"
- disabled={disabled}
- onClick={() => {
- if (!disabled) {
- setIsOpen((prev) => !prev)
- setSearch('')
- }
- }}
- className={`w-full flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-medium transition-all duration-200 text-left cursor-pointer ${disabled
- ? 'bg-slate-100 dark:bg-slate-800/60 border-emerald-200/80 dark:border-emerald-800/60 text-slate-400 cursor-not-allowed'
- : isOpen
- ? 'border-[#059669] bg-white ring-2 ring-[#059669]/15 dark:border-[#10B981] dark:bg-slate-900 dark:ring-[#10B981]/20 text-slate-800 dark:text-slate-100 shadow-xs'
- : 'border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-slate-800 hover:border-slate-400 dark:hover:border-emerald-600/80 text-slate-800 dark:text-slate-100'
- }`}
- >
- <div className="flex items-center gap-2 truncate">
- {IconComponent && (
- <IconComponent className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
- {selectedOption ? (
- <span className="truncate">{selectedOption.label}</span>
- ) : (
- <span className="text-slate-400 dark:text-slate-500 truncate">{placeholder}</span>
- )}
- </div>
- <ChevronDown
- className={`size-3.5 text-slate-400 dark:text-slate-500 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''
- }`}
- />
- </button>
-
- {/* Dropdown Popover Panel HeroUI */}
- <AnimatePresence>
- {isOpen && (
- <motion.div
- initial={{ opacity: 0, scale: 0.96, y: -4 }}
- animate={{ opacity: 1, scale: 1, y: 0 }}
- exit={{ opacity: 0, scale: 0.96, y: -4 }}
- transition={{ duration: 0.15, ease: 'easeOut' }}
- className="absolute left-0 right-0 top-full mt-1.5 z-[95] overflow-hidden rounded-xl border border-emerald-200/80 bg-white/95 backdrop-blur-md shadow-2xl dark:border-emerald-700/80/80 dark:bg-[#182232]/95"
- >
- {searchable && options.length > 5 && (
- <div className="p-2 border-b border-emerald-200/80 dark:border-emerald-800/60">
- <div className="relative">
- <Search className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
- <input
- type="text"
- value={search}
- onChange={(e) => setSearch(e.target.value)}
- placeholder="Ketik untuk mencari..."
- className="w-full rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/60 pl-8 pr-2.5 py-1.5 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-[#059669] focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
- autoFocus
- />
- </div>
- </div>
- )}
-
- <div className="max-h-56 overflow-y-auto p-1.5 space-y-0.5">
- {filteredOptions.length === 0 ? (
- <div className="px-3 py-3 text-center text-xs text-slate-400">
- Tidak ada opsi yang sesuai
- </div>
- ) : (
- filteredOptions.map((opt) => {
- const isSelected = String(opt.value) === String(value)
- return (
- <button
- key={String(opt.value)}
- type="button"
- disabled={opt.disabled}
- onClick={() => {
- onChange(opt.value)
- setIsOpen(false)
- }}
- className={`w-full flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition-colors text-left cursor-pointer ${isSelected
- ? 'bg-emerald-500/15 text-emerald-900 font-bold dark:bg-emerald-500/20 dark:text-emerald-300'
- : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-300 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300'
- }`}
- >
- <span className="truncate">{opt.label}</span>
- {isSelected && (
- <Check className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 ml-1.5" />
- )}
- </button>
- )
- })
- )}
- </div>
- </motion.div>
- )}
- </AnimatePresence>
- </div>
- )
-}
 
 const MODERN_CARD_TONES = {
   emerald: {
@@ -524,12 +240,12 @@ const MODERN_CARD_TONES = {
     divider: 'border-teal-100 dark:border-teal-900/60',
   },
   slate: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
+    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -825,10 +541,10 @@ export default function MasterJadwalSholatPage() {
  )
  }
  setApiResponse(res)
- showToast('Uji API berhasil dijalankan!')
+ showToast('Uji tarik jadwal berhasil dijalankan!')
  } catch (e) {
- setApiResponse({ code: 500, message: 'Gagal menjalankan uji API', error: e.message })
- showToast('Gagal menjalankan uji API', 'error')
+ setApiResponse({ code: 500, message: 'Gagal menarik jadwal sholat', error: e.message })
+ showToast('Gagal menarik jadwal sholat', 'error')
  } finally {
  setLoadingTest(false)
  }
@@ -1118,7 +834,7 @@ export default function MasterJadwalSholatPage() {
  {/* Modern Hero Header Banner */}
  <HeroUiHeader
    title="Master Jadwal Sholat"
-   description="Pengelolaan data jadwal waktu sholat harian per kabupaten/kota seluruh Indonesia terintegrasi API EQuran.id."
+   description="Pengelolaan data jadwal waktu sholat harian per kabupaten/kota seluruh Indonesia terintegrasi layanan EQuran.id."
    icon={Compass}
    roleBadge={{ text: 'Master Data Ibadah', icon: Sparkles }}
    chips={['Waktu Sholat']}
@@ -1128,37 +844,45 @@ export default function MasterJadwalSholatPage() {
  <MasterDataPage className="sholat-master-page space-y-6" hideBreadcrumb>
  {/* Modern KPI Cards Grid */}
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
- <ModernKpiCard
+ <KpiStatCard
  title="Data Jadwal Sholat"
  value={`${masterStats.total_records || masterList.length} Hari`}
- subtext="Data jadwal tersimpan"
+ description="Jadwal sholat tersimpan"
+ badge="Jadwal Sholat"
  icon={Database}
  tone="emerald"
- tag="JADWAL SHOLAT"
+ ctaText="Lihat tabel"
+ onClick={() => document.getElementById('tabel-jadwal-sholat')?.scrollIntoView({ behavior: 'smooth' })}
  />
- <ModernKpiCard
- title="Provinsi Tercover"
+ <KpiStatCard
+ title="Provinsi Terjangkau"
  value={`${masterStats.total_provinsi || 0} / 34`}
- subtext="Seluruh provinsi Indonesia"
+ description="Cakupan provinsi Indonesia"
+ badge="Wilayah"
  icon={Globe}
- tone="blue"
- tag="WILAYAH"
+ tone="sky"
+ ctaText="Pilih provinsi"
+ onClick={() => setActiveEndpoint('GET_PROVINSI')}
  />
- <ModernKpiCard
- title="Kab/Kota Tercover"
+ <KpiStatCard
+ title="Kab/Kota Terjangkau"
  value={`${masterStats.total_kabkota || 0} / 517`}
- subtext="Kota dan kabupaten nasional"
+ description="Sebaran kota & kabupaten"
+ badge="Kab / Kota"
  icon={MapPin}
  tone="purple"
- tag="KAB / KOTA"
+ ctaText="Pilih wilayah"
+ onClick={() => setActiveEndpoint('POST_KABKOTA')}
  />
- <ModernKpiCard
- title="Periode Kalender Uji"
+ <KpiStatCard
+ title="Periode Terpilih"
  value={`${bulanNames[selectedBulan - 1]}`}
- subtext={`Tahun ${selectedTahun}`}
+ description={`Kalender tahun ${selectedTahun}`}
+ badge="Periode"
  icon={Calendar}
  tone="amber"
- tag="PERIODE"
+ ctaText="Muat jadwal"
+ onClick={() => setActiveEndpoint('POST_SHALAT')}
  />
  </div>
 
@@ -1170,19 +894,19 @@ export default function MasterJadwalSholatPage() {
  <FileCode className="w-5 h-5 text-slate-600" />
  </div>
  <div>
- <h2 className="text-base font-bold text-slate-800 dark:text-slate-100">Testing Interaktif & Tarik Data API EQuran.id</h2>
- <p className="text-xs text-slate-500 dark:text-slate-400">Uji sinkronisasi jadwal sholat secara langsung dan simpan hasilnya ke data master.</p>
+ <h2 className="text-base font-bold text-slate-800 dark:text-slate-100">Sinkronisasi Jadwal Sholat EQuran.id</h2>
+ <p className="text-xs text-slate-500 dark:text-slate-400">Ambil pembaruan jadwal sholat per wilayah dan simpan hasilnya ke data master sekolah.</p>
  </div>
  </div>
 
  {/* Endpoint Selector Tabs */}
- <div className="flex bg-emerald-50 dark:bg-emerald-950/40 p-1 rounded-xl gap-1 text-xs font-semibold">
+ <div className="flex items-center gap-1 bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 p-1 rounded-xl text-xs font-bold shadow-2xs">
  <button
  type="button"
  onClick={() => setActiveEndpoint('GET_PROVINSI')}
- className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${activeEndpoint === 'GET_PROVINSI'
- ? 'bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-400 shadow-xs font-bold'
- : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
+ className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer active:scale-95 ${activeEndpoint === 'GET_PROVINSI'
+ ? 'bg-emerald-600 text-white shadow-xs font-black'
+ : 'text-slate-600 dark:text-slate-300 hover:text-emerald-700 hover:bg-emerald-100/60 dark:hover:bg-slate-800'
  }`}
  >
  Data Provinsi
@@ -1190,9 +914,9 @@ export default function MasterJadwalSholatPage() {
  <button
  type="button"
  onClick={() => setActiveEndpoint('POST_KABKOTA')}
- className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${activeEndpoint === 'POST_KABKOTA'
- ? 'bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-400 shadow-xs font-bold'
- : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
+ className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer active:scale-95 ${activeEndpoint === 'POST_KABKOTA'
+ ? 'bg-emerald-600 text-white shadow-xs font-black'
+ : 'text-slate-600 dark:text-slate-300 hover:text-emerald-700 hover:bg-emerald-100/60 dark:hover:bg-slate-800'
  }`}
  >
  Data Kab/Kota
@@ -1200,9 +924,9 @@ export default function MasterJadwalSholatPage() {
  <button
  type="button"
  onClick={() => setActiveEndpoint('POST_SHALAT')}
- className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${activeEndpoint === 'POST_SHALAT'
- ? 'bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-400 shadow-xs font-bold'
- : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
+ className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer active:scale-95 ${activeEndpoint === 'POST_SHALAT'
+ ? 'bg-emerald-600 text-white shadow-xs font-black'
+ : 'text-slate-600 dark:text-slate-300 hover:text-emerald-700 hover:bg-emerald-100/60 dark:hover:bg-slate-800'
  }`}
  >
  Data Bulanan
@@ -1288,7 +1012,7 @@ export default function MasterJadwalSholatPage() {
  className="flex-1 bg-emerald-600 hover:bg-emerald-700 font-bold py-2.5 px-4 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 text-xs cursor-pointer text-white h-9"
  >
  <Play className={`w-3.5 h-3.5 ${loadingTest ? 'animate-spin' : ''}`} />
- {loadingTest ? 'Memuat Data...' : 'Lihat Data API'}
+ {loadingTest ? 'Memuat Data...' : 'Tarik & Pratinjau Jadwal'}
  </button>
 
  {canManageMaster && (
@@ -1297,10 +1021,10 @@ export default function MasterJadwalSholatPage() {
  onClick={() => setIsConfirmSaveOpen(true)}
  disabled={savingDb}
  className="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm transition-all flex items-center gap-2 disabled:opacity-50 text-xs cursor-pointer h-9"
- title="Simpan Jadwal Sholat ke Database Master"
+ title="Simpan Jadwal Sholat ke Data Master"
  >
  <Save className={`w-3.5 h-3.5 ${savingDb ? 'animate-spin' : ''}`} />
- {savingDb ? 'Menyimpan...' : 'Simpan DB'}
+ {savingDb ? 'Menyimpan...' : 'Simpan ke Master'}
  </button>
  )}
  </div>
@@ -1328,11 +1052,11 @@ export default function MasterJadwalSholatPage() {
  {!apiResponse ? (
  <div className="h-full flex flex-col items-center justify-center text-slate-500 text-center py-12">
  <Server className="w-12 h-9 stroke-[1.5] mb-2 opacity-40 text-emerald-500" />
- <p className="font-semibold text-slate-400 text-xs">Pilih parameter dan klik "Lihat Data API" untuk menguji data.</p>
+ <p className="font-semibold text-slate-400 text-xs">Pilih parameter dan klik "Tarik &amp; Pratinjau Jadwal" untuk melihat hasil.</p>
  </div>
  ) : Array.isArray(apiResponse.data) ? (
  <div className="space-y-3">
- <div className="flex justify-between items-center text-xs text-slate-400 bg-slate-800/60 p-2.5 rounded-xl border border-emerald-700/80/60">
+ <div className="flex justify-between items-center text-xs text-slate-400 bg-slate-800/60 p-2.5 rounded-xl border border-emerald-700/80">
  <span className="font-semibold text-emerald-400 flex items-center gap-1.5">
  <Globe className="w-4 h-4" /> Total Data Ditemukan: {apiResponse.data.length} Wilayah
  </span>
@@ -1341,7 +1065,7 @@ export default function MasterJadwalSholatPage() {
  {apiResponse.data.map((item, idx) => (
  <div
  key={idx}
- className="bg-slate-800/80 hover:bg-slate-800 border border-emerald-700/80/70 p-2.5 rounded-xl text-xs font-medium text-slate-200 flex items-center gap-2 transition-all"
+ className="bg-slate-800/80 hover:bg-slate-800 border border-emerald-700/80 p-2.5 rounded-xl text-xs font-medium text-slate-200 flex items-center gap-2 transition-all"
  >
  <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
  <span className="truncate">{item}</span>
@@ -1379,7 +1103,7 @@ export default function MasterJadwalSholatPage() {
  <th className="py-2.5 px-2 text-center text-purple-400">Isya</th>
  </tr>
  </thead>
- <tbody className="divide-y divide-emerald-900/40/60 font-mono">
+ <tbody className="divide-y divide-emerald-900/40 font-mono">
  {apiResponse.data.jadwal.slice(0, 10).map((row, idx) => (
  <tr key={idx} className="hover:bg-emerald-50/40 transition-colors text-slate-300">
  <td className="py-2 px-3 font-bold text-emerald-400">{row.tanggal}</td>
@@ -1453,7 +1177,7 @@ export default function MasterJadwalSholatPage() {
                     className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-emerald-700 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 transition-colors cursor-pointer"
                   >
                     <RotateCcw className="size-3 text-emerald-600" />
-                    <span>Reset Filter</span>
+                    <span>Atur Ulang Filter</span>
                   </button>
                 )}
               </div>

@@ -525,7 +525,7 @@ export default function MasterStatusSiswaPage() {
           <SquircleActionButton
             variant="sync"
             icon={RefreshCcw}
-            label="Segarkan Data Real-Time"
+            label="Segarkan Data Terkini"
             onClick={() => refetch()}
           />
         }
@@ -641,9 +641,7 @@ export default function MasterStatusSiswaPage() {
                     setFilterActive('all')
                   }}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 transition cursor-pointer"
-                >
-                  Reset Filter
-                </button>
+                >Atur Ulang Filter</button>
               )}
             </div>
           }

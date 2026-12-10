@@ -877,7 +877,7 @@ export default function AssessmentFormulaPage({
  <CustomSelect
  value={form.type}
  onChange={(e) => selectType(e.target.value)}
- className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 text-xs font-bold text-slate-900 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+ className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 text-xs font-bold text-slate-900 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
  >
  <option value="academic">Akademik (Mata Pelajaran)</option>
  <option value="tahfizh">Tahfizh (Al-Qur'an)</option>
@@ -895,7 +895,7 @@ export default function AssessmentFormulaPage({
  <CustomSelect
  value={form.scope}
  onChange={(e) => setForm({ ...form, scope: e.target.value })}
- className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 text-xs font-bold text-slate-900 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+ className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 text-xs font-bold text-slate-900 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
  >
  <option value="unit">Unit Sekolah Tertentu</option>
  <option value="class">Rombel Kelas Tertentu</option>
@@ -916,7 +916,7 @@ export default function AssessmentFormulaPage({
  onChange={(e) =>
  setForm({ ...form, education_unit_id: e.target.value, class_id: '' })
  }
- className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 text-xs font-bold text-slate-900 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+ className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 text-xs font-bold text-slate-900 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
  >
  {options.units.map((u) => (
  <option key={u.id} value={u.id}>
@@ -939,7 +939,7 @@ export default function AssessmentFormulaPage({
  required
  value={form.class_id}
  onChange={(e) => setForm({ ...form, class_id: e.target.value })}
- className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 text-xs font-bold text-slate-900 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+ className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 text-xs font-bold text-slate-900 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
  >
  <option value="">Pilih Kelas</option>
  {availableClasses.map((k) => (
@@ -959,7 +959,7 @@ export default function AssessmentFormulaPage({
  required
  value={form.academic_year_id}
  onChange={(e) => setForm({ ...form, academic_year_id: e.target.value })}
- className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 text-xs font-bold text-slate-900 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+ className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 text-xs font-bold text-slate-900 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
  >
  {options.academic_years.map((y) => (
  <option key={y.id} value={y.id}>
@@ -976,7 +976,7 @@ export default function AssessmentFormulaPage({
  <CustomSelect
  value={form.semester_id}
  onChange={(e) => setForm({ ...form, semester_id: e.target.value })}
- className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-2.5 text-xs font-bold text-slate-900 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+ className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-2.5 text-xs font-bold text-slate-900 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
  >
  <option value="">Semua Semester</option>
  {options.semesters

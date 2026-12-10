@@ -57,6 +57,8 @@ import {
 import AppModal from '@/components/app/AppModal'
 import { useDebounce } from '@/hooks/useDebounce'
 import PageContainer from '../components/app/PageContainer'
+import AppFilterBar from '../components/app/AppFilterBar'
+import KpiStatCard from '../components/app/KpiStatCard'
 
 export default function AttendancePage() {
   const queryClient = useQueryClient()
@@ -273,109 +275,107 @@ export default function AttendancePage() {
   )
 
   return (
-    <PageContainer maxW="7xl" className="space-y-6 pb-12">
+    <PageContainer maxW="7xl" className="space-y-6 pb-20">
       {/* Page Title */}
       <HeroUiHeader
         title="Modul Presensi Digital Terpadu"
-        subtitle="Monitoring kehadiran siswa, guru, & pegawai secara realtime."
+        subtitle="Pemantauan kehadiran siswa, guru, & pegawai secara terkini."
         badge="Presensi Digital"
         icon={LuClipboardCheck}
         className="mb-6"
       />
 
       {/* Filter Bar */}
-      <Card>
-        <CardContent className="p-4 flex flex-wrap items-center gap-4">
-          <div className="flex items-center space-x-2">
-            <label className="text-xs font-medium text-slate-300">Tanggal:</label>
-            <DatePicker
-              value={dateFilter}
-              onChange={(e) => setDateFilter(e.target.value)}
-              className="w-40"
-              inputClassName="h-9 text-xs bg-slate-950"
-            />
-          </div>
+      <AppFilterBar
+        label="Filter Data"
+        activeCount={(tipeFilter ? 1 : 0) + (statusFilter ? 1 : 0)}
+        onReset={() => {
+          setTipeFilter('')
+          setStatusFilter('')
+        }}
+      >
+        <div className="flex items-center gap-2">
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 shrink-0">Tanggal:</label>
+          <DatePicker
+            value={dateFilter}
+            onChange={(e) => setDateFilter(e.target.value)}
+            className="w-56 shrink-0"
+            inputClassName="h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100"
+          />
+        </div>
 
-          <div className="flex items-center space-x-2">
-            <label className="text-xs font-medium text-slate-300">Tipe:</label>
-            <CustomSelect
-              value={tipeFilter}
-              onChange={(e) => setTipeFilter(e.target.value)}
-              className="h-9 rounded-lg border border-emerald-700/80 bg-slate-950 px-3 text-xs text-slate-200"
-            >
-              <option value="">Semua Tipe</option>
-              <option value="Siswa">Siswa</option>
-              <option value="Pegawai">Pegawai / Guru</option>
-            </CustomSelect>
-          </div>
+        <div className="flex items-center gap-2">
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 shrink-0">Tipe:</label>
+          <CustomSelect
+            value={tipeFilter}
+            onChange={(e) => setTipeFilter(e.target.value)}
+            className="h-10 min-w-[160px] rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-xs focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+          >
+            <option value="">Semua Tipe</option>
+            <option value="Siswa">Siswa</option>
+            <option value="Pegawai">Pegawai / Guru</option>
+          </CustomSelect>
+        </div>
 
-          <div className="flex items-center space-x-2">
-            <label className="text-xs font-medium text-slate-300">Status:</label>
-            <CustomSelect
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-9 rounded-lg border border-emerald-700/80 bg-slate-950 px-3 text-xs text-slate-200"
-            >
-              <option value="">Semua Status</option>
-              <option value="HADIR">Hadir</option>
-              <option value="TERLAMBAT">Terlambat</option>
-              <option value="SAKIT">Sakit</option>
-              <option value="IZIN">Izin</option>
-              <option value="ALPHA">Alpha</option>
-            </CustomSelect>
-          </div>
-        </CardContent>
-      </Card>
+        <div className="flex items-center gap-2">
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 shrink-0">Status:</label>
+          <CustomSelect
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="h-10 min-w-[160px] rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-xs focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+          >
+            <option value="">Semua Status</option>
+            <option value="HADIR">Hadir</option>
+            <option value="TERLAMBAT">Terlambat</option>
+            <option value="SAKIT">Sakit</option>
+            <option value="IZIN">Izin</option>
+            <option value="ALPHA">Alpha</option>
+          </CustomSelect>
+        </div>
+      </AppFilterBar>
 
       {/* Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card>
-          <CardContent className="p-4 flex items-center space-x-4">
-            <div className="p-3 bg-emerald-950/60 text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl">
-              <LuUserCheck className="h-6 w-6" />
-            </div>
-            <div>
-              <p className="text-xs font-medium text-slate-400">Total Hadir</p>
-              <h3 className="text-xl font-bold text-white">{stats.hadir}</h3>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4 flex items-center space-x-4">
-            <div className="p-3 bg-amber-950/60 text-amber-400 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl">
-              <LuClock className="h-6 w-6" />
-            </div>
-            <div>
-              <p className="text-xs font-medium text-slate-400">Terlambat</p>
-              <h3 className="text-xl font-bold text-white">{stats.terlambat}</h3>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4 flex items-center space-x-4">
-            <div className="p-3 bg-blue-950/60 text-blue-400 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl">
-              <LuFileText className="h-6 w-6" />
-            </div>
-            <div>
-              <p className="text-xs font-medium text-slate-400">Izin / Sakit</p>
-              <h3 className="text-xl font-bold text-white">{stats.izin + stats.sakit}</h3>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4 flex items-center space-x-4">
-            <div className="p-3 bg-red-950/60 text-red-400 border border-red-800/60 rounded-xl">
-              <LuCircleAlert className="h-6 w-6" />
-            </div>
-            <div>
-              <p className="text-xs font-medium text-slate-400">Persentase Kehadiran</p>
-              <h3 className="text-xl font-bold text-white">{stats.persentase_hadir}%</h3>
-            </div>
-          </CardContent>
-        </Card>
+        <KpiStatCard
+          title="Total Hadir"
+          value={stats.hadir ?? 0}
+          description={`Tanggal ${dateFilter}`}
+          badge="Hadir"
+          icon={LuUserCheck}
+          tone="emerald"
+          onClick={() => setStatusFilter('HADIR')}
+          ctaText="Saring hadir"
+        />
+        <KpiStatCard
+          title="Terlambat"
+          value={stats.terlambat ?? 0}
+          description="Datang melewati batas jam"
+          badge="Terlambat"
+          icon={LuClock}
+          tone="amber"
+          onClick={() => setStatusFilter('TERLAMBAT')}
+          ctaText="Saring terlambat"
+        />
+        <KpiStatCard
+          title="Izin / Sakit"
+          value={(stats.izin ?? 0) + (stats.sakit ?? 0)}
+          description="Tidak masuk dengan keterangan"
+          badge="Keterangan"
+          icon={LuFileText}
+          tone="sky"
+          onClick={() => setStatusFilter('IZIN')}
+          ctaText="Saring izin"
+        />
+        <KpiStatCard
+          title="Persentase Kehadiran"
+          value={`${stats.persentase_hadir ?? 0}%`}
+          description="Tingkat kedisiplinan harian"
+          badge="Capaian"
+          icon={LuCircleAlert}
+          tone="rose"
+          onClick={() => setStatusFilter('')}
+          ctaText="Tampilkan semua"
+        />
       </div>
 
       {/* Main Data Table */}
@@ -416,7 +416,7 @@ export default function AttendancePage() {
             <CustomSelect
               value={modalForm.tipe_presensi}
               onChange={(e) => setModalForm((p) => ({ ...p, tipe_presensi: e.target.value }))}
-              className="w-full h-9 rounded-xl border border-emerald-200/80 bg-slate-50/50 px-3 text-xs font-semibold text-slate-800 transition-all duration-200 hover:border-emerald-300 focus:bg-white focus:outline-none focus:ring-4 focus:border-emerald-600 focus:ring-emerald-500/15 dark:border-emerald-700/80/80 dark:bg-slate-900/50 dark:text-slate-100 dark:focus:border-emerald-200/80 dark:border-emerald-800/60 dark:focus:bg-slate-900"
+              className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] bg-slate-50/50 px-3 text-xs font-semibold text-slate-800 transition-all duration-200 hover:border-emerald-300 focus:bg-white focus:outline-none focus:ring-4 focus:border-emerald-600 focus:ring-emerald-500/15 dark:border-emerald-700/80 dark:bg-slate-900/50 dark:text-slate-100 dark:focus:border-emerald-500 dark:border-emerald-800/60 dark:focus:bg-slate-900"
             >
               <option value="Siswa">Siswa</option>
               <option value="Pegawai">Pegawai / Guru</option>
@@ -429,7 +429,7 @@ export default function AttendancePage() {
               value={modalForm.nama}
               onChange={(e) => setModalForm((p) => ({ ...p, nama: e.target.value }))}
               placeholder="Masukkan nama"
-              className="rounded-xl border-emerald-200/80 bg-slate-50/50 text-xs font-semibold dark:border-emerald-700/80/80 dark:bg-slate-900/50"
+              className="rounded-xl border-emerald-200/80 bg-slate-50/50 text-xs font-semibold dark:border-emerald-700/80 dark:bg-slate-900/50"
               required
             />
           </div>
@@ -439,7 +439,7 @@ export default function AttendancePage() {
             <CustomSelect
               value={modalForm.status}
               onChange={(e) => setModalForm((p) => ({ ...p, status: e.target.value }))}
-              className="w-full h-9 rounded-xl border border-emerald-200/80 bg-slate-50/50 px-3 text-xs font-semibold text-slate-800 transition-all duration-200 hover:border-emerald-300 focus:bg-white focus:outline-none focus:ring-4 focus:border-emerald-600 focus:ring-emerald-500/15 dark:border-emerald-700/80/80 dark:bg-slate-900/50 dark:text-slate-100 dark:focus:border-emerald-200/80 dark:border-emerald-800/60 dark:focus:bg-slate-900"
+              className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] bg-slate-50/50 px-3 text-xs font-semibold text-slate-800 transition-all duration-200 hover:border-emerald-300 focus:bg-white focus:outline-none focus:ring-4 focus:border-emerald-600 focus:ring-emerald-500/15 dark:border-emerald-700/80 dark:bg-slate-900/50 dark:text-slate-100 dark:focus:border-emerald-500 dark:border-emerald-800/60 dark:focus:bg-slate-900"
             >
               <option value="HADIR">Hadir Tepat Waktu</option>
               <option value="TERLAMBAT">Hadir Terlambat</option>
@@ -454,7 +454,7 @@ export default function AttendancePage() {
             <CustomSelect
               value={modalForm.attendance_method}
               onChange={(e) => setModalForm((p) => ({ ...p, attendance_method: e.target.value }))}
-              className="w-full h-9 rounded-xl border border-emerald-200/80 bg-slate-50/50 px-3 text-xs font-semibold text-slate-800 transition-all duration-200 hover:border-emerald-300 focus:bg-white focus:outline-none focus:ring-4 focus:border-emerald-600 focus:ring-emerald-500/15 dark:border-emerald-700/80/80 dark:bg-slate-900/50 dark:text-slate-100 dark:focus:border-emerald-200/80 dark:border-emerald-800/60 dark:focus:bg-slate-900"
+              className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] bg-slate-50/50 px-3 text-xs font-semibold text-slate-800 transition-all duration-200 hover:border-emerald-300 focus:bg-white focus:outline-none focus:ring-4 focus:border-emerald-600 focus:ring-emerald-500/15 dark:border-emerald-700/80 dark:bg-slate-900/50 dark:text-slate-100 dark:focus:border-emerald-500 dark:border-emerald-800/60 dark:focus:bg-slate-900"
             >
               <option value="MANUAL">Manual Input Operator</option>
               <option value="QRCODE">QR Code Gate</option>
@@ -468,12 +468,12 @@ export default function AttendancePage() {
               value={modalForm.keterangan}
               onChange={(e) => setModalForm((p) => ({ ...p, keterangan: e.target.value }))}
               placeholder="Contoh: Izin acara keluarga"
-              className="rounded-xl border-emerald-200/80 bg-slate-50/50 text-xs font-semibold dark:border-emerald-700/80/80 dark:bg-slate-900/50"
+              className="rounded-xl border-emerald-200/80 bg-slate-50/50 text-xs font-semibold dark:border-emerald-700/80 dark:bg-slate-900/50"
             />
           </div>
 
           <DialogFooter className="mt-6 flex items-center justify-end gap-2.5">
-            <Button type="button" variant="ghost" appearance="outline" size="sm" onClick={() => setIsModalOpen(false)}>
+            <Button type="button" variant="ghost" size="sm" onClick={() => setIsModalOpen(false)} className="rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700">
               <LuX className="h-4 w-4 mr-1.5" /> Batal
             </Button>
             <Button type="submit" variant="primary" size="sm" disabled={checkinMutation.isPending}>

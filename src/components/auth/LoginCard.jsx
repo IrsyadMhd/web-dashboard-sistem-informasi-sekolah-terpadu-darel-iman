@@ -204,19 +204,19 @@ export default function LoginCard({ onNavigate, onLoginSuccess }) {
 
  if (status === 0 || err?.code === 'ERR_NETWORK' || errCode === 'SERVER_UNREACHABLE' || errCode === 'CLIENT_OFFLINE') {
  const isClientOffline = typeof navigator !== 'undefined' && !navigator.onLine
- resolvedTitle = isClientOffline ? 'Koneksi Internet Terputus' : 'Server Tidak Terjangkau'
+ resolvedTitle = isClientOffline ? 'Koneksi Internet Terputus' : 'Layanan Pusat Tidak Terjangkau'
  fallbackMsg = isClientOffline
  ? 'Perangkat Anda sedang tidak terhubung ke jaringan internet. Periksa koneksi internet Anda.'
- : 'Tidak dapat terhubung ke server backend. Pastikan server aktif dan coba kembali.'
+ : 'Tidak dapat terhubung ke layanan pusat. Pastikan koneksi aktif dan coba kembali.'
  } else if (status === 503 || errCode === 'DATABASE_CONNECTION_ERROR') {
- resolvedTitle = 'Gangguan Basis Data'
- fallbackMsg = 'Layanan database sedang tidak dapat dijangkau. Silakan hubungi administrator sistem.'
+ resolvedTitle = 'Gangguan Layanan Data'
+ fallbackMsg = 'Layanan data sedang tidak dapat dijangkau. Silakan hubungi administrator sistem.'
  } else if (status === 502 || status === 504) {
- resolvedTitle = 'Server Tidak Merespons'
- fallbackMsg = 'Server backend membutuhkan waktu terlalu lama untuk merespons (Gateway Timeout).'
+ resolvedTitle = 'Layanan Belum Merespons'
+ fallbackMsg = 'Layanan pusat membutuhkan waktu terlalu lama untuk merespons. Silakan coba sesaat lagi.'
  } else if (status === 500) {
- resolvedTitle = 'Gangguan Sistem Server'
- fallbackMsg = 'Terjadi kendala teknis pada server backend. Silakan hubungi administrator.'
+ resolvedTitle = 'Gangguan Layanan Sistem'
+ fallbackMsg = 'Terjadi kendala teknis pada layanan sistem. Silakan hubungi administrator.'
  }
 
  const msg =
@@ -669,13 +669,13 @@ export default function LoginCard({ onNavigate, onLoginSuccess }) {
  {/* Alternative Token Input for Hardware Scanner */}
  <div>
  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
- Atau tempelkan token/input barcode scanner:
+ Atau tempelkan kode / hasil pindai kartu:
  </label>
  <IconInput
  type="text"
  value={qrTokenInput}
  onChange={(e) => setQrTokenInput(e.target.value)}
- placeholder="Paste token QR di sini..."
+ placeholder="Tempel kode QR di sini..."
  className="w-full h-10 px-3.5 text-xs font-bold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 font-mono transition-all"
  />
  </div>

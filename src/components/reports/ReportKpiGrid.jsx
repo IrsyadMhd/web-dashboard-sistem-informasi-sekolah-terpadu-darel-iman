@@ -226,11 +226,9 @@ export function ReportKpiGrid({ items = [], details = [] }) {
  isOpen={true}
  onOpenChange={(open) => !open && setActiveKpi(null)}
  modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5"
- className="w-full max-w-4xl p-0 rounded-xl overflow-hidden bg-white dark:bg-[#1B2433] border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl"
- showCloseButton={false}
+ className="w-full max-w-4xl"
  >
- <div className="p-6">
- <DialogHeader className="flex flex-row items-center justify-between pb-4 border-b border-emerald-100/80 dark:border-emerald-800/60">
+ <DialogHeader className="flex flex-row items-center justify-between">
  <div className="flex items-center gap-3">
  {activeKpi.icon && (
  <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
@@ -238,22 +236,14 @@ export function ReportKpiGrid({ items = [], details = [] }) {
  </div>
  )}
  <div>
- <DialogTitle className="text-base font-black text-slate-900 dark:text-emerald-600">
+ <DialogTitle className="text-base font-black text-white">
  Detail Data {activeKpi.title}
  </DialogTitle>
- <DialogDescription className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+ <DialogDescription className="text-xs text-emerald-100 mt-0.5">
  Menampilkan rincian data pembentuk angka laporan ({typeof activeKpi.value === 'number' ? activeKpi.value.toLocaleString('id-ID') : activeKpi.value} {activeKpi.unit || 'SDM'})
  </DialogDescription>
  </div>
  </div>
- <button
- type="button"
- onClick={() => setActiveKpi(null)}
- className="flex size-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 hover:bg-slate-200 hover:text-slate-900 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-slate-700 dark:hover:text-white transition-colors cursor-pointer"
- aria-label="Tutup"
- >
- <X className="h-4 w-4" />
- </button>
  </DialogHeader>
 
  <DialogBody className="space-y-4 py-4 max-h-[72vh] overflow-y-auto">
@@ -337,19 +327,16 @@ export function ReportKpiGrid({ items = [], details = [] }) {
  </div>
  </DialogBody>
 
- <DialogFooter className="pt-3 border-t border-emerald-100/80 dark:border-emerald-800/60">
- <motion.button
+ <DialogFooter>
+ <button
  type="button"
- whileHover={{ scale: 1.02 }}
- whileTap={{ scale: 0.96 }}
  onClick={() => setActiveKpi(null)}
- className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 px-4.5 py-2 text-xs font-bold shadow-sm transition-all hover:bg-slate-900 cursor-pointer dark:bg-emerald-600 dark:hover:bg-emerald-500 active:scale-95"
+ className="inline-flex h-9.5 items-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 px-4 text-xs font-black transition-all cursor-pointer active:scale-95"
  >
  <X className="h-4 w-4" />
- <span>Tutup Modal</span>
- </motion.button>
+ <span>Tutup</span>
+ </button>
  </DialogFooter>
- </div>
  </AppModal>
  )}
  </>

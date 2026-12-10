@@ -531,7 +531,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  <CustomSelect
  value={selectedStudent?.id || ''}
  onChange={(event) => setSelectedStudent(studentOptions.find((item) => String(item.id) === event.target.value) || null)}
- className="mt-2 h-9 w-full rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-500"
+ className="mt-2 h-10 w-full rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-500"
  >
  <option value="">Pilih siswa...</option>
  {studentOptions.map((item) => <option key={item.id} value={item.id}>{item.nama} · {item.nis} · {item.nisn}</option>)}
@@ -701,7 +701,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  className="h-8 px-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 text-[11px] font-bold cursor-pointer"
  title="Kembalikan ke logo default"
  >
- Reset
+ Atur Ulang
  </button>
  )}
  </div>

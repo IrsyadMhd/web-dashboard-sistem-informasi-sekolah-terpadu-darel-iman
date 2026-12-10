@@ -814,9 +814,7 @@ export default function AttendanceReportPage() {
  type="button"
  onClick={resetFilters}
  className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
- >
- Reset Filter
- </button>
+ >Atur Ulang Filter</button>
  </div>
 
  <div className="space-y-3">
@@ -831,7 +829,7 @@ export default function AttendanceReportPage() {
  setSelectedClassId('')
  setCurrentPage(1)
  }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="">Semua Unit Pendidikan</option>
  {unitOptions.map((unit) => (
@@ -852,7 +850,7 @@ export default function AttendanceReportPage() {
  setSelectedClassId(e.target.value)
  setCurrentPage(1)
  }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="">Semua Kelas</option>
  {masterClasses.map((kelas) => (
@@ -873,7 +871,7 @@ export default function AttendanceReportPage() {
  setSelectedStatusFilter(e.target.value)
  setCurrentPage(1)
  }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="all">Semua Status Evaluasi</option>
  <option value="optimal">Optimal (≥ 90%)</option>
@@ -902,7 +900,7 @@ export default function AttendanceReportPage() {
  }
  setCurrentPage(1)
  }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="semua">Semua Periode Data</option>
  <option value="hari">Hari Ini (Per Hari)</option>
@@ -1107,7 +1105,7 @@ export default function AttendanceReportPage() {
                   setPerPage(Number(e.target.value))
                   setCurrentPage(1)
                 }}
-                className="h-9 cursor-pointer appearance-none rounded-xl border border-emerald-200/90 bg-emerald-50/20 pl-3 pr-8 text-xs font-semibold text-slate-800 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:text-slate-200"
+                className="h-10 cursor-pointer appearance-none rounded-xl border-2 border-[#b6f6d9] bg-emerald-50/20 pl-3 pr-8 text-xs font-semibold text-slate-800 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:text-slate-200"
               >
                 <option value={10}>10</option>
                 <option value={20}>20</option>

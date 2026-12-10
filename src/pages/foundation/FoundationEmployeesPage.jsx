@@ -58,6 +58,7 @@ import {
   AvatarImage
 } from '../../components/ui/avatar'
 import api from '../../services/api'
+import useDebounce from '../../hooks/useDebounce'
 import HeroUiFilterSelect from '../../components/ui/HeroUiFilterSelect'
 import {
   MasterActionButton,
@@ -76,6 +77,7 @@ import {
   MasterStatusBadge,
   masterStyles
 } from '../../components/master-data'
+import { KpiStatCard } from '../../components/app'
 import {
   PersonIdentityCell
 } from '../../components/ui/PersonIdentityCell'
@@ -107,6 +109,8 @@ const itemVariants = {
 export function FoundationEmployeesPage() {
  const navigate = useNavigate()
  const [employees, setEmployees] = useState([])
+ const [empSummary, setEmpSummary] = useState(null)
+ const [serverMeta, setServerMeta] = useState({ total: 0, last_page: 1, current_page: 1, per_page: 10 })
  const [units, setUnits] = useState([])
  const [academicYears, setAcademicYears] = useState([])
  const [selectedAcademicYear, setSelectedAcademicYear] = useState('all')
@@ -130,6 +134,7 @@ export function FoundationEmployeesPage() {
 
  const [jenis, setJenis] = useState('all') // 'all' | 'guru' | 'pegawai'
  const [search, setSearch] = useState('')
+ const debouncedSearch = useDebounce(search, 350)
  const [selectedUnit, setSelectedUnit] = useState('all')
  const [selectedStatus, setSelectedStatus] = useState('all')
  const [page, setPage] = useState(1)
@@ -157,10 +162,12 @@ export function FoundationEmployeesPage() {
  setError(false)
  try {
  const params = {
- search: search || undefined,
+ search: debouncedSearch || undefined,
  unit_id: selectedUnit !== 'all' ? selectedUnit : undefined,
  status: selectedStatus !== 'all' ? selectedStatus : undefined,
- per_page: 100,
+ role_type: jenis === 'guru' ? 'guru' : (jenis === 'pegawai' ? 'tendik' : undefined),
+ page,
+ per_page: perPage,
  }
  const [resEmp, resDash] = await Promise.all([
  api.get('/foundation/employees', { params }),
@@ -169,12 +176,23 @@ export function FoundationEmployeesPage() {
 
  const resData = resEmp.data
  let list = []
+ let meta = null
  if (Array.isArray(resData)) {
  list = resData
+ } else if (resData?.data && Array.isArray(resData.data.data)) {
+ list = resData.data.data
+ meta = {
+ total: Number(resData.data.total ?? list.length),
+ last_page: Number(resData.data.last_page ?? 1),
+ current_page: Number(resData.data.current_page ?? page),
+ per_page: Number(resData.data.per_page ?? perPage),
+ }
  } else if (resData?.data) {
- list = Array.isArray(resData.data) ? resData.data : resData.data.data || []
+ list = Array.isArray(resData.data) ? resData.data : []
  }
  setEmployees(list)
+ setEmpSummary(resData?.summary || null)
+ setServerMeta(meta || { total: resData?.summary?.total ?? list.length, last_page: 1, current_page: 1, per_page: perPage })
  setDashboardData(resDash.data?.data || null)
  } catch (err) {
  console.error('Failed to fetch foundation employees:', err)
@@ -183,14 +201,18 @@ export function FoundationEmployeesPage() {
  setLoading(false)
  setIsFetching(false)
  }
- }, [search, selectedUnit, selectedStatus])
+ }, [debouncedSearch, selectedUnit, selectedStatus, jenis, page, perPage])
 
  useEffect(() => {
  fetchEmployees()
  }, [fetchEmployees])
 
  const isGuru = (emp) => {
- const j = (emp.position?.nama_jabatan || emp.jabatan || '').toLowerCase()
+ if (typeof emp?.is_guru === 'boolean') return emp.is_guru
+ if (emp?.teacher_bridge || emp?.teacher || Number(emp?.active_teachings_count || 0) > 0) return true
+ const levelJab = Number(emp?.position?.level_jabatan ?? 0)
+ if ([8, 9].includes(levelJab)) return true
+ const j = (emp?.position?.name || emp?.position?.nama_jabatan || emp?.jabatan || emp?.status_pegawai || '').toLowerCase()
  return j.includes('guru') || j.includes('pendidik')
  }
 
@@ -294,7 +316,7 @@ export function FoundationEmployeesPage() {
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div>
                       <span className="text-[10px] text-slate-400 font-bold uppercase block">Jabatan</span>
-                      <span className="font-bold text-slate-700 dark:text-slate-200 truncate block">{emp.position?.nama_jabatan || emp.jabatan || 'Staf'}</span>
+                      <span className="font-bold text-slate-700 dark:text-slate-200 truncate block">{emp.position?.name || emp.position?.nama_jabatan || emp.jabatan || 'Staf'}</span>
                     </div>
                     <div>
                       <span className="text-[10px] text-slate-400 font-bold uppercase block">Status Pegawai</span>
@@ -346,7 +368,7 @@ export function FoundationEmployeesPage() {
       className: 'w-[18%] hidden xl:table-cell',
       render: (emp) => (
         <span className="text-xs text-slate-600 dark:text-slate-300">
-          {emp.position?.nama_jabatan || emp.jabatan || 'Staf'}
+          {emp.position?.name || emp.position?.nama_jabatan || emp.jabatan || 'Staf'}
         </span>
       ),
     },
@@ -453,14 +475,14 @@ export function FoundationEmployeesPage() {
  })
  }, [filteredEmployees, sortKey, sortOrder])
 
- const totalItems = sortedEmployees.length
- const lastPage = Math.max(1, Math.ceil(totalItems / perPage))
- const paginatedEmployees = sortedEmployees.slice((page - 1) * perPage, page * perPage)
+ const totalItems = serverMeta?.total ?? sortedEmployees.length
+ const lastPage = Math.max(1, serverMeta?.last_page ?? Math.ceil(totalItems / perPage))
+ const paginatedEmployees = sortedEmployees
 
- const totalGuru = employees.filter((e) => isGuru(e)).length
- const totalSDM = employees.length
- const totalTendik = Math.max(0, totalSDM - totalGuru)
- const guruTetap = employees.filter((e) => (e.status_pegawai || '').toLowerCase().includes('tetap')).length
+ const totalSDM = empSummary?.total ?? dashboardData?.kpis?.total_pegawai ?? totalItems
+ const totalGuru = empSummary?.guru ?? dashboardData?.kpis?.total_guru ?? employees.filter((e) => isGuru(e)).length
+ const totalTendik = empSummary?.tendik ?? dashboardData?.kpis?.total_tendik ?? Math.max(0, totalSDM - totalGuru)
+ const guruTetap = empSummary?.tetap ?? employees.filter((e) => (e.status_pegawai || '').toLowerCase().includes('tetap')).length
 
  const sdmChartData = useMemo(() => {
  if (!units.length) return []
@@ -493,7 +515,7 @@ export function FoundationEmployeesPage() {
  Nama: emp.nama_lengkap || emp.nama || '-',
  Jenis: isGuru(emp) ? 'Guru' : 'Pegawai',
  'Unit Kerja': emp.unit?.name || emp.unit?.code || '-',
- Jabatan: emp.position?.nama_jabatan || emp.jabatan || 'Staf',
+ Jabatan: emp.position?.name || emp.position?.nama_jabatan || emp.jabatan || 'Staf',
  'Status Pegawai': emp.status_pegawai || 'Tetap',
  Status: isEmpActive(emp) ? 'Aktif' : 'Nonaktif',
  }))
@@ -516,86 +538,55 @@ export function FoundationEmployeesPage() {
             actions={
               <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-100 px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
                 <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span>SDM Realtime</span>
+                <span>SDM Terkini</span>
               </div>
             }
           />
         </motion.div>
 
-        {/* Soft Pastel Squircle KPI Buttons */}
+        {/* Ringkasan KPI SDM (HeroUI KpiStatCard) */}
  <motion.section variants={itemVariants} className="mb-6">
- <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
- {/* 1. Total SDM */}
- <button
- type="button"
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+ <KpiStatCard
+ title="Total SDM Terpadu"
+ value={loading ? '—' : totalSDM.toLocaleString('id-ID')}
+ description="Seluruh unit pendidikan"
+ badge="SDM"
+ icon={Users}
+ tone="emerald"
  onClick={() => setActiveKpiModal('pegawai_kpi')}
- className="group flex items-center justify-between gap-3 rounded-xl border border-emerald-200/80 !bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 p-3.5 shadow-xs transition-all duration-200 hover:scale-105 hover:shadow-md dark:border-emerald-800/60 text-left cursor-pointer"
- >
- <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl !bg-emerald-600 !text-white transition-transform duration-200 group-hover:scale-110">
- <Users className="h-5 w-5" />
- </div>
- <div className="min-w-0">
- <p className="text-xs font-extrabold text-emerald-800 dark:text-emerald-200 truncate group-hover:text-emerald-700 dark:group-hover:text-emerald-300">Total SDM Terpadu</p>
- <p className="text-[10px] text-slate-400 font-medium truncate mt-0.5">{totalSDM.toLocaleString('id-ID')} SDM Seluruh Unit</p>
- </div>
- </div>
- <span className="shrink-0 rounded-lg bg-emerald-100 px-2 py-1 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300">SDM</span>
- </button>
-
- {/* 2. Guru */}
- <button
- type="button"
+ ctaText="Lihat rincian"
+ />
+ <KpiStatCard
+ title="Tenaga Pendidik (Guru)"
+ value={loading ? '—' : totalGuru.toLocaleString('id-ID')}
+ description="Guru mengajar aktif"
+ badge="Guru"
+ icon={UserCheck}
+ tone="sky"
  onClick={() => setActiveKpiModal('pegawai_kpi')}
- className="group flex items-center justify-between gap-3 rounded-xl border border-emerald-200/80 !bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 p-3.5 shadow-xs transition-all duration-200 hover:scale-105 hover:shadow-md dark:border-emerald-800/60 text-left cursor-pointer"
- >
- <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl !bg-emerald-600 !text-white transition-transform duration-200 group-hover:scale-110">
- <UserCheck className="h-5 w-5" />
- </div>
- <div className="min-w-0">
- <p className="text-xs font-extrabold text-sky-800 dark:text-sky-200 truncate group-hover:text-sky-700 dark:group-hover:text-sky-300">Guru</p>
- <p className="text-[10px] text-slate-400 font-medium truncate mt-0.5">{totalGuru.toLocaleString('id-ID')} Guru Mengajar</p>
- </div>
- </div>
- <span className="shrink-0 rounded-lg bg-sky-100 px-2 py-1 text-[10px] font-extrabold text-sky-700 dark:bg-sky-900/60 dark:text-sky-300">Guru</span>
- </button>
-
- {/* 3. Tendik */}
- <button
- type="button"
+ ctaText="Lihat rincian"
+ />
+ <KpiStatCard
+ title="Tenaga Kependidikan"
+ value={loading ? '—' : totalTendik.toLocaleString('id-ID')}
+ description="Staf & penunjang sekolah"
+ badge="Tendik"
+ icon={UsersRound}
+ tone="amber"
  onClick={() => setActiveKpiModal('pegawai_kpi')}
- className="group flex items-center justify-between gap-3 rounded-xl border border-emerald-200/80 !bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 p-3.5 shadow-xs transition-all duration-200 hover:scale-105 hover:shadow-md dark:border-emerald-800/60 text-left cursor-pointer"
- >
- <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl !bg-amber-600 !text-white transition-transform duration-200 group-hover:scale-110">
- <UsersRound className="h-5 w-5" />
- </div>
- <div className="min-w-0">
- <p className="text-xs font-extrabold text-amber-800 dark:text-amber-200 truncate group-hover:text-amber-700 dark:group-hover:text-amber-300">Tendik</p>
- <p className="text-[10px] text-slate-400 font-medium truncate mt-0.5">{totalTendik.toLocaleString('id-ID')} Staf Kependidikan</p>
- </div>
- </div>
- <span className="shrink-0 rounded-lg bg-amber-100 px-2 py-1 text-[10px] font-extrabold text-amber-700 dark:bg-amber-900/60 dark:text-amber-300">Tendik</span>
- </button>
-
- {/* 4. Guru & Pegawai Tetap */}
- <button
- type="button"
+ ctaText="Lihat rincian"
+ />
+ <KpiStatCard
+ title="Pegawai Tetap"
+ value={loading ? '—' : guruTetap.toLocaleString('id-ID')}
+ description="Guru & staf berstatus tetap"
+ badge="Tetap"
+ icon={BadgeCheck}
+ tone="purple"
  onClick={() => setActiveKpiModal('pegawai_kpi')}
- className="group flex items-center justify-between gap-3 rounded-xl border border-emerald-200/80 !bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 p-3.5 shadow-xs transition-all duration-200 hover:scale-105 hover:shadow-md dark:border-emerald-800/60 text-left cursor-pointer"
- >
- <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl !bg-purple-600 !text-white transition-transform duration-200 group-hover:scale-110">
- <BadgeCheck className="h-5 w-5" />
- </div>
- <div className="min-w-0">
- <p className="text-xs font-extrabold text-purple-800 dark:text-purple-200 truncate group-hover:text-purple-700 dark:group-hover:text-purple-300">Guru & Pegawai Tetap</p>
- <p className="text-[10px] text-slate-400 font-medium truncate mt-0.5">{guruTetap.toLocaleString('id-ID')} Status Tetap</p>
- </div>
- </div>
- <span className="shrink-0 rounded-lg bg-purple-100 px-2 py-1 text-[10px] font-extrabold text-purple-700 dark:bg-purple-900/60 dark:text-purple-300">Tetap</span>
- </button>
+ ctaText="Lihat rincian"
+ />
  </div>
  </motion.section>
 
@@ -762,9 +753,7 @@ export function FoundationEmployeesPage() {
                       setPage(1)
                     }}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 transition cursor-pointer"
-                  >
-                    Reset Filter
-                  </button>
+                  >Atur Ulang Filter</button>
                 )}
               </div>
             }
@@ -796,12 +785,11 @@ export function FoundationEmployeesPage() {
             emptyDescription="Ubah filter pencarian untuk menampilkan pegawai atau guru lain."
             page={page}
             totalPages={lastPage}
-            totalCount={totalItems}
+            totalItems={totalItems}
             onPageChange={setPage}
             onRowClick={handleOpenDetail}
-          
-          itemsPerPage={perPage}
-          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
+            itemsPerPage={perPage}
+            onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 500 : Number(val) || 10); setPage(1) }}
         />
  <KpiDetailDrawer
  type={selectedDetailType}

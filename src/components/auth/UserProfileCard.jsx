@@ -383,7 +383,7 @@ export default function UserProfileCard() {
  value={profile.role}
  onChange={(e) => setProfile({ ...profile, role: e.target.value })}
  disabled={!canEditUnitAndRole}
- className={`w-full px-3.5 py-2.5 text-sm rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent transition-all shadow-xs ${
+ className={`w-full px-3.5 py-2.5 text-sm rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent transition-all shadow-xs ${
  !canEditUnitAndRole ? 'bg-slate-100 dark:bg-slate-800 text-slate-500 cursor-not-allowed' : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100'
  }`}
  >
@@ -423,7 +423,7 @@ export default function UserProfileCard() {
  value={profile.unit}
  onChange={(e) => setProfile({ ...profile, unit: e.target.value })}
  disabled={!canEditUnitAndRole}
- className={`w-full px-3.5 py-2.5 text-sm rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent transition-all shadow-xs ${
+ className={`w-full px-3.5 py-2.5 text-sm rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent transition-all shadow-xs ${
  !canEditUnitAndRole ? 'bg-slate-100 dark:bg-slate-800 text-slate-500 cursor-not-allowed' : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100'
  }`}
  >
@@ -448,9 +448,9 @@ export default function UserProfileCard() {
  <Button
  type="button"
  variant="ghost"
- appearance="outline"
  size="sm"
  onClick={handleReset}
+ className="rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700"
  >
  Batal
  </Button>

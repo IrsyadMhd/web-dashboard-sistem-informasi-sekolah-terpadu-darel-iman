@@ -648,7 +648,7 @@ const MODERN_CARD_TONES = {
     sub: 'text-slate-700 dark:text-slate-400 font-bold',
     subtext: 'text-slate-700 dark:text-slate-400 font-bold',
     cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40/60',
+    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
   },
 }
 
@@ -1918,8 +1918,8 @@ export default function EmployeesPage() {
         size="md"
         className="!bg-sky-600 hover:!bg-sky-700 !text-white !border-0 shadow-xs"
         onClick={() => queryClient.invalidateQueries({ queryKey: ['employees'] })}
-        tooltip="Segarkan Data Real-Time"
-        aria-label="Segarkan Data Real-Time"
+        tooltip="Segarkan Data Terkini"
+        aria-label="Segarkan Data Terkini"
       />
       <IconButton
         icon={Printer}
@@ -2022,7 +2022,7 @@ export default function EmployeesPage() {
     if (jab.includes('guru') || jab.includes('pendidik')) {
       if (!roles.includes('Tim Pengajar')) roles.push('Tim Pengajar')
     }
-    return roles.length > 0 ? roles : ['Anggota Staf ERP']
+    return roles.length > 0 ? roles : ['Anggota Staf Sekolah']
   }, [])
 
   // ── KOMPONEN HEROUI HOVERCARD PREVIEW GURU & PEGAWAI ──
@@ -2437,7 +2437,7 @@ export default function EmployeesPage() {
                     setPage(1)
                   }}
                 >
-                  <HeroSelectTrigger className="w-full h-9 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-2xs transition-all hover:border-emerald-300 dark:hover:border-emerald-200/80 focus:border-emerald-200/80 focus:ring-2 focus:ring-emerald-600/20 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-100">
+                  <HeroSelectTrigger className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-xs transition-all hover:border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-slate-100">
                     <HeroSelectValue placeholder="Semua Unit" />
                   </HeroSelectTrigger>
                   <HeroSelectContent className="z-50 max-h-72 overflow-y-auto bg-white dark:bg-card-dark border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl shadow-2xl p-1.5 animate-in fade-in zoom-in-95">
@@ -2472,7 +2472,7 @@ export default function EmployeesPage() {
                   setPage(1)
                 }}
               >
-                <HeroSelectTrigger className="w-full h-9 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-2xs transition-all hover:border-emerald-300 dark:hover:border-emerald-200/80 focus:border-emerald-200/80 focus:ring-2 focus:ring-emerald-600/20 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-100">
+                <HeroSelectTrigger className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-xs transition-all hover:border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-slate-100">
                   <HeroSelectValue placeholder="Semua Jabatan" />
                 </HeroSelectTrigger>
                 <HeroSelectContent className="z-50 max-h-72 overflow-y-auto bg-white dark:bg-card-dark border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl shadow-2xl p-1.5 animate-in fade-in zoom-in-95">
@@ -2500,10 +2500,10 @@ export default function EmployeesPage() {
                   setSelectedJabatanFilter('')
                   setPage(1)
                 }}
-                className="h-9 px-3.5 rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-bold transition-all duration-150 cursor-pointer shadow-2xs shrink-0 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300"
-                title="Reset Filter Cepat Unit & Jabatan"
+                className="h-10 px-3.5 rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-bold transition-all duration-150 cursor-pointer shadow-xs shrink-0 dark:bg-rose-950/40 dark:text-rose-300"
+                title="Atur Ulang Filter Cepat Unit & Jabatan"
               >
-                Reset
+                Atur Ulang
               </button>
             )}
           </div>
@@ -2512,14 +2512,14 @@ export default function EmployeesPage() {
         {/* 3. Summary Stats Cards (ModernKpiCard Spec) */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 print:hidden">
           <KpiTintedCard
-            label="Total Pegawai ERP"
+            label="Total Pegawai Terpadu"
             value={employeeStats.total_employees ?? employeeStats.total_pegawai ?? data?.total ?? items.length}
             subtext="Seluruh direktori pegawai"
             icon={UsersRound}
             tone="emerald"
             tag={`${employeeStats.total_employees ?? employeeStats.total_pegawai ?? data?.total ?? items.length} Pegawai`}
             ctaText="Rincian Pegawai"
-            onClick={() => setStatCardModal({ isOpen: true, type: 'total', title: 'Detail Data: Total Pegawai ERP', badge: 'SDM' })}
+            onClick={() => setStatCardModal({ isOpen: true, type: 'total', title: 'Detail Data: Total Pegawai Terpadu', badge: 'SDM' })}
           />
           <KpiTintedCard
             label="Tenaga Pendidik / Guru"
@@ -3755,13 +3755,13 @@ export default function EmployeesPage() {
 
             <aside className="employee-id-info space-y-3">
               {/* Control Sub-Tabs */}
-              <div className="flex items-center gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
+              <div className="flex items-center gap-1.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 p-1 shadow-2xs">
                 <button
                   type="button"
                   onClick={() => setIdCardControlTab('style')}
-                  className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition-all cursor-pointer ${idCardControlTab === 'style'
-                    ? 'bg-white text-emerald-700 shadow-xs dark:bg-slate-700 dark:text-emerald-300'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  className={`flex-1 rounded-lg py-1.5 px-2.5 text-xs font-black transition-all cursor-pointer active:scale-95 ${idCardControlTab === 'style'
+                    ? 'bg-emerald-600 text-white shadow-xs'
+                    : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
                     }`}
                 >
                   🎨 Depan
@@ -3772,9 +3772,9 @@ export default function EmployeesPage() {
                     setIdCardControlTab('back')
                     setIdCardSide('back')
                   }}
-                  className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition-all cursor-pointer ${idCardControlTab === 'back'
-                    ? 'bg-white text-emerald-700 shadow-xs dark:bg-slate-700 dark:text-emerald-300'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  className={`flex-1 rounded-lg py-1.5 px-2.5 text-xs font-black transition-all cursor-pointer active:scale-95 ${idCardControlTab === 'back'
+                    ? 'bg-emerald-600 text-white shadow-xs'
+                    : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
                     }`}
                 >
                   📝 Belakang
@@ -3782,9 +3782,9 @@ export default function EmployeesPage() {
                 <button
                   type="button"
                   onClick={() => setIdCardControlTab('template')}
-                  className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition-all cursor-pointer ${idCardControlTab === 'template'
-                    ? 'bg-white text-emerald-700 shadow-xs dark:bg-slate-700 dark:text-emerald-300'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  className={`flex-1 rounded-lg py-1.5 px-2.5 text-xs font-black transition-all cursor-pointer active:scale-95 ${idCardControlTab === 'template'
+                    ? 'bg-emerald-600 text-white shadow-xs'
+                    : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
                     }`}
                 >
                   ⚙️ Template
@@ -3844,7 +3844,7 @@ export default function EmployeesPage() {
                           onClick={resetIdCardLayout}
                           className="flex items-center gap-1 font-semibold text-xs text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 cursor-pointer"
                         >
-                          <RefreshCcw className="size-3" /> Reset
+                          <RefreshCcw className="size-3" /> Atur Ulang
                         </button>
                       </div>
                     )}
@@ -3888,7 +3888,7 @@ export default function EmployeesPage() {
                             className="h-8 px-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 text-[11px] font-bold cursor-pointer"
                             title="Kembalikan ke logo default"
                           >
-                            Reset
+                            Atur Ulang
                           </button>
                         )}
                       </div>

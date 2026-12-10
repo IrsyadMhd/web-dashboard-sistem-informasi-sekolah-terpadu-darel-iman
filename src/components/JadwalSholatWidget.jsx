@@ -108,7 +108,7 @@ export const JadwalSholatWidget = ({ kabkotaId = '1' }) => {
  <button
  onClick={fetchJadwal}
  disabled={loading}
- title="Refresh Jadwal Sholat"
+ title="Segarkan Jadwal Sholat"
  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-all active:scale-95 disabled:opacity-50"
  >
  <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />

@@ -2072,7 +2072,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  className="w-full inline-flex items-center justify-center gap-1.5 h-10 rounded-xl border-2 border-emerald-300 bg-emerald-100 hover:bg-emerald-200 px-3.5 text-xs font-extrabold text-emerald-900 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 dark:text-emerald-200 transition-all active:scale-95 cursor-pointer shadow-xs"
  >
  <RotateCcw className="h-3.5 w-3.5 shrink-0" />
- <span>Reset Filter</span>
+ <span>Atur Ulang Filter</span>
  </button>
  </div>
  </div>

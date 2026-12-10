@@ -247,7 +247,7 @@ const MODERN_KPI_TONES = {
     sub: 'text-slate-700 dark:text-slate-400 font-bold',
     subtext: 'text-slate-700 dark:text-slate-400 font-bold',
     cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40/60',
+    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
   },
 }
 
@@ -375,7 +375,7 @@ function ModernTuChartCard({
           )}
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-sm font-black text-slate-900 dark:text-white truncate">
+              <h3 className="text-sm font-black text-slate-900 dark:text-white leading-snug">
                 {title}
               </h3>
               {badge && (
@@ -841,7 +841,7 @@ export default function TataUsahaDashboardPage() {
                     className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-colors dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer"
                   >
                     <RotateCcw className="size-3.5" />
-                    Reset
+                    Atur Ulang
                   </button>
                 )}
               </div>

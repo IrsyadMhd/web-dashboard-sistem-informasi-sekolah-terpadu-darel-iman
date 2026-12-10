@@ -1,5 +1,5 @@
 import AppPagination from '../components/app/AppPagination'
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import PropTypes from 'prop-types'
 import { useNavigate } from 'react-router-dom'
 import {
@@ -309,9 +309,35 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
   const [selectedDetailId, setSelectedDetailId] = useState(null)
   const [selectedDetailType, setSelectedDetailType] = useState(null)
 
-  // Role & Permission check for "Lihat Detail" button
+  // Role & Permission check for "Lihat Detail" button & safe endpoint scoping
   const userRoles = user?.roles || []
   const userPermissions = user?.permissions || []
+  const canAccessFoundation =
+    Boolean(user?.is_superadmin) ||
+    userRoles.some((r) => ['Super Admin', 'Superadmin', 'Admin', 'Administrator'].includes(r)) ||
+    userPermissions.some((p) =>
+      ['foundation.dashboard.view', 'dashboard.kepala-sekolah.view', 'dashboard.divisi-pendidikan.view'].includes(p)
+    )
+  const canAccessHakAkses =
+    Boolean(user?.is_superadmin) ||
+    userRoles.some((r) => ['Super Admin', 'Superadmin', 'Admin', 'Administrator'].includes(r)) ||
+    userPermissions.some((p) => ['sistem.hak_akses', 'employee.role_access.manage'].includes(p))
+
+  const resolvedEndpoint = useMemo(() => {
+    if (!config) return ''
+    if (!canAccessFoundation) {
+      if (config.endpoint === '/foundation/students') return '/students'
+      if (config.endpoint === '/foundation/employees' || config.endpoint === '/foundation/teachers') {
+        return '/employees'
+      }
+      if (config.endpoint === '/foundation/units') return '/education-units'
+    }
+    if (!canAccessHakAkses && config.endpoint === '/hak-akses/users') {
+      return '/dashboard/operator/users'
+    }
+    return config.endpoint
+  }, [config, canAccessFoundation, canAccessHakAkses])
+
   const canAccessDetail =
     userRoles.some((r) =>
       ['Super Admin', 'Ketua Yayasan', 'Kepala Sekolah', 'Administrator', 'Admin', 'Operator', 'Staf', 'Guru', 'Guru BK'].includes(r)
@@ -339,7 +365,8 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
   // Fetch Main Table & Stats Data with memory cache & server-side pagination
   const fetchData = useCallback(async () => {
     if (!config) return
-    const cacheKey = `${resolvedType}_${debouncedSearch}_${selectedUnit}_${selectedStatus}_${page}_${perPage}`
+    const targetEndpoint = resolvedEndpoint || config.endpoint
+    const cacheKey = `${resolvedType}_${targetEndpoint}_${debouncedSearch}_${selectedUnit}_${selectedStatus}_${page}_${perPage}`
     const cached = kpiDataCache.get(cacheKey)
     const isFresh = cached && Date.now() - cached.timestamp < CACHE_TTL_MS
 
@@ -368,7 +395,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
         per_page: perPage,
       }
 
-      const res = await api.get(config.endpoint, { params })
+      const res = await api.get(resolvedEndpoint || config.endpoint, { params })
       const resData = res.data
 
       let dataList = []
@@ -426,7 +453,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
     } finally {
       setLoading(false)
     }
-  }, [config, resolvedType, debouncedSearch, selectedUnit, selectedStatus, page, perPage])
+  }, [config, resolvedType, resolvedEndpoint, debouncedSearch, selectedUnit, selectedStatus, page, perPage])
 
   useEffect(() => {
     if (isOpen && resolvedType) {
@@ -502,7 +529,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
  onClose={onClose}
  maxWidth="max-w-6xl"
  title={
- <div className="flex items-center gap-3.5">
+ <div className="flex items-center gap-3.5 py-0.5">
  <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
  <IconComponent className="size-5 text-white" />
  </div>
@@ -512,10 +539,10 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
  {config.title}
  </h3>
  <span className="inline-flex items-center gap-1 rounded-full bg-white/20 text-white border border-white/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider shrink-0">
- <Sparkles className="size-3" /> Data Realtime
+ <Sparkles className="size-3" /> Data Terkini
  </span>
  </div>
- <p className="text-xs sm:text-sm text-emerald-100 font-medium mt-0.5 truncate">
+ <p className="text-xs sm:text-sm text-emerald-100 font-medium mt-1 truncate">
  {config.subtitle}
  </p>
  </div>
@@ -525,48 +552,15 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
           <div className="flex w-full flex-col gap-3">
             {/* Top row of footer: Pagination & Items per page */}
             {effectivePaginationMeta.total > 0 && (
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-emerald-100/80 dark:border-emerald-800/80 pb-3">
-                <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-                  <span>Menampilkan</span>
-                  <span className="font-extrabold text-slate-800 dark:text-white">
-                    {effectivePaginationMeta.from}
-                  </span>
-                  <span>-</span>
-                  <span className="font-extrabold text-slate-800 dark:text-white">
-                    {effectivePaginationMeta.to}
-                  </span>
-                  <span>dari</span>
-                  <span className="font-extrabold text-slate-800 dark:text-white">
-                    {effectivePaginationMeta.total.toLocaleString('id-ID')}
-                  </span>
-                  <span>data</span>
-                  <span className="text-slate-300 dark:text-slate-700 mx-1">•</span>
-                  <HeroUiFilterSelect
-                    value={perPage}
-                    onChange={(v) => {
-                      setPerPage(Number(v))
-                      setPage(1)
-                    }}
-                    ariaLabel="Data per halaman"
-                    size="sm"
-                    className="min-w-[105px]"
-                    options={[
-                      { value: 10, label: '10 / hal' },
-                      { value: 20, label: '20 / hal' },
-                      { value: 50, label: '50 / hal' },
-                      { value: 100, label: '100 / hal' },
-                    ]}
-                  />
-                </div>
-
+              <div className="border-b border-emerald-100/80 dark:border-emerald-800/80 pb-3">
                 <AppPagination
-            currentPage={effectivePaginationMeta.current_page}
-            totalPages={effectivePaginationMeta.last_page}
-            totalItems={effectivePaginationMeta.total || 0}
-            itemsPerPage={perPage}
-            onPageChange={(newPage) => setPage(newPage)}
-            onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 9999 : Number(val) || 10); setPage(1) }}
-          />
+                  currentPage={effectivePaginationMeta.current_page}
+                  totalPages={effectivePaginationMeta.last_page}
+                  totalItems={effectivePaginationMeta.total || 0}
+                  itemsPerPage={perPage}
+                  onPageChange={(newPage) => setPage(newPage)}
+                  onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 9999 : Number(val) || 10); setPage(1) }}
+                />
               </div>
             )}
 
@@ -591,7 +585,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
                   className="h-9.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border-2 border-sky-600 shadow-xs disabled:opacity-50"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-                  <span>Refresh</span>
+                  <span>Muat Ulang</span>
                 </button>
 
                 {canAccessDetail && config.linkTo && (
@@ -636,7 +630,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
  type="text"
  value={search}
  onChange={(e) => setSearch(e.target.value)}
- placeholder={`Cari data ${config.title.toLowerCase()}...`}
+ placeholder={`Cari ${config.title.replace(/^Data\s+/i, '').toLowerCase()}...`}
  className="h-10 w-full pl-10 pr-4 text-xs font-bold bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-800 dark:text-slate-100 shadow-xs transition-all"
  />
  </div>
@@ -662,7 +656,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
  )}
 
  {resolvedType !== 'role' && resolvedType !== 'pengguna_tanpa_role' && (
- <div className="w-36">
+ <div className="w-44 shrink-0">
  <HeroUiFilterSelect
  size="sm"
  value={selectedStatus}
@@ -801,16 +795,16 @@ function RenderStatsOverview({ type, items, stats, loading }) {
  { label: 'Total Siswa', val: items.reduce((acc, u) => acc + Number(u.siswa_aktif_count || 0), 0), trend: 'Siswa', color: 'text-amber-600' },
  ],
  guru: [
- { label: 'Total Guru', val: stats?.total || items.length, trend: 'Pendidik', color: 'text-emerald-600' },
- { label: 'Guru Aktif', val: items.filter((g) => g.status === 'aktif' || g.status === 'Active' || !g.status).length, trend: 'Aktif', color: 'text-blue-600' },
- { label: 'Guru Tetap', val: items.filter((g) => (g.status_pegawai || '').toLowerCase().includes('tetap')).length || items.length, trend: 'Tetap', color: 'text-indigo-600' },
- { label: 'Guru Honorer', val: items.filter((g) => (g.status_pegawai || '').toLowerCase().includes('honorer')).length, trend: 'Honorer', color: 'text-amber-600' },
+ { label: 'Total Guru', val: stats?.total ?? effectivePaginationMeta.total ?? items.length, trend: 'Pendidik', color: 'text-emerald-600' },
+ { label: 'Guru Aktif', val: stats?.aktif ?? items.filter((g) => (g.status || '').toLowerCase() === 'aktif' || (g.status || '').toLowerCase() === 'active' || !g.status).length, trend: 'Aktif', color: 'text-blue-600' },
+ { label: 'Guru Tetap', val: stats?.tetap ?? items.filter((g) => (g.status_pegawai || '').toLowerCase().includes('tetap')).length, trend: 'Tetap', color: 'text-indigo-600' },
+ { label: 'Guru Honorer', val: stats?.honorer ?? items.filter((g) => (g.status_pegawai || '').toLowerCase().includes('honorer')).length, trend: 'Honorer', color: 'text-amber-600' },
  ],
  total_teachers: [
- { label: 'Total Guru Pengajar', val: stats?.total || items.length, trend: 'Pendidik', color: 'text-emerald-600' },
- { label: 'Guru Aktif', val: stats?.total || items.length, trend: 'Aktif', color: 'text-blue-600' },
- { label: 'Guru Tetap', val: items.filter((g) => (g.status_pegawai || '').toLowerCase().includes('tetap')).length || items.length, trend: 'Tetap', color: 'text-indigo-600' },
- { label: 'Guru Honorer', val: items.filter((g) => (g.status_pegawai || '').toLowerCase().includes('honorer')).length, trend: 'Honorer', color: 'text-amber-600' },
+ { label: 'Total Guru Pengajar', val: stats?.total ?? effectivePaginationMeta.total ?? items.length, trend: 'Pendidik', color: 'text-emerald-600' },
+ { label: 'Guru Aktif', val: stats?.aktif ?? items.filter((g) => (g.status || '').toLowerCase() === 'aktif' || (g.status || '').toLowerCase() === 'active' || !g.status).length, trend: 'Aktif', color: 'text-blue-600' },
+ { label: 'Guru Tetap', val: stats?.tetap ?? items.filter((g) => (g.status_pegawai || '').toLowerCase().includes('tetap')).length, trend: 'Tetap', color: 'text-indigo-600' },
+ { label: 'Guru Honorer', val: stats?.honorer ?? items.filter((g) => (g.status_pegawai || '').toLowerCase().includes('honorer')).length, trend: 'Honorer', color: 'text-amber-600' },
  ],
  tendik: [
  { label: 'Total Tendik', val: stats?.total || items.length, trend: 'Staf', color: 'text-emerald-600' },
@@ -1266,7 +1260,7 @@ function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail }) {
  <td className="px-3.5 py-3 text-center font-bold text-slate-400">{(fromIndex || 1) + i}</td>
  <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">{row.name || '-'}</td>
  <td className="px-4 py-3">{row.email || '-'}</td>
- <td className="px-4 py-3">{(row.roles || []).join(', ') || 'Belum Ada Role'}</td>
+ <td className="px-4 py-3">{(row.roles || []).map((r) => (typeof r === 'string' ? r : r?.name)).filter(Boolean).join(', ') || 'Belum Ada Role'}</td>
  <td className="px-4 py-3 text-center">
  <Badge variant={row.is_active ? 'success' : 'secondary'}>{row.is_active ? 'Aktif' : 'Nonaktif'}</Badge>
  </td>

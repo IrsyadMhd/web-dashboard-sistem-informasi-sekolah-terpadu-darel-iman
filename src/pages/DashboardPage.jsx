@@ -94,7 +94,7 @@ const PRESTASI_COLORS = ['#10B981', '#0284C7', '#F59E0B', '#8B5CF6', '#EF4444']
 const CustomChartTooltip = ({ active, payload, label }) => {
  if (active && payload && payload.length) {
  return (
- <div className="rounded-xl border border-emerald-200/80 bg-white/95 p-3 shadow-xl backdrop-blur-md dark:border-emerald-700/80/80 dark:bg-slate-900/95 text-xs">
+ <div className="rounded-xl border border-emerald-200/80 bg-white/95 p-3 shadow-xl backdrop-blur-md dark:border-emerald-700/80 dark:bg-slate-900/95 text-xs">
  {label && <p className="font-extrabold text-slate-900 dark:text-white mb-1.5 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-1">{label}</p>}
  <div className="space-y-1">
  {payload.map((item, idx) => (
@@ -290,41 +290,41 @@ export default function DashboardPage() {
  <Search className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
  Filter Global Lintas Unit & Periode
  </span>
- <span className="text-xs text-slate-400 font-medium">Monitoring Real-Time</span>
+ <span className="text-xs text-slate-400 font-medium">Pemantauan Terkini</span>
  </div>
  <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 text-xs">
- <CustomSelect className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1b302c] border border-emerald-200/80 dark:border-emerald-700/80 font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500">
+ <CustomSelect className="h-10 px-3 rounded-xl bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 font-bold text-slate-800 dark:text-slate-100 outline-none shadow-xs focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
  <option value="all">Tahun Ajaran: Semua</option>
  {(apiData?.academic_years || []).map((ay) => (
  <option key={ay.id || ay.name} value={ay.name || ay.id}>{ay.name}</option>
  ))}
  </CustomSelect>
- <CustomSelect className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1b302c] border border-emerald-200/80 dark:border-emerald-700/80 font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500">
+ <CustomSelect className="h-10 px-3 rounded-xl bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 font-bold text-slate-800 dark:text-slate-100 outline-none shadow-xs focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
  <option value="all">Semester: Semua</option>
  <option value="ganjil">Ganjil</option>
  <option value="genap">Genap</option>
  </CustomSelect>
- <CustomSelect className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1b302c] border border-emerald-200/80 dark:border-emerald-700/80 font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500">
+ <CustomSelect className="h-10 px-3 rounded-xl bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 font-bold text-slate-800 dark:text-slate-100 outline-none shadow-xs focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
  <option value="all">Unit: Semua Unit</option>
  {(apiData?.unit_summaries || []).map((u) => (
  <option key={u.id} value={u.id}>{u.name}</option>
  ))}
  </CustomSelect>
- <CustomSelect className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1b302c] border border-emerald-200/80 dark:border-emerald-700/80 font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500">
+ <CustomSelect className="h-10 px-3 rounded-xl bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 font-bold text-slate-800 dark:text-slate-100 outline-none shadow-xs focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
  <option value="all">Jenis Unit: Semua</option>
  {(apiData?.jenis_units || []).map((ju) => (
  <option key={ju.id || ju.name} value={ju.id || ju.name}>{ju.name}</option>
  ))}
  </CustomSelect>
- <CustomSelect className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1b302c] border border-emerald-200/80 dark:border-emerald-700/80 font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500">
+ <CustomSelect className="h-10 px-3 rounded-xl bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 font-bold text-slate-800 dark:text-slate-100 outline-none shadow-xs focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
  <option value="all">Kota/Kab: Semua</option>
  </CustomSelect>
- <CustomSelect className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1b302c] border border-emerald-200/80 dark:border-emerald-700/80 font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500">
+ <CustomSelect className="h-10 px-3 rounded-xl bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 font-bold text-slate-800 dark:text-slate-100 outline-none shadow-xs focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
  <option value="all">Status: Semua</option>
  <option value="aktif">Aktif</option>
  <option value="nonaktif">Nonaktif</option>
  </CustomSelect>
- <CustomSelect className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1b302c] border border-emerald-200/80 dark:border-emerald-700/80 font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500">
+ <CustomSelect className="h-10 px-3 rounded-xl bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 font-bold text-slate-800 dark:text-slate-100 outline-none shadow-xs focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
  <option value="year">Periode: Tahunan</option>
  <option value="month">Bulanan</option>
  <option value="semester">Semesteran</option>
@@ -509,7 +509,7 @@ export default function DashboardPage() {
  <CustomSelect
  value={selectedTahfizUnitFilter}
  onChange={(e) => setSelectedTahfizUnitFilter(e.target.value)}
- className="appearance-none text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg px-2 py-1 pr-5 outline-none border border-emerald-200/80 dark:border-emerald-700/80 cursor-pointer"
+ className="appearance-none text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg px-2 py-1 pr-5 outline-none border-2 border-[#b6f6d9] dark:border-emerald-700/80 cursor-pointer"
  >
  <option value="Semua Unit">Semua Unit</option>
  {(apiData?.unit_summaries || []).map((u) => (
@@ -892,7 +892,7 @@ export default function DashboardPage() {
  <th className="p-3.5 text-center"></th>
  </tr>
  </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40/80 font-medium">
+ <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 font-medium">
  {dataUnitPendidikan.map((unit) => (
  <tr key={unit.no} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition">
  <td className="p-3.5 font-bold text-slate-400">{unit.no}</td>

@@ -498,8 +498,8 @@ export function FoundationUnitKpiModal({ type, isOpen, onClose, units = [] }) {
  <button
  type="button"
  onClick={fetchData}
- title="Refresh"
- className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 text-emerald-800 transition hover:text-emerald-700 dark:bg-card-dark dark:text-emerald-300 cursor-pointer"
+ title="Muat Ulang Data"
+ className="inline-flex h-9 w-9 items-center justify-center rounded-xl border-2 border-sky-200 dark:border-sky-800 bg-sky-100 hover:bg-sky-200 text-sky-800 transition dark:bg-sky-950/60 dark:text-sky-200 cursor-pointer"
  >
  <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
  </button>
@@ -514,8 +514,8 @@ export function FoundationUnitKpiModal({ type, isOpen, onClose, units = [] }) {
  onClick={() => setMobilityFilter('all')}
  className={`px-3 py-1 rounded-full text-xs font-extrabold transition-all cursor-pointer ${
  mobilityFilter === 'all'
- ? 'bg-slate-900 dark:bg-slate-100 dark:text-slate-900 shadow-xs'
- : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-emerald-950/60 dark:text-emerald-300'
+ ? 'bg-emerald-600 text-white shadow-xs'
+ : 'bg-emerald-50 text-slate-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300'
  }`}
  >
  Semua ({dataList.length})

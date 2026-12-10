@@ -380,7 +380,7 @@ function PrintCredentialsModal({ open, onClose, users = [] }) {
  <CustomSelect
  value={filterUnit}
  onChange={(e) => setFilterUnit(e.target.value)}
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer"
+ className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer"
  >
  <option value="semua">-- Semua Unit Pendidikan --</option>
  {educationUnits.map((u) => (
@@ -401,7 +401,7 @@ function PrintCredentialsModal({ open, onClose, users = [] }) {
  <CustomSelect
  value={filterCategory}
  onChange={(e) => setFilterCategory(e.target.value)}
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer"
+ className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer"
  >
  <option value="semua">-- Semua Kategori (Pegawai, Guru, Siswa, Ortu, Admin) --</option>
  <option value="pegawai">Pegawai / Staf Administrasi</option>
@@ -967,7 +967,7 @@ function AccountModal({ open, user, roles = [], saving, onClose, onSave, roleOnl
  )
  }
  }}
- className="mt-1 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer"
+ className="mt-1 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer"
  >
  <option value="">-- Pilih Role --</option>
  {currentRoles.map((roleName) => (
@@ -1998,7 +1998,7 @@ export default function UserAccountManagement({
  className="text-xs font-bold gap-1 h-8 rounded-xl cursor-pointer"
  >
  <RotateCcw className="size-3" />
- <span>Reset</span>
+ <span>Atur Ulang</span>
  </HeroButton>
  )}
  </div>

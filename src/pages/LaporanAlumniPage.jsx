@@ -64,6 +64,7 @@ import {
  MasterStatusBadge,
  MasterErrorState,
  MasterEmptyState,
+ MasterLoadingState,
  PrintOptionModal,
  SquircleActionButton,
 } from '../components/master-data'
@@ -686,7 +687,7 @@ export default function LaporanAlumniPage() {
  if (loading) {
  return (
  <PageContainer maxW="7xl">
- <MasterEmptyState loading message="Memuat laporan alumni, mutasi, & kelulusan..." />
+ <MasterLoadingState label="Memuat laporan alumni, mutasi, & kelulusan..." />
  </PageContainer>
  )
  }
@@ -991,9 +992,7 @@ export default function LaporanAlumniPage() {
  setHalaman(1)
  }}
  className="rounded-lg bg-emerald-50 border border-emerald-200/80 dark:bg-emerald-950/60 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer"
- >
- Reset Filter
- </button>
+ >Atur Ulang Filter</button>
  </div>
  )}
  </div>
@@ -1014,9 +1013,7 @@ export default function LaporanAlumniPage() {
  type="button"
  onClick={resetFilter}
  className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
- >
- Reset Filter
- </button>
+ >Atur Ulang Filter</button>
  </div>
 
  <div className="space-y-3">
@@ -1031,7 +1028,7 @@ export default function LaporanAlumniPage() {
  setUnit(e.target.value)
  setHalaman(1)
  }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="semua">Semua Unit Pendidikan</option>
  {daftarUnit.map((item) => (
@@ -1053,7 +1050,7 @@ export default function LaporanAlumniPage() {
  setTahunLulus(e.target.value)
  setHalaman(1)
  }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="semua">Semua Tahun</option>
  {yearsOptions.map((y) => (
@@ -1075,7 +1072,7 @@ export default function LaporanAlumniPage() {
  setMutasiType(e.target.value)
  setHalaman(1)
  }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="semua">Semua Status & Mutasi</option>
  <option value="alumni">Lulusan / Alumni</option>
@@ -1095,7 +1092,7 @@ export default function LaporanAlumniPage() {
  setTujuanKelulusan(e.target.value)
  setHalaman(1)
  }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="semua">Semua Tujuan Kelulusan</option>
  <option value="ptn">Perguruan Tinggi (PTN / PTS)</option>
@@ -1126,7 +1123,7 @@ export default function LaporanAlumniPage() {
  }
  setHalaman(1)
  }}
- className="w-full h-9 px-3 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+ className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
  >
  <option value="semua">Semua Periode Data</option>
  <option value="hari">Hari Ini (Per Hari)</option>
@@ -1551,7 +1548,7 @@ export default function LaporanAlumniPage() {
  value={pencarian}
  onChange={(e) => setPencarian(e.target.value)}
  placeholder="Cari NIS, NISN, Nama Siswa/Alumni, Unit, atau Tujuan Kelulusan..."
- className="w-full pl-10 pr-9 h-9 text-xs rounded-xl bg-slate-50/70 dark:bg-slate-900/60"
+ className="w-full pl-10 pr-9 h-10 text-xs font-bold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900/60"
  />
  {pencarian && (
  <button
@@ -1582,7 +1579,7 @@ export default function LaporanAlumniPage() {
  setPerHalaman(Number(e.target.value))
  setHalaman(1)
  }}
- className="h-9 cursor-pointer appearance-none rounded-xl border border-emerald-200/80 bg-white pl-3 pr-8 text-xs font-semibold text-slate-700 shadow-2xs transition-all hover:border-emerald-300 focus:border-emerald-600 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
+ className="h-10 cursor-pointer appearance-none rounded-xl border-2 border-[#b6f6d9] bg-white pl-3 pr-8 text-xs font-semibold text-slate-700 shadow-2xs transition-all hover:border-emerald-300 focus:border-emerald-600 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
  >
  <option value={10}>10</option>
  <option value={20}>20</option>
@@ -1599,7 +1596,7 @@ export default function LaporanAlumniPage() {
         <div className="w-full overflow-x-auto">
           {hasilFilter.length === 0 ? (
             <div className="py-8">
-              <MasterEmptyState message="Tidak ada data Alumni / Mutasi yang cocok dengan filter atau pencarian Anda." />
+              <MasterEmptyState description="Tidak ada data Alumni / Mutasi yang cocok dengan filter atau pencarian Anda." />
             </div>
           ) : (
             <TableRoot className="w-full text-left border-collapse text-xs">

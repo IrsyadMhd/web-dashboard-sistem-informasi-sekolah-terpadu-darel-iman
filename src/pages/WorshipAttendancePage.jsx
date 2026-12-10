@@ -4,6 +4,20 @@ import AppModal from "../components/app/AppModal"
 import CustomSelect from "../components/ui/CustomSelect"
 import { getSimNow, useSimulationClockStore } from "../stores/simulationClockStore"
 import React, { useState, useEffect, useRef, useMemo } from 'react'
+
+function formatWorshipClock(value) {
+  if (!value) return '--:--'
+  const str = String(value).trim()
+  if (/^\d{2}:\d{2}/.test(str)) return str.slice(0, 5)
+  const parsed = new Date(str)
+  if (Number.isNaN(parsed.getTime())) return str
+  return new Intl.DateTimeFormat('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'Asia/Jakarta',
+  }).format(parsed)
+}
 import {
   motion,
   AnimatePresence
@@ -289,7 +303,7 @@ const MODERN_CARD_TONES = {
     sub: 'text-slate-700 dark:text-slate-400 font-bold',
     subtext: 'text-slate-700 dark:text-slate-400 font-bold',
     cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40/60',
+    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
   },
 }
 
@@ -475,8 +489,8 @@ export default function WorshipAttendancePage() {
  setEditSessionForm({
  id: session.id,
  nama: session.template?.nama || 'Sesi Ibadah',
- start_time: session.scheduled_start_at || '04:45',
- end_time: session.scheduled_end_at || '05:30',
+ start_time: formatWorshipClock(session.scheduled_start_at) !== '--:--' ? formatWorshipClock(session.scheduled_start_at) : '04:45',
+ end_time: formatWorshipClock(session.scheduled_end_at) !== '--:--' ? formatWorshipClock(session.scheduled_end_at) : '05:30',
  location_name: session.location_name || 'Masjid Utama Pesantren',
  status: session.status || 'opened',
  })
@@ -792,7 +806,7 @@ export default function WorshipAttendancePage() {
  <DatePicker
  value={date}
  onChange={(e) => setDate(e.target.value)}
- className="w-40"
+ className="w-56 shrink-0"
  inputClassName="h-9 text-xs font-semibold"
  />
 
@@ -848,10 +862,10 @@ export default function WorshipAttendancePage() {
  )}
 
  {/* ── MASTER TAB SWITCHER (Rapi & Sejajar) ─────────────────────────── */}
- <div className="my-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-emerald-200/80 bg-white p-2 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+ <div className="my-4">
  <AppTabs
  tabs={[
- { id: 'sessions', label: `Sesi Harian Ibadah (${date})`, icon: CalendarDays },
+ { id: 'sessions', label: 'Sesi Harian Ibadah', icon: CalendarDays },
  { id: 'templates', label: 'Template & Konfigurasi Jadwal', icon: Sparkles },
  ]}
  activeTab={activeTab}
@@ -953,7 +967,7 @@ export default function WorshipAttendancePage() {
  {s.template?.nama}
  </p>
  <p className="text-[10px] text-slate-400">
- {s.scheduled_start_at} - {s.scheduled_end_at}
+ {formatWorshipClock(s.scheduled_start_at)} - {formatWorshipClock(s.scheduled_end_at)} WIB
  </p>
  </div>
  </div>
@@ -1017,7 +1031,7 @@ export default function WorshipAttendancePage() {
  <span className="text-slate-300 dark:text-slate-700">|</span>
  <span className="flex items-center gap-1 font-medium">
  <Clock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
- <span>Jam Sesi: <strong className="text-slate-700 dark:text-slate-200">{sessionDetail.scheduled_start_at} - {sessionDetail.scheduled_end_at} WIB</strong></span>
+ <span>Jam Sesi: <strong className="text-slate-700 dark:text-slate-200">{formatWorshipClock(sessionDetail.scheduled_start_at)} - {formatWorshipClock(sessionDetail.scheduled_end_at)} WIB</strong></span>
  </span>
  </div>
  </div>
@@ -1039,47 +1053,29 @@ export default function WorshipAttendancePage() {
  </div>
 
  {/* Sub Tabs */}
- <div className="flex border-b border-emerald-200/80 dark:border-emerald-800/60 text-xs font-bold dark:border-emerald-800/60">
+ <div className="flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs w-full sm:w-fit">
+ {[
+ { id: 'presensi', label: 'Data Presensi' },
+ { id: 'musyrif', label: 'Verifikasi Musyrif' },
+ { id: 'riwayat', label: 'Riwayat Sesi' },
+ { id: 'catatan', label: 'Catatan' },
+ ].map((tab) => {
+ const isActive = centerTab === tab.id
+ return (
  <button
- onClick={() => setCenterTab('presensi')}
- className={`pb-2.5 px-3 transition border-b-2 ${
- centerTab === 'presensi'
- ? 'border-emerald-200/80 text-emerald-700 dark:border-emerald-800/60 dark:text-emerald-400'
- : 'border-transparent text-slate-400 hover:text-slate-600'
+ key={tab.id}
+ type="button"
+ onClick={() => setCenterTab(tab.id)}
+ className={`rounded-lg px-2.5 py-1.5 text-[11px] whitespace-nowrap font-black transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer ${
+ isActive
+ ? 'bg-emerald-600 text-white shadow-xs'
+ : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
  }`}
  >
- Data Presensi
+ {tab.label}
  </button>
- <button
- onClick={() => setCenterTab('musyrif')}
- className={`pb-2.5 px-3 transition border-b-2 ${
- centerTab === 'musyrif'
- ? 'border-emerald-200/80 text-emerald-700 dark:border-emerald-800/60 dark:text-emerald-400'
- : 'border-transparent text-slate-400 hover:text-slate-600'
- }`}
- >
- Verifikasi Musyrif
- </button>
- <button
- onClick={() => setCenterTab('riwayat')}
- className={`pb-2.5 px-3 transition border-b-2 ${
- centerTab === 'riwayat'
- ? 'border-emerald-200/80 text-emerald-700 dark:border-emerald-800/60 dark:text-emerald-400'
- : 'border-transparent text-slate-400 hover:text-slate-600'
- }`}
- >
- Riwayat Sesi
- </button>
- <button
- onClick={() => setCenterTab('catatan')}
- className={`pb-2.5 px-3 transition border-b-2 ${
- centerTab === 'catatan'
- ? 'border-emerald-200/80 text-emerald-700 dark:border-emerald-800/60 dark:text-emerald-400'
- : 'border-transparent text-slate-400 hover:text-slate-600'
- }`}
- >
- Catatan
- </button>
+ )
+ })}
  </div>
 
  {/* ── METODE ABSENSI SECTION ──────────────────────────── */}
@@ -1221,22 +1217,23 @@ export default function WorshipAttendancePage() {
  </div>
 
  {/* ── FILTER ROW ─────────────────────────────────────── */}
- <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-2.5 w-full pt-2">
- <div className="relative flex-1 min-w-[140px]">
- <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
+ <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-12 gap-2.5 w-full pt-2 items-center">
+ <div className={`relative ${filterStatus || filterKamar || filterKelompok || searchSantri ? '2xl:col-span-4' : '2xl:col-span-5'}`}>
+ <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#159B68] dark:text-emerald-400" />
  <input
  type="search"
  placeholder="Cari santri..."
  value={searchSantri}
  onChange={(e) => setSearchSantri(e.target.value)}
- className="h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white pl-8 pr-3 text-xs font-medium focus:border-emerald-200/80 focus:outline-none dark:border-emerald-800/60 dark:bg-slate-800 dark:text-white"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 pl-9 pr-3 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
  />
  </div>
 
+ <div className="2xl:col-span-2">
  <CustomSelect
  value={filterStatus}
  onChange={(e) => setFilterStatus(e.target.value)}
- className="h-9 w-full sm:w-auto min-w-[130px] rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-2.5 text-xs font-medium text-slate-700 focus:border-emerald-200/80 focus:outline-none dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-700 dark:text-slate-100"
  >
  <option value="">Semua Status</option>
  <option value="hadir_berjamaah">Berjamaah</option>
@@ -1245,30 +1242,36 @@ export default function WorshipAttendancePage() {
  <option value="tidak_hadir">Tidak Hadir</option>
  <option value="haid">Haid / Uzur</option>
  </CustomSelect>
+ </div>
 
+ <div className="2xl:col-span-2">
  <CustomSelect
  value={filterKamar}
  onChange={(e) => setFilterKamar(e.target.value)}
- className="h-9 w-full sm:w-auto min-w-[130px] rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-2.5 text-xs font-medium text-slate-700 focus:border-emerald-200/80 focus:outline-none dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-700 dark:text-slate-100"
  >
  <option value="">Semua Kamar</option>
  <option value="Kamar 01">Kamar 01</option>
  <option value="Kamar 02">Kamar 02</option>
  <option value="Kamar 03">Kamar 03</option>
  </CustomSelect>
+ </div>
 
+ <div className="2xl:col-span-3">
  <CustomSelect
  value={filterKelompok}
  onChange={(e) => setFilterKelompok(e.target.value)}
- className="h-9 w-full sm:w-auto min-w-[130px] rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-2.5 text-xs font-medium text-slate-700 focus:border-emerald-200/80 focus:outline-none dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-700 dark:text-slate-100"
  >
  <option value="">Semua Kelompok</option>
  <option value="Kelompok A">Kelompok A</option>
  <option value="Kelompok B">Kelompok B</option>
  <option value="Kelompok C">Kelompok C</option>
  </CustomSelect>
+ </div>
 
  {(filterStatus || filterKamar || filterKelompok || searchSantri) && (
+ <div className="sm:col-span-2 2xl:col-span-1 flex items-center justify-end">
  <SquircleActionButton
  variant="restore"
  icon={RotateCcw}
@@ -1281,14 +1284,15 @@ export default function WorshipAttendancePage() {
  setCurrentPage(1)
  }}
  />
+ </div>
  )}
  </div>
 
  {/* ── ENTERPRISE DATA TABLE ───────────────────────────── */}
- <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
+ <div className="overflow-x-auto rounded-[22px] border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  <table className="w-full text-left text-xs">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
- <tr className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 border-b border-emerald-200/80 dark:border-emerald-800/60 font-bold text-slate-500 uppercase tracking-wider dark:border-emerald-800/60 dark:text-slate-400">
+ <tr>
  <th className="w-8 px-3 py-3 text-center">
  <input type="checkbox" className="rounded border-emerald-300" />
  </th>
@@ -1478,7 +1482,7 @@ export default function WorshipAttendancePage() {
  <div>
  <p className="text-xs font-bold text-slate-800 dark:text-slate-200">Sesi {sessionDetail?.template?.nama || 'Ibadah'}</p>
  <p className="text-[10px] text-slate-400">
- {sessionDetail?.scheduled_start_at ? `${sessionDetail.scheduled_start_at} WIB` : 'Sesi aktif'} {sessionDetail?.location_name ? `| ${sessionDetail.location_name}` : ''}
+ {sessionDetail?.scheduled_start_at ? `${formatWorshipClock(sessionDetail.scheduled_start_at)} WIB` : 'Sesi aktif'} {sessionDetail?.location_name ? `| ${sessionDetail.location_name}` : ''}
  </p>
  </div>
  </div>

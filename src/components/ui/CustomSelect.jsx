@@ -20,6 +20,7 @@ export const CustomSelect = React.forwardRef(function CustomSelect({
     placeholder = 'Pilih opsi...',
     disabled = false,
     className = '',
+    wrapperClassName = '',
     name,
     id,
     required,
@@ -39,6 +40,17 @@ export const CustomSelect = React.forwardRef(function CustomSelect({
 
     const currentValue = value !== undefined ? value : internalValue
 
+    // Ekstrak teks label secara rekursif agar array children JSX (mis. ["Semua Mapel (", 4, ")"]) tidak berubah menjadi koma
+    const extractOptionText = (node) => {
+        if (node === null || node === undefined || typeof node === 'boolean') return ''
+        if (typeof node === 'string' || typeof node === 'number') return String(node)
+        if (Array.isArray(node)) return node.map(extractOptionText).join('')
+        if (React.isValidElement(node) && node.props?.children !== undefined) {
+            return extractOptionText(node.props.children)
+        }
+        return ''
+    }
+
     // Ekstrak opsi dari directOptions atau dari children (<option>)
     const parsedOptions = useMemo(() => {
         if (Array.isArray(directOptions)) {
@@ -48,34 +60,32 @@ export const CustomSelect = React.forwardRef(function CustomSelect({
                 }
                 return {
                     value: String(opt.value ?? opt.id ?? ''),
-                    label: String(opt.label ?? opt.name ?? opt.value ?? ''),
+                    label: extractOptionText(opt.label ?? opt.name ?? opt.value ?? ''),
                     disabled: Boolean(opt.disabled),
                 }
             })
         }
 
         const items = []
-        React.Children.forEach(children, (child) => {
-            if (!child) return
-            if (child.type === 'option') {
-                items.push({
-                    value: String(child.props.value ?? child.props.children ?? ''),
-                    label: String(child.props.children ?? child.props.value ?? ''),
-                    disabled: Boolean(child.props.disabled),
-                })
-            } else if (child.type === 'optgroup') {
-                React.Children.forEach(child.props.children, (optChild) => {
-                    if (optChild && optChild.type === 'option') {
-                        items.push({
-                            value: String(optChild.props.value ?? optChild.props.children ?? ''),
-                            label: String(optChild.props.children ?? optChild.props.value ?? ''),
-                            disabled: Boolean(optChild.props.disabled),
-                            group: child.props.label,
-                        })
-                    }
-                })
-            }
-        })
+        const collectOptions = (nodes, currentGroup) => {
+            React.Children.forEach(nodes, (child) => {
+                if (!child) return
+                if (child.type === React.Fragment) {
+                    collectOptions(child.props.children, currentGroup)
+                } else if (child.type === 'option') {
+                    const textLabel = extractOptionText(child.props.children)
+                    items.push({
+                        value: String(child.props.value ?? textLabel ?? ''),
+                        label: textLabel || String(child.props.value ?? ''),
+                        disabled: Boolean(child.props.disabled),
+                        ...(currentGroup ? { group: currentGroup } : {}),
+                    })
+                } else if (child.type === 'optgroup') {
+                    collectOptions(child.props.children, child.props.label)
+                }
+            })
+        }
+        collectOptions(children, undefined)
         return items
     }, [directOptions, children])
 
@@ -114,6 +124,12 @@ export const CustomSelect = React.forwardRef(function CustomSelect({
                 setIsOpen(false)
             }
         }
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape') {
+                setIsOpen(false)
+                setSearch('')
+            }
+        }
         const handleScrollResize = () => {
             if (isOpen) updatePosition()
         }
@@ -121,11 +137,13 @@ export const CustomSelect = React.forwardRef(function CustomSelect({
         if (isOpen) {
             updatePosition()
             document.addEventListener('mousedown', handleClickOutside)
+            document.addEventListener('keydown', handleKeyDown)
             window.addEventListener('scroll', handleScrollResize, true)
             window.addEventListener('resize', handleScrollResize)
         }
         return () => {
             document.removeEventListener('mousedown', handleClickOutside)
+            document.removeEventListener('keydown', handleKeyDown)
             window.removeEventListener('scroll', handleScrollResize, true)
             window.removeEventListener('resize', handleScrollResize)
         }
@@ -154,8 +172,27 @@ export const CustomSelect = React.forwardRef(function CustomSelect({
         }
     }
 
+    // Ekstrak utilitas lebar/flex dari className agar wrapper div mengikuti lebar caller (misal sm:w-auto, w-44, flex-1)
+    const { extractedWrapperClasses, extractedButtonClasses } = useMemo(() => {
+        const tokens = String(className || '').split(/\s+/).filter(Boolean)
+        const wrap = []
+        const btn = []
+        const wrapPattern = /^((xs|sm|md|lg|xl|2xl):)?(w-|min-w-|max-w-|flex-|shrink|grow|basis-)/
+        for (const t of tokens) {
+            if (wrapPattern.test(t)) {
+                wrap.push(t)
+            } else {
+                btn.push(t)
+            }
+        }
+        return {
+            extractedWrapperClasses: wrap.join(' '),
+            extractedButtonClasses: btn.join(' '),
+        }
+    }, [className])
+
     return (
-        <div className="relative inline-block w-full">
+        <div className={cn('relative inline-block w-full', extractedWrapperClasses, wrapperClassName)}>
             {/* Hidden input agar form submit native tetap menangkap value */}
             <input type="hidden" name={name} value={currentValue ?? ''} required={required} />
 
@@ -178,10 +215,10 @@ export const CustomSelect = React.forwardRef(function CustomSelect({
                     }
                 }}
                 className={cn(
-                    'flex h-10 w-full items-center justify-between gap-2 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white px-3.5 py-2 text-sm font-medium text-slate-800 shadow-2xs transition-all duration-150 hover:border-emerald-400 hover:bg-emerald-50/30 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-card-dark dark:text-slate-100 dark:hover:border-emerald-600 cursor-pointer text-left',
+                    'flex h-10 w-full items-center justify-between gap-2 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 shadow-xs transition-all duration-150 hover:border-emerald-400 hover:bg-emerald-50/30 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-card-dark dark:text-slate-100 dark:hover:border-emerald-600 cursor-pointer text-left',
                     isError && 'border-rose-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 dark:border-rose-500',
                     isOpen && 'border-emerald-500 ring-2 ring-emerald-500/20 dark:border-emerald-500',
-                    className
+                    extractedButtonClasses
                 )}
             >
                 <span className="flex items-center gap-2 truncate">

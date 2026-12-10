@@ -276,7 +276,7 @@ export default function KbmLiveMonitorPanel({
 
       {/* Modal Tunjuk Guru Pengganti / Tandai Izin (Standar HeroUI) */}
       <AppModal
-        open={Boolean(modalTarget)}
+        isOpen={Boolean(modalTarget)}
         onOpenChange={(open) => {
           if (!open) setModalTarget(null)
         }}

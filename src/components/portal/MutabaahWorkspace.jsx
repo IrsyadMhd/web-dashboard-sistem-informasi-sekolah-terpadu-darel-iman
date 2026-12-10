@@ -691,7 +691,7 @@ export default function MutabaahWorkspace({
  </div>
 
  {/* Segmented Filter Period */}
- <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-700/80/60">
+ <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-700/80">
  {RECAP_PERIOD_OPTIONS.map(({ id, label, icon: Icon }) => {
  const isActive = recapPeriod === id
  return (

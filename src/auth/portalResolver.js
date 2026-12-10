@@ -241,7 +241,12 @@ export const normalizeRole = (role) => {
 export const getUserRoleLevel = (userOrRoles) => {
   if (!userOrRoles) return 99
   if (typeof userOrRoles === 'number') return userOrRoles
-  if (typeof userOrRoles === 'object' && typeof userOrRoles.role_level === 'number') {
+  if (
+    typeof userOrRoles === 'object'
+    && typeof userOrRoles.role_level === 'number'
+    && userOrRoles.role_level > 0
+    && userOrRoles.role_level < 99
+  ) {
     return userOrRoles.role_level
   }
   const roles = Array.isArray(userOrRoles)

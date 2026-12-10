@@ -101,7 +101,7 @@ export default function TahunAjaranTable({
 
  {/* Kolom Rentang Tanggal (Desktop) */}
  <td className="hidden px-4 py-3.5 md:table-cell">
- <div className="inline-flex items-center gap-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-emerald-200/80 dark:border-emerald-700/80/80 px-3 py-1.5 shadow-2xs">
+ <div className="inline-flex items-center gap-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-emerald-200/80 dark:border-emerald-700/80 px-3 py-1.5 shadow-2xs">
  <Calendar className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
  <div className="text-xs">
  <span className="font-extrabold text-slate-900 dark:text-slate-100 tabular-nums">

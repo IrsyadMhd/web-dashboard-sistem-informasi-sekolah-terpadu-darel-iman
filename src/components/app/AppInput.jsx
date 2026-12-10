@@ -14,7 +14,7 @@ export const AppInput = React.forwardRef(({ className, isError, disabled, isDisa
       isError={isError}
       disabled={disabled || isDisabled}
       className={cn(
-        'rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 transition-all duration-200',
+        'h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all duration-200',
         className
       )}
       {...props}

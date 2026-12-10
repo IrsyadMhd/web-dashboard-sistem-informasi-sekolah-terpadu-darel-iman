@@ -565,7 +565,7 @@ export default function GuruDashboardPage() {
 
  {/* Teaching Schedule Table & Attendance Log */}
  <section className="space-y-3">
- <SectionHeader title="Jadwal Mengajar Hari Ini & Presensi Pengajar" subtitle="Daftar kelas diampu hari ini dan log presensi guru" />
+ <SectionHeader title="Jadwal Mengajar Hari Ini & Presensi Pengajar" subtitle="Daftar kelas diampu hari ini dan catatan presensi guru" />
  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
  <div className="lg:col-span-8">
  <AppDataTable
@@ -672,7 +672,7 @@ export default function GuruDashboardPage() {
  id="presensi-jadwal"
  value={presensiJadwalId}
  onChange={(e) => setPresensiJadwalId(e.target.value)}
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-800/80 dark:border-emerald-700/80 px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 font-medium transition-all duration-300 ease-in-out focus:border-[#059669] focus:ring-4 focus:ring-[#059669]/20 dark:focus:border-[#10B981] dark:focus:ring-[#10B981]/30 focus:outline-none"
+ className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-800/80 dark:border-emerald-700/80 px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 font-medium transition-all duration-300 ease-in-out focus:border-[#059669] focus:ring-4 focus:ring-[#059669]/20 dark:focus:border-[#10B981] dark:focus:ring-[#10B981]/30 focus:outline-none"
  >
  <option value="">-- Pilih Jadwal Pembelajaran --</option>
  {schedulesToday.length > 0 ? (
@@ -856,7 +856,7 @@ export default function GuruDashboardPage() {
  id="materi-kelas"
  value={materiKelasMapel}
  onChange={(e) => setMateriKelasMapel(e.target.value)}
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-800/80 dark:border-emerald-700/80 px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 font-medium transition-all duration-300 ease-in-out focus:border-[#059669] focus:ring-4 focus:ring-[#059669]/20 dark:focus:border-[#10B981] dark:focus:ring-[#10B981]/30 focus:outline-none"
+ className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-800/80 dark:border-emerald-700/80 px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 font-medium transition-all duration-300 ease-in-out focus:border-[#059669] focus:ring-4 focus:ring-[#059669]/20 dark:focus:border-[#10B981] dark:focus:ring-[#10B981]/30 focus:outline-none"
  >
  <option value="">-- Pilih Target Kelas & Mapel --</option>
  {teacherClasses.length === 0 ? (
@@ -998,7 +998,7 @@ export default function GuruDashboardPage() {
  id="tugas-kelas"
  value={tugasKelasMapel}
  onChange={(e) => setTugasKelasMapel(e.target.value)}
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-800/80 dark:border-emerald-700/80 px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 font-medium transition-all duration-300 ease-in-out focus:border-[#059669] focus:ring-4 focus:ring-[#059669]/20 dark:focus:border-[#10B981] dark:focus:ring-[#10B981]/30 focus:outline-none"
+ className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-800/80 dark:border-emerald-700/80 px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 font-medium transition-all duration-300 ease-in-out focus:border-[#059669] focus:ring-4 focus:ring-[#059669]/20 dark:focus:border-[#10B981] dark:focus:ring-[#10B981]/30 focus:outline-none"
  >
  <option value="">-- Pilih Target Kelas & Mapel --</option>
  {teacherClasses.length === 0 ? (
@@ -1144,7 +1144,7 @@ export default function GuruDashboardPage() {
  id="pilih-tugas"
  value={selectedTugasId}
  onChange={(e) => setSelectedTugasId(e.target.value)}
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-800/80 dark:border-emerald-700/80 px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 font-medium transition-all duration-300 ease-in-out focus:border-[#059669] focus:ring-4 focus:ring-[#059669]/20 dark:focus:border-[#10B981] dark:focus:ring-[#10B981]/30 focus:outline-none"
+ className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-800/80 dark:border-emerald-700/80 px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 font-medium transition-all duration-300 ease-in-out focus:border-[#059669] focus:ring-4 focus:ring-[#059669]/20 dark:focus:border-[#10B981] dark:focus:ring-[#10B981]/30 focus:outline-none"
  >
  <option value="">-- Pilih Tugas yang Dinilai --</option>
  <option value="" disabled>(Belum ada penugasan yang aktif)</option>
@@ -1399,7 +1399,7 @@ export default function GuruDashboardPage() {
  setPelanggaranJadwalId(e.target.value)
  loadStudentsForSchedule(e.target.value)
  }}
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-800/80 dark:border-emerald-700/80 px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 font-medium transition-all duration-300 ease-in-out focus:border-rose-500 focus:ring-4 focus:ring-rose-500/20 dark:focus:border-emerald-200/80 dark:border-emerald-800/60 dark:focus:ring-rose-400/30 focus:outline-none"
+ className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-800/80 dark:border-emerald-700/80 px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 font-medium transition-all duration-300 ease-in-out focus:border-rose-500 focus:ring-4 focus:ring-rose-500/20 dark:focus:border-emerald-500 dark:border-emerald-800/60 dark:focus:ring-rose-400/30 focus:outline-none"
  >
  <option value="">-- Pilih Jadwal & Kelas --</option>
  {schedulesToday.map((sch) => (
@@ -1420,7 +1420,7 @@ export default function GuruDashboardPage() {
  value={pelanggaranStudentId}
  onChange={(e) => setPelanggaranStudentId(e.target.value)}
  required
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-800/80 dark:border-emerald-700/80 px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 font-medium transition-all duration-300 ease-in-out focus:border-rose-500 focus:ring-4 focus:ring-rose-500/20 dark:focus:border-emerald-200/80 dark:border-emerald-800/60 dark:focus:ring-rose-400/30 focus:outline-none"
+ className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-800/80 dark:border-emerald-700/80 px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 font-medium transition-all duration-300 ease-in-out focus:border-rose-500 focus:ring-4 focus:ring-rose-500/20 dark:focus:border-emerald-500 dark:border-emerald-800/60 dark:focus:ring-rose-400/30 focus:outline-none"
  >
  {pelanggaranSiswaList.length > 0 ? (
  pelanggaranSiswaList.map((st) => (
@@ -1444,7 +1444,7 @@ export default function GuruDashboardPage() {
  disabled={pelanggaranSaving}
  value={pelanggaranKategoriId}
  onChange={(e) => handlePelanggaranCategoryChange(e.target.value)}
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-800/80 dark:border-emerald-700/80 px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 font-medium transition-all duration-300 ease-in-out focus:border-rose-500 focus:ring-4 focus:ring-rose-500/20 dark:focus:border-emerald-200/80 dark:border-emerald-800/60 dark:focus:ring-rose-400/30 focus:outline-none"
+ className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-800/80 dark:border-emerald-700/80 px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 font-medium transition-all duration-300 ease-in-out focus:border-rose-500 focus:ring-4 focus:ring-rose-500/20 dark:focus:border-emerald-500 dark:border-emerald-800/60 dark:focus:ring-rose-400/30 focus:outline-none"
  >
  {disciplineCategories.map((cat) => (
  <option key={cat.id} value={cat.id}>

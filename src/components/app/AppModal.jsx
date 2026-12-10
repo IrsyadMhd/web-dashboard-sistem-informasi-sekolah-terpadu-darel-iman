@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X, Sparkles } from 'lucide-react'
 import { cn } from '../../lib/utils'
@@ -76,6 +77,7 @@ const Z_INDEX_MAP = {
  */
 export default function AppModal({
   isOpen,
+  open,
   onClose,
   onOpenChange,
   showCloseButton,
@@ -99,9 +101,10 @@ export default function AppModal({
 }) {
   const overlayCtx = React.useContext(OverlayContext)
 
+  const resolvedOpenProp = isOpen !== undefined ? isOpen : open
   const effectiveIsOpen =
-    isOpen !== undefined
-      ? Boolean(isOpen)
+    resolvedOpenProp !== undefined
+      ? Boolean(resolvedOpenProp)
       : overlayCtx?.isOpen !== undefined
         ? Boolean(overlayCtx.isOpen)
         : false
@@ -135,12 +138,14 @@ export default function AppModal({
   const zClass = extractZClass(modalClassName, zIndex)
   const isCompoundMode = !title
 
-  // Strip width & padding conflicts from inner card className when migrated from legacy Dialog
+  // Strip width, radius, and padding conflicts from inner card className when migrated from legacy Dialog
   const sanitizedCardClass = String(className || '')
     .replace(/\bmax-w-(?:sm|md|lg|xl|2xl|3xl|4xl|5xl|6xl|7xl|full)\b/g, '')
+    .replace(/\b(?:sm:)?p[xy]?-\d+(?:\.\d+)?\b/g, '')
+    .replace(/\brounded-(?:xl|2xl|modal)\b/g, '')
     .trim()
 
-  return (
+  const modalContent = (
     <OverlayContext.Provider value={{ isOpen: effectiveIsOpen, onClose: effectiveOnClose }}>
       <AnimatePresence>
         <div
@@ -243,4 +248,6 @@ export default function AppModal({
       </AnimatePresence>
     </OverlayContext.Provider>
   )
+
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : modalContent
 }

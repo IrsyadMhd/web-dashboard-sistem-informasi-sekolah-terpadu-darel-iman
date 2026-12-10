@@ -184,7 +184,7 @@ export default function KurikulumImportModal({
  const handleManualJsonParse = () => {
  setParseError('')
  if (!manualJsonText.trim()) {
- setParseError('Payload data JSON tidak boleh kosong.')
+ setParseError('Isi data impor tidak boleh kosong.')
  return
  }
  try {
@@ -197,7 +197,7 @@ export default function KurikulumImportModal({
  setParseError('Format harus berupa array objek data kurikulum.')
  }
  } catch (err) {
- setParseError('Format JSON tidak valid: ' + err.message)
+ setParseError('Format berkas atau teks impor tidak valid: ' + err.message)
  }
  }
 
@@ -210,13 +210,13 @@ export default function KurikulumImportModal({
  onImport(rows)
  return
  } catch (err) {
- setParseError('Format JSON tidak valid: ' + err.message)
+ setParseError('Format berkas atau teks impor tidak valid: ' + err.message)
  return
  }
  }
 
  if (parsedData.length === 0) {
- setParseError('Pilih file CSV/JSON yang valid atau masukkan teks JSON terlebih dahulu.')
+ setParseError('Pilih berkas CSV/data terstruktur yang valid atau masukkan teks data terlebih dahulu.')
  return
  }
  onImport(parsedData)
@@ -420,7 +420,7 @@ export default function KurikulumImportModal({
  setParseError('')
  }}
  onBlur={handleManualJsonParse}
- placeholder="Tempel array data JSON di sini... Contoh: [ { &quot;kode_kurikulum&quot;: &quot;KUR-01&quot;, ... } ]"
+ placeholder="Tempel data kurikulum terstruktur di sini... Contoh: [ { &quot;kode_kurikulum&quot;: &quot;KUR-01&quot;, ... } ]"
  className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 p-3 font-mono text-xs text-slate-800 focus:border-sky-500 focus:bg-white focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
  />
  </div>

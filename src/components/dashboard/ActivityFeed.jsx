@@ -21,7 +21,7 @@ const getRoleBadgeProps = (roleStr) => {
   if (r.includes('siswa') || r.includes('santri')) {
     return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border-emerald-200/60 dark:border-emerald-800/40'
   }
-  return 'bg-slate-100 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200/60 dark:border-emerald-700/80/40'
+  return 'bg-slate-100 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200/60 dark:border-emerald-700/80'
 }
 
 export default function ActivityFeed({

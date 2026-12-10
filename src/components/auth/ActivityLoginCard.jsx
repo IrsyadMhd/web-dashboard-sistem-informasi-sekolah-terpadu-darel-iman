@@ -104,7 +104,7 @@ export default function ActivityLoginCard() {
  setStatusFilter(e.target.value)
  setCurrentPage(1)
  }}
- className="w-full px-3 py-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs font-medium rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 focus:outline-none focus:ring-2 focus:ring-emerald-600 shadow-xs"
+ className="w-full px-3 py-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs font-medium rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 focus:outline-none focus:ring-2 focus:ring-emerald-600 shadow-xs"
  >
  <option value="semua">Semua Status (Berhasil & Gagal)</option>
  <option value="berhasil">Status: Berhasil Login</option>
@@ -120,7 +120,7 @@ export default function ActivityLoginCard() {
  setDeviceFilter(e.target.value)
  setCurrentPage(1)
  }}
- className="w-full px-3 py-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs font-medium rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 focus:outline-none focus:ring-2 focus:ring-emerald-600 shadow-xs"
+ className="w-full px-3 py-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs font-medium rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 focus:outline-none focus:ring-2 focus:ring-emerald-600 shadow-xs"
  >
  <option value="semua">Semua Tipe Perangkat</option>
  <option value="windows">Komputer Windows</option>
@@ -149,7 +149,7 @@ export default function ActivityLoginCard() {
  <td colSpan={6} className="py-8 text-center text-slate-400">
  <div className="flex items-center justify-center gap-2">
  <FiRefreshCw className="w-4 h-4 animate-spin text-emerald-600" />
- <span>Memuat log aktivitas login...</span>
+ <span>Memuat riwayat aktivitas masuk...</span>
  </div>
  </td>
  </tr>

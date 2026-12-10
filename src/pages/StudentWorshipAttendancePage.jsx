@@ -1,3 +1,5 @@
+import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
+import HeroUiModalSelect from '@/components/ui/HeroUiModalSelect'
 import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import AppModal from "../components/app/AppModal"
@@ -143,305 +145,6 @@ import {
 import { resolveFieldIcon } from '@/utils/fieldIconResolver'
 import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
-// ── HEROUI FILTER BAR SELECT DROPDOWN COMPONENT ──
-function HeroUiFilterSelect({
- value,
- onChange,
- options = [],
- placeholder = 'Pilih...',
- icon: IconComponent = null,
- className = '',
- popoverWidth = 'min-w-[180px]',
- searchable = false,
- disabled = false,
-}) {
- const [isOpen, setIsOpen] = useState(false)
- const [search, setSearch] = useState('')
- const containerRef = useRef(null)
-
- useEffect(() => {
- function handleClickOutside(event) {
- if (containerRef.current && !containerRef.current.contains(event.target)) {
- setIsOpen(false)
- }
- }
- if (isOpen) {
- document.addEventListener('mousedown', handleClickOutside)
- }
- return () => {
- document.removeEventListener('mousedown', handleClickOutside)
- }
- }, [isOpen])
-
- const selectedOption = useMemo(() => {
- return options.find((opt) => String(opt.value) === String(value))
- }, [options, value])
-
- const filteredOptions = useMemo(() => {
- if (!searchable || !search.trim()) return options
- const q = search.toLowerCase()
- return options.filter((opt) =>
- opt.label && String(opt.label).toLowerCase().includes(q)
- )
- }, [options, search, searchable])
-
- return (
- <div className={`relative ${className}`} ref={containerRef}>
- <button
- type="button"
- disabled={disabled}
- onClick={() => {
- if (!disabled) {
- setIsOpen((prev) => !prev)
- setSearch('')
- }
- }}
- className={`h-9 w-full flex items-center justify-between gap-2 rounded-xl border px-3 text-xs font-semibold transition-all duration-200 cursor-pointer ${
- disabled
- ? 'border-emerald-200/80 bg-slate-100 text-slate-400 dark:border-emerald-800/60 dark:bg-slate-800/60 cursor-not-allowed'
- : isOpen
- ? 'border-[#0E5C44] bg-white ring-2 ring-[#0E5C44]/15 dark:border-[#3FBF75] dark:bg-[#111827] dark:ring-[#3FBF75]/20 text-slate-900 dark:text-white shadow-xs'
- : value !== '' && value !== undefined && value !== null && value !== 'ALL'
- ? 'border-emerald-300 bg-emerald-50/50 text-emerald-900 dark:border-emerald-800/80 dark:bg-emerald-950/40 dark:text-emerald-200'
- : 'border-emerald-200/90 bg-white text-slate-800 hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-[#111827] dark:text-slate-100 dark:hover:border-emerald-600/80'
- }`}
- >
- <div className="flex items-center gap-1.5 truncate">
- {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
- <span className="truncate">
- {selectedOption ? selectedOption.label : placeholder}
- </span>
- </div>
- <ChevronDown
- className={`size-3.5 text-slate-400 dark:text-slate-500 shrink-0 transition-transform duration-200 ${
- isOpen ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''
- }`}
- />
- </button>
-
- <AnimatePresence>
- {isOpen && (
- <motion.div
- initial={{ opacity: 0, scale: 0.96, y: -4 }}
- animate={{ opacity: 1, scale: 1, y: 0 }}
- exit={{ opacity: 0, scale: 0.96, y: -4 }}
- transition={{ duration: 0.15, ease: 'easeOut' }}
- className={`absolute left-0 top-full mt-1.5 z-[90] ${popoverWidth} overflow-hidden rounded-xl border border-emerald-200/90 bg-white/95 backdrop-blur-md shadow-2xl dark:border-emerald-700/80/80 dark:bg-[#182232]/95`}
- >
- {searchable && options.length > 5 && (
- <div className="p-2 border-b border-emerald-200/80 dark:border-emerald-800/60">
- <div className="relative">
- <Search className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
- <input
- type="text"
- value={search}
- onChange={(e) => setSearch(e.target.value)}
- placeholder="Cari..."
- className="w-full rounded-lg border-2 border-[#b6f6d9] bg-slate-50/60 pl-8 pr-2.5 py-1 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-[#0E5C44] focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
- autoFocus
- />
- </div>
- </div>
- )}
-
- <div className="max-h-56 overflow-y-auto p-1.5 space-y-0.5">
- {filteredOptions.length === 0 ? (
- <div className="px-3 py-3 text-center text-xs text-slate-400">
- Tidak ada data
- </div>
- ) : (
- filteredOptions.map((opt) => {
- const isSelected = String(opt.value) === String(value)
- return (
- <button
- key={String(opt.value)}
- type="button"
- disabled={opt.disabled}
- onClick={() => {
- onChange(opt.value)
- setIsOpen(false)
- }}
- className={`w-full flex items-center justify-between rounded-xl px-2.5 py-2 text-xs font-semibold transition-colors text-left cursor-pointer ${
- isSelected
- ? 'bg-emerald-500/15 text-emerald-900 font-bold dark:bg-emerald-500/20 dark:text-emerald-300'
- : 'text-slate-700 hover:bg-slate-100/80 dark:text-slate-300 dark:hover:bg-slate-800/60'
- }`}
- >
- <span className="truncate">{opt.label}</span>
- {isSelected && (
- <Check className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 ml-1.5" />
- )}
- </button>
- )
- })
- )}
- </div>
- </motion.div>
- )}
- </AnimatePresence>
- </div>
- )
-}
-
-// ── HEROUI MODAL FORM SELECT DROPDOWN COMPONENT ──
-function HeroUiModalSelect({
- value,
- onChange,
- options = [],
- placeholder = 'Pilih...',
- label = null,
- required = false,
- icon: IconComponent = null,
- disabled = false,
- searchable = false,
- className = '',
-}) {
- const [isOpen, setIsOpen] = useState(false)
- const [search, setSearch] = useState('')
- const containerRef = useRef(null)
-
- useEffect(() => {
- function handleClickOutside(event) {
- if (containerRef.current && !containerRef.current.contains(event.target)) {
- setIsOpen(false)
- }
- }
- if (isOpen) {
- document.addEventListener('mousedown', handleClickOutside)
- }
- return () => {
- document.removeEventListener('mousedown', handleClickOutside)
- }
- }, [isOpen])
-
- const selectedOption = useMemo(() => {
- return options.find((opt) => String(opt.value) === String(value))
- }, [options, value])
-
- const filteredOptions = useMemo(() => {
- if (!searchable || !search.trim()) return options
- const q = search.toLowerCase()
- return options.filter(
- (opt) =>
- (opt.label && String(opt.label).toLowerCase().includes(q)) ||
- (opt.subtext && String(opt.subtext).toLowerCase().includes(q))
- )
- }, [options, search, searchable])
-
- return (
- <div className={`relative w-full ${className}`} ref={containerRef}>
- {label && (
- <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1 text-xs">
- {label} {required && <span className="text-rose-500">*</span>}
- </label>
- )}
-
- {/* Button Trigger HeroUI */}
- <button
- type="button"
- disabled={disabled}
- onClick={() => {
- if (!disabled) {
- setIsOpen((prev) => !prev)
- setSearch('')
- }
- }}
- className={`w-full flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-all duration-200 text-left cursor-pointer ${
- disabled
- ? 'bg-slate-100 dark:bg-slate-800/60 border-emerald-200/80 dark:border-emerald-800/60 text-slate-400 cursor-not-allowed'
- : isOpen
- ? 'border-[#0E5C44] bg-white ring-4 ring-[#0E5C44]/12 dark:border-[#3FBF75] dark:bg-slate-900 dark:ring-[#3FBF75]/20 text-slate-800 dark:text-slate-100 shadow-sm'
- : 'border-emerald-300 bg-white hover:border-emerald-400 dark:border-emerald-700/80 dark:bg-slate-800 dark:hover:border-emerald-600/80 text-slate-800 dark:text-slate-100'
- }`}
- >
- <div className="flex items-center gap-2 truncate">
- {IconComponent && (
- <IconComponent className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
- )}
- {selectedOption ? (
- <span className="truncate">{selectedOption.label}</span>
- ) : (
- <span className="text-slate-400 dark:text-slate-500 truncate">{placeholder}</span>
- )}
- </div>
- <ChevronDown
- className={`size-4 text-slate-400 dark:text-slate-500 shrink-0 transition-transform duration-200 ${
- isOpen ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''
- }`}
- />
- </button>
-
- {/* Dropdown Popover Panel HeroUI */}
- <AnimatePresence>
- {isOpen && (
- <motion.div
- initial={{ opacity: 0, scale: 0.96, y: -4 }}
- animate={{ opacity: 1, scale: 1, y: 0 }}
- exit={{ opacity: 0, scale: 0.96, y: -4 }}
- transition={{ duration: 0.15, ease: 'easeOut' }}
- className="absolute left-0 right-0 top-full mt-1.5 z-[95] overflow-hidden rounded-xl border border-emerald-200/90 bg-white/95 backdrop-blur-md shadow-2xl dark:border-emerald-700/80/80 dark:bg-[#182232]/95"
- >
- {searchable && options.length > 5 && (
- <div className="p-2 border-b border-emerald-200/80 dark:border-emerald-800/60">
- <div className="relative">
- <Search className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
- <input
- type="text"
- value={search}
- onChange={(e) => setSearch(e.target.value)}
- placeholder="Ketik untuk mencari..."
- className="w-full rounded-lg border-2 border-[#b6f6d9] bg-slate-50/60 pl-8 pr-2.5 py-1.5 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-[#0E5C44] focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
- autoFocus
- />
- </div>
- </div>
- )}
-
- <div className="max-h-56 overflow-y-auto p-1.5 space-y-0.5">
- {filteredOptions.length === 0 ? (
- <div className="px-3 py-3 text-center text-xs text-slate-400">
- Tidak ada opsi yang sesuai
- </div>
- ) : (
- filteredOptions.map((opt) => {
- const isSelected = String(opt.value) === String(value)
- return (
- <button
- key={String(opt.value)}
- type="button"
- disabled={opt.disabled}
- onClick={() => {
- onChange(opt.value)
- setIsOpen(false)
- }}
- className={`w-full flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition-colors text-left cursor-pointer ${
- isSelected
- ? 'bg-emerald-500/15 text-emerald-900 font-bold dark:bg-emerald-500/20 dark:text-emerald-300'
- : 'text-slate-700 hover:bg-slate-100/80 dark:text-slate-300 dark:hover:bg-slate-800/60'
- }`}
- >
- <div>
- <div className="truncate">{opt.label}</div>
- {opt.subtext && (
- <div className="text-[10px] text-slate-400 font-normal">
- {opt.subtext}
- </div>
- )}
- </div>
- {isSelected && (
- <Check className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0 ml-1.5" />
- )}
- </button>
- )
- })
- )}
- </div>
- </motion.div>
- )}
- </AnimatePresence>
- </div>
- )
-}
 
 export default function StudentWorshipAttendancePage() {
  const authUser = useAuthStore((s) => s.user) || (() => {
@@ -1226,7 +929,7 @@ export default function StudentWorshipAttendancePage() {
  {userUnitName}
  </span>
  </div>
- <h1 className="mt-1.5 text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
+ <h1 className="mt-1.5 text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
  Presensi & Absensi Ibadah Siswa
  </h1>
               </div>
@@ -1349,28 +1052,28 @@ export default function StudentWorshipAttendancePage() {
  </div>
 
  {/* Method Switcher Buttons with Framer Motion Sliding Pill (layoutId="activeWorshipMethodBg") */}
- <div className="relative flex flex-wrap items-center gap-1.5 rounded-xl bg-slate-100/90 p-1.5 dark:bg-slate-800/90 border border-emerald-200/60 dark:border-emerald-700/80/60">
+ <div className="relative flex flex-wrap items-center gap-1.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 p-1 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
  {[
  {
  key: 'MANUAL',
  label: 'Manual Checklist',
  icon: UserCheck,
- activeColor: 'text-sky-700 dark:text-sky-300',
- iconColor: 'text-sky-600 dark:text-sky-400',
+ activeColor: 'text-white',
+ iconColor: 'text-white',
  },
  {
  key: 'QRCODE',
  label: 'Scan QR Code Kartu',
  icon: QrCode,
- activeColor: 'text-indigo-700 dark:text-indigo-300',
- iconColor: 'text-indigo-600 dark:text-indigo-400',
+ activeColor: 'text-white',
+ iconColor: 'text-white',
  },
  {
  key: 'RFID',
  label: 'Tap RFID Reader',
  icon: Radio,
- activeColor: 'text-emerald-700 dark:text-emerald-300',
- iconColor: 'text-emerald-600 dark:text-emerald-400',
+ activeColor: 'text-white',
+ iconColor: 'text-white',
  },
  ].map((m) => {
  const isActive = worshipMethod === m.key
@@ -1383,21 +1086,21 @@ export default function StudentWorshipAttendancePage() {
  whileHover={{ scale: 1.03 }}
  whileTap={{ scale: 0.97 }}
  transition={{ type: 'spring', stiffness: 500, damping: 30 }}
- className={`relative z-10 flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
+ className={`relative z-10 flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-black transition-colors cursor-pointer ${
  isActive
  ? m.activeColor
- : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
+ : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
  }`}
  >
  {isActive && (
  <motion.div
  layoutId="activeWorshipMethodBg"
- className="absolute inset-0 rounded-xl bg-white shadow-md dark:bg-slate-700"
+ className="absolute inset-0 rounded-lg bg-emerald-600 shadow-xs"
  transition={{ type: 'spring', stiffness: 500, damping: 35 }}
  />
  )}
  <span className="relative z-10 flex items-center gap-1.5">
- <IconComponent className={`h-4 w-4 shrink-0 ${isActive ? m.iconColor : 'text-slate-400'}`} />
+ <IconComponent className={`h-4 w-4 shrink-0 ${isActive ? m.iconColor : 'text-emerald-700 dark:text-emerald-400'}`} />
  <span>{m.label}</span>
  </span>
  </motion.button>
@@ -2219,29 +1922,29 @@ export default function StudentWorshipAttendancePage() {
 
  {/* ── MODAL DATA SISWA PRESENSI SHOLAT ────────────────────────────── */}
  <Backdrop isOpen={isAttendingModalOpen} onOpenChange={setIsAttendingModalOpen}>
- <AppModal className="w-full max-w-4xl border border-emerald-200/90 bg-white p-6 shadow-2xl dark:border-emerald-800/60 dark:bg-slate-900 rounded-2xl">
- <div className="space-y-4">
+ <AppModal className="w-full max-w-4xl">
  {/* Header */}
- <DialogHeader className="border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
+ <DialogHeader>
  <div className="flex items-start justify-between gap-3">
  <div className="space-y-1">
  <div className="flex items-center gap-2">
- <DialogTitle className="text-lg font-black text-slate-900 dark:text-white">
+ <DialogTitle className="text-lg font-black text-white">
  Data Presensi Siswa Sholat
  </DialogTitle>
  <Badge color="emerald" size="sm">
  {selectedSession?.template.nama}
  </Badge>
  </div>
- <DialogDescription className="text-xs text-slate-500 dark:text-slate-400">
- Sesi: <span className="font-bold text-slate-700 dark:text-slate-200">{selectedSession?.template.nama}</span> | Jam: {selectedSession?.scheduled_start_at} - {selectedSession?.scheduled_end_at} WIB | Lokasi: {selectedSession?.location_name}
+ <DialogDescription className="text-xs text-emerald-100">
+ Sesi: <span className="font-bold text-white">{selectedSession?.template.nama}</span> | Jam: {selectedSession?.scheduled_start_at} - {selectedSession?.scheduled_end_at} WIB | Lokasi: {selectedSession?.location_name}
  </DialogDescription>
  </div>
  </div>
  </DialogHeader>
+ <div className="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
 
  {/* Filter Tabs & Search Bar */}
- <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-slate-50 p-3 rounded-xl dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60">
+ <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-emerald-50/70 p-3 rounded-xl dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
  {/* Status Filter Buttons */}
  <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold">
  {[
@@ -2349,21 +2052,21 @@ export default function StudentWorshipAttendancePage() {
  </div>
  )}
  </DialogBody>
+ </div>
 
  {/* Footer */}
- <DialogFooter className="border-t border-emerald-200/80 pt-3 dark:border-emerald-800/60 flex items-center justify-between">
- <div className="text-xs font-semibold text-slate-500">
- Menampilkan <span className="font-bold text-emerald-600">{filteredModalStudents.length}</span> dari {students.length} siswa
+ <DialogFooter className="flex items-center justify-between">
+ <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+ Menampilkan <span className="font-bold text-emerald-600 dark:text-emerald-400">{filteredModalStudents.length}</span> dari {students.length} siswa
  </div>
  <DialogClose
  onClick={() => setIsAttendingModalOpen(false)}
  variant="ghost"
- className="px-5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+ className="h-9.5 px-4 rounded-xl text-xs font-black bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700"
  >
  Tutup
  </DialogClose>
  </DialogFooter>
- </div>
  </AppModal>
  </Backdrop>
 

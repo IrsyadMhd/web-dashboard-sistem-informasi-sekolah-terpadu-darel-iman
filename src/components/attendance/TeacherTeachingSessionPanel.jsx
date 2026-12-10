@@ -173,11 +173,11 @@ export default function TeacherTeachingSessionPanel({ onNotify, isModal = false 
  if (!isBarcodeDetectorSupported()) {
  setCameraErrorInfo({
  title: 'Pemindaian Otomatis QR Belum Aktif',
- message: 'Browser ini belum mendukung BarcodeDetector API. Stream kamera tetap aktif.',
+ message: 'Peramban ini belum mendukung pemindaian QR otomatis. Kamera tetap aktif untuk pratinjau.',
  actionType: 'notice',
  instructions: [
  'Gunakan peramban Google Chrome atau Microsoft Edge terbaru untuk pemindaian QR otomatis.',
- 'Atau masukkan token kartu secara manual pada formulir.',
+ 'Atau masukkan kode kartu secara manual pada formulir.',
  ],
  })
  return
@@ -281,7 +281,7 @@ export default function TeacherTeachingSessionPanel({ onNotify, isModal = false 
  onChange={(event) => setQrToken(event.target.value)}
  onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); submitCard() } }}
  autoComplete="off"
- placeholder="Scan QR kartu guru atau tempel token opaque"
+ placeholder="Pindai QR kartu guru atau tempel kode kartu"
  className="h-11 w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 text-sm font-semibold outline-none focus:border-slate-700 focus:ring-3 focus:ring-emerald-700/15 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-white"
  />
  </label>
@@ -334,7 +334,7 @@ export default function TeacherTeachingSessionPanel({ onNotify, isModal = false 
  {teachingStatus === 'active' && (
  <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-200/80 dark:border-emerald-800/60 animate-pulse">
  <Radio className="w-4 h-4" />
- <span>Sesi Belajar Realtime Aktif • {formatElapsed(elapsedSeconds)}</span>
+ <span>Sesi Belajar Aktif • {formatElapsed(elapsedSeconds)}</span>
  </div>
  )}
  </div>
@@ -362,7 +362,7 @@ export default function TeacherTeachingSessionPanel({ onNotify, isModal = false 
 
  <div className="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-md px-3 py-1.5 rounded-full text-[10px] font-bold text-white flex items-center gap-2 border border-emerald-200/10">
  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
- <span>Kamera Realtime Active</span>
+ <span>Kamera Pemindai Aktif</span>
  </div>
 
  {!cameraActive && (

@@ -8,8 +8,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 
 const CATEGORIES = [
  { id: 'semua', label: 'Semua' },
- { id: 'crud', label: 'CRUD' },
- { id: 'approval', label: 'Approval' },
+ { id: 'crud', label: 'Aktivitas Data' },
+ { id: 'approval', label: 'Persetujuan' },
  { id: 'chat', label: 'Chat' },
  { id: 'absensi', label: 'Absensi' },
  { id: 'tahfizh', label: 'Tahfizh' },
@@ -18,7 +18,7 @@ const CATEGORIES = [
  { id: 'lms', label: 'LMS' },
  { id: 'portal', label: 'Portal' },
  { id: 'pengumuman', label: 'Pengumuman' },
- { id: 'system', label: 'System' },
+ { id: 'system', label: 'Sistem' },
 ]
 
 function inferCategory(notification) {
@@ -301,8 +301,8 @@ export default function NotificationCenter({
  )}
  </AnimatePresence>
 
- {/* Notification Drawer */}
- <Drawer isOpen={isOpen} onClose={() => setIsOpen(false)} title="Pemberitahuan & Activity Log" position="right">
+ {/* Notification Modal */}
+ <Drawer isOpen={isOpen} onClose={() => setIsOpen(false)} title="Pemberitahuan & Aktivitas Terbaru" description="Pantau informasi penting, persetujuan, dan pembaruan sekolah." icon={Bell} badge="Terkini" position="right">
  <div className="space-y-3">
  <div className="flex items-center justify-between gap-2">
  {resolvedUnread > 0 && (
@@ -319,17 +319,17 @@ export default function NotificationCenter({
  </div>
 
  {/* Category filter */}
- <div className="flex flex-wrap gap-1.5">
+ <div className="flex flex-wrap gap-1.5 rounded-xl border border-emerald-200/80 bg-emerald-50/80 p-1.5 dark:border-emerald-800/60 dark:bg-emerald-950/40 shadow-2xs">
  {CATEGORIES.map((cat) => (
  <button
  key={cat.id}
  type="button"
  onClick={() => setActiveCategory(cat.id)}
  className={cn(
- 'rounded-full border px-2.5 py-1 text-[10px] font-bold transition',
+ 'rounded-lg px-2.5 py-1 text-[11px] font-black transition-all active:scale-95 cursor-pointer',
  activeCategory === cat.id
- ? 'border-[#059669] bg-[#059669] text-white dark:border-[#10B981] dark:bg-[#10B981] dark:text-slate-900'
- : 'border-emerald-200/80 bg-white text-slate-500 hover:border-[#059669]/40 hover:text-[#059669] dark:border-emerald-700/80 dark:bg-slate-800/60 dark:text-slate-300'
+ ? 'bg-emerald-600 text-white shadow-xs'
+ : 'text-slate-600 hover:bg-emerald-100/70 hover:text-emerald-800 dark:text-slate-300 dark:hover:bg-slate-800'
  )}
  >
  {cat.label}

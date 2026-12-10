@@ -38,6 +38,7 @@ import PageContainer from '../components/app/PageContainer'
 import AppBreadcrumb from '../components/app/AppBreadcrumb'
 import ConfirmDialog from '../components/app/ConfirmDialog'
 import AppBadge from '../components/app/AppBadge'
+import KpiStatCard from '../components/app/KpiStatCard'
 import {
   Button
 } from '../components/ui/button'
@@ -174,41 +175,36 @@ export default function NotificationsPage() {
 
  {/* KPI Summary Cards */}
  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-emerald-100/90 hover:!bg-emerald-200/70 p-4.5 shadow-sm dark:border-emerald-800/60 dark:!bg-emerald-950/50">
- <div className="flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">Total Notifikasi</p>
- <h3 className="mt-1 text-2xl font-black text-emerald-800 dark:text-emerald-200">{notifications.length}</h3>
- </div>
- <div className="flex size-11 items-center justify-center rounded-xl !bg-emerald-600 !text-white">
- <Inbox className="size-5" />
- </div>
- </div>
- </div>
-
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-amber-100/90 hover:!bg-amber-200/70 p-4.5 shadow-sm dark:border-emerald-800/60 dark:!bg-amber-950/50">
- <div className="flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">Belum Dibaca</p>
- <h3 className="mt-1 text-2xl font-black text-amber-800 dark:text-amber-200">{unreadCount}</h3>
- </div>
- <div className="flex size-11 items-center justify-center rounded-xl !bg-amber-600 !text-white">
- <Bell className="size-5" />
- </div>
- </div>
- </div>
-
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-sky-100/90 hover:!bg-sky-200/70 p-4.5 shadow-sm dark:border-emerald-800/60 dark:!bg-sky-950/50">
- <div className="flex items-center justify-between">
- <div>
- <p className="text-xs font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">Pengumuman Aktif</p>
- <h3 className="mt-1 text-2xl font-black text-sky-800 dark:text-sky-200">{announcementsList.length}</h3>
- </div>
- <div className="flex size-11 items-center justify-center rounded-xl !bg-emerald-600 !text-white">
- <Megaphone className="size-5" />
- </div>
- </div>
- </div>
+ <KpiStatCard
+ title="Total Notifikasi"
+ value={notifications.length}
+ description="Notifikasi masuk terbaru"
+ badge="Kotak Masuk"
+ icon={Inbox}
+ tone="emerald"
+ ctaText="Gulir ke daftar"
+ onClick={() => document.getElementById('daftar-notifikasi-pengguna')?.scrollIntoView({ behavior: 'smooth' })}
+ />
+ <KpiStatCard
+ title="Belum Dibaca"
+ value={unreadCount}
+ description="Membutuhkan perhatian"
+ badge="Baru"
+ icon={Bell}
+ tone="amber"
+ ctaText="Gulir ke daftar"
+ onClick={() => document.getElementById('daftar-notifikasi-pengguna')?.scrollIntoView({ behavior: 'smooth' })}
+ />
+ <KpiStatCard
+ title="Pengumuman Aktif"
+ value={announcementsList.length}
+ description="Informasi sekolah berjalan"
+ badge="Siaran"
+ icon={Megaphone}
+ tone="sky"
+ ctaText="Lihat pengumuman"
+ onClick={() => document.getElementById('pengumuman-sekolah-section')?.scrollIntoView({ behavior: 'smooth' })}
+ />
  </div>
 
  {/* Section 1: Notifikasi Pengguna */}
@@ -220,7 +216,7 @@ export default function NotificationsPage() {
  </div>
  <div>
  <h2 className="text-sm font-black text-slate-900 dark:text-white">Pemberitahuan Sistem Akun</h2>
- <p className="text-xs text-slate-500 dark:text-slate-400">Log notifikasi transaksi, presensi, dan aktivitas sistem terbaru</p>
+ <p className="text-xs text-slate-500 dark:text-slate-400">Riwayat pemberitahuan transaksi, presensi, dan aktivitas sistem terbaru</p>
  </div>
  </div>
  </div>
@@ -299,7 +295,7 @@ export default function NotificationsPage() {
  type="text"
  placeholder="Contoh: Jadwal Libur Awal Ramadhan 1448 H"
  {...formPengumuman.register('judul_pengumuman', { required: true })}
- className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-xs"
  />
  </div>
 
@@ -307,7 +303,7 @@ export default function NotificationsPage() {
  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Target Peran Pengguna</label>
  <CustomSelect
  {...formPengumuman.register('target_peran')}
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-xs transition-all focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
  >
  <option value="Semua">Semua Pengguna</option>
  <option value="Guru">Semua Guru & Musyrif</option>
@@ -363,7 +359,7 @@ export default function NotificationsPage() {
  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Status</label>
  <CustomSelect
  {...formPengumuman.register('status_aktif')}
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-xs transition-all focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
  >
  <option value={true}>Aktif</option>
  <option value={false}>Nonaktif</option>

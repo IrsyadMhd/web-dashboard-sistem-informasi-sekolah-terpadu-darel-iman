@@ -420,7 +420,7 @@ export default function ExamGridsWorkspace({
               aria-label="Filter Mata Pelajaran"
               value={selectedSubject}
               onChange={(e) => setSelectedSubject(e.target.value)}
-              className="h-11 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/70 px-3.5 text-xs font-bold text-slate-700 outline-none transition-all focus:border-emerald-200/80 dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
+              className="h-11 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/70 px-3.5 text-xs font-bold text-slate-700 outline-none transition-all focus:border-emerald-500 dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
             >
               <option value="all">Semua Mapel ({availableSubjects.length})</option>
               {availableSubjects.map((sub) => (
@@ -438,7 +438,7 @@ export default function ExamGridsWorkspace({
               className="h-11 px-4 border border-emerald-200/80 dark:border-emerald-800/60 bg-white text-slate-700 hover:text-rose-600 hover:bg-rose-50 font-bold rounded-xl dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer transition-all active:scale-95 inline-flex items-center gap-1.5 shrink-0 shadow-xs"
             >
               <RotateCw className="size-3.5 text-slate-500" />
-              <span>Reset</span>
+              <span>Atur Ulang</span>
             </HeroButton>
           </div>
 
@@ -594,9 +594,7 @@ export default function ExamGridsWorkspace({
                 size="sm"
                 onPress={resetFilters}
                 className="mt-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 font-bold text-emerald-700 hover:bg-emerald-50 bg-white dark:bg-slate-800 dark:border-emerald-800/60 dark:text-emerald-300 cursor-pointer"
-              >
-                Reset Filter
-              </HeroButton>
+              >Atur Ulang Filter</HeroButton>
             </div>
           </div>
         )}

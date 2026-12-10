@@ -2660,7 +2660,7 @@ export default function KelolaAlumniPage() {
  <th className="py-3 px-3.5 text-center"></th>
  </tr>
  </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40/60 bg-white dark:bg-[#1B2433]">
+ <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 bg-white dark:bg-[#1B2433]">
  {studentTableLoading ? (
  <tr>
  <td colSpan={6} className="py-8 text-center text-slate-500">
@@ -3318,7 +3318,7 @@ export default function KelolaAlumniPage() {
  )}
  </tr>
  </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40/60">
+ <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
  {cardModalData.list
  .filter((s) => {
  if (!modalSearch.trim()) return true

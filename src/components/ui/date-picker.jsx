@@ -222,24 +222,24 @@ export const DatePicker = React.forwardRef(function DatePicker(
  if (!disabled && !readOnly) setIsOpen(!isOpen)
  }}
  className={cn(
- 'group flex min-h-[42px] w-full items-center justify-between rounded-xl border bg-white px-3.5 text-left text-xs sm:text-sm font-semibold transition-all duration-200 outline-none',
+ 'group flex h-10 w-full items-center justify-between rounded-xl border-2 bg-white px-3.5 text-left text-xs font-bold transition-all duration-200 outline-none shadow-xs',
  'dark:bg-[#111827] dark:text-slate-100',
  isError
- ? 'border-rose-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
- : 'border-emerald-300 dark:border-emerald-700/80 hover:border-emerald-300 dark:hover:border-emerald-700 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-800/60 dark:hover:border-emerald-700 dark:focus:border-emerald-500',
+ ? 'border-rose-400 bg-rose-50/50 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
+ : 'border-[#b6f6d9] dark:border-emerald-700/80 hover:border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:hover:border-emerald-600 dark:focus:border-emerald-500',
  disabled && 'cursor-not-allowed opacity-50 bg-slate-50 dark:bg-slate-900',
  inputClassName
  )}
  {...props}
  >
- <div className="flex flex-1 min-w-0 items-center gap-2.5">
+ <div className="flex flex-1 min-w-0 items-center gap-2">
  <CalendarIcon
  className={cn(
  'h-4 w-4 shrink-0 transition-colors',
  internalValue ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 group-hover:text-emerald-600'
  )}
  />
- <span className={cn('truncate select-none font-semibold text-xs sm:text-sm text-slate-800 dark:text-slate-100', !internalValue && 'text-slate-400 dark:text-slate-500 font-normal')}>
+ <span className={cn('truncate select-none font-bold text-xs text-slate-800 dark:text-slate-100', !internalValue && 'text-slate-400 dark:text-slate-500 font-normal')}>
  {internalValue ? formatDisplayDate(internalValue, showDayName) : placeholder}
  </span>
  </div>

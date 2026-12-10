@@ -674,7 +674,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  setSelectedModulAjar(e.target.value)
  setPage(1)
  }}
- className="h-9 rounded-xl border border-emerald-200/80 bg-white px-3 text-xs font-semibold text-slate-700 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200"
+ className="h-10 rounded-xl border-2 border-[#b6f6d9] bg-white px-3 text-xs font-semibold text-slate-700 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200"
  >
  <option value="">-- Semua Modul Ajar --</option>
  <option value="umum">-- Referensi Umum (Tanpa Modul) --</option>
@@ -692,7 +692,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  setSelectedStatus(e.target.value)
  setPage(1)
  }}
- className="h-9 rounded-xl border border-emerald-200/80 bg-white px-3 text-xs font-semibold text-slate-700 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200"
+ className="h-10 rounded-xl border-2 border-[#b6f6d9] bg-white px-3 text-xs font-semibold text-slate-700 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200"
  >
  <option value="">-- Semua Status --</option>
  <option value="aktif">Aktif</option>
@@ -711,7 +711,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  title="Reset Filter"
  >
  <RotateCcw className="size-3.5" />
- <span>Reset</span>
+ <span>Atur Ulang</span>
  </button>
  </div>
 
@@ -907,7 +907,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  name="modul_ajar_id"
  value={formData.modul_ajar_id}
  onChange={handleFormChange}
- className="w-full px-4 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-700/80 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-[#0E5C44] focus:outline-none transition-all"
+ className="w-full h-10 px-3.5 text-xs font-bold rounded-xl bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none shadow-xs transition-all"
  >
  <option value="">-- Referensi Umum (Tanpa Modul) --</option>
  {optionsModulAjar.map((modul) => (
@@ -992,7 +992,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  name="status"
  value={formData.status}
  onChange={handleFormChange}
- className="w-full px-4 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-700/80 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-[#0E5C44] focus:outline-none transition-all"
+ className="w-full h-10 px-3.5 text-xs font-bold rounded-xl bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none shadow-xs transition-all"
  >
  <option value="aktif">Aktif</option>
  <option value="non-aktif">Non-Aktif</option>

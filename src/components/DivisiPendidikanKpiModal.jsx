@@ -31,7 +31,7 @@ import {
  HoverCardContent,
 } from '@/components/ui/hover-card'
 
-import { Modal } from './ui/modal'
+import AppModal from './app/AppModal'
 import { Skeleton } from './ui/skeleton'
 import { EmptyState } from './ui/empty-state'
 import { managementDashboardService } from '../services/managementDashboardService'
@@ -485,40 +485,75 @@ const MODAL_TONES = {
 }
 
  return (
- <Modal isOpen={isOpen} onClose={onClose} size="xl">
-		<div className="flex flex-col max-h-[85vh] bg-white dark:bg-card-dark rounded-modal shadow-2xl shadow-emerald-950/20 overflow-hidden border border-emerald-500/30 dark:border-emerald-700/60">
-			{/* Harmonized Top Accent Gradient Line */}
-			<div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600 shrink-0" />
+ <AppModal
+ isOpen={isOpen}
+ onClose={onClose}
+ title={config.title}
+ description={config.subtitle}
+ badge="Data Terkini"
+ icon={IconComponent}
+ maxWidth="max-w-5xl"
+ bodyClassName="p-0 flex flex-col"
+ footer={
+ meta.total > 0 ? (
+ <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+ <div className="text-xs text-slate-600 dark:text-slate-300 font-semibold">
+ Menampilkan <strong className="text-slate-900 dark:text-white font-extrabold">{items.length}</strong> dari total <strong className="text-slate-900 dark:text-white font-extrabold">{meta.total}</strong> data
+ </div>
 
- {/* Header */}
- <div className="flex items-start justify-between gap-4 border-b border-emerald-200/80 p-5 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-900/40">
- <div className="flex items-center gap-3.5">
- <div className={`flex size-11 items-center justify-center rounded-xl ${MODAL_TONES[type]?.iconBg || 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'} shadow-2xs`}>
- <IconComponent className="size-6 shrink-0" />
- </div>
- <div>
- <h3 className="text-base font-extrabold text-slate-900 dark:text-white">{config.title}</h3>
- <p className="text-xs text-slate-500 dark:text-slate-400">{config.subtitle}</p>
- </div>
- </div>
+ <div className="flex items-center gap-2">
+ <button
+ type="button"
+ onClick={() => handlePageChange(meta.current_page - 1)}
+ disabled={meta.current_page <= 1 || loading}
+ className="inline-flex h-9 items-center gap-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 px-3.5 text-xs font-extrabold text-slate-700 dark:text-slate-200 disabled:opacity-40 transition-colors cursor-pointer"
+ >
+ <ChevronLeft className="size-4" />
+ <span>Sebelumnya</span>
+ </button>
+ <span className="text-xs font-extrabold text-slate-700 dark:text-slate-300 px-2">
+ {meta.current_page} / {meta.last_page}
+ </span>
+ <button
+ type="button"
+ onClick={() => handlePageChange(meta.current_page + 1)}
+ disabled={meta.current_page >= meta.last_page || loading}
+ className="inline-flex h-9 items-center gap-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 px-3.5 text-xs font-extrabold text-slate-700 dark:text-slate-200 disabled:opacity-40 transition-colors cursor-pointer"
+ >
+ <span>Berikutnya</span>
+ <ChevronRight className="size-4" />
+ </button>
  <button
  type="button"
  onClick={onClose}
- className="rounded-xl p-2 text-slate-400 hover:bg-emerald-50 hover:text-emerald-800 dark:hover:bg-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer"
+ className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 px-4 text-xs font-black transition-all active:scale-95 cursor-pointer"
  >
- <X className="size-5" />
+ <X className="size-3.5" />
+ <span>Tutup</span>
  </button>
  </div>
-
+ </div>
+ ) : (
+ <button
+ type="button"
+ onClick={onClose}
+ className="inline-flex h-9.5 items-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 px-4 text-xs font-black transition-all active:scale-95 cursor-pointer"
+ >
+ <X className="size-4" />
+ <span>Tutup</span>
+ </button>
+ )
+ }
+ >
  {/* Rapi Toolbar (Baris 1: Summary Pills & Segarkan Data; Baris 2: Search Bar & PerPage Selector) */}
- <div className="flex flex-col gap-3.5 border-b border-emerald-200/80 bg-slate-50/50 p-4 dark:border-emerald-800/60 dark:bg-slate-900/40">
- {/* Baris 1: Summary Badges + Soft Pastel Squircle Refresh Button */}
+ <div className="flex flex-col gap-3.5 border-b border-emerald-200/80 bg-emerald-50/40 p-4 dark:border-emerald-800/60 dark:bg-slate-900/40">
+ {/* Baris 1: Summary Badges + Soft Sky Squircle Refresh Button */}
  <div className="flex flex-wrap items-center justify-between gap-3">
  <SummaryPills summary={summary} keys={config.summaryKeys} labels={config.summaryLabels} />
  <button
  type="button"
  onClick={() => fetchData(page, search, perPage)}
- className="inline-flex h-9 items-center gap-2 rounded-xl bg-emerald-100/90 px-3.5 text-xs font-extrabold text-emerald-700 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white transition-all duration-200 hover:shadow-md hover:shadow-sm cursor-pointer shadow-2xs shrink-0"
+ className="inline-flex h-9 items-center gap-2 rounded-xl bg-sky-600 px-3.5 text-xs font-extrabold text-white hover:bg-sky-700 transition-all duration-200 shadow-xs cursor-pointer shrink-0 active:scale-95"
  title="Segarkan Data"
  >
  <RefreshCw className={`size-4 ${loading ? 'animate-spin' : ''}`} />
@@ -535,7 +570,7 @@ const MODAL_TONES = {
  value={search}
  onChange={handleSearchChange}
  placeholder="Cari nama, NIS, NIK, unit..."
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white py-2 pl-10 pr-3.5 text-xs font-semibold text-slate-700 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/10 dark:border-emerald-700/80 dark:bg-[#111827] dark:text-slate-200"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 pl-10 pr-3.5 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none shadow-xs transition-all focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
  />
  </div>
 
@@ -552,7 +587,7 @@ const MODAL_TONES = {
  ]}
  ariaLabel="Jumlah baris per halaman"
  size="sm"
- className="w-28"
+ className="w-36"
  />
  </div>
  </div>
@@ -596,7 +631,7 @@ const MODAL_TONES = {
  ))}
  </tr>
  </thead>
- <tbody className="divide-y divide-emerald-200/80/70 text-slate-700 dark:divide-emerald-900/40/70 dark:text-slate-300 font-medium bg-white dark:bg-card-dark">
+ <tbody className="divide-y divide-emerald-200/80 text-slate-700 dark:divide-emerald-900/40 dark:text-slate-300 font-medium bg-white dark:bg-card-dark">
  {items.map((row, idx) => (
  <tr
  key={row.id || idx}
@@ -617,41 +652,7 @@ const MODAL_TONES = {
  </div>
  )}
  </div>
-
- {/* Footer (Pagination & Items Count) */}
- {meta.total > 0 && (
- <div className="flex flex-col gap-3 border-t border-emerald-200/80 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-900/40">
- <div className="text-xs text-slate-500 dark:text-slate-400 font-semibold">
- Menampilkan <strong className="text-slate-900 dark:text-white font-extrabold">{items.length}</strong> dari total <strong className="text-slate-900 dark:text-white font-extrabold">{meta.total}</strong> data
- </div>
-
- <div className="flex items-center gap-2">
- <button
- type="button"
- onClick={() => handlePageChange(meta.current_page - 1)}
- disabled={meta.current_page <= 1 || loading}
- className="inline-flex items-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-slate-100 disabled:opacity-40 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 transition-colors cursor-pointer"
- >
- <ChevronLeft className="size-4" />
- <span>Prev</span>
- </button>
- <span className="text-xs font-extrabold text-slate-600 dark:text-slate-400 px-2">
- {meta.current_page} / {meta.last_page}
- </span>
- <button
- type="button"
- onClick={() => handlePageChange(meta.current_page + 1)}
- disabled={meta.current_page >= meta.last_page || loading}
- className="inline-flex items-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-slate-100 disabled:opacity-40 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 transition-colors cursor-pointer"
- >
- <span>Next</span>
- <ChevronRight className="size-4" />
- </button>
- </div>
- </div>
- )}
- </div>
- </Modal>
+ </AppModal>
  )
 }
 

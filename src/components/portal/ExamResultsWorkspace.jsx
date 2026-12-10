@@ -434,7 +434,7 @@ export default function ExamResultsWorkspace({
           </div>
 
           {/* Segmented Tab Navigation Bar (Stabil, zero layout shift) */}
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-700/80/60 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-700/80 overflow-x-auto no-scrollbar">
             {[
               { id: 'all', label: 'Semua Hasil', count: allList.length },
               { id: 'ujian', label: 'Ujian CBT', count: cbtResults.length },
@@ -507,7 +507,7 @@ export default function ExamResultsWorkspace({
                   <CustomSelect
                     value={selectedSubject}
                     onChange={(e) => setSelectedSubject(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-emerald-200/80 bg-white py-2 pl-9 pr-8 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200 cursor-pointer"
+                    className="w-full appearance-none rounded-xl border-2 border-[#b6f6d9] bg-white py-2 pl-9 pr-8 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200 cursor-pointer"
                   >
                     <option value="all">Semua Mata Pelajaran ({availableSubjects.length})</option>
                     {availableSubjects.map((subject) => (
@@ -523,7 +523,7 @@ export default function ExamResultsWorkspace({
                   <CustomSelect
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="w-full rounded-xl border border-emerald-200/80 bg-white py-2 px-3 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200 cursor-pointer"
+                    className="w-full rounded-xl border-2 border-[#b6f6d9] bg-white py-2 px-3 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200 cursor-pointer"
                   >
                     <option value="all">Semua Ketuntasan</option>
                     <option value="tuntas">Tuntas (Mencapai KKM)</option>

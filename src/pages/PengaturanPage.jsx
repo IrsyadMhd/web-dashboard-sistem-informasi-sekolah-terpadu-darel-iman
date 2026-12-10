@@ -547,9 +547,9 @@ export default function PengaturanPage() {
   const tabs = useMemo(() => {
     return [
       { id: 'identitas', label: 'Identitas & Aplikasi', icon: Image },
-      { id: 'tema', label: 'Tema & Style', icon: Palette },
+      { id: 'tema', label: 'Tema & Tampilan', icon: Palette },
       { id: 'sipdei', label: 'SIPDEI & VA', icon: CreditCard },
-      { id: 'labels', label: 'Label (JSON)', icon: Languages },
+      { id: 'labels', label: 'Kamus Istilah Sistem', icon: Languages },
       { id: 'bantuan_faq', label: 'Bantuan & FAQ', icon: LifeBuoy },
       { id: 'operasional', label: 'Operasional', icon: Sliders },
     ]
@@ -720,10 +720,10 @@ export default function PengaturanPage() {
  update('custom_labels', parsed)
  setJsonError(null)
  } else {
- setJsonError('Format JSON harus berupa objek (Object).')
+ setJsonError('Format kamus harus berupa objek teks yang valid.')
  }
  } catch (e) {
- setJsonError(`Sintaks JSON belum valid: ${e.message}`)
+ setJsonError(`Format kamus belum valid: ${e.message}`)
  }
  }
 
@@ -759,18 +759,18 @@ export default function PengaturanPage() {
  setStatusModal({
  isOpen: true,
  type: 'success',
- title: 'File JSON Berhasil Dimuat',
+ title: 'Berkas Kamus Berhasil Dimuat',
  message: `Kamus label dari file "${file.name}" berhasil diimpor. Klik "Simpan Pengaturan" untuk menerapkan secara permanen.`,
  })
  } else {
- throw new Error('File JSON tidak berisi objek valid.')
+ throw new Error('Berkas kamus tidak berisi struktur yang valid.')
  }
  } catch (err) {
  setStatusModal({
  isOpen: true,
  type: 'error',
- title: 'Gagal Membaca JSON',
- message: `File JSON tidak valid: ${err.message}`,
+ title: 'Gagal Membaca Berkas Kamus',
+ message: `Berkas kamus tidak valid: ${err.message}`,
  })
  }
  }
@@ -1154,7 +1154,7 @@ export default function PengaturanPage() {
  {/* 2. HeroUI Modern Hero Card Header */}
       <HeroUiHeader
         title="Pengaturan Tampilan & Identitas Sistem"
-        subtitle="Konfigurasi terpusat identitas sekolah, style & tema website, konten Bantuan & FAQ, serta preferensi operasional Dareliman Edu."
+        subtitle="Konfigurasi terpusat identitas sekolah, tampilan & tema web, konten Bantuan & FAQ, serta preferensi operasional Dareliman Edu."
         badge="Akses Khusus Super Admin & Admin"
         icon={AppWindow}
         actions={
@@ -1167,7 +1167,7 @@ export default function PengaturanPage() {
               className="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-emerald-700 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 shadow-2xs transition-all cursor-pointer"
             >
               <RotateCcw className="h-4 w-4 text-emerald-600 dark:text-slate-400" />
-              <span>Reset Warna Semula</span>
+              <span>Atur Ulang Warna</span>
             </Button>
             <Button
               type="button"
@@ -1186,18 +1186,15 @@ export default function PengaturanPage() {
       />
 
       {/* 3. Full-Width Single-Row Navigation Tabs Bar */}
-      <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-2 sm:p-2.5 shadow-sm">
-        <AppTabs
-          tabs={tabs}
-          activeTab={activeTab}
-          onChange={setActiveTab}
-          size="sm"
-          fullWidth
-          ariaLabel="Kategori pengaturan sistem"
-          className="border-0 bg-transparent p-0 shadow-none"
-          tabClassName="flex-1 justify-center text-center px-3 py-2 text-xs gap-1.5"
-        />
-      </div>
+      <AppTabs
+        tabs={tabs}
+        activeTab={activeTab}
+        onChange={setActiveTab}
+        size="sm"
+        fullWidth
+        ariaLabel="Kategori pengaturan sistem"
+        tabClassName="flex-1 justify-center text-center px-3 py-2 text-xs gap-1.5"
+      />
 
       {/* 4. Main Configuration Workspace Grid */}
       <div className={`grid gap-6 ${activeTab === 'identitas' || activeTab === 'tema' ? 'lg:grid-cols-[1fr_340px]' : 'grid-cols-1'}`}>
@@ -1407,14 +1404,14 @@ export default function PengaturanPage() {
  value={form.mapbox_token || ''}
  onChange={(e) => update('mapbox_token', e.target.value)}
  placeholder="pk.eyJ1Ijoi..."
- className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-3 pr-10 font-mono text-xs text-slate-900 shadow-2xs focus:border-emerald-200/80 focus:outline-hidden dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-100"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white px-3 pr-10 font-mono text-xs font-bold text-slate-900 shadow-xs focus:border-emerald-500 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-slate-100"
  />
  <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
  <KeyRound className="h-4 w-4" />
  </div>
  </div>
  <div className="flex items-center justify-between text-xs text-slate-500 pt-0.5">
- <span>Status: {form.mapbox_token ? '✓ Token Terkonfigurasi' : 'Belum Dikonfigurasi (Menggunakan Fallback OSM)'}</span>
+ <span>Status: {form.mapbox_token ? '✓ Kunci Peta Terkonfigurasi' : 'Belum Dikonfigurasi (Menggunakan Peta Bawaan)'}</span>
  {form.mapbox_token && !form.mapbox_token.startsWith('pk.') && (
  <span className="text-amber-600 font-semibold">Peringatan: Token Mapbox standar biasanya diawali dengan 'pk.'</span>
  )}
@@ -1702,7 +1699,7 @@ export default function PengaturanPage() {
  <div className="min-w-0 flex-1">
  <div className="flex items-center gap-3 flex-wrap">
  <span className="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white">
- Kustomisasi Label & Bahasa (Format JSON)
+ Kustomisasi Label &amp; Istilah Lembaga
  </span>
  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600/15 px-3 py-1 text-xs font-black text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shrink-0">
  <ShieldCheck className="h-3.5 w-3.5 text-white" />
@@ -1710,7 +1707,7 @@ export default function PengaturanPage() {
  </span>
  </div>
  <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
- Ubah istilah lembaga (misal: <strong className="font-bold text-emerald-800 dark:text-emerald-300">Siswa ➔ Santri</strong>, <strong className="font-bold text-emerald-800 dark:text-emerald-300">Guru ➔ Ustadz</strong>, <strong className="font-bold text-emerald-800 dark:text-emerald-300">Kelas ➔ Halaqah</strong>) atau sesuaikan seluruh teks antarmuka melalui formulir visual maupun langsung mengedit struktur kode JSON.
+ Ubah istilah lembaga (misal: <strong className="font-bold text-emerald-800 dark:text-emerald-300">Siswa ➔ Santri</strong>, <strong className="font-bold text-emerald-800 dark:text-emerald-300">Guru ➔ Ustadz</strong>, <strong className="font-bold text-emerald-800 dark:text-emerald-300">Kelas ➔ Halaqah</strong>) atau sesuaikan seluruh teks antarmuka melalui formulir visual maupun langsung menyunting teks kamus.
  </p>
  </div>
  </div>
@@ -1725,7 +1722,7 @@ export default function PengaturanPage() {
  title="Kembalikan semua label ke teks bawaan default"
  >
  <RotateCcw className="h-3.5 w-3.5 text-slate-500" />
- <span>Reset Bawaan</span>
+ <span>Kembalikan Bawaan</span>
  </Button>
  <Button
  type="button"
@@ -1733,14 +1730,14 @@ export default function PengaturanPage() {
  size="xs"
  onClick={handleDownloadJson}
  className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/80 px-3.5 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-2xs cursor-pointer transition-all shrink-0"
- title="Unduh seluruh kamus label ke file JSON"
+ title="Unduh seluruh kamus istilah ke berkas"
  >
  <Download className="h-3.5 w-3.5 text-emerald-600" />
- <span>Unduh JSON</span>
+ <span>Unduh Kamus</span>
  </Button>
  <label className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700 shadow-sm transition-all cursor-pointer shrink-0">
  <Upload className="h-3.5 w-3.5" />
- <span>Impor File JSON</span>
+ <span>Impor Berkas Kamus</span>
  <input
  type="file"
  accept=".json,application/json"
@@ -1803,7 +1800,7 @@ export default function PengaturanPage() {
  }
  >
  <Code2 className="h-4 w-4" />
- <span>Editor Kode JSON Langsung</span>
+ <span>Editor Teks Kamus</span>
  </button>
  </div>
 
@@ -2047,7 +2044,7 @@ export default function PengaturanPage() {
  className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 dark:border-emerald-800/60 dark:bg-slate-800 dark:text-slate-200 shadow-2xs cursor-pointer transition-all"
  >
  <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
- <span>Rapikan JSON</span>
+ <span>Rapikan Format</span>
  </Button>
 
  <Button
@@ -2065,7 +2062,7 @@ export default function PengaturanPage() {
  ) : (
  <>
  <Copy className="h-3.5 w-3.5 text-slate-500" />
- <span>Salin JSON</span>
+ <span>Salin Teks</span>
  </>
  )}
  </Button>
@@ -2083,10 +2080,10 @@ export default function PengaturanPage() {
  <div className="flex items-center justify-between border-b border-emerald-200/80 px-4 py-2.5 text-xs font-mono text-slate-400">
  <div className="flex items-center gap-2">
  <FileJson className="h-4 w-4 text-emerald-400" />
- <span className="text-emerald-400 font-bold">labels.json</span>
+ <span className="text-emerald-400 font-bold">kamus-istilah-sistem</span>
  </div>
  <span className={jsonError ? 'text-rose-400 font-bold' : 'text-emerald-400 font-bold'}>
- {jsonError ? '● Syntax Error' : '● Valid JSON'}
+ {jsonError ? '● Format Salah' : '● Format Valid'}
  </span>
  </div>
  <IconTextarea
@@ -2094,7 +2091,7 @@ export default function PengaturanPage() {
  onChange={(e) => handleRawJsonChange(e.target.value)}
  rows={18}
  className="w-full bg-transparent p-4 sm:p-5 font-mono text-xs sm:text-sm text-emerald-300 placeholder-slate-600 focus:outline-hidden leading-relaxed resize-y selection:bg-emerald-900 selection:text-white min-h-[460px]"
- placeholder="Masukkan objek JSON konfigurasi label di sini..."
+ placeholder="Masukkan daftar istilah dan padanan label sistem di sini..."
  spellCheck={false}
  />
  </div>
@@ -2316,7 +2313,7 @@ export default function PengaturanPage() {
  value={form.sipdei_base_url || 'https://sipdei.dareliman.tech'}
  onChange={(e) => update('sipdei_base_url', e.target.value)}
  placeholder="https://sipdei.dareliman.tech"
- className="h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/50 pl-9 pr-3 text-xs font-medium text-slate-800 outline-none transition focus:border-emerald-200/80 focus:bg-white dark:border-emerald-800/60 dark:bg-slate-800/80 dark:text-slate-100 dark:focus:border-emerald-200/80"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-9 pr-3 text-xs font-bold text-slate-800 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-800/80 dark:text-slate-100 shadow-xs"
  />
  </div>
  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -2336,7 +2333,7 @@ export default function PengaturanPage() {
  value={form.sipdei_api_key || ''}
  onChange={(e) => update('sipdei_api_key', e.target.value)}
  placeholder="Masukkan token API Key dari SIPDEI..."
- className="h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/50 pl-9 pr-24 font-mono text-xs font-bold text-slate-800 outline-none transition focus:border-emerald-200/80 focus:bg-white dark:border-emerald-800/60 dark:bg-slate-800/80 dark:text-slate-100 dark:focus:border-emerald-200/80"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-9 pr-24 font-mono text-xs font-bold text-slate-800 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-800/80 dark:text-slate-100 shadow-xs"
  />
  <div className="absolute right-2 flex items-center gap-1">
  <button
@@ -2383,7 +2380,7 @@ export default function PengaturanPage() {
  value={form.sipdei_webhook_secret || ''}
  onChange={(e) => update('sipdei_webhook_secret', e.target.value)}
  placeholder="Masukkan Webhook Secret dari SIPDEI (opsional jika sudah di .env)..."
- className="h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/50 pl-9 pr-24 font-mono text-xs font-bold text-slate-800 outline-none transition focus:border-emerald-200/80 focus:bg-white dark:border-emerald-800/60 dark:bg-slate-800/80 dark:text-slate-100 dark:focus:border-emerald-200/80"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-9 pr-24 font-mono text-xs font-bold text-slate-800 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-800/80 dark:text-slate-100 shadow-xs"
  />
  <div className="absolute right-2 flex items-center gap-1">
  <button
@@ -2432,7 +2429,7 @@ export default function PengaturanPage() {
  value={form.sipdei_cache_ttl || 600}
  onChange={(e) => update('sipdei_cache_ttl', Number(e.target.value))}
  placeholder="600"
- className="h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/50 pl-9 pr-3 text-xs font-medium text-slate-800 outline-none transition focus:border-emerald-200/80 focus:bg-white dark:border-emerald-800/60 dark:bg-slate-800/80 dark:text-slate-100"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-9 pr-3 text-xs font-bold text-slate-800 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-800/80 dark:text-slate-100 shadow-xs"
  />
  </div>
  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -3043,7 +3040,7 @@ function Field({ label, value = '', onChange, icon: Icon, isTextarea = false, ..
  {...props}
  value={value}
  onChange={(e) => onChange(e.target.value)}
- className="h-9 text-xs bg-slate-50 dark:bg-slate-900 border-emerald-200/80 dark:border-emerald-800/60"
+ className="h-10 text-xs font-bold bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-xs"
  />
  )}
  </div>
@@ -3075,12 +3072,12 @@ function AssetUpload({
  </div>
 
  {preview ? (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20 transition-all shadow-xs">
- <div className="flex flex-col sm:flex-row items-center gap-4">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 p-4 dark:bg-emerald-950/20 transition-all shadow-xs space-y-3">
+ <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3.5">
  {/* Thumbnail */}
  <div
  onClick={() => onPreviewFull && onPreviewFull(preview, label)}
- className="group relative flex size-16 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-1.5 shadow-sm dark:bg-slate-800 cursor-pointer hover:border-emerald-300 dark:hover:border-emerald-200/80 transition"
+ className="group relative flex size-16 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-1.5 shadow-sm dark:bg-slate-800 cursor-pointer hover:border-emerald-300 transition"
  title="Klik untuk melihat pratinjau penuh"
  >
  <img
@@ -3094,34 +3091,35 @@ function AssetUpload({
  </div>
 
  {/* Info */}
- <div className="flex-1 min-w-0 text-center sm:text-left space-y-0.5">
+ <div className="flex-1 min-w-0 text-center sm:text-left space-y-1">
  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
- <span className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+ <span className="text-xs font-extrabold text-slate-900 dark:text-white break-words">
  {label}
  </span>
- <span className="inline-flex items-center rounded-md bg-emerald-100 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+ <span className="inline-flex items-center rounded-md bg-emerald-100 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 shrink-0">
  {isNewFile ? 'Siap Disimpan' : 'Terpasang'}
  </span>
  </div>
- <p className="text-xs text-slate-500 dark:text-slate-400">
+ <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
  {isNewFile
  ? 'Berkas telah dipilih dan akan diperbarui saat Anda mengklik "Simpan Pengaturan".'
- : 'Berkas aktif di sistem server. Klik tombol di samping untuk mengganti atau menghapus.'}
+ : 'Berkas aktif di sistem server. Gunakan tombol di bawah untuk pratinjau, mengganti, atau menghapus.'}
  </p>
+ </div>
  </div>
 
  {/* Actions */}
- <div className="flex sm:flex-col items-center gap-2 shrink-0">
+ <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-2 border-t border-emerald-200/60 dark:border-emerald-800/50">
  <button
  type="button"
  onClick={() => onPreviewFull && onPreviewFull(preview, label)}
- className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800/60 dark:bg-slate-800 dark:text-emerald-300 dark:hover:bg-slate-700 shadow-2xs transition cursor-pointer"
+ className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-50 dark:bg-slate-800 dark:text-emerald-300 dark:hover:bg-slate-700 shadow-2xs transition cursor-pointer"
  >
  <Eye className="size-3.5" />
  <span>Lihat Foto</span>
  </button>
 
- <label className="inline-flex items-center gap-1.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] dark:text-white px-3 py-1.5 text-xs font-bold hover:from-emerald-500 hover:to-teal-500 shadow-2xs transition cursor-pointer">
+ <label className="inline-flex items-center gap-1.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] dark:text-white px-3 py-1.5 text-xs font-bold shadow-2xs transition cursor-pointer">
  <Upload className="size-3.5" />
  <span>Ganti Berkas</span>
  <input type="file" accept={accept} onChange={onChange} className="hidden" />
@@ -3130,12 +3128,11 @@ function AssetUpload({
  <button
  type="button"
  onClick={onRemove}
- className="inline-flex items-center gap-1 rounded-xl px-2.5 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40 transition cursor-pointer"
+ className="inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40 transition cursor-pointer"
  >
- <Trash2 className="size-3 text-rose-500" />
+ <Trash2 className="size-3.5 text-rose-500" />
  <span>Hapus</span>
  </button>
- </div>
  </div>
  </div>
  ) : (

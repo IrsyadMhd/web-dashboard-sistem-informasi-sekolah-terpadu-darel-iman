@@ -92,8 +92,8 @@ import PageContainer from '../../../components/app/PageContainer'
 const ChartDarkTooltip = ({ active, payload, label }) => {
  if (active && payload && payload.length) {
  return (
- <div className="relative rounded-xl bg-slate-900 border border-emerald-700/80/80 px-4 py-3 shadow-2xl text-white min-w-[150px]">
- <p className="text-xs font-bold text-slate-200 border-b border-emerald-700/80/80 pb-1.5 mb-2">
+ <div className="relative rounded-xl bg-slate-900 border border-emerald-700/80 px-4 py-3 shadow-2xl text-white min-w-[150px]">
+ <p className="text-xs font-bold text-slate-200 border-b border-emerald-700/80 pb-1.5 mb-2">
  {payload[0]?.payload?.fullName || payload[0]?.payload?.name || label}
  </p>
  <div className="space-y-1.5 text-xs">

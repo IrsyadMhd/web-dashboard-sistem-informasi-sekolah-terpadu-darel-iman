@@ -999,7 +999,7 @@ export default function ParentPortalPage() {
 
                   {/* Filter Periode Evaluasi Terpadu: Harian, Mingguan, Bulanan, Semester */}
                   <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1.5">
-                    <div className="flex items-center gap-1 p-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-700/80/80">
+                    <div className="flex items-center gap-1 p-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-700/80">
                       {[
                         { id: 'harian', label: 'Harian', icon: Calendar, desc: 'Catatan Terakhir' },
                         { id: 'mingguan', label: 'Mingguan', icon: CalendarDays, desc: '7 Hari Terakhir' },
@@ -1029,7 +1029,7 @@ export default function ParentPortalPage() {
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 px-3 py-1 rounded-lg border border-emerald-200/60 dark:border-emerald-700/80/60 flex items-center gap-1.5">
+                      <span className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 px-3 py-1 rounded-lg border border-emerald-200/60 dark:border-emerald-700/80 flex items-center gap-1.5">
                         <Clock className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                         <span>Filter:</span>
                         <b className="text-emerald-600 dark:text-emerald-400 font-black">
@@ -1148,7 +1148,7 @@ export default function ParentPortalPage() {
                                 activePeriod.shalat_fardhu.map((it, idx) => (
                                   <div
                                     key={it.code || idx}
-                                    className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60"
+                                    className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80"
                                   >
                                     <div className="flex items-center gap-2 min-w-0 pr-1">
                                       <span className={`h-2 w-2 rounded-full shrink-0 ${it.status_value === 'good' ? 'bg-emerald-500' : 'bg-amber-500'}`} />
@@ -1189,7 +1189,7 @@ export default function ParentPortalPage() {
                                 activePeriod.shalat_sunnah.map((it, idx) => (
                                   <div
                                     key={it.code || idx}
-                                    className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60"
+                                    className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80"
                                   >
                                     <div className="flex items-center gap-2 min-w-0 pr-1">
                                       <span className={`h-2 w-2 rounded-full shrink-0 ${it.status_value === 'good' ? 'bg-purple-500' : 'bg-amber-500'}`} />
@@ -1230,7 +1230,7 @@ export default function ParentPortalPage() {
                                 activePeriod.tilawah_dzikir.map((it, idx) => (
                                   <div
                                     key={it.code || idx}
-                                    className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60"
+                                    className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80"
                                   >
                                     <div className="flex items-center gap-2 min-w-0 pr-1">
                                       <span className={`h-2 w-2 rounded-full shrink-0 ${it.status_value === 'good' ? 'bg-blue-500' : 'bg-amber-500'}`} />
@@ -1271,7 +1271,7 @@ export default function ParentPortalPage() {
                                 activePeriod.adab_karakter.map((it, idx) => (
                                   <div
                                     key={it.code || idx}
-                                    className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60"
+                                    className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80"
                                   >
                                     <div className="flex items-center gap-2 min-w-0 pr-1">
                                       <span className={`h-2 w-2 rounded-full shrink-0 ${it.status_value === 'good' ? 'bg-amber-500' : 'bg-slate-400'}`} />
@@ -1447,7 +1447,7 @@ export default function ParentPortalPage() {
                                     activePeriod.shalat_fardhu.map((it, idx) => (
                                       <div
                                         key={it.code || idx}
-                                        className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60"
+                                        className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80"
                                       >
                                         <div className="min-w-0 pr-1">
                                           <div className="flex items-center gap-2">
@@ -1493,7 +1493,7 @@ export default function ParentPortalPage() {
                                     activePeriod.shalat_sunnah.map((it, idx) => (
                                       <div
                                         key={it.code || idx}
-                                        className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60"
+                                        className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80"
                                       >
                                         <div className="min-w-0 pr-1">
                                           <div className="flex items-center gap-2">
@@ -1539,7 +1539,7 @@ export default function ParentPortalPage() {
                                     activePeriod.tilawah_dzikir.map((it, idx) => (
                                       <div
                                         key={it.code || idx}
-                                        className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60"
+                                        className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80"
                                       >
                                         <div className="min-w-0 pr-1">
                                           <div className="flex items-center gap-2">
@@ -1585,7 +1585,7 @@ export default function ParentPortalPage() {
                                     activePeriod.adab_karakter.map((it, idx) => (
                                       <div
                                         key={it.code || idx}
-                                        className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80/60"
+                                        className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 border border-emerald-200/60 dark:border-emerald-700/80"
                                       >
                                         <div className="min-w-0 pr-1">
                                           <div className="flex items-center gap-2">
@@ -2040,7 +2040,7 @@ export default function ParentPortalPage() {
                         </p>
                       </div>
                     </div>
-                    <Badge color="success" size="xs">Real-Time</Badge>
+                    <Badge color="success" size="xs">Terkini</Badge>
                   </div>
 
                   <div className="flex-1 p-5 space-y-3">
@@ -2147,7 +2147,7 @@ export default function ParentPortalPage() {
                           return (
                             <div
                               key={g.id || idx}
-                              className="group flex items-center justify-between rounded-xl bg-slate-50/90 p-3 dark:bg-slate-800/60 border border-emerald-200/80 dark:border-emerald-700/80/60 hover:border-emerald-300 dark:hover:border-emerald-700/80 transition-all"
+                              className="group flex items-center justify-between rounded-xl bg-slate-50/90 p-3 dark:bg-slate-800/60 border border-emerald-200/80 dark:border-emerald-700/80 hover:border-emerald-300 dark:hover:border-emerald-700/80 transition-all"
                             >
                               <div className="flex items-center gap-2.5 min-w-0 pr-2">
                                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100/90 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 font-black text-xs border border-emerald-200/80 dark:border-emerald-800/60">
@@ -2259,7 +2259,7 @@ export default function ParentPortalPage() {
                               <div
                                 key={ev.id || idx}
                                 onClick={() => setIsCalendarModalOpen(true)}
-                                className="group cursor-pointer flex items-center justify-between rounded-xl bg-slate-50/90 p-2.5 dark:bg-slate-800/60 border border-emerald-200/80 dark:border-emerald-700/80/60 hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-all"
+                                className="group cursor-pointer flex items-center justify-between rounded-xl bg-slate-50/90 p-2.5 dark:bg-slate-800/60 border border-emerald-200/80 dark:border-emerald-700/80 hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-all"
                               >
                                 <div className="flex items-center gap-2 min-w-0 pr-2">
                                   <span className={`h-2 w-2 rounded-full shrink-0 ${dotColor}`} />
