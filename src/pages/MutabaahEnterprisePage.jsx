@@ -1263,12 +1263,11 @@ function CrudDrawer({ config, state, resource, options, close, onSwitchEdit, sav
  </AppModal>
 
  <AppModal
- open={Boolean(confirmPayload)}
- onOpenChange={(open) => {
- if (!open) setConfirmPayload(null)
- }}
+ isOpen={Boolean(confirmPayload)}
+ onClose={() => setConfirmPayload(null)}
  showCloseButton={false}
- className="max-w-md"
+ modalClassName="z-[80]"
+ maxWidth="max-w-md"
  >
  {confirmPayload && (
  <div className="p-6">

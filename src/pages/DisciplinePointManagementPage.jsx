@@ -1115,7 +1115,14 @@ export default function DisciplinePointManagementPage() {
  violations.map((row) => (
  <tr key={row.id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition">
  <td className="p-3.5 sm:px-4 font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
- {row.transaction_date}
+ {row.transaction_date
+ ? new Intl.DateTimeFormat('id-ID', {
+ timeZone: 'Asia/Jakarta',
+ day: '2-digit',
+ month: 'short',
+ year: 'numeric',
+ }).format(new Date(row.transaction_date))
+ : '-'}
  <span className="block text-[10px] text-slate-500 font-normal">
  Lokasi: {row.incident_location || 'Kelas'}
  </span>
@@ -1123,9 +1130,15 @@ export default function DisciplinePointManagementPage() {
  <td className="p-3.5 sm:px-4">
  <div className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
  <span>{row.student?.full_name || 'Santri'}</span>
- <HeroChip size="sm" variant="flat" color={row.student?.educationUnit?.program_type === 'boarding' ? 'warning' : 'default'} className="text-[10px] h-5">
- {row.student?.educationUnit?.program_type === 'boarding' ? 'Boarding' : 'Fullday'}
+ {(() => {
+ const unitProgram = row.student?.education_unit?.program_type || row.student?.educationUnit?.program_type || row.student?.metadata?.program_type
+ const isBoardingStudent = unitProgram === 'boarding'
+ return (
+ <HeroChip size="sm" variant="flat" color={isBoardingStudent ? 'warning' : 'default'} className="text-[10px] h-5">
+ {isBoardingStudent ? 'Boarding' : 'Fullday'}
  </HeroChip>
+ )
+ })()}
  </div>
  <div className="text-xs text-slate-500">
  NIS: {row.student?.nis || '-'} | Kelas: {row.student?.kelas?.nama_kelas || '-'}
@@ -1146,7 +1159,7 @@ export default function DisciplinePointManagementPage() {
  </td>
  <td className="p-3.5 sm:px-4 text-center">
  <span className="inline-flex items-center px-2.5 py-1 rounded-xl font-black text-sm bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
- +{row.points}
+ {Number(row.points) > 0 ? `+${row.points}` : row.points}
  </span>
  </td>
  <td className="p-3.5 sm:px-4 whitespace-nowrap">
@@ -1947,13 +1960,19 @@ export default function DisciplinePointManagementPage() {
  {summaryData.student?.full_name}
  </h4>
  <p className="text-slate-500 mt-0.5">
- NIS: {summaryData.student?.nis} | Unit: {summaryData.student?.educationUnit?.name} | Kelas: {summaryData.student?.kelas?.nama_kelas || '-'}
+ NIS: {summaryData.student?.nis} | Unit: {(summaryData.student?.education_unit || summaryData.student?.educationUnit)?.name || '-'} | Kelas: {summaryData.student?.kelas?.nama_kelas || '-'}
  </p>
  </div>
  <div className="flex items-center gap-2">
- <HeroChip size="sm" color={summaryData.student?.educationUnit?.program_type === 'boarding' ? 'warning' : 'default'} variant="flat">
- {summaryData.student?.educationUnit?.program_type === 'boarding' ? 'Boarding' : 'Fullday'}
+ {(() => {
+ const unitProgram = (summaryData.student?.education_unit || summaryData.student?.educationUnit)?.program_type || summaryData.student?.metadata?.program_type
+ const isBoardingSummary = unitProgram === 'boarding'
+ return (
+ <HeroChip size="sm" color={isBoardingSummary ? 'warning' : 'default'} variant="flat">
+ {isBoardingSummary ? 'Boarding' : 'Fullday'}
  </HeroChip>
+ )
+ })()}
  </div>
  </div>
 

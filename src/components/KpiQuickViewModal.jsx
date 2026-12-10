@@ -269,7 +269,7 @@ const KEY_ALIASES = {
 
 const kpiDataCache = new Map()
 const CACHE_TTL_MS = 5 * 60 * 1000 // 5 menit
-let cachedUnits = null
+let cachedUnitsByUser = { userId: null, list: null }
 
 export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId }) {
   const navigate = useNavigate()
@@ -282,7 +282,9 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
   const [items, setItems] = useState([])
   const [stats, setStats] = useState(null)
   const [paginationMeta, setPaginationMeta] = useState(null)
-  const [units, setUnits] = useState(cachedUnits || [])
+  const [units, setUnits] = useState(
+    cachedUnitsByUser.userId === (user?.id || null) && cachedUnitsByUser.list ? cachedUnitsByUser.list : []
+  )
 
   // Pagination & Filters
   const [page, setPage] = useState(1)
@@ -315,23 +317,24 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
       ['Super Admin', 'Ketua Yayasan', 'Kepala Sekolah', 'Administrator', 'Admin', 'Operator', 'Staf', 'Guru', 'Guru BK'].includes(r)
     ) || userPermissions.length > 0
 
-  // Fetch Units for Filter Dropdown with cache
+  // Fetch Units for Filter Dropdown with per-user cache
   useEffect(() => {
     if (isOpen) {
-      if (cachedUnits && cachedUnits.length > 0) {
-        setUnits(cachedUnits)
+      const uid = user?.id || null
+      if (cachedUnitsByUser.userId === uid && cachedUnitsByUser.list && cachedUnitsByUser.list.length > 0) {
+        setUnits(cachedUnitsByUser.list)
         return
       }
-      api.get('/foundation/units')
+      api.get('/education-units', { params: { per_page: 100 } })
         .then((res) => {
           const raw = res.data?.data || []
           const list = Array.isArray(raw) ? raw : raw.data || []
-          cachedUnits = list
+          cachedUnitsByUser = { userId: uid, list }
           setUnits(list)
         })
         .catch(() => {})
     }
-  }, [isOpen])
+  }, [isOpen, user?.id])
 
   // Fetch Main Table & Stats Data with memory cache & server-side pagination
   const fetchData = useCallback(async () => {
