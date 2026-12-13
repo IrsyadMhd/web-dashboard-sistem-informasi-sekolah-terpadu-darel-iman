@@ -115,6 +115,7 @@ const menu = [
   ['bills', 'Tagihan & SPP', Receipt, 'bg-emerald-100/90 text-emerald-600 border-emerald-200/90 hover:bg-emerald-200'],
   ['wallet', 'Dompet & Saldo', Wallet, 'bg-teal-100/90 text-teal-700 border-emerald-200/90 hover:bg-teal-200'],
   ['mutabaah', 'Mutabaah', HeartHandshake, 'bg-amber-100/90 text-amber-600 border-emerald-200/80 hover:bg-amber-200'],
+  ['boarding-services', 'Layanan Asrama', HeartHandshake, 'bg-cyan-100/90 text-cyan-700 border-emerald-200/90 hover:bg-cyan-200'],
   ['attendance', 'Absensi', CalendarCheck, 'bg-orange-100/90 text-orange-600 border-emerald-200/90 hover:bg-orange-200'],
   ['kisi', 'Kisi-kisi', FileText, 'bg-yellow-100/90 text-yellow-700 border-emerald-200/80 hover:bg-yellow-200'],
   ['ujian', 'Ujian CBT', FileCheck2, 'bg-lime-100/90 text-lime-700 border-emerald-200/80 hover:bg-lime-200'],
@@ -153,6 +154,8 @@ export default function ParentPortalPage() {
   const [billsMeta, setBillsMeta] = useState(null)
   const [childGate, setChildGate] = useState(null)
   const [tahfizhAchievement, setTahfizhAchievement] = useState(null)
+  const [tahfizhExams, setTahfizhExams] = useState([])
+  const [boardingServicesData, setBoardingServicesData] = useState({ clinicLogs: [], deposits: [] })
   const [permissionsRecords, setPermissionsRecords] = useState([])
   const [examGridsRecords, setExamGridsRecords] = useState([])
   const [resultsData, setResultsData] = useState(null)
@@ -314,6 +317,7 @@ export default function ParentPortalPage() {
           familyPortalService.dashboard(childId).catch(() => ({ data: null })),
         ])
         setRecords(unwrap(logsResponse))
+        setTahfizhExams(Array.isArray(logsResponse?.exams) ? logsResponse.exams : (Array.isArray(logsResponse?.data?.exams) ? logsResponse.data.exams : []))
         setTahfizhAchievement(achievementResponse.data?.data || null)
         const dData = dashboardResponse?.data || dashboardResponse || null
         if (dData) {
@@ -321,6 +325,15 @@ export default function ParentPortalPage() {
         } else if (logsResponse?.tahfizh_target) {
           setDashboard((prev) => ({ ...(prev || {}), tahfizh_target: logsResponse.tahfizh_target }))
         }
+      } else if (active === 'boarding-services') {
+        const [clinicRes, depositRes] = await Promise.all([
+          api.get('/portal/clinic-logs', { params: { child_id: childId }, headers: { 'X-Child-Id': childId } }).catch(() => ({ data: { data: [] } })),
+          api.get('/portal/deposits', { params: { child_id: childId }, headers: { 'X-Child-Id': childId } }).catch(() => ({ data: { data: [] } })),
+        ])
+        setBoardingServicesData({
+          clinicLogs: Array.isArray(clinicRes?.data?.data) ? clinicRes.data.data : [],
+          deposits: Array.isArray(depositRes?.data?.data) ? depositRes.data.data : [],
+        })
       } else if (active === 'mutabaah') {
         const res = await api.get(`/parent/mutabaah/${childId}`)
         setRecords(res.data?.data || null)
@@ -2474,6 +2487,7 @@ export default function ParentPortalPage() {
               {active === 'tahfizh' && (
                 <TahfizhWorkspace
                   logs={records}
+                  exams={tahfizhExams}
                   target={dashboard?.tahfizh_target}
                   achievement={tahfizhAchievement}
                   pendingHomeMurajaah={dashboard?.pending_home_murajaah}
@@ -2505,6 +2519,85 @@ export default function ParentPortalPage() {
 
               {active === 'discipline' && (
                 <DisciplineSummaryWorkspace childId={childId} />
+              )}
+
+              {active === 'boarding-services' && (
+                <div className="space-y-6">
+                  {/* Log Kesehatan & Klinik Asrama */}
+                  <div className="rounded-[22px] border-2 border-rose-200 dark:border-rose-800/70 bg-white dark:bg-[#1B2433] overflow-hidden shadow-md">
+                    <div className="flex items-center justify-between border-b border-rose-200/70 dark:border-rose-800/60 bg-rose-50/70 dark:bg-rose-950/30 px-5 py-4">
+                      <div>
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Log Kesehatan &amp; Klinik Asrama</h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Riwayat pemeriksaan kesehatan &amp; pemberian obat oleh Musyrif/UKS.</p>
+                      </div>
+                      <span className="rounded-full bg-rose-100 dark:bg-rose-900/60 px-3 py-1 text-xs font-extrabold text-rose-700 dark:text-rose-300">
+                        {boardingServicesData.clinicLogs.length} Catatan
+                      </span>
+                    </div>
+                    <div className="p-5 space-y-3">
+                      {boardingServicesData.clinicLogs.length === 0 ? (
+                        <p className="text-xs text-slate-500 text-center py-6">Belum ada catatan log kesehatan asrama.</p>
+                      ) : (
+                        boardingServicesData.clinicLogs.map((cl) => (
+                          <div key={cl.id} className="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 bg-slate-50/60 dark:bg-slate-800/40">
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="text-sm font-bold text-slate-900 dark:text-white">{cl.symptoms || 'Pemeriksaan Rutin'}</div>
+                              <span className="rounded-full bg-amber-100 text-amber-800 px-2.5 py-0.5 text-[11px] font-bold">
+                                {cl.status_label || cl.status || 'Tercatat'}
+                              </span>
+                            </div>
+                            {cl.medicine_given && (
+                              <div className="text-xs text-emerald-700 dark:text-emerald-300 font-semibold mt-1">
+                                Obat / Tindakan: {cl.medicine_given}
+                              </div>
+                            )}
+                            <div className="text-[11px] text-slate-500 mt-1.5">
+                              {cl.recorded_at ? new Date(cl.recorded_at).toLocaleString('id-ID') : (cl.created_at ? new Date(cl.created_at).toLocaleString('id-ID') : '-')}
+                            </div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Penitipan Barang Santri */}
+                  <div className="rounded-[22px] border-2 border-sky-200 dark:border-sky-800/70 bg-white dark:bg-[#1B2433] overflow-hidden shadow-md">
+                    <div className="flex items-center justify-between border-b border-sky-200/70 dark:border-sky-800/60 bg-sky-50/70 dark:bg-sky-950/30 px-5 py-4">
+                      <div>
+                        <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Penitipan Barang Asrama</h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Daftar barang elektronik atau berharga santri yang dititipkan ke Musyrif.</p>
+                      </div>
+                      <span className="rounded-full bg-sky-100 dark:bg-sky-900/60 px-3 py-1 text-xs font-extrabold text-sky-700 dark:text-sky-300">
+                        {boardingServicesData.deposits.length} Barang
+                      </span>
+                    </div>
+                    <div className="p-5 space-y-3">
+                      {boardingServicesData.deposits.length === 0 ? (
+                        <p className="text-xs text-slate-500 text-center py-6">Belum ada catatan penitipan barang asrama.</p>
+                      ) : (
+                        boardingServicesData.deposits.map((dp) => (
+                          <div key={dp.id} className="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 bg-slate-50/60 dark:bg-slate-800/40">
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="text-sm font-bold text-slate-900 dark:text-white">
+                                {dp.item_name || dp.item_type || 'Barang Titipan'}
+                                {dp.serial_number ? ` · SN: ${dp.serial_number}` : ''}
+                              </div>
+                              <span className="rounded-full bg-sky-100 text-sky-800 px-2.5 py-0.5 text-[11px] font-bold">
+                                {dp.status_label || dp.status || 'Dititipkan'}
+                              </span>
+                            </div>
+                            {dp.notes && (
+                              <div className="text-xs text-slate-600 dark:text-slate-300 mt-1">{dp.notes}</div>
+                            )}
+                            <div className="text-[11px] text-slate-500 mt-1.5">
+                              Dititipkan: {dp.deposited_at ? new Date(dp.deposited_at).toLocaleString('id-ID') : '-'}
+                            </div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
+                </div>
               )}
 
               {active === 'mutabaah' && (
