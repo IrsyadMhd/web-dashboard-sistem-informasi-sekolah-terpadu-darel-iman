@@ -2921,7 +2921,16 @@ export default function MusyrifDashboardPage({ defaultTab }) {
  key: 'aksi',
  label: '',
  render: (p) => {
- const isCurrentlyOut = p.status === 'active' || p.status === 'approved' || p.status === 'keluar'
+ const isReturned = p.status === 'returned' || p.status === 'kembali' || Boolean(p.actual_return_at)
+ const isCurrentlyOut = !isReturned && (
+ p.status === 'active' ||
+ p.status === 'approved' ||
+ p.status === 'disetujui' ||
+ p.status === 'keluar' ||
+ p.presence_status === 'di_luar' ||
+ p.presence_status === 'berobat' ||
+ p.presence_status === 'pulang'
+ )
  return (
  <div className="flex items-center justify-end gap-1.5 flex-wrap">
  {p.status === 'diajukan' && (
