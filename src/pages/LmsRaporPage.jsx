@@ -1420,7 +1420,9 @@ export default function LmsRaporPage({ tabNav = null }) {
                         fetchData(1)
                       }}
                       className="text-xs font-semibold text-[#059669] dark:text-emerald-400 hover:underline cursor-pointer"
-                    >Atur Ulang Filter</button>
+                    >
+                      Reset Filter
+                    </button>
                   </div>
 
                   <div className="space-y-3">
@@ -2459,28 +2461,28 @@ export default function LmsRaporPage({ tabNav = null }) {
                 )}
               </DialogBody>
 
- <DialogFooter className="flex justify-end gap-2">
- <Button
- variant="ghost"
- onClick={() => { setIsImportModalOpen(false); setImportFile(null); setImportError(''); }}
- className="rounded-xl h-9.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700"
- >
- Batal
- </Button>
- <Button
- variant="primary"
- className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-xs"
- disabled={!importFile || isImporting}
- onClick={async () => {
- if (!importFile) return
- try {
- setIsImporting(true)
- setImportError('')
- const form = new FormData()
- form.append('file', importFile)
- if (filters.kelas_id) form.append('kelas_id', filters.kelas_id)
- if (filters.semester_id) form.append('semester_id', filters.semester_id)
- if (filters.tahun_ajaran_id) form.append('tahun_ajaran_id', filters.tahun_ajaran_id)
+              <DialogFooter className="flex justify-end gap-2">
+                <Button
+                  variant="ghost"
+                  onClick={() => { setIsImportModalOpen(false); setImportFile(null); setImportError(''); }}
+                  className="rounded-xl h-9.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700"
+                >
+                  Batal
+                </Button>
+                <Button
+                  variant="primary"
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-xs"
+                  disabled={!importFile || isImporting}
+                  onClick={async () => {
+                    if (!importFile) return
+                    try {
+                      setIsImporting(true)
+                      setImportError('')
+                      const form = new FormData()
+                      form.append('file', importFile)
+                      if (filters.kelas_id) form.append('kelas_id', filters.kelas_id)
+                      if (filters.semester_id) form.append('semester_id', filters.semester_id)
+                      if (filters.tahun_ajaran_id) form.append('tahun_ajaran_id', filters.tahun_ajaran_id)
 
                       const res = await lmsRaporService.import(form)
                       setIsImportModalOpen(false)

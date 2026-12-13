@@ -60,6 +60,7 @@ export const CustomSelect = React.forwardRef(function CustomSelect({
                 }
                 return {
                     value: String(opt.value ?? opt.id ?? ''),
+                    label: String(opt.label ?? opt.name ?? opt.value ?? ''),
                     label: extractOptionText(opt.label ?? opt.name ?? opt.value ?? ''),
                     disabled: Boolean(opt.disabled),
                 }
@@ -67,25 +68,33 @@ export const CustomSelect = React.forwardRef(function CustomSelect({
         }
 
         const items = []
-        const collectOptions = (nodes, currentGroup) => {
-            React.Children.forEach(nodes, (child) => {
-                if (!child) return
-                if (child.type === React.Fragment) {
-                    collectOptions(child.props.children, currentGroup)
-                } else if (child.type === 'option') {
-                    const textLabel = extractOptionText(child.props.children)
-                    items.push({
-                        value: String(child.props.value ?? textLabel ?? ''),
-                        label: textLabel || String(child.props.value ?? ''),
-                        disabled: Boolean(child.props.disabled),
-                        ...(currentGroup ? { group: currentGroup } : {}),
-                    })
-                } else if (child.type === 'optgroup') {
-                    collectOptions(child.props.children, child.props.label)
-                }
-            })
-        }
-        collectOptions(children, undefined)
+        React.Children.forEach(children, (child) => {
+            if (!child) return
+            if (child.type === 'option') {
+                const textLabel = extractOptionText(child.props.children)
+                items.push({
+                    value: String(child.props.value ?? child.props.children ?? ''),
+                    label: String(child.props.children ?? child.props.value ?? ''),
+                    value: String(child.props.value ?? textLabel ?? ''),
+                    label: textLabel || String(child.props.value ?? ''),
+                    disabled: Boolean(child.props.disabled),
+                })
+            } else if (child.type === 'optgroup') {
+                React.Children.forEach(child.props.children, (optChild) => {
+                    if (optChild && optChild.type === 'option') {
+                        const textLabel = extractOptionText(optChild.props.children)
+                        items.push({
+                            value: String(optChild.props.value ?? optChild.props.children ?? ''),
+                            label: String(optChild.props.children ?? optChild.props.value ?? ''),
+                            value: String(optChild.props.value ?? textLabel ?? ''),
+                            label: textLabel || String(optChild.props.value ?? ''),
+                            disabled: Boolean(optChild.props.disabled),
+                            group: child.props.label,
+                        })
+                    }
+                })
+            }
+        })
         return items
     }, [directOptions, children])
 
