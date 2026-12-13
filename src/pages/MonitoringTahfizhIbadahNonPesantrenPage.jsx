@@ -1212,141 +1212,133 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
           {/* Baris 2: Search Input + Filters + perPage Selector (§7.9 + §J.3) */}
           <div className="-mx-4 -mb-4 sm:-mx-5 sm:-mb-5 px-4 py-3.5 sm:px-5 border-t border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center w-full">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 items-center w-full">
-                {/* Search Input */}
-                <div className="sm:col-span-2 lg:col-span-4">
-                  <div className="sm:col-span-2 lg:col-span-1">
-                    <label htmlFor="mon-search" className="sr-only">Cari siswa, NIS, atau surah</label>
-                    <div className="relative flex items-center">
-                      <div className="pointer-events-none absolute left-3.5 flex items-center text-slate-400 dark:text-slate-500">
-                        <Search className="size-4" />
-                      </div>
-                      <input
-                        id="mon-search"
-                        type="text"
-                        placeholder="Cari siswa, NIS, atau surah..."
-                        value={search}
-                        onChange={(e) => { setSearch(e.target.value); setPage(1) }}
-                        className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-10 pr-4 text-xs font-bold text-slate-800 placeholder:text-slate-400 transition-all focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs dark:bg-slate-900 dark:text-slate-100"
-                      />
-                    </div>
+              {/* Search Input */}
+              <div className="sm:col-span-2 lg:col-span-4">
+                <label htmlFor="mon-search" className="sr-only">Cari siswa, NIS, atau surah</label>
+                <div className="relative flex items-center">
+                  <div className="pointer-events-none absolute left-3.5 flex items-center text-slate-400 dark:text-slate-500">
+                    <Search className="size-4" />
                   </div>
+                  <input
+                    id="mon-search"
+                    type="text"
+                    placeholder="Cari siswa, NIS, atau surah..."
+                    value={search}
+                    onChange={(e) => { setSearch(e.target.value); setPage(1) }}
+                    className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-10 pr-4 text-xs font-bold text-slate-800 placeholder:text-slate-400 transition-all focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs dark:bg-slate-900 dark:text-slate-100"
+                  />
+                </div>
+              </div>
 
                   {/* Filter Unit Sekolah */}
                   <div className="lg:col-span-2">
-                    <div>
-                      <HeroUiFilterSelect
-                        value={isScopedToLedUnit ? principalUnitCode : filterUnit}
-                        disabled={isScopedToLedUnit}
-                        onChange={(val) => { setFilterUnit(val); setPage(1) }}
-                        options={
-                          isScopedToLedUnit
-                            ? [{ value: principalUnitCode, label: `${principalUnitName} (Unit Dipimpin)` }]
-                            : [
-                              { value: '', label: 'Semua Unit Non-Pesantren' },
-                              ...nonPesantrenUnits.map((u) => ({
-                                value: u.code || u.name,
-                                label: `${u.name} (${u.unit_type || 'Sekolah'})`,
-                              })),
-                            ]
-                        }
-                        placeholder="Semua Unit Non-Pesantren"
-                        icon={Building2}
-                        searchable={nonPesantrenUnits.length > 5}
-                        ariaLabel="Unit sekolah"
-                        size="lg"
-                        className="!w-full !block"
-                        popoverWidth="min-w-[220px]"
-                      />
-                    </div>
-
-                    {/* Filter Kelas */}
-                    <div className="lg:col-span-2">
-                      <div>
-                        <HeroUiFilterSelect
-                          value={filterKelas}
-                          onChange={(val) => { setFilterKelas(val); setPage(1) }}
-                          options={[
-                            { value: '', label: 'Semua Kelas / Rombel' },
-                            ...uniqueClassesWithUnit.map((item) => ({
-                              value: item.className,
-                              label: `${item.className} (${item.unitCode})`,
+                    <HeroUiFilterSelect
+                      value={isScopedToLedUnit ? principalUnitCode : filterUnit}
+                      disabled={isScopedToLedUnit}
+                      onChange={(val) => { setFilterUnit(val); setPage(1) }}
+                      options={
+                        isScopedToLedUnit
+                          ? [{ value: principalUnitCode, label: `${principalUnitName} (Unit Dipimpin)` }]
+                          : [
+                            { value: '', label: 'Semua Unit Non-Pesantren' },
+                            ...nonPesantrenUnits.map((u) => ({
+                              value: u.code || u.name,
+                              label: `${u.name} (${u.unit_type || 'Sekolah'})`,
                             })),
-                          ]}
-                          placeholder="Semua Kelas / Rombel"
-                          icon={BookOpen}
-                          searchable={uniqueClassesWithUnit.length > 5}
-                          ariaLabel="Kelas atau rombel"
-                          size="lg"
-                          className="!w-full !block"
-                          popoverWidth="min-w-[200px]"
-                        />
-                      </div>
+                          ]
+                      }
+                      placeholder="Semua Unit Non-Pesantren"
+                      icon={Building2}
+                      searchable={nonPesantrenUnits.length > 5}
+                      ariaLabel="Unit sekolah"
+                      size="lg"
+                      className="!w-full !block"
+                      popoverWidth="min-w-[220px]"
+                    />
+                  </div>
 
-                      {/* Filter Status Verifikasi */}
-                      <div className="lg:col-span-2">
-                        <div>
-                          <HeroUiFilterSelect
-                            value={filterStatus}
-                            onChange={(val) => { setFilterStatus(val); setPage(1) }}
-                            options={[
-                              { value: '', label: 'Semua Status Verifikasi' },
-                              { value: 'verified_teacher', label: 'Terverifikasi Guru/Wali Kelas' },
-                              { value: 'verified_parent', label: 'Terverifikasi Orang Tua' },
-                              { value: 'pending', label: 'Menunggu Verifikasi' },
-                            ]}
-                            placeholder="Semua Status Verifikasi"
-                            icon={ShieldCheck}
-                            ariaLabel="Status verifikasi"
-                            size="lg"
-                            className="!w-full !block"
-                            popoverWidth="min-w-[230px]"
-                          />
-                        </div>
+                  {/* Filter Kelas */}
+                  <div className="lg:col-span-2">
+                    <HeroUiFilterSelect
+                      value={filterKelas}
+                      onChange={(val) => { setFilterKelas(val); setPage(1) }}
+                      options={[
+                        { value: '', label: 'Semua Kelas / Rombel' },
+                        ...uniqueClassesWithUnit.map((item) => ({
+                          value: item.className,
+                          label: `${item.className} (${item.unitCode})`,
+                        })),
+                      ]}
+                      placeholder="Semua Kelas / Rombel"
+                      icon={BookOpen}
+                      searchable={uniqueClassesWithUnit.length > 5}
+                      ariaLabel="Kelas atau rombel"
+                      size="lg"
+                      className="!w-full !block"
+                      popoverWidth="min-w-[200px]"
+                    />
+                  </div>
 
-                        {/* Select perPage + Reset */}
-                        <div className={`${(search || filterUnit || filterKelas || filterStatus) ? 'lg:col-span-1' : 'lg:col-span-2'}`}>
-                          <div>
-                            <HeroUiFilterSelect
-                              value={perPage}
-                              onChange={(val) => {
-                                setPerPage(Number(val))
-                                setPage(1)
-                              }}
-                              options={[
-                                { value: 10, label: '10 / hal' },
-                                { value: 20, label: '20 / hal' },
-                                { value: 50, label: '50 / hal' },
-                                { value: 100, label: '100 / hal' },
-                              ]}
-                              placeholder="10 / hal"
-                              icon={ListChecks}
-                              ariaLabel="Tampilkan per halaman"
-                              size="lg"
-                              className="!w-full !block"
-                              popoverWidth="min-w-[140px]"
-                            />
-                          </div>
+                  {/* Filter Status Verifikasi */}
+                  <div className="lg:col-span-2">
+                    <HeroUiFilterSelect
+                      value={filterStatus}
+                      onChange={(val) => { setFilterStatus(val); setPage(1) }}
+                      options={[
+                        { value: '', label: 'Semua Status Verifikasi' },
+                        { value: 'verified_teacher', label: 'Terverifikasi Guru/Wali Kelas' },
+                        { value: 'verified_parent', label: 'Terverifikasi Orang Tua' },
+                        { value: 'pending', label: 'Menunggu Verifikasi' },
+                      ]}
+                      placeholder="Semua Status Verifikasi"
+                      icon={ShieldCheck}
+                      ariaLabel="Status verifikasi"
+                      size="lg"
+                      className="!w-full !block"
+                      popoverWidth="min-w-[230px]"
+                    />
+                  </div>
 
-                          {(search || filterUnit || filterKelas || filterStatus) && (
-                            <div className="lg:col-span-1">
-                              <div>
-                                <button
-                                  type="button"
-                                  onClick={() => { setSearch(''); setFilterUnit(''); setFilterKelas(''); setFilterStatus(''); setPage(1) }}
-                                  className="w-full inline-flex items-center justify-center gap-1.5 h-10 rounded-xl border-2 border-emerald-300 bg-emerald-100 hover:bg-emerald-200 px-3 text-xs font-extrabold text-emerald-900 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 dark:text-emerald-200 transition-all active:scale-95 cursor-pointer shadow-xs"
-                                >
-                                  <RotateCcw className="h-3.5 w-3.5 shrink-0" />
-                                  <span>Reset</span>
-                                  <span>Atur Ulang</span>
-                                </button>
-                              </div>
- )}
-                            </div>
- </div>
-                      </div>
+                  {/* Select perPage + Reset */}
+                  <div className={`${(search || filterUnit || filterKelas || filterStatus) ? 'lg:col-span-1' : 'lg:col-span-2'}`}>
+                    <HeroUiFilterSelect
+                      value={perPage}
+                      onChange={(val) => {
+                        setPerPage(Number(val))
+                        setPage(1)
+                      }}
+                      options={[
+                        { value: 10, label: '10 / hal' },
+                        { value: 20, label: '20 / hal' },
+                        { value: 50, label: '50 / hal' },
+                        { value: 100, label: '100 / hal' },
+                      ]}
+                      placeholder="10 / hal"
+                      icon={ListChecks}
+                      ariaLabel="Tampilkan per halaman"
+                      size="lg"
+                      className="!w-full !block"
+                      popoverWidth="min-w-[140px]"
+                    />
+                  </div>
 
-                      {/* TAB CONTENT 1: Rekap Datatable Siswa */}
+                  {(search || filterUnit || filterKelas || filterStatus) && (
+                    <div className="lg:col-span-1">
+                      <button
+                        type="button"
+                        onClick={() => { setSearch(''); setFilterUnit(''); setFilterKelas(''); setFilterStatus(''); setPage(1) }}
+                        className="w-full inline-flex items-center justify-center gap-1.5 h-10 rounded-xl border-2 border-emerald-300 bg-emerald-100 hover:bg-emerald-200 px-3 text-xs font-extrabold text-emerald-900 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 dark:text-emerald-200 transition-all active:scale-95 cursor-pointer shadow-xs"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+                        <span>Atur Ulang</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* TAB CONTENT 1: Rekap Datatable Siswa */}
                       {activeTab === 'rekap' && (
                         <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/60 bg-white shadow-sm overflow-hidden dark:border-emerald-800/60 dark:bg-[#1B2433]">
                           <div className="overflow-x-auto">

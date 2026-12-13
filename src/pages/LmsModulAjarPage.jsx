@@ -3261,17 +3261,3 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
     </PageContainer>
   )
 }
-             }`}>
-               {m.status || 'Draft'}
-             </span>
-           ),
-         },
-       ]}
-     />
-   )
- })()}
-
- </motion.div>
- </PageContainer>
- )
-}

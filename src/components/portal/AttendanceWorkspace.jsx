@@ -807,135 +807,127 @@ export default function AttendanceWorkspace({
                             </div>
                         </div>
 
-                        {/* Baris 1: Search, Filter Mapel, Filter Bulan, Filter Tanggal, Reset */}
+                        {/* Baris 1: Search, Filter Mapel, Filter Bulan, Filter Tanggal */}
                         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-12 items-center">
-                            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 items-center">
-                                {/* Search Box */}
-                                <div className="relative lg:col-span-4">
-                                    <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
-                                    <div className="relative">
-                                        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
-                                        <input
-                                            type="text"
-                                            placeholder="Cari mapel, materi, guru, catatan..."
-                                            value={searchQuery}
-                                            onChange={(e) => setSearchQuery(e.target.value)}
-                                            className="w-full rounded-xl border-2 border-[#b6f6d9] bg-white py-2 pl-9 pr-8 text-xs font-medium text-slate-800 placeholder-slate-400 focus:border-sky-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200 dark:placeholder-slate-500"
-                                            className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-white pl-9 pr-8 text-xs font-bold text-slate-800 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200 dark:placeholder-slate-500 shadow-xs"
-                                        />
-                                        {searchQuery && (
-                                            <button
-                                                type="button"
-                                                onClick={() => setSearchQuery('')}
-                                                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                            {/* Search Box */}
+                            <div className="relative lg:col-span-4">
+                                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
+                                <input
+                                    type="text"
+                                    placeholder="Cari mapel, materi, guru, catatan..."
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-white pl-9 pr-8 text-xs font-bold text-slate-800 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200 dark:placeholder-slate-500 shadow-xs"
+                                />
+                                {searchQuery && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setSearchQuery('')}
+                                        className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                                    >
+                                        <X className="h-3.5 w-3.5" />
+                                    </button>
+                                )}
+                            </div>
+
+                            {/* Filter Mata Pelajaran */}
+                            <div className="lg:col-span-3">
+                                <HeroUiFilterSelect
+                                    value={selectedSubject}
+                                    onChange={(val) => setSelectedSubject(val)}
+                                    options={subjectFilterOptions}
+                                    placeholder="Semua Mata Pelajaran"
+                                    icon={BookOpen}
+                                    popoverWidth="min-w-[220px]"
+                                    searchable
+                                />
+                            </div>
+
+                            {/* Filter Bulan / Periode */}
+                            <div className="lg:col-span-3">
+                                <HeroUiFilterSelect
+                                    value={selectedMonth}
+                                    onChange={(val) => setSelectedMonth(val)}
+                                    options={monthFilterOptions}
+                                    placeholder="Semua Periode"
+                                    icon={Calendar}
+                                    popoverWidth="min-w-[180px]"
+                                />
+                            </div>
+
+                            {/* Filter Tanggal */}
+                            <div className="relative lg:col-span-2 flex items-center gap-1.5">
+                                <div className="relative flex-1 min-w-0">
+                                    <DatePicker
+                                        value={selectedDate}
+                                        onChange={(e) => {
+                                            setSelectedDate(e.target.value)
+                                            if (e.target.value) setSelectedPeriod('all')
+                                        }}
+                                        inputClassName="py-2 text-xs font-medium"
+                                        placeholder="Pilih tanggal..."
+                                    />
+                                    {selectedDate && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setSelectedDate('')}
+                                            className="absolute right-8 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 z-10"
+                                            title="Hapus filter tanggal"
+                                        >
+                                            <X className="h-3 w-3" />
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Baris 2: Interactive Status Pills */}
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-emerald-200/80 dark:border-emerald-800/60">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                                {[
+                                    { id: 'all', label: 'Semua Status', count: periodAttendanceLogs.length, activeClass: 'bg-emerald-600 text-white shadow-xs' },
+                                    { id: 'hadir', label: 'Hadir', count: stats.hadir, activeClass: 'bg-emerald-600 text-white shadow-xs' },
+                                    { id: 'terlambat', label: 'Terlambat', count: stats.terlambat, activeClass: 'bg-amber-600 text-white shadow-xs' },
+                                    { id: 'sakit', label: 'Sakit', count: stats.sakit, activeClass: 'bg-violet-600 text-white shadow-xs' },
+                                    { id: 'izin', label: 'Izin', count: stats.izin, activeClass: 'bg-sky-600 text-white shadow-xs' },
+                                    { id: 'alpa', label: 'Alpa', count: stats.alpha, activeClass: 'bg-rose-600 text-white shadow-xs' },
+                                ].map((item) => {
+                                    const isActive = statusFilter === item.id
+                                    return (
+                                        <button
+                                            key={item.id}
+                                            type="button"
+                                            onClick={() => setStatusFilter(item.id)}
+                                            className={cn(
+                                                'inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all cursor-pointer',
+                                                isActive
+                                                    ? item.activeClass
+                                                    : 'border border-emerald-200/80 bg-white text-slate-600 hover:border-emerald-300 hover:text-slate-900 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                                            )}
+                                        >
+                                            <span>{item.label}</span>
+                                            <span
+                                                className={cn(
+                                                    'rounded-full px-1.5 py-0.2 text-[10px] font-extrabold',
+                                                    isActive
+                                                        ? 'bg-white/25 text-white'
+                                                        : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                                )}
                                             >
-                                                <X className="h-3.5 w-3.5" />
-                                            </button>
-                                        )}
-                                    </div>
+                                                {item.count}
+                                            </span>
+                                        </button>
+                                    )
+                                })}
+                            </div>
 
-                                    {/* Filter Mata Pelajaran */}
-                                    <div className="lg:col-span-3">
-                                        <div>
-                                            <HeroUiFilterSelect
-                                                value={selectedSubject}
-                                                onChange={(val) => setSelectedSubject(val)}
-                                                options={subjectFilterOptions}
-                                                placeholder="Semua Mata Pelajaran"
-                                                icon={BookOpen}
-                                                popoverWidth="min-w-[220px]"
-                                                searchable
-                                            />
-                                        </div>
-
-                                        {/* Filter Bulan / Periode */}
-                                        <div className="lg:col-span-3">
-                                            <div>
-                                                <HeroUiFilterSelect
-                                                    value={selectedMonth}
-                                                    onChange={(val) => setSelectedMonth(val)}
-                                                    options={monthFilterOptions}
-                                                    placeholder="Semua Periode"
-                                                    icon={Calendar}
-                                                    popoverWidth="min-w-[180px]"
-                                                />
-                                            </div>
-
-                                            {/* Filter Tanggal */}
-                                            <div className="relative lg:col-span-2 flex items-center gap-1.5">
-                                                <div className="relative flex-1">
-                                                    <div className="relative flex items-center gap-1.5">
-                                                        <div className="relative flex-1 min-w-0">
-                                                            <DatePicker
-                                                                value={selectedDate}
-                                                                onChange={(e) => {
-                                                                    setSelectedDate(e.target.value)
-                                                                    if (e.target.value) setSelectedPeriod('all')
-                                                                }}
-                                                                inputClassName="py-2 text-xs font-medium"
-                                                                placeholder="Pilih tanggal..."
-                                                            />
-                                                            {selectedDate && (
-                                                                <button
-                                                                    type="button"
-                                                                    onClick={() => setSelectedDate('')}
-                                                                    className="absolute right-8 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 z-10"
-                                                                    title="Hapus filter tanggal"
-                                                                >
-                                                                    <X className="h-3 w-3" />
-                                                                </button>
-                                                            )}
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                {/* Baris 2: Interactive Status Pills */}
-                                                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60">
-                                                    <div className="flex flex-wrap items-center gap-1.5">
-                                                        {[
-                                                            { id: 'all', label: 'Semua Status', count: periodAttendanceLogs.length, activeClass: 'bg-emerald-600 text-white shadow-xs' },
-                                                            { id: 'hadir', label: 'Hadir', count: stats.hadir, activeClass: 'bg-emerald-600 text-white shadow-xs' },
-                                                            { id: 'terlambat', label: 'Terlambat', count: stats.terlambat, activeClass: 'bg-amber-600 text-white shadow-xs' },
-                                                            { id: 'sakit', label: 'Sakit', count: stats.sakit, activeClass: 'bg-violet-600 text-white shadow-xs' },
-                                                            { id: 'izin', label: 'Izin', count: stats.izin, activeClass: 'bg-sky-600 text-white shadow-xs' },
-                                                            { id: 'alpa', label: 'Alpa', count: stats.alpha, activeClass: 'bg-rose-600 text-white shadow-xs' },
-                                                        ].map((item) => {
-                                                            const isActive = statusFilter === item.id
-                                                            return (
-                                                                <button
-                                                                    key={item.id}
-                                                                    type="button"
-                                                                    onClick={() => setStatusFilter(item.id)}
-                                                                    className={cn(
-                                                                        'inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all cursor-pointer',
-                                                                        isActive
-                                                                            ? item.activeClass
-                                                                            : 'border border-emerald-200/80 bg-white text-slate-600 hover:border-emerald-300 hover:text-slate-900 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-                                                                    )}
-                                                                >
-                                                                    <span>{item.label}</span>
-                                                                    <span
-                                                                        className={cn(
-                                                                            'rounded-full px-1.5 py-0.2 text-[10px] font-extrabold',
-                                                                            isActive
-                                                                                ? 'bg-white/25 text-white'
-                                                                                : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                                                                        )}
-                                                                    >
-                                                                        {item.count}
-                                                                    </span>
-                                                                </button>
-                                                            )
-                                                        })}
-                                                    </div>
-
-                                                    {/* Data Count Indicator */}
-                                                    <div className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                                                        Menampilkan <span className="font-extrabold text-sky-700 dark:text-sky-300">{filteredLogs.length}</span> dari {periodAttendanceLogs.length} sesi
-                                                    </div>
-                                                </div>
-                                            </div>
- )}
+                            {/* Data Count Indicator */}
+                            <div className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                                Menampilkan <span className="font-extrabold text-sky-700 dark:text-sky-300">{filteredLogs.length}</span> dari {periodAttendanceLogs.length} sesi
+                            </div>
+                        </div>
+                    </div>
+                )}
 
                                             {/* FILTER TOOLBAR TERPADU (PERIZINAN) */}
                                             {activeTab === 'permissions' && (
