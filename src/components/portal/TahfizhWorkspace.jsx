@@ -206,6 +206,7 @@ const parseLogInfo = (log, allSurahs = []) => {
 
 export default function TahfizhWorkspace({
   logs = [],
+  exams = [],
   target = null,
   achievement = null,
   pendingHomeMurajaah = null,
@@ -1013,6 +1014,67 @@ export default function TahfizhWorkspace({
           />
         </div>
       </div>
+
+      {/* 5B. RIWAYAT UJIAN TASMI' & MUNAQASYAH */}
+      {Array.isArray(exams) && exams.length > 0 && (
+        <div className="relative overflow-hidden rounded-[22px] border-2 border-violet-300 dark:border-violet-700/80 bg-white p-0 shadow-md shadow-violet-500/10 dark:bg-[#1B2433]">
+          <div className="flex items-center justify-between border-b border-violet-500/20 bg-violet-500/10 px-5 py-4 sm:px-6 dark:border-violet-800/60">
+            <div>
+              <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                Ujian Tasmi&apos; &amp; Munaqasyah Al-Qur&apos;an
+              </h3>
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                Hasil ujian sekali duduk &amp; sertifikasi hafalan juz santri.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-violet-100/90 text-violet-800 border border-violet-300/80 dark:bg-violet-950/70 dark:text-violet-300 dark:border-violet-700/80 font-extrabold text-xs">
+              {exams.length} Ujian
+            </span>
+          </div>
+          <div className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-3">
+            {exams.map((ex) => (
+              <div
+                key={String(ex.id)}
+                className="rounded-2xl border border-violet-200 dark:border-violet-800/70 bg-violet-50/40 dark:bg-violet-950/20 p-4 flex items-start justify-between gap-3"
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-extrabold text-slate-900 dark:text-white">
+                    {ex.exam_label || "Ujian Tasmi'"}{ex.juz_number ? ` · Juz ${ex.juz_number}` : ''}
+                  </div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    {ex.exam_date || '-'} • {ex.examiner_name || "Penguji Tasmi'"}
+                  </div>
+                  {(ex.tajwid_grade || ex.makhraj_grade) && (
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {ex.tajwid_grade && (
+                        <span className="rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                          Tajwid: {ex.tajwid_grade}
+                        </span>
+                      )}
+                      {ex.makhraj_grade && (
+                        <span className="rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                          Makhraj: {ex.makhraj_grade}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                  {ex.notes && (
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">{ex.notes}</p>
+                  )}
+                </div>
+                {ex.final_score != null && (
+                  <div className="shrink-0 rounded-xl bg-violet-100 dark:bg-violet-900/50 border border-violet-200 dark:border-violet-700 px-3 py-2 text-center">
+                    <div className="text-base font-black text-violet-700 dark:text-violet-200">{ex.final_score}</div>
+                    {ex.predicate && (
+                      <div className="text-[10px] font-bold text-violet-600 dark:text-violet-300">{ex.predicate}</div>
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* 6. RIWAYAT SETORAN TAHFIZH (GOLD STANDARD) */}
       <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-0 shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">

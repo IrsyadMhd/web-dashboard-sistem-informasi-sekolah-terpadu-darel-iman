@@ -1,5 +1,4 @@
 import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
-import HeroUiModalSelect from '@/components/ui/HeroUiModalSelect'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import { useToast } from '../components/app/ToastProvider'
 import React, { useState, useEffect, useMemo, useRef } from 'react'
@@ -153,6 +152,167 @@ function useNotifications() {
   }
   const dismiss = () => { }
   return { items: [], push, dismiss }
+}
+
+// ── HEROUI MODAL SELECT DROPDOWN COMPONENT ──
+function HeroUiModalSelect({
+  label,
+  value,
+  onChange,
+  options = [],
+  placeholder = '-- Pilih Opsi --',
+  disabled = false,
+  required = false,
+  helperText = '',
+  icon: IconComponent = null,
+  searchable = false,
+}) {
+  const [isOpen, setIsOpen] = useState(false)
+  const [search, setSearch] = useState('')
+  const containerRef = useRef(null)
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (containerRef.current && !containerRef.current.contains(event.target)) {
+        setIsOpen(false)
+      }
+    }
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside)
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [isOpen])
+
+  const selectedOption = useMemo(() => {
+    return options.find((opt) => String(opt.value) === String(value))
+  }, [options, value])
+
+  const filteredOptions = useMemo(() => {
+    if (!searchable || !search.trim()) return options
+    const q = search.toLowerCase()
+    return options.filter(
+      (opt) =>
+        (opt.label && String(opt.label).toLowerCase().includes(q)) ||
+        (opt.subtext && String(opt.subtext).toLowerCase().includes(q))
+    )
+  }, [options, search, searchable])
+
+  return (
+    <div className="relative w-full" ref={containerRef}>
+      {label && (
+        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+          {label} {required && <span className="text-rose-500">*</span>}
+        </label>
+      )}
+
+      {/* Button Trigger HeroUI */}
+      <button
+        type="button"
+        disabled={disabled}
+        onClick={() => {
+          if (!disabled) {
+            setIsOpen((prev) => !prev)
+            setSearch('')
+          }
+        }}
+        className={`w-full flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-all duration-200 text-left cursor-pointer ${disabled
+          ? 'bg-slate-100 dark:bg-slate-800/60 border-emerald-200/80 dark:border-emerald-800/60 text-slate-400 cursor-not-allowed'
+          : isOpen
+            ? 'border-[#0E5C44] bg-white ring-4 ring-[#0E5C44]/12 dark:border-[#3FBF75] dark:bg-slate-900 dark:ring-[#3FBF75]/20 text-slate-800 dark:text-slate-100 shadow-sm'
+            : 'border-emerald-200/90 bg-slate-50/50 hover:bg-white hover:border-emerald-300 dark:border-emerald-800/80 dark:bg-slate-900/50 dark:hover:bg-slate-900 dark:hover:border-emerald-200/80 text-slate-800 dark:text-slate-100'
+          }`}
+      >
+        <div className="flex items-center gap-2 truncate">
+          {(() => { const _Ico = IconComponent || resolveFieldIcon({ label, placeholder, tag: 'select' }); return <_Ico className="size-4 text-[#159B68] dark:text-emerald-400 shrink-0" strokeWidth={2} />; })()}
+          {selectedOption ? (
+            <span className="truncate">{selectedOption.label}</span>
+          ) : (
+            <span className="text-slate-400 dark:text-slate-500 truncate">{placeholder}</span>
+          )}
+        </div>
+        <ChevronDown
+          className={`size-4 text-slate-400 dark:text-slate-500 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''
+            }`}
+        />
+      </button>
+
+      {/* Dropdown Popover Panel HeroUI */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: -4 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: -4 }}
+            transition={{ duration: 0.15, ease: 'easeOut' }}
+            className="absolute left-0 right-0 top-full mt-1.5 z-[90] overflow-hidden rounded-xl border border-emerald-200/90 bg-white/95 backdrop-blur-md shadow-2xl dark:border-emerald-800/80 dark:bg-[#182232]/95"
+          >
+            {/* Search Input jika searchable */}
+            {searchable && options.length > 5 && (
+              <div className="p-2 border-b border-emerald-200/80 dark:border-emerald-800/60">
+                <div className="relative">
+                  <Search className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
+                  <input
+                    type="text"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Ketik untuk mencari..."
+                    className="w-full rounded-lg border-2 border-[#b6f6d9] bg-slate-50/60 pl-8 pr-2.5 py-1.5 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-[#0E5C44] focus:outline-none dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-100"
+                    autoFocus
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* List options */}
+            <div className="max-h-56 overflow-y-auto p-1.5 space-y-0.5">
+              {filteredOptions.length === 0 ? (
+                <div className="px-3 py-4 text-center text-xs text-slate-400 dark:text-slate-500">
+                  Tidak ada data yang cocok
+                </div>
+              ) : (
+                filteredOptions.map((opt) => {
+                  const isSelected = String(opt.value) === String(value)
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      disabled={opt.disabled}
+                      onClick={() => {
+                        onChange(opt.value)
+                        setIsOpen(false)
+                      }}
+                      className={`w-full flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition-colors text-left cursor-pointer ${isSelected
+                        ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-bold'
+                        : 'text-slate-700 hover:bg-slate-100/80 dark:text-slate-200 dark:hover:bg-slate-800/70'
+                        }`}
+                    >
+                      <div className="truncate pr-2">
+                        <div>{opt.label}</div>
+                        {opt.subtext && (
+                          <div className="text-[10px] text-slate-400 font-normal">{opt.subtext}</div>
+                        )}
+                      </div>
+                      {isSelected && (
+                        <Check className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      )}
+                    </button>
+                  )
+                })
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {helperText && (
+        <p className="mt-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+          {helperText}
+        </p>
+      )}
+    </div>
+  )
 }
 
 
@@ -1792,7 +1952,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                   title="Reset Semua Filter"
                 >
                   <RotateCcw className="size-3.5 text-rose-600 dark:text-rose-400" />
-                  <span>Atur Ulang Filter</span>
+                  <span>Reset Filter</span>
                 </button>
               )}
             </div>
@@ -2186,7 +2346,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
             </div>
 
           ) : undefined}
-        
+
           itemsPerPage={perPage}
           onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
         />
@@ -2379,537 +2539,537 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
           }
         >
           <form id="modalFormScrollContainer" onSubmit={handleTriggerSave} className="space-y-5">
-                {/* Active Question Step Indicator (Multi-question builder header) */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white dark:bg-[#1B2433] border-2 border-emerald-300/80 dark:border-emerald-700/60 rounded-xl shadow-xs">
-                  <div className="flex items-center gap-3">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] font-black text-sm shadow-md shadow-sm border border-emerald-200/80 dark:border-emerald-800/60">
-                      #{editingModalQuestionId ? (modalSessionQuestions.findIndex((q) => q.id === editingModalQuestionId) + 1 || '?') : (modalSessionQuestions.length + 1)}
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="text-xs font-black text-slate-800 dark:text-white uppercase tracking-wider">
-                          {editingModalQuestionId ? 'Mengubah Soal Terpilih' : `Mengisi Butir Soal #${modalSessionQuestions.length + 1}`}
-                        </h4>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                          {formData.tipe_soal.toUpperCase()}
-                        </span>
-                      </div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
-                        {modalSessionQuestions.length > 0
-                          ? `${modalSessionQuestions.length} soal telah tersimpan di kisi-kisi ini. Klik "Simpan & Tambah Soal #${modalSessionQuestions.length + 2}" setelah butir ini selesai.`
-                          : 'Mulai buat butir soal pertama untuk kisi-kisi ini, lalu lanjutkan ke soal kedua dan seterusnya.'}
-                      </p>
-                    </div>
+            {/* Active Question Step Indicator (Multi-question builder header) */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white dark:bg-[#1B2433] border-2 border-emerald-300/80 dark:border-emerald-700/60 rounded-xl shadow-xs">
+              <div className="flex items-center gap-3">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] font-black text-sm shadow-md shadow-sm border border-emerald-200/80 dark:border-emerald-800/60">
+                  #{editingModalQuestionId ? (modalSessionQuestions.findIndex((q) => q.id === editingModalQuestionId) + 1 || '?') : (modalSessionQuestions.length + 1)}
+                </div>
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h4 className="text-xs font-black text-slate-800 dark:text-white uppercase tracking-wider">
+                      {editingModalQuestionId ? 'Mengubah Soal Terpilih' : `Mengisi Butir Soal #${modalSessionQuestions.length + 1}`}
+                    </h4>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                      {formData.tipe_soal.toUpperCase()}
+                    </span>
                   </div>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+                    {modalSessionQuestions.length > 0
+                      ? `${modalSessionQuestions.length} soal telah tersimpan di kisi-kisi ini. Klik "Simpan & Tambah Soal #${modalSessionQuestions.length + 2}" setelah butir ini selesai.`
+                      : 'Mulai buat butir soal pertama untuk kisi-kisi ini, lalu lanjutkan ke soal kedua dan seterusnya.'}
+                  </p>
+                </div>
+              </div>
 
-                  <div className="flex items-center gap-2 self-start sm:self-auto">
-                    {editingModalQuestionId ? (
-                      <button
-                        type="button"
-                        onClick={() => resetSingleQuestionForm(modalSessionQuestions.length + 1)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-black text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 transition shadow-xs cursor-pointer"
-                      >
-                        <Plus className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Batal &amp; Tambah Soal Baru</span>
-                      </button>
-                    ) : (
-                      <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-white/80 dark:bg-slate-900/80 px-3 py-1 rounded-xl border border-emerald-200/60 shadow-2xs">
-                        {modalSessionQuestions.length} Soal Tersimpan
-                      </span>
-                    )}
-                  </div>
+              <div className="flex items-center gap-2 self-start sm:self-auto">
+                {editingModalQuestionId ? (
+                  <button
+                    type="button"
+                    onClick={() => resetSingleQuestionForm(modalSessionQuestions.length + 1)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-black text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 transition shadow-xs cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Batal &amp; Tambah Soal Baru</span>
+                  </button>
+                ) : (
+                  <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-white/80 dark:bg-slate-900/80 px-3 py-1 rounded-xl border border-emerald-200/60 shadow-2xs">
+                    {modalSessionQuestions.length} Soal Tersimpan
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {/* Notification Banner when in Edit Mode */}
+            {editingModalQuestionId && (
+              <div className="p-3 bg-amber-50 border border-amber-200 dark:bg-amber-950/40 dark:border-amber-800 rounded-xl flex items-center justify-between text-xs text-amber-800 dark:text-amber-300 font-bold">
+                <span>Anda sedang mengubah butir pertanyaan terpilih dari tabel di bawah.</span>
+                <button
+                  type="button"
+                  onClick={() => resetSingleQuestionForm(modalSessionQuestions.length + 1)}
+                  className="text-xs underline text-amber-950 dark:text-amber-200 hover:opacity-80"
+                >
+                  Batal Edit &amp; Tambah Baru
+                </button>
+              </div>
+            )}
+
+            {/* Select Kisi-kisi & Kode */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <HeroUiModalSelect
+                  label="Kisi-kisi Ujian / Mapel"
+                  required
+                  value={formData.kisi_kisi_id}
+                  onChange={(val) => handleKisiChange(val)}
+                  placeholder="-- Pilih Kisi-kisi / Mapel Ujian --"
+                  icon={FileText}
+                  searchable
+                  options={options.kisi_kisi.map((k) => ({
+                    value: k.id,
+                    label: `${k.judul_kisi} (${k.jenis_ujian} - ${k.subject_name || k.mata_pelajaran})`,
+                  }))}
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                  Kode Soal (Opsional)
+                </label>
+                <IconInput
+                  type="text"
+                  placeholder="Contoh: PPKN-001 / SOAL-01"
+                  value={formData.kode_soal}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, kode_soal: e.target.value }))}
+                  className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 focus:border-[#0E5C44] focus:ring-4 focus:ring-[#0E5C44]/12 outline-none"
+                />
+              </div>
+            </div>
+
+            {/* Tipe Soal Selection */}
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
+                Tipe Soal <span className="text-rose-500">*</span>
+              </label>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+                {[
+                  { id: 'pg', label: 'Pilihan Ganda', icon: CheckSquare },
+                  { id: 'esai', label: 'Essay / Esai', icon: FileText },
+                  { id: 'benar_salah', label: 'Benar / Salah', icon: ToggleLeft },
+                  { id: 'menjodohkan', label: 'Menjodohkan', icon: GitCommit },
+                ].map((t) => {
+                  const IconComp = t.icon
+                  const isSelected = formData.tipe_soal === t.id
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => handleTypeChange(t.id)}
+                      className={`flex items-center gap-2 p-3 rounded-xl border text-left text-xs font-bold transition-all ${isSelected
+                        ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 ring-2 ring-emerald-500'
+                        : 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
+                        }`}
+                    >
+                      <IconComp className="w-4 h-4 shrink-0" />
+                      <span>{t.label}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+
+            {/* Pertanyaan / Teks Soal */}
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                Teks Pertanyaan / Soal <span className="text-rose-500">*</span>
+              </label>
+              <IconTextarea
+                rows={3}
+                placeholder="Tuliskan butir soal atau instruksi pertanyaan di sini..."
+                value={formData.pertanyaan}
+                onChange={(e) => setFormData((prev) => ({ ...prev, pertanyaan: e.target.value }))}
+                className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 focus:border-[#0E5C44] focus:ring-4 focus:ring-[#0E5C44]/12 outline-none leading-relaxed"
+                required
+              />
+            </div>
+
+            {/* DYNAMIC FORM SECTION BASED ON TIPE_SOAL */}
+            {/* 1. PILIHAN GANDA */}
+            {formData.tipe_soal === 'pg' && (
+              <div className="bg-emerald-50/60 dark:bg-emerald-950/20 p-4.5 rounded-xl border border-emerald-200/80 dark:border-emerald-900/50 space-y-3">
+                <h4 className="text-xs font-black text-[#0E5C44] dark:text-emerald-300 uppercase tracking-wider">
+                  Opsi Jawaban &amp; Kunci Pilihan Ganda
+                </h4>
+
+                {['a', 'b', 'c', 'd', 'e'].map((optKey) => {
+                  const fieldKey = `opsi_${optKey}`
+                  const isCorrect = formData.kunci_jawaban === optKey.toUpperCase()
+                  return (
+                    <div key={optKey} className="flex items-center gap-2">
+                      <label className="flex items-center gap-2 cursor-pointer shrink-0">
+                        <input
+                          type="radio"
+                          name="kunci_jawaban_pg"
+                          checked={isCorrect}
+                          onChange={() => setFormData((prev) => ({ ...prev, kunci_jawaban: optKey.toUpperCase() }))}
+                          className="w-4 h-4 text-[#0E5C44] focus:ring-[#0E5C44]"
+                        />
+                        <span
+                          className={`w-6 h-6 rounded-full font-black text-xs flex items-center justify-center ${isCorrect
+                            ? 'bg-[#0E5C44] text-white'
+                            : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
+                            }`}
+                        >
+                          {optKey.toUpperCase()}
+                        </span>
+                      </label>
+                      <IconInput
+                        type="text"
+                        placeholder={`Teks Pilihan ${optKey.toUpperCase()}`}
+                        value={formData[fieldKey]}
+                        onChange={(e) => setFormData((prev) => ({ ...prev, [fieldKey]: e.target.value }))}
+                        className="w-full px-3 py-2 text-xs font-semibold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 outline-none focus:border-[#0E5C44]"
+                      />
+                    </div>
+                  )
+                })}
+                <p className="text-xs text-slate-500 italic mt-1 font-medium">
+                  * Tandai radio button pada opsi yang menjadi kunci jawaban benar.
+                </p>
+              </div>
+            )}
+
+            {/* 2. ESSAY */}
+            {formData.tipe_soal === 'esai' && (
+              <div className="bg-purple-50/60 dark:bg-purple-950/20 p-4.5 rounded-xl border border-purple-200/80 dark:border-purple-900/50 space-y-2">
+                <h4 className="text-xs font-black text-purple-800 dark:text-purple-300 uppercase tracking-wider">
+                  Kunci Jawaban / Rubrik Penskoran Essay
+                </h4>
+                <IconTextarea
+                  rows={3}
+                  placeholder="Tuliskan kata kunci acuan, poin penting, atau kriteria penilaian..."
+                  value={formData.kunci_jawaban}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, kunci_jawaban: e.target.value }))}
+                  className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 outline-none focus:border-purple-500 leading-relaxed"
+                />
+              </div>
+            )}
+
+            {/* 3. BENAR SALAH */}
+            {formData.tipe_soal === 'benar_salah' && (
+              <div className="bg-blue-50/60 dark:bg-blue-950/20 p-4.5 rounded-xl border border-blue-200/80 dark:border-blue-900/50 space-y-3">
+                <h4 className="text-xs font-black text-blue-800 dark:text-blue-300 uppercase tracking-wider">
+                  Pernyataan Kunci Jawaban
+                </h4>
+                <div className="flex gap-4">
+                  {['Benar', 'Salah'].map((val) => (
+                    <label
+                      key={val}
+                      className={`flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border cursor-pointer font-black text-xs transition-all ${formData.kunci_jawaban === val
+                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-sm'
+                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-emerald-200/80 dark:border-emerald-800/60'
+                        }`}
+                    >
+                      <input
+                        type="radio"
+                        name="kunci_bs"
+                        checked={formData.kunci_jawaban === val}
+                        onChange={() => setFormData((prev) => ({ ...prev, kunci_jawaban: val }))}
+                        className="hidden"
+                      />
+                      {val === 'Benar' ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
+                      {val}
+                    </label>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* 4. MENJODOHKAN */}
+            {formData.tipe_soal === 'menjodohkan' && (
+              <div className="bg-amber-50/60 dark:bg-amber-950/20 p-4.5 rounded-xl border border-amber-200/80 dark:border-amber-900/50 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-xs font-black text-amber-800 dark:text-amber-300 uppercase tracking-wider">
+                    Daftar Pasangan Menjodohkan
+                  </h4>
+                  <button
+                    type="button"
+                    onClick={handleAddPair}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs rounded-xl bg-amber-600 text-white font-bold hover:bg-amber-700 transition"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Tambah Pasangan
+                  </button>
                 </div>
 
-                {/* Notification Banner when in Edit Mode */}
-                {editingModalQuestionId && (
-                  <div className="p-3 bg-amber-50 border border-amber-200 dark:bg-amber-950/40 dark:border-amber-800 rounded-xl flex items-center justify-between text-xs text-amber-800 dark:text-amber-300 font-bold">
-                    <span>Anda sedang mengubah butir pertanyaan terpilih dari tabel di bawah.</span>
+                {matchingPairs.map((pair, idx) => (
+                  <div key={idx} className="flex items-center gap-2 bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+                    <span className="text-xs font-black text-amber-700 dark:text-amber-400 w-6 text-center">{idx + 1}.</span>
+                    <IconInput
+                      type="text"
+                      placeholder="Pernyataan / Item Kiri"
+                      value={pair.kiri}
+                      onChange={(e) => handlePairChange(idx, 'kiri', e.target.value)}
+                      className="w-1/2 px-3 py-1.5 text-xs font-semibold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 outline-none"
+                    />
+                    <ArrowRight className="w-4 h-4 text-amber-500 shrink-0" />
+                    <IconInput
+                      type="text"
+                      placeholder="Pasangan / Item Kanan"
+                      value={pair.kanan}
+                      onChange={(e) => handlePairChange(idx, 'kanan', e.target.value)}
+                      className="w-1/2 px-3 py-1.5 text-xs font-semibold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 outline-none"
+                    />
+                    {matchingPairs.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => handleRemovePair(idx)}
+                        className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Metadata Fields: Poin, Tingkat Kesulitan, Indikator, Pembahasan */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                  Poin / Bobot Soal
+                </label>
+                <IconInput
+                  type="number"
+                  step="0.1"
+                  min="0"
+                  max="100"
+                  value={formData.poin}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, poin: parseFloat(e.target.value) || 0 }))}
+                  className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 outline-none focus:border-[#0E5C44]"
+                />
+              </div>
+
+              <div>
+                <HeroUiModalSelect
+                  label="Tingkat Kesulitan"
+                  value={formData.tingkat_kesulitan}
+                  onChange={(val) => setFormData((prev) => ({ ...prev, tingkat_kesulitan: val }))}
+                  placeholder="Pilih Tingkat Kesulitan"
+                  options={[
+                    { value: 'mudah', label: 'Mudah' },
+                    { value: 'sedang', label: 'Sedang' },
+                    { value: 'sulit', label: 'Sulit' },
+                  ]}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                Indikator Soal / Kompetensi
+              </label>
+              <IconInput
+                type="text"
+                placeholder="Contoh: Peserta didik mampu menganalisis Pancasila Sila I..."
+                value={formData.indikator}
+                onChange={(e) => setFormData((prev) => ({ ...prev, indikator: e.target.value }))}
+                className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 outline-none focus:border-[#0E5C44]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                Pembahasan / Penjelasan Jawaban
+              </label>
+              <IconTextarea
+                rows={2}
+                placeholder="Tuliskan pembahasan singkat atau alasan kunci jawaban..."
+                value={formData.pembahasan}
+                onChange={(e) => setFormData((prev) => ({ ...prev, pembahasan: e.target.value }))}
+                className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 outline-none focus:border-[#0E5C44] leading-relaxed"
+              />
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60">
+              <div className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  id="statusToggle"
+                  checked={formData.status}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, status: e.target.checked }))}
+                  className="w-4 h-4 text-[#0E5C44] rounded focus:ring-[#0E5C44]"
+                />
+                <label htmlFor="statusToggle" className="text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer">
+                  Aktifkan Butir Soal ini di Bank Soal
+                </label>
+              </div>
+
+              <div className="flex items-center gap-2.5 flex-wrap">
+                {editingModalQuestionId ? (
+                  <>
                     <button
                       type="button"
                       onClick={() => resetSingleQuestionForm(modalSessionQuestions.length + 1)}
-                      className="text-xs underline text-amber-950 dark:text-amber-200 hover:opacity-80"
+                      className="px-4 py-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all cursor-pointer"
                     >
-                      Batal Edit &amp; Tambah Baru
+                      Batal Ubah
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSaveQuestion(false)}
+                      disabled={isSubmittingForm}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-[#1B2433] text-xs font-bold shadow-md hover:brightness-105 transition-all cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60"
+                    >
+                      <Edit3 className="w-4 h-4" />
+                      <span>Simpan Perubahan Soal</span>
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    {/* Simpan & Selesai Button */}
+                    <button
+                      type="button"
+                      onClick={() => handleSaveQuestion(true)}
+                      disabled={isSubmittingForm}
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700 bg-emerald-50/60 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-100 transition-all cursor-pointer"
+                      title="Simpan butir soal ini dan tutup form modal"
+                    >
+                      <CheckCircle2 className="w-4 h-4" />
+                      <span>Simpan &amp; Selesai</span>
+                    </button>
+
+                    {/* Primary: Simpan & Tambah Soal Berikutnya */}
+                    <button
+                      type="button"
+                      onClick={() => handleSaveQuestion(false)}
+                      disabled={isSubmittingForm}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-[#1B2433] text-xs font-bold shadow-md hover:brightness-105 transition-all cursor-pointer active:scale-95 border border-emerald-200/80 dark:border-emerald-800/60"
+                      title={`Simpan soal #${modalSessionQuestions.length + 1} dan langsung siapkan input untuk soal #${modalSessionQuestions.length + 2}`}
+                    >
+                      {isSubmittingForm ? (
+                        <RefreshCw className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Plus className="w-4 h-4" />
+                      )}
+                      <span>
+                        {modalSessionQuestions.length === 0
+                          ? 'Simpan & Tambah Soal Kedua (#2)'
+                          : `Simpan & Tambah Soal #${modalSessionQuestions.length + 2}`}
+                      </span>
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+
+            {/* DATATABLE DALAM MODAL: DAFTAR PERTANYAAN TERSIMPAN */}
+            <div className="pt-6 border-t border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-xs font-black text-slate-800 dark:text-white uppercase tracking-wider flex items-center gap-2">
+                    <List className="w-4 h-4 text-[#0E5C44]" />
+                    <span>
+                      Daftar Butir Soal Terdaftar ({modalSessionQuestions.length}
+                      {selectedKisiObj?.jumlah_soal ? ` / ${selectedKisiObj.jumlah_soal}` : ''} Soal)
+                    </span>
+                  </h3>
+                  {selectedKisiObj && (
+                    <p className="text-xs font-medium text-slate-500 mt-0.5">
+                      {selectedKisiObj.judul_kisi} • {selectedKisiObj.subject_name || selectedKisiObj.mata_pelajaran} ({selectedKisiObj.jenis_ujian})
+                    </p>
+                  )}
+                </div>
+                {loadingModalQuestions ? (
+                  <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
+                    <RefreshCw className="w-3 h-3 animate-spin text-emerald-600" />
+                    Memuat data database...
+                  </span>
+                ) : (
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {selectedKisiObj?.jumlah_soal > 0 && (
+                      <span className={`text-xs font-extrabold px-2.5 py-1 rounded-full ${modalSessionQuestions.length >= selectedKisiObj.jumlah_soal
+                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-2 border-emerald-300'
+                        : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-300'
+                        }`}>
+                        {modalSessionQuestions.length >= selectedKisiObj.jumlah_soal
+                          ? 'Target Terpenuhi (100%)'
+                          : `Sisa ${selectedKisiObj.jumlah_soal - modalSessionQuestions.length} Soal Lagi`}
+                      </span>
+                    )}
+                    <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-1 rounded-full border border-emerald-200/60">
+                      {modalSessionQuestions.length} Tersimpan
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => resetSingleQuestionForm(modalSessionQuestions.length + 1)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition active:scale-95 cursor-pointer"
+                      title="Siapkan form untuk mengisi soal baru berikutnya"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>+ Tambah Soal #{modalSessionQuestions.length + 1}</span>
                     </button>
                   </div>
                 )}
+              </div>
 
-                {/* Select Kisi-kisi & Kode */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <HeroUiModalSelect
-                      label="Kisi-kisi Ujian / Mapel"
-                      required
-                      value={formData.kisi_kisi_id}
-                      onChange={(val) => handleKisiChange(val)}
-                      placeholder="-- Pilih Kisi-kisi / Mapel Ujian --"
-                      icon={FileText}
-                      searchable
-                      options={options.kisi_kisi.map((k) => ({
-                        value: k.id,
-                        label: `${k.judul_kisi} (${k.jenis_ujian} - ${k.subject_name || k.mata_pelajaran})`,
-                      }))}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                      Kode Soal (Opsional)
-                    </label>
-                    <IconInput
-                      type="text"
-                      placeholder="Contoh: PPKN-001 / SOAL-01"
-                      value={formData.kode_soal}
-                      onChange={(e) => setFormData((prev) => ({ ...prev, kode_soal: e.target.value }))}
-                      className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 focus:border-[#0E5C44] focus:ring-4 focus:ring-[#0E5C44]/12 outline-none"
-                    />
-                  </div>
+              {loadingModalQuestions ? (
+                <div className="p-8 text-center rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-800/30">
+                  <RefreshCw className="w-5 h-5 animate-spin text-emerald-600 mx-auto mb-2" />
+                  <p className="text-xs text-slate-500 font-medium">Memuat butir soal yang tersimpan dari database...</p>
                 </div>
-
-                {/* Tipe Soal Selection */}
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                    Tipe Soal <span className="text-rose-500">*</span>
-                  </label>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
-                    {[
-                      { id: 'pg', label: 'Pilihan Ganda', icon: CheckSquare },
-                      { id: 'esai', label: 'Essay / Esai', icon: FileText },
-                      { id: 'benar_salah', label: 'Benar / Salah', icon: ToggleLeft },
-                      { id: 'menjodohkan', label: 'Menjodohkan', icon: GitCommit },
-                    ].map((t) => {
-                      const IconComp = t.icon
-                      const isSelected = formData.tipe_soal === t.id
-                      return (
-                        <button
-                          key={t.id}
-                          type="button"
-                          onClick={() => handleTypeChange(t.id)}
-                          className={`flex items-center gap-2 p-3 rounded-xl border text-left text-xs font-bold transition-all ${isSelected
-                            ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 ring-2 ring-emerald-500'
-                            : 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
+              ) : modalSessionQuestions.length === 0 ? (
+                <div className="p-6 text-center rounded-xl border border-dashed border-emerald-300 dark:border-emerald-800/60 text-slate-400 text-xs font-medium">
+                  Belum ada butir soal yang tersimpan untuk kisi-kisi ini. Gunakan form di atas lalu tekan <strong>"Simpan &amp; Selesai"</strong> atau <strong>"Simpan &amp; Tambah Soal Kedua (#2)"</strong>.
+                </div>
+              ) : (
+                <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
+                  <TableRoot className="w-full text-left text-xs">
+                    <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
+                      <TableRow>
+                        <TableHead className="py-2.5 px-3 w-10 text-center">#</TableHead>
+                        <TableHead className="py-2.5 px-3">Kode &amp; Pertanyaan</TableHead>
+                        <TableHead className="py-2.5 px-3">Tipe</TableHead>
+                        <TableHead className="py-2.5 px-3 text-center">Kunci</TableHead>
+                        <TableHead className="py-2.5 px-3 text-center">Poin</TableHead>
+                        <TableHead className="py-2.5 px-3 text-right"></TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 bg-white dark:bg-slate-900">
+                      {modalSessionQuestions.map((q, idx) => (
+                        <TableRow
+                          key={q.id || idx}
+                          className={`hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors ${editingModalQuestionId === q.id ? 'bg-amber-50/80 dark:bg-amber-950/30' : ''
                             }`}
                         >
-                          <IconComp className="w-4 h-4 shrink-0" />
-                          <span>{t.label}</span>
-                        </button>
-                      )
-                    })}
-                  </div>
-                </div>
-
-                {/* Pertanyaan / Teks Soal */}
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                    Teks Pertanyaan / Soal <span className="text-rose-500">*</span>
-                  </label>
-                  <IconTextarea
-                    rows={3}
-                    placeholder="Tuliskan butir soal atau instruksi pertanyaan di sini..."
-                    value={formData.pertanyaan}
-                    onChange={(e) => setFormData((prev) => ({ ...prev, pertanyaan: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 focus:border-[#0E5C44] focus:ring-4 focus:ring-[#0E5C44]/12 outline-none leading-relaxed"
-                    required
-                  />
-                </div>
-
-                {/* DYNAMIC FORM SECTION BASED ON TIPE_SOAL */}
-                {/* 1. PILIHAN GANDA */}
-                {formData.tipe_soal === 'pg' && (
-                  <div className="bg-emerald-50/60 dark:bg-emerald-950/20 p-4.5 rounded-xl border border-emerald-200/80 dark:border-emerald-900/50 space-y-3">
-                    <h4 className="text-xs font-black text-[#0E5C44] dark:text-emerald-300 uppercase tracking-wider">
-                      Opsi Jawaban &amp; Kunci Pilihan Ganda
-                    </h4>
-
-                    {['a', 'b', 'c', 'd', 'e'].map((optKey) => {
-                      const fieldKey = `opsi_${optKey}`
-                      const isCorrect = formData.kunci_jawaban === optKey.toUpperCase()
-                      return (
-                        <div key={optKey} className="flex items-center gap-2">
-                          <label className="flex items-center gap-2 cursor-pointer shrink-0">
-                            <input
-                              type="radio"
-                              name="kunci_jawaban_pg"
-                              checked={isCorrect}
-                              onChange={() => setFormData((prev) => ({ ...prev, kunci_jawaban: optKey.toUpperCase() }))}
-                              className="w-4 h-4 text-[#0E5C44] focus:ring-[#0E5C44]"
-                            />
-                            <span
-                              className={`w-6 h-6 rounded-full font-black text-xs flex items-center justify-center ${isCorrect
-                                ? 'bg-[#0E5C44] text-white'
-                                : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
-                                }`}
-                            >
-                              {optKey.toUpperCase()}
+                          <TableCell className="py-2.5 px-3 text-center font-bold text-slate-500">{idx + 1}</TableCell>
+                          <TableCell className="py-2.5 px-3 max-w-xs">
+                            <span className="font-mono text-xs font-extrabold text-emerald-700 dark:text-emerald-400 block">
+                              {q.kode_soal || `SOAL-${idx + 1}`}
                             </span>
-                          </label>
-                          <IconInput
-                            type="text"
-                            placeholder={`Teks Pilihan ${optKey.toUpperCase()}`}
-                            value={formData[fieldKey]}
-                            onChange={(e) => setFormData((prev) => ({ ...prev, [fieldKey]: e.target.value }))}
-                            className="w-full px-3 py-2 text-xs font-semibold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 outline-none focus:border-[#0E5C44]"
-                          />
-                        </div>
-                      )
-                    })}
-                    <p className="text-xs text-slate-500 italic mt-1 font-medium">
-                      * Tandai radio button pada opsi yang menjadi kunci jawaban benar.
-                    </p>
-                  </div>
-                )}
-
-                {/* 2. ESSAY */}
-                {formData.tipe_soal === 'esai' && (
-                  <div className="bg-purple-50/60 dark:bg-purple-950/20 p-4.5 rounded-xl border border-purple-200/80 dark:border-purple-900/50 space-y-2">
-                    <h4 className="text-xs font-black text-purple-800 dark:text-purple-300 uppercase tracking-wider">
-                      Kunci Jawaban / Rubrik Penskoran Essay
-                    </h4>
-                    <IconTextarea
-                      rows={3}
-                      placeholder="Tuliskan kata kunci acuan, poin penting, atau kriteria penilaian..."
-                      value={formData.kunci_jawaban}
-                      onChange={(e) => setFormData((prev) => ({ ...prev, kunci_jawaban: e.target.value }))}
-                      className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 outline-none focus:border-purple-500 leading-relaxed"
-                    />
-                  </div>
-                )}
-
-                {/* 3. BENAR SALAH */}
-                {formData.tipe_soal === 'benar_salah' && (
-                  <div className="bg-blue-50/60 dark:bg-blue-950/20 p-4.5 rounded-xl border border-blue-200/80 dark:border-blue-900/50 space-y-3">
-                    <h4 className="text-xs font-black text-blue-800 dark:text-blue-300 uppercase tracking-wider">
-                      Pernyataan Kunci Jawaban
-                    </h4>
-                    <div className="flex gap-4">
-                      {['Benar', 'Salah'].map((val) => (
-                        <label
-                          key={val}
-                          className={`flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border cursor-pointer font-black text-xs transition-all ${formData.kunci_jawaban === val
-                            ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-sm'
-                            : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-emerald-200/80 dark:border-emerald-800/60'
-                            }`}
-                        >
-                          <input
-                            type="radio"
-                            name="kunci_bs"
-                            checked={formData.kunci_jawaban === val}
-                            onChange={() => setFormData((prev) => ({ ...prev, kunci_jawaban: val }))}
-                            className="hidden"
-                          />
-                          {val === 'Benar' ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
-                          {val}
-                        </label>
+                            <p className="text-slate-800 dark:text-slate-200 font-medium line-clamp-2">{q.pertanyaan}</p>
+                          </TableCell>
+                          <TableCell className="py-2.5 px-3">
+                            {getTipeBadge(q.tipe_soal)}
+                          </TableCell>
+                          <TableCell className="py-2.5 px-3 text-center">
+                            <span className="inline-block px-2 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs">
+                              {q.kunci_jawaban || '-'}
+                            </span>
+                          </TableCell>
+                          <TableCell className="py-2.5 px-3 text-center font-bold text-slate-700 dark:text-slate-300">
+                            {q.poin || 2.5} Poin
+                          </TableCell>
+                          <TableCell className="py-2.5 px-3 text-right">
+                            <div className="flex items-center justify-end gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => handleEditModalQuestionRow(q)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-950 dark:text-blue-300 transition cursor-pointer"
+                                title="Ubah Pertanyaan Ini"
+                              >
+                                <Edit3 className="w-3.5 h-3.5" />
+                                <span>Ubah</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteModalQuestionRow(q.id)}
+                                className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-950 dark:text-rose-300 transition cursor-pointer"
+                                title="Hapus Pertanyaan Ini"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                                <span>Hapus</span>
+                              </button>
+                            </div>
+                          </TableCell>
+                        </TableRow>
                       ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* 4. MENJODOHKAN */}
-                {formData.tipe_soal === 'menjodohkan' && (
-                  <div className="bg-amber-50/60 dark:bg-amber-950/20 p-4.5 rounded-xl border border-amber-200/80 dark:border-amber-900/50 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-xs font-black text-amber-800 dark:text-amber-300 uppercase tracking-wider">
-                        Daftar Pasangan Menjodohkan
-                      </h4>
-                      <button
-                        type="button"
-                        onClick={handleAddPair}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 text-xs rounded-xl bg-amber-600 text-white font-bold hover:bg-amber-700 transition"
-                      >
-                        <Plus className="w-3.5 h-3.5" /> Tambah Pasangan
-                      </button>
-                    </div>
-
-                    {matchingPairs.map((pair, idx) => (
-                      <div key={idx} className="flex items-center gap-2 bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
-                        <span className="text-xs font-black text-amber-700 dark:text-amber-400 w-6 text-center">{idx + 1}.</span>
-                        <IconInput
-                          type="text"
-                          placeholder="Pernyataan / Item Kiri"
-                          value={pair.kiri}
-                          onChange={(e) => handlePairChange(idx, 'kiri', e.target.value)}
-                          className="w-1/2 px-3 py-1.5 text-xs font-semibold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 outline-none"
-                        />
-                        <ArrowRight className="w-4 h-4 text-amber-500 shrink-0" />
-                        <IconInput
-                          type="text"
-                          placeholder="Pasangan / Item Kanan"
-                          value={pair.kanan}
-                          onChange={(e) => handlePairChange(idx, 'kanan', e.target.value)}
-                          className="w-1/2 px-3 py-1.5 text-xs font-semibold rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 outline-none"
-                        />
-                        {matchingPairs.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={() => handleRemovePair(idx)}
-                            className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* Metadata Fields: Poin, Tingkat Kesulitan, Indikator, Pembahasan */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                      Poin / Bobot Soal
-                    </label>
-                    <IconInput
-                      type="number"
-                      step="0.1"
-                      min="0"
-                      max="100"
-                      value={formData.poin}
-                      onChange={(e) => setFormData((prev) => ({ ...prev, poin: parseFloat(e.target.value) || 0 }))}
-                      className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 outline-none focus:border-[#0E5C44]"
-                    />
-                  </div>
-
-                  <div>
-                    <HeroUiModalSelect
-                      label="Tingkat Kesulitan"
-                      value={formData.tingkat_kesulitan}
-                      onChange={(val) => setFormData((prev) => ({ ...prev, tingkat_kesulitan: val }))}
-                      placeholder="Pilih Tingkat Kesulitan"
-                      options={[
-                        { value: 'mudah', label: 'Mudah' },
-                        { value: 'sedang', label: 'Sedang' },
-                        { value: 'sulit', label: 'Sulit' },
-                      ]}
-                    />
-                  </div>
+                    </TableBody>
+                  </TableRoot>
                 </div>
-
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                    Indikator Soal / Kompetensi
-                  </label>
-                  <IconInput
-                    type="text"
-                    placeholder="Contoh: Peserta didik mampu menganalisis Pancasila Sila I..."
-                    value={formData.indikator}
-                    onChange={(e) => setFormData((prev) => ({ ...prev, indikator: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 outline-none focus:border-[#0E5C44]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                    Pembahasan / Penjelasan Jawaban
-                  </label>
-                  <IconTextarea
-                    rows={2}
-                    placeholder="Tuliskan pembahasan singkat atau alasan kunci jawaban..."
-                    value={formData.pembahasan}
-                    onChange={(e) => setFormData((prev) => ({ ...prev, pembahasan: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 outline-none focus:border-[#0E5C44] leading-relaxed"
-                  />
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60">
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      id="statusToggle"
-                      checked={formData.status}
-                      onChange={(e) => setFormData((prev) => ({ ...prev, status: e.target.checked }))}
-                      className="w-4 h-4 text-[#0E5C44] rounded focus:ring-[#0E5C44]"
-                    />
-                    <label htmlFor="statusToggle" className="text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer">
-                      Aktifkan Butir Soal ini di Bank Soal
-                    </label>
-                  </div>
-
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    {editingModalQuestionId ? (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => resetSingleQuestionForm(modalSessionQuestions.length + 1)}
-                          className="px-4 py-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all cursor-pointer"
-                        >
-                          Batal Ubah
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleSaveQuestion(false)}
-                          disabled={isSubmittingForm}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-[#1B2433] text-xs font-bold shadow-md hover:brightness-105 transition-all cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60"
-                        >
-                          <Edit3 className="w-4 h-4" />
-                          <span>Simpan Perubahan Soal</span>
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        {/* Simpan & Selesai Button */}
-                        <button
-                          type="button"
-                          onClick={() => handleSaveQuestion(true)}
-                          disabled={isSubmittingForm}
-                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700 bg-emerald-50/60 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-100 transition-all cursor-pointer"
-                          title="Simpan butir soal ini dan tutup form modal"
-                        >
-                          <CheckCircle2 className="w-4 h-4" />
-                          <span>Simpan &amp; Selesai</span>
-                        </button>
-
-                        {/* Primary: Simpan & Tambah Soal Berikutnya */}
-                        <button
-                          type="button"
-                          onClick={() => handleSaveQuestion(false)}
-                          disabled={isSubmittingForm}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-[#1B2433] text-xs font-bold shadow-md hover:brightness-105 transition-all cursor-pointer active:scale-95 border border-emerald-200/80 dark:border-emerald-800/60"
-                          title={`Simpan soal #${modalSessionQuestions.length + 1} dan langsung siapkan input untuk soal #${modalSessionQuestions.length + 2}`}
-                        >
-                          {isSubmittingForm ? (
-                            <RefreshCw className="w-4 h-4 animate-spin" />
-                          ) : (
-                            <Plus className="w-4 h-4" />
-                          )}
-                          <span>
-                            {modalSessionQuestions.length === 0
-                              ? 'Simpan & Tambah Soal Kedua (#2)'
-                              : `Simpan & Tambah Soal #${modalSessionQuestions.length + 2}`}
-                          </span>
-                        </button>
-                      </>
-                    )}
-                  </div>
-                </div>
-
-                {/* DATATABLE DALAM MODAL: DAFTAR PERTANYAAN TERSIMPAN */}
-                <div className="pt-6 border-t border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                      <h3 className="text-xs font-black text-slate-800 dark:text-white uppercase tracking-wider flex items-center gap-2">
-                        <List className="w-4 h-4 text-[#0E5C44]" />
-                        <span>
-                          Daftar Butir Soal Terdaftar ({modalSessionQuestions.length}
-                          {selectedKisiObj?.jumlah_soal ? ` / ${selectedKisiObj.jumlah_soal}` : ''} Soal)
-                        </span>
-                      </h3>
-                      {selectedKisiObj && (
-                        <p className="text-xs font-medium text-slate-500 mt-0.5">
-                          {selectedKisiObj.judul_kisi} • {selectedKisiObj.subject_name || selectedKisiObj.mata_pelajaran} ({selectedKisiObj.jenis_ujian})
-                        </p>
-                      )}
-                    </div>
-                    {loadingModalQuestions ? (
-                      <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
-                        <RefreshCw className="w-3 h-3 animate-spin text-emerald-600" />
-                        Memuat data database...
-                      </span>
-                    ) : (
-                      <div className="flex items-center gap-2 flex-wrap">
-                        {selectedKisiObj?.jumlah_soal > 0 && (
-                          <span className={`text-xs font-extrabold px-2.5 py-1 rounded-full ${modalSessionQuestions.length >= selectedKisiObj.jumlah_soal
-                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-2 border-emerald-300'
-                            : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-300'
-                            }`}>
-                            {modalSessionQuestions.length >= selectedKisiObj.jumlah_soal
-                              ? 'Target Terpenuhi (100%)'
-                              : `Sisa ${selectedKisiObj.jumlah_soal - modalSessionQuestions.length} Soal Lagi`}
-                          </span>
-                        )}
-                        <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-1 rounded-full border border-emerald-200/60">
-                          {modalSessionQuestions.length} Tersimpan
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => resetSingleQuestionForm(modalSessionQuestions.length + 1)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition active:scale-95 cursor-pointer"
-                          title="Siapkan form untuk mengisi soal baru berikutnya"
-                        >
-                          <Plus className="w-3.5 h-3.5" />
-                          <span>+ Tambah Soal #{modalSessionQuestions.length + 1}</span>
-                        </button>
-                      </div>
-                    )}
-                  </div>
-
-                  {loadingModalQuestions ? (
-                    <div className="p-8 text-center rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-800/30">
-                      <RefreshCw className="w-5 h-5 animate-spin text-emerald-600 mx-auto mb-2" />
-                      <p className="text-xs text-slate-500 font-medium">Memuat butir soal yang tersimpan dari database...</p>
-                    </div>
-                  ) : modalSessionQuestions.length === 0 ? (
-                    <div className="p-6 text-center rounded-xl border border-dashed border-emerald-300 dark:border-emerald-800/60 text-slate-400 text-xs font-medium">
-                      Belum ada butir soal yang tersimpan untuk kisi-kisi ini. Gunakan form di atas lalu tekan <strong>"Simpan &amp; Selesai"</strong> atau <strong>"Simpan &amp; Tambah Soal Kedua (#2)"</strong>.
-                    </div>
-                  ) : (
-                    <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
-                      <TableRoot className="w-full text-left text-xs">
-                        <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
-                          <TableRow>
-                            <TableHead className="py-2.5 px-3 w-10 text-center">#</TableHead>
-                            <TableHead className="py-2.5 px-3">Kode &amp; Pertanyaan</TableHead>
-                            <TableHead className="py-2.5 px-3">Tipe</TableHead>
-                            <TableHead className="py-2.5 px-3 text-center">Kunci</TableHead>
-                            <TableHead className="py-2.5 px-3 text-center">Poin</TableHead>
-                            <TableHead className="py-2.5 px-3 text-right"></TableHead>
-                          </TableRow>
-                        </TableHeader>
-                        <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 bg-white dark:bg-slate-900">
-                          {modalSessionQuestions.map((q, idx) => (
-                            <TableRow
-                              key={q.id || idx}
-                              className={`hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors ${editingModalQuestionId === q.id ? 'bg-amber-50/80 dark:bg-amber-950/30' : ''
-                                }`}
-                            >
-                              <TableCell className="py-2.5 px-3 text-center font-bold text-slate-500">{idx + 1}</TableCell>
-                              <TableCell className="py-2.5 px-3 max-w-xs">
-                                <span className="font-mono text-xs font-extrabold text-emerald-700 dark:text-emerald-400 block">
-                                  {q.kode_soal || `SOAL-${idx + 1}`}
-                                </span>
-                                <p className="text-slate-800 dark:text-slate-200 font-medium line-clamp-2">{q.pertanyaan}</p>
-                              </TableCell>
-                              <TableCell className="py-2.5 px-3">
-                                {getTipeBadge(q.tipe_soal)}
-                              </TableCell>
-                              <TableCell className="py-2.5 px-3 text-center">
-                                <span className="inline-block px-2 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs">
-                                  {q.kunci_jawaban || '-'}
-                                </span>
-                              </TableCell>
-                              <TableCell className="py-2.5 px-3 text-center font-bold text-slate-700 dark:text-slate-300">
-                                {q.poin || 2.5} Poin
-                              </TableCell>
-                              <TableCell className="py-2.5 px-3 text-right">
-                                <div className="flex items-center justify-end gap-1.5">
-                                  <button
-                                    type="button"
-                                    onClick={() => handleEditModalQuestionRow(q)}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-950 dark:text-blue-300 transition cursor-pointer"
-                                    title="Ubah Pertanyaan Ini"
-                                  >
-                                    <Edit3 className="w-3.5 h-3.5" />
-                                    <span>Ubah</span>
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleDeleteModalQuestionRow(q.id)}
-                                    className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-950 dark:text-rose-300 transition cursor-pointer"
-                                    title="Hapus Pertanyaan Ini"
-                                  >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                    <span>Hapus</span>
-                                  </button>
-                                </div>
-                              </TableCell>
-                            </TableRow>
-                          ))}
-                        </TableBody>
-                      </TableRoot>
-                    </div>
-                  )}
-                </div>
-              </form>
+              )}
+            </div>
+          </form>
         </AppModal>
 
         {/* Detail / Preview Modal */}

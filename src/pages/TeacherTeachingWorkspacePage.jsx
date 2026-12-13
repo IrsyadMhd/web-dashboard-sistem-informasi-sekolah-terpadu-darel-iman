@@ -9,6 +9,7 @@ import {
 import PageContainer from '../components/app/PageContainer'
 import AppBreadcrumb from '../components/app/AppBreadcrumb'
 import ActionDropdown from '../components/app/ActionDropdown'
+import TahfizhSetoranModal from '../components/tahfizh/TahfizhSetoranModal'
 import {
   AppModal,
   AppDataTable,
@@ -9508,18 +9509,8 @@ export default function TeacherTeachingWorkspacePage() {
                     </span>
                   </div>
 
-                  <div className={`grid gap-3.5 sm:gap-4 items-stretch ${top5TahfizhStudents.length === 1
-                    ? 'grid-cols-1'
-                    : top5TahfizhStudents.length === 2
-                      ? 'grid-cols-1 sm:grid-cols-2'
-                      : top5TahfizhStudents.length === 3
-                        ? 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3'
-                        : top5TahfizhStudents.length === 4
-                          ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
-                          : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5'
-                    }`}>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3.5 sm:gap-4 items-stretch">
                     {top5TahfizhStudents.map(({ student, latest, totalAyat, completedSurahs, surahDetails = [], totalSetoran, unitName, className }, index) => {
-                      const isSingleTopCard = top5TahfizhStudents.length === 1
                       const getInitials = (name = '') => {
                         return name.split(' ').map((n) => n[0]).filter(Boolean).slice(0, 2).join('').toUpperCase() || 'S'
                       }
@@ -9554,9 +9545,9 @@ export default function TeacherTeachingWorkspacePage() {
                       return (
                         <article
                           key={student.id || index}
-                          className={`group relative flex flex-col justify-between h-full rounded-[22px] p-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${isSingleTopCard ? 'lg:flex-row lg:items-center lg:gap-6 lg:p-5' : ''} ${rankStyle.card}`}
+                          className={`group relative flex flex-col justify-between h-full rounded-[22px] p-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${rankStyle.card}`}
                         >
-                          <div className={isSingleTopCard ? 'lg:w-[32%] lg:shrink-0' : ''}>
+                          <div>
                             {/* Rank Badge & Unit Label */}
                             <div className="flex items-center justify-between gap-1.5 mb-3">
                               <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black whitespace-nowrap shrink-0 ${rankStyle.badge}`}>
@@ -9589,9 +9580,9 @@ export default function TeacherTeachingWorkspacePage() {
                             </div>
                           </div>
 
-                          <div className={`mt-3.5 space-y-3 ${isSingleTopCard ? 'lg:mt-0 lg:flex-1 lg:flex lg:items-center lg:gap-4 lg:space-y-0' : ''}`}>
+                          <div className="mt-3.5 space-y-3">
                             {/* Detail Hafalan Tahfizh (Nama Surah, Ayat, Juz, Total Surah & Total Ayat) */}
-                            <div className={`space-y-2 rounded-xl bg-white/90 dark:bg-slate-800/80 p-3 text-xs border border-emerald-200/80 dark:border-emerald-700/80 ${isSingleTopCard ? 'lg:flex-1' : ''}`}>
+                            <div className="space-y-2 rounded-xl bg-white/90 dark:bg-slate-800/80 p-3 text-xs border border-emerald-200/80 dark:border-emerald-700/80">
                               {/* Nama Surah */}
                               <div className="flex items-center justify-between gap-1 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-1.5">
                                 <span className="text-[10px] font-bold text-slate-400 shrink-0">Nama Surah:</span>
@@ -9646,7 +9637,7 @@ export default function TeacherTeachingWorkspacePage() {
                             </div>
 
                             {/* Action Buttons */}
-                            <div className={`grid grid-cols-2 gap-2 ${isSingleTopCard ? 'lg:w-56 lg:shrink-0' : ''}`}>
+                            <div className="grid grid-cols-2 gap-2">
                               <button
                                 type="button"
                                 onClick={() => openTahfizhDetail(student)}
@@ -13054,9 +13045,21 @@ export default function TeacherTeachingWorkspacePage() {
         </AppModal>
       )}
 
+      {/* MODAL SERAGAM SETORAN TAHFIZH (GURU & MUSYRIF) */}
+      <TahfizhSetoranModal
+        isOpen={showModal && modalType === 'tahfizh'}
+        onClose={() => setShowModal(false)}
+        mode="teacher"
+        students={students}
+        initialStudentId={tahfizhForm.student_id}
+        defaultClassId={getCurrentClassId()}
+        quranSurahs={quranSurahs}
+        onSaved={() => fetchTahfizh()}
+      />
+
       {/* CREATE / EDIT / DELETE MODALS */}
       <AppModal
-        isOpen={showModal}
+        isOpen={showModal && modalType !== 'tahfizh'}
         onClose={() => {
           setShowModal(false)
           setEditingId(null)

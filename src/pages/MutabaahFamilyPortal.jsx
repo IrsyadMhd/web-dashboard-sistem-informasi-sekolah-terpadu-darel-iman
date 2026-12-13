@@ -1425,6 +1425,20 @@ export default function MutabaahFamilyPortal({ mode }) {
                     </tbody>
                   </table>
                 </div>
+                {weeklyReportQuery.data.discipline_summary && Number(weeklyReportQuery.data.discipline_summary.total ?? 0) > 0 && (
+                  <div className="mt-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 text-xs">
+                    <div className="font-extrabold text-slate-800 dark:text-slate-100 mb-1">
+                      Catatan Kedisiplinan ({weeklyReportQuery.data.discipline_summary.positive_count ?? 0} Baik · {weeklyReportQuery.data.discipline_summary.violation_count ?? 0} Pembinaan)
+                    </div>
+                    <ul className="space-y-1">
+                      {(weeklyReportQuery.data.discipline_summary.items || []).slice(0, 5).map((dItem, dIdx) => (
+                        <li key={dIdx} className={dItem.type === 'baik' ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'}>
+                          • [{dItem.date}] {dItem.description}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
 
               {/* 2. Rekap Shalat & Rincian Mutaba'ah */}
@@ -1483,6 +1497,43 @@ export default function MutabaahFamilyPortal({ mode }) {
                     </table>
                   </div>
                 )}
+              </div>
+
+              {/* 3. Kehadiran Mata Pelajaran */}
+              <div>
+                <h5 className="text-xs font-black text-indigo-800 dark:text-indigo-300 uppercase tracking-wider mb-2">
+                  3. Rekapitulasi Kehadiran Mata Pelajaran
+                </h5>
+                <div className="overflow-x-auto rounded-[22px] border-2 border-indigo-200 dark:border-indigo-800/80 shadow-md shadow-indigo-500/10">
+                  <table className="w-full text-center border-collapse text-xs">
+                    <thead className="bg-indigo-50 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200 font-black">
+                      <tr>
+                        <th className="p-2 border-b border-indigo-200 text-left">Mata Pelajaran</th>
+                        <th className="p-2 border-b border-indigo-200">Hadir</th>
+                        <th className="p-2 border-b border-indigo-200">Izin/Sakit</th>
+                        <th className="p-2 border-b border-indigo-200">Alpa</th>
+                        <th className="p-2 border-b border-indigo-200">Persentase</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-indigo-100 dark:divide-indigo-900/40">
+                      {!Array.isArray(weeklyReportQuery.data.subject_attendance) || weeklyReportQuery.data.subject_attendance.length === 0 ? (
+                        <tr className="bg-white dark:bg-slate-900">
+                          <td colSpan={5} className="p-3 text-slate-500">Belum ada catatan presensi mata pelajaran pada periode ini.</td>
+                        </tr>
+                      ) : (
+                        weeklyReportQuery.data.subject_attendance.map((sa, sIdx) => (
+                          <tr key={sIdx} className="bg-white dark:bg-slate-900">
+                            <td className="p-2 text-left font-bold text-slate-800 dark:text-slate-200">{sa.subject_name}</td>
+                            <td className="p-2 font-bold text-emerald-700 dark:text-emerald-300">{(sa.hadir || 0) + (sa.terlambat || 0)}</td>
+                            <td className="p-2 text-amber-600">{(sa.izin || 0) + (sa.sakit || 0)}</td>
+                            <td className="p-2 text-rose-600">{sa.alpa || 0}</td>
+                            <td className="p-2 font-extrabold text-indigo-700 dark:text-indigo-300">{sa.percentage ?? 0}%</td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           ) : null}

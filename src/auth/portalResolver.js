@@ -213,6 +213,7 @@ export const ROLE_LEVELS = {
   ADMIN: 1,
   ADMIN_SISTEM: 1,
   PIMPINAN_YAYASAN: 2,
+  ADMIN_UNIT: 3,
   YAYASAN: 2,
   OPERATOR: 3,
   TATA_USAHA: 3,
@@ -337,18 +338,12 @@ export const isUnitAccessManager = (userOrRoles = []) => {
   const policy = getUserAccessPolicy(userOrRoles)
   if (userOrRoles && !Array.isArray(userOrRoles) && typeof userOrRoles === 'object') {
     const permissions = Array.isArray(userOrRoles.permissions) ? userOrRoles.permissions : []
-    if (permissions.some((p) => ['employee.role_access.manage', 'sistem.hak_akses', 'permission.manage', 'role.manage'].includes(p))) {
-      return true
-    }
-    if (policy?.portal_group && ['education', 'principal'].includes(policy.portal_group)) {
-      return true
-    }
-    const roles = userOrRoles.roles || (userOrRoles.role ? [userOrRoles.role] : [])
-    return hasAnyRole(roles, [...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH])
+    if (permissions.some((p) => ['sistem.hak_akses', 'permission.manage', 'role.manage'].includes(p))) return true
+    return permissions.includes('employee.role_access.manage')
+      && getUserRoleLevel(userOrRoles) <= ROLE_LEVELS.ADMIN_UNIT
+      && policy?.scope_type === 'education_unit'
   }
-  const lvl = getUserRoleLevel(userOrRoles)
-  if (lvl === 4) return true
-  return hasAnyRole(userOrRoles, [...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH])
+  return false
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
