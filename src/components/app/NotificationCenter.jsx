@@ -266,7 +266,12 @@ export default function NotificationCenter({
                           <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                             {item.title}
                           </p>
-                          <p className="text-xs font-medium text-slate-400 dark:text-slate-400 mt-0.5">{item.time}</p>
+                          {(item.body || item.message) && (item.body || item.message) !== item.title && (
+                            <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 mt-0.5 leading-snug">
+                              {item.body || item.message}
+                            </p>
+                          )}
+                          <p className="text-[11px] font-medium text-slate-400 dark:text-slate-400 mt-0.5">{item.time}</p>
                         </div>
                       </div>
                       {item.unread && (
