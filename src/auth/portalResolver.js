@@ -36,6 +36,9 @@ export const ROLES = {
   /** Tingkat 1b — Admin operasional */
   ADMIN: ['Admin'],
 
+  /** Tingkat 3 — Admin Unit Pendidikan (akses penuh khusus cakupan unit sendiri) */
+  ADMIN_UNIT: ['Admin Unit', 'admin_unit', 'admin-unit'],
+
   /**
    * Tingkat 2 — Yayasan.
    * Monitoring multi-unit, akses laporan lintas unit.
@@ -179,6 +182,8 @@ const ROLE_ROUTES = [
   { roles: ROLES.YAYASAN, route: '/dashboard/yayasan' },
   // Tingkat 3 — Divisi Pendidikan (semua sub-divisi)
   { roles: ROLES.DIVISI, route: '/dashboard/divisi-pendidikan' },
+  // Tingkat 3b — Admin Unit Pendidikan (terkunci ke unit sendiri)
+  { roles: ROLES.ADMIN_UNIT, route: '/dashboard/kepala-sekolah' },
   // Tingkat 4 — Kepala Sekolah
   { roles: ROLES.KEPALA_SEKOLAH, route: '/dashboard/kepala-sekolah' },
   // Tingkat 5a — Waka Kurikulum

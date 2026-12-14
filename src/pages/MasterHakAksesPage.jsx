@@ -526,9 +526,18 @@ export default function MasterHakAksesPage() {
   const assignableRoleNames = canManageGlobalAccess
     ? availableRoleNames
     : availableRoleNames.filter((name) => {
+      const norm = String(name || '').toLowerCase().replace(/[\s_-]+/g, '')
+      if (norm === 'adminunit' || norm === 'kepalasekolah') {
+        return false
+      }
       const dbRec = allRoleRecords.find((r) => (typeof r === 'string' ? r : r?.name) === name)
       if (dbRec && typeof dbRec === 'object') {
-        if (dbRec.scope_type === 'global' || dbRec.can_manage_global_access || Number(dbRec.level ?? 99) <= 2) {
+        if (
+          dbRec.scope_type === 'global' ||
+          dbRec.can_manage_global_access ||
+          dbRec.portal_group === 'admin_unit' ||
+          Number(dbRec.level ?? 99) <= 2
+        ) {
           return false
         }
       }
@@ -695,15 +704,15 @@ export default function MasterHakAksesPage() {
       return
     }
     setSelectedRole({
-      name: 'Admin Unit Pendidikan',
-      description: 'Pengelola akses pegawai dan role operasional dalam satu unit pendidikan.',
+      name: 'Admin Unit',
+      description: 'Admin Unit Pendidikan — akses penuh operasional, akademik, keuangan, & hak akses khusus dalam cakupan unit pendidikannya sendiri.',
       level: 3,
       scope_type: 'education_unit',
-      portal_group: 'staff',
-      default_route: '/dashboard',
+      portal_group: 'admin_unit',
+      default_route: '/dashboard/kepala-sekolah',
       is_read_only: false,
       can_switch_unit: false,
-      is_above_tu: false,
+      is_above_tu: true,
       can_manage_global_access: false,
       use_custom_menu_access: false,
       permissions: [unitAccessPermission],
@@ -1206,7 +1215,7 @@ export default function MasterHakAksesPage() {
                   <div>
                     <h2 className="text-sm font-black text-slate-900 dark:text-white">Konfigurasi Admin Unit Pendidikan</h2>
                     <p className="mt-1 max-w-3xl text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                      Admin Unit berada pada tingkat tata kelola unit di atas Kepala Sekolah. Ia dapat mengatur akses pegawai dalam unitnya; role Operator dan Tata Usaha tetap di luar pengelolaannya.
+                      Admin Unit memiliki kendali penuh khusus di dalam unit pendidikannya sendiri (termasuk mengatur akses staf, TU, Operator, Guru, dan Musyrif unitnya) tanpa dapat melihat unit lain atau mengubah akses global.
                     </p>
                   </div>
                 </div>
@@ -2005,7 +2014,7 @@ function RoleFormModal({
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700 disabled:opacity-50"
+            className="h-9.5 px-4 rounded-xl bg-white hover:bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/60 dark:text-emerald-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-emerald-200 dark:border-emerald-800 disabled:opacity-50"
           >
             <X className="size-4" strokeWidth={2} />
             <span>Batal</span>
@@ -2515,7 +2524,7 @@ function PermissionFormModal({ isOpen, onClose, onSubmit, isSubmitting = false }
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700 disabled:opacity-50"
+            className="h-9.5 px-4 rounded-xl bg-white hover:bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/60 dark:text-emerald-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-emerald-200 dark:border-emerald-800 disabled:opacity-50"
           >
             <X className="size-4" strokeWidth={2} />
             <span>Batal</span>
@@ -2713,7 +2722,7 @@ function PegawaiRoleModal({
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700 disabled:opacity-50"
+            className="h-9.5 px-4 rounded-xl bg-white hover:bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/60 dark:text-emerald-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-emerald-200 dark:border-emerald-800 disabled:opacity-50"
           >
             <X className="size-4" strokeWidth={2} />
             <span>Batal</span>
@@ -2872,15 +2881,15 @@ function PegawaiRoleModal({
             )}
           </AppSelect>
 
-          {/* Status Role Information Pill */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200/80 bg-slate-50/80 px-3 py-2 text-xs dark:border-emerald-800/60 dark:bg-slate-900/50">
+          {/* Status Role Information */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/50 px-3 py-2 text-xs dark:border-emerald-800/60 dark:bg-emerald-950/30">
             <div className="flex items-center gap-2">
               <Shield className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span className="font-bold text-slate-800 dark:text-slate-200">
+              <span className="font-bold text-emerald-950 dark:text-emerald-100">
                 Status Role: <span className="text-emerald-700 dark:text-emerald-300">{roleName}</span>
               </span>
             </div>
-            <span className={cn('rounded-lg px-2 py-0.5 text-[10px] font-extrabold border', activeRoleGroup.badgeColor)}>
+            <span className="rounded-lg px-2.5 py-0.5 text-[10px] font-extrabold border border-emerald-300 bg-white text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200">
               {activeRoleGroup.label} • {defaultRolePermCount} Wewenang Standar
             </span>
           </div>
@@ -2903,7 +2912,7 @@ function PegawaiRoleModal({
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="rounded-full bg-emerald-600 text-white px-2.5 py-0.5 text-[10px] font-black shadow-2xs">
+              <span className="rounded-lg bg-emerald-600 text-white px-2.5 py-1 text-[10px] font-black shadow-2xs">
                 {selectedPerms.length} Izin Aktif
               </span>
               <button
@@ -3036,11 +3045,11 @@ function PegawaiRoleModal({
               <label className="block text-xs font-bold text-emerald-950 dark:text-emerald-200">
                 Tugas / Peran Tambahan (Bisa Dipilih Satu-Satu)
               </label>
-              <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-900/60 px-2 py-0.5 rounded-full">
-                Modular RBAC
+              <span className="text-[10px] font-extrabold text-emerald-800 dark:text-emerald-200 bg-white dark:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-700 px-2.5 py-0.5 rounded-lg">
+                Multi-Role Unit
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-3 leading-relaxed">
+            <p className="text-xs text-emerald-800/80 dark:text-emerald-300/80 mb-3 leading-relaxed">
               Centang peran di bawah jika pegawai merangkap tugas (misal: Guru Mapel yang juga Guru Tahfizh, Pembimbing Mutaba'ah, atau Musyrif Asrama).
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -3051,10 +3060,10 @@ function PegawaiRoleModal({
                     key={r}
                     onClick={() => handleToggleAdditionalRole(r)}
                     className={cn(
-                      'flex items-center gap-2.5 p-2.5 rounded-xl border text-xs font-semibold cursor-pointer transition-all select-none',
+                      'flex items-center gap-2.5 p-2.5 rounded-xl border text-xs font-bold cursor-pointer transition-all select-none',
                       isChecked
-                        ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-white text-emerald-900 shadow-xs dark:border-emerald-800/60 dark:bg-slate-900 dark:text-emerald-200'
-                        : 'border-emerald-200/80 bg-slate-50/60 text-slate-700 hover:bg-white dark:border-emerald-800/60 dark:bg-slate-900/40 dark:text-slate-300'
+                        ? 'border-emerald-500 bg-emerald-100/80 text-emerald-950 shadow-xs dark:border-emerald-600 dark:bg-emerald-900/50 dark:text-emerald-100'
+                        : 'border-emerald-200/80 bg-white text-emerald-900 hover:bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200'
                     )}
                   >
                     <input

@@ -435,6 +435,7 @@ export default function StudentPortalPage({ section = 'ringkasan' }) {
  const [startingId, setStartingId] = useState(null)
  const [session, setSession] = useState(null)
  const [portalRecords, setPortalRecords] = useState([])
+ const [tahfizhMeta, setTahfizhMeta] = useState({ exams: [], achievement: null, pending_home_murajaah: null })
  const [permissionsRecords, setPermissionsRecords] = useState([])
  const [examGridsRecords, setExamGridsRecords] = useState([])
  const [resultsData, setResultsData] = useState(null)
@@ -524,6 +525,13 @@ export default function StudentPortalPage({ section = 'ringkasan' }) {
  setPanelLoading(true)
  setPortalRecords([])
  api.get(`/portal/${activeTab}`).then((response) => {
+ if (activeTab === 'tahfizh') {
+ setTahfizhMeta({
+ exams: Array.isArray(response.data?.exams) ? response.data.exams : [],
+ achievement: response.data?.achievement || null,
+ pending_home_murajaah: response.data?.pending_home_murajaah || null,
+ })
+ }
  setPortalRecords(activeTab === 'grades' ? (response.data?.data || null) : unwrapList(response))
  }).catch((err) => setError(err.response?.data?.message || 'Data belum berhasil dimuat.')).finally(() => setPanelLoading(false))
  }, [activeTab])
@@ -925,7 +933,14 @@ const KpiCardPastelStyles = {
  )}
 
  {!panelLoading && activeTab === 'tahfizh' && (
- <TahfizhWorkspace logs={portalRecords} target={dashboard?.tahfizh_target} loading={panelLoading} />
+ <TahfizhWorkspace
+ logs={portalRecords}
+ exams={tahfizhMeta.exams}
+ achievement={tahfizhMeta.achievement}
+ pendingHomeMurajaah={tahfizhMeta.pending_home_murajaah || dashboard?.pending_home_murajaah}
+ target={dashboard?.tahfizh_target}
+ loading={panelLoading}
+ />
  )}
 
  {!panelLoading && activeTab === 'grades' && (

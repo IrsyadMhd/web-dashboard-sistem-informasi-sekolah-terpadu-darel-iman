@@ -1919,50 +1919,48 @@ export default function UserAccountManagement({
  </div>
  </div>
 
- {/* Toolbar Baris 3: Filter Bar (Hero UI Chips & Unit Selector) */}
- <div className="bg-white dark:bg-[#1B2433] border-b border-emerald-200/80 dark:border-emerald-800/60 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
- {/* Hero UI Chip Filter Kategori */}
+ {/* Toolbar Baris 3: Filter Bar (Tombol Kategori Peran & Filter Unit) */}
+ <div className="bg-emerald-50/35 dark:bg-[#1B2433] border-b border-emerald-200/80 dark:border-emerald-800/60 p-3 sm:p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+ {/* Filter Kategori Peran (Tanpa Pill & Tanpa Warna Abu-abu) */}
  <div className="flex items-center gap-1.5 flex-wrap">
- <span className="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider mr-1 flex items-center gap-1">
- <Filter className="size-3 text-emerald-600" />
+ <span className="text-xs font-black text-emerald-800 dark:text-emerald-300 uppercase tracking-wider mr-1 inline-flex items-center gap-1.5 shrink-0">
+ <Filter className="size-3.5 text-emerald-600" />
  <span>Peran:</span>
  </span>
 
  {[
- { id: 'semua', label: 'Semua', icon: Users, color: 'default' },
- { id: 'orangtua', label: 'Orang Tua / Wali', icon: HeartHandshake, color: 'success' },
- { id: 'siswa', label: 'Siswa / Santri', icon: GraduationCap, color: 'primary' },
- { id: 'guru', label: 'Guru / Pendidik', icon: Briefcase, color: 'warning' },
- { id: 'pegawai', label: 'Pegawai / Staf', icon: Building2, color: 'default' },
- { id: 'standalone', label: 'Admin Standalone', icon: ShieldCheck, color: 'secondary' },
+ { id: 'semua', label: 'Semua', icon: Users },
+ { id: 'orangtua', label: 'Orang Tua / Wali', icon: HeartHandshake },
+ { id: 'siswa', label: 'Siswa / Santri', icon: GraduationCap },
+ { id: 'guru', label: 'Guru / Pendidik', icon: Briefcase },
+ { id: 'pegawai', label: 'Pegawai / Staf', icon: Building2 },
+ { id: 'standalone', label: 'Admin Standalone', icon: ShieldCheck },
  ].map((cat) => {
  const Icon = cat.icon
  const isSelected = categoryFilter === cat.id
  return (
- <HeroChip
+ <button
  key={cat.id}
- size="sm"
- variant={isSelected ? 'solid' : 'bordered'}
- color={isSelected ? cat.color : 'default'}
+ type="button"
  onClick={() => {
  setCategoryFilter(cat.id)
  setPage(1)
  }}
- className={`inline-flex items-center gap-1.5 cursor-pointer font-bold transition-all text-xs select-none hover:scale-105 active:scale-95 ${
+ className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer select-none active:scale-95 whitespace-nowrap ${
  isSelected
- ? 'shadow-xs ring-1 ring-emerald-500/30'
- : 'border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-emerald-500'
+ ? 'bg-emerald-600 border-emerald-600 text-white shadow-xs'
+ : 'bg-white border-emerald-200/90 text-emerald-900 hover:bg-emerald-50 hover:border-emerald-400 dark:bg-emerald-950/30 dark:border-emerald-800/70 dark:text-emerald-200 dark:hover:bg-emerald-900/50'
  }`}
  >
- <Icon className="size-3.5 shrink-0" />
+ <Icon className={`size-3.5 shrink-0 ${isSelected ? 'text-white' : 'text-emerald-600 dark:text-emerald-400'}`} />
  <span>{cat.label}</span>
- </HeroChip>
+ </button>
  )
  })}
  </div>
 
  {/* Filter Unit Pendidikan (Termasuk Unit Pendidikan Anak) */}
- <div className="flex items-center gap-2 shrink-0">
+ <div className="flex items-center gap-2 shrink-0 flex-wrap sm:flex-nowrap">
  <HeroUiFilterSelect
  value={selectedUnitFilter}
  onChange={(val) => {
@@ -1981,25 +1979,23 @@ export default function UserAccountManagement({
  ariaLabel="Filter unit pendidikan akun"
  size="sm"
  searchable
- className="w-full sm:w-auto min-w-[200px]"
+ className="w-full sm:w-auto min-w-[210px]"
  />
 
  {(categoryFilter !== 'semua' || selectedUnitFilter !== '' || search) && (
- <HeroButton
- size="sm"
- variant="light"
- color="danger"
+ <button
+ type="button"
  onClick={() => {
  setCategoryFilter('semua')
  setSelectedUnitFilter('')
  setSearch('')
  setPage(1)
  }}
- className="text-xs font-bold gap-1 h-8 rounded-xl cursor-pointer"
+ className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 dark:border-rose-800/70 dark:bg-rose-950/40 dark:text-rose-300 text-xs font-bold transition-all cursor-pointer active:scale-95 whitespace-nowrap"
  >
- <RotateCcw className="size-3" />
+ <RotateCcw className="size-3.5" />
  <span>Atur Ulang</span>
- </HeroButton>
+ </button>
  )}
  </div>
  </div>
