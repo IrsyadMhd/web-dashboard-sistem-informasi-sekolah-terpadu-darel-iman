@@ -177,6 +177,7 @@ export default function DashboardLayout() {
   const portalGroup = accessPolicy?.portal_group || null
   const hasRole = (...names) => names.some((name) => roles.some((role) => String(role).toLowerCase().replace(/[\s_-]+/g, '') === String(name).toLowerCase().replace(/[\s_-]+/g, '')))
   const hasFullMenuAccess = portalGroup === 'super_admin' || portalGroup === 'admin' || userLevel === ROLE_LEVELS.ADMIN_SISTEM || hasRole('Super Admin', 'Admin') // Level 1
+  const isAdminUnit = portalGroup === 'admin_unit' || (!hasFullMenuAccess && hasRole('Admin Unit', 'admin_unit'))
   const can = (...names) => hasFullMenuAccess || names.some((name) => permissions.includes(name))
   const isTataUsaha = portalGroup ? (portalGroup === 'tu' || portalGroup === 'operator') : (userLevel === ROLE_LEVELS.OPERATOR || hasRole('Tata Usaha', 'TU', 'tu', 'tata_usaha')) // Level 3
   const isKepalaSekolah = portalGroup ? portalGroup === 'principal' : (userLevel === ROLE_LEVELS.KEPALA_SEKOLAH || hasRole('Kepala Sekolah', 'kepala_sekolah', 'KepalaSekolah', 'kepsek')) // Level 4
@@ -644,9 +645,47 @@ export default function DashboardLayout() {
       return true
     }
 
+    // 0b. Sembunyikan menu khusus Pusat/Global/Yayasan untuk role Admin Unit
+    if (
+      isAdminUnit &&
+      (mod?.id === 'yayasan' ||
+        to === '/dashboard/yayasan' ||
+        to.startsWith('/dashboard/yayasan/') ||
+        to === '/dashboard/divisi-pendidikan' ||
+        to.startsWith('/dashboard/divisi-pendidikan/') ||
+        to === '/dashboard/pemantauan' ||
+        to.startsWith('/dashboard/pemantauan/') ||
+        to === '/dashboard/system-monitor' ||
+        to.startsWith('/dashboard/system-monitor/') ||
+        to === '/dashboard/koneksi-api-mobile' ||
+        to === '/dashboard/master-opsi-bisnis' ||
+        to === '/dashboard/audit-log' ||
+        to.startsWith('/dashboard/audit-log/') ||
+        to === '/dashboard/education-units' ||
+        to === '/dashboard/master-data/unit-pendidikan' ||
+        to === '/dashboard/laporan-lintas-unit' ||
+        to.startsWith('/dashboard/laporan-lintas-unit/'))
+    ) {
+      return true
+    }
+
     // 1. Kontekstual Asrama vs Non-Pesantren (Presentational Filter)
-    // Unit non-pesantren tidak memiliki asrama/ibadah santri, sehingga tautan ibadah santri asrama disembunyikan
-    if (!isPesantrenUnit && !hasFullMenuAccess && (to === '/dashboard/absensi-ibadah' || to.startsWith('/dashboard/absensi-ibadah/')) && !to.startsWith('/dashboard/absensi-ibadah-siswa')) {
+    // Unit non-pesantren tidak memiliki asrama/musyrif/ibadah santri, sehingga tautan keasramaan disembunyikan
+    if (
+      !isPesantrenUnit &&
+      !hasFullMenuAccess &&
+      (
+        ((to === '/dashboard/absensi-ibadah' || to.startsWith('/dashboard/absensi-ibadah/')) && !to.startsWith('/dashboard/absensi-ibadah-siswa')) ||
+        to === '/dashboard/musyrif' ||
+        to.startsWith('/dashboard/musyrif/') ||
+        to === '/musyrif/workspace' ||
+        to.startsWith('/musyrif/') ||
+        to === '/dashboard/asrama' ||
+        to.startsWith('/dashboard/asrama/') ||
+        to === '/dashboard/perizinan-santri' ||
+        to.startsWith('/dashboard/perizinan-santri/')
+      )
+    ) {
       return true
     }
 

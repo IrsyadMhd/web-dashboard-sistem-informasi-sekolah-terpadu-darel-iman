@@ -156,10 +156,11 @@ function PortalRootRedirect() {
     return <Navigate to={dbRoute} replace />
   }
   const isSuperAdminOrStaff =
-    ['super_admin', 'admin', 'foundation', 'education', 'principal', 'waka', 'tu', 'operator', 'teacher', 'musyrif', 'staff'].includes(user?.access_policy?.portal_group) ||
+    ['super_admin', 'admin', 'admin_unit', 'foundation', 'education', 'principal', 'waka', 'tu', 'operator', 'teacher', 'musyrif', 'staff'].includes(user?.access_policy?.portal_group) ||
     hasAnyRole(roles, [
       ...ROLES.SUPER_ADMIN,
       ...ROLES.ADMIN,
+      ...ROLES.ADMIN_UNIT,
       ...ROLES.YAYASAN,
       ...ROLES.DIVISI,
       ...ROLES.KEPALA_SEKOLAH,
