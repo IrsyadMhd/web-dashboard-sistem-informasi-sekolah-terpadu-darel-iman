@@ -165,6 +165,7 @@ export default function DisciplinePointManagementPage() {
  const [studentsList, setStudentsList] = useState([])
  const [studentsLoading, setStudentsLoading] = useState(false)
  const [modalUnitFilter, setModalUnitFilter] = useState('all')
+ const [modalCategoryType, setModalCategoryType] = useState('violation') // 'violation' | 'achievement'
  const [modalCategoryCluster, setModalCategoryCluster] = useState('all')
  const [modalCategorySearch, setModalCategorySearch] = useState('')
  const [studentSearchInput, setStudentSearchInput] = useState('')
@@ -406,9 +407,11 @@ export default function DisciplinePointManagementPage() {
  ]
  }, [selectedUnitId, classesList])
 
- // Filter Kategori/Pasal Dinamis untuk Modal
+ // Filter Kategori/Pasal Dinamis untuk Modal (Pelanggaran vs Prestasi/Positif)
  const filteredModalCategories = useMemo(() => {
  return categories.filter((c) => {
+ const isAchievement = String(c.type || '').toLowerCase() === 'achievement'
+ const matchType = modalCategoryType === 'achievement' ? isAchievement : !isAchievement
  const matchCluster = modalCategoryCluster === 'all' || c.cluster === modalCategoryCluster
  const s = modalCategorySearch.toLowerCase().trim()
  const matchSearch =
@@ -418,9 +421,9 @@ export default function DisciplinePointManagementPage() {
  (c.rule_name || '').toLowerCase().includes(s) ||
  (c.violation_detail || '').toLowerCase().includes(s) ||
  String(c.pasal_number || '').includes(s)
- return matchCluster && matchSearch
+ return matchType && matchCluster && matchSearch
  })
- }, [categories, modalCategoryCluster, modalCategorySearch])
+ }, [categories, modalCategoryType, modalCategoryCluster, modalCategorySearch])
 
  // Opsi Butir Pelanggaran & Prestasi untuk HeroUiFilterSelect di Modal
  const modalCategoryOptions = useMemo(() => {
@@ -782,14 +785,14 @@ export default function DisciplinePointManagementPage() {
  icon: Scale,
  targetTab: 'rules',
  theme: {
- card: 'border-emerald-200/80 !bg-indigo-100/90 hover:!bg-indigo-200/70 hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:shadow-sm dark:border-emerald-800/60 dark:!bg-indigo-950/50',
- glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
- iconBox: '!bg-indigo-600 !text-white shadow-sm',
- tag: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300',
- title: 'text-indigo-800 dark:text-indigo-400',
- val: 'text-indigo-900 dark:text-indigo-100',
- sub: 'text-indigo-700/85 dark:text-indigo-300/80',
- cta: 'text-indigo-700 dark:text-indigo-400',
+ card: 'border-emerald-200/80 bg-white hover:bg-emerald-50/40 hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:shadow-sm dark:border-emerald-800/60 dark:bg-slate-900',
+ glow: 'bg-emerald-400/15 group-hover:bg-emerald-400/25',
+ iconBox: '!bg-emerald-600 !text-white shadow-sm',
+ tag: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300',
+ title: 'text-emerald-800 dark:text-emerald-400',
+ val: 'text-emerald-950 dark:text-emerald-100',
+ sub: 'text-emerald-700/85 dark:text-emerald-300/80',
+ cta: 'text-emerald-700 dark:text-emerald-400',
  },
  },
  ].map((card) => {
@@ -798,7 +801,7 @@ export default function DisciplinePointManagementPage() {
  'sp-aktif': 'amber',
  'kasus-berat': 'rose',
  'selesai-dibina': 'teal',
- 'katalog-aturan': 'indigo',
+ 'katalog-aturan': 'emerald',
  }
  return (
  <KpiStatCard
@@ -1063,7 +1066,7 @@ export default function DisciplinePointManagementPage() {
  <ShieldCheck className="w-8 h-8 text-emerald-600" />
  </div>
 
- <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-xs font-black mb-2 shadow-2xs">
+ <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-xs font-black mb-2 shadow-2xs">
  <Sparkles className="w-3.5 h-3.5 text-emerald-600" /> Status Disiplin: Kondusif & Tertib
  </span>
 
@@ -1529,7 +1532,7 @@ export default function DisciplinePointManagementPage() {
             <button
               type="button"
               onClick={() => setIsInputModalOpen(false)}
-              className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
+              className="h-9.5 px-4 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 dark:bg-slate-900 dark:hover:bg-emerald-950/40 dark:text-emerald-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-emerald-200 dark:border-emerald-800/60"
             >
               <X className="size-4" strokeWidth={2} />
               <span>Batal</span>
@@ -1547,7 +1550,7 @@ export default function DisciplinePointManagementPage() {
       >
         <form id="discipline-violation-form" onSubmit={handleSubmitViolation} className="space-y-5 text-xs">
  {/* SEKSI 1: IDENTIFIKASI SANTRI / SISWA */}
- <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
+ <div className="p-4 rounded-xl bg-emerald-50/35 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
  <div className="flex items-center justify-between">
  <div className="flex items-center gap-2">
  <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#059669] text-white text-[10px] font-black">1</span>
@@ -1717,12 +1720,46 @@ export default function DisciplinePointManagementPage() {
  </div>
 
  {/* SEKSI 2: PILIH ATURAN & PASAL BUKU SAKU */}
- <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
+ <div className="p-4 rounded-xl bg-emerald-50/35 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
+ <div className="flex items-center justify-between gap-2 flex-wrap">
  <div className="flex items-center gap-2">
- <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#059669] text-white text-[10px] font-black">2</span>
+ <span className="flex items-center justify-center w-5 h-5 rounded-lg bg-[#059669] text-white text-[10px] font-black">2</span>
  <h4 className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200">
- Pilih Butir Pelanggaran Buku Saku Resmi <span className="text-rose-500">*</span>
+ {modalCategoryType === 'achievement' ? 'Pilih Butir Prestasi / Positif (+)' : 'Pilih Butir Pelanggaran Buku Saku (-)'} <span className="text-rose-500">*</span>
  </h4>
+ </div>
+ <div className="inline-flex rounded-lg border border-emerald-200 bg-white p-0.5 dark:bg-slate-900 dark:border-emerald-800">
+ <button
+ type="button"
+ onClick={() => {
+ setModalCategoryType('violation')
+ setSelectedCategory(null)
+ setViolationForm((prev) => ({ ...prev, category_id: '', points: 0 }))
+ }}
+ className={`px-3 py-1 rounded-md text-[11px] font-black transition-all cursor-pointer ${
+ modalCategoryType === 'violation'
+ ? 'bg-rose-600 text-white shadow-2xs'
+ : 'text-slate-600 hover:text-rose-700 dark:text-slate-300'
+ }`}
+ >
+ Pelanggaran (-)
+ </button>
+ <button
+ type="button"
+ onClick={() => {
+ setModalCategoryType('achievement')
+ setSelectedCategory(null)
+ setViolationForm((prev) => ({ ...prev, category_id: '', points: 0 }))
+ }}
+ className={`px-3 py-1 rounded-md text-[11px] font-black transition-all cursor-pointer ${
+ modalCategoryType === 'achievement'
+ ? 'bg-emerald-600 text-white shadow-2xs'
+ : 'text-slate-600 hover:text-emerald-700 dark:text-slate-300'
+ }`}
+ >
+ Prestasi / Positif (+)
+ </button>
+ </div>
  </div>
 
  {/* Filter Kluster & Search Kata Kunci */}
@@ -1831,7 +1868,7 @@ export default function DisciplinePointManagementPage() {
  </div>
 
  {/* SEKSI 3: DETAIL WAKTU, LOKASI & KRONOLOGI */}
- <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
+ <div className="p-4 rounded-xl bg-emerald-50/35 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
  <div className="flex items-center gap-2">
  <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#059669] text-white text-[10px] font-black">3</span>
  <h4 className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200">
@@ -1935,7 +1972,7 @@ export default function DisciplinePointManagementPage() {
             <button
               type="button"
               onClick={() => setIsSummaryModalOpen(false)}
-              className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
+              className="h-9.5 px-4 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 dark:bg-slate-900 dark:hover:bg-emerald-950/40 dark:text-emerald-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-emerald-200 dark:border-emerald-800/60"
             >
               <X className="size-4" strokeWidth={2} />
               <span>Tutup</span>
@@ -2031,15 +2068,15 @@ export default function DisciplinePointManagementPage() {
 
  {/* Breakdown 4 Kluster */}
  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs text-center">
- <div className="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60">
  <span className="text-slate-500 text-[10px] font-bold block">A. Umum</span>
- <span className="text-base font-black text-blue-700 dark:text-blue-300">
+ <span className="text-base font-black text-emerald-800 dark:text-emerald-300">
  {summaryData.breakdown_by_cluster?.peraturan_umum || 0} Poin
  </span>
  </div>
- <div className="p-3 rounded-xl bg-purple-50 dark:bg-purple-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60">
  <span className="text-slate-500 text-[10px] font-bold block">B. Kelas & Halaqoh</span>
- <span className="text-base font-black text-purple-700 dark:text-purple-300">
+ <span className="text-base font-black text-teal-800 dark:text-teal-300">
  {summaryData.breakdown_by_cluster?.kelas_halaqoh || 0} Poin
  </span>
  </div>
@@ -2123,7 +2160,7 @@ export default function DisciplinePointManagementPage() {
             <button
               type="button"
               onClick={() => setIsLetterModalOpen(false)}
-              className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
+              className="h-9.5 px-4 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 dark:bg-slate-900 dark:hover:bg-emerald-950/40 dark:text-emerald-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-emerald-200 dark:border-emerald-800/60"
             >
               <X className="size-4" strokeWidth={2} />
               <span>Batal</span>
@@ -2220,7 +2257,7 @@ export default function DisciplinePointManagementPage() {
               <button
                 type="button"
                 onClick={() => setIsCategoryModalOpen(false)}
-                className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
+                className="h-9.5 px-4 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 dark:bg-slate-900 dark:hover:bg-emerald-950/40 dark:text-emerald-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-emerald-200 dark:border-emerald-800/60"
               >
                 <X className="size-4" strokeWidth={2} />
                 <span>Batal</span>

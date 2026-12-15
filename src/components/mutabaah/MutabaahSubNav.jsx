@@ -17,8 +17,22 @@ export function MutabaahSubNav() {
 	const { pathname } = useLocation()
 	const navigate = useNavigate()
 	const user = useAuthStore((state) => state.user)
-	const roles = user?.roles || []
-	const isTU = roles.some((r) => typeof r === 'string' && /tata usaha|\btu\b/i.test(r))
+	const roles = (user?.roles || []).map((r) => (typeof r === 'string' ? r : r?.name || ''))
+	const permissions = Array.isArray(user?.permissions) ? user.permissions : []
+
+	const canManageMasterMutabaah =
+		roles.some((r) => /super\s*admin|admin|kepala\s*sekolah|kepsek|tata\s*usaha|\btu\b|operator|divisi|yayasan/i.test(r)) ||
+		permissions.some((p) =>
+			[
+				'mutabaah.agenda.create',
+				'mutabaah.agenda.manage',
+				'mutabaah.template.create',
+				'mutabaah.template.manage',
+				'mutabaah.supervisor.manage',
+				'mutabaah.create',
+				'sistem.master_data',
+			].includes(p)
+		)
 
 	const navItems = [
 		{
@@ -27,35 +41,35 @@ export function MutabaahSubNav() {
 			icon: LayoutDashboard,
 			end: true,
 		},
-		...(!isTU
+		{
+			id: '/dashboard/mutabaah/rekap',
+			label: 'Rekap',
+			icon: FileSpreadsheet,
+		},
+		...(canManageMasterMutabaah
 			? [
 					{
-						id: '/dashboard/mutabaah/rekap',
-						label: 'Rekap',
-						icon: FileSpreadsheet,
+						id: '/dashboard/mutabaah/rincian-agenda',
+						label: 'Item Agenda',
+						icon: CalendarDays,
+					},
+					{
+						id: '/dashboard/mutabaah/template-agenda',
+						label: 'Template Agenda',
+						icon: FileCode2,
+					},
+					{
+						id: '/dashboard/mutabaah/assign-template',
+						label: 'Assign Template',
+						icon: BookmarkPlus,
+					},
+					{
+						id: '/dashboard/mutabaah/assign-pembimbing',
+						label: 'Assign Pembimbing',
+						icon: UserCheck,
 					},
 			  ]
 			: []),
-		{
-			id: '/dashboard/mutabaah/rincian-agenda',
-			label: 'Item Agenda',
-			icon: CalendarDays,
-		},
-		{
-			id: '/dashboard/mutabaah/template-agenda',
-			label: 'Template Agenda',
-			icon: FileCode2,
-		},
-		{
-			id: '/dashboard/mutabaah/assign-template',
-			label: 'Assign Template',
-			icon: BookmarkPlus,
-		},
-		{
-			id: '/dashboard/mutabaah/assign-pembimbing',
-			label: 'Assign Pembimbing',
-			icon: UserCheck,
-		},
 		{
 			id: '/dashboard/mutabaah/monitoring-orang-tua',
 			label: 'Monitoring Ortu',
