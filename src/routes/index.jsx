@@ -845,8 +845,8 @@ const router = createBrowserRouter([
             path: 'divisi-pendidikan',
             element: (
               <PermissionElement
-                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH]}
-                any={['dashboard.divisi-pendidikan.view', 'foundation.dashboard.view', 'dashboard.kepala-sekolah.view', 'divisi.monitoring']}
+                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH]}
+                any={['dashboard.divisi-pendidikan.view', 'dashboard.kepala-sekolah.view', 'divisi.monitoring']}
               >
                 <BungkusLazy>
                   <DivisiPendidikanDashboardPage />
@@ -858,8 +858,8 @@ const router = createBrowserRouter([
             path: 'divisi-pendidikan/workspace',
             element: (
               <PermissionElement
-                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH]}
-                any={['dashboard.divisi-pendidikan.view', 'foundation.dashboard.view', 'dashboard.kepala-sekolah.view', 'divisi.monitoring']}
+                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH]}
+                any={['dashboard.divisi-pendidikan.view', 'dashboard.kepala-sekolah.view', 'divisi.monitoring']}
               >
                 <BungkusLazy>
                   <DivisiPendidikanWorkspacePage />

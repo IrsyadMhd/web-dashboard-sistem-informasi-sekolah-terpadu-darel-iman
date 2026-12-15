@@ -100,9 +100,18 @@ export default function DisciplinePointManagementPage() {
  }, [user])
 
  const isAdmin = useMemo(() => {
- const adminRoles = ['Super Admin', 'Superadmin', 'super_admin', 'Admin', 'admin', 'Tata Usaha', 'tu', 'TU', 'tata_usaha', 'Operator']
+ const adminRoles = ['Super Admin', 'Superadmin', 'super_admin', 'Admin', 'admin', 'Admin Unit', 'admin_unit', 'Tata Usaha', 'tu', 'TU', 'tata_usaha', 'Operator']
  return userRoles.some((r) => adminRoles.includes(r))
  }, [userRoles])
+
+ const canRecordDiscipline = useMemo(() => {
+ if (isAdmin) return true
+ const isFoundationReadOnly = userRoles.some((r) => /yayasan/i.test(r)) && !userRoles.some((r) => /super\s*admin|admin\s*unit|kepala\s*sekolah|guru|musyrif|waka|tata\s*usaha|operator/i.test(r))
+ if (isFoundationReadOnly) return false
+ const perms = Array.isArray(user?.permissions) ? user.permissions : []
+ if (perms.includes('discipline.point.manage')) return true
+ return userRoles.some((r) => /guru|wali\s*kelas|musyrif|pembimbing|waka|kepala\s*sekolah|divisi/i.test(r))
+ }, [isAdmin, userRoles, user])
 
  const isMusyrif = useMemo(() => {
  return userRoles.some((r) => ['Musyrif', 'musyrif', 'Musyrifah', 'musyrifah', 'Musyrif Asrama'].includes(r))
@@ -671,10 +680,10 @@ export default function DisciplinePointManagementPage() {
  theme="emerald"
  actions={
  <PageToolbarActions
- primaryAction={{
+ primaryAction={canRecordDiscipline ? {
  label: 'Catat Pelanggaran',
  onClick: () => setIsInputModalOpen(true),
- }}
+ } : undefined}
  >
  {isAdmin && (
  <SquircleActionButton
@@ -912,12 +921,14 @@ export default function DisciplinePointManagementPage() {
  Total {pagination.total || 0} Kasus
  </span>
 
+ {canRecordDiscipline && (
  <PageToolbarActions
  primaryAction={{
  label: 'Catat Pelanggaran',
  onClick: () => setIsInputModalOpen(true),
  }}
  />
+ )}
  </div>
  </div>
 
@@ -1079,6 +1090,7 @@ export default function DisciplinePointManagementPage() {
  </p>
 
  <div className="mt-5 flex items-center gap-2">
+ {canRecordDiscipline && (
  <HeroButton
  size="sm"
  color="primary"
@@ -1089,6 +1101,7 @@ export default function DisciplinePointManagementPage() {
  >
  Catat Pelanggaran
  </HeroButton>
+ )}
 
  {(selectedCluster !== 'all' || selectedLevel !== 'all' || selectedUnitId !== 'all' || searchInput || sortBy !== 'date_desc') && (
  <HeroButton

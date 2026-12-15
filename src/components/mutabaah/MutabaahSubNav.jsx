@@ -20,19 +20,24 @@ export function MutabaahSubNav() {
 	const roles = (user?.roles || []).map((r) => (typeof r === 'string' ? r : r?.name || ''))
 	const permissions = Array.isArray(user?.permissions) ? user.permissions : []
 
+	const isFoundationOrDivisiOnly =
+		roles.some((r) => /yayasan|divisi|kepala\s*bidang/i.test(r)) &&
+		!roles.some((r) => /super\s*admin|^admin$|admin\s*unit|kepala\s*sekolah|kepsek|tata\s*usaha|\btu\b|operator/i.test(r))
+
 	const canManageMasterMutabaah =
-		roles.some((r) => /super\s*admin|admin|kepala\s*sekolah|kepsek|tata\s*usaha|\btu\b|operator|divisi|yayasan/i.test(r)) ||
-		permissions.some((p) =>
-			[
-				'mutabaah.agenda.create',
-				'mutabaah.agenda.manage',
-				'mutabaah.template.create',
-				'mutabaah.template.manage',
-				'mutabaah.supervisor.manage',
-				'mutabaah.create',
-				'sistem.master_data',
-			].includes(p)
-		)
+		!isFoundationOrDivisiOnly &&
+		(roles.some((r) => /super\s*admin|admin|kepala\s*sekolah|kepsek|tata\s*usaha|\btu\b|operator/i.test(r)) ||
+			permissions.some((p) =>
+				[
+					'mutabaah.agenda.create',
+					'mutabaah.agenda.manage',
+					'mutabaah.template.create',
+					'mutabaah.template.manage',
+					'mutabaah.supervisor.manage',
+					'mutabaah.create',
+					'sistem.master_data',
+				].includes(p)
+			))
 
 	const navItems = [
 		{
