@@ -355,7 +355,10 @@ function PermissionElement({ any = [], roles: allowedRoles = [], deniedRoles = [
   const permissions = user?.permissions || []
   const isSuperAdmin = getUserRoleLevel(user) === ROLE_LEVELS.SUPER_ADMIN || hasAnyRole(roles, ['Super Admin', 'SuperAdmin', 'super_admin']) // Level 1
   const explicitPathAllowed = isDbPathAllowed(user, location.pathname)
-  const hasPermission = any.length === 0 || any.some((permission) => permissions.includes(permission))
+  // If `roles` is specified without `any`, do NOT treat empty `any` as universal permission!
+  const hasPermission = any.length > 0
+    ? any.some((permission) => permissions.includes(permission))
+    : allowedRoles.length === 0
   const hasRoleMatch = allowedRoles.length > 0 && hasAnyRole(roles, allowedRoles)
 
   const policy = user?.access_policy || null
@@ -539,7 +542,7 @@ const router = createBrowserRouter([
         path: '/portal-guru',
         element: (
           <RouteRole
-            allow={['Guru', 'Guru Mata Pelajaran', 'Guru PAI', 'Pembimbing', 'Wali Kelas', 'Guru Tahfizh', 'Guru BK', 'Musyrif', 'Musyrifah', 'Musyrif / Musyrifah', 'Kepala Sekolah', 'kepala_sekolah', 'KepalaSekolah', 'kepsek', 'Divisi Pendidikan', 'divisi_pendidikan', 'Kepala Bidang Pendidikan', 'Yayasan', 'Ketua Yayasan', 'ketua_yayasan', 'sekretaris_yayasan', 'bendahara_yayasan', 'pengurus_yayasan', 'Pengurus Yayasan', 'Pengurus', 'Super Admin', 'SuperAdmin', 'Admin']}
+            allow={[...ROLES.ADMIN_UNIT, 'Guru', 'Guru Mata Pelajaran', 'Guru PAI', 'Pembimbing', 'Wali Kelas', 'Guru Tahfizh', 'Guru BK', 'Musyrif', 'Musyrifah', 'Musyrif / Musyrifah', 'Kepala Sekolah', 'kepala_sekolah', 'KepalaSekolah', 'kepsek', 'Divisi Pendidikan', 'divisi_pendidikan', 'Kepala Bidang Pendidikan', 'Yayasan', 'Ketua Yayasan', 'ketua_yayasan', 'sekretaris_yayasan', 'bendahara_yayasan', 'pengurus_yayasan', 'Pengurus Yayasan', 'Pengurus', 'Super Admin', 'SuperAdmin', 'Admin']}
             deny={[]}
           >
             <BungkusLazy>
@@ -740,7 +743,7 @@ const router = createBrowserRouter([
         path: '/dashboard',
         element: (
           <RouteRole allow={[
-            ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN,
+            ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.ADMIN_UNIT,
             ...ROLES.YAYASAN,
             ...ROLES.DIVISI,
             ...ROLES.KEPALA_SEKOLAH,
@@ -769,7 +772,7 @@ const router = createBrowserRouter([
             path: 'yayasan/laporan/prestasi',
             element: (
               <PermissionElement
-                roles={[...ROLES.KEPALA_SEKOLAH, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.WAKA_KESISWAAN, ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN]}
+                roles={[...ROLES.KEPALA_SEKOLAH, ...ROLES.ADMIN_UNIT, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.WAKA_KESISWAAN, ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN]}
                 any={['kesiswaan.rekap_prestasi', 'kesiswaan.prestasi_rekapitulasi', 'report.prestasi.view', 'report.view', 'foundation.report.view', 'dashboard.pemantauan.lihat']}
               >
                 <BungkusLazy>
@@ -842,8 +845,8 @@ const router = createBrowserRouter([
             path: 'divisi-pendidikan',
             element: (
               <PermissionElement
-                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH]}
-                any={['dashboard.divisi-pendidikan.view', 'foundation.dashboard.view', 'dashboard.kepala-sekolah.view', 'divisi.monitoring']}
+                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH]}
+                any={['dashboard.divisi-pendidikan.view', 'dashboard.kepala-sekolah.view', 'divisi.monitoring']}
               >
                 <BungkusLazy>
                   <DivisiPendidikanDashboardPage />
@@ -855,8 +858,8 @@ const router = createBrowserRouter([
             path: 'divisi-pendidikan/workspace',
             element: (
               <PermissionElement
-                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH]}
-                any={['dashboard.divisi-pendidikan.view', 'foundation.dashboard.view', 'dashboard.kepala-sekolah.view', 'divisi.monitoring']}
+                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.DIVISI, ...ROLES.KEPALA_SEKOLAH]}
+                any={['dashboard.divisi-pendidikan.view', 'dashboard.kepala-sekolah.view', 'divisi.monitoring']}
               >
                 <BungkusLazy>
                   <DivisiPendidikanWorkspacePage />
@@ -1303,7 +1306,7 @@ const router = createBrowserRouter([
             path: 'tata-tertib',
             element: (
               <PermissionElement
-                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.TATA_USAHA, ...ROLES.GURU, ...ROLES.MUSYRIF, ...ROLES.KEPALA_SEKOLAH, ...ROLES.DIVISI, ...ROLES.WAKA]}
+                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.ADMIN_UNIT, ...ROLES.TATA_USAHA, ...ROLES.GURU, ...ROLES.MUSYRIF, ...ROLES.KEPALA_SEKOLAH, ...ROLES.DIVISI, ...ROLES.WAKA]}
                 any={['discipline.point.view', 'discipline.point.manage', 'sistem.master_data', 'dormitory.view', 'asrama.activity.view', 'dashboard.guru.view', 'dashboard.musyrif.view', 'dashboard.kepala-sekolah.view', 'dashboard.divisi-pendidikan.view']}
               >
                 <BungkusLazy>
@@ -1316,7 +1319,7 @@ const router = createBrowserRouter([
             path: 'master/tata-tertib',
             element: (
               <PermissionElement
-                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.TATA_USAHA, ...ROLES.GURU, ...ROLES.MUSYRIF, ...ROLES.KEPALA_SEKOLAH, ...ROLES.DIVISI, ...ROLES.WAKA]}
+                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.ADMIN_UNIT, ...ROLES.TATA_USAHA, ...ROLES.GURU, ...ROLES.MUSYRIF, ...ROLES.KEPALA_SEKOLAH, ...ROLES.DIVISI, ...ROLES.WAKA]}
                 any={['discipline.point.view', 'discipline.point.manage', 'sistem.master_data', 'dormitory.view', 'asrama.activity.view', 'dashboard.guru.view', 'dashboard.musyrif.view', 'dashboard.kepala-sekolah.view', 'dashboard.divisi-pendidikan.view']}
               >
                 <BungkusLazy>
@@ -1329,7 +1332,7 @@ const router = createBrowserRouter([
             path: 'kesantrian/tata-tertib',
             element: (
               <PermissionElement
-                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.TATA_USAHA, ...ROLES.GURU, ...ROLES.MUSYRIF, ...ROLES.KEPALA_SEKOLAH, ...ROLES.DIVISI, ...ROLES.WAKA]}
+                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.ADMIN_UNIT, ...ROLES.TATA_USAHA, ...ROLES.GURU, ...ROLES.MUSYRIF, ...ROLES.KEPALA_SEKOLAH, ...ROLES.DIVISI, ...ROLES.WAKA]}
                 any={['discipline.point.view', 'discipline.point.manage', 'sistem.master_data', 'dormitory.view', 'asrama.activity.view', 'dashboard.guru.view', 'dashboard.musyrif.view', 'dashboard.kepala-sekolah.view', 'dashboard.divisi-pendidikan.view']}
               >
                 <BungkusLazy>
@@ -1342,7 +1345,7 @@ const router = createBrowserRouter([
             path: 'kedisiplinan',
             element: (
               <PermissionElement
-                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.TATA_USAHA, ...ROLES.GURU, ...ROLES.MUSYRIF, ...ROLES.KEPALA_SEKOLAH, ...ROLES.DIVISI, ...ROLES.WAKA]}
+                roles={[...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.ADMIN_UNIT, ...ROLES.TATA_USAHA, ...ROLES.GURU, ...ROLES.MUSYRIF, ...ROLES.KEPALA_SEKOLAH, ...ROLES.DIVISI, ...ROLES.WAKA]}
                 any={['discipline.point.view', 'discipline.point.manage', 'sistem.master_data', 'dormitory.view', 'asrama.activity.view', 'dashboard.guru.view', 'dashboard.musyrif.view', 'dashboard.kepala-sekolah.view', 'dashboard.divisi-pendidikan.view']}
               >
                 <BungkusLazy>
@@ -1429,16 +1432,19 @@ const router = createBrowserRouter([
                   'tahfizh.input_setoran_harian',
                   'tahfizh.monitoring_target',
                   'tahfizh.laporan_target',
+                  'teacher.tahfizh.view',
                   'dashboard.guru-tahfizh.view',
                   'dashboard.kepala-sekolah.view',
                   'dashboard.divisi-pendidikan.view',
                 ]}
                 roles={[
-                  ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN,
+                  ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.ADMIN_UNIT,
                   ...ROLES.YAYASAN,
                   ...ROLES.DIVISI,
                   ...ROLES.KEPALA_SEKOLAH,
                   ...ROLES.WAKA,
+                  ...ROLES.TATA_USAHA,
+                  ...ROLES.MUSYRIF,
                   ...ROLES.GURU,
                 ]}
               >
@@ -1456,16 +1462,19 @@ const router = createBrowserRouter([
                   'tahfizh.view',
                   'tahfizh.monitoring_target',
                   'tahfizh.laporan_target',
+                  'teacher.tahfizh.view',
                   'dashboard.guru-tahfizh.view',
                   'dashboard.kepala-sekolah.view',
                   'dashboard.divisi-pendidikan.view',
                 ]}
                 roles={[
-                  ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN,
+                  ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN, ...ROLES.ADMIN_UNIT,
                   ...ROLES.YAYASAN,
                   ...ROLES.DIVISI,
                   ...ROLES.KEPALA_SEKOLAH,
                   ...ROLES.WAKA,
+                  ...ROLES.TATA_USAHA,
+                  ...ROLES.MUSYRIF,
                   ...ROLES.GURU,
                 ]}
               >
@@ -1811,7 +1820,7 @@ const router = createBrowserRouter([
           {
             path: 'mutabaah/rekap',
             element: (
-              <PermissionElement deniedRoles={['Tata Usaha', 'TU', 'tu', 'tata_usaha', ...ROLES.ORANG_TUA, ...ROLES.SISWA]}>
+              <PermissionElement deniedRoles={[...ROLES.ORANG_TUA, ...ROLES.SISWA]}>
                 <BungkusLazy>
                   <MutabaahRecapPage />
                 </BungkusLazy>

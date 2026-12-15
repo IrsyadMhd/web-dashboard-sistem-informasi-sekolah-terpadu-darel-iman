@@ -1149,7 +1149,7 @@ export default function DashboardLayout() {
     if (k === 'pengaturan') return { id: 'admin', title: 'PENGATURAN SISTEM' }
     if (['dashboard', 'master-data'].includes(k)) return { id: 'admin', title: 'ADMIN & MASTER DATA' }
     if (['akademik', 'lms', 'presensi'].includes(k)) return { id: 'sekolah', title: 'SEKOLAH, AKADEMIK & LMS' }
-    if (k === 'mutabaah') return { id: 'tahfizh', title: 'TAHFIZH, MUTABAAH & ASRAMA' }
+    if (k === 'mutabaah') return { id: 'tahfizh', title: 'TAHFIZH, MUTABAAH & KEDISIPLINAN' }
     if (['laporan', 'keuangan'].includes(k)) return { id: 'eksekutif', title: 'YAYASAN, LAPORAN & KEUANGAN' }
     return { id: 'admin', title: 'LAINNYA' }
   }

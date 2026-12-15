@@ -2242,7 +2242,8 @@ export default function KepalaSekolahDashboardPage() {
  className="w-full"
  />
 
- {/* 2. Monitoring Divisi - Sky Blue Theme */}
+ {/* 2. Monitoring Divisi - Hanya untuk Global/Divisi Pendidikan (bukan Kepsek/Admin Unit) */}
+ {(currentAuthUser?.roles || []).some((r) => /super\s*admin|yayasan|divisi|kepala\s*bidang/i.test(typeof r === 'string' ? r : r?.name || '')) && (
  <QuickAccessCard
  layout="vertical"
  tone="sky"
@@ -2252,6 +2253,7 @@ export default function KepalaSekolahDashboardPage() {
  onClick={() => navigate('/dashboard/monitoring-divisi')}
  className="w-full"
  />
+ )}
 
  {/* 3. Rekap Kehadiran - Emerald Green Theme */}
  <QuickAccessCard

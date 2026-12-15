@@ -114,10 +114,22 @@ export default function TahfizhTargetSettingPage() {
  { value: 'regular', label: 'Reguler' },
  ], [])
 
- const filterUnitOptions = useMemo(() => [
- { value: 'all', label: 'Semua Unit (Global & Spesifik)' },
- ...(options.units || []).map((u) => ({ value: String(u.id), label: u.name }))
- ], [options.units])
+ const isUnitLocked = (options.units || []).length === 1
+
+ const filterUnitOptions = useMemo(() => {
+  const unitItems = (options.units || []).map((u) => ({ value: String(u.id), label: u.name }))
+  if (unitItems.length === 1) return unitItems
+  return [
+   { value: 'all', label: 'Semua Unit (Global & Spesifik)' },
+   ...unitItems,
+  ]
+ }, [options.units])
+
+ useEffect(() => {
+  if ((options.units || []).length === 1 && selectedUnit === 'all') {
+   setSelectedUnit(String(options.units[0].id))
+  }
+ }, [options.units, selectedUnit])
 
  const formLevelOptions = useMemo(() => [
  { value: '', label: 'Semua Jenjang' },
@@ -436,13 +448,15 @@ export default function TahfizhTargetSettingPage() {
               <HeroUiFilterSelect
                 value={selectedUnit}
                 onChange={(val) => {
+                  if (isUnitLocked) return
                   setSelectedUnit(val)
                   setCurrentPage(1)
                 }}
                 options={filterUnitOptions}
-                placeholder="Semua Unit"
+                disabled={isUnitLocked}
+                placeholder={isUnitLocked ? (options.units[0]?.name || 'Unit Anda') : 'Semua Unit'}
                 icon={BookOpen}
-                searchable={filterUnitOptions.length > 5}
+                searchable={!isUnitLocked && filterUnitOptions.length > 5}
                 size="lg"
                 className="!w-full !block"
                 popoverWidth="min-w-[220px]"

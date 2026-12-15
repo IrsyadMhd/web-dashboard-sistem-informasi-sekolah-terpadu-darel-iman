@@ -51,11 +51,13 @@ export function TahfizhSubNav() {
  },
  ] : []),
  ...(!(isParent || isStudent) ? [
+ ...(!isTeacher ? [
  {
  id: '/dashboard/monitoring-tahfizh-ibadah-non-pesantren',
  label: 'Monitor Non-Ponpes',
  icon: Activity,
  },
+ ] : []),
  {
  id: '/dashboard/tahfizh/pengaturan-target',
  label: 'Pengaturan Target KPI',
