@@ -106,7 +106,7 @@ export default function DisciplinePointManagementPage() {
 
  const canRecordDiscipline = useMemo(() => {
  if (isAdmin) return true
- const isFoundationReadOnly = userRoles.some((r) => /yayasan/i.test(r)) && !userRoles.some((r) => /super\s*admin|admin\s*unit|kepala\s*sekolah|guru|musyrif|waka|tata\s*usaha|operator/i.test(r))
+ const isFoundationReadOnly = userRoles.some((r) => /yayasan/i.test(r)) && !userRoles.some((r) => /super\s*admin|admin\s*unit|kepala\s*sekolah|\bguru\b|\bmusyrif\b|\bwaka\b|tata\s*usaha|\boperator\b/i.test(r))
  if (isFoundationReadOnly) return false
  const perms = Array.isArray(user?.permissions) ? user.permissions : []
  if (perms.includes('discipline.point.manage')) return true
