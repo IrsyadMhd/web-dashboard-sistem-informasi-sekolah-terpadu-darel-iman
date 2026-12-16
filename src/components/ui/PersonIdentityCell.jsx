@@ -2,16 +2,17 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import PersonAvatar from './PersonAvatar'
 
-export function PersonIdentityCell({
+export const PersonIdentityCell = React.forwardRef(function PersonIdentityCell({
 	src,
 	name,
 	subtitle,
 	size = 'table',
 	avatarShape = 'circle',
 	className = '',
-}) {
+	...props
+}, ref) {
 	return (
-		<div className={`flex items-center gap-3 ${className}`}>
+		<div ref={ref} className={`flex items-center gap-3 ${className}`} {...props}>
 			<PersonAvatar src={src} name={name} size={size} shape={avatarShape} />
 			<div className="flex flex-col min-w-0">
 				<span className="font-semibold text-slate-900 dark:text-slate-100 truncate text-xs" title={typeof name === 'string' ? name : undefined}>
@@ -25,7 +26,7 @@ export function PersonIdentityCell({
 			</div>
 		</div>
 	)
-}
+})
 
 PersonIdentityCell.propTypes = {
 	src: PropTypes.string,

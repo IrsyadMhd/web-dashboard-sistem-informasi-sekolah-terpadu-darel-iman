@@ -22,20 +22,63 @@ const badgeSizeMap = {
 	xxl: 'size-4.5 bottom-1 right-1',
 }
 
+const FALLBACK_GRADIENTS = [
+	'from-emerald-600 to-teal-600',
+	'from-sky-600 to-blue-600',
+	'from-violet-600 to-purple-600',
+	'from-amber-500 to-orange-500',
+	'from-rose-600 to-red-600',
+	'from-cyan-600 to-teal-600',
+]
+
+function getDeterministicGradient(name) {
+	if (!name) return FALLBACK_GRADIENTS[0]
+	const sum = String(name).split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0)
+	return FALLBACK_GRADIENTS[sum % FALLBACK_GRADIENTS.length]
+}
+
+export function getInitialsFromName(name) {
+	if (!name) return ''
+	const parts = String(name)
+		.replace(/^\[[^\]]+\]\s*/, '')
+		.replace(/^\([^)]+\)\s*/, '')
+		.trim()
+		.split(/\s+/)
+		.filter(Boolean)
+	if (parts.length === 0) return ''
+	if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase()
+	return (parts[0][0] + parts[1][0]).toUpperCase()
+}
+
 export function Avatar({ className, size = 'md', src, name, children, ...props }) {
+	const [imgError, setImgError] = React.useState(false)
+	React.useEffect(() => {
+		setImgError(false)
+	}, [src])
+
+	const hasValidSrc = Boolean(src) && !imgError
+	const toneGrad = getDeterministicGradient(name)
+	const initials = getInitialsFromName(name)
+
 	return (
 		<div
 			className={cn(
-				'relative inline-flex shrink-0 items-center justify-center rounded-full bg-emerald-50 font-bold select-none text-emerald-700 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/80',
+				'relative inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br font-extrabold select-none text-white border border-white/30 dark:border-emerald-700/60 shadow-xs overflow-hidden',
+				toneGrad,
 				sizeMap[size] || sizeMap.md,
 				className
 			)}
 			{...props}
 		>
-			{src ? (
-				<img src={src} alt={name || 'Avatar'} className="h-full w-full object-cover rounded-full overflow-hidden" />
+			{hasValidSrc ? (
+				<img
+					src={src}
+					alt={name || 'Avatar'}
+					onError={() => setImgError(true)}
+					className="h-full w-full object-cover rounded-full overflow-hidden"
+				/>
 			) : (
-				children || (name ? name.slice(0, 2).toUpperCase() : <User className="size-1/2 opacity-80" />)
+				children || (initials ? <span>{initials}</span> : <User className="size-1/2 text-white" />)
 			)}
 		</div>
 	)
@@ -43,15 +86,27 @@ export function Avatar({ className, size = 'md', src, name, children, ...props }
 
 export function AvatarFallback({ className, children, ...props }) {
 	return (
-		<span className={cn('flex h-full w-full items-center justify-center font-bold uppercase rounded-full overflow-hidden', className)} {...props}>
+		<span className={cn('flex h-full w-full items-center justify-center font-extrabold uppercase rounded-full overflow-hidden text-white', className)} {...props}>
 			{children}
 		</span>
 	)
 }
 
 export function AvatarImage({ className, src, alt = 'Avatar', ...props }) {
-	if (!src) return null
-	return <img src={src} alt={alt} className={cn('h-full w-full object-cover rounded-full overflow-hidden', className)} {...props} />
+	const [broken, setBroken] = React.useState(false)
+	React.useEffect(() => {
+		setBroken(false)
+	}, [src])
+	if (!src || broken) return null
+	return (
+		<img
+			src={src}
+			alt={alt}
+			onError={() => setBroken(true)}
+			className={cn('h-full w-full object-cover rounded-full overflow-hidden', className)}
+			{...props}
+		/>
+	)
 }
 
 export function AvatarBadge({ className, status = 'online', size = 'md', ...props }) {
@@ -89,7 +144,7 @@ export function AvatarGroupCount({ count, className, ...props }) {
 	return (
 		<span
 			className={cn(
-				'relative flex size-8 items-center justify-center rounded-full bg-emerald-50 text-xs font-bold text-emerald-800 ring-2 ring-white dark:bg-emerald-950/40 dark:text-slate-200 dark:ring-slate-900',
+				'relative flex size-8 items-center justify-center rounded-full bg-emerald-600 text-xs font-extrabold text-white ring-2 ring-white dark:ring-slate-900 shadow-xs',
 				className
 			)}
 			{...props}

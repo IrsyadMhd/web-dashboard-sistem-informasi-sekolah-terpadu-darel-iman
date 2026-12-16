@@ -51,12 +51,14 @@ import {
     PageContainer,
     AppDataTable,
     HeroUiHeader,
-    KpiStatCard
+    KpiStatCard,
+    AppEmptyState
 } from '../components/app'
 import PageToolbarActions from '../components/app/PageToolbarActions'
 import { SquircleActionButton } from '../components/master-data'
 import { Button } from '../components/ui/button'
 import { Badge } from '../components/ui/badge'
+import HeroUiFilterSelect from '../components/ui/HeroUiFilterSelect'
 import {
     Alert,
     AlertContent,
@@ -64,23 +66,6 @@ import {
     AlertIndicator,
     AlertTitle
 } from '../components/ui/alert'
-import {
-    Select,
-    SelectTrigger,
-    SelectValue,
-    SelectContent,
-    SelectItem,
-    SelectLabel
-} from '../components/ui/select'
-import {
-    Dialog,
-    DialogHeader,
-    DialogTitle,
-    DialogDescription,
-    DialogBody,
-    DialogFooter,
-    DialogClose
-} from '../components/ui/dialog'
 import { Avatar, AvatarFallback } from '../components/ui/avatar'
 import SkeletonDashboard from '../components/dashboard/SkeletonDashboard'
 import ErrorState from '../components/dashboard/ErrorState'
@@ -148,36 +133,36 @@ const getRoleBadgeProps = (roleStr) => {
     if (r.includes('super') || r.includes('admin')) {
         return {
             color: 'secondary',
-            className: 'text-[9px] font-bold h-5 px-1.5 shrink-0 bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/40'
+            className: 'text-[9px] font-extrabold h-5 px-2 shrink-0 bg-violet-600 text-white shadow-2xs'
         }
     }
     if (r.includes('guru') || r.includes('pengajar') || r.includes('teacher') || r.includes('kepala') || r.includes('kepsek')) {
         return {
             color: 'primary',
-            className: 'text-[9px] font-bold h-5 px-1.5 shrink-0 bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/40'
+            className: 'text-[9px] font-extrabold h-5 px-2 shrink-0 bg-sky-600 text-white shadow-2xs'
         }
     }
     if (r.includes('musyrif') || r.includes('pembina') || r.includes('asrama')) {
         return {
             color: 'primary',
-            className: 'text-[9px] font-bold h-5 px-1.5 shrink-0 bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/40'
+            className: 'text-[9px] font-extrabold h-5 px-2 shrink-0 bg-teal-600 text-white shadow-2xs'
         }
     }
     if (r.includes('ortu') || r.includes('orang tua') || r.includes('wali')) {
         return {
             color: 'warning',
-            className: 'text-[9px] font-bold h-5 px-1.5 shrink-0 bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/40'
+            className: 'text-[9px] font-extrabold h-5 px-2 shrink-0 bg-amber-500 text-white shadow-2xs'
         }
     }
     if (r.includes('siswa') || r.includes('santri')) {
         return {
             color: 'success',
-            className: 'text-[9px] font-bold h-5 px-1.5 shrink-0 bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/40'
+            className: 'text-[9px] font-extrabold h-5 px-2 shrink-0 bg-emerald-600 text-white shadow-2xs'
         }
     }
     return {
         color: 'default',
-        className: 'text-[9px] font-bold h-5 px-1.5 shrink-0 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
+        className: 'text-[9px] font-extrabold h-5 px-2 shrink-0 bg-slate-700 text-white shadow-2xs'
     }
 }
 
@@ -724,13 +709,11 @@ export default function SuperAdminDashboardPage() {
 
                         <div className="p-5 sm:p-6">
                             {recentLogins.length === 0 ? (
-                                <div className="text-center py-8 flex flex-col items-center justify-center">
-                                    <div className="size-12 rounded-2xl bg-emerald-600 flex items-center justify-center text-white mb-2 shadow-xs">
-                                        <UserX className="size-6 text-white" />
-                                    </div>
-                                    <p className="text-xs font-bold text-slate-700 dark:text-slate-300">Belum ada sesi login terkini</p>
-                                    <p className="text-[11px] text-slate-400 mt-0.5">Riwayat autentikasi pengguna akan tercatat otomatis saat sesi dimulai.</p>
-                                </div>
+                                <AppEmptyState
+                                    icon={UserX}
+                                    title="Belum Ada Sesi Login Terkini"
+                                    description="Riwayat autentikasi pengguna akan tercatat otomatis saat sesi dimulai."
+                                />
                             ) : (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5">
                                     {recentLogins.slice(0, 8).map((userItem, idx) => (
@@ -749,11 +732,10 @@ export default function SuperAdminDashboardPage() {
                                             }}
                                             className="relative overflow-hidden flex items-start gap-3 p-3.5 rounded-2xl border-2 border-emerald-500/25 dark:border-emerald-700/40 bg-slate-50/70 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-slate-800/80 hover:border-emerald-500/50 hover:shadow-md transition-all duration-200 cursor-pointer group active:scale-[0.98]"
                                         >
-                                            <Avatar className="size-10 rounded-xl bg-emerald-600 text-white font-black text-xs shrink-0 shadow-xs group-hover:scale-105 transition-transform mt-0.5">
-                                                <AvatarFallback className="text-white font-black">
-                                                    {(userItem.name || 'U').substring(0, 2).toUpperCase()}
-                                                </AvatarFallback>
-                                            </Avatar>
+                                            <Avatar
+                                                name={userItem.name}
+                                                className="size-10 rounded-xl font-black text-xs shrink-0 shadow-xs group-hover:scale-105 transition-transform mt-0.5"
+                                            />
                                             <div className="min-w-0 flex-1">
                                                 <p
                                                     className="w-full font-extrabold text-slate-800 dark:text-slate-100 text-xs truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors"
@@ -823,152 +805,106 @@ export default function SuperAdminDashboardPage() {
                         <div className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                             {/* Dropdown Unit Pendidikan */}
                             <div className="min-w-0">
-                                <SelectLabel>Pilihan Unit Sekolah</SelectLabel>
-                                <Select
+                                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">
+                                    Pilihan Unit Sekolah
+                                </label>
+                                <HeroUiFilterSelect
                                     value={String(selectedUnit)}
-                                    onChange={(val) => {
-                                        setSelectedUnit(val ? String(val) : 'semua')
-                                    }}
-                                >
-                                    <SelectTrigger className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white hover:border-emerald-400 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-bold shadow-xs cursor-pointer min-w-0">
-                                        <SelectValue placeholder="Semua Unit Pendidikan" />
-                                    </SelectTrigger>
-                                    <SelectContent className="z-50 overflow-y-auto bg-white dark:bg-card-dark border border-emerald-200/90 dark:border-emerald-800/80 rounded-xl shadow-xl p-1 min-w-[var(--trigger-width)] w-auto max-w-[min(calc(100vw-2rem),24rem)]">
-                                        <SelectItem
-                                            id="semua"
-                                            value="semua"
-                                            className="text-[11px] font-medium py-2 px-2.5 rounded-lg text-emerald-950 dark:text-emerald-100 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/70 transition whitespace-normal text-left leading-snug cursor-pointer"
-                                            title={`Semua Unit Pendidikan (${availableUnits.length} Unit)`}
-                                        >
-                                            Semua Unit Pendidikan ({availableUnits.length} Unit)
-                                        </SelectItem>
-                                        {availableUnits.map((unit) => (
-                                            <SelectItem
-                                                key={unit.id}
-                                                id={String(unit.id)}
-                                                value={String(unit.id)}
-                                                className="text-[11px] font-medium py-2 px-2.5 rounded-lg text-emerald-950 dark:text-emerald-100 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/70 transition whitespace-normal text-left leading-snug cursor-pointer"
-                                                title={`${unit.name} (${unit.code})`}
-                                            >
-                                                {unit.name} ({unit.code})
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
+                                    onChange={(val) => setSelectedUnit(val ? String(val) : 'semua')}
+                                    placeholder="Semua Unit Pendidikan"
+                                    ariaLabel="Pilihan Unit Sekolah"
+                                    icon={Building2}
+                                    searchable={availableUnits.length > 5}
+                                    options={[
+                                        { value: 'semua', label: `Semua Unit Pendidikan (${availableUnits.length} Unit)` },
+                                        ...availableUnits.map((unit) => ({
+                                            value: String(unit.id),
+                                            label: `${unit.name} (${unit.code})`,
+                                        })),
+                                    ]}
+                                />
                             </div>
 
                             {/* Dropdown Tahun Ajaran */}
                             <div className="min-w-0">
-                                <SelectLabel>Tahun Ajaran</SelectLabel>
-                                <Select
+                                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">
+                                    Tahun Ajaran
+                                </label>
+                                <HeroUiFilterSelect
                                     value={String(selectedAcademicYear)}
-                                    onChange={(val) => {
-                                        setSelectedAcademicYear(val ? String(val) : 'semua')
-                                    }}
-                                >
-                                    <SelectTrigger className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white hover:border-emerald-400 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-bold shadow-xs cursor-pointer min-w-0">
-                                        <SelectValue placeholder="Semua Tahun Ajaran" />
-                                    </SelectTrigger>
-                                    <SelectContent className="z-50 overflow-y-auto bg-white dark:bg-card-dark border border-emerald-200/90 dark:border-emerald-800/80 rounded-xl shadow-xl p-1 min-w-[var(--trigger-width)] w-auto max-w-[min(calc(100vw-2rem),24rem)]">
-                                        <SelectItem
-                                            id="semua"
-                                            value="semua"
-                                            className="text-[11px] font-medium py-2 px-2.5 rounded-lg text-emerald-950 dark:text-emerald-100 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/70 transition whitespace-normal text-left leading-snug cursor-pointer"
-                                            title="Semua Tahun Ajaran"
-                                        >
-                                            Semua Tahun Ajaran
-                                        </SelectItem>
-                                        {availableAcademicYears.map((year) => (
-                                            <SelectItem
-                                                key={year.id}
-                                                id={String(year.id)}
-                                                value={String(year.id)}
-                                                className="text-[11px] font-medium py-2 px-2.5 rounded-lg text-emerald-950 dark:text-emerald-100 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/70 transition whitespace-normal text-left leading-snug cursor-pointer"
-                                                title={`${year.name} ${year.is_active ? '(Aktif)' : ''}`}
-                                            >
-                                                {year.name} {year.is_active ? '(Aktif)' : ''}
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
+                                    onChange={(val) => setSelectedAcademicYear(val ? String(val) : 'semua')}
+                                    placeholder="Semua Tahun Ajaran"
+                                    ariaLabel="Tahun Ajaran"
+                                    icon={School}
+                                    options={[
+                                        { value: 'semua', label: 'Semua Tahun Ajaran' },
+                                        ...availableAcademicYears.map((year) => ({
+                                            value: String(year.id),
+                                            label: `${year.name}${year.is_active ? ' (Aktif)' : ''}`,
+                                        })),
+                                    ]}
+                                />
                             </div>
 
                             {/* Dropdown Semester */}
                             <div className="min-w-0">
-                                <SelectLabel>Semester Akademik</SelectLabel>
-                                <Select
+                                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">
+                                    Semester Akademik
+                                </label>
+                                <HeroUiFilterSelect
                                     value={String(selectedSemester)}
-                                    onChange={(val) => {
-                                        setSelectedSemester(val ? String(val) : 'semua')
-                                    }}
-                                >
-                                    <SelectTrigger className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white hover:border-emerald-400 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-bold shadow-xs cursor-pointer min-w-0">
-                                        <SelectValue placeholder="Semua Semester" />
-                                    </SelectTrigger>
-                                    <SelectContent className="z-50 overflow-y-auto bg-white dark:bg-card-dark border border-emerald-200/90 dark:border-emerald-800/80 rounded-xl shadow-xl p-1 min-w-[var(--trigger-width)] w-auto max-w-[min(calc(100vw-2rem),24rem)]">
-                                        <SelectItem
-                                            id="semua"
-                                            value="semua"
-                                            className="text-[11px] font-medium py-2 px-2.5 rounded-lg text-emerald-950 dark:text-emerald-100 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/70 transition whitespace-normal text-left leading-snug cursor-pointer"
-                                            title="Semua Semester"
-                                        >
-                                            Semua Semester
-                                        </SelectItem>
-                                        {availableSemesters.map((sem) => (
-                                            <SelectItem
-                                                key={sem.id}
-                                                id={String(sem.id)}
-                                                value={String(sem.id)}
-                                                className="text-[11px] font-medium py-2 px-2.5 rounded-lg text-emerald-950 dark:text-emerald-100 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/70 transition whitespace-normal text-left leading-snug cursor-pointer"
-                                                title={`${sem.name} ${sem.is_active ? '(Aktif)' : ''}`}
-                                            >
-                                                {sem.name} {sem.is_active ? '(Aktif)' : ''}
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
+                                    onChange={(val) => setSelectedSemester(val ? String(val) : 'semua')}
+                                    placeholder="Semua Semester"
+                                    ariaLabel="Semester Akademik"
+                                    icon={Layers}
+                                    options={[
+                                        { value: 'semua', label: 'Semua Semester' },
+                                        ...availableSemesters.map((sem) => ({
+                                            value: String(sem.id),
+                                            label: `${sem.name}${sem.is_active ? ' (Aktif)' : ''}`,
+                                        })),
+                                    ]}
+                                />
                             </div>
 
                             {/* Dropdown Periode Analisis Data */}
                             <div className="min-w-0">
-                                <SelectLabel>Periode Analisis Data</SelectLabel>
-                                <Select
+                                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">
+                                    Periode Analisis Data
+                                </label>
+                                <HeroUiFilterSelect
                                     value={String(periodOption)}
-                                    onChange={(val) => {
-                                        setPeriodOption(val ? String(val) : 'minggu')
-                                    }}
-                                >
-                                    <SelectTrigger className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white hover:border-emerald-400 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-bold shadow-xs cursor-pointer min-w-0">
-                                        <SelectValue placeholder="Pilih Periode..." />
-                                    </SelectTrigger>
-                                    <SelectContent className="z-50 overflow-y-auto bg-white dark:bg-card-dark border border-emerald-200/90 dark:border-emerald-800/80 rounded-xl shadow-xl p-1 min-w-[var(--trigger-width)] w-auto max-w-[min(calc(100vw-2rem),24rem)]">
-                                        <SelectItem id="hari" value="hari" className="text-[11px] font-medium py-2 px-2.5 rounded-lg text-emerald-950 dark:text-emerald-100 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/70 transition whitespace-normal text-left leading-snug cursor-pointer" title="Hari Ini">Hari Ini</SelectItem>
-                                        <SelectItem id="minggu" value="minggu" className="text-[11px] font-medium py-2 px-2.5 rounded-lg text-emerald-950 dark:text-emerald-100 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/70 transition whitespace-normal text-left leading-snug cursor-pointer" title="7 Hari Terakhir (Default)">7 Hari Terakhir (Default)</SelectItem>
-                                        <SelectItem id="bulan" value="bulan" className="text-[11px] font-medium py-2 px-2.5 rounded-lg text-emerald-950 dark:text-emerald-100 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/70 transition whitespace-normal text-left leading-snug cursor-pointer" title="Bulan Ini">Bulan Ini</SelectItem>
-                                        <SelectItem id="semester" value="semester" className="text-[11px] font-medium py-2 px-2.5 rounded-lg text-emerald-950 dark:text-emerald-100 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/70 transition whitespace-normal text-left leading-snug cursor-pointer" title="6 Bulan Terakhir">6 Bulan Terakhir</SelectItem>
-                                        <SelectItem id="tahun" value="tahun" className="text-[11px] font-medium py-2 px-2.5 rounded-lg text-emerald-950 dark:text-emerald-100 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/70 transition whitespace-normal text-left leading-snug cursor-pointer" title="Tahun Ini">Tahun Ini</SelectItem>
-                                    </SelectContent>
-                                </Select>
+                                    onChange={(val) => setPeriodOption(val ? String(val) : 'minggu')}
+                                    placeholder="Pilih Periode..."
+                                    ariaLabel="Periode Analisis Data"
+                                    icon={Clock}
+                                    options={[
+                                        { value: 'hari', label: 'Hari Ini' },
+                                        { value: 'minggu', label: '7 Hari Terakhir (Default)' },
+                                        { value: 'bulan', label: 'Bulan Ini' },
+                                        { value: 'semester', label: '6 Bulan Terakhir' },
+                                        { value: 'tahun', label: 'Tahun Ini' },
+                                    ]}
+                                />
                             </div>
 
                             {/* Dropdown Status Operasional */}
                             <div className="min-w-0">
-                                <SelectLabel>Status Operasional Unit</SelectLabel>
-                                <Select
+                                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">
+                                    Status Operasional Unit
+                                </label>
+                                <HeroUiFilterSelect
                                     value={String(selectedStatus)}
-                                    onChange={(val) => {
-                                        setSelectedStatus(val ? String(val) : 'semua')
-                                    }}
-                                >
-                                    <SelectTrigger className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white hover:border-emerald-400 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-bold shadow-xs cursor-pointer min-w-0">
-                                        <SelectValue placeholder="Semua Status Operasional" />
-                                    </SelectTrigger>
-                                    <SelectContent className="z-50 overflow-y-auto bg-white dark:bg-card-dark border border-emerald-200/90 dark:border-emerald-800/80 rounded-xl shadow-xl p-1 min-w-[var(--trigger-width)] w-auto max-w-[min(calc(100vw-2rem),24rem)]">
-                                        <SelectItem id="semua" value="semua" className="text-[11px] font-medium py-2 px-2.5 rounded-lg text-emerald-950 dark:text-emerald-100 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/70 transition whitespace-normal text-left leading-snug cursor-pointer" title="Semua Status Operasional">Semua Status Operasional</SelectItem>
-                                        <SelectItem id="aktif" value="aktif" className="text-[11px] font-medium py-2 px-2.5 rounded-lg text-emerald-950 dark:text-emerald-100 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/70 transition whitespace-normal text-left leading-snug cursor-pointer" title="Aktif Operasional">Aktif Operasional</SelectItem>
-                                        <SelectItem id="nonaktif" value="nonaktif" className="text-[11px] font-semibold py-2 px-2.5 rounded-lg text-rose-700 hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-950/50 transition whitespace-normal text-left leading-snug cursor-pointer" title="Non-Aktif">Non-Aktif</SelectItem>
-                                    </SelectContent>
-                                </Select>
+                                    onChange={(val) => setSelectedStatus(val ? String(val) : 'semua')}
+                                    placeholder="Semua Status Operasional"
+                                    ariaLabel="Status Operasional Unit"
+                                    icon={ShieldCheck}
+                                    options={[
+                                        { value: 'semua', label: 'Semua Status Operasional' },
+                                        { value: 'aktif', label: 'Aktif Operasional' },
+                                        { value: 'nonaktif', label: 'Non-Aktif' },
+                                    ]}
+                                />
                             </div>
                         </div>
 
@@ -1345,42 +1281,49 @@ export default function SuperAdminDashboardPage() {
                     </AnimatePresence>
                 </ModalErrorBoundary>
 
-                {/* 11. Modal Audit Rincian Sesi Masuk User (Standardized HeroUI Dialog) */}
+                {/* 11. Modal Audit Rincian Sesi Masuk User (AppModal Deklaratif Standar) */}
                 {selectedLoginAudit && (
                     <AppModal
                         isOpen={Boolean(selectedLoginAudit)}
                         onClose={() => setSelectedLoginAudit(null)}
-                        className="max-w-xl"
-                    >
-                        <DialogHeader>
-                            <div className="flex items-center gap-3 pr-8">
-                                <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
-                                    <ShieldCheck className="size-5 text-white" />
-                                </div>
-                                <div className="min-w-0 text-left">
-                                    <div className="flex items-center gap-2 flex-wrap">
-                                        <DialogTitle className="text-lg sm:text-xl font-extrabold text-white leading-tight">
-                                            Audit Rincian Sesi Masuk Pengguna
-                                        </DialogTitle>
-                                        <span className="inline-flex items-center gap-1 rounded-full bg-white/20 text-white border border-white/30 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider shadow-2xs">
-                                            <Sparkles className="size-3 text-amber-300" /> Sesi Terverifikasi
-                                        </span>
-                                    </div>
-                                    <DialogDescription className="text-xs text-emerald-100 font-medium mt-0.5 truncate">
-                                        Informasi autentikasi pengguna, hak akses, alamat IP, dan perangkat sesi aktif
-                                    </DialogDescription>
-                                </div>
+                        maxWidth="max-w-xl"
+                        zIndex={60}
+                        title="Audit Rincian Sesi Masuk Pengguna"
+                        badge="Sesi Terverifikasi"
+                        description="Informasi autentikasi pengguna, hak akses, alamat IP, dan perangkat sesi aktif"
+                        icon={ShieldCheck}
+                        footer={
+                            <div className="flex items-center justify-between w-full gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setSelectedLoginAudit(null)}
+                                    className="rounded-xl h-9.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black border border-slate-300 dark:border-slate-700 transition-all active:scale-95 cursor-pointer"
+                                >
+                                    Tutup
+                                </button>
+                                <Button
+                                    type="button"
+                                    variant="primary"
+                                    size="sm"
+                                    onClick={() => {
+                                        setSelectedLoginAudit(null)
+                                        navigate('/dashboard/hak-akses')
+                                    }}
+                                    className="rounded-xl font-extrabold px-5 h-9.5 text-xs flex items-center gap-2 cursor-pointer shadow-md shadow-emerald-600/20"
+                                >
+                                    <span>Lihat Hak Akses</span>
+                                    <ArrowRight className="size-4" />
+                                </Button>
                             </div>
-                        </DialogHeader>
-
-                        <DialogBody className="space-y-4">
+                        }
+                    >
+                        <div className="space-y-4">
                             {/* Header Profil User */}
-                            <div className="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-card-dark border border-emerald-500/20">
-                                <Avatar className="size-14 rounded-xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white font-black text-lg shadow-md shadow-emerald-600/25 shrink-0">
-                                    <AvatarFallback className="text-white font-black text-lg">
-                                        {(selectedLoginAudit.name || 'U').substring(0, 2).toUpperCase()}
-                                    </AvatarFallback>
-                                </Avatar>
+                            <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border-2 border-emerald-200 dark:border-emerald-800/70">
+                                <Avatar
+                                    name={selectedLoginAudit.name}
+                                    className="size-14 rounded-xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white font-black text-lg shadow-md shadow-emerald-600/25 shrink-0"
+                                />
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-2 flex-wrap">
                                         <h4 className="text-base font-extrabold text-slate-900 dark:text-white truncate">
@@ -1423,9 +1366,9 @@ export default function SuperAdminDashboardPage() {
                                     )}
                                 </div>
                                 <div className="p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-900/50">
-                                    <span className="text-xs font-bold text-slate-400 block mb-1">Alamat IP & Keamanan</span>
+                                    <span className="text-xs font-bold text-slate-400 block mb-1">Alamat IP &amp; Keamanan</span>
                                     <div className="flex items-center justify-between gap-1">
-                                        <code className="px-2 py-0.5 rounded-md font-mono bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800/60 font-bold text-xs">
+                                        <code className="px-2 py-0.5 rounded-md font-mono bg-emerald-600 text-white font-bold text-xs shadow-2xs">
                                             {selectedLoginAudit.ip_address || '127.0.0.1'}
                                         </code>
                                         <UiTooltip content={isCopiedIp ? 'Tersalin!' : 'Salin IP'}>
@@ -1433,9 +1376,9 @@ export default function SuperAdminDashboardPage() {
                                                 type="button"
                                                 onClick={() => handleCopyIp(selectedLoginAudit.ip_address || '127.0.0.1')}
                                                 aria-label="Salin IP Alamat"
-                                                className="size-6 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-400 hover:text-emerald-600 cursor-pointer"
+                                                className="size-7 rounded-lg bg-slate-100 hover:bg-emerald-600 text-slate-600 hover:text-white dark:bg-slate-800 dark:text-slate-300 flex items-center justify-center transition-colors cursor-pointer"
                                             >
-                                                {isCopiedIp ? <Check className="size-3 text-emerald-600" /> : <Copy className="size-3" />}
+                                                {isCopiedIp ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
                                             </button>
                                         </UiTooltip>
                                     </div>
@@ -1460,8 +1403,8 @@ export default function SuperAdminDashboardPage() {
 
                             {/* Seluruh Role Terdaftar */}
                             {Array.isArray(selectedLoginAudit.roles) && selectedLoginAudit.roles.length > 0 && (
-                                <div className="p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/20 dark:bg-emerald-950/20">
-                                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400 block mb-1.5">
+                                <div className="p-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-900/60">
+                                    <span className="text-xs font-bold text-slate-600 dark:text-slate-300 block mb-1.5">
                                         Seluruh Role Terdaftar ({selectedLoginAudit.roles.length}):
                                     </span>
                                     <div className="flex flex-wrap gap-1.5">
@@ -1478,39 +1421,13 @@ export default function SuperAdminDashboardPage() {
                             )}
 
                             {/* User Agent / Client Info */}
-                            <div className="p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/20 dark:bg-emerald-950/20 text-xs text-slate-500 dark:text-slate-400 flex items-start gap-2">
+                            <div className="p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-900/60 text-xs text-slate-500 dark:text-slate-400 flex items-start gap-2">
                                 <span className="font-bold text-slate-700 dark:text-slate-300 shrink-0">User Agent:</span>
                                 <span className="font-mono text-[10px] break-all">
                                     {selectedLoginAudit.user_agent || 'Mozilla/5.0 (Client Session)'}
                                 </span>
                             </div>
-                        </DialogBody>
-
-                        <DialogFooter>
-                            <div className="flex items-center justify-between w-full">
-                                <DialogClose
-                                    variant="ghost"
-                                    size="sm"
-                                    onClick={() => setSelectedLoginAudit(null)}
-                                    className="rounded-xl h-9.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700"
-                                >
-                                    Tutup
-                                </DialogClose>
-                                <Button
-                                    type="button"
-                                    variant="primary"
-                                    size="sm"
-                                    onClick={() => {
-                                        setSelectedLoginAudit(null)
-                                        navigate('/dashboard/hak-akses')
-                                    }}
-                                    className="rounded-xl font-extrabold px-5 py-2 text-xs flex items-center gap-2 cursor-pointer shadow-md shadow-emerald-600/20"
-                                >
-                                    <span>Lihat Hak Akses</span>
-                                    <ArrowRight className="size-4" />
-                                </Button>
-                            </div>
-                        </DialogFooter>
+                        </div>
                     </AppModal>
                 )}
             </motion.div>

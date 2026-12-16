@@ -122,10 +122,20 @@ export default function AppModal({
   const hasCloseHandler = Boolean(onClose || onOpenChange || overlayCtx?.onClose)
   const effectiveHideCloseButton = hideCloseButton || showCloseButton === false
 
+  const modalNodeRef = React.useRef(null)
+
   useEffect(() => {
     if (!effectiveIsOpen || !hasCloseHandler || disableBackdropClose) return
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') effectiveOnClose()
+      if (e.key !== 'Escape') return
+      const dialogs = typeof document !== 'undefined'
+        ? Array.from(document.querySelectorAll('[role="dialog"][aria-modal="true"]'))
+        : []
+      if (dialogs.length > 0 && modalNodeRef.current && dialogs[dialogs.length - 1] !== modalNodeRef.current) {
+        return
+      }
+      e.stopPropagation()
+      effectiveOnClose()
     }
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
@@ -149,6 +159,7 @@ export default function AppModal({
     <OverlayContext.Provider value={{ isOpen: effectiveIsOpen, onClose: effectiveOnClose }}>
       <AnimatePresence>
         <div
+          ref={modalNodeRef}
           role="dialog"
           aria-modal="true"
           className={cn('fixed inset-0 flex items-center justify-center p-3 sm:p-5 bg-slate-950/70 backdrop-blur-md overflow-y-auto', zClass)}
@@ -178,18 +189,20 @@ export default function AppModal({
                           {React.isValidElement(Icon) ? Icon : <Icon className="size-5.5 text-white" strokeWidth={2.2} />}
                         </span>
                       )}
-                      <div className="min-w-0">
-                        <h3 className="text-base sm:text-lg font-black tracking-tight text-white flex items-center gap-2 truncate">
-                          <span className="truncate">{title}</span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-base sm:text-lg font-black tracking-tight text-white leading-snug break-words">
+                            {title}
+                          </h3>
                           {badge && (
-                            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black bg-white/20 text-white border border-white/30 backdrop-blur-xs shrink-0">
-                              <Sparkles className="size-3 text-amber-300" />
-                              {badge}
+                            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black bg-white/20 text-white border border-white/30 backdrop-blur-xs shrink-0 max-w-full">
+                              <Sparkles className="size-3 text-amber-300 shrink-0" />
+                              <span className="truncate">{badge}</span>
                             </span>
                           )}
-                        </h3>
+                        </div>
                         {modalDescription && (
-                          <p className={cn('mt-0.5 truncate text-xs sm:text-sm font-medium', theme.subtitleText)}>
+                          <p className={cn('mt-0.5 line-clamp-2 text-xs sm:text-sm font-medium', theme.subtitleText)}>
                             {modalDescription}
                           </p>
                         )}

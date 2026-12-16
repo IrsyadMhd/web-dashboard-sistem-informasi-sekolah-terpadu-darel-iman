@@ -27,11 +27,11 @@ import {
  ArrowUp,
  ArrowDown,
 } from 'lucide-react'
-import { Modal } from './ui/modal'
+import AppModal from './app/AppModal'
 import AppPagination from './app/AppPagination'
+import AppEmptyState from './app/AppEmptyState'
+import AppBadge from './app/AppBadge'
 import { Skeleton } from './ui/skeleton'
-import { EmptyState } from './ui/empty-state'
-import { SquircleActionButton } from './master-data'
 import { globalToast } from './app/ToastProvider'
 import { managementDashboardService } from '../services/managementDashboardService'
 
@@ -280,41 +280,24 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
 
  return (
  <>
- <Modal
+ <AppModal
  isOpen={isOpen}
  onClose={onClose}
  maxWidth="max-w-4xl"
- title={
- <div className="flex items-center gap-3.5 py-0.5">
- <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
- <IconComponent className="h-5 w-5 text-white" />
- </div>
- <div className="min-w-0">
- <div className="flex items-center gap-2 flex-wrap">
- <h3 className="text-base sm:text-lg font-black tracking-tight text-white leading-tight">
- {config.title}
- </h3>
- {unitName && (
- <span className="inline-flex items-center rounded-full bg-white/20 text-white border border-white/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider shrink-0">
- {unitName}
- </span>
- )}
- </div>
- <p className="text-xs sm:text-sm text-emerald-100 font-medium mt-0.5 truncate">
- {unitName ? `Khusus Unit ${unitName} · ` : ''}{config.subtitle}
- </p>
- </div>
- </div>
- }
+ zIndex={60}
+ title={config.title}
+ badge={unitName || undefined}
+ description={unitName ? `Khusus Unit ${unitName} · ${config.subtitle}` : config.subtitle}
+ icon={IconComponent}
  footer={
  <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
- <p className="text-xs text-slate-500 font-medium">
+ <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
  Menampilkan <span className="font-bold text-slate-800 dark:text-white">{items.length}</span>
  {meta.total != null && (
  <> dari <span className="font-bold text-slate-800 dark:text-white">{meta.total}</span> data</>
  )}
  </p>
- <div className="flex items-center gap-2.5 flex-nowrap shrink-0 overflow-x-auto py-1">
+ <div className="flex items-center gap-2 flex-wrap shrink-0">
  {Array.isArray(items) && items.length > 0 && (
  <button
  type="button"
@@ -359,7 +342,6 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
  </div>
  }
  >
- <div className="space-y-4 p-5">
  <SummaryPills summary={summary} keys={config.summaryKeys} labels={config.summaryLabels} />
 
  {/* Absensi Tab Switcher */}
@@ -447,21 +429,22 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
  </div>
 
  {/* Search Siswa & Reset Filter Bar */}
- <div className="flex flex-col sm:flex-row items-center gap-3 pt-1">
+ <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
  <div className="relative flex-1 w-full">
- <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600" />
+ <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
  <input
  type="text"
  value={search}
  onChange={(e) => setSearch(e.target.value)}
  placeholder="Cari spesifik nama siswa / NIS..."
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white py-2 pl-9 pr-3 text-xs outline-none focus:ring-2 focus:ring-emerald-600 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-white"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-9 pr-8 text-xs font-bold text-slate-800 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-white"
  />
  {search && (
  <button
  type="button"
  onClick={() => setSearch('')}
- className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+ aria-label="Hapus kata kunci pencarian"
+ className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
  >
  <X className="h-3.5 w-3.5" />
  </button>
@@ -475,10 +458,10 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
  setSelectedKelasId('all')
  setParentSearch('')
  }}
- className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-emerald-100/90 px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-200 transition-all dark:bg-emerald-950/60 dark:text-emerald-300"
+ className="h-10 shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 px-3.5 text-xs font-extrabold text-white shadow-xs transition-all cursor-pointer active:scale-95"
  >
  <RefreshCw className="h-3.5 w-3.5" />
- Reset Filter Dropdown
+ Reset Filter
  </button>
  )}
  </div>
@@ -487,15 +470,25 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
 
  {/* Standard search for other types */}
  {type !== 'total_siswa' && (
- <div className="relative rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/80 bg-white p-3 shadow-xs dark:border-emerald-700/80 dark:bg-slate-900">
+ <div className="relative rounded-2xl border-2 border-emerald-200 dark:border-emerald-800/80 bg-white p-3 shadow-xs dark:bg-slate-900">
  <Search className="absolute left-6 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
  <input
  type="text"
  value={search}
  onChange={(e) => setSearch(e.target.value)}
  placeholder="Cari nama, NIS, NIY..."
- className="w-full rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white py-2.5 pl-10 pr-3 text-sm outline-none focus:ring-2 focus:ring-emerald-600 dark:border-emerald-700/80 dark:bg-slate-900"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-10 pr-8 text-xs font-bold text-slate-800 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-white"
  />
+ {search && (
+ <button
+ type="button"
+ onClick={() => setSearch('')}
+ aria-label="Hapus kata kunci pencarian"
+ className="absolute right-6 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+ >
+ <X className="h-4 w-4" />
+ </button>
+ )}
  </div>
  )}
 
@@ -506,9 +499,9 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
  ))}
  </div>
  ) : error ? (
- <EmptyState title="Gagal memuat data" description={error} />
+ <AppEmptyState icon={AlertTriangle} title="Gagal memuat data" description={error} />
  ) : items.length === 0 ? (
- <EmptyState title="Tidak ada data" description="Belum ada data yang sesuai filter pencarian." />
+ <AppEmptyState icon={Users} title="Tidak ada data" description="Belum ada data yang sesuai filter pencarian." />
  ) : (
  <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#13221f]">
  <table className="w-full min-w-[640px] border-collapse text-left text-sm">
@@ -584,13 +577,9 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
  )}
  </td>
  <td className="px-4 py-3.5 text-xs min-w-[90px]">
- <span className={`inline-flex rounded-lg px-2.5 py-1 text-xs font-extrabold ${
- row.status === 'Aktif'
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
- : 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300'
- }`}>
+ <AppBadge variant={row.status === 'Aktif' ? 'success' : 'danger'} size="sm">
  {row.status}
- </span>
+ </AppBadge>
  </td>
  </>
  ) : (
@@ -619,35 +608,21 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
  />
  </div>
  )}
- </div>
- </Modal>
+ </AppModal>
 
  {/* DETAIL MODAL SISWA & ORANG TUA */}
  {selectedStudent && (
- <Modal
+ <AppModal
  isOpen={!!selectedStudent}
  onClose={() => setSelectedStudent(null)}
  maxWidth="max-w-xl"
- footer={null}
- title={
- <div className="flex items-center gap-3.5 py-0.5">
- <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/20 border border-white/30 text-white shadow-sm">
- <GraduationCap className="h-5 w-5 text-white" />
- </div>
- <div>
- <h3 className="text-base font-extrabold text-white leading-tight">
- {selectedStudent.nama}
- </h3>
- <p className="text-xs text-emerald-100 font-medium mt-0.5">
- NIS: {selectedStudent.nis || '-'} • Kelas: {selectedStudent.kelas || '-'}
- </p>
- </div>
- </div>
- }
+ zIndex={70}
+ title={selectedStudent.nama}
+ description={`NIS: ${selectedStudent.nis || '-'} • Kelas: ${selectedStudent.kelas || '-'}`}
+ icon={GraduationCap}
  >
- <div className="space-y-4 p-5">
  {/* Bagian 1: Data Identitas Siswa */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-emerald-50/40 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+ <div className="rounded-2xl border-2 border-emerald-200 dark:border-emerald-800/70 bg-slate-50 p-4 dark:bg-slate-900/60">
  <h4 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300 pb-2 border-b border-emerald-200/80 dark:border-emerald-800/80">
  <Users className="h-4 w-4" />
  Data Pribadi Siswa
@@ -675,7 +650,7 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
  </div>
 
  {/* Bagian 2: Data Orang Tua / Wali */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-50/40 p-4 dark:border-emerald-800/60 dark:bg-teal-950/20">
+ <div className="rounded-2xl border-2 border-emerald-200 dark:border-emerald-800/70 bg-slate-50 p-4 dark:bg-slate-900/60">
  <h4 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-teal-800 dark:text-teal-300 pb-2 border-b border-emerald-200/80 dark:border-emerald-800/80">
  <HeartHandshake className="h-4 w-4" />
  Data Orang Tua & Wali
@@ -769,8 +744,7 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
  </div>
  </div>
  </div>
- </div>
- </Modal>
+ </AppModal>
  )}
  </>
  )

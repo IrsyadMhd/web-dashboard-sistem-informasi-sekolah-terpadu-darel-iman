@@ -1109,37 +1109,61 @@ export default function LaporanSiswaPage() {
  ])}
  />
 
- {/* ── Detail Student Dialog Modal ────────────────────────────────────── */}
+ {/* ── Detail Student Dialog Modal (AppModal Deklaratif Standar) ─────────── */}
  {selectedStudentModal && (
- <Backdrop
+ <AppModal
  isOpen={Boolean(selectedStudentModal)}
- onOpenChange={(open) => !open && setSelectedStudentModal(null)}
- className="z-[70] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5"
+ onClose={() => setSelectedStudentModal(null)}
+ maxWidth="max-w-xl"
+ zIndex={70}
+ title="Detail Data Siswa"
+ badge={selectedStudentModal.aktif ? 'Aktif' : 'Nonaktif'}
+ description="Informasi profil lengkap dan status keaktifan siswa."
+ icon={Eye}
+ footer={
+ <div className="flex flex-wrap items-center justify-between gap-2 w-full">
+ <div className="flex items-center gap-2 flex-wrap">
+ <Button
+ size="sm"
+ variant="export"
+ className="rounded-xl h-9 px-3.5 text-xs font-black"
+ onClick={() =>
+ exportCsv(
+ `siswa-${selectedStudentModal.nis || selectedStudentModal.id}.csv`,
+ kolomCsv,
+ [selectedStudentModal]
+ )
+ }
  >
- <AppModal isOpen={Boolean(selectedStudentModal)} onClose={() => setSelectedStudentModal(null)} className="w-full max-w-xl">
- <DialogHeader>
- <div className="flex items-center justify-between">
- <div className="flex items-center gap-3">
- <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
- <Eye className="h-5 w-5 text-white" />
+ <FileSpreadsheet className="h-4 w-4 mr-1.5" />
+ Ekspor Excel
+ </Button>
+ <Button
+ size="sm"
+ variant="print"
+ className="rounded-xl h-9 px-3.5 text-xs font-black"
+ onClick={() => {
+ setPrintTargetStudent(selectedStudentModal)
+ setIsPrintModalOpen(true)
+ }}
+ >
+ <Printer className="h-4 w-4 mr-1.5" />
+ Cetak Laporan
+ </Button>
  </div>
- <div>
- <DialogTitle className="text-base font-black text-slate-900 dark:text-slate-600">
- Detail Data Siswa
- </DialogTitle>
- <DialogDescription className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
- Informasi profil lengkap dan status keaktifan siswa.
- </DialogDescription>
+ <button
+ type="button"
+ onClick={() => setSelectedStudentModal(null)}
+ className="rounded-xl h-9.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black border border-slate-300 dark:border-slate-700 transition-all active:scale-95 cursor-pointer"
+ >
+ Tutup
+ </button>
  </div>
- </div>
- <MasterStatusBadge status={selectedStudentModal.aktif ? 'aktif' : 'nonaktif'} />
- </div>
- </DialogHeader>
-
- <DialogBody className="space-y-4 py-4 text-xs">
+ }
+ >
  {/* Profile Summary Card */}
  <div className="flex items-center gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-emerald-200/80 dark:border-emerald-800/60">
- <div className="size-14 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-extrabold flex items-center justify-center text-sm shrink-0 overflow-hidden shadow-2xs">
+ <div className="size-14 rounded-full bg-emerald-600 text-white font-extrabold flex items-center justify-center text-sm shrink-0 overflow-hidden shadow-xs">
  {selectedStudentModal.foto_url ? (
  <img
  src={selectedStudentModal.foto_url}
@@ -1202,7 +1226,11 @@ export default function LaporanSiswaPage() {
  Jenis Kelamin
  </span>
  <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs">
- {selectedStudentModal.jenis_kelamin || '-'}
+ {['male', 'l', 'laki-laki'].includes(String(selectedStudentModal.jenis_kelamin || selectedStudentModal.jk || '').toLowerCase())
+   ? 'Laki-laki'
+   : ['female', 'p', 'perempuan'].includes(String(selectedStudentModal.jenis_kelamin || selectedStudentModal.jk || '').toLowerCase())
+     ? 'Perempuan'
+     : (selectedStudentModal.jenis_kelamin || selectedStudentModal.jk || '-')}
  </span>
  </div>
  <div>
@@ -1214,49 +1242,7 @@ export default function LaporanSiswaPage() {
  </span>
  </div>
  </div>
- </DialogBody>
-
- <DialogFooter className="flex items-center justify-between gap-3">
- <div className="flex items-center gap-2">
- <Button
- size="sm"
- variant="ghost"
- className="bg-amber-600 hover:bg-amber-700 text-white rounded-xl h-9 px-3.5 text-xs font-black"
- onClick={() =>
- exportCsv(
- `siswa-${selectedStudentModal.nis || selectedStudentModal.id}.csv`,
- kolomCsv,
- [selectedStudentModal]
- )
- }
- >
- <FileSpreadsheet className="h-4 w-4 mr-1.5" />
- Export Excel
- </Button>
- <Button
- size="sm"
- variant="ghost"
- className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl h-9 px-3.5 text-xs font-black"
- onClick={() => {
- setPrintTargetStudent(selectedStudentModal)
- setIsPrintModalOpen(true)
- }}
- >
- <Printer className="h-4 w-4 mr-1.5" />
- Cetak Laporan
- </Button>
- </div>
- <Button
- size="sm"
- variant="ghost"
- onClick={() => setSelectedStudentModal(null)}
- className="rounded-xl h-9.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700"
- >
- Tutup
- </Button>
- </DialogFooter>
  </AppModal>
- </Backdrop>
  )}
 
  {/* ── Sub-Tabs Navigasi Kesiswaan Terpadu ──────────────────────────────── */}
@@ -1444,7 +1430,7 @@ export default function LaporanSiswaPage() {
  setHalaman(1)
  }}
  options={genderOptions}
- placeholder="Semua Gender"
+ placeholder="Semua Jenis Kelamin"
  icon={Users}
  ariaLabel="Jenis Kelamin"
  />
@@ -1686,8 +1672,9 @@ export default function LaporanSiswaPage() {
  { value: 100, label: '100' },
  ]}
  placeholder="10"
- popoverWidth="w-24"
- className="w-20"
+ popoverWidth="w-28"
+ className="w-28"
+ hideIcon
  ariaLabel="Jumlah baris per halaman"
  />
  </div>
@@ -1726,11 +1713,12 @@ export default function LaporanSiswaPage() {
                     <TableCell className="py-3.5 px-4">
                       <HoverCard>
                         <HoverCardTrigger
+                          type="button"
                           onClick={(e) => {
                             e.preventDefault()
                             setSelectedStudentModal(item)
                           }}
-                          className="font-extrabold text-slate-900 dark:text-white text-sm border-b border-dashed border-slate-400/60 hover:border-[#059669] transition-colors cursor-pointer inline-block"
+                          className="text-left font-extrabold text-slate-900 dark:text-white text-sm border-b border-dashed border-slate-400/60 hover:border-[#059669] transition-colors cursor-pointer inline-block"
                         >
                           <PersonIdentityCell
                             src={item.foto_url}
@@ -1739,17 +1727,17 @@ export default function LaporanSiswaPage() {
                           />
                         </HoverCardTrigger>
 
-                        <HoverCardContent className="w-72 p-0 overflow-hidden border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:border-emerald-800/60 dark:bg-card-dark shadow-xl rounded-xl z-50">
-                          <div className="relative h-20 w-full bg-white dark:bg-card-dark p-3.5 flex items-center justify-between">
+                        <HoverCardContent className="w-72 p-0 overflow-hidden border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-card-dark shadow-xl rounded-xl z-50">
+                          <div className="relative h-20 w-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white p-3.5 flex items-center justify-between">
                             <div>
-                              <span className="text-[9px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">
+                              <span className="text-[9px] font-bold uppercase tracking-wider bg-white/20 text-white border border-white/30 px-2 py-0.5 rounded-full">
                                 {item.kelas || 'SISWA'}
                               </span>
                               <h4 className="text-sm font-extrabold mt-1 text-white leading-snug break-words">
                                 {item.nama}
                               </h4>
                             </div>
-                            <div className="size-10 rounded-full bg-white/10 backdrop-blur-xs flex items-center justify-center font-black text-xs border border-emerald-200/20 shrink-0 overflow-hidden">
+                            <div className="size-10 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center font-black text-xs text-white border border-white/30 shrink-0 overflow-hidden">
                               {item.foto_url ? (
                                 <img src={item.foto_url} alt={item.nama} className="h-full w-full object-cover" />
                               ) : (
@@ -1771,8 +1759,8 @@ export default function LaporanSiswaPage() {
                             </div>
 
                             <button
-                              type="button
-"                              onClick={() => setSelectedStudentModal(item)}
+                              type="button"
+                              onClick={() => setSelectedStudentModal(item)}
                               className="w-full py-2 bg-[#059669] text-white text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all hover:bg-[#1E8E5A] active:scale-98 shadow-xs cursor-pointer"
                             >
                               Lihat Detail Profil Siswa

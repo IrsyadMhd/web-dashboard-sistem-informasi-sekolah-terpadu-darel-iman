@@ -32,12 +32,11 @@ import { globalToast } from './app/ToastProvider'
 import api from '../services/api'
 import { useAuthStore } from '../stores/authStore'
 import { useDebounce } from '../hooks/useDebounce'
-import { Pagination } from './ui/pagination'
-import { Modal } from './ui/modal'
+import AppModal from './app/AppModal'
+import AppEmptyState from './app/AppEmptyState'
 import { Button } from './ui/button'
 import { Badge } from './ui/badge'
 import { Skeleton } from './ui/skeleton'
-import { EmptyState } from './ui/empty-state'
 import KpiDetailDrawer from './KpiDetailDrawer'
 import HeroUiFilterSelect from './ui/HeroUiFilterSelect'
 
@@ -610,35 +609,20 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
 
   return (
     <>
-      <Modal
- isOpen={isOpen}
- onClose={onClose}
- maxWidth="max-w-6xl"
- title={
- <div className="flex items-center gap-3.5 py-0.5">
- <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
- <IconComponent className="size-5 text-white" />
- </div>
- <div className="min-w-0">
- <div className="flex items-center gap-2 flex-wrap">
- <h3 className="text-base sm:text-lg font-black tracking-tight text-white leading-tight">
- {config.title}
- </h3>
- <span className="inline-flex items-center gap-1 rounded-full bg-white/20 text-white border border-white/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider shrink-0">
- <Sparkles className="size-3" /> Data Terkini
- </span>
- </div>
- <p className="text-xs sm:text-sm text-emerald-100 font-medium mt-1 truncate">
- {isUnitLocked && lockedUnitObj?.name ? `Khusus Unit ${lockedUnitObj.name} · ` : ''}{config.subtitle}
- </p>
- </div>
- </div>
- }
- footer={
+      <AppModal
+        isOpen={isOpen}
+        onClose={onClose}
+        maxWidth="max-w-6xl"
+        zIndex={60}
+        title={config.title}
+        badge="Data Terkini"
+        description={`${isUnitLocked && lockedUnitObj?.name ? `Khusus Unit ${lockedUnitObj.name} · ` : ''}${config.subtitle}`}
+        icon={IconComponent}
+        footer={
           <div className="flex w-full flex-col gap-3">
             {/* Top row of footer: Pagination & Items per page */}
             {effectivePaginationMeta.total > 0 && (
-              <div className="border-b border-emerald-100/80 dark:border-emerald-800/80 pb-3">
+              <div className="border-b border-emerald-200/80 dark:border-emerald-800/80 pb-3">
                 <AppPagination
                   currentPage={effectivePaginationMeta.current_page}
                   totalPages={effectivePaginationMeta.last_page}
@@ -651,11 +635,11 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
             )}
 
             {/* Bottom row of footer: Action Buttons */}
-            <div className="flex items-center justify-between gap-2.5">
-              <span className="text-[11px] text-slate-400 font-medium hidden sm:inline">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium hidden sm:inline">
                 Gunakan filter di atas untuk mempersempit pencarian
               </span>
-              <div className="flex items-center gap-2.5 ml-auto">
+              <div className="flex items-center flex-wrap gap-2 sm:ml-auto">
                 {items.length > 0 && (
                   <button
                     type="button"
@@ -668,7 +652,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
                 <button
                   type="button"
                   onClick={onClose}
-                  className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
+                  className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
                 >
                   Tutup
                 </button>
@@ -677,7 +661,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
                   type="button"
                   onClick={fetchData}
                   disabled={loading}
-                  className="h-9.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border-2 border-sky-600 shadow-xs disabled:opacity-50"
+                  className="h-9.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-sky-700 shadow-xs disabled:opacity-50"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
                   <span>Muat Ulang</span>
@@ -690,7 +674,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
                       onClose()
                       navigate(config.linkTo)
                     }}
-                    className="h-9.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer border-2 border-emerald-600 shadow-md shadow-emerald-600/20"
+                    className="h-9.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer border border-emerald-700 shadow-md shadow-emerald-600/20"
                   >
                     <span>Lihat Detail</span>
                     <ArrowRight className="h-4 w-4" />
@@ -700,103 +684,116 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
             </div>
           </div>
         }
- >
- <div className="space-y-5">
- {/* BANNER TRANSPARANSI FORMULA KPI */}
- <RenderKpiFormulaBanner
- config={config}
- canAccessDetail={canNavigateDetail}
- onGoToDetail={() => {
- onClose()
- navigate(config.linkTo)
- }}
- />
+      >
+        <div className="space-y-5">
+          {/* BANNER TRANSPARANSI FORMULA KPI */}
+          <RenderKpiFormulaBanner
+            config={config}
+            canAccessDetail={canNavigateDetail}
+            onGoToDetail={() => {
+              onClose()
+              navigate(config.linkTo)
+            }}
+          />
 
- {/* 1. TOP SUMMARY CARDS & SPARKLINE OVERVIEW */}
- <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
- <RenderStatsOverview type={resolvedType} items={paginationMeta?.isServerPaginated ? items : filteredItems} stats={{ ...stats, total: effectivePaginationMeta.total ?? stats?.total }} loading={loading} />
- </div>
+          {/* 1. TOP SUMMARY CARDS & SPARKLINE OVERVIEW */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 items-stretch">
+            <RenderStatsOverview type={resolvedType} items={paginationMeta?.isServerPaginated ? items : filteredItems} stats={{ ...stats, total: effectivePaginationMeta.total ?? stats?.total }} loading={loading} />
+          </div>
 
- {/* 2. SEARCH & FILTER BAR */}
- <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-emerald-200/80 dark:bg-[#13221f]/50 dark:border-emerald-800/60">
- <div className="relative flex-1">
- <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
- <input
- type="text"
- value={search}
- onChange={(e) => setSearch(e.target.value)}
- placeholder={`Cari ${config.title.replace(/^Data\s+/i, '').toLowerCase()}...`}
- className="h-10 w-full pl-10 pr-4 text-xs font-bold bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-800 dark:text-slate-100 shadow-xs transition-all"
- />
- </div>
+          {/* 2. SEARCH & FILTER BAR */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border-2 border-emerald-200/80 dark:bg-slate-900/60 dark:border-emerald-800/60">
+            <div className="relative flex-1 min-w-0">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={`Cari ${config.title.replace(/^Data\s+/i, '').toLowerCase()}...`}
+                className="h-10 w-full pl-10 pr-8 text-xs font-bold bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-800 dark:text-slate-100 shadow-xs transition-all"
+              />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch('')}
+                  aria-label="Hapus kata kunci pencarian"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
 
- <div className="flex flex-wrap items-center gap-2">
- {!['unit_pendidikan', 'role', 'pengguna', 'pengguna_tanpa_role', 'total_konseling'].includes(resolvedType) && units.length > 0 && (
- <div className="w-44">
- <HeroUiFilterSelect
- size="sm"
- value={isUnitLocked && lockedUnitObj ? String(lockedUnitObj.id) : String(selectedUnit)}
- onChange={(val) => !isUnitLocked && setSelectedUnit(val)}
- disabled={isUnitLocked}
- options={isUnitLocked
-   ? units.map((u) => ({
-       value: String(u.id),
-       label: u.name || u.code,
-     }))
-   : [
-       { value: 'all', label: 'Semua Unit' },
-       ...units.map((u) => ({
-         value: String(u.id),
-         label: u.name || u.code,
-       })),
-     ]}
- placeholder={isUnitLocked ? (lockedUnitObj?.name || 'Unit Aktif') : 'Semua Unit'}
- aria-label="Filter Unit Pendidikan"
- />
- </div>
- )}
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {!['unit_pendidikan', 'role', 'pengguna', 'pengguna_tanpa_role', 'total_konseling'].includes(resolvedType) && units.length > 0 && (
+                <div className="w-full sm:w-44">
+                  <HeroUiFilterSelect
+                    size="sm"
+                    value={isUnitLocked && lockedUnitObj ? String(lockedUnitObj.id) : String(selectedUnit)}
+                    onChange={(val) => !isUnitLocked && setSelectedUnit(val)}
+                    disabled={isUnitLocked}
+                    options={isUnitLocked
+                      ? units.map((u) => ({
+                          value: String(u.id),
+                          label: u.name || u.code,
+                        }))
+                      : [
+                          { value: 'all', label: 'Semua Unit' },
+                          ...units.map((u) => ({
+                            value: String(u.id),
+                            label: u.name || u.code,
+                          })),
+                        ]}
+                    placeholder={isUnitLocked ? (lockedUnitObj?.name || 'Unit Aktif') : 'Semua Unit'}
+                    aria-label="Filter Unit Pendidikan"
+                  />
+                </div>
+              )}
 
- {resolvedType !== 'role' && resolvedType !== 'pengguna_tanpa_role' && (
- <div className="w-44 shrink-0">
- <HeroUiFilterSelect
- size="sm"
- value={selectedStatus}
- onChange={(val) => setSelectedStatus(val)}
- options={[
- { value: 'all', label: 'Semua Status' },
- { value: 'aktif', label: 'Aktif' },
- { value: 'nonaktif', label: 'Nonaktif' },
- ]}
- placeholder="Semua Status"
- aria-label="Filter Status"
- />
- </div>
- )}
- </div>
- </div>
+              {resolvedType !== 'role' && resolvedType !== 'pengguna_tanpa_role' && (
+                <div className="w-full sm:w-44 shrink-0">
+                  <HeroUiFilterSelect
+                    size="sm"
+                    value={selectedStatus}
+                    onChange={(val) => setSelectedStatus(val)}
+                    options={[
+                      { value: 'all', label: 'Semua Status' },
+                      { value: 'aktif', label: 'Aktif' },
+                      { value: 'nonaktif', label: 'Nonaktif' },
+                    ]}
+                    placeholder="Semua Status"
+                    aria-label="Filter Status"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
 
- {/* 3. CONTENT TABLE PREVIEW (MAX 10 ITEMS) / SKELETON / ERROR / EMPTY STATE */}
- {loading ? (
- <RenderTableSkeleton />
- ) : error ? (
- <div className="flex flex-col items-center justify-center p-8 text-center rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/50 dark:border-emerald-800/60 dark:bg-rose-950/20">
- <AlertCircle className="h-10 w-10 text-rose-500 mb-2" />
- <h4 className="text-sm font-bold text-slate-800 dark:text-white">Data tidak dapat dimuat</h4>
- <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md">
- Terjadi kesalahan saat mengunduh data dari server. Silakan coba beberapa saat lagi.
- </p>
- <Button variant="primary" size="sm" onClick={fetchData} className="mt-4 gap-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl">
- <RefreshCw className="h-3.5 w-3.5" />
- <span>Coba Lagi</span>
- </Button>
- </div>
- ) : items.length === 0 ? (
- <EmptyState
- title="Belum Ada Data"
- description={`Tidak ada ${config.title.toLowerCase()} yang sesuai dengan filter pencarian.`}
- />
- ) : (
- <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
+          {/* 3. CONTENT TABLE PREVIEW / SKELETON / ERROR / EMPTY STATE */}
+          {loading ? (
+            <RenderTableSkeleton />
+          ) : error ? (
+            <div className="flex flex-col items-center justify-center p-8 text-center rounded-2xl border-2 border-rose-300 dark:border-rose-800/80 bg-white dark:bg-card-dark shadow-sm">
+              <div className="flex size-12 items-center justify-center rounded-2xl bg-rose-600 text-white mb-3 shadow-xs">
+                <AlertCircle className="h-6 w-6 text-white" />
+              </div>
+              <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">Data tidak dapat dimuat</h4>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md">
+                Terjadi kesalahan saat mengunduh data dari server. Silakan coba beberapa saat lagi.
+              </p>
+              <Button variant="danger" size="sm" onClick={fetchData} className="mt-4 gap-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl">
+                <RefreshCw className="h-3.5 w-3.5" />
+                <span>Coba Lagi</span>
+              </Button>
+            </div>
+          ) : items.length === 0 ? (
+            <AppEmptyState
+              icon={IconComponent}
+              title="Belum Ada Data"
+              description={`Tidak ada ${config.title.toLowerCase()} yang sesuai dengan filter pencarian.`}
+            />
+          ) : (
+            <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-card-dark shadow-md shadow-emerald-500/10">
               <RenderKpiTable
                 type={resolvedType}
                 items={displayItems}
@@ -805,11 +802,10 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
                 sortConfig={sortConfig}
                 onSort={handleSort}
               />
-
             </div>
- )}
- </div>
- </Modal>
+          )}
+        </div>
+      </AppModal>
 
  {/* ITEM DETAIL DRAWER (PANEL SAMPING KANAN) */}
  <KpiDetailDrawer
@@ -903,13 +899,13 @@ function RenderStatsOverview({ type, items, stats, loading }) {
  { label: 'Total Siswa', val: items.reduce((acc, u) => acc + Number(u.siswa_aktif_count || 0), 0), trend: 'Siswa', color: 'text-amber-600' },
  ],
  guru: [
- { label: 'Total Guru', val: stats?.total ?? effectivePaginationMeta.total ?? items.length, trend: 'Pendidik', color: 'text-emerald-600' },
+ { label: 'Total Guru', val: stats?.total ?? items.length, trend: 'Pendidik', color: 'text-emerald-600' },
  { label: 'Guru Aktif', val: stats?.aktif ?? items.filter((g) => (g.status || '').toLowerCase() === 'aktif' || (g.status || '').toLowerCase() === 'active' || !g.status).length, trend: 'Aktif', color: 'text-blue-600' },
  { label: 'Guru Tetap', val: stats?.tetap ?? items.filter((g) => (g.status_pegawai || '').toLowerCase().includes('tetap')).length, trend: 'Tetap', color: 'text-indigo-600' },
  { label: 'Guru Honorer', val: stats?.honorer ?? items.filter((g) => (g.status_pegawai || '').toLowerCase().includes('honorer')).length, trend: 'Honorer', color: 'text-amber-600' },
  ],
  total_teachers: [
- { label: 'Total Guru Pengajar', val: stats?.total ?? effectivePaginationMeta.total ?? items.length, trend: 'Pendidik', color: 'text-emerald-600' },
+ { label: 'Total Guru Pengajar', val: stats?.total ?? items.length, trend: 'Pendidik', color: 'text-emerald-600' },
  { label: 'Guru Aktif', val: stats?.aktif ?? items.filter((g) => (g.status || '').toLowerCase() === 'aktif' || (g.status || '').toLowerCase() === 'active' || !g.status).length, trend: 'Aktif', color: 'text-blue-600' },
  { label: 'Guru Tetap', val: stats?.tetap ?? items.filter((g) => (g.status_pegawai || '').toLowerCase().includes('tetap')).length, trend: 'Tetap', color: 'text-indigo-600' },
  { label: 'Guru Honorer', val: stats?.honorer ?? items.filter((g) => (g.status_pegawai || '').toLowerCase().includes('honorer')).length, trend: 'Honorer', color: 'text-amber-600' },
@@ -1042,7 +1038,7 @@ function RenderStatsOverview({ type, items, stats, loading }) {
          : 'bg-emerald-600 text-white'
 
  return (
- <div key={idx} className={`relative overflow-hidden rounded-2xl bg-white dark:bg-[#13221f] border-2 ${accentBar.split(' ').slice(2).join(' ')} shadow-sm`}>
+ <div key={idx} className={`relative overflow-hidden rounded-2xl bg-white dark:bg-card-dark border-2 ${accentBar.split(' ').slice(2).join(' ')} shadow-sm`}>
  <div className={`h-1 w-full bg-gradient-to-r ${accentBar.split(' ').slice(0, 2).join(' ')}`} />
  <div className="p-3.5 space-y-1.5">
  <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
@@ -1085,9 +1081,9 @@ function ActionButton({ rowId, onViewDetail }) {
       onClick={() => onViewDetail(rowId)}
       title="Lihat Detail"
       aria-label="Lihat Detail"
-      className="flex size-8 items-center justify-center rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-600 hover:text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-400 dark:hover:bg-emerald-900/60 transition-all cursor-pointer shadow-2xs active:scale-95 mx-auto"
+      className="flex size-8 items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-all cursor-pointer shadow-xs active:scale-95 mx-auto"
     >
-      <Eye className="size-4 text-emerald-600 dark:text-emerald-400" />
+      <Eye className="size-4 text-white" />
     </button>
   )
 }

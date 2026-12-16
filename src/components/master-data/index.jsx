@@ -828,12 +828,12 @@ export function MasterBadge({ variant = 'neutral', children, color, className = 
  )
 }
 
-export function MasterStatusBadge({ active, status, activeLabel = 'Aktif', inactiveLabel = 'Tidak Aktif' }) {
+export function MasterStatusBadge({ active, status, activeLabel = 'Aktif', inactiveLabel = 'Tidak Aktif', className = '', ...props }) {
  const isCurrentlyActive = active !== undefined 
  ? Boolean(active) 
  : (status === true || String(status).toLowerCase() === 'aktif' || String(status).toLowerCase() === 'active')
  return (
- <AppBadge variant={isCurrentlyActive ? 'success' : 'danger'} dot>
+ <AppBadge variant={isCurrentlyActive ? 'success' : 'danger'} dot className={className} {...props}>
  {isCurrentlyActive ? activeLabel : inactiveLabel}
  </AppBadge>
  )

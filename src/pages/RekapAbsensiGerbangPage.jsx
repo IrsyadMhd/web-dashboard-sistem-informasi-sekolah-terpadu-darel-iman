@@ -2282,132 +2282,20 @@ export default function RekapAbsensiGerbangPage() {
               </div>
             </motion.div>
 
-            {/* Summary Card Interactive Datatable Modal */}
+            {/* Summary Card Interactive Datatable Modal (AppModal Deklaratif Standar) */}
             {cardModal.isOpen && (
-              <Backdrop isOpen={cardModal.isOpen} onOpenChange={closeCardModal} className="z-[70] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
-                <AppModal
-                  isOpen={cardModal.isOpen}
-                  onOpenChange={(open) => !open && closeCardModal()}
-                  showCloseButton={false}
-                  className="w-full max-w-xl max-h-[90vh] flex flex-col rounded-xl bg-white dark:bg-[#1B2433] border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl overflow-hidden p-0"
-                >
-                  <DialogHeader className="p-5 flex flex-row items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 shrink-0">
-                    <div className="flex items-center gap-3">
-                      <div className="flex size-11 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm shrink-0">
-                        <Sparkles className="size-5 text-white" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <DialogTitle className="text-sm sm:text-base font-black text-slate-900 dark:text-slate-600">
-                            {cardModal.title}
-                          </DialogTitle>
-                          <AppBadge variant={cardModal.tone === 'rose' ? 'danger' : cardModal.tone === 'amber' ? 'warning' : cardModal.tone === 'sky' || cardModal.tone === 'violet' ? 'info' : 'success'}>
-                            {modalRows.length} Data Scan
-                          </AppBadge>
-                        </div>
-                        <DialogDescription className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                          Daftar rincian log scan gerbang siswa dengan status {cardModal.title} pada periode {dateFrom || date} s/d {dateTo || date}
-                        </DialogDescription>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={closeCardModal}
-                      aria-label="Tutup modal"
-                      className="size-9 flex items-center justify-center rounded-xl bg-white/20 hover:bg-rose-500 text-white border border-white/25 active:scale-95 transition-all duration-200 shadow-xs cursor-pointer shrink-0"
-                    >
-                      <X className="size-4 text-white" strokeWidth={2.25} />
-                    </button>
-                  </DialogHeader>
-
-                  <DialogBody className="flex-1 overflow-y-auto py-4 space-y-4">
-                    {/* Modal Search Toolbar */}
-                    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/50 dark:bg-slate-900/50 dark:from-emerald-950/20 dark:via-teal-950/10 dark:to-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/80 p-3 rounded-xl">
-                      <div className="relative w-full sm:w-80">
-                        <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-emerald-600/70 dark:text-emerald-400" />
-                        <input
-                          type="text"
-                          placeholder="Cari nama siswa, NIS, atau kelas..."
-                          value={cardModal.searchQuery}
-                          onChange={(e) => setCardModal((prev) => ({ ...prev, searchQuery: e.target.value, page: 1 }))}
-                          className="w-full rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white pl-10 pr-8 py-2 text-xs font-semibold text-slate-800 outline-none transition-all placeholder:text-slate-400 focus:border-[#059669] focus:ring-4 focus:ring-[#059669]/12 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-100"
-                        />
-                        {cardModal.searchQuery && (
-                          <button
-                            type="button"
-                            onClick={() => setCardModal((prev) => ({ ...prev, searchQuery: '', page: 1 }))}
-                            aria-label="Bersihkan pencarian"
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                          >
-                            <X className="h-3.5 w-3.5" />
-                          </button>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Modal Datatable */}
-                    <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
-                      <TableRoot className="w-full text-left text-xs">
-                        <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/80 dark:via-teal-950/60 dark:to-emerald-950/80 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-300 font-extrabold uppercase">
-                          <TableRow>
-
-                            <TableHead className="py-2.5 px-4 text-xs">Siswa</TableHead>
-                            <TableHead className="py-2.5 px-4 text-xs">NIS/NISN</TableHead>
-                            <TableHead className="py-2.5 px-4 text-xs">Kelas</TableHead>
-                            <TableHead className="py-2.5 px-4 text-xs">Jam Masuk</TableHead>
-                            <TableHead className="py-2.5 px-4 text-xs">Jam Pulang</TableHead>
-                            <TableHead className="py-2.5 px-4 text-xs">Status</TableHead>
-                          </TableRow>
-                        </TableHeader>
-                        <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
-                          {paginatedModalRows.length > 0 ? (
-                            paginatedModalRows.map((row, idx) => {
-                              const studentName = row.student?.nama_lengkap || row.student?.full_name || 'Siswa'
-                              const studentNis = row.student?.nis || row.student?.nisn || '-'
-                              const kelasName = row.school_class?.name || row.school_class?.nama_kelas || '-'
-
-                              return (
-                                <TableRow key={row.id || idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition-colors">
-                                  <TableCell className="py-3 px-4 font-medium text-slate-500 tabular-nums">
-                                    {(cardModal.page - 1) * MODAL_PAGE_SIZE + idx + 1}
-                                  </TableCell>
-                                  <TableCell className="py-3 px-4 font-bold text-slate-900 dark:text-emerald-600">
-                                    {studentName}
-                                  </TableCell>
-                                  <TableCell className="py-3 px-4 font-mono text-slate-600 dark:text-slate-400">
-                                    {studentNis}
-                                  </TableCell>
-                                  <TableCell className="py-3 px-4 font-medium text-slate-800 dark:text-slate-200">
-                                    {kelasName}
-                                  </TableCell>
-                                  <TableCell className="py-3 px-4 text-emerald-700 dark:text-emerald-400 font-bold tabular-nums">
-                                    {row.check_in_time || '-'}
-                                  </TableCell>
-                                  <TableCell className="py-3 px-4 text-sky-700 dark:text-sky-400 font-bold tabular-nums">
-                                    {row.check_out_time || '-'}
-                                  </TableCell>
-                                  <TableCell className="py-3 px-4">
-                                    <AppBadge variant={getAttendanceBadgeVariant(row.status)}>
-                                      {row.status || 'HADIR'}
-                                    </AppBadge>
-                                  </TableCell>
-                                </TableRow>
-                              )
-                            })
-                          ) : (
-                            <TableRow>
-                              <TableCell colSpan={7} className="py-8 text-center text-slate-400 font-medium">
-                                {cardModal.searchQuery ? 'Tidak ada data presensi yang cocok dengan pencarian.' : 'Belum ada data pada kategori ini.'}
-                              </TableCell>
-                            </TableRow>
-                          )}
-                        </TableBody>
-                      </TableRoot>
-                    </div>
-                  </DialogBody>
-
-                  <DialogFooter className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-emerald-200/80 dark:border-emerald-800/60">
-                    <span className="text-xs text-slate-500 font-medium">
+              <AppModal
+                isOpen={cardModal.isOpen}
+                onClose={closeCardModal}
+                maxWidth="max-w-3xl"
+                zIndex={70}
+                title={cardModal.title}
+                badge={`${modalRows.length} Data Scan`}
+                description={`Rincian log scan gerbang kategori "${cardModal.title}" periode ${dateFrom || date} s/d ${dateTo || date}`}
+                icon={Sparkles}
+                footer={
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-3 w-full">
+                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                       Menampilkan {modalRows.length ? (cardModal.page - 1) * MODAL_PAGE_SIZE + 1 : 0}–{Math.min(cardModal.page * MODAL_PAGE_SIZE, modalRows.length)} dari {modalRows.length} data
                     </span>
                     <div className="flex items-center gap-2.5">
@@ -2437,17 +2325,98 @@ export default function RekapAbsensiGerbangPage() {
                       <button
                         type="button"
                         onClick={closeCardModal}
-                        className="inline-flex items-center gap-2 rounded-xl bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 px-4 py-2.5 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 transition-all duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer"
+                        className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black border border-slate-300 dark:border-slate-700 transition-all active:scale-95 cursor-pointer"
                       >
-                        <div className="flex size-5 items-center justify-center rounded-lg bg-white/20">
-                          <X className="size-3.5 text-rose-600" strokeWidth={2.2} />
-                        </div>
-                        <span>Tutup</span>
+                        Tutup
                       </button>
                     </div>
-                  </DialogFooter>
-                </AppModal>
-              </Backdrop>
+                  </div>
+                }
+              >
+                {/* Modal Search Toolbar */}
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/80 p-3 rounded-xl">
+                  <div className="relative w-full sm:w-80">
+                    <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-emerald-600 dark:text-emerald-400" />
+                    <input
+                      type="text"
+                      placeholder="Cari nama siswa, NIS, atau kelas..."
+                      value={cardModal.searchQuery}
+                      onChange={(e) => setCardModal((prev) => ({ ...prev, searchQuery: e.target.value, page: 1 }))}
+                      className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-10 pr-8 text-xs font-semibold text-slate-800 outline-none transition-all placeholder:text-slate-400 focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/20 dark:bg-slate-900 dark:text-slate-100"
+                    />
+                    {cardModal.searchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setCardModal((prev) => ({ ...prev, searchQuery: '', page: 1 }))}
+                        aria-label="Bersihkan pencarian"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Modal Datatable */}
+                <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
+                  <TableRoot className="w-full text-left text-xs">
+                    <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-200 font-extrabold uppercase">
+                      <TableRow>
+                        <TableHead className="py-2.5 px-4 text-xs w-12">#</TableHead>
+                        <TableHead className="py-2.5 px-4 text-xs">Siswa</TableHead>
+                        <TableHead className="py-2.5 px-4 text-xs">NIS/NISN</TableHead>
+                        <TableHead className="py-2.5 px-4 text-xs">Kelas</TableHead>
+                        <TableHead className="py-2.5 px-4 text-xs">Jam Masuk</TableHead>
+                        <TableHead className="py-2.5 px-4 text-xs">Jam Pulang</TableHead>
+                        <TableHead className="py-2.5 px-4 text-xs">Status</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
+                      {paginatedModalRows.length > 0 ? (
+                        paginatedModalRows.map((row, idx) => {
+                          const studentName = row.student?.nama_lengkap || row.student?.full_name || 'Siswa'
+                          const studentNis = row.student?.nis || row.student?.nisn || '-'
+                          const kelasName = row.school_class?.name || row.school_class?.nama_kelas || '-'
+
+                          return (
+                            <TableRow key={row.id || idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition-colors">
+                              <TableCell className="py-3 px-4 font-medium text-slate-500 tabular-nums">
+                                {(cardModal.page - 1) * MODAL_PAGE_SIZE + idx + 1}
+                              </TableCell>
+                              <TableCell className="py-3 px-4 font-bold text-slate-900 dark:text-white">
+                                {studentName}
+                              </TableCell>
+                              <TableCell className="py-3 px-4 font-mono text-slate-600 dark:text-slate-400">
+                                {studentNis}
+                              </TableCell>
+                              <TableCell className="py-3 px-4 font-medium text-slate-800 dark:text-slate-200">
+                                {kelasName}
+                              </TableCell>
+                              <TableCell className="py-3 px-4 text-emerald-700 dark:text-emerald-400 font-bold tabular-nums">
+                                {row.check_in_time || '-'}
+                              </TableCell>
+                              <TableCell className="py-3 px-4 text-sky-700 dark:text-sky-400 font-bold tabular-nums">
+                                {row.check_out_time || '-'}
+                              </TableCell>
+                              <TableCell className="py-3 px-4">
+                                <AppBadge variant={getAttendanceBadgeVariant(row.status)}>
+                                  {row.status || 'HADIR'}
+                                </AppBadge>
+                              </TableCell>
+                            </TableRow>
+                          )
+                        })
+                      ) : (
+                        <TableRow>
+                          <TableCell colSpan={7} className="py-8 text-center text-slate-400 font-medium">
+                            {cardModal.searchQuery ? 'Tidak ada data presensi yang cocok dengan pencarian.' : 'Belum ada data pada kategori ini.'}
+                          </TableCell>
+                        </TableRow>
+                      )}
+                    </TableBody>
+                  </TableRoot>
+                </div>
+              </AppModal>
             )}
 
             {/* Modal Detail Rincian Presensi Siswa saat Klik Data */}

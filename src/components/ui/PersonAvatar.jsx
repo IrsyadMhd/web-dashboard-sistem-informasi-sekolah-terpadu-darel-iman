@@ -140,19 +140,17 @@ export default function PersonAvatar({
     ].filter(Boolean).join(' ')
 
     const fallbackClass = [
-        'flex h-full w-full items-center justify-center bg-white dark:bg-[#1B2433]',
+        'flex h-full w-full items-center justify-center bg-gradient-to-br text-white shadow-inner',
         getFallbackTone(name),
-        'font-bold uppercase tracking-wide',
+        'font-extrabold uppercase tracking-wide',
     ].filter(Boolean).join(' ')
 
     if (!resolvedSrc || imageFailed) {
         return (
             <span className={wrapperClass} title={name}>
-                {resolvedSrc && imageFailed ? (
-                    <UserRound className="h-1/2 w-1/2 text-white/90" />
-                ) : (
-                    <span className={fallbackClass}>{getInitials(name)}</span>
-                )}
+                <span className={fallbackClass}>
+                    {name ? getInitials(name) : <UserRound className="h-1/2 w-1/2 text-white" />}
+                </span>
             </span>
         )
     }
