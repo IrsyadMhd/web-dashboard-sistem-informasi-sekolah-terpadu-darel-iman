@@ -1148,12 +1148,12 @@ export default function MasterHakAksesPage() {
                           {/* Status Akun */}
                           <TableCell className="px-4 py-3.5 text-center">
                             {emp.has_user ? (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 text-xs font-extrabold text-emerald-700 dark:text-emerald-300 border-2 border-emerald-300 dark:border-emerald-800/80 shadow-2xs">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-extrabold text-white shadow-2xs">
                                 <UserCheck className="size-3" />
                                 Terhubung
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 dark:bg-amber-950/60 px-2.5 py-1 text-xs font-extrabold text-amber-800 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-amber-600 px-2.5 py-1 text-xs font-extrabold text-white shadow-2xs">
                                 <UserX className="size-3" />
                                 Belum Punya Akun
                               </span>
@@ -2741,7 +2741,7 @@ function PegawaiRoleModal({
       <form id="pegawai-role-form" onSubmit={handleSubmit} className="space-y-4 text-slate-800 dark:text-slate-100">
         {/* Employee Summary Card */}
         <div className="flex items-center gap-3.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30">
-          <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 font-black text-sm shadow-xs">
+          <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white font-black text-sm shadow-xs">
             {initials}
           </div>
           <div className="min-w-0">

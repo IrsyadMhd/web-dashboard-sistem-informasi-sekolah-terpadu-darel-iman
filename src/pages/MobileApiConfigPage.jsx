@@ -1466,11 +1466,11 @@ export default function MobileApiConfigPage() {
 
                           <div className="flex items-center gap-2">
                             {slide.image_url ? (
-                              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                              <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-2xs">
                                 Gambar Kustom Aktif
                               </span>
                             ) : (
-                              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-slate-700 dark:text-emerald-300">
+                              <span className="rounded-full bg-slate-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                                 Asset Bawaan Standar
                               </span>
                             )}

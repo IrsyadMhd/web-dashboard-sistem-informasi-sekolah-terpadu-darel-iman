@@ -4,7 +4,7 @@ import {
 import AppModal from '../components/app/AppModal'
 import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from '../components/ui/HeroUiHeader'
-import CustomSelect from "../components/ui/CustomSelect"
+import HeroUiFilterSelect from "../components/ui/HeroUiFilterSelect"
 import React, { useState, useEffect, useMemo } from 'react'
 import {
   motion,
@@ -804,7 +804,7 @@ export default function NewsManagementPage() {
  <h2 className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
  Daftar Publikasi Berita
  </h2>
- <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+ <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-bold text-white shadow-2xs">
  {filteredList.length} Berita
  </span>
  </div>
@@ -844,58 +844,55 @@ export default function NewsManagementPage() {
  {/* Filters & perPage Selector */}
  <div className="flex flex-wrap items-center gap-2.5 lg:ml-auto">
  {roleAnalysis.isGlobalAdmin && (
- <CustomSelect
- value={filters.unit_id}
- onChange={(e) => setFilters({ ...filters, unit_id: e.target.value, page: 1 })}
- aria-label="Filter Unit Sekolah"
- className="h-10 min-w-[155px] rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
- >
- <option value="all">Semua Unit</option>
- {unitOptions.map((u) => (
- <option key={u.id} value={u.id}>
- {u.name}
- </option>
- ))}
- </CustomSelect>
+ <HeroUiFilterSelect
+ value={String(filters.unit_id)}
+ onChange={(val) => setFilters({ ...filters, unit_id: val || 'all', page: 1 })}
+ ariaLabel="Filter Unit Sekolah"
+ searchable={unitOptions.length > 5}
+ className="min-w-[165px]"
+ options={[
+ { value: 'all', label: 'Semua Unit' },
+ ...unitOptions.map((u) => ({ value: String(u.id), label: u.name })),
+ ]}
+ />
  )}
 
- <CustomSelect
- value={filters.kategori}
- onChange={(e) => setFilters({ ...filters, kategori: e.target.value, page: 1 })}
- aria-label="Filter Kategori Berita"
- className="h-10 min-w-[145px] rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
- >
- <option value="all">Semua Kategori</option>
- {CATEGORY_OPTIONS.map((c) => (
- <option key={c.id} value={c.id}>
- {c.label}
- </option>
- ))}
- </CustomSelect>
+ <HeroUiFilterSelect
+ value={String(filters.kategori)}
+ onChange={(val) => setFilters({ ...filters, kategori: val || 'all', page: 1 })}
+ ariaLabel="Filter Kategori Berita"
+ className="min-w-[155px]"
+ options={[
+ { value: 'all', label: 'Semua Kategori' },
+ ...CATEGORY_OPTIONS.map((c) => ({ value: String(c.id), label: c.label })),
+ ]}
+ />
 
- <CustomSelect
- value={filters.status}
- onChange={(e) => setFilters({ ...filters, status: e.target.value, page: 1 })}
- aria-label="Filter Status Publikasi"
- className="h-10 min-w-[135px] rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
- >
- <option value="all">Semua Status</option>
- <option value="Dipublikasikan">Dipublikasikan</option>
- <option value="Draf">Draf</option>
- </CustomSelect>
+ <HeroUiFilterSelect
+ value={String(filters.status)}
+ onChange={(val) => setFilters({ ...filters, status: val || 'all', page: 1 })}
+ ariaLabel="Filter Status Publikasi"
+ className="min-w-[145px]"
+ options={[
+ { value: 'all', label: 'Semua Status' },
+ { value: 'Dipublikasikan', label: 'Dipublikasikan' },
+ { value: 'Draf', label: 'Draf' },
+ ]}
+ />
 
  {/* perPage Selector */}
- <CustomSelect
- value={filters.per_page}
- onChange={(e) => setFilters({ ...filters, per_page: Number(e.target.value), page: 1 })}
- aria-label="Jumlah Baris Per Halaman"
- className="h-10 min-w-[105px] rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
- >
- <option value={10}>10 / hal</option>
- <option value={20}>20 / hal</option>
- <option value={50}>50 / hal</option>
- <option value={100}>100 / hal</option>
- </CustomSelect>
+ <HeroUiFilterSelect
+ value={String(filters.per_page)}
+ onChange={(val) => setFilters({ ...filters, per_page: Number(val), page: 1 })}
+ ariaLabel="Jumlah Baris Per Halaman"
+ className="w-[116px]"
+ options={[
+ { value: '10', label: '10 / hal' },
+ { value: '20', label: '20 / hal' },
+ { value: '50', label: '50 / hal' },
+ { value: '100', label: '100 / hal' },
+ ]}
+ />
 
  {/* Tombol Muat Ulang (Canonical SquircleActionButton) */}
  <SquircleActionButton
@@ -1088,17 +1085,12 @@ export default function NewsManagementPage() {
  <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">
  Kategori Berita *
  </label>
- <CustomSelect
- value={form.kategori}
- onChange={(e) => setForm({ ...form, kategori: e.target.value })}
- className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 px-3.5 py-2 text-xs font-semibold focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
- >
- {CATEGORY_OPTIONS.map((c) => (
- <option key={c.id} value={c.id}>
- {c.label}
- </option>
- ))}
- </CustomSelect>
+ <HeroUiFilterSelect
+ value={String(form.kategori)}
+ onChange={(val) => setForm({ ...form, kategori: val })}
+ ariaLabel="Kategori Berita"
+ options={CATEGORY_OPTIONS.map((c) => ({ value: String(c.id), label: c.label }))}
+ />
  </div>
 
  <div>
@@ -1106,24 +1098,20 @@ export default function NewsManagementPage() {
  Target Unit Sekolah *
  </label>
  {roleAnalysis.isGlobalAdmin ? (
- <CustomSelect
- value={form.target_unit}
- onChange={(e) => {
- const u = unitOptions.find((opt) => opt.id === e.target.value)
+ <HeroUiFilterSelect
+ value={String(form.target_unit)}
+ onChange={(val) => {
+ const u = unitOptions.find((opt) => String(opt.id) === String(val))
  setForm({
  ...form,
- target_unit: e.target.value,
+ target_unit: val,
  target_unit_name: u?.name || 'Seluruh Unit (Yayasan)',
  })
  }}
- className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 px-3.5 py-2 text-xs font-semibold focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
- >
- {unitOptions.map((u) => (
- <option key={u.id} value={u.id}>
- {u.name}
- </option>
- ))}
- </CustomSelect>
+ ariaLabel="Target Unit Sekolah"
+ searchable={unitOptions.length > 5}
+ options={unitOptions.map((u) => ({ value: String(u.id), label: u.name }))}
+ />
  ) : (
  <IconInput
  type="text"
@@ -1152,14 +1140,15 @@ export default function NewsManagementPage() {
  <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">
  Status Publikasi *
  </label>
- <CustomSelect
- value={form.status}
- onChange={(e) => setForm({ ...form, status: e.target.value })}
- className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 px-3.5 py-2 text-xs font-semibold focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
- >
- <option value="Dipublikasikan">Dipublikasikan (Tampil di Portal)</option>
- <option value="Draf">Draf (Disimpan Internal)</option>
- </CustomSelect>
+ <HeroUiFilterSelect
+ value={String(form.status)}
+ onChange={(val) => setForm({ ...form, status: val })}
+ ariaLabel="Status Publikasi"
+ options={[
+ { value: 'Dipublikasikan', label: 'Dipublikasikan (Tampil di Portal)' },
+ { value: 'Draf', label: 'Draf (Disimpan Internal)' },
+ ]}
+ />
  </div>
  </div>
 

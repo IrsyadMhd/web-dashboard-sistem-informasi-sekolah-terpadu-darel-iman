@@ -219,7 +219,7 @@ function ModernTuChartCard({
       <div className="relative z-10 p-4 sm:p-5 flex-1 flex flex-col justify-center">
         {empty ? (
           <div className="flex flex-col items-center justify-center py-8 text-center">
-            <div className="size-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center text-slate-400 mb-2">
+            <div className="size-12 rounded-xl bg-emerald-600 text-white shadow-sm flex items-center justify-center mb-2">
               <FileSpreadsheet className="size-6" />
             </div>
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{emptyMessage}</p>

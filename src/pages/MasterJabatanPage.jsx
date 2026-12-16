@@ -1192,7 +1192,7 @@ export default function MasterJabatanPage() {
  icon={FaSitemap}
  countLabel={`${Number(paginationInfo?.total || daftarJabatan.length).toLocaleString('id-ID')} Jabatan`}
  actions={
- <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap">
+ <div className="flex items-center gap-1.5 sm:gap-2.5 max-w-full lg:shrink-0 self-start lg:self-auto flex-wrap">
 						<IconButton icon={Printer} tooltip="Cetak & Export Data Jabatan" variant="print" onClick={() => setPrintOptionModalOpen(true)} />
 						{canEditPosition && (
 							<IconButton icon={Upload1} tooltip="Import Data Jabatan (.csv, .xlsx)" variant="import" onClick={() => setIsImportModalOpen(true)} />
@@ -1533,10 +1533,10 @@ export default function MasterJabatanPage() {
                     value={kpiModalSearch}
                     onChange={(e) => setKpiModalSearch(e.target.value)}
                     placeholder="Cari kode, nama jabatan, atau satuan kerja..."
-                    className="h-9 w-full pl-10 pr-4"
+                    className="h-10 w-full pl-10 pr-4"
                   />
  </div>
- <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-[#059669] border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800/60">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white shadow-2xs">
  {filteredKpiItems.length} Jabatan
  </span>
  </div>

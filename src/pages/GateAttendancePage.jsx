@@ -81,6 +81,7 @@ import {
   MasterActionIconButton
 } from '../components/master-data'
 import HeroUiFilterSelect from '../components/ui/HeroUiFilterSelect'
+import { TimePicker } from '../components/ui/time-picker'
 import {
   Input as HeroInput
 } from '../components/ui/input'
@@ -1420,7 +1421,7 @@ export default function GateAttendancePage() {
  >
  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-4 py-3.5 sm:px-6 md:px-8 bg-emerald-50/50 dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-800/60">
  <div className="flex items-center gap-3">
- <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shrink-0 shadow-xs">
+ <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white shrink-0 shadow-xs">
  <Clock className="size-5" />
  </div>
  <div>
@@ -1432,7 +1433,7 @@ export default function GateAttendancePage() {
  </p>
  </div>
  </div>
- <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap">
+ <div className="flex items-center gap-1.5 sm:gap-2.5 max-w-full lg:shrink-0 self-start lg:self-auto flex-wrap">
  <MasterActionButton variant="secondary" icon={RefreshCw} onClick={fetchLogs} disabled={loadingLogs}>
  Segarkan Catatan
  </MasterActionButton>
@@ -1553,20 +1554,13 @@ export default function GateAttendancePage() {
  <label htmlFor="gate-jam-masuk" className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
  Jam Masuk Sekolah <span className="text-rose-500">*</span>
  </label>
- <div className="relative flex items-center">
- <div className="pointer-events-none absolute left-3.5 z-10 flex items-center text-slate-400 dark:text-slate-500">
- <Clock className="size-4" />
- </div>
- <HeroInput
+ <TimePicker
  id="gate-jam-masuk"
- type="time"
- useNative
  required
+ isClearable={false}
  value={scheduleConfig.jam_masuk}
  onChange={(e) => setScheduleConfig({ ...scheduleConfig, jam_masuk: e.target.value })}
- className="pl-10 text-xs font-semibold"
  />
- </div>
  </div>
 
  <div>
@@ -1594,40 +1588,26 @@ export default function GateAttendancePage() {
  <label htmlFor="gate-jam-pulang" className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
  Jam Pulang Sekolah <span className="text-rose-500">*</span>
  </label>
- <div className="relative flex items-center">
- <div className="pointer-events-none absolute left-3.5 z-10 flex items-center text-slate-400 dark:text-slate-500">
- <Clock className="size-4" />
- </div>
- <HeroInput
+ <TimePicker
  id="gate-jam-pulang"
- type="time"
- useNative
  required
+ isClearable={false}
  value={scheduleConfig.jam_pulang}
  onChange={(e) => setScheduleConfig({ ...scheduleConfig, jam_pulang: e.target.value })}
- className="pl-10 text-xs font-semibold"
  />
- </div>
  </div>
 
  <div>
  <label htmlFor="gate-cutoff" className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
  Batas Jam Cutoff Alpha <span className="text-rose-500">*</span>
  </label>
- <div className="relative flex items-center">
- <div className="pointer-events-none absolute left-3.5 z-10 flex items-center text-slate-400 dark:text-slate-500">
- <Clock className="size-4" />
- </div>
- <HeroInput
+ <TimePicker
  id="gate-cutoff"
- type="time"
- useNative
  required
+ isClearable={false}
  value={scheduleConfig.jam_cutoff_alpha}
  onChange={(e) => setScheduleConfig({ ...scheduleConfig, jam_cutoff_alpha: e.target.value })}
- className="pl-10 text-xs font-semibold"
  />
- </div>
  </div>
  </div>
 

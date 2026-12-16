@@ -569,7 +569,7 @@ export default function SystemMaintenanceDataHubPage() {
             {/* Kartu Ekspor Semua */}
             <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-6 shadow-md shadow-emerald-500/10 flex flex-col justify-between">
               <div>
-                <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
+                <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
                   <Download className="size-6" />
                 </div>
                 <h3 className="mt-4 text-base font-black text-slate-900 dark:text-white">

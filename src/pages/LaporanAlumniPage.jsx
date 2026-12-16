@@ -2,7 +2,7 @@ import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
 import AppModal from "../components/app/AppModal"
 import { cn } from '../lib/utils'
-import CustomSelect from "../components/ui/CustomSelect"
+import HeroUiFilterSelect from "../components/ui/HeroUiFilterSelect"
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { DatePicker } from '@/components/ui/date-picker'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -1023,21 +1023,19 @@ export default function LaporanAlumniPage() {
                     <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                       Unit Pendidikan
                     </label>
-                    <CustomSelect
+                    <HeroUiFilterSelect
                       value={unit}
-                      onChange={(e) => {
-                        setUnit(e.target.value)
+                      onChange={(val) => {
+                        setUnit(val || 'semua')
                         setHalaman(1)
                       }}
-                      className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
-                    >
-                      <option value="semua">Semua Unit Pendidikan</option>
-                      {daftarUnit.map((item) => (
-                        <option key={item} value={item}>
-                          {item}
-                        </option>
-                      ))}
-                    </CustomSelect>
+                      ariaLabel="Unit Pendidikan"
+                      searchable={daftarUnit.length > 5}
+                      options={[
+                        { value: 'semua', label: 'Semua Unit Pendidikan' },
+                        ...daftarUnit.map((item) => ({ value: item, label: item })),
+                      ]}
+                    />
                   </div>
 
                   {/* Tahun Lulus / Mutasi */}
@@ -1045,21 +1043,18 @@ export default function LaporanAlumniPage() {
                     <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                       Tahun Lulus / Mutasi
                     </label>
-                    <CustomSelect
-                      value={tahunLulus}
-                      onChange={(e) => {
-                        setTahunLulus(e.target.value)
+                    <HeroUiFilterSelect
+                      value={String(tahunLulus)}
+                      onChange={(val) => {
+                        setTahunLulus(val || 'semua')
                         setHalaman(1)
                       }}
-                      className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
-                    >
-                      <option value="semua">Semua Tahun</option>
-                      {yearsOptions.map((y) => (
-                        <option key={y} value={y}>
-                          Tahun {y}
-                        </option>
-                      ))}
-                    </CustomSelect>
+                      ariaLabel="Tahun Lulus / Mutasi"
+                      options={[
+                        { value: 'semua', label: 'Semua Tahun' },
+                        ...yearsOptions.map((y) => ({ value: String(y), label: `Tahun ${y}` })),
+                      ]}
+                    />
                   </div>
 
                   {/* Jenis Status / Mutasi */}
@@ -1067,19 +1062,20 @@ export default function LaporanAlumniPage() {
                     <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                       Jenis Status / Mutasi
                     </label>
-                    <CustomSelect
+                    <HeroUiFilterSelect
                       value={mutasiType}
-                      onChange={(e) => {
-                        setMutasiType(e.target.value)
+                      onChange={(val) => {
+                        setMutasiType(val || 'semua')
                         setHalaman(1)
                       }}
-                      className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
-                    >
-                      <option value="semua">Semua Status & Mutasi</option>
-                      <option value="alumni">Lulusan / Alumni</option>
-                      <option value="masuk">Pemindahan Masuk (Mutasi Masuk)</option>
-                      <option value="keluar">Pemindahan Keluar (Mutasi Keluar)</option>
-                    </CustomSelect>
+                      ariaLabel="Jenis Status / Mutasi"
+                      options={[
+                        { value: 'semua', label: 'Semua Status & Mutasi' },
+                        { value: 'alumni', label: 'Lulusan / Alumni' },
+                        { value: 'masuk', label: 'Pemindahan Masuk (Mutasi Masuk)' },
+                        { value: 'keluar', label: 'Pemindahan Keluar (Mutasi Keluar)' },
+                      ]}
+                    />
                   </div>
 
                   {/* Tujuan Kelulusan */}
@@ -1087,21 +1083,22 @@ export default function LaporanAlumniPage() {
                     <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                       Tujuan Kelulusan
                     </label>
-                    <CustomSelect
+                    <HeroUiFilterSelect
                       value={tujuanKelulusan}
-                      onChange={(e) => {
-                        setTujuanKelulusan(e.target.value)
+                      onChange={(val) => {
+                        setTujuanKelulusan(val || 'semua')
                         setHalaman(1)
                       }}
-                      className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
-                    >
-                      <option value="semua">Semua Tujuan Kelulusan</option>
-                      <option value="ptn">Perguruan Tinggi (PTN / PTS)</option>
-                      <option value="sekolah">Sekolah Lanjutan (SMA/SMK/MA)</option>
-                      <option value="kerja">Bekerja / Karir / Wirausaha</option>
-                      <option value="pesantren">Pondok Pesantren</option>
-                      <option value="lainnya">Belum Diisi / Lainnya</option>
-                    </CustomSelect>
+                      ariaLabel="Tujuan Kelulusan"
+                      options={[
+                        { value: 'semua', label: 'Semua Tujuan Kelulusan' },
+                        { value: 'ptn', label: 'Perguruan Tinggi (PTN / PTS)' },
+                        { value: 'sekolah', label: 'Sekolah Lanjutan (SMA/SMK/MA)' },
+                        { value: 'kerja', label: 'Bekerja / Karir / Wirausaha' },
+                        { value: 'pesantren', label: 'Pondok Pesantren' },
+                        { value: 'lainnya', label: 'Belum Diisi / Lainnya' },
+                      ]}
+                    />
                   </div>
 
                   {/* Periode Waktu */}
@@ -1109,10 +1106,10 @@ export default function LaporanAlumniPage() {
                     <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                       Periode Waktu
                     </label>
-                    <CustomSelect
+                    <HeroUiFilterSelect
                       value={period}
-                      onChange={(e) => {
-                        const nextPeriod = e.target.value
+                      onChange={(val) => {
+                        const nextPeriod = val || 'semua'
                         setPeriod(nextPeriod)
                         if (nextPeriod !== 'custom' && nextPeriod !== 'semua') {
                           const { from, to } = getPeriodDateRange(nextPeriod)
@@ -1124,16 +1121,17 @@ export default function LaporanAlumniPage() {
                         }
                         setHalaman(1)
                       }}
-                      className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
-                    >
-                      <option value="semua">Semua Periode Data</option>
-                      <option value="hari">Hari Ini (Per Hari)</option>
-                      <option value="minggu">7 Hari Terakhir (Per Minggu)</option>
-                      <option value="bulan">Bulan Ini (Per Bulan)</option>
-                      <option value="semester">6 Bulan Terakhir (Per Semester)</option>
-                      <option value="tahun">Tahun Ini (Per Tahun)</option>
-                      <option value="custom">Rentang Tanggal Kustom</option>
-                    </CustomSelect>
+                      ariaLabel="Periode Waktu"
+                      options={[
+                        { value: 'semua', label: 'Semua Periode Data' },
+                        { value: 'hari', label: 'Hari Ini (Per Hari)' },
+                        { value: 'minggu', label: '7 Hari Terakhir (Per Minggu)' },
+                        { value: 'bulan', label: 'Bulan Ini (Per Bulan)' },
+                        { value: 'semester', label: '6 Bulan Terakhir (Per Semester)' },
+                        { value: 'tahun', label: 'Tahun Ini (Per Tahun)' },
+                        { value: 'custom', label: 'Rentang Tanggal Kustom' },
+                      ]}
+                    />
                   </div>
 
                   {/* Date From & Date To */}
@@ -1569,22 +1567,21 @@ export default function LaporanAlumniPage() {
                 {/* Per Page Select */}
                 <div className="relative flex items-center gap-1.5">
                   <span className="text-xs font-medium text-slate-500">Per Halaman:</span>
-                  <div className="relative">
-                    <CustomSelect
-                      value={perHalaman}
-                      onChange={(e) => {
-                        setPerHalaman(Number(e.target.value))
-                        setHalaman(1)
-                      }}
-                      className="h-10 cursor-pointer appearance-none rounded-xl border-2 border-[#b6f6d9] bg-white pl-3 pr-8 text-xs font-semibold text-slate-700 shadow-2xs transition-all hover:border-emerald-300 focus:border-emerald-600 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-200"
-                    >
-                      <option value={10}>10</option>
-                      <option value={20}>20</option>
-                      <option value={50}>50</option>
-                      <option value={100}>100</option>
-                    </CustomSelect>
-                    <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-                  </div>
+                  <HeroUiFilterSelect
+                    value={String(perHalaman)}
+                    onChange={(val) => {
+                      setPerHalaman(Number(val))
+                      setHalaman(1)
+                    }}
+                    ariaLabel="Jumlah data per halaman"
+                    className="w-24"
+                    options={[
+                      { value: '10', label: '10' },
+                      { value: '20', label: '20' },
+                      { value: '50', label: '50' },
+                      { value: '100', label: '100' },
+                    ]}
+                  />
                 </div>
               </div>
             </div>

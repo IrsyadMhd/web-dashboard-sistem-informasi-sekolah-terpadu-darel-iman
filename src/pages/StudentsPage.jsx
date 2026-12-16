@@ -2386,8 +2386,8 @@ export default function StudentsPage() {
                   hideCloseButton
                   bodyClassName="flex flex-col items-center justify-center gap-4 p-8 text-center"
                 >
-                  <div className="flex size-14 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
-                    <Sparkles className="size-7 text-emerald-600 dark:text-emerald-400 animate-spin" />
+                  <div className="flex size-14 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
+                    <Sparkles className="size-7 text-white animate-spin" />
                   </div>
                   <div className="space-y-1.5 text-center">
                     <h4 className="text-sm font-extrabold text-slate-800 dark:text-white">
@@ -2516,7 +2516,7 @@ export default function StudentsPage() {
                   <div className="flex items-center justify-between">
                     <p className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                       <span>Preview Data yang Siap Diimpor</span>
-                      <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                      <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                         {importPreviewData.length} baris
                       </span>
                     </p>
@@ -2551,7 +2551,7 @@ export default function StudentsPage() {
                             <TableCell className="py-2 px-3 text-slate-600 dark:text-slate-300">{row.namaAyah}</TableCell>
                             <TableCell className="py-2 px-3 font-mono text-slate-600 dark:text-slate-300">{row.hpAyah}</TableCell>
                             <TableCell className="py-2 px-3 text-center">
-                              <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-[#059669] border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60">
+                              <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                                 {row.status}
                               </span>
                             </TableCell>
@@ -2585,7 +2585,7 @@ export default function StudentsPage() {
                           Mode Timpa Aktif
                         </span>
                       ) : (
-                        <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                        <span className="rounded-full bg-sky-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                           Lewati Duplikat
                         </span>
                       )}
@@ -2968,7 +2968,7 @@ export default function StudentsPage() {
                     onClick={() => handleDirectChatPortal(chatTargetModal)}
                     className="flex items-center gap-3 w-full p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-200/80 text-emerald-950 dark:bg-emerald-950/30 dark:border-emerald-800/60 dark:text-emerald-200 transition cursor-pointer text-left shadow-2xs hover:shadow-xs group"
                   >
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 font-black shadow-xs group-hover:scale-105 transition-transform">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white font-black shadow-xs group-hover:scale-105 transition-transform">
                       <MessageSquare className="size-5" />
                     </div>
                     <div className="min-w-0">
@@ -2982,7 +2982,7 @@ export default function StudentsPage() {
                     onClick={() => handleDirectWhatsApp(chatTargetModal.noHp, chatTargetModal)}
                     className="flex items-center gap-3 w-full p-3 rounded-xl border-2 border-emerald-200/80 bg-white hover:border-emerald-400 text-slate-800 dark:bg-[#1B2433] dark:border-emerald-800/60 dark:text-slate-200 transition cursor-pointer text-left shadow-2xs hover:shadow-xs group"
                   >
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 font-black shadow-xs group-hover:scale-105 transition-transform">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white font-black shadow-xs group-hover:scale-105 transition-transform">
                       <Phone className="size-5" />
                     </div>
                     <div className="min-w-0">
@@ -3489,8 +3489,8 @@ export default function StudentsPage() {
 
                 {/* Danger Notice Box */}
                 <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/70 p-3.5 text-xs font-semibold text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300 leading-relaxed flex items-start gap-2.5">
-                  <div className="flex size-5 shrink-0 items-center justify-center rounded-lg  bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 mt-0.5">
-                    <AlertTriangle className="size-3 text-rose-600" />
+                  <div className="flex size-5 shrink-0 items-center justify-center rounded-lg bg-rose-600 text-white mt-0.5">
+                    <AlertTriangle className="size-3 text-white" />
                   </div>
                   <div className="flex-1">
                     Data siswa <strong>"{deleteTarget.nama || deleteTarget.full_name}"</strong> beserta seluruh riwayat absensi, nilai, dan relasi terkait akan dihapus secara permanen dari server.

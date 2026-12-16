@@ -4227,8 +4227,8 @@ export default function EmployeesPage() {
 
             {/* Danger Notice Box */}
             <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/70 p-3.5 text-xs font-semibold text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300 leading-relaxed flex items-start gap-2.5">
-              <div className="flex size-5 shrink-0 items-center justify-center rounded-lg  bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 mt-0.5">
-                <AlertTriangle className="size-3 text-rose-600" />
+              <div className="flex size-5 shrink-0 items-center justify-center rounded-lg bg-rose-600 text-white mt-0.5">
+                <AlertTriangle className="size-3 text-white" />
               </div>
               <div className="flex-1">
                 Data pegawai <strong>"{deleteTarget.nama_lengkap}"</strong> akan dihapus secara permanen dari server. Riwayat tugas, presensi, dan jadwal terkait akan terpengaruh.
@@ -4564,7 +4564,7 @@ export default function EmployeesPage() {
                     Mode Timpa Aktif
                   </span>
                 ) : (
-                  <span className="rounded-full bg-sky-50 border border-sky-200/80 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
+                  <span className="rounded-full bg-sky-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                     Lewati Duplikat
                   </span>
                 )}

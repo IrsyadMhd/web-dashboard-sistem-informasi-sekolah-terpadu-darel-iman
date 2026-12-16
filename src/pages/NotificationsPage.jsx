@@ -1,4 +1,4 @@
-import CustomSelect from "../components/ui/CustomSelect"
+import HeroUiFilterSelect from "../components/ui/HeroUiFilterSelect"
 import AppDataTable from "../components/app/AppDataTable"
 import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import {
@@ -301,16 +301,18 @@ export default function NotificationsPage() {
 
  <div className="space-y-1">
  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Target Peran Pengguna</label>
- <CustomSelect
- {...formPengumuman.register('target_peran')}
- className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-xs transition-all focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
- >
- <option value="Semua">Semua Pengguna</option>
- <option value="Guru">Semua Guru & Musyrif</option>
- <option value="Orang Tua">Orang Tua / Wali Murid</option>
- <option value="Siswa">Siswa / Santri</option>
- <option value="Staf">Staf & Karyawan</option>
- </CustomSelect>
+ <HeroUiFilterSelect
+ value={String(formPengumuman.watch('target_peran') || 'Semua')}
+ onChange={(val) => formPengumuman.setValue('target_peran', val || 'Semua', { shouldValidate: true })}
+ ariaLabel="Target Peran Pengguna"
+ options={[
+ { value: 'Semua', label: 'Semua Pengguna' },
+ { value: 'Guru', label: 'Semua Guru & Musyrif' },
+ { value: 'Orang Tua', label: 'Orang Tua / Wali Murid' },
+ { value: 'Siswa', label: 'Siswa / Santri' },
+ { value: 'Staf', label: 'Staf & Karyawan' },
+ ]}
+ />
  </div>
  </div>
 
@@ -357,13 +359,15 @@ export default function NotificationsPage() {
 
  <div className="space-y-1">
  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Status</label>
- <CustomSelect
- {...formPengumuman.register('status_aktif')}
- className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-xs transition-all focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
- >
- <option value={true}>Aktif</option>
- <option value={false}>Nonaktif</option>
- </CustomSelect>
+ <HeroUiFilterSelect
+ value={String(formPengumuman.watch('status_aktif') ?? true)}
+ onChange={(val) => formPengumuman.setValue('status_aktif', val === 'true' || val === true, { shouldValidate: true })}
+ ariaLabel="Status Pengumuman"
+ options={[
+ { value: 'true', label: 'Aktif' },
+ { value: 'false', label: 'Nonaktif' },
+ ]}
+ />
  </div>
  </div>
 

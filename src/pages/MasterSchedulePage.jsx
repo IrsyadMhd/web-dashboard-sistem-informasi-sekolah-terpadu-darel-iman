@@ -2135,7 +2135,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                     <span>Preview Data Berkas</span>
-                    <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                    <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                       {importPreviewData.length} baris pertama
                     </span>
                   </p>
@@ -2356,7 +2356,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  </div>
 
  {/* Kanan: 4 Vivid Gradient Squircle Action Buttons */}
- <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap">
+ <div className="flex items-center gap-1.5 sm:gap-2.5 max-w-full lg:shrink-0 self-start lg:self-auto flex-wrap">
  {pageActions}
  </div>
  </div>
@@ -3116,7 +3116,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  <div className="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-emerald-400/20 blur-2xl pointer-events-none" />
  <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-3">
  <div className="flex items-center gap-3">
- <span className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
+ <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
  <CalendarDays className="h-5 w-5" />
  </span>
  <div>

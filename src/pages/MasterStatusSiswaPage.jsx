@@ -1021,7 +1021,7 @@ export default function MasterStatusSiswaPage() {
  Opsi Timpa Aktif
  </span>
  ) : (
- <span className="inline-flex items-center rounded-full bg-sky-50 border border-sky-200/80 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+ <span className="inline-flex items-center rounded-full bg-sky-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
  Lewati Duplikat (Default)
  </span>
  )}

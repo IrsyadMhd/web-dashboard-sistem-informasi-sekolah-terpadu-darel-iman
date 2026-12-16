@@ -1370,14 +1370,14 @@ export default function LaporanSiswaPage() {
  <div className="space-y-3">
  {daftarUnit.length === 1 ? (
  <div className="p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-card-dark dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900 flex items-center gap-3">
- <div className="size-9 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 flex items-center justify-center shadow-sm">
+ <div className="size-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
  <Building2 className="size-4" />
  </div>
  <div className="min-w-0 flex-1">
  <span className="block text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Unit Pendidikan</span>
  <p className="text-xs font-black text-slate-800 dark:text-slate-100 truncate">{daftarUnit[0]}</p>
  </div>
- <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300">
+ <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white shadow-2xs">
  Terpilih
  </span>
  </div>

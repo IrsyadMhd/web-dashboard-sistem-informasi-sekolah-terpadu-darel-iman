@@ -1214,7 +1214,7 @@ export default function RekapAbsensiGerbangPage() {
                   {/* Terminal Header */}
                   <div className="flex items-center justify-between pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
                     <div className="flex items-center gap-3">
-                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs">
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                         <QrCode className="size-5" />
                       </div>
                       <div>
@@ -1349,7 +1349,7 @@ export default function RekapAbsensiGerbangPage() {
                           transition={{ repeat: Infinity, duration: 2.5, ease: 'easeInOut' }}
                         />
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs">
+                          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                             <QrCode className="size-5" />
                           </div>
                           <div className="min-w-0">
@@ -1364,10 +1364,10 @@ export default function RekapAbsensiGerbangPage() {
                         <button
                           type="button"
                           onClick={openCameraModal}
-                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-4 py-2.5 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap shrink-0 shadow-sm"
+                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-xs font-extrabold hover:scale-[1.03] transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap shrink-0 shadow-sm"
                         >
                           <div className="flex size-5 items-center justify-center rounded-lg bg-white/20">
-                            <Camera className="size-3.5 text-emerald-600" strokeWidth={2.2} />
+                            <Camera className="size-3.5 text-white" strokeWidth={2.2} />
                           </div>
                           <span>Buka Kamera Pemindai</span>
                         </button>
@@ -1686,7 +1686,7 @@ export default function RekapAbsensiGerbangPage() {
  <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-xs">
+                      <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                         <Filter className="size-4" />
                       </div>
                       <div className="min-w-0">
@@ -1870,7 +1870,7 @@ export default function RekapAbsensiGerbangPage() {
  <AppSkeleton variant="card" className="h-full" />
  ) : error ? (
  <div className="flex h-full flex-col items-center justify-center text-center p-4">
- <div className="flex size-12 items-center justify-center rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 mb-3 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="flex size-12 items-center justify-center rounded-xl bg-rose-600 text-white mb-3 shadow-xs">
  <AlertTriangle className="size-6" />
  </div>
  <p className="text-xs font-bold text-rose-700 dark:text-rose-300">Gagal Memuat Tren Jam Masuk</p>
@@ -1878,8 +1878,8 @@ export default function RekapAbsensiGerbangPage() {
  </div>
  ) : chartData.length === 0 ? (
  <div className="flex h-full flex-col items-center justify-center text-center p-4">
- <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 mb-3 border border-emerald-200/80 dark:border-emerald-800/60">
- <TrendingUp className="size-6 opacity-60" />
+ <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-600 text-white mb-3 shadow-xs">
+ <TrendingUp className="size-6" />
  </div>
  <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
  Belum ada tren waktu masuk untuk periode ini
@@ -1931,7 +1931,7 @@ export default function RekapAbsensiGerbangPage() {
  <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-xs">
+                      <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                         <ChartPieIcon className="size-4" />
                       </div>
                       <div className="min-w-0">
@@ -1950,7 +1950,7 @@ export default function RekapAbsensiGerbangPage() {
  </div>
  ) : error ? (
  <div className="flex h-64 flex-col items-center justify-center text-center p-4">
- <div className="flex size-12 items-center justify-center rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 mb-3 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="flex size-12 items-center justify-center rounded-xl bg-rose-600 text-white mb-3 shadow-xs">
  <AlertTriangle className="size-6" />
  </div>
  <p className="text-xs font-bold text-rose-700 dark:text-rose-300">
@@ -1962,8 +1962,8 @@ export default function RekapAbsensiGerbangPage() {
  </div>
  ) : !metrics.hasData ? (
  <div className="flex h-64 flex-col items-center justify-center text-center p-4">
- <div className="flex size-12 items-center justify-center rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 mb-3 border border-emerald-200/80 dark:border-emerald-800/60">
- <ChartPieIcon className="size-6 opacity-60" />
+ <div className="flex size-12 items-center justify-center rounded-xl bg-sky-600 text-white mb-3 shadow-xs">
+ <ChartPieIcon className="size-6" />
  </div>
  <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
  Belum ada data absensi gerbang untuk periode ini
@@ -2021,13 +2021,13 @@ export default function RekapAbsensiGerbangPage() {
               {/* Header Baris 1: Title & Action Buttons */}
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-4 py-3.5 sm:px-6 md:px-8 bg-emerald-50/50 dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-800/80">
                 <div className="flex items-center gap-3">
-                  <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shrink-0 shadow-xs">
+                  <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white shrink-0 shadow-xs">
                     <Users className="size-5" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
                       <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">Hasil Scan & Rekap Absensi Gerbang</h2>
-                      <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+                      <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-extrabold text-white shadow-2xs">
                         {formatAngka(sortedRows.length)} Data
                       </span>
                     </div>
@@ -2037,7 +2037,7 @@ export default function RekapAbsensiGerbangPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 max-w-full lg:shrink-0 self-start lg:self-auto flex-wrap">
                   <SquircleActionButton
                     variant="restore"
                     icon={QrCode}

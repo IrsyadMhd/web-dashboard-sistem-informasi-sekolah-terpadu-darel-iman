@@ -1483,7 +1483,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  onClick={() => handleDownloadTemplate('csv')}
  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-all dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 cursor-pointer hover:scale-[1.02] active:scale-95"
  >
- <div className="flex size-5 items-center justify-center rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+ <div className="flex size-5 items-center justify-center rounded-md bg-emerald-600 text-white">
  <Download className="size-3" strokeWidth={2.2} />
  </div>
  <span>CSV</span>
@@ -1517,7 +1517,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <div className="flex items-center justify-between">
  <p className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
  <span>Preview Data Berkas</span>
- <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
  {importPreviewData.length} baris
  </span>
  </p>
@@ -1589,7 +1589,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  Opsi Timpa Aktif
  </span>
  ) : (
- <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+ <span className="inline-flex items-center rounded-full bg-sky-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
  Lewati Duplikat (Default)
  </span>
  )}
@@ -1904,7 +1904,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  >
  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
  <div className="flex items-center gap-3">
- <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm shrink-0 border-2 border-emerald-300 dark:border-emerald-800">
+ <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm shrink-0">
  <Building2 className="size-5" />
  </div>
  <div>
@@ -3094,8 +3094,8 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
 
  {/* Danger Notice Box */}
  <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/70 p-3.5 text-xs font-semibold text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300 leading-relaxed flex items-start gap-2.5">
- <div className="flex size-5 shrink-0 items-center justify-center rounded-lg  bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 mt-0.5">
- <AlertTriangle className="size-3 text-rose-600" />
+ <div className="flex size-5 shrink-0 items-center justify-center rounded-lg bg-rose-600 text-white mt-0.5">
+ <AlertTriangle className="size-3 text-white" />
  </div>
  <div className="flex-1">
  Apakah Anda yakin ingin menghapus data kelas <strong>"{deleteTarget.nama_kelas || deleteTarget.name}"</strong>? Data kelas akan diarsipkan ke sistem soft delete.
