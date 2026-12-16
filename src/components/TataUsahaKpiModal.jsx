@@ -28,6 +28,7 @@ import { Modal } from './ui/modal'
 import { Skeleton } from './ui/skeleton'
 import { EmptyState } from './ui/empty-state'
 import { SquircleActionButton } from './master-data'
+import { globalToast } from './app/ToastProvider'
 import { managementDashboardService } from '../services/managementDashboardService'
 
 const MODAL_CONFIG = {
@@ -267,7 +268,7 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
  maxWidth="max-w-4xl"
  title={
  <div className="flex items-center gap-3">
- <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-xs/80">
+ <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-500 shadow-sm">
  <IconComponent className="h-5 w-5" />
  </div>
  <div>
@@ -296,14 +297,14 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
  )}
  </p>
  <div className="flex items-center gap-2.5 flex-nowrap shrink-0 overflow-x-auto py-1">
- {Array.isArray(rows) && rows.length > 0 && (
+ {Array.isArray(items) && items.length > 0 && (
  <button
  type="button"
  onClick={() => {
- const keys = Object.keys(rows[0]).filter((k) => rows[0][k] === null || typeof rows[0][k] !== 'object')
+ const keys = Object.keys(items[0]).filter((k) => items[0][k] === null || typeof items[0][k] !== 'object')
  const headers = keys.length > 0 ? keys : ['id']
  const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`
- const csv = [headers.map(esc).join(','), ...rows.map((r) => headers.map((h) => esc(r?.[h])).join(','))].join('\n')
+ const csv = [headers.map(esc).join(','), ...items.map((r) => headers.map((h) => esc(r?.[h])).join(','))].join('\n')
  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
  const url = URL.createObjectURL(blob)
  const a = document.createElement('a')
@@ -313,8 +314,9 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
  a.click()
  document.body.removeChild(a)
  URL.revokeObjectURL(url)
+ globalToast.success('Unduh CSV Berhasil', `${items.length} baris data rincian berhasil diunduh.`)
  }}
- className="h-9.5 px-3.5 rounded-xl border-2 border-emerald-200 bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200 dark:hover:bg-emerald-600 text-xs font-black transition-all cursor-pointer active:scale-95"
+ className="h-9.5 px-3.5 rounded-xl border border-emerald-700 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm text-xs font-black transition-all cursor-pointer active:scale-95"
  >
  Unduh CSV
  </button>

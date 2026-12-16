@@ -383,7 +383,7 @@ export default function SuperAdminDashboardPage() {
                 align: 'right',
                 className: 'w-[80px] text-right whitespace-nowrap',
                 render: (row) => (
-                    <HeroTooltip content={`Kelola Data Unit: ${row.name}`}>
+                    <UiTooltip content={`Kelola Data Unit: ${row.name}`}>
                         <Button
                             type="button"
                             variant="view"
@@ -395,7 +395,7 @@ export default function SuperAdminDashboardPage() {
                         >
                             <Eye className="size-4" />
                         </Button>
-                    </HeroTooltip>
+                    </UiTooltip>
                 ),
             },
         ],

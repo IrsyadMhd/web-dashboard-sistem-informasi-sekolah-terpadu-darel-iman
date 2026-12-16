@@ -20,6 +20,11 @@ export class ModalErrorBoundary extends Component {
  this.setState({ hasError: false, error: null })
  }
 
+ handleClose = () => {
+ this.setState({ hasError: false, error: null })
+ this.props.onClose?.()
+ }
+
  render() {
  if (this.state.hasError) {
  return (
@@ -50,7 +55,7 @@ export class ModalErrorBoundary extends Component {
                 {this.props.onClose && (
                   <button
                     type="button"
-                    onClick={this.props.onClose}
+                    onClick={this.handleClose}
                     className="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-black hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition cursor-pointer"
                   >
                     Tutup
