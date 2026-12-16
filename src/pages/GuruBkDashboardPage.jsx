@@ -74,13 +74,10 @@ export default function GuruBkDashboardPage() {
     fetchDashboard()
   }, [])
 
-  if (loading && !data) return <SkeletonDashboard />
-  if (error && !data) return <ErrorState message={error} onRetry={fetchDashboard} />
-
   const kpis = data?.kpis || {}
   const context = data?.context || {}
   const tables = data?.tables || {}
-  const rawCases = Array.isArray(tables.cases) ? tables.cases : []
+  const rawCases = useMemo(() => (Array.isArray(tables.cases) ? tables.cases : []), [tables.cases])
 
   const categoryOptions = useMemo(() => {
     const unique = [...new Set(rawCases.map((c) => c.category).filter(Boolean))]
@@ -101,6 +98,9 @@ export default function GuruBkDashboardPage() {
       return true
     })
   }, [rawCases, priorityFilter, categoryFilter])
+
+  if (loading && !data) return <SkeletonDashboard />
+  if (error && !data) return <ErrorState message={error} onRetry={fetchDashboard} />
 
   const resetFilters = () => {
     setPriorityFilter('all')

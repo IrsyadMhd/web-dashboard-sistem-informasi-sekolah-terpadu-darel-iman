@@ -16,6 +16,7 @@ import {
   GraduationCap,
   RefreshCcw,
   ShieldAlert,
+  ShieldCheck,
   Sparkles,
   TrendingUp,
   UserCheck,
@@ -37,7 +38,7 @@ import {
   Cell
 } from 'recharts'
 import ActionDropdown from '../../components/app/ActionDropdown'
-import { AppBadge, AppDataTable } from '../../components/app'
+import { AppBadge, AppBreadcrumb, AppDataTable, HeroUiHeader } from '../../components/app'
 import { Pagination } from '../../components/ui/pagination'
 import api from '../../services/api'
 import useDebounce from '../../hooks/useDebounce'
@@ -335,11 +336,19 @@ export function FoundationGraduationAlumniPage() {
   )
 
   return (
- <MasterDataPage
+ <MasterDataPage hideBreadcrumb className="foundation-graduation-page">
+ <AppBreadcrumb
+ items={[
+ { label: 'Yayasan', to: '/dashboard/yayasan' },
+ { label: 'Kelulusan & Alumni Yayasan' },
+ ]}
+ />
+ <HeroUiHeader
+ icon={GraduationCap}
  title="Kelulusan & Alumni Yayasan"
  description="Rekapitulasi data alumni, lulusan terbaru, dan distribusi kelulusan lintas seluruh unit pendidikan."
- className="foundation-graduation-page"
- >
+ roleBadge={{ text: 'Pengawasan Yayasan (Read-Only)', icon: ShieldCheck }}
+ />
  {/* Stat Cards Ringkasan Alumni */}
  <MasterStatsGrid>
  <MasterStatCard icon={Sparkles} label={activeTab === 'alumni' ? 'Total Alumni' : 'Total Kelulusan'} value={totalData} description={activeTab === 'alumni' ? 'Terdata di sistem' : 'Siswa berstatus tidak aktif'} variant="success" delay={40} onClick={() => setActiveKpiModal(activeTab)} />

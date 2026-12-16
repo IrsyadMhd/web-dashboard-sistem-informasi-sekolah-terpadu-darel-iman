@@ -35,20 +35,20 @@ import {
 } from '../services/managementDashboardService'
 
 const containerVariants = {
- hidden: { opacity: 0 },
- visible: {
- opacity: 1,
- transition: { staggerChildren: 0.08, delayChildren: 0.05 },
- },
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08, delayChildren: 0.05 },
+  },
 }
 
 const itemVariants = {
- hidden: { opacity: 0, y: 16 },
- visible: {
- opacity: 1,
- y: 0,
- transition: { type: 'spring', stiffness: 350, damping: 26 },
- },
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { type: 'spring', stiffness: 350, damping: 26 },
+  },
 }
 
 const MODERN_CARD_TONES = {
@@ -273,195 +273,195 @@ function ModernKpiCard({
 }
 
 export default function WakaKesiswaanDashboardPage() {
- const navigate = useNavigate()
- const [loading, setLoading] = useState(true)
- const [error, setError] = useState(null)
- const [data, setData] = useState(null)
+  const navigate = useNavigate()
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+  const [data, setData] = useState(null)
 
- const fetchDashboard = async () => {
- setLoading(true)
- setError(null)
- try {
- const res = await managementDashboardService.getWakaKesiswaan()
- if (res && res.data) {
- setData(res.data)
- } else {
- setError('Format respon server tidak valid.')
- }
- } catch (err) {
- console.error('Failed to load Waka Kesiswaan dashboard:', err)
- setError(err.response?.data?.message || 'Gagal memuat data dashboard Waka Kesiswaan.')
- } finally {
- setLoading(false)
- }
- }
+  const fetchDashboard = async () => {
+    setLoading(true)
+    setError(null)
+    try {
+      const res = await managementDashboardService.getWakaKesiswaan()
+      if (res && res.data) {
+        setData(res.data)
+      } else {
+        setError('Format respon server tidak valid.')
+      }
+    } catch (err) {
+      console.error('Failed to load Waka Kesiswaan dashboard:', err)
+      setError(err.response?.data?.message || 'Gagal memuat data dashboard Waka Kesiswaan.')
+    } finally {
+      setLoading(false)
+    }
+  }
 
- useEffect(() => {
- fetchDashboard()
- }, [])
+  useEffect(() => {
+    fetchDashboard()
+  }, [])
 
- if (loading && !data) return <SkeletonDashboard />
- if (error && !data) return <ErrorState message={error} onRetry={fetchDashboard} />
+  if (loading && !data) return <SkeletonDashboard />
+  if (error && !data) return <ErrorState message={error} onRetry={fetchDashboard} />
 
- const kpis = data?.kpis || {}
- const context = data?.context || {}
+  const kpis = data?.kpis || {}
+  const context = data?.context || {}
 
- const formatNumber = (num) => (num !== undefined && num !== null ? Number(num).toLocaleString('id-ID') : '0')
+  const formatNumber = (num) => (num !== undefined && num !== null ? Number(num).toLocaleString('id-ID') : '0')
 
- return (
- <PageContainer maxW="7xl">
- <motion.div
- variants={containerVariants}
- initial="hidden"
- animate="visible"
- className="space-y-6 pb-12"
- >
- {/* ── Breadcrumb ── */}
- <motion.div variants={itemVariants}>
- <AppBreadcrumb items={[{ label: 'Dashboard Waka Kesiswaan' }]} />
- </motion.div>
+  return (
+    <PageContainer maxW="7xl">
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="space-y-6 pb-12"
+      >
+        {/* ── Breadcrumb ── */}
+        <motion.div variants={itemVariants}>
+          <AppBreadcrumb items={[{ label: 'Dashboard Waka Kesiswaan' }]} />
+        </motion.div>
 
- {/* ── Modern Hero Card ── */}
- <HeroUiHeader
-   variants={itemVariants}
-   title="Dashboard Waka Kesiswaan"
-   description="Pantau populasi kesiswaan aktif, capaian prestasi murid/santri, rekap kehadiran harian, keterlambatan gerbang, dan log pembinaan perilaku."
-   icon={Award}
-   roleBadge={{ text: 'Bidang Kesiswaan & Kedisiplinan', icon: HeartHandshake }}
-   chips={[
-     context.tahun_ajaran ? `TA ${context.tahun_ajaran.nama}` : 'TA Aktif',
-     context.semester?.nama ? (/^semester\b/i.test(String(context.semester.nama)) ? context.semester.nama : `Semester ${context.semester.nama}`) : 'Semester Ganjil',
-   ]}
-   actions={
-     <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
-       <Button
-         variant="primary"
-         size="sm"
-         onClick={() => navigate('/dashboard/laporan-siswa')}
-       >
-         <Award className="h-4 w-4" /> Laporan & Prestasi
-       </Button>
-       <Button
-         variant="outline"
-         size="sm"
-         onClick={fetchDashboard}
-       >
-         <RefreshCw className="h-4 w-4" /> Segarkan Data
-       </Button>
-     </div>
-   }
- />
-
-      {/* ── Section 1: Kondisi Kesiswaan & Prestasi ── */}
-      <motion.div variants={itemVariants}>
-        <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
-          <div className="flex items-center justify-between px-5 py-4 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
-            <div className="flex items-center gap-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-2xs">
-                <Users className="size-5 text-emerald-600 dark:text-emerald-400" />
-              </div>
-              <div>
-                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">
-                  Kondisi Kesiswaan &amp; Prestasi
-                </h3>
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">
-                  Total populasi murid/santri terdaftar, status keaktifan belajar, dan perolehan prestasi
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="p-5 sm:p-6">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <ModernKesiswaanKpiCard
-                title="Total Siswa Terdaftar"
-                value={formatNumber(kpis.total_siswa?.total)}
-                subtext="Seluruh populasi siswa unit"
-                badge="Populasi"
-                icon={Users}
-                tone="emerald"
-                ctaText="Lihat Buku Induk"
+        {/* ── Modern Hero Card ── */}
+        <HeroUiHeader
+          variants={itemVariants}
+          title="Dashboard Waka Kesiswaan"
+          description="Pantau populasi kesiswaan aktif, capaian prestasi murid/santri, rekap kehadiran harian, keterlambatan gerbang, dan log pembinaan perilaku."
+          icon={Award}
+          roleBadge={{ text: 'Bidang Kesiswaan & Kedisiplinan', icon: HeartHandshake }}
+          chips={[
+            context.tahun_ajaran ? `TA ${context.tahun_ajaran.nama}` : 'TA Aktif',
+            context.semester?.nama ? (/^semester\b/i.test(String(context.semester.nama)) ? context.semester.nama : `Semester ${context.semester.nama}`) : 'Semester Ganjil',
+          ]}
+          actions={
+            <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+              <Button
+                variant="primary"
+                size="sm"
                 onClick={() => navigate('/dashboard/laporan-siswa')}
-              />
-              <ModernKesiswaanKpiCard
-                title="Siswa Aktif Belajar"
-                value={formatNumber(kpis.siswa_aktif?.total)}
-                subtext="Status aktif semester berjalan"
-                badge="Aktif"
-                icon={UserCheck}
-                tone="sky"
-                ctaText="Kelola Siswa"
-                onClick={() => navigate('/dashboard/master/siswa')}
-              />
-              <ModernKesiswaanKpiCard
-                title="Prestasi Siswa"
-                value={formatNumber(kpis.prestasi_siswa?.total)}
-                subtext="Rekap kejuaraan & penghargaan"
-                badge="Prestasi"
-                icon={Award}
-                tone="purple"
-                ctaText="Lihat Rekap Prestasi"
-                onClick={() => navigate('/dashboard/yayasan/laporan/prestasi')}
-              />
+              >
+                <Award className="h-4 w-4" /> Laporan & Prestasi
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={fetchDashboard}
+              >
+                <RefreshCw className="h-4 w-4" /> Segarkan Data
+              </Button>
             </div>
-          </div>
-        </div>
-      </motion.div>
+          }
+        />
 
-      {/* ── Section 2: Monitoring Kedisiplinan & Presensi Harian ── */}
-      <motion.div variants={itemVariants} className="pt-2">
-        <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
-          <div className="flex items-center justify-between px-5 py-4 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
-            <div className="flex items-center gap-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-2xs">
-                <Clock className="size-5 text-emerald-600 dark:text-emerald-400" />
+        {/* ── Section 1: Kondisi Kesiswaan & Prestasi ── */}
+        <motion.div variants={itemVariants}>
+          <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
+              <div className="flex items-center gap-3">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-2xs">
+                  <Users className="size-5 text-emerald-600 dark:text-emerald-400" />
+                </div>
+                <div>
+                  <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">
+                    Kondisi Kesiswaan &amp; Prestasi
+                  </h3>
+                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+                    Total populasi murid/santri terdaftar, status keaktifan belajar, dan perolehan prestasi
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">
-                  Monitoring Kedisiplinan &amp; Presensi Harian
-                </h3>
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">
-                  Tingkat keterlambatan gerbang, rekap ketidakhadiran, dan log catatan pembinaan kesiswaan
-                </p>
+            </div>
+            <div className="p-5 sm:p-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <ModernKpiCard
+                  title="Total Siswa Terdaftar"
+                  value={formatNumber(kpis.total_siswa?.total)}
+                  subtext="Seluruh populasi siswa unit"
+                  badge="Populasi"
+                  icon={Users}
+                  tone="emerald"
+                  ctaText="Lihat Buku Induk"
+                  onClick={() => navigate('/dashboard/laporan-siswa')}
+                />
+                <ModernKpiCard
+                  title="Siswa Aktif Belajar"
+                  value={formatNumber(kpis.siswa_aktif?.total)}
+                  subtext="Status aktif semester berjalan"
+                  badge="Aktif"
+                  icon={UserCheck}
+                  tone="sky"
+                  ctaText="Kelola Siswa"
+                  onClick={() => navigate('/dashboard/master/siswa')}
+                />
+                <ModernKpiCard
+                  title="Prestasi Siswa"
+                  value={formatNumber(kpis.prestasi_siswa?.total)}
+                  subtext="Rekap kejuaraan & penghargaan"
+                  badge="Prestasi"
+                  icon={Award}
+                  tone="purple"
+                  ctaText="Lihat Rekap Prestasi"
+                  onClick={() => navigate('/dashboard/yayasan/laporan/prestasi')}
+                />
               </div>
             </div>
           </div>
-          <div className="p-5 sm:p-6">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <ModernKesiswaanKpiCard
-                title="Terlambat Hari Ini"
-                value={formatNumber(kpis.siswa_terlambat?.total)}
-                subtext="Log keterlambatan gerbang hari ini"
-                badge="Gerbang"
-                icon={Clock}
-                tone="amber"
-                ctaText="Cek Rekap Gerbang"
-                onClick={() => navigate('/dashboard/rekap-absensi-gerbang')}
-              />
-              <ModernKesiswaanKpiCard
-                title="Tidak Hadir Hari Ini"
-                value={formatNumber(kpis.siswa_tidak_hadir?.total)}
-                subtext="Sakit, izin, dan alpha hari ini"
-                badge="Kehadiran"
-                icon={UserX}
-                tone="rose"
-                ctaText="Cek Presensi"
-                onClick={() => navigate('/dashboard/rekap-absensi-gerbang')}
-              />
-              <ModernKesiswaanKpiCard
-                title="Catatan Pembinaan & BK"
-                value={formatNumber(kpis.catatan_siswa?.total)}
-                subtext="Log pembinaan & tata tertib santri"
-                badge="Kedisiplinan"
-                icon={FileText}
-                tone="indigo"
-                ctaText="Buka Tata Tertib"
-                onClick={() => navigate('/dashboard/tata-tertib')}
-              />
+        </motion.div>
+
+        {/* ── Section 2: Monitoring Kedisiplinan & Presensi Harian ── */}
+        <motion.div variants={itemVariants} className="pt-2">
+          <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
+              <div className="flex items-center gap-3">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-2xs">
+                  <Clock className="size-5 text-emerald-600 dark:text-emerald-400" />
+                </div>
+                <div>
+                  <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">
+                    Monitoring Kedisiplinan &amp; Presensi Harian
+                  </h3>
+                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+                    Tingkat keterlambatan gerbang, rekap ketidakhadiran, dan log catatan pembinaan kesiswaan
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="p-5 sm:p-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <ModernKpiCard
+                  title="Terlambat Hari Ini"
+                  value={formatNumber(kpis.siswa_terlambat?.total)}
+                  subtext="Log keterlambatan gerbang hari ini"
+                  badge="Gerbang"
+                  icon={Clock}
+                  tone="amber"
+                  ctaText="Cek Rekap Gerbang"
+                  onClick={() => navigate('/dashboard/rekap-absensi-gerbang')}
+                />
+                <ModernKpiCard
+                  title="Tidak Hadir Hari Ini"
+                  value={formatNumber(kpis.siswa_tidak_hadir?.total)}
+                  subtext="Sakit, izin, dan alpha hari ini"
+                  badge="Kehadiran"
+                  icon={UserX}
+                  tone="rose"
+                  ctaText="Cek Presensi"
+                  onClick={() => navigate('/dashboard/rekap-absensi-gerbang')}
+                />
+                <ModernKpiCard
+                  title="Catatan Pembinaan & BK"
+                  value={formatNumber(kpis.catatan_siswa?.total)}
+                  subtext="Log pembinaan & tata tertib santri"
+                  badge="Kedisiplinan"
+                  icon={FileText}
+                  tone="indigo"
+                  ctaText="Buka Tata Tertib"
+                  onClick={() => navigate('/dashboard/tata-tertib')}
+                />
+              </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </motion.div>
-    </motion.div>
     </PageContainer>
   )
 }

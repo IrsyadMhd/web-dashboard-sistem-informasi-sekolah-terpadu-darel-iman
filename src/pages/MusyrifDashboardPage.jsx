@@ -2733,18 +2733,6 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                           </button>
                         ))}
                       </div>
-
-                      <div className="relative w-full lg:w-72">
-                        <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
-                        <input
-                          type="text"
-                          value={permitSearch}
-                          onChange={(e) => setPermitSearch(e.target.value)}
-                          onKeyDown={(e) => { if (e.key === 'Enter') fetchDormitoryPermits() }}
-                          placeholder="Cari santri, no izin, tujuan..."
-                          className="w-full h-10 pl-8 pr-3 rounded-xl border-2 border-[#b6f6d9] bg-white dark:border-emerald-700/80 dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none shadow-xs transition-all"
-                        />
-                      </div>
                     </div>
 
                     {/* Table Container (Standard AppDataTable Emerald) */}
@@ -2754,7 +2742,9 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                       title=""
                       data={dormitoryPermits}
                       loading={loadingPermits}
-                      searchable={false}
+                      search={permitSearch}
+                      onSearchChange={setPermitSearch}
+                      searchPlaceholder="Cari nama santri, nomor izin, atau tujuan..."
                       clientPagination={true}
                       clientPageSize={10}
                       emptyMessage="Belum ada data perizinan santri yang sesuai kriteria."
