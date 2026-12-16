@@ -547,8 +547,8 @@ function MutabaahOverviewPage({ view }) {
  <MasterDataPage className="mutabaah-page" hideBreadcrumb>
  {/* 📊 KPI CARDS GRID */}
  <MasterStatsGrid>
- <MasterStatCard icon={BookHeart} label="Target Aktif" value={kpis?.total_students ? `${kpis.total_students} Siswa` : '100%'} description="Dipantau Periode Ini" variant="info" delay={40} />
- <MasterStatCard icon={Check} label="Realisasi Baik" value={`${statusDist[0]?.percentage ?? 78}%`} description="Capaian Target Pembiasaan" variant="success" delay={80} />
+ <MasterStatCard icon={BookHeart} label="Target Aktif" value={`${kpis?.total_students ?? 0} Siswa`} description="Dipantau Periode Ini" variant="info" delay={40} />
+ <MasterStatCard icon={Check} label="Realisasi Baik" value={`${statusDist[0]?.percentage ?? 0}%`} description="Capaian Target Pembiasaan" variant="success" delay={80} />
  <MasterStatCard icon={ListChecks} label="Verifikasi Musyrif" value={kpis?.finalized ?? 0} description="Laporan Difinalisasi" variant="success" delay={120} />
  <MasterStatCard icon={Clock3} label="Perlu Evaluasi" value={kpis?.not_filled ?? 0} description="Perlu Tindak Lanjut" variant="danger" delay={160} />
  </MasterStatsGrid>
@@ -608,14 +608,14 @@ function MutabaahOverviewPage({ view }) {
  </thead>
  <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
  {(filteredRecap || []).slice(String(recapPerPage) === 'all' ? 0 : (recapPage - 1) * (Number(recapPerPage) || 10), String(recapPerPage) === 'all' ? (filteredRecap || []).length : recapPage * (Number(recapPerPage) || 10)).map((row, idx) => {
- const prog = row.progress ?? row.percentage ?? 80
+ const prog = row.progress ?? row.percentage ?? 0
  const isAchieved = prog >= 75
  return (
  <tr key={idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition">
  <td className="px-3 py-3 font-bold text-slate-900 dark:text-white">{row.full_name || row.nama_siswa || `Siswa ${idx + 1}`}</td>
  <td className="px-3 py-3 font-semibold text-slate-600 dark:text-slate-400">{row.class_name || row.kelas || '-'}</td>
- <td className="px-3 py-3 font-bold text-emerald-600">{row.baik ?? 5}</td>
- <td className="px-3 py-3 font-bold text-amber-600">{row.kurang ?? 1}</td>
+ <td className="px-3 py-3 font-bold text-emerald-600">{row.baik ?? 0}</td>
+ <td className="px-3 py-3 font-bold text-amber-600">{row.kurang ?? 0}</td>
  <td className="px-3 py-3 font-bold text-rose-600">{row.belum ?? 0}</td>
  <td className="px-3 py-3">
  <div className="flex items-center gap-2">
@@ -1015,9 +1015,9 @@ function MutabaahOverviewPage({ view }) {
  <section>
  <h2>Progress Mutaba’ah</h2>
  <div className="overview-chart">
- {(analyticsData?.charts?.weekly_progress || [68, 75, 71, 82, 78, 88, 91]).map((item, index) => {
- const val = typeof item === 'number' ? item : (item.progress || item.filled || 50)
- return <i key={index} style={{ height: `${Math.min(100, Math.max(10, val))}%` }} />
+ {(analyticsData?.charts?.weekly_progress || [0, 0, 0, 0, 0, 0, 0]).map((item, index) => {
+ const val = typeof item === 'number' ? item : (item.progress ?? item.filled ?? 0)
+ return <i key={index} style={{ height: `${Math.min(100, Math.max(0, val))}%` }} />
  })}
  </div>
  <div className="chart-labels">
@@ -1028,7 +1028,7 @@ function MutabaahOverviewPage({ view }) {
  <section>
  <h2>Ringkasan Status</h2>
  {Object.entries(statusMeta).map(([key, meta], index) => {
- const percentage = statusDist[index]?.percentage ?? [78, 14, 5, 3][index]
+ const percentage = statusDist[index]?.percentage ?? 0
  return (
  <div className="overview-status" key={key}>
  <span className={meta.className}>

@@ -1271,13 +1271,7 @@ export default function LmsRaporPage({ tabNav = null }) {
 
   const chartData = useMemo(() => {
     if (!dataList.length) {
-      return [
-        { name: 'Kelas 7A', nilai: 85 },
-        { name: 'Kelas 7B', nilai: 82 },
-        { name: 'Kelas 8A', nilai: 88 },
-        { name: 'Kelas 8B', nilai: 84 },
-        { name: 'Kelas 9A', nilai: 89 },
-      ]
+      return []
     }
     const grouped = {}
     dataList.forEach((r) => {
@@ -1294,10 +1288,10 @@ export default function LmsRaporPage({ tabNav = null }) {
 
   const pieData = useMemo(() => {
     return [
-      { name: 'Diterbitkan', value: stats.diterbitkan || 12, color: '#0EA5E9' },
-      { name: 'Final', value: stats.final || 8, color: '#8B5CF6' },
-      { name: 'Draft', value: stats.draft || 5, color: '#F59E0B' },
-      { name: 'Direvisi', value: stats.direvisi || 2, color: '#F43F5E' },
+      { name: 'Diterbitkan', value: Number(stats.diterbitkan ?? 0), color: '#0EA5E9' },
+      { name: 'Final', value: Number(stats.final ?? 0), color: '#8B5CF6' },
+      { name: 'Draft', value: Number(stats.draft ?? 0), color: '#F59E0B' },
+      { name: 'Direvisi', value: Number(stats.direvisi ?? 0), color: '#F43F5E' },
     ]
   }, [stats])
 

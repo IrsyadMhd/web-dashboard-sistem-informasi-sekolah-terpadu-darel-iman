@@ -329,7 +329,7 @@ export default function WakaKesiswaanDashboardPage() {
    icon={Award}
    roleBadge={{ text: 'Bidang Kesiswaan & Kedisiplinan', icon: HeartHandshake }}
    chips={[
-     context.tahun_ajaran ? `TA ${context.tahun_ajaran.nama}` : 'TA 2026/2027',
+     context.tahun_ajaran ? `TA ${context.tahun_ajaran.nama}` : 'TA Aktif',
      context.semester?.nama ? (/^semester\b/i.test(String(context.semester.nama)) ? context.semester.nama : `Semester ${context.semester.nama}`) : 'Semester Ganjil',
    ]}
    actions={

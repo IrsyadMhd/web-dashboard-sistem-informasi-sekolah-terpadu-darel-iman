@@ -567,7 +567,7 @@ export default function TeacherMonitoringDashboardPage() {
    }
    icon={GraduationCap}
    roleBadge={{ text: 'Portal Guru & Pendidik', icon: ShieldCheck }}
-   chips={[`TA ${academicContext.academic_year || '2026/2027'} (${academicContext.semester || 'Ganjil'})`]}
+   chips={[`TA ${academicContext.academic_year || '-'} (${academicContext.semester || '-'})`]}
    actions={
      <div className="flex flex-wrap items-center gap-3 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white/80 p-3 backdrop-blur-md dark:bg-slate-900/80 shadow-xs shrink-0">
        <div className="flex items-center gap-2.5">
@@ -715,7 +715,7 @@ export default function TeacherMonitoringDashboardPage() {
  <ModernTeacherKpiCard
  tag="SISWA"
  title="Santri Bimbingan"
- value={`${kpis.total_students ?? 30} Siswa`}
+ value={`${kpis.total_students ?? 0} Siswa`}
  subtext="Rombel aktif mengajar"
  icon={Users}
  tone="teal"

@@ -1873,9 +1873,9 @@ export default function EducationUnitsPage() {
                         {[
                           ['Kode Unit', detailUnit.code || '-'],
                           ['NPSN', detailUnit.npsn || '-'],
-                          ['Akreditasi', detailUnit.accreditation || 'Terakreditasi A'],
+                          ['Akreditasi', detailUnit.accreditation || '-'],
                           ['Tahun Berdiri', detailUnit.established_year || '-'],
-                          ['Email', detailUnit.email || 'info@sekolah.sch.id'],
+                          ['Email', detailUnit.email || '-'],
                           ['Telepon', detailUnit.phone || '-'],
                         ].map(([label, value]) => (
                           <div key={label} className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white p-3 dark:bg-slate-800/50">

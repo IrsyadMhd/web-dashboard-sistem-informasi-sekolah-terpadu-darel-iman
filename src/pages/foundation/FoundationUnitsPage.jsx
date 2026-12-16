@@ -453,7 +453,7 @@ export function FoundationUnitsPage() {
  />
  <KpiStatCard
  title="Siswa Berprestasi"
- value={loading ? '—' : Number(prestasiCount || 15).toLocaleString('id-ID')}
+ value={loading ? '—' : Number(prestasiCount ?? 0).toLocaleString('id-ID')}
  description="Capaian kejuaraan unit"
  badge="Juara"
  icon={Award}

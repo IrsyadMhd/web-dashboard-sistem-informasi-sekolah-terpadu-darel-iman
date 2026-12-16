@@ -2612,7 +2612,7 @@ export default function PengaturanPage() {
                             <SelectItem key={ay.id} id={ay.id}>{ay.label}</SelectItem>
                           ))
                         ) : (
-                          <SelectItem id={form.tahun_ajaran_aktif || '2026/2027'}>{form.tahun_ajaran_aktif || '2026/2027'}</SelectItem>
+                          <SelectItem id={form.tahun_ajaran_aktif || '-'}>{form.tahun_ajaran_aktif || 'Belum diatur'}</SelectItem>
                         )}
                       </SelectContent>
                     </Select>

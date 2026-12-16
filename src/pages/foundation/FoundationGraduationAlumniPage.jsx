@@ -222,15 +222,15 @@ export function FoundationGraduationAlumniPage() {
         name: cleanShortName,
         shortName: cleanShortName,
         fullName: uName,
-        total: count || 8,
+        total: Number(count ?? 0),
       }
     })
  }, [units, alumniList])
 
  const genderPieData = useMemo(
  () => [
- { name: 'Laki-Laki', value: maleCount || 12, color: '#3B82F6' },
- { name: 'Perempuan', value: femaleCount || 10, color: '#EC4899' },
+ { name: 'Laki-Laki', value: Number(maleCount ?? 0), color: '#3B82F6' },
+ { name: 'Perempuan', value: Number(femaleCount ?? 0), color: '#EC4899' },
  ],
  [maleCount, femaleCount]
  )

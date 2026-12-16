@@ -26,6 +26,7 @@ export default function BeritaPublikPage() {
  const logoUrl = pengaturan?.logo_url || pengaturan?.logoUrl || ''
  const namaSekolah = pengaturan?.school_name || pengaturan?.namaSekolah || 'Yayasan Pendidikan Islam'
  const namaAplikasi = pengaturan?.application_name || 'Dareliman Edu'
+ const teleponSekolah = pengaturan?.phone || pengaturan?.telepon || pengaturan?.school_phone || ''
 
  const [beritaList, setBeritaList] = useState([])
  const [loading, setLoading] = useState(true)
@@ -91,16 +92,18 @@ export default function BeritaPublikPage() {
  </span>
  </div>
 
+ {teleponSekolah ? (
  <div className="flex items-center gap-3 text-xs">
  <span className="hidden md:inline text-slate-500 font-medium">Layanan PPDB & Informasi:</span>
  <a
- href="tel:0751448890"
+ href={`tel:${String(teleponSekolah).replace(/[^+\d]/g, '')}`}
  className="inline-flex items-center gap-1.5 font-bold text-emerald-700 hover:text-emerald-800 dark:text-emerald-400"
  >
  <Phone className="h-3.5 w-3.5" />
- <span>(0751) 448890</span>
+ <span>{teleponSekolah}</span>
  </a>
  </div>
+ ) : null}
  </div>
  </div>
 

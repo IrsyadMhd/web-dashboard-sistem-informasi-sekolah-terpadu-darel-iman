@@ -406,7 +406,7 @@ export default function KepalaSekolahDashboardPage() {
  },
  period: {
  title: 'Pekan Berjalan',
- academicYear: schoolInfo?.tahun_ajaran || '2026/2027',
+ academicYear: schoolInfo?.tahun_ajaran || '-',
  },
  homeroomTeacher: {
  name: sWali || 'Wali Kelas',
@@ -938,7 +938,7 @@ export default function KepalaSekolahDashboardPage() {
  <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-2.5 shrink-0 z-10">
  <div className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-white dark:bg-card-dark px-3.5 py-1.5 text-xs font-black text-emerald-950 dark:border-emerald-700 dark:bg-card-dark dark:text-emerald-200 shadow-2xs">
  <Calendar className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
- <span>T.A. {schoolInfo.tahun_ajaran || '2026/2027'} • {schoolInfo.semester || 'Semester Ganjil'}</span>
+ <span>T.A. {schoolInfo.tahun_ajaran || '-'} • {schoolInfo.semester || '-'}</span>
  </div>
  {unitsList.length > 0 && (
  <div className="w-full sm:w-[310px]">

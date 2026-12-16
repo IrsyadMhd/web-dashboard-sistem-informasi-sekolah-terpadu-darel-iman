@@ -434,7 +434,7 @@ export default function WaliKelasDashboardPage() {
             description="Monitoring presensi, akademik, tahfizh, mutabaah, dan kelengkapan catatan siswa rombel binaan."
             chips={[
               { label: `Rombel: ${context.rombel?.nama || 'Binaan'}`, icon: Layers, color: 'success' },
-              { label: `TA ${context.tahun_ajaran?.nama || '2026/2027'} • ${/^semester/i.test(String(context.semester?.nama || '')) ? context.semester.nama : `Sem. ${context.semester?.nama || 'Ganjil'}`}`, icon: Calendar, color: 'primary' },
+              { label: `TA ${context.tahun_ajaran?.nama || '-'} • ${/^semester/i.test(String(context.semester?.nama || '')) ? context.semester.nama : `Sem. ${context.semester?.nama || '-'}`}`, icon: Calendar, color: 'primary' },
               { label: `${formatNumber(kpis.total_siswa_rombel?.total)} Siswa`, icon: Users, color: 'default' },
             ]}
             actions={

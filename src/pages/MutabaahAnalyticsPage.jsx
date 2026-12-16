@@ -736,7 +736,7 @@ export default function MutabaahAnalyticsPage({ view }) {
             },
             period: {
                 title: `Pekan (${weekFromStr} s.d. ${weekToStr})`,
-                academicYear: options.data?.academic_years?.find((y) => y.is_active)?.name || options.data?.academic_years?.[0]?.name || '2026/2027',
+                academicYear: options.data?.academic_years?.find((y) => y.is_active)?.name || options.data?.academic_years?.[0]?.name || '-',
             },
             showTahfizh: false, // ZERO TAHFIZH SESUAI PERMINTAAN MUTLAK
             morningAttendance,

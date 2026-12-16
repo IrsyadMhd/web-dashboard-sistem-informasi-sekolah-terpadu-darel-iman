@@ -890,7 +890,7 @@ export default function PoinPenilaianDoaPage() {
  Kelas: <strong className="text-slate-900">{studentSheet.student.class}</strong>
  </span>
  <span>
- Tahun Ajaran: <strong className="text-slate-900">{studentSheet.student.academic_year || '2026/2027'}</strong>
+ Tahun Ajaran: <strong className="text-slate-900">{studentSheet.student.academic_year || '-'}</strong>
  </span>
  </div>
  )}
