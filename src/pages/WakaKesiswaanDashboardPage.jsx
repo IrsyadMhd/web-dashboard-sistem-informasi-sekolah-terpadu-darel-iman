@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useMemo, useRef } from 'react'
 import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import {
   useNavigate
@@ -17,14 +17,23 @@ import {
   ShieldCheck,
   Sparkles,
   HeartHandshake,
-  ArrowRight
+  ArrowRight,
+  Zap,
+  ExternalLink,
+  BookOpen,
 } from 'lucide-react'
 
 import {
   AppBreadcrumb,
   PageContainer,
-  KpiStatCard
+  KpiStatCard,
+  AppDataTable,
+  globalToast,
 } from '../components/app'
+import PageToolbarActions from '../components/app/PageToolbarActions'
+import { SquircleActionButton } from '../components/master-data'
+import { Badge } from '../components/ui/badge'
+import { SmartScrollFab } from '../components/common'
 import SkeletonDashboard from '../components/dashboard/SkeletonDashboard'
 import ErrorState from '../components/dashboard/ErrorState'
 import {
@@ -277,14 +286,28 @@ export default function WakaKesiswaanDashboardPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [data, setData] = useState(null)
+  const [activeTab, setActiveTab] = useState('catatan_pembinaan')
+  const [tableSearch, setTableSearch] = useState('')
+  const tableSectionRef = useRef(null)
 
-  const fetchDashboard = async () => {
+  const selectKesiswaanTab = (tabKey) => {
+    setActiveTab(tabKey)
+    setTableSearch('')
+    setTimeout(() => {
+      tableSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 60)
+  }
+
+  const fetchDashboard = async (showNotice = false) => {
     setLoading(true)
     setError(null)
     try {
       const res = await managementDashboardService.getWakaKesiswaan()
       if (res && res.data) {
         setData(res.data)
+        if (showNotice) {
+          globalToast.success('Data Kesiswaan Diperbarui', 'Seluruh metrik dan catatan kesiswaan unit telah disegarkan.')
+        }
       } else {
         setError('Format respon server tidak valid.')
       }
@@ -300,13 +323,104 @@ export default function WakaKesiswaanDashboardPage() {
     fetchDashboard()
   }, [])
 
-  if (loading && !data) return <SkeletonDashboard />
-  if (error && !data) return <ErrorState message={error} onRetry={fetchDashboard} />
-
   const kpis = data?.kpis || {}
   const context = data?.context || {}
+  const tables = data?.tables || {}
 
   const formatNumber = (num) => (num !== undefined && num !== null ? Number(num).toLocaleString('id-ID') : '0')
+
+  const TAB_CONFIGS = useMemo(() => ({
+    catatan_pembinaan: {
+      key: 'catatan_pembinaan',
+      label: 'Catatan Pembinaan & BK',
+      title: 'Daftar Catatan Pembinaan & Konseling Siswa',
+      subtitle: 'Catatan perkembangan akhlak, hafalan, konseling BK, dan tindak lanjut wali kelas.',
+      icon: FileText,
+      count: kpis.catatan_siswa?.total ?? (tables.catatan_pembinaan?.length || 0),
+      route: '/dashboard/tata-tertib',
+      columns: [
+        { key: 'tanggal', label: 'Tanggal', sortable: true, render: (r) => <span className="font-mono text-xs font-bold">{r.tanggal}</span> },
+        { key: 'siswa', label: 'Nama Siswa', sortable: true, render: (r) => <span className="font-bold text-slate-900 dark:text-white">{r.siswa}</span> },
+        { key: 'kelas', label: 'Kelas', sortable: true },
+        { key: 'kategori', label: 'Kategori', sortable: true, render: (r) => <Badge color="info" size="sm">{r.kategori}</Badge> },
+        { key: 'judul', label: 'Judul Catatan', sortable: true, render: (r) => <span className="font-semibold text-slate-800 dark:text-slate-100">{r.judul}</span> },
+        {
+          key: 'prioritas',
+          label: 'Prioritas',
+          sortable: true,
+          render: (r) => (
+            <Badge color={r.prioritas === 'Tinggi' ? 'danger' : r.prioritas === 'Sedang' ? 'warning' : 'success'} size="sm">
+              {r.prioritas}
+            </Badge>
+          ),
+        },
+        { key: 'guru', label: 'Dicatat Oleh', sortable: true },
+      ],
+    },
+    pelanggaran: {
+      key: 'pelanggaran',
+      label: 'Tata Tertib & Pelanggaran',
+      title: 'Riwayat Pelanggaran & Poin Tata Tertib',
+      subtitle: 'Rekaman poin pelanggaran disiplin serta status pembinaan Surat Peringatan (SP).',
+      icon: ShieldCheck,
+      count: tables.pelanggaran?.length || 0,
+      route: '/dashboard/tata-tertib',
+      columns: [
+        { key: 'tanggal', label: 'Tanggal', sortable: true },
+        { key: 'siswa', label: 'Nama Siswa', sortable: true, render: (r) => <span className="font-bold text-slate-900 dark:text-white">{r.siswa}</span> },
+        { key: 'kelas', label: 'Kelas', sortable: true },
+        { key: 'pelanggaran', label: 'Jenis Pelanggaran', sortable: true },
+        { key: 'poin', label: 'Poin', sortable: true, render: (r) => <Badge color="danger" size="sm">{r.poin} Poin</Badge> },
+      ],
+    },
+    absensi_hari_ini: {
+      key: 'absensi_hari_ini',
+      label: 'Presensi Gerbang Hari Ini',
+      title: 'Log Presensi & Keterlambatan Gerbang Hari Ini',
+      subtitle: 'Rekap kehadiran gerbang siswa, keterlambatan, izin, sakit, dan alpa.',
+      icon: Clock,
+      count: tables.absensi_hari_ini?.length || 0,
+      route: '/dashboard/rekap-absensi-gerbang',
+      columns: [
+        { key: 'siswa', label: 'Nama Siswa', sortable: true, render: (r) => <span className="font-bold text-slate-900 dark:text-white">{r.siswa}</span> },
+        { key: 'nis', label: 'NIS', sortable: true },
+        { key: 'kelas', label: 'Kelas', sortable: true },
+        { key: 'waktu', label: 'Waktu Scan', sortable: true },
+        { key: 'status', label: 'Status', sortable: true, render: (r) => <Badge color={r.status === 'Hadir' ? 'success' : r.status === 'Terlambat' ? 'warning' : 'danger'} size="sm">{r.status}</Badge> },
+        { key: 'keterangan', label: 'Keterangan', sortable: true },
+      ],
+    },
+    prestasi: {
+      key: 'prestasi',
+      label: 'Prestasi Siswa',
+      title: 'Rekapitulasi Prestasi & Penghargaan Siswa',
+      subtitle: 'Daftar capaian kejuaraan akademik, tahfizh, karakter, dan ekstrakurikuler.',
+      icon: Award,
+      count: kpis.prestasi_siswa?.total ?? (tables.prestasi?.length || 0),
+      route: '/dashboard/yayasan/laporan/prestasi',
+      columns: [
+        { key: 'siswa', label: 'Nama Siswa', sortable: true, render: (r) => <span className="font-bold text-slate-900 dark:text-white">{r.siswa}</span> },
+        { key: 'kelas', label: 'Kelas', sortable: true },
+        { key: 'prestasi', label: 'Nama Prestasi', sortable: true },
+        { key: 'kategori', label: 'Kategori', sortable: true, render: (r) => <Badge color="purple" size="sm">{r.kategori}</Badge> },
+        { key: 'tingkat', label: 'Tingkat', sortable: true },
+        { key: 'tanggal', label: 'Tanggal', sortable: true },
+      ],
+    },
+  }), [kpis, tables])
+
+  const currentTabConfig = TAB_CONFIGS[activeTab] || TAB_CONFIGS.catatan_pembinaan
+  const filteredTabRows = useMemo(() => {
+    const rawRows = Array.isArray(tables[activeTab]) ? tables[activeTab] : []
+    const q = tableSearch.trim().toLowerCase()
+    if (!q) return rawRows
+    return rawRows.filter((row) =>
+      Object.values(row).some((val) => String(val ?? '').toLowerCase().includes(q))
+    )
+  }, [tables, activeTab, tableSearch])
+
+  if (loading && !data) return <SkeletonDashboard />
+  if (error && !data) return <ErrorState message={error} onRetry={fetchDashboard} />
 
   return (
     <PageContainer maxW="7xl">
@@ -324,14 +438,15 @@ export default function WakaKesiswaanDashboardPage() {
         {/* ── Modern Hero Card ── */}
         <HeroUiHeader
           variants={itemVariants}
-          title="Dashboard Waka Kesiswaan"
+          title={context?.unit?.nama ? `Dashboard Waka Kesiswaan — ${context.unit.nama}` : 'Dashboard Waka Kesiswaan'}
           description="Pantau populasi kesiswaan aktif, capaian prestasi murid/santri, rekap kehadiran harian, keterlambatan gerbang, dan log pembinaan perilaku."
           icon={Award}
-          roleBadge={{ text: 'Bidang Kesiswaan & Kedisiplinan', icon: HeartHandshake }}
+          roleBadge={{ text: context?.unit?.code ? `Bidang Kesiswaan ${context.unit.code}` : 'Bidang Kesiswaan & Kedisiplinan', icon: HeartHandshake }}
           chips={[
+            context?.unit?.nama || null,
             context.tahun_ajaran ? `TA ${context.tahun_ajaran.nama}` : 'TA Aktif',
             context.semester?.nama ? (/^semester\b/i.test(String(context.semester.nama)) ? context.semester.nama : `Semester ${context.semester.nama}`) : 'Semester Ganjil',
-          ]}
+          ].filter(Boolean)}
           actions={
             <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
               <Button
@@ -339,14 +454,15 @@ export default function WakaKesiswaanDashboardPage() {
                 size="sm"
                 onClick={() => navigate('/dashboard/laporan-siswa')}
               >
-                <Award className="h-4 w-4" /> Laporan & Prestasi
+                <Award className="h-4 w-4" /> Laporan &amp; Prestasi
               </Button>
               <Button
                 variant="outline"
                 size="sm"
-                onClick={fetchDashboard}
+                onClick={() => fetchDashboard(true)}
+                disabled={loading}
               >
-                <RefreshCw className="h-4 w-4" /> Segarkan Data
+                <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /> Segarkan Data
               </Button>
             </div>
           }
@@ -357,8 +473,8 @@ export default function WakaKesiswaanDashboardPage() {
           <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
             <div className="flex items-center justify-between px-5 py-4 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
               <div className="flex items-center gap-3">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-2xs">
-                  <Users className="size-5 text-emerald-600 dark:text-emerald-400" />
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+                  <Users className="size-5 text-white" />
                 </div>
                 <div>
                   <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">
@@ -412,8 +528,8 @@ export default function WakaKesiswaanDashboardPage() {
           <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
             <div className="flex items-center justify-between px-5 py-4 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
               <div className="flex items-center gap-3">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-2xs">
-                  <Clock className="size-5 text-emerald-600 dark:text-emerald-400" />
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+                  <Clock className="size-5 text-white" />
                 </div>
                 <div>
                   <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">
@@ -450,18 +566,149 @@ export default function WakaKesiswaanDashboardPage() {
                 <ModernKpiCard
                   title="Catatan Pembinaan & BK"
                   value={formatNumber(kpis.catatan_siswa?.total)}
-                  subtext="Log pembinaan & tata tertib santri"
+                  subtext="Log pembinaan & konseling santri"
                   badge="Kedisiplinan"
                   icon={FileText}
                   tone="indigo"
-                  ctaText="Buka Tata Tertib"
-                  onClick={() => navigate('/dashboard/tata-tertib')}
+                  ctaText="Lihat Daftar Catatan"
+                  onClick={() => selectKesiswaanTab('catatan_pembinaan')}
                 />
               </div>
             </div>
           </div>
         </motion.div>
+
+        {/* ── Section 3: Aksi Cepat Bidang Kesiswaan ── */}
+        <motion.div variants={itemVariants} className="pt-2">
+          <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-5">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex items-center gap-3">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
+                  <Zap className="size-5 text-white" strokeWidth={2.2} />
+                </div>
+                <div>
+                  <h3 className="text-sm sm:text-base font-extrabold text-emerald-950 dark:text-emerald-200 leading-tight">
+                    Aksi Cepat Bidang Kesiswaan
+                  </h3>
+                  <p className="text-xs font-semibold text-emerald-700/80 dark:text-emerald-400/80 mt-0.5">
+                    Akses modul buku induk, presensi gerbang, tata tertib poin, dan rekap prestasi unit
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2.5 flex-wrap shrink-0 py-1">
+                <Button
+                  type="button"
+                  variant="primary"
+                  onClick={() => navigate('/dashboard/master/siswa')}
+                  className="inline-flex h-9.5 items-center gap-2 rounded-xl px-4 text-xs font-black text-white shadow-xs cursor-pointer"
+                >
+                  <Users className="size-4 shrink-0 text-white" />
+                  <span>Master Siswa</span>
+                </Button>
+                <Button
+                  type="button"
+                  variant="print"
+                  onClick={() => navigate('/dashboard/rekap-absensi-gerbang')}
+                  className="inline-flex h-9.5 items-center gap-2 rounded-xl px-4 text-xs font-black text-white shadow-xs cursor-pointer"
+                >
+                  <Clock className="size-4 shrink-0 text-white" />
+                  <span>Presensi Gerbang</span>
+                </Button>
+                <Button
+                  type="button"
+                  variant="export"
+                  onClick={() => navigate('/dashboard/tata-tertib')}
+                  className="inline-flex h-9.5 items-center gap-2 rounded-xl px-4 text-xs font-black text-white shadow-xs cursor-pointer"
+                >
+                  <ShieldCheck className="size-4 shrink-0 text-white" />
+                  <span>Tata Tertib &amp; SP</span>
+                </Button>
+                <Button
+                  type="button"
+                  variant="import"
+                  onClick={() => navigate('/dashboard/yayasan/laporan/prestasi')}
+                  className="inline-flex h-9.5 items-center gap-2 rounded-xl px-4 text-xs font-black text-white shadow-xs cursor-pointer"
+                >
+                  <Award className="size-4 shrink-0 text-white" />
+                  <span>Rekap Prestasi</span>
+                </Button>
+              </div>
+            </div>
+          </section>
+        </motion.div>
+
+        {/* ── Section 4: Data Terpadu Kesiswaan (Tab & Tabel) ── */}
+        <motion.div variants={itemVariants} ref={tableSectionRef} id="kesiswaan-data-table" className="pt-2 space-y-4">
+          <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/40 border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-xs">
+            {Object.values(TAB_CONFIGS).map((tab) => {
+              const TabIcon = tab.icon
+              const isTabActive = activeTab === tab.key
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => {
+                    setActiveTab(tab.key)
+                    setTableSearch('')
+                  }}
+                  className={`h-9.5 rounded-xl px-3.5 text-xs font-black transition-all flex items-center justify-center text-center gap-1.5 min-w-0 cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
+                    isTabActive
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'text-slate-600 hover:bg-emerald-100/80 hover:text-emerald-800 dark:text-slate-300 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <TabIcon className="size-3.5 shrink-0" />
+                  <span className="truncate">{tab.label}</span>
+                  <span
+                    className={`shrink-0 px-1.5 py-0.5 rounded-md text-[10px] font-black tabular-nums ${
+                      isTabActive
+                        ? 'bg-white/25 text-white border border-white/40'
+                        : 'bg-emerald-600 text-white'
+                    }`}
+                  >
+                    {formatNumber(tab.count)}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+
+          <AppDataTable
+            title={currentTabConfig.title}
+            subtitle={currentTabConfig.subtitle}
+            icon={currentTabConfig.icon}
+            countLabel={`${formatNumber(filteredTabRows.length)} Ditampilkan`}
+            columns={currentTabConfig.columns}
+            data={filteredTabRows}
+            keyField="id"
+            isLoading={loading}
+            clientPagination
+            clientPageSize={10}
+            search={tableSearch}
+            onSearchChange={setTableSearch}
+            searchPlaceholder={`Cari data ${currentTabConfig.label.toLowerCase()}...`}
+            emptyTitle={`Belum ada data ${currentTabConfig.label}`}
+            emptyMessage={`Data ${currentTabConfig.label.toLowerCase()} belum tersedia atau tidak cocok dengan pencarian.`}
+            actions={
+              <PageToolbarActions
+                onRefresh={() => fetchDashboard(true)}
+                refreshLabel="Segarkan Data Kesiswaan"
+                refreshing={loading}
+              >
+                <SquircleActionButton
+                  variant="primary"
+                  icon={ExternalLink}
+                  label="Buka Halaman Penuh"
+                  title={`Buka modul ${currentTabConfig.label}`}
+                  onClick={() => navigate(currentTabConfig.route)}
+                  showLabel
+                />
+              </PageToolbarActions>
+            }
+          />
+        </motion.div>
       </motion.div>
+      <SmartScrollFab targetId="kesiswaan-data-table" downTooltip="Langsung ke Tabel Kesiswaan" />
     </PageContainer>
   )
 }

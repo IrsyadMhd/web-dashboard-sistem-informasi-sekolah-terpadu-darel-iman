@@ -60,9 +60,11 @@ export function PageToolbarActions({
             variant="ghost"
             onClick={onRefresh}
             disabled={refreshing}
+            aria-label={refreshLabel}
+            title={refreshLabel}
             size={isIconOnly ? "icon" : "default"}
             className={cn(
-              "h-9 rounded-xl transition-all cursor-pointer inline-flex items-center justify-center border-2 border-sky-200 dark:border-sky-800 bg-sky-100 hover:bg-sky-200 text-sky-800 dark:bg-sky-950/60 dark:hover:bg-sky-900/80 dark:text-sky-200 shadow-xs active:scale-95",
+              "h-9 rounded-xl transition-all cursor-pointer inline-flex items-center justify-center border border-sky-600 bg-sky-600 hover:bg-sky-700 text-white shadow-xs active:scale-95",
               isIconOnly ? "w-9 p-0 shrink-0" : "px-3.5 gap-2 text-xs font-bold"
             )}
           >
