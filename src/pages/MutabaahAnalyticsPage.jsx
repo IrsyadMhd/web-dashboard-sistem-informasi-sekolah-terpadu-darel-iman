@@ -1941,8 +1941,18 @@ export default function MutabaahAnalyticsPage({ view }) {
                                     placeholder="Cari santri/NIS..."
                                     value={filters.search || ''}
                                     onChange={(e) => update('search', e.target.value)}
-                                    className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-10 pr-4 text-xs font-bold text-slate-800 placeholder:text-slate-400/80 transition-all duration-200 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-slate-100"
+                                    className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-10 pr-9 text-xs font-bold text-slate-800 placeholder:text-slate-400/80 transition-all duration-200 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-slate-100"
                                 />
+                                {filters.search ? (
+                                    <button
+                                        type="button"
+                                        onClick={() => update('search', '')}
+                                        aria-label="Hapus pencarian"
+                                        className="absolute right-2.5 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full bg-slate-200 hover:bg-rose-500 text-slate-600 hover:text-white dark:bg-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                                    >
+                                        <X className="size-3" />
+                                    </button>
+                                ) : null}
                             </div>
                         </div>
 

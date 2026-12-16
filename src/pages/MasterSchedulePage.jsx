@@ -2506,6 +2506,30 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  />
 
  <HeroUiFilterSelect
+ ariaLabel="Filter Kelas / Rombel"
+ value={classFilter}
+ onChange={(val) => {
+ setClassFilter(val)
+ setPage(1)
+ }}
+ options={[
+ { value: '', label: 'Semua Kelas / Rombel' },
+ ...(options.kelas || [])
+ .filter((k) => !unitFilter || String(k.unit_pendidikan_id) === String(unitFilter))
+ .map((k) => ({
+ value: String(k.id),
+ label: k.nama_kelas || k.name || `Kelas ${k.id}`,
+ })),
+ ]}
+ placeholder="Semua Kelas / Rombel"
+ icon={GraduationCap}
+ searchable
+ allowClear
+ className="w-full sm:w-auto min-w-[175px]"
+ popoverWidth="w-64"
+ />
+
+ <HeroUiFilterSelect
  ariaLabel="Filter Status"
  value={statusFilter}
  onChange={(val) => {

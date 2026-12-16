@@ -1430,8 +1430,18 @@ export default function LmsRaporPage({ tabNav = null }) {
                           placeholder="Cari Siswa / NISN..."
                           value={filters.search}
                           onChange={(e) => setFilters((prev) => ({ ...prev, search: e.target.value }))}
-                          className="w-full pl-8 pr-3 h-9 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+                          className="w-full pl-8 pr-8 h-9 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
                         />
+                        {filters.search ? (
+                          <button
+                            type="button"
+                            onClick={() => setFilters((prev) => ({ ...prev, search: '' }))}
+                            aria-label="Hapus pencarian"
+                            className="absolute right-2 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full bg-slate-200 hover:bg-rose-500 text-slate-600 hover:text-white dark:bg-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                          >
+                            <X className="w-3 h-3" />
+                          </button>
+                        ) : null}
                       </div>
                     </div>
 

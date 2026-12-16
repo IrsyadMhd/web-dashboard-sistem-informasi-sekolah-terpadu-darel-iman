@@ -2754,8 +2754,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                       title=""
                       data={dormitoryPermits}
                       loading={loadingPermits}
-                      searchable={true}
-                      searchPlaceholder="Cari nama santri, nomor izin, atau tujuan..."
+                      searchable={false}
                       clientPagination={true}
                       clientPageSize={10}
                       emptyMessage="Belum ada data perizinan santri yang sesuai kriteria."

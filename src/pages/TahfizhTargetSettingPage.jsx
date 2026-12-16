@@ -462,6 +462,24 @@ export default function TahfizhTargetSettingPage() {
                 popoverWidth="min-w-[220px]"
               />
             </div>
+            {(search || selectedLevel !== 'all' || selectedGrade !== 'all' || selectedProgram !== 'all' || (!isUnitLocked && selectedUnit !== 'all')) && (
+              <div className="flex items-end">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearch('')
+                    setSelectedLevel('all')
+                    setSelectedGrade('all')
+                    setSelectedProgram('all')
+                    if (!isUnitLocked) setSelectedUnit('all')
+                    setCurrentPage(1)
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl border-2 border-emerald-200 bg-white hover:bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-slate-900 dark:text-emerald-300 text-xs font-bold transition-all cursor-pointer w-full sm:w-auto"
+                >
+                  Reset Filter
+                </button>
+              </div>
+            )}
           </div>
         }
         showPagination={totalPages > 1}

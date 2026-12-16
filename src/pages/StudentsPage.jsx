@@ -1807,6 +1807,21 @@ export default function StudentsPage() {
                       icon={ShieldCheck}
                     />
                   </div>
+                  {(searchInput || kelasFilter || statusFilter || (isGlobalUser && unitFilter)) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchInput('')
+                        setUnitFilter(!isGlobalUser && userUnitId ? String(userUnitId) : '')
+                        setKelasFilter('')
+                        setStatusFilter('')
+                        setCurrentPage(1)
+                      }}
+                      className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border-2 border-emerald-200 bg-white hover:bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-slate-900 dark:text-emerald-300 text-xs font-bold transition-all cursor-pointer shrink-0"
+                    >
+                      <FaTimes className="h-3 w-3" /> Reset Filter
+                    </button>
+                  )}
                 </>
               }
               onResetFilters={() => {
