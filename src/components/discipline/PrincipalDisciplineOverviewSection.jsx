@@ -18,6 +18,7 @@ import {
 	Eye,
 } from 'lucide-react'
 import { Chip as HeroChip, Button as HeroButton, Spinner as HeroSpinner } from '@heroui/react'
+import { AppEmptyState } from '../app'
 import { disciplineService } from '../../services/disciplineService'
 
 export default function PrincipalDisciplineOverviewSection({ unitId, onOpenStudentSummary }) {
@@ -126,7 +127,7 @@ export default function PrincipalDisciplineOverviewSection({ unitId, onOpenStude
 						<span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
 							Tingkat Kepatuhan Unit
 						</span>
-						<div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 border border-emerald-300/80 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800 shadow-2xs">
+						<div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
 							<ShieldCheck className="h-4 w-4" />
 						</div>
 					</div>
@@ -148,12 +149,12 @@ export default function PrincipalDisciplineOverviewSection({ unitId, onOpenStude
 						<span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
 							Siswa Rawan (≥100 Poin)
 						</span>
-						<div className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-100 text-rose-700 border border-rose-300/80 dark:bg-rose-950 dark:text-rose-300 dark:border-rose-800 shadow-2xs">
+						<div className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-600 text-white shadow-sm">
 							<AlertTriangle className="h-4 w-4" />
 						</div>
 					</div>
 					<div className="mt-3 flex items-baseline gap-2">
-						<p className="text-2xl font-black text-rose-700 dark:text-rose-400">{kpi.critical_students_count}</p>
+						<p className="text-2xl font-black text-rose-700 dark:text-rose-400">{kpi.critical_students_count ?? kpi.high_risk_count ?? 0}</p>
 						<span className="text-xs font-bold text-slate-500 dark:text-slate-400">Santri Kritis</span>
 					</div>
 					<div className="mt-3 flex items-center justify-between border-t border-rose-100/80 dark:border-rose-800/60 pt-2 text-[10.5px]">
@@ -170,7 +171,7 @@ export default function PrincipalDisciplineOverviewSection({ unitId, onOpenStude
 						<span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
 							Surat Peringatan (SP)
 						</span>
-						<div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-700 border border-amber-300/80 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-800 shadow-2xs">
+						<div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500 text-white shadow-sm">
 							<FileText className="h-4 w-4" />
 						</div>
 					</div>
@@ -192,18 +193,18 @@ export default function PrincipalDisciplineOverviewSection({ unitId, onOpenStude
 						<span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
 							Poin Pelanggaran Unit
 						</span>
-						<div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 border border-indigo-300/80 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800 shadow-2xs">
+						<div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
 							<TrendingDown className="h-4 w-4" />
 						</div>
 					</div>
 					<div className="mt-3 flex items-baseline gap-1.5">
-						<p className="text-2xl font-black text-indigo-700 dark:text-indigo-400">{kpi.total_violation_points}</p>
+						<p className="text-2xl font-black text-indigo-700 dark:text-indigo-400">{kpi.total_violation_points ?? 0}</p>
 						<span className="text-xs font-bold text-slate-500 dark:text-slate-400">Total Poin</span>
 					</div>
 					<div className="mt-3 flex items-center justify-between border-t border-indigo-100/80 dark:border-indigo-800/60 pt-2 text-[10.5px]">
-						<span className="text-slate-500 dark:text-slate-400 font-semibold">Dari batas 250 poin TU</span>
-						<span className="inline-flex items-center rounded-md bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 px-2 py-0.5 text-[10px] font-black text-indigo-700 dark:text-indigo-300">
-							Skala TU
+						<span className="text-slate-500 dark:text-slate-400 font-semibold">Ambang batas 250 poin</span>
+						<span className="inline-flex items-center rounded-md bg-indigo-600 px-2 py-0.5 text-[10px] font-black text-white shadow-xs">
+							Skala Tata Tertib
 						</span>
 					</div>
 				</div>
@@ -215,7 +216,7 @@ export default function PrincipalDisciplineOverviewSection({ unitId, onOpenStude
 				<div className="flex flex-col rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] overflow-hidden">
 					<div className="flex items-center justify-between px-5 py-4 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent">
 						<div className="flex items-center gap-2.5">
-							<div className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 border border-rose-300/80 dark:border-rose-800 shadow-2xs">
+							<div className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-600 text-white shadow-sm">
 								<AlertTriangle className="h-4 w-4" />
 							</div>
 							<div>
@@ -232,17 +233,11 @@ export default function PrincipalDisciplineOverviewSection({ unitId, onOpenStude
 
 					<div className="flex-1 p-5 divide-y divide-emerald-100/80 dark:divide-emerald-900/40 overflow-y-auto max-h-[420px]">
 						{early_warning_students.length === 0 ? (
-							<div className="py-12 flex flex-col items-center justify-center text-center">
-								<div className="flex size-12 items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 shadow-xs mb-3">
-									<ShieldCheck className="h-6 w-6" />
-								</div>
-								<p className="font-black text-xs text-slate-800 dark:text-slate-100">
-									Alhamdulillah, Nihil Siswa Berstatus Rawan di Unit Ini.
-								</p>
-								<p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm">
-									Seluruh santri menjaga adab dan kedisiplinan dengan sangat baik.
-								</p>
-							</div>
+							<AppEmptyState
+								icon={ShieldCheck}
+								title="Alhamdulillah, Nihil Siswa Berstatus Rawan di Unit Ini"
+								description="Seluruh santri menjaga adab dan kedisiplinan dengan sangat baik."
+							/>
 						) : (
 							early_warning_students.map((st) => (
 								<div key={st.id} className="py-3 flex items-center justify-between gap-3 first:pt-0 last:pb-0">
@@ -290,9 +285,10 @@ export default function PrincipalDisciplineOverviewSection({ unitId, onOpenStude
 										{onOpenStudentSummary && (
 											<button
 												type="button"
-												className="flex size-8 items-center justify-center rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300/80 transition-all cursor-pointer shadow-xs"
+												className="flex size-8 items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-all cursor-pointer shadow-xs"
 												onClick={() => onOpenStudentSummary(st.id)}
 												title="Lihat Lembar Skor Santri"
+												aria-label="Lihat Lembar Skor Santri"
 											>
 												<Eye className="h-4 w-4" />
 											</button>

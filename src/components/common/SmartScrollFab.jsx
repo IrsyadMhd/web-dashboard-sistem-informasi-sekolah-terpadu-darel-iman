@@ -62,8 +62,8 @@ export default function SmartScrollFab({
     return (
         <div className={className} data-scroll-fab={isGlobal ? 'global' : 'page'}>
             {/* Floating Tooltip */}
-            <div className="pointer-events-none absolute right-full top-1/2 -translate-y-1/2 mr-3 opacity-0 group-hover:opacity-100 transition-all duration-200 ease-out whitespace-nowrap rounded-xl bg-slate-900/90 dark:bg-emerald-50 backdrop-blur-md px-3 py-1.5 text-xs font-extrabold text-white dark:text-slate-900 shadow-xl border border-slate-700/50 dark:border-emerald-300">
-                <div className="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent border-l-slate-900/90 dark:border-l-slate-100/95" />
+            <div className="pointer-events-none absolute right-full top-1/2 -translate-y-1/2 mr-3 opacity-0 group-hover:opacity-100 transition-all duration-200 ease-out whitespace-nowrap rounded-xl bg-slate-900/95 dark:bg-slate-800/95 backdrop-blur-md px-3 py-1.5 text-xs font-extrabold text-white shadow-xl border border-slate-700/60 dark:border-emerald-600/80">
+                <div className="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent border-l-slate-900/95 dark:border-l-slate-800/95" />
                 <span>{currentTooltip}</span>
             </div>
 

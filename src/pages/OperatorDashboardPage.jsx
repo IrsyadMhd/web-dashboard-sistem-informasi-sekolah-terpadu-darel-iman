@@ -51,6 +51,7 @@ import {
 import {
   managementDashboardService
 } from '../services/managementDashboardService'
+import { useAuthStore } from '../stores/authStore'
 
 const containerVariants = {
  hidden: { opacity: 0 },
@@ -292,6 +293,7 @@ function ModernKpiCard({
 
 export default function OperatorDashboardPage() {
  const navigate = useNavigate()
+ const user = useAuthStore((state) => state.user)
  const [loading, setLoading] = useState(true)
  const [error, setError] = useState(null)
  const [data, setData] = useState(null)
@@ -326,6 +328,17 @@ export default function OperatorDashboardPage() {
  const context = data?.context || {}
  const charts = data?.charts || {}
  const tables = data?.tables || {}
+ const unitObj = context?.unit || null
+ const unitLabel = unitObj?.nama || unitObj?.name || ''
+ const userRoles = Array.isArray(user?.roles) ? user.roles.map((r) => (typeof r === 'string' ? r : r?.name || '')) : []
+ const userPerms = Array.isArray(user?.permissions) ? user.permissions : []
+ const isSuperOrAdmin =
+   Boolean(user?.is_superadmin) ||
+   userRoles.some((r) => ['Super Admin', 'Superadmin', 'Admin', 'Administrator'].includes(r))
+ const canManageSettings = isSuperOrAdmin || userPerms.includes('sistem.pengaturan')
+ const canManageHakAkses =
+   isSuperOrAdmin ||
+   userPerms.some((p) => ['sistem.hak_akses', 'employee.role_access.manage', 'permission.manage', 'role.manage'].includes(p))
 
  const formatNumber = (num) => (num !== undefined && num !== null ? Number(num).toLocaleString('id-ID') : '0')
 
@@ -369,10 +382,15 @@ export default function OperatorDashboardPage() {
         <motion.div variants={itemVariants} className="print:hidden">
           <HeroUiHeader
             icon={SlidersHorizontal}
-            title="Dashboard Admin / Operator Sistem"
-            tag={{ text: 'Administrator Platform', icon: ShieldCheck }}
-            description="Manajemen data terpadu, pemeliharaan master data sekolah, riwayat aktivitas operator, dan pemantauan operasional harian."
+            title={unitLabel ? `Dashboard Operator Unit — ${unitLabel}` : 'Dashboard Operator Sekolah'}
+            tag={{ text: unitObj?.code ? `Operator ${unitObj.code}` : 'Operator Unit', icon: ShieldCheck }}
+            description={
+              unitLabel
+                ? `Manajemen data terpadu, pemeliharaan master data unit ${unitLabel}, dan pemantauan operasional harian.`
+                : 'Manajemen data terpadu, pemeliharaan master data sekolah, riwayat aktivitas operator, dan pemantauan operasional harian.'
+            }
             chips={[
+              unitLabel ? { label: unitLabel, color: 'emerald' } : null,
               context.tahun_ajaran?.nama ? { label: `TA ${context.tahun_ajaran.nama}`, color: 'success' } : null,
               context.semester?.nama ? { label: /^semester\b/i.test(String(context.semester.nama)) ? context.semester.nama : `Semester ${context.semester.nama}`, color: 'primary' } : null,
             ].filter(Boolean)}
@@ -453,8 +471,8 @@ export default function OperatorDashboardPage() {
  >
  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
  <div className="flex items-center gap-3">
- <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 shadow-xs dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 shadow-sm">
- <Sparkles className="size-5 text-emerald-600" />
+ <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+ <Sparkles className="size-5 text-white" />
  </div>
  <div>
  <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
@@ -470,33 +488,45 @@ export default function OperatorDashboardPage() {
  <button
  type="button"
  onClick={() => navigate('/dashboard/master/siswa')}
- className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-emerald-950/40 dark:text-slate-200 dark:hover:bg-slate-700 transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80"
+ className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer active:scale-95"
  >
- <Database className="size-3.5 text-emerald-600" />
+ <Database className="size-3.5 text-white" />
  <span>Master Siswa</span>
  </button>
  <button
  type="button"
- onClick={() => navigate('/dashboard/pengaturan')}
- className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-emerald-950/40 dark:text-slate-200 dark:hover:bg-slate-700 transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80"
+ onClick={() => navigate('/dashboard/master/kelas')}
+ className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition cursor-pointer active:scale-95"
  >
- <Settings className="size-3.5 text-emerald-600" />
- <span>Pengaturan Sistem</span>
+ <CheckCircle2 className="size-3.5 text-white" />
+ <span>Master Kelas</span>
  </button>
+ {canManageSettings && (
  <button
  type="button"
- onClick={() => navigate('/dashboard/master/hak-akses')}
- className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-emerald-950/40 dark:text-slate-200 dark:hover:bg-slate-700 transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80"
+ onClick={() => navigate('/dashboard/pengaturan')}
+ className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition cursor-pointer active:scale-95"
  >
- <ShieldCheck className="size-3.5 text-emerald-600" />
- <span>Hak Akses & Peran</span>
+ <Settings className="size-3.5 text-white" />
+ <span>Pengaturan Sistem</span>
  </button>
+ )}
+ {canManageHakAkses && (
+ <button
+ type="button"
+ onClick={() => navigate('/dashboard/hak-akses')}
+ className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer active:scale-95"
+ >
+ <ShieldCheck className="size-3.5 text-white" />
+ <span>Hak Akses &amp; Peran</span>
+ </button>
+ )}
  <button
  type="button"
  onClick={() => navigate('/dashboard/notifications')}
- className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer"
+ className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition cursor-pointer active:scale-95"
  >
- <Activity className="size-3.5" />
+ <Activity className="size-3.5 text-white" />
  <span>Riwayat Notifikasi</span>
  </button>
  </div>
@@ -511,8 +541,8 @@ export default function OperatorDashboardPage() {
  <div>
  <div className="flex items-center justify-between p-4 sm:p-5 -mx-5 -mt-5 mb-4 sm:-mx-6 sm:-mt-6 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
  <div className="flex items-center gap-2.5">
- <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 shadow-xs dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 shadow-sm">
- <BarChart3 className="size-4 text-emerald-600" />
+ <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+ <BarChart3 className="size-4 text-white" />
  </div>
  <div>
  <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
@@ -531,7 +561,19 @@ export default function OperatorDashboardPage() {
  <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
  <XAxis dataKey="name" stroke="#888888" fontSize={11} />
  <YAxis stroke="#888888" fontSize={11} />
- <Tooltip />
+ <Tooltip
+ content={({ active, payload, label }) => {
+ if (!active || !payload?.length) return null
+ return (
+ <div className="rounded-xl border-2 border-emerald-300 bg-white px-3 py-2 shadow-lg dark:border-emerald-700 dark:bg-slate-900">
+ <p className="text-xs font-black text-slate-900 dark:text-white">{label}</p>
+ <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+ Jumlah Record: {Number(payload[0]?.value ?? 0).toLocaleString('id-ID')}
+ </p>
+ </div>
+ )
+ }}
+ />
  <Bar dataKey="total" fill="#10B981" radius={[6, 6, 0, 0]} name="Jumlah Record" />
  </BarChart>
  </ResponsiveContainer>
@@ -543,8 +585,8 @@ export default function OperatorDashboardPage() {
  <div className="lg:col-span-2 relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-card-dark">
  <div className="p-4 sm:p-5 flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
  <div className="flex items-center gap-2.5">
- <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 border-2 border-emerald-300 dark:bg-emerald-950/60 dark:border-emerald-700/80 dark:text-emerald-300 shadow-sm">
- <FileText className="size-4 text-emerald-700 dark:text-emerald-300" />
+ <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+ <FileText className="size-4 text-white" />
  </div>
  <div>
  <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
@@ -575,6 +617,7 @@ export default function OperatorDashboardPage() {
  type={activeModal}
  isOpen={Boolean(activeModal)}
  onClose={() => setActiveModal(null)}
+ initialUnitId={unitObj?.id || user?.unit_id || user?.education_unit_id}
  />
  </ModalErrorBoundary>
  </motion.div>

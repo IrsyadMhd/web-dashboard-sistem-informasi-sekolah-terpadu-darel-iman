@@ -24,7 +24,11 @@ import {
  FileText,
  CheckCircle2,
  Calculator,
+ ArrowUpDown,
+ ArrowUp,
+ ArrowDown,
 } from 'lucide-react'
+import { globalToast } from './app/ToastProvider'
 import api from '../services/api'
 import { useAuthStore } from '../stores/authStore'
 import { useDebounce } from '../hooks/useDebounce'
@@ -77,9 +81,10 @@ const MODAL_CONFIGS = {
  },
  siswa: {
  title: 'Data Siswa Aktif',
- subtitle: 'Daftar Seluruh Peserta Didik Aktif Yayasan',
+ subtitle: 'Daftar Peserta Didik Aktif Terdaftar',
  icon: GraduationCap,
  endpoint: '/foundation/students',
+ defaultParams: { status: 'aktif' },
  linkTo: '/dashboard/master/siswa',
  },
  orang_tua: {
@@ -286,13 +291,14 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
     cachedUnitsByUser.userId === (user?.id || null) && cachedUnitsByUser.list ? cachedUnitsByUser.list : []
   )
 
-  // Pagination & Filters
+  // Sorting & Filters
   const [page, setPage] = useState(1)
   const [perPage, setPerPage] = useState(10)
   const [search, setSearch] = useState('')
   const debouncedSearch = useDebounce(search, 350)
   const [selectedUnit, setSelectedUnit] = useState(initialUnitId || 'all')
   const [selectedStatus, setSelectedStatus] = useState('all')
+  const [sortConfig, setSortConfig] = useState({ key: '', direction: 'asc' })
 
   useEffect(() => {
     if (isOpen && initialUnitId) {
@@ -342,6 +348,11 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
     userRoles.some((r) =>
       ['Super Admin', 'Ketua Yayasan', 'Kepala Sekolah', 'Administrator', 'Admin', 'Operator', 'Staf', 'Guru', 'Guru BK'].includes(r)
     ) || userPermissions.length > 0
+  const canNavigateDetail = Boolean(
+    canAccessDetail &&
+    config?.linkTo &&
+    (!config.linkTo.includes('hak-akses') || canAccessHakAkses)
+  )
 
   // Fetch Units for Filter Dropdown with per-user cache
   useEffect(() => {
@@ -474,8 +485,9 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
       setStats(null)
       setPaginationMeta(null)
       setSearch('')
-      setSelectedUnit('all')
+      setSelectedUnit(initialUnitId || 'all')
       setSelectedStatus('all')
+      setSortConfig({ key: '', direction: 'asc' })
       setPage(1)
       setError(false)
       setSelectedDetailId(null)
@@ -524,10 +536,48 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
         isServerPaginated: false,
       }
 
-  const displayItems =
+  const rawDisplayItems =
     paginationMeta?.isServerPaginated && items.length <= perPage
       ? items
       : filteredItems.slice((page - 1) * perPage, page * perPage)
+
+  const getSortValue = (row, key) => {
+    if (!row || !key) return ''
+    switch (key) {
+      case 'unit':
+        return row.unit?.name || row.education_unit?.name || row.unit_pendidikan?.name || row.unit?.code || ''
+      case 'jabatan':
+        return row.position?.nama_jabatan || row.position?.name || row.jabatan || ''
+      case 'kelas':
+        return row.kelas?.nama_kelas || row.school_class?.name || ''
+      case 'roles':
+        return (row.roles || []).map((r) => (typeof r === 'string' ? r : r?.name)).filter(Boolean).join(', ')
+      default:
+        return row[key] ?? ''
+    }
+  }
+
+  const displayItems = useMemo(() => {
+    if (!sortConfig.key) return rawDisplayItems
+    const dir = sortConfig.direction === 'desc' ? -1 : 1
+    return [...rawDisplayItems].sort((a, b) => {
+      const va = getSortValue(a, sortConfig.key)
+      const vb = getSortValue(b, sortConfig.key)
+      if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * dir
+      return String(va ?? '').localeCompare(String(vb ?? ''), 'id', { numeric: true, sensitivity: 'base' }) * dir
+    })
+  }, [rawDisplayItems, sortConfig])
+
+  const handleSort = (key) => {
+    setSortConfig((prev) => ({
+      key,
+      direction: prev.key === key && prev.direction === 'asc' ? 'desc' : 'asc',
+    }))
+  }
+
+  const lockedUnitObj =
+    units.find((u) => String(u.id) === String(selectedUnit)) || (units.length === 1 ? units[0] : null)
+  const isUnitLocked = !canAccessFoundation && (units.length <= 1 || Boolean(initialUnitId))
 
   const handleExportCsv = () => {
     const source = filteredItems.length > 0 ? filteredItems : items
@@ -551,6 +601,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
     link.click()
     document.body.removeChild(link)
     URL.revokeObjectURL(url)
+    globalToast.success('Unduh CSV Berhasil', `${source.length} data ${config.title || 'KPI'} berhasil diunduh.`)
   }
 
   const handleOpenRowDetail = (rowId) => {
@@ -579,7 +630,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
  </span>
  </div>
  <p className="text-xs sm:text-sm text-emerald-100 font-medium mt-1 truncate">
- {config.subtitle}
+ {isUnitLocked && lockedUnitObj?.name ? `Khusus Unit ${lockedUnitObj.name} · ` : ''}{config.subtitle}
  </p>
  </div>
  </div>
@@ -610,7 +661,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
                   <button
                     type="button"
                     onClick={handleExportCsv}
-                    className="h-9.5 px-4 rounded-xl border-2 border-emerald-200 bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200 dark:hover:bg-emerald-600 text-xs font-black transition-all cursor-pointer active:scale-95"
+                    className="h-9.5 px-4 rounded-xl border border-emerald-700 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm text-xs font-black transition-all cursor-pointer active:scale-95"
                   >
                     Unduh CSV
                   </button>
@@ -633,7 +684,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
                   <span>Muat Ulang</span>
                 </button>
 
-                {canAccessDetail && config.linkTo && (
+                {canNavigateDetail && (
                   <button
                     type="button"
                     onClick={() => {
@@ -655,7 +706,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
  {/* BANNER TRANSPARANSI FORMULA KPI */}
  <RenderKpiFormulaBanner
  config={config}
- canAccessDetail={canAccessDetail}
+ canAccessDetail={canNavigateDetail}
  onGoToDetail={() => {
  onClose()
  navigate(config.linkTo)
@@ -685,16 +736,22 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
  <div className="w-44">
  <HeroUiFilterSelect
  size="sm"
- value={String(selectedUnit)}
- onChange={(val) => setSelectedUnit(val)}
- options={[
- { value: 'all', label: 'Semua Unit' },
- ...units.map((u) => ({
- value: String(u.id),
- label: u.name || u.code,
- })),
- ]}
- placeholder="Semua Unit"
+ value={isUnitLocked && lockedUnitObj ? String(lockedUnitObj.id) : String(selectedUnit)}
+ onChange={(val) => !isUnitLocked && setSelectedUnit(val)}
+ disabled={isUnitLocked}
+ options={isUnitLocked
+   ? units.map((u) => ({
+       value: String(u.id),
+       label: u.name || u.code,
+     }))
+   : [
+       { value: 'all', label: 'Semua Unit' },
+       ...units.map((u) => ({
+         value: String(u.id),
+         label: u.name || u.code,
+       })),
+     ]}
+ placeholder={isUnitLocked ? (lockedUnitObj?.name || 'Unit Aktif') : 'Semua Unit'}
  aria-label="Filter Unit Pendidikan"
  />
  </div>
@@ -741,7 +798,14 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
  />
  ) : (
  <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
-              <RenderKpiTable type={resolvedType} items={displayItems} fromIndex={effectivePaginationMeta.from || 1} onViewDetail={handleOpenRowDetail} />
+              <RenderKpiTable
+                type={resolvedType}
+                items={displayItems}
+                fromIndex={effectivePaginationMeta.from || 1}
+                onViewDetail={handleOpenRowDetail}
+                sortConfig={sortConfig}
+                onSort={handleSort}
+              />
 
             </div>
  )}
@@ -859,7 +923,7 @@ function RenderStatsOverview({ type, items, stats, loading }) {
  ],
  pegawai: [
  { label: 'Total Pegawai', val: stats?.total || items.length, trend: 'SDM', color: 'text-emerald-600' },
- { label: 'Pegawai Aktif', val: stats?.aktif ?? items.filter((p) => p.status === 'aktif' || p.status === 'Active' || !p.status).length, trend: 'Aktif', color: 'text-blue-600' },
+ { label: 'Pegawai Aktif', val: stats?.aktif ?? items.filter((p) => { const st = String(p.status || '').toLowerCase(); return st === 'aktif' || st === 'active' || !p.status }).length, trend: 'Aktif', color: 'text-blue-600' },
  { label: 'Pegawai Cuti', val: stats?.cuti ?? items.filter((p) => (p.status || '').toLowerCase().includes('cuti')).length, trend: 'Cuti', color: 'text-amber-600' },
  { label: 'Pegawai Nonaktif', val: stats?.nonaktif ?? items.filter((p) => (p.status || '').toLowerCase().includes('nonaktif')).length, trend: 'Nonaktif', color: 'text-rose-600' },
  ],
@@ -895,8 +959,8 @@ function RenderStatsOverview({ type, items, stats, loading }) {
  ],
  pengguna: [
  { label: 'Pengguna Aktif', val: stats?.total ?? items.length, trend: 'Akun', color: 'text-emerald-600' },
- { label: 'Sudah Memiliki Role', val: items.filter((u) => (u.roles || []).length > 0).length, trend: 'Role', color: 'text-blue-600' },
- { label: 'Wajib Ganti Password', val: items.filter((u) => u.must_change_password).length, trend: 'Keamanan', color: 'text-amber-600' },
+ { label: 'Sudah Memiliki Role', val: stats?.with_role ?? items.filter((u) => (u.roles || []).length > 0).length, trend: 'Role', color: 'text-blue-600' },
+ { label: 'Wajib Ganti Password', val: stats?.must_change_password ?? items.filter((u) => u.must_change_password).length, trend: 'Keamanan', color: 'text-amber-600' },
  { label: 'Data Ditampilkan', val: items.length, trend: 'Baris', color: 'text-indigo-600' },
  ],
  role: [
@@ -1011,7 +1075,27 @@ ActionButton.propTypes = {
 }
 
 // Sub-component: Render specific table headers and rows according to requested KPI type with AKSI column
-function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail }) {
+function SortTh({ label, sortKey, sortConfig, onSort, className = '' }) {
+  const isActive = sortConfig?.key === sortKey
+  return (
+    <th className={`px-4 py-3 ${className}`}>
+      <button
+        type="button"
+        onClick={() => onSort?.(sortKey)}
+        className="inline-flex items-center gap-1 font-extrabold uppercase tracking-wider hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors cursor-pointer"
+      >
+        <span>{label}</span>
+        {isActive ? (
+          sortConfig.direction === 'desc' ? <ArrowDown className="size-3" /> : <ArrowUp className="size-3" />
+        ) : (
+          <ArrowUpDown className="size-3 opacity-50" />
+        )}
+      </button>
+    </th>
+  )
+}
+
+function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail, sortConfig, onSort }) {
  switch (type) {
  case 'unit_pendidikan':
  return (
@@ -1099,11 +1183,11 @@ function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail }) {
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
  <tr>
  <th className="px-3.5 py-3 text-center w-12">No</th>
- <th className="px-4 py-3">NIY</th>
- <th className="px-4 py-3">Nama Pegawai</th>
- <th className="px-4 py-3">Jabatan</th>
- <th className="px-4 py-3">Unit</th>
- <th className="px-4 py-3 text-center">Status</th>
+ <SortTh label="NIY" sortKey="niy" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Nama Pegawai" sortKey="nama_lengkap" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Jabatan" sortKey="jabatan" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Unit" sortKey="unit" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Status" sortKey="status" sortConfig={sortConfig} onSort={onSort} className="text-center" />
  <th className="px-4 py-3 text-center"></th>
  </tr>
  </thead>
@@ -1137,12 +1221,12 @@ function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail }) {
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
  <tr>
  <th className="px-3.5 py-3 text-center w-12">No</th>
- <th className="px-4 py-3">NIS</th>
- <th className="px-4 py-3">Nama Siswa</th>
- <th className="px-4 py-3">Gender</th>
- <th className="px-4 py-3">Unit</th>
- <th className="px-4 py-3">Kelas</th>
- <th className="px-4 py-3 text-center">Status</th>
+ <SortTh label="NIS" sortKey="nis" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Nama Siswa" sortKey="full_name" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Gender" sortKey="gender" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Unit" sortKey="unit" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Kelas" sortKey="kelas" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Status" sortKey="is_active" sortConfig={sortConfig} onSort={onSort} className="text-center" />
  <th className="px-4 py-3 text-center"></th>
  </tr>
  </thead>
@@ -1292,11 +1376,11 @@ function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail }) {
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
  <tr>
  <th className="px-3.5 py-3 text-center w-12">No</th>
- <th className="px-4 py-3">Nama Pengguna</th>
- <th className="px-4 py-3">Email</th>
- <th className="px-4 py-3">Role</th>
- <th className="px-4 py-3 text-center">Status</th>
- <th className="px-4 py-3">Dibuat</th>
+ <SortTh label="Nama Pengguna" sortKey="name" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Email" sortKey="email" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Role" sortKey="roles" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Status" sortKey="is_active" sortConfig={sortConfig} onSort={onSort} className="text-center" />
+ <SortTh label="Dibuat" sortKey="created_at" sortConfig={sortConfig} onSort={onSort} />
  </tr>
  </thead>
  <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">

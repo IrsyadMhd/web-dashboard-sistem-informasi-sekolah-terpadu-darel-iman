@@ -11,6 +11,9 @@ import {
  Eye,
  ShieldCheck,
  Download as Download1,
+ ArrowUpDown,
+ ArrowUp,
+ ArrowDown,
 } from 'lucide-react'
 
 import {
@@ -21,9 +24,9 @@ import {
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { AppPagination } from '../app'
+import { AppPagination, AppEmptyState } from '../app'
 import AppModal from '../app/AppModal'
-import { showToast } from '@/components/app'
+import { globalToast } from '@/components/app'
 
 import {
  TableRoot,
@@ -46,6 +49,7 @@ export default function StudentAchievementRecapSection({
  const [perPage, setPerPage] = useState(10)
  const [currentPage, setCurrentPage] = useState(1)
  const [selectedDetail, setSelectedDetail] = useState(null)
+ const [sortConfig, setSortConfig] = useState({ key: 'tanggal_prestasi', direction: 'desc' })
 
  // Combined data list fallback
  const dataList = useMemo(() => {
@@ -95,9 +99,9 @@ export default function StudentAchievementRecapSection({
  return { total, tahfizh, karakter, akademik, ekstrakurikuler }
  }, [dataList, getCategoryStudents])
 
- // Filtered achievements
+ // Filtered & sorted achievements
  const filteredAchievements = useMemo(() => {
- return dataList.filter((item) => {
+ const filtered = dataList.filter((item) => {
  // 1. Search Filter
  const matchSearch =
  !searchTerm ||
@@ -118,7 +122,16 @@ export default function StudentAchievementRecapSection({
 
  return matchSearch && matchCategory && matchUnit
  })
- }, [dataList, searchTerm, categoryFilter, unitFilter, getCategoryStudents])
+
+ if (!sortConfig?.key) return filtered
+ const dir = sortConfig.direction === 'desc' ? -1 : 1
+ return [...filtered].sort((a, b) => {
+ const va = a?.[sortConfig.key] ?? ''
+ const vb = b?.[sortConfig.key] ?? ''
+ if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * dir
+ return String(va).localeCompare(String(vb), 'id', { numeric: true, sensitivity: 'base' }) * dir
+ })
+ }, [dataList, searchTerm, categoryFilter, unitFilter, getCategoryStudents, sortConfig])
 
  // Pagination calculation
  const isShowAll = String(perPage) === 'all'
@@ -178,7 +191,7 @@ export default function StudentAchievementRecapSection({
 
  const handleExportCSV = () => {
  if (!filteredAchievements.length) {
- showToast('Tidak ada data prestasi untuk diekspor.', 'warning')
+ globalToast.warning('Belum Ada Data Prestasi', 'Tidak ada data prestasi untuk diekspor.')
  return
  }
  const escapeCell = (val) => `"${String(val ?? '-').replace(/"/g, '""')}"`
@@ -204,7 +217,7 @@ export default function StudentAchievementRecapSection({
  link.click()
  document.body.removeChild(link)
  URL.revokeObjectURL(url)
- showToast(`Berhasil mengekspor ${filteredAchievements.length} data prestasi ke CSV.`, 'success')
+ globalToast.success('Ekspor CSV Berhasil', `Berhasil mengekspor ${filteredAchievements.length} data prestasi ke CSV.`)
  }
 
  return (
@@ -613,27 +626,53 @@ export default function StudentAchievementRecapSection({
  <div className="overflow-x-auto">
  <TableRoot className="w-full text-left border-collapse text-xs min-w-[940px]">
  <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 border-b-2 border-emerald-200/90 dark:border-emerald-800/60 text-[10px] font-black uppercase tracking-[0.12em] text-slate-800 dark:text-slate-100">
- <TableRow className="hover:bg-transparent">
- <TableHead className="w-12 text-center text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">#</TableHead>
- <TableHead className="w-16 text-center text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">Avatar</TableHead>
- <TableHead className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">Nama Siswa & NIS</TableHead>
- <TableHead className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">Unit & Kelas</TableHead>
- <TableHead className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">Kategori</TableHead>
- <TableHead className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">Nama Prestasi & Pencapaian</TableHead>
- <TableHead className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">Tingkat</TableHead>
- <TableHead className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">Tanggal</TableHead>
- <TableHead className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100 text-center">Skor/Nilai</TableHead>
- <TableHead className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100 text-right pr-6"></TableHead>
- </TableRow>
+  <TableRow className="hover:bg-transparent">
+  <TableHead className="w-12 text-center text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">#</TableHead>
+  <TableHead className="w-16 text-center text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">Avatar</TableHead>
+  {[
+    { key: 'nama_siswa', label: 'Nama Siswa & NIS' },
+    { key: 'unit_nama', label: 'Unit & Kelas' },
+    { key: 'jenis_prestasi', label: 'Kategori' },
+    { key: 'nama_prestasi', label: 'Nama Prestasi & Pencapaian' },
+    { key: 'tingkat_prestasi', label: 'Tingkat' },
+    { key: 'tanggal_prestasi', label: 'Tanggal' },
+    { key: 'nilai_prestasi', label: 'Skor/Nilai', center: true },
+  ].map((col) => {
+    const active = sortConfig.key === col.key
+    return (
+      <TableHead key={col.key} className={`text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100 ${col.center ? 'text-center' : ''}`}>
+        <button
+          type="button"
+          onClick={() =>
+            setSortConfig((prev) => ({
+              key: col.key,
+              direction: prev.key === col.key && prev.direction === 'asc' ? 'desc' : 'asc',
+            }))
+          }
+          className="inline-flex items-center gap-1 hover:text-emerald-700 dark:hover:text-emerald-300 cursor-pointer uppercase font-extrabold"
+        >
+          <span>{col.label}</span>
+          {active ? (
+            sortConfig.direction === 'desc' ? <ArrowDown className="size-3" /> : <ArrowUp className="size-3" />
+          ) : (
+            <ArrowUpDown className="size-3 opacity-50" />
+          )}
+        </button>
+      </TableHead>
+    )
+  })}
+  <TableHead className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100 text-right pr-6"></TableHead>
+  </TableRow>
  </TableHeader>
  <TableBody>
  {paginatedData.length === 0 ? (
  <TableRow>
- <TableCell colSpan={10} className="py-12 text-center text-xs text-slate-400">
- <div className="flex flex-col items-center justify-center gap-2">
- <Award className="h-8 w-8 text-slate-300" />
- <span>Tidak ada data rekapitulasi prestasi siswa yang cocok dengan filter.</span>
- </div>
+ <TableCell colSpan={10} className="py-4">
+ <AppEmptyState
+ icon={Award}
+ title="Belum Ada Rekapitulasi Prestasi"
+ description="Tidak ada data rekapitulasi prestasi siswa yang cocok dengan filter pencarian saat ini."
+ />
  </TableCell>
  </TableRow>
  ) : (
@@ -726,12 +765,12 @@ export default function StudentAchievementRecapSection({
  {/* Aksi */}
  <TableCell className="text-right pr-6">
  <Button
- variant="ghost"
+ variant="view"
  size="xs"
  iconOnly
  onClick={() => setSelectedDetail(item)}
  title="Lihat Detail Prestasi Siswa"
- className="text-slate-600 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400"
+ aria-label={`Lihat Detail Prestasi ${item.nama_siswa || 'Siswa'}`}
  >
  <Eye className="h-4 w-4" />
  </Button>
