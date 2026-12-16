@@ -509,11 +509,6 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [isOpen, selectedDetailId, onClose])
 
-  if (!isOpen || !config) return null
-
-  const IconComponent = config.icon || Building2
-
-  // Client-side fallback filter & pagination when endpoint is unpaginated
   const filteredItems = (Array.isArray(items) ? items : []).filter((row) => {
     if (paginationMeta?.isServerPaginated) return true
     if (!debouncedSearch) return true
@@ -567,6 +562,10 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
       return String(va ?? '').localeCompare(String(vb ?? ''), 'id', { numeric: true, sensitivity: 'base' }) * dir
     })
   }, [rawDisplayItems, sortConfig])
+
+  if (!isOpen || !config) return null
+
+  const IconComponent = config.icon || Building2
 
   const handleSort = (key) => {
     setSortConfig((prev) => ({

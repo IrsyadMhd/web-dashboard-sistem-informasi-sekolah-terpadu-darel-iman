@@ -22,10 +22,20 @@ export default function AppEmptyState({
  onAction = undefined,
  className = '',
 }) {
+ let resolvedIcon = icon
+ if (
+ icon &&
+ !React.isValidElement(icon) &&
+ (typeof icon === 'function' || (typeof icon === 'object' && icon.$$typeof))
+ ) {
+ const IconComponent = icon
+ resolvedIcon = <IconComponent className="h-6 w-6" />
+ }
+
  return (
  <div className={className}>
  <EmptyState
- icon={icon}
+ icon={resolvedIcon}
  title={title}
  description={description}
  action={action}
