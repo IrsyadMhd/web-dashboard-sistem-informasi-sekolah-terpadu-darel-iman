@@ -101,6 +101,7 @@ import {
   cn
 } from '../lib/utils'
 import PageContainer from '../components/app/PageContainer'
+import { TimePicker } from '../components/ui/time-picker'
 import AppBreadcrumb from '../components/app/AppBreadcrumb'
 import AppBadge from '../components/app/AppBadge'
 import AppSkeleton from '../components/app/AppSkeleton'
@@ -1852,12 +1853,12 @@ export default function RekapAbsensiGerbangPage() {
  <div className="flex flex-col flex-1">
                   <div className="flex items-center justify-between gap-2 mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-xs">
+                      <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                         <TrendingUp className="size-4" />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">Waktu Masuk</h3>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 truncate">Tren ketepatan per jam</p>
+                        <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Waktu Masuk</h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Tren ketepatan per jam</p>
                       </div>
                     </div>
                     <AppBadge variant={loading ? 'secondary' : error ? 'danger' : chartData.length > 0 ? 'success' : 'secondary'} size="sm" className="shrink-0">
@@ -2681,13 +2682,12 @@ export default function RekapAbsensiGerbangPage() {
                       <label htmlFor="sched-jam-masuk" className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                         Jam Masuk Sekolah <span className="text-rose-500">*</span>
                       </label>
-                      <IconInput
+                      <TimePicker
                         id="sched-jam-masuk"
-                        type="time"
                         required
+                        isClearable={false}
                         value={scheduleConfig.jam_masuk}
                         onChange={(e) => setScheduleConfig({ ...scheduleConfig, jam_masuk: e.target.value })}
-                        className="w-full rounded-xl border border-emerald-200/80 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100"
                       />
                     </div>
                     <div>
@@ -2702,33 +2702,31 @@ export default function RekapAbsensiGerbangPage() {
                         max="120"
                         value={scheduleConfig.toleransi_menit}
                         onChange={(e) => setScheduleConfig({ ...scheduleConfig, toleransi_menit: e.target.value })}
-                        className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100"
+                        className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 text-xs font-semibold text-slate-800 dark:text-slate-100"
                       />
                     </div>
                     <div>
                       <label htmlFor="sched-jam-pulang" className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                         Jam Pulang Sekolah <span className="text-rose-500">*</span>
                       </label>
-                      <IconInput
+                      <TimePicker
                         id="sched-jam-pulang"
-                        type="time"
                         required
+                        isClearable={false}
                         value={scheduleConfig.jam_pulang}
                         onChange={(e) => setScheduleConfig({ ...scheduleConfig, jam_pulang: e.target.value })}
-                        className="w-full rounded-xl border border-emerald-200/80 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100"
                       />
                     </div>
                     <div>
                       <label htmlFor="sched-cutoff" className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                         Batas Jam Cutoff Alpha <span className="text-rose-500">*</span>
                       </label>
-                      <IconInput
+                      <TimePicker
                         id="sched-cutoff"
-                        type="time"
                         required
+                        isClearable={false}
                         value={scheduleConfig.jam_cutoff_alpha}
                         onChange={(e) => setScheduleConfig({ ...scheduleConfig, jam_cutoff_alpha: e.target.value })}
-                        className="w-full rounded-xl border border-emerald-200/80 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100"
                       />
                     </div>
                   </div>

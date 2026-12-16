@@ -663,7 +663,7 @@ export default function LaporanPegawaiPage() {
  value={dateFrom}
  onChange={(e) => { setDateFrom(e.target.value); setPeriod('custom'); setHalaman(1); }}
  placeholder="Mulai..."
- inputClassName="h-8 text-xs"
+ inputClassName="h-10 text-xs"
  />
  </div>
  <div>
@@ -672,7 +672,7 @@ export default function LaporanPegawaiPage() {
  value={dateTo}
  onChange={(e) => { setDateTo(e.target.value); setPeriod('custom'); setHalaman(1); }}
  placeholder="Selesai..."
- inputClassName="h-8 text-xs"
+ inputClassName="h-10 text-xs"
  />
  </div>
  </div>

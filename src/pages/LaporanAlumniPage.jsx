@@ -1148,7 +1148,7 @@ export default function LaporanAlumniPage() {
                           setHalaman(1)
                         }}
                         placeholder="Mulai..."
-                        inputClassName="h-8 text-xs"
+                        inputClassName="h-10 text-xs"
                       />
                     </div>
                     <div>
@@ -1161,7 +1161,7 @@ export default function LaporanAlumniPage() {
                           setHalaman(1)
                         }}
                         placeholder="Selesai..."
-                        inputClassName="h-8 text-xs"
+                        inputClassName="h-10 text-xs"
                       />
                     </div>
                   </div>
@@ -1519,7 +1519,7 @@ export default function LaporanAlumniPage() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 flex-nowrap shrink-0 py-1">
+                <div className="flex items-center gap-2 flex-wrap py-1">
                   <SquircleActionButton
                     variant="export"
                     label="Export CSV"
@@ -1545,7 +1545,7 @@ export default function LaporanAlumniPage() {
                   value={pencarian}
                   onChange={(e) => setPencarian(e.target.value)}
                   placeholder="Cari NIS, NISN, Nama Siswa/Alumni, Unit, atau Tujuan Kelulusan..."
-                  className="w-full pl-10 pr-9 h-9 text-xs rounded-xl bg-slate-50/70 dark:bg-slate-900/60"
+                  className="w-full pl-10 pr-9 h-10 text-xs rounded-xl bg-slate-50/70 dark:bg-slate-900/60"
                 />
                 {pencarian && (
                   <button

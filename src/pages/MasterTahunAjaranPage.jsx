@@ -359,21 +359,21 @@ export default function MasterTahunAjaranPage({
       render: (item) => {
         if (item.deleted_at) {
           return (
-            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-black bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/60 dark:text-rose-400">
+            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-black bg-rose-600 text-white shadow-2xs">
               Arsip
             </span>
           )
         }
         if (item.is_active) {
           return (
-            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-black bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300">
-              <Star className="size-3 text-amber-500 fill-amber-400" />
+            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-black bg-emerald-600 text-white shadow-2xs">
+              <Star className="size-3 text-amber-300 fill-amber-300" />
               Aktif Utama
             </span>
           )
         }
         return (
-          <span className="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold bg-slate-100 text-slate-600 border border-emerald-200/80 dark:bg-slate-800 dark:text-slate-300">
+          <span className="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold bg-slate-600 text-white shadow-2xs">
             Tidak Aktif
           </span>
         )
@@ -624,23 +624,23 @@ export default function MasterTahunAjaranPage({
         const isActive = Boolean(item.is_active)
         if (deleted) {
           return (
-            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/60 dark:text-rose-400 dark:border-rose-900/60 shadow-2xs">
-              <span className="size-1.5 rounded-full bg-rose-500 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black bg-rose-600 text-white shadow-2xs">
+              <span className="size-1.5 rounded-full bg-white animate-pulse" />
               Terhapus
             </span>
           )
         }
         if (isActive) {
           return (
-            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800 shadow-2xs">
-              <Star className="size-3 text-amber-500 fill-amber-400 shrink-0" />
+            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black bg-emerald-600 text-white shadow-2xs">
+              <Star className="size-3 text-amber-300 fill-amber-300 shrink-0" />
               Aktif Utama
             </span>
           )
         }
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold bg-slate-100 text-slate-600 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60">
-            <span className="size-1.5 rounded-full bg-slate-400" />
+          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold bg-slate-600 text-white shadow-2xs">
+            <span className="size-1.5 rounded-full bg-white/70" />
             Nonaktif
           </span>
         )

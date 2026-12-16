@@ -1599,7 +1599,7 @@ export default function LaporanSiswaPage() {
  </p>
  </div>
 
- <div className="flex items-center gap-2 flex-nowrap shrink-0 py-1">
+ <div className="flex items-center gap-2 flex-wrap py-1">
  {/* Soft Pastel Squircle Action Buttons */}
  <SquircleActionButton
  variant="export"

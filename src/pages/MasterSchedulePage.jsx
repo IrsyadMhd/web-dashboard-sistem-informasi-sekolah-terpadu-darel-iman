@@ -116,6 +116,7 @@ import {
   SquircleActionButton
 } from '../components/master-data'
 import { IconInput } from '@/components/ui/IconField'
+import { TimePicker } from '../components/ui/time-picker'
 
 // ── 1. DEFINISI TONE WARNA KARTU KPI MODERN (HEROUI GOLD STANDARD) ──
 const MODERN_CARD_TONES = {
@@ -3690,13 +3691,12 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  <Clock className="size-3 text-emerald-600" />
  <span>Jam Mulai *</span>
  </label>
- <IconInput
+ <TimePicker
  required
- type="time"
  value={form.time_start}
  onChange={(e) => handleFormChange('time_start', e.target.value)}
- className={`h-10 w-full rounded-xl border-2 bg-white px-3.5 font-mono text-xs font-bold outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-700/80 dark:bg-slate-900 ${formErrors.time_start ? 'border-rose-500' : 'border-[#b6f6d9]'
- }`}
+ isError={Boolean(formErrors.time_start)}
+ inputClassName="font-mono"
  />
  {formErrors.time_start && (
  <p className="mt-1 text-xs font-medium text-rose-500">
@@ -3711,13 +3711,12 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
  <Clock className="size-3 text-emerald-600" />
  <span>Jam Selesai *</span>
  </label>
- <IconInput
+ <TimePicker
  required
- type="time"
  value={form.time_end}
  onChange={(e) => handleFormChange('time_end', e.target.value)}
- className={`h-10 w-full rounded-xl border-2 bg-white px-3.5 font-mono text-xs font-bold outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-700/80 dark:bg-slate-900 ${formErrors.time_end ? 'border-rose-500' : 'border-[#b6f6d9]'
- }`}
+ isError={Boolean(formErrors.time_end)}
+ inputClassName="font-mono"
  />
  {formErrors.time_end && (
  <p className="mt-1 text-xs font-medium text-rose-500">

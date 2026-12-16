@@ -213,32 +213,32 @@ const ROLE_GROUPS = {
   pimpinan: {
     label: 'Pimpinan & Yayasan',
     roles: ['Super Admin', 'Admin', 'Pengurus Yayasan'],
-    badgeColor: 'bg-purple-100 text-purple-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/60 dark:text-purple-300 dark:border-emerald-800/60',
+    badgeColor: 'bg-purple-600 text-white border-purple-600 shadow-2xs',
   },
   manajemen: {
     label: 'Manajemen Sekolah',
     roles: ['Kepala Sekolah', 'Divisi Pendidikan', 'Waka Kurikulum', 'Waka Kesiswaan', 'Waka Sarpras', 'Waka Humas', 'Waka Al-Quran'],
-    badgeColor: 'bg-blue-100 text-blue-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/60 dark:text-blue-300 dark:border-emerald-800/60',
+    badgeColor: 'bg-blue-600 text-white border-blue-600 shadow-2xs',
   },
   pendidik: {
     label: 'Tenaga Pendidik',
     roles: ['Guru', 'Wali Kelas', 'Guru Tahfizh', 'Guru Pendamping', 'Guru BK'],
-    badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60',
+    badgeColor: 'bg-emerald-600 text-white border-emerald-600 shadow-2xs',
   },
   kepengasuhan: {
     label: 'Kepengasuhan & Asrama',
     roles: ['Musyrif', 'Musyrif Asrama', 'Pembina Asrama', 'Koordinator Asrama'],
-    badgeColor: 'bg-amber-100 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/60 dark:text-amber-300 dark:border-emerald-800/60',
+    badgeColor: 'bg-amber-600 text-white border-amber-600 shadow-2xs',
   },
   pendukung: {
     label: 'Staf Pendukung',
     roles: ['Tata Usaha', 'Konselor / BK', 'Pustakawan', 'Laboran', 'Bendahara Unit', 'Operator Sekolah'],
-    badgeColor: 'bg-slate-100 text-slate-800 border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80',
+    badgeColor: 'bg-slate-700 text-white border-slate-700 shadow-2xs',
   },
   custom: {
     label: 'Kustom / Tambahan',
     roles: [],
-    badgeColor: 'bg-emerald-50 text-emerald-700 dark:text-emerald-300  border-emerald-300 dark:border-emerald-800  dark:bg-emerald-50/70 dark:text-emerald-700 dark:text-emerald-300  dark:border-emerald-800/60 ',
+    badgeColor: 'bg-teal-600 text-white border-teal-600 shadow-2xs',
   },
 }
 

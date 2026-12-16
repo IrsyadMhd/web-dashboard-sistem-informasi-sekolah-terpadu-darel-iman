@@ -1,4 +1,5 @@
 import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
+import AppDatePicker from '@/components/app/AppDatePicker'
 import {
   useEffect,
   useMemo,
@@ -3129,7 +3130,7 @@ export default function StudentsPage() {
                 <div className="flex items-center gap-3.5 rounded-xl bg-slate-50 p-3.5 border border-emerald-200/80 dark:bg-slate-900/60 dark:border-emerald-800/60">
                   <PersonAvatar
                     name={studentToMutate.name || studentToMutate.full_name}
-                    avatarUrl={resolveAvatarUrl(studentToMutate.foto_url || studentToMutate.avatar)}
+                    src={resolveAvatarUrl(studentToMutate.foto_url || studentToMutate.avatar)}
                     size="md"
                     className="rounded-xl border border-emerald-200/80 shadow-sm"
                   />
@@ -3197,10 +3198,10 @@ export default function StudentsPage() {
                 </div>
 
                 {/* Notice Card */}
-                <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 p-3.5 dark:border-emerald-300 dark:border-emerald-800 dark:bg-emerald-50/70">
+                <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/80 dark:bg-emerald-950/40 p-3.5">
                   <div className="flex gap-2.5">
-                    <Info className="h-4 w-4 text-emerald-700 dark:text-emerald-300  dark:text-emerald-700 dark:text-emerald-300  shrink-0 mt-0.5" />
-                    <p className="text-xs leading-relaxed text-emerald-700 dark:text-emerald-300  dark:text-emerald-700 dark:text-emerald-300  font-medium">
+                    <Info className="h-4 w-4 text-emerald-700 dark:text-emerald-300 shrink-0 mt-0.5" />
+                    <p className="text-xs leading-relaxed text-emerald-800 dark:text-emerald-200 font-medium">
                       <strong>Alur Dua Arah (Handshake):</strong> Status siswa akan menjadi <em>Proses Mutasi</em>. Data otomatis masuk ke antrean TU Unit Tujuan untuk diverifikasi dan ditentukan kelas tujuannya.
                     </p>
                   </div>
@@ -3248,7 +3249,7 @@ export default function StudentsPage() {
                       <div className="flex items-start gap-3 min-w-0">
                         <PersonAvatar
                           name={student.nama_lengkap || student.nama || student.full_name || 'Siswa'}
-                          avatarUrl={resolveAvatarUrl(student.foto_url || student.avatar)}
+                          src={resolveAvatarUrl(student.foto_url || student.avatar)}
                           size="md"
                           className="rounded-xl border border-emerald-200/80 shadow-sm shrink-0"
                         />
@@ -3826,11 +3827,10 @@ export default function StudentsPage() {
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                   Berlaku Sampai Tanggal (Opsional)
                 </label>
-                <IconInput
-                  type="date"
+                <AppDatePicker
                   value={portalGateUntil}
                   onChange={(e) => setPortalGateUntil(e.target.value)}
-                  className="w-full h-10 px-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
+                  placeholder="Pilih tanggal berlaku..."
                 />
                 <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                   Kosongkan jika ingin terbuka hingga dikunci kembali secara manual.

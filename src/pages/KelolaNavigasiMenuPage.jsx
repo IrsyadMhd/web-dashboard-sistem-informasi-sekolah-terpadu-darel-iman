@@ -889,13 +889,13 @@ export default function KelolaNavigasiMenuPage() {
  </div>
  )}
  <div className="relative w-full sm:w-64">
- <Search className="absolute left-3 top-2.5 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+ <Search className="absolute left-3 top-3 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
  <input
  type="text"
  placeholder={activePlatformTab === 'modules' ? 'Cari nama / id modul...' : 'Cari nama menu / rute...'}
  value={searchQuery}
  onChange={(e) => setSearchQuery(e.target.value)}
- className="h-9 w-full rounded-xl border-2 border-[#b6f6d9] bg-white pl-9 pr-3 text-xs text-slate-800 outline-none transition focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-white pl-9 pr-3 text-xs text-slate-800 outline-none transition focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
  />
  </div>
  </div>

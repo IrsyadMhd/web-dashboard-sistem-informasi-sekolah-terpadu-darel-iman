@@ -358,7 +358,7 @@ export default function SystemMaintenanceDataHubPage() {
                 type="button"
                 onClick={() => fetchStatus(true)}
                 disabled={refreshing}
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-sky-200 dark:border-sky-800 bg-sky-100 hover:bg-sky-200 px-3.5 py-2 text-xs font-black text-sky-800 dark:bg-sky-950/60 dark:text-sky-200 transition cursor-pointer shadow-xs active:scale-95"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border-2 border-sky-600 bg-sky-600 hover:bg-sky-700 px-3.5 text-xs font-black text-white transition cursor-pointer shadow-xs active:scale-95 disabled:opacity-60"
               >
                 <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} />
                 <span>Segarkan Status</span>
@@ -366,7 +366,7 @@ export default function SystemMaintenanceDataHubPage() {
               <button
                 type="button"
                 onClick={() => handleExport("all")}
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2 text-xs shadow-sm transition cursor-pointer"
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 text-xs shadow-sm transition cursor-pointer active:scale-95"
               >
                 <Download className="size-4 text-white" />
                 <span>Ekspor Semua Data (.xlsx)</span>
@@ -529,7 +529,7 @@ export default function SystemMaintenanceDataHubPage() {
                         <button
                           type="button"
                           onClick={() => handleDownloadTemplate(t.id)}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 transition cursor-pointer"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-emerald-200/80 bg-white px-3 text-xs font-bold text-slate-700 hover:border-emerald-300 hover:bg-emerald-50 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition cursor-pointer"
                         >
                           <Download className="size-3.5 text-emerald-600 dark:text-emerald-400" />
                           <span>Unduh Template</span>
@@ -539,9 +539,9 @@ export default function SystemMaintenanceDataHubPage() {
                         <button
                           type="button"
                           onClick={() => handleExport(t.id)}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800 hover:bg-amber-100 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 transition cursor-pointer"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 px-3 text-xs font-bold text-white shadow-xs transition cursor-pointer"
                         >
-                          <FileText className="size-3.5 text-amber-600" />
+                          <FileText className="size-3.5 text-white" />
                           <span>Ekspor Excel</span>
                         </button>
 
@@ -549,7 +549,7 @@ export default function SystemMaintenanceDataHubPage() {
                         <button
                           type="button"
                           onClick={() => openImportModal(t.id, t.name)}
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] dark:text-white px-3.5 py-1.5 text-xs font-bold shadow-xs hover:from-emerald-700 hover:to-teal-800 transition cursor-pointer"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] px-3.5 text-xs font-bold shadow-xs transition cursor-pointer"
                         >
                           <Upload className="size-3.5" />
                           <span>Impor Berkas</span>
@@ -654,7 +654,7 @@ export default function SystemMaintenanceDataHubPage() {
                   type="button"
                   onClick={handleOptimizeClear}
                   disabled={optimizing}
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 dark:bg-emerald-50 dark:text-slate-900 dark: px-4 py-2.5 text-xs font-black shadow-sm hover:from-emerald-700 hover:to-teal-800 transition cursor-pointer shrink-0 text-white border border-emerald-200/80 dark:border-emerald-800/60 h-9 text-sm font-medium"
+                  className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 px-4 text-xs font-black text-white shadow-sm transition cursor-pointer shrink-0 border border-emerald-500/40 active:scale-95 disabled:opacity-60"
                 >
                   <RefreshCw className={`size-4 ${optimizing ? 'animate-spin' : ''}`} />
                   <span>{optimizing ? 'Sedang Membersihkan...' : 'Jalankan optimize:clear Sekarang'}</span>

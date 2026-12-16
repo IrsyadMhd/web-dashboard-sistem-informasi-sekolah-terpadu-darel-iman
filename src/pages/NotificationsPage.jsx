@@ -257,7 +257,7 @@ export default function NotificationsPage() {
  label="Tandai Dibaca"
  onClick={() => handleMarkRead(n.id)}
  showLabel
- className="shrink-0 self-start sm:self-auto"
+ className="lg:shrink-0 self-start lg:self-auto"
  />
  )}
  </div>
@@ -351,7 +351,7 @@ export default function NotificationsPage() {
  min="1"
  max="10"
  {...formPengumuman.register('prioritas')}
- className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
  />
  </div>
 

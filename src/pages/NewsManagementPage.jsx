@@ -1079,7 +1079,7 @@ export default function NewsManagementPage() {
  onChange={(e) => setForm({ ...form, judul: e.target.value })}
  required
  placeholder="Contoh: Penerimaan Siswa Baru T.A. 2026/2027 Resmi Dibuka"
- className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 px-3.5 py-2 text-xs font-semibold focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] px-3.5 text-xs font-semibold focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
  />
  </div>
 
@@ -1129,7 +1129,7 @@ export default function NewsManagementPage() {
  type="text"
  disabled
  value={roleAnalysis.assignedUnitName}
- className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-700 dark:border-emerald-700/80 dark:bg-emerald-950/40 dark:text-emerald-300"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-emerald-50 px-3.5 text-xs font-bold text-emerald-700 dark:border-emerald-700/80 dark:bg-emerald-950/40 dark:text-emerald-300"
  />
  )}
  </div>
@@ -1200,16 +1200,16 @@ export default function NewsManagementPage() {
  value={form.gambar_url}
  onChange={(e) => setForm({ ...form, gambar_url: e.target.value })}
  placeholder="https://images.unsplash.com/..."
- className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 px-3.5 py-2 text-xs font-semibold focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] px-3.5 text-xs font-semibold focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
  />
  </div>
  </DialogBody>
 
  <DialogFooter className="gap-2.5 pt-4 border-t border-emerald-200/80 dark:border-emerald-800/80">
- <DialogClose size="sm" type="button" className="rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700">
+ <DialogClose size="sm" type="button" className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black border border-slate-300 dark:border-slate-700">
  Batal
  </DialogClose>
- <Button variant="primary" appearance="fill" size="sm" type="submit" className="font-bold px-5">
+ <Button variant="primary" appearance="fill" size="sm" type="submit" className="h-9.5 font-bold px-5 text-xs">
  {editingItem ? 'Simpan Perubahan' : 'Publikasi'}
  </Button>
  </DialogFooter>

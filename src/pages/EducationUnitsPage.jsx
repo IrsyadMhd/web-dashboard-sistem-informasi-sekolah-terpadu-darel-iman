@@ -126,6 +126,7 @@ import AppSkeleton from '../components/app/AppSkeleton'
 import AppEmptyState from '../components/app/AppEmptyState'
 import AppErrorState from '../components/app/AppErrorState'
 import PageContainer from '../components/app/PageContainer'
+import { TimePicker } from '../components/ui/time-picker'
 import {
   useToast
 } from '../components/app'
@@ -1880,9 +1881,9 @@ export default function EducationUnitsPage() {
                             <School className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                             Model Sistem Pembelajaran & Jam Operasional
                           </div>
-                          <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold border ${detailUnit.program_type === 'boarding'
-                            ? 'bg-emerald-50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-50/70 dark:border-emerald-800/60'
-                            : 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60'
+                          <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold border shadow-2xs ${detailUnit.program_type === 'boarding'
+                            ? 'bg-emerald-600 text-white border-emerald-600'
+                            : 'bg-teal-600 text-white border-teal-600'
                             }`}>
                             {detailUnit.program_type === 'boarding' ? <Moon className="size-3" /> : <Sun className="size-3" />}
                             {detailUnit.program_type === 'boarding' ? 'Boarding / Pesantren (24 Jam)' : 'Fullday School'}
@@ -2015,10 +2016,10 @@ export default function EducationUnitsPage() {
                             {/* Kartu Siswa */}
                             <div className="relative overflow-hidden rounded-2xl border-2 border-[#b6f6d9] bg-white p-5 sm:p-6 shadow-sm dark:border-emerald-700/80 dark:bg-card-dark print:hidden">
                               <div className="flex items-center justify-between">
-                                <div className="flex h-9 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400">
-                                  <GraduationCap className="h-5 w-5" />
+                                <div className="flex size-11 items-center justify-center rounded-xl bg-amber-600 text-white shadow-sm">
+                                  <GraduationCap className="h-5 w-5 text-white" />
                                 </div>
-                                <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-extrabold text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
+                                <span className="rounded-full bg-amber-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-2xs">
                                   Peserta Didik
                                 </span>
                               </div>
@@ -2039,7 +2040,7 @@ export default function EducationUnitsPage() {
                                 <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
                                   <UsersRound className="size-6 sm:size-7 h-5 w-5 text-white" />
                                 </div>
-                                <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-2xs">
                                   Pendidik
                                 </span>
                               </div>
@@ -2057,10 +2058,10 @@ export default function EducationUnitsPage() {
                             {/* Kartu Pegawai */}
                             <div className="relative overflow-hidden rounded-2xl border-2 border-[#b6f6d9] bg-white p-5 sm:p-6 shadow-sm dark:border-emerald-700/80 dark:bg-card-dark print:hidden">
                               <div className="flex items-center justify-between">
-                                <div className="flex h-9 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600 dark:bg-cyan-500/20 dark:text-cyan-400">
-                                  <UsersRound className="h-5 w-5" />
+                                <div className="flex size-11 items-center justify-center rounded-xl bg-cyan-600 text-white shadow-sm">
+                                  <UsersRound className="h-5 w-5 text-white" />
                                 </div>
-                                <span className="rounded-full bg-cyan-50 px-2 py-0.5 text-[10px] font-extrabold text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300">
+                                <span className="rounded-full bg-cyan-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-2xs">
                                   Staf / Tendik
                                 </span>
                               </div>
@@ -2078,10 +2079,10 @@ export default function EducationUnitsPage() {
                             {/* Kartu Kelas & Rombel */}
                             <div className="relative overflow-hidden rounded-2xl border-2 border-[#b6f6d9] bg-white p-5 sm:p-6 shadow-sm dark:border-emerald-700/80 dark:bg-card-dark print:hidden">
                               <div className="flex items-center justify-between">
-                                <div className="flex h-9 w-10 items-center justify-center rounded-xl bg-purple-500/10 text-purple-600 dark:bg-purple-500/20 dark:text-purple-400">
-                                  <School className="h-5 w-5" />
+                                <div className="flex size-11 items-center justify-center rounded-xl bg-purple-600 text-white shadow-sm">
+                                  <School className="h-5 w-5 text-white" />
                                 </div>
-                                <span className="rounded-full bg-purple-50 px-2 py-0.5 text-[10px] font-extrabold text-purple-700 dark:bg-purple-950/60 dark:text-purple-300">
+                                <span className="rounded-full bg-purple-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-2xs">
                                   Rombel
                                 </span>
                               </div>
@@ -2721,36 +2722,24 @@ export default function EducationUnitsPage() {
                             <label htmlFor="jam_masuk" className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                               Jam Masuk / Mulai
                             </label>
-                            <div className="relative flex items-center">
-                              <div className="pointer-events-none absolute left-3 flex items-center text-slate-400">
-                                <Clock className="size-3.5" />
-                              </div>
-                              <input
-                                id="jam_masuk"
-                                type="time"
-                                value={formData.jam_masuk}
-                                onChange={e => setFormData(p => ({ ...p, jam_masuk: e.target.value }))}
-                                className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 pl-9 pr-3 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-xs focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
-                              />
-                            </div>
+                            <TimePicker
+                              id="jam_masuk"
+                              value={formData.jam_masuk}
+                              onChange={e => setFormData(p => ({ ...p, jam_masuk: e.target.value }))}
+                              isClearable={false}
+                            />
                           </div>
 
                           <div className="space-y-1">
                             <label htmlFor="jam_pulang" className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                               Jam Pulang Siswa/Santri
                             </label>
-                            <div className="relative flex items-center">
-                              <div className="pointer-events-none absolute left-3 flex items-center text-slate-400">
-                                <Clock className="size-3.5" />
-                              </div>
-                              <input
-                                id="jam_pulang"
-                                type="time"
-                                value={formData.jam_pulang}
-                                onChange={e => setFormData(p => ({ ...p, jam_pulang: e.target.value }))}
-                                className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 pl-9 pr-3 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-xs focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
-                              />
-                            </div>
+                            <TimePicker
+                              id="jam_pulang"
+                              value={formData.jam_pulang}
+                              onChange={e => setFormData(p => ({ ...p, jam_pulang: e.target.value }))}
+                              isClearable={false}
+                            />
                           </div>
 
                           <div className="space-y-1">
@@ -3589,7 +3578,7 @@ export default function EducationUnitsPage() {
                   {/* Unduh Template Card */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 p-4">
                     <div className="flex items-center gap-3">
-                      <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 text-emerald-700 dark:text-emerald-300 shrink-0">
+                      <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs shrink-0">
                         <Download className="size-4.5" strokeWidth={2.2} />
                       </div>
                       <div>
@@ -3643,7 +3632,7 @@ export default function EducationUnitsPage() {
                       <div className="flex items-center justify-between">
                         <p className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                           <span>Preview Data Berkas</span>
-                          <span className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                          <span className="inline-flex items-center rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                             {importPreviewData.length} baris
                           </span>
                         </p>
@@ -3703,7 +3692,7 @@ export default function EducationUnitsPage() {
                               Mode Timpa Aktif
                             </span>
                           ) : (
-                            <span className="rounded-full bg-sky-50 border border-sky-200/80 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
+                            <span className="rounded-full bg-sky-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                               Lewati Duplikat
                             </span>
                           )}

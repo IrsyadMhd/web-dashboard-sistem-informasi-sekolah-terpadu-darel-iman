@@ -1189,7 +1189,7 @@ export default function LaporanAbsensiPage() {
                                                 value={draft.date_from}
                                                 onChange={(e) => updateDraftAndFilter({ ...draft, date_from: e.target.value, period: 'custom' })}
                                                 placeholder="Mulai..."
-                                                inputClassName="h-8 text-xs"
+                                                inputClassName="h-10 text-xs"
                                             />
                                         </div>
                                         <div>
@@ -1198,7 +1198,7 @@ export default function LaporanAbsensiPage() {
                                                 value={draft.date_to}
                                                 onChange={(e) => updateDraftAndFilter({ ...draft, date_to: e.target.value, period: 'custom' })}
                                                 placeholder="Selesai..."
-                                                inputClassName="h-8 text-xs"
+                                                inputClassName="h-10 text-xs"
                                             />
                                         </div>
                                     </div>

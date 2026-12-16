@@ -1235,7 +1235,7 @@ export default function ChatGuruWorkspace({
  ? 'Cari Div. Pendidikan...'
  : 'Cari percakapan...'
  }
- className="h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/80 pl-9 pr-3 text-xs font-medium outline-none focus:border-emerald-500 focus:bg-white dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-slate-50/80 pl-9 pr-3 text-xs font-medium outline-none focus:border-emerald-500 focus:bg-white dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
  />
  </div>
 
@@ -1247,7 +1247,7 @@ export default function ChatGuruWorkspace({
  setSelectedStatus('all')
  setSearch('')
  }}
- className="flex h-9 items-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 px-2.5 text-xs font-bold text-amber-700 hover:bg-amber-100 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 shadow-2xs transition cursor-pointer shrink-0"
+ className="flex h-10 items-center gap-1 rounded-xl border border-emerald-200/80 bg-amber-50 px-2.5 text-xs font-bold text-amber-700 hover:bg-amber-100 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 shadow-2xs transition cursor-pointer shrink-0"
  title="Reset Filter"
  >
  <Filter className="h-3.5 w-3.5" />
@@ -1265,7 +1265,7 @@ export default function ChatGuruWorkspace({
  setSelectedUnit(val)
  fetchContacts(search, val, selectedStatus)
  }}
- className="h-8 w-full rounded-xl border-2 border-[#b6f6d9] bg-slate-50/80 px-2 text-xs font-bold text-slate-700 shadow-2xs outline-none focus:border-emerald-500 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 cursor-pointer truncate"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-slate-50/80 px-2 text-xs font-bold text-slate-700 shadow-2xs outline-none focus:border-emerald-500 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 cursor-pointer truncate"
  >
  <option value="all">Semua Unit</option>
  {availableUnits.map((u) => (
@@ -1280,7 +1280,7 @@ export default function ChatGuruWorkspace({
  setSelectedStatus(val)
  fetchContacts(search, selectedUnit, val)
  }}
- className="h-8 w-full rounded-xl border-2 border-[#b6f6d9] bg-slate-50/80 px-2 text-xs font-bold text-slate-700 shadow-2xs outline-none focus:border-emerald-500 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 cursor-pointer truncate"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-slate-50/80 px-2 text-xs font-bold text-slate-700 shadow-2xs outline-none focus:border-emerald-500 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 cursor-pointer truncate"
  >
  <option value="all">Status: Semua</option>
  <option value="online">Status: Online</option>
