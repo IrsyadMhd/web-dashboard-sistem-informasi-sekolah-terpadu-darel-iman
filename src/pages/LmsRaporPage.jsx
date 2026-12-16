@@ -1227,7 +1227,7 @@ export default function LmsRaporPage({ tabNav = null }) {
         value: total,
         icon: FileText,
         tone: 'emerald',
-        percent: 100,
+        percent: total > 0 ? 100 : 0,
         subText: 'Dokumen Terdaftar',
       },
       {
@@ -1263,7 +1263,7 @@ export default function LmsRaporPage({ tabNav = null }) {
         value: stats.rata_rata_sekolah || 0,
         icon: Award,
         tone: 'rose',
-        percent: 100,
+        percent: total > 0 ? Math.min(100, Number(stats.rata_rata_sekolah || 0)) : 0,
         subText: 'Indeks Prestasi',
       },
     ]
