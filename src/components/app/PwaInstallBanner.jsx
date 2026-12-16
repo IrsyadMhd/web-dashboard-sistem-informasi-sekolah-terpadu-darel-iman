@@ -100,7 +100,7 @@ export default function PwaInstallBanner({ forceShow = false, onClose }) {
   }
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 sm:right-auto sm:left-6 sm:w-96 z-40 animate-bounce-in">
+    <div className="fixed top-[72px] right-4 left-4 sm:left-auto sm:right-6 sm:w-96 z-50 animate-bounce-in">
       <div className="relative rounded-2xl bg-gradient-to-br from-[#059669] via-emerald-800 to-emerald-950 p-4 text-white shadow-2xl shadow-emerald-950/40 border border-emerald-500/40 backdrop-blur-xl overflow-hidden">
         {/* Subtle Ambient Decorative Glow */}
         <div className="absolute -top-10 -right-10 w-28 h-28 rounded-full bg-emerald-400/20 blur-2xl pointer-events-none" />
