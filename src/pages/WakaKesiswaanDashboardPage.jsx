@@ -371,7 +371,38 @@ export default function WakaKesiswaanDashboardPage() {
             </div>
           </div>
           <div className="p-5 sm:p-6">
-            
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <ModernKesiswaanKpiCard
+                title="Total Siswa Terdaftar"
+                value={formatNumber(kpis.total_siswa?.total)}
+                subtext="Seluruh populasi siswa unit"
+                badge="Populasi"
+                icon={Users}
+                tone="emerald"
+                ctaText="Lihat Buku Induk"
+                onClick={() => navigate('/dashboard/laporan-siswa')}
+              />
+              <ModernKesiswaanKpiCard
+                title="Siswa Aktif Belajar"
+                value={formatNumber(kpis.siswa_aktif?.total)}
+                subtext="Status aktif semester berjalan"
+                badge="Aktif"
+                icon={UserCheck}
+                tone="sky"
+                ctaText="Kelola Siswa"
+                onClick={() => navigate('/dashboard/master/siswa')}
+              />
+              <ModernKesiswaanKpiCard
+                title="Prestasi Siswa"
+                value={formatNumber(kpis.prestasi_siswa?.total)}
+                subtext="Rekap kejuaraan & penghargaan"
+                badge="Prestasi"
+                icon={Award}
+                tone="purple"
+                ctaText="Lihat Rekap Prestasi"
+                onClick={() => navigate('/dashboard/yayasan/laporan/prestasi')}
+              />
+            </div>
           </div>
         </div>
       </motion.div>
@@ -395,7 +426,38 @@ export default function WakaKesiswaanDashboardPage() {
             </div>
           </div>
           <div className="p-5 sm:p-6">
-            
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <ModernKesiswaanKpiCard
+                title="Terlambat Hari Ini"
+                value={formatNumber(kpis.siswa_terlambat?.total)}
+                subtext="Log keterlambatan gerbang hari ini"
+                badge="Gerbang"
+                icon={Clock}
+                tone="amber"
+                ctaText="Cek Rekap Gerbang"
+                onClick={() => navigate('/dashboard/rekap-absensi-gerbang')}
+              />
+              <ModernKesiswaanKpiCard
+                title="Tidak Hadir Hari Ini"
+                value={formatNumber(kpis.siswa_tidak_hadir?.total)}
+                subtext="Sakit, izin, dan alpha hari ini"
+                badge="Kehadiran"
+                icon={UserX}
+                tone="rose"
+                ctaText="Cek Presensi"
+                onClick={() => navigate('/dashboard/rekap-absensi-gerbang')}
+              />
+              <ModernKesiswaanKpiCard
+                title="Catatan Pembinaan & BK"
+                value={formatNumber(kpis.catatan_siswa?.total)}
+                subtext="Log pembinaan & tata tertib santri"
+                badge="Kedisiplinan"
+                icon={FileText}
+                tone="indigo"
+                ctaText="Buka Tata Tertib"
+                onClick={() => navigate('/dashboard/tata-tertib')}
+              />
+            </div>
           </div>
         </div>
       </motion.div>

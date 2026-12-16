@@ -135,21 +135,38 @@ export default function AppDataTable({
   const handleSearch = (e) => {
     const value = e.target.value
     setInternalSearch(value)
+    setClientPage(1)
     onSearchChange?.(value)
   }
 
   const filteredData = useMemo(() => {
     if (serverControlled || hasCustomTable) return data
-    if (!searchValue) return data
+    const trimmed = String(searchValue || '').trim().toLowerCase()
+    if (!trimmed) return data
+    const tokens = trimmed.split(/\s+/).filter(Boolean)
     const keys = searchableKeys || columns.map((c) => c.key).filter(Boolean)
-    const term = String(searchValue).toLowerCase()
-    return data.filter((row) =>
-      keys.some((key) => {
-        const val = row?.[key]
-        if (val === null || val === undefined) return false
-        return String(val).toLowerCase().includes(term)
-      })
-    )
+
+    const flattenValue = (val, depth = 0) => {
+      if (val === null || val === undefined || depth > 2) return ''
+      if (typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean') {
+        return String(val)
+      }
+      if (Array.isArray(val)) {
+        return val.map((item) => flattenValue(item, depth + 1)).join(' ')
+      }
+      if (typeof val === 'object') {
+        return Object.values(val).map((v) => flattenValue(v, depth + 1)).join(' ')
+      }
+      return ''
+    }
+
+    return data.filter((row) => {
+      const haystack = keys
+        .map((key) => flattenValue(row?.[key]))
+        .join(' ')
+        .toLowerCase()
+      return tokens.every((tok) => haystack.includes(tok))
+    })
   }, [data, searchValue, searchableKeys, columns, serverControlled, hasCustomTable])
 
   const sortedData = useMemo(() => {
@@ -160,7 +177,7 @@ export default function AppDataTable({
       if (typeof activeCol?.sortValue === 'function') return activeCol.sortValue(row)
       const raw = row?.[sortKey]
       if (raw !== null && typeof raw === 'object') {
-        return raw.name ?? raw.nama ?? raw.nama_kelas ?? raw.title ?? raw.label ?? raw.kode ?? ''
+        return raw.full_name ?? raw.name ?? raw.nama ?? raw.nama_kelas ?? raw.title ?? raw.label ?? raw.kode ?? ''
       }
       return raw
     }

@@ -1237,7 +1237,7 @@ export default function LmsRaporPage({ tabNav = null }) {
         icon: CheckCircle2,
         tone: 'sky',
         percent: calcPercent(stats.diterbitkan || 0),
-        subText: 'Siap Dilihat Ortum',
+        subText: 'Siap Dilihat Ortu',
       },
       {
         label: 'Draft / Validasi',

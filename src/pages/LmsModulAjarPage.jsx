@@ -836,9 +836,22 @@ export default function LmsModulAjarPage({ embedded = false, hideBreadcrumb = fa
       }),
   })
 
+  const { data: statsRes } = useQuery({
+    queryKey: ['lmsModulStats', selectedUnitFilter, selectedMapelFilter, selectedFaseFilter],
+    queryFn: () => lmsModulAjarService.getStats(),
+  })
+
   const moduls = modulsData?.data || []
   const meta = modulsData?.meta || {}
-  const stats = modulsData?.statistik || {}
+  const rawStats = modulsData?.statistik || statsRes?.data || statsRes || {}
+  const stats = {
+    ...rawStats,
+    total_modul: Number(rawStats.total_modul ?? rawStats.total ?? meta?.total ?? moduls.length ?? 0),
+    total_draft: Number(rawStats.total_draft ?? rawStats.draft ?? moduls.filter((m) => String(m.status || '').toLowerCase() === 'draft').length ?? 0),
+    total_review: Number(rawStats.total_review ?? rawStats.review ?? moduls.filter((m) => String(m.status || '').toLowerCase() === 'review').length ?? 0),
+    total_published: Number(rawStats.total_published ?? rawStats.published ?? rawStats.publish ?? moduls.filter((m) => ['publish', 'published', 'disetujui'].includes(String(m.status || '').toLowerCase())).length ?? 0),
+    total_tp_tercover: Number(rawStats.total_tp_tercover ?? rawStats.tp_tercover ?? moduls.filter((m) => m.tujuan_pembelajaran_id || m.tujuan_pembelajaran).length ?? 0),
+  }
 
   const { data: revisionsData } = useQuery({
     queryKey: ['lmsModulRevisions', selectedModul?.id],

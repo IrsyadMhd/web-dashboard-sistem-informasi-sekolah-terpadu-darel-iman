@@ -1252,6 +1252,8 @@ export default function PengaturanPage() {
                     />
                     <Field
                       label="Website Resmi Lembaga"
+                      name="institution_website"
+                      autoComplete="off"
                       value={form.website || ''}
                       onChange={(v) => update('website', v)}
                       icon={Globe}
@@ -1395,6 +1397,9 @@ export default function PengaturanPage() {
                         <div className="relative">
                           <input
                             type={showMapboxToken ? 'text' : 'password'}
+                            name="mapbox_public_token"
+                            autoComplete="new-password"
+                            data-lpignore="true"
                             value={form.mapbox_token || ''}
                             onChange={(e) => update('mapbox_token', e.target.value)}
                             placeholder="pk.eyJ1Ijoi..."
