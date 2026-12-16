@@ -425,7 +425,7 @@ export function FoundationUnitsPage() {
  title="Unit Aktif"
  value={loading ? '—' : Number(activeUnits ?? 0).toLocaleString('id-ID')}
  description="Seluruh jenjang sekolah"
- badge="Kinerja +12%"
+ badge="Aktif"
  icon={TrendingUp}
  tone="emerald"
  onClick={() => setActiveKpiModal('peningkatan')}
