@@ -1711,7 +1711,7 @@ export default function PengaturanPage() {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2.5 shrink-0 flex-wrap sm:flex-nowrap self-start xl:self-center">
+                      <div className="flex items-center gap-2.5 flex-wrap self-start xl:self-center">
                         <Button
                           type="button"
                           variant="ghost"

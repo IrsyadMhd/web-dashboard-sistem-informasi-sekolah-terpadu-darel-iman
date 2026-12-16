@@ -1726,7 +1726,7 @@ export default function MutabaahAnalyticsPage({ view }) {
             {/* 🟢 MAIN TABLE & FILTER CARD (Data Mutabaah Santri) */}
             <motion.section variants={itemVariants} initial="hidden" animate="visible" className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
                 {/* Header Baris 1: Title & Standard PageToolbarActions */}
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-4 py-3.5 sm:px-6 md:px-8 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border-b border-emerald-200/90 dark:border-emerald-800/60">
+                <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between px-4 py-3.5 sm:px-6 md:px-8 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border-b border-emerald-200/90 dark:border-emerald-800/60">
                     <div className="flex min-w-0 flex-1 items-center gap-3">
                         <div className="flex size-10 sm:size-11 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-600 dark:bg-emerald-950/50 dark:border-emerald-800/60 dark:text-emerald-400 shrink-0 shadow-xs">
                             <BookMarked className="size-5" />
@@ -1746,7 +1746,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                         </div>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-2 self-start sm:self-auto">
+                    <div className="flex max-w-full flex-wrap lg:shrink-0 items-center gap-2 self-start lg:self-auto">
                         <PageToolbarActions
                             onPrint={() => setPrintOptionModalOpen(true)}
                             printLabel="Cetak Laporan"

@@ -1992,7 +1992,7 @@ export default function KelolaAlumniPage() {
  description="Data alumni dan mutasi siswa sesuai filter dan unit pendidikan."
  countLabel={`${filteredList.length} alumni`}
  actions={
- <div className="flex items-center gap-2.5 flex-nowrap shrink-0 py-1">
+ <div className="flex flex-wrap items-center gap-2.5 py-1">
  {canManage && (
                   <>
                     <IconButton
@@ -3276,7 +3276,7 @@ export default function KelolaAlumniPage() {
  placeholder="Ketik nama siswa / NIS untuk memfilter modal ini..."
  value={modalSearch}
  onChange={(e) => setModalSearch(e.target.value)}
- className="w-full h-9 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-900 dark:border-emerald-700/80 px-3 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20"
+ className="w-full h-10 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20"
  />
  </div>
 

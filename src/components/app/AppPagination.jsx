@@ -37,8 +37,15 @@ export default function AppPagination({
 
   const selectOptions = useMemo(() => {
     const rawOpts = Array.isArray(perPageOptions) && perPageOptions.length > 0
-      ? perPageOptions
-      : STANDARD_PER_PAGE_OPTIONS
+      ? [...perPageOptions]
+      : [...STANDARD_PER_PAGE_OPTIONS]
+    if (!isShowAll && resolvedPerPage > 0 && !rawOpts.some((opt) => String(opt) === String(resolvedPerPage))) {
+      const hasAll = rawOpts.some((opt) => String(opt).toLowerCase() === 'all')
+      const numericOpts = rawOpts.filter((opt) => String(opt).toLowerCase() !== 'all')
+      numericOpts.push(resolvedPerPage)
+      numericOpts.sort((a, b) => Number(a) - Number(b))
+      rawOpts.splice(0, rawOpts.length, ...numericOpts, ...(hasAll ? ['all'] : []))
+    }
     return rawOpts
       .filter((opt) => allowShowAll || String(opt).toLowerCase() !== 'all')
       .map((opt) => {
@@ -48,7 +55,7 @@ export default function AppPagination({
           label: isAll ? 'Semua' : `${opt} Data`,
         }
       })
-  }, [perPageOptions, allowShowAll])
+  }, [perPageOptions, allowShowAll, isShowAll, resolvedPerPage])
 
   if (resolvedTotalItems === 0) return null
 

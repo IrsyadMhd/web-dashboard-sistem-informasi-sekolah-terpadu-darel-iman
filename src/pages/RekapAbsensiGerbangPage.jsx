@@ -301,6 +301,7 @@ export default function RekapAbsensiGerbangPage() {
   )
 
   const userUnitId = user?.unit_id || user?.education_unit_id || user?.employee?.unit_id || user?.metadata?.education_unit_id || user?.metadata?.unit_id || ''
+  const userUnitName = user?.education_unit_name || user?.unit_name || user?.unit?.name || (typeof user?.unit === 'string' ? user.unit : '') || ''
   const isMultiUnitUser = useMemo(() => canSwitchEducationUnit(user), [user])
 
   const [date, setDate] = useState(today())
@@ -313,7 +314,7 @@ export default function RekapAbsensiGerbangPage() {
 
   // Multi-unit state
   const [units, setUnits] = useState([])
-  const [selectedUnit, setSelectedUnit] = useState(userUnitId || '')
+  const [selectedUnit, setSelectedUnit] = useState(userUnitId ? String(userUnitId) : '')
   const [selectedClass, setSelectedClass] = useState('')
   const [selectedStudentId, setSelectedStudentId] = useState('')
 
@@ -330,10 +331,18 @@ export default function RekapAbsensiGerbangPage() {
   const [isPrintModalOpen, setIsPrintModalOpen] = useState(false)
   const [selectedDetailStudent, setSelectedDetailStudent] = useState(null)
 
-  const unitOptions = useMemo(() => [
-    { value: '', label: 'Semua Unit Pendidikan' },
-    ...units.map((u) => ({ value: String(u.id), label: u.nama || u.name }))
-  ], [units])
+  const unitOptions = useMemo(() => {
+    const mapped = units.map((u) => ({ value: String(u.id), label: u.nama || u.name }))
+    if (!isMultiUnitUser && userUnitId) {
+      const targetId = String(userUnitId)
+      const matched = mapped.find((opt) => opt.value === targetId)
+      return [matched || { value: targetId, label: userUnitName || 'Unit Sekolah' }]
+    }
+    return [
+      { value: '', label: 'Semua Unit Pendidikan' },
+      ...mapped,
+    ]
+  }, [units, isMultiUnitUser, userUnitId, userUnitName])
 
   const periodOptions = useMemo(() => [
     { value: 'semua', label: 'Semua Periode Data' },
@@ -557,6 +566,12 @@ export default function RekapAbsensiGerbangPage() {
       setLoadingStudents(false)
     }
   }, [studentSearch, selectedUnit])
+
+  useEffect(() => {
+    if (!isMultiUnitUser && userUnitId) {
+      setSelectedUnit(String(userUnitId))
+    }
+  }, [isMultiUnitUser, userUnitId])
 
   useEffect(() => {
     fetchUnits()
@@ -1773,7 +1788,7 @@ export default function RekapAbsensiGerbangPage() {
  Unit Pendidikan
  </label>
  <HeroUiFilterSelect
- value={selectedUnit}
+ value={selectedUnit ? String(selectedUnit) : ''}
  disabled={!isMultiUnitUser && Boolean(userUnitId)}
  onChange={(val) => {
  setSelectedUnit(val)
@@ -1782,7 +1797,8 @@ export default function RekapAbsensiGerbangPage() {
  setCurrentPage(1)
  }}
  options={unitOptions}
- placeholder="Semua Unit"
+ placeholder={unitOptions.find((opt) => opt.value === String(selectedUnit || ''))?.label || 'Semua Unit'}
+ ariaLabel="Unit Pendidikan"
  icon={Building2}
  searchable={true}
  widthClass="w-full"
@@ -2358,22 +2374,22 @@ export default function RekapAbsensiGerbangPage() {
                 </div>
 
                 {/* Modal Datatable */}
-                <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
-                  <TableRoot className="w-full text-left text-xs">
-                    <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-200 font-extrabold uppercase">
-                      <TableRow>
-                        <TableHead className="py-2.5 px-4 text-xs w-12">#</TableHead>
-                        <TableHead className="py-2.5 px-4 text-xs">Siswa</TableHead>
-                        <TableHead className="py-2.5 px-4 text-xs">NIS/NISN</TableHead>
-                        <TableHead className="py-2.5 px-4 text-xs">Kelas</TableHead>
-                        <TableHead className="py-2.5 px-4 text-xs">Jam Masuk</TableHead>
-                        <TableHead className="py-2.5 px-4 text-xs">Jam Pulang</TableHead>
-                        <TableHead className="py-2.5 px-4 text-xs">Status</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
-                      {paginatedModalRows.length > 0 ? (
-                        paginatedModalRows.map((row, idx) => {
+                {paginatedModalRows.length > 0 ? (
+                  <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
+                    <TableRoot className="w-full text-left text-xs">
+                      <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-200 font-extrabold uppercase">
+                        <TableRow>
+                          <TableHead className="py-2.5 px-4 text-xs w-12">#</TableHead>
+                          <TableHead className="py-2.5 px-4 text-xs">Siswa</TableHead>
+                          <TableHead className="py-2.5 px-4 text-xs">NIS/NISN</TableHead>
+                          <TableHead className="py-2.5 px-4 text-xs">Kelas</TableHead>
+                          <TableHead className="py-2.5 px-4 text-xs">Jam Masuk</TableHead>
+                          <TableHead className="py-2.5 px-4 text-xs">Jam Pulang</TableHead>
+                          <TableHead className="py-2.5 px-4 text-xs">Status</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
+                        {paginatedModalRows.map((row, idx) => {
                           const studentName = row.student?.nama_lengkap || row.student?.full_name || 'Siswa'
                           const studentNis = row.student?.nis || row.student?.nisn || '-'
                           const kelasName = row.school_class?.name || row.school_class?.nama_kelas || '-'
@@ -2405,17 +2421,18 @@ export default function RekapAbsensiGerbangPage() {
                               </TableCell>
                             </TableRow>
                           )
-                        })
-                      ) : (
-                        <TableRow>
-                          <TableCell colSpan={7} className="py-8 text-center text-slate-400 font-medium">
-                            {cardModal.searchQuery ? 'Tidak ada data presensi yang cocok dengan pencarian.' : 'Belum ada data pada kategori ini.'}
-                          </TableCell>
-                        </TableRow>
-                      )}
-                    </TableBody>
-                  </TableRoot>
-                </div>
+                        })}
+                      </TableBody>
+                    </TableRoot>
+                  </div>
+                ) : (
+                  <div className="rounded-[22px] border-2 border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-900/40 p-6">
+                    <AppEmptyState
+                      title={cardModal.searchQuery ? 'Data presensi tidak ditemukan' : 'Belum ada data pada kategori ini'}
+                      description={cardModal.searchQuery ? 'Coba ubah kata kunci pencarian nama siswa, NIS, atau NIY.' : 'Belum ada catatan presensi yang tercatat pada kategori ringkasan ini.'}
+                    />
+                  </div>
+                )}
               </AppModal>
             )}
 

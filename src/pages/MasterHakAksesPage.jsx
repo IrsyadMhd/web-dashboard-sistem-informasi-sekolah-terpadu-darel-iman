@@ -168,20 +168,20 @@ const GLOBAL_ACCESS_PERMISSIONS = [
 ]
 
 const TIER_COLOR_MAP = {
-  red: { bg: 'bg-red-50 dark:bg-red-950/40', text: 'text-red-700 dark:text-red-300', border: 'border-red-200 dark:border-red-800/60' },
-  purple: { bg: 'bg-purple-50 dark:bg-purple-950/40', text: 'text-purple-700 dark:text-purple-300', border: 'border-emerald-200/80 dark:border-emerald-800/60' },
-  blue: { bg: 'bg-blue-50 dark:bg-blue-950/40', text: 'text-blue-700 dark:text-blue-300', border: 'border-emerald-200/80 dark:border-emerald-800/60' },
-  emerald: { bg: 'bg-emerald-50 dark:bg-emerald-950/40', text: 'text-emerald-700 dark:text-emerald-300', border: 'border-emerald-200/80 dark:border-emerald-800/60' },
-  sky: { bg: 'bg-sky-50 dark:bg-sky-950/40', text: 'text-sky-700 dark:text-sky-300', border: 'border-emerald-200/80 dark:border-emerald-800/60' },
-  amber: { bg: 'bg-amber-50 dark:bg-amber-950/40', text: 'text-amber-700 dark:text-amber-300', border: 'border-emerald-200/80 dark:border-emerald-800/60' },
-  teal: { bg: 'bg-emerald-50 text-emerald-700  dark:bg-emerald-50/70', text: 'text-emerald-700 dark:text-emerald-300  dark:text-emerald-700 dark:text-emerald-300 ', border: 'border-emerald-200/80  dark:border-emerald-200/80 dark:border-emerald-800/60' },
-  gray: { bg: 'bg-slate-100 dark:bg-slate-800', text: 'text-slate-600 dark:text-slate-300', border: 'border-emerald-200/80 dark:border-emerald-700/80' },
+  red: { bg: 'bg-red-600 text-white dark:bg-red-600', text: 'text-white', border: 'border-red-600 dark:border-red-500' },
+  purple: { bg: 'bg-purple-600 text-white dark:bg-purple-600', text: 'text-white', border: 'border-purple-600 dark:border-purple-500' },
+  blue: { bg: 'bg-blue-600 text-white dark:bg-blue-600', text: 'text-white', border: 'border-blue-600 dark:border-blue-500' },
+  emerald: { bg: 'bg-emerald-600 text-white dark:bg-emerald-600', text: 'text-white', border: 'border-emerald-600 dark:border-emerald-500' },
+  sky: { bg: 'bg-sky-600 text-white dark:bg-sky-600', text: 'text-white', border: 'border-sky-600 dark:border-sky-500' },
+  amber: { bg: 'bg-amber-600 text-white dark:bg-amber-600', text: 'text-white', border: 'border-amber-600 dark:border-amber-500' },
+  teal: { bg: 'bg-teal-600 text-white dark:bg-teal-600', text: 'text-white', border: 'border-teal-600 dark:border-teal-500' },
+  gray: { bg: 'bg-slate-600 text-white dark:bg-slate-700', text: 'text-white', border: 'border-slate-600 dark:border-slate-600' },
 }
 
 const SCOPE_LABEL = {
-  global: { text: 'Global', bg: 'bg-violet-50 text-violet-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950/40 dark:text-violet-300 dark:border-emerald-800/60' },
-  unit: { text: 'Per Unit', bg: 'bg-amber-50 text-amber-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 dark:border-emerald-800/60' },
-  external: { text: 'Eksternal', bg: 'bg-slate-100 text-slate-600 border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80' },
+  global: { text: 'Global', bg: 'bg-violet-600 text-white border-violet-600' },
+  unit: { text: 'Per Unit', bg: 'bg-amber-600 text-white border-amber-600' },
+  external: { text: 'Eksternal', bg: 'bg-slate-600 text-white border-slate-600' },
 }
 
 const applyRoleDefaultPermissions = (targetRoleName, availablePermList = []) => {
@@ -1117,7 +1117,7 @@ export default function MasterHakAksesPage() {
                           {/* Data Pegawai */}
                           <TableCell className="px-4 py-3.5">
                             <div className="flex items-center gap-3">
-                              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 font-black text-xs shadow-xs">
+                              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white font-black text-xs shadow-xs">
                                 {initials}
                               </div>
                               <div className="min-w-0">
@@ -1292,12 +1292,12 @@ export default function MasterHakAksesPage() {
                       const tier = getTierForRole(role.name)
                       const colors = tier ? TIER_COLOR_MAP[tier.color] || TIER_COLOR_MAP.gray : TIER_COLOR_MAP.emerald
                       const dbScopeMap = {
-                        global: { text: 'Lintas Semua Unit', bg: 'bg-indigo-50 text-indigo-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-emerald-800/60' },
-                        cross_unit: { text: 'Lintas Unit Binaan', bg: 'bg-sky-50 text-sky-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 dark:border-emerald-800/60' },
-                        education_unit: { text: 'Per Unit Sekolah', bg: 'bg-emerald-50 text-emerald-800 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60' },
-                        own_assignments: { text: 'Penugasan / Kelas', bg: 'bg-emerald-50 text-emerald-700 dark:text-emerald-300  border-emerald-300 dark:border-emerald-800  dark:bg-emerald-50/70 dark:text-emerald-700 dark:text-emerald-300  dark:border-emerald-800/60 ' },
-                        linked_children: { text: 'Data Anak Wali', bg: 'bg-amber-50 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/60 dark:text-amber-300 dark:border-emerald-800/60' },
-                        self: { text: 'Data Pribadi', bg: 'bg-slate-100 text-slate-700 border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80' },
+                        global: { text: 'Lintas Semua Unit', bg: 'bg-indigo-600 text-white border-indigo-600' },
+                        cross_unit: { text: 'Lintas Unit Binaan', bg: 'bg-sky-600 text-white border-sky-600' },
+                        education_unit: { text: 'Per Unit Sekolah', bg: 'bg-emerald-600 text-white border-emerald-600' },
+                        own_assignments: { text: 'Penugasan / Kelas', bg: 'bg-teal-600 text-white border-teal-600' },
+                        linked_children: { text: 'Data Anak Wali', bg: 'bg-amber-600 text-white border-amber-600' },
+                        self: { text: 'Data Pribadi', bg: 'bg-slate-600 text-white border-slate-600' },
                       }
                       const scopeInfo = (role.scope_type && dbScopeMap[role.scope_type]) || (tier ? SCOPE_LABEL[tier.scope] || SCOPE_LABEL.global : SCOPE_LABEL.unit)
                       const { allowed } = canEditRole(userRoles, role.name)
@@ -1318,12 +1318,12 @@ export default function MasterHakAksesPage() {
                                     {role.name}
                                   </strong>
                                   {role.is_default_preset && (
-                                    <span className="rounded-md bg-emerald-50 text-emerald-700  px-1.5 py-0.5 text-[9px] font-black text-emerald-700 dark:text-emerald-300  border-2 border-emerald-300 dark:border-emerald-800  dark:bg-emerald-50/70 dark:text-emerald-700 dark:text-emerald-300  dark:border-emerald-800/60 ">
+                                    <span className="rounded-md bg-emerald-600 px-2 py-0.5 text-[9px] font-black text-white shadow-2xs">
                                       Bawaan Sistem
                                     </span>
                                   )}
                                   {!tier && !role.is_default_preset && (
-                                    <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[9px] font-black text-emerald-800 border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60">
+                                    <span className="rounded-md bg-teal-600 px-2 py-0.5 text-[9px] font-black text-white shadow-2xs">
                                       Role Dinamis
                                     </span>
                                   )}
@@ -1351,30 +1351,30 @@ export default function MasterHakAksesPage() {
                           <TableCell className="px-4 py-3.5 text-center">
                             <div className="flex flex-col items-center gap-1">
                               {role.level ? (
-                                <span className="rounded-full px-2 py-0.5 text-[9px] font-black border bg-emerald-100/90 text-emerald-900 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60">
+                                <span className="rounded-full px-2 py-0.5 text-[9px] font-black bg-emerald-700 text-white shadow-2xs">
                                   Tingkat {role.level}
                                 </span>
                               ) : null}
                               {tier ? (
-                                <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-black border', colors.bg, colors.text, colors.border)}>
+                                <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-black border shadow-2xs', colors.bg, colors.text, colors.border)}>
                                   {tier.label}
                                 </span>
                               ) : null}
-                              <span className={cn('rounded-full px-2 py-0.5 text-[9px] font-bold border', scopeInfo.bg)}>
+                              <span className={cn('rounded-full px-2 py-0.5 text-[9px] font-bold border shadow-2xs', scopeInfo.bg)}>
                                 {scopeInfo.text}
                               </span>
                               {role.is_read_only && (
-                                <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-50 border border-emerald-200/80 dark:border-emerald-800/60 px-1.5 py-0.2 text-[9px] font-black text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 dark:border-emerald-800/60">
+                                <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-600 px-2 py-0.5 text-[9px] font-black text-white shadow-2xs">
                                   Mode Baca
                                 </span>
                               )}
                               {role.use_custom_menu_access && (
-                                <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-50 text-emerald-700  border-2 border-emerald-300 dark:border-emerald-800  px-1.5 py-0.2 text-[9px] font-black text-emerald-700 dark:text-emerald-300  dark:bg-emerald-50/70 dark:text-emerald-700 dark:text-emerald-300  dark:border-emerald-800/60 ">
+                                <span className="inline-flex items-center gap-0.5 rounded-full bg-teal-600 px-2 py-0.5 text-[9px] font-black text-white shadow-2xs">
                                   {(role.allowed_menu_ids || []).length} Menu Kustom
                                 </span>
                               )}
                               {isProtected && (
-                                <span className="inline-flex items-center gap-0.5 rounded-full bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 px-1.5 py-0.2 text-[9px] font-black text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 dark:border-emerald-800/60">
+                                <span className="inline-flex items-center gap-0.5 rounded-full bg-rose-600 px-2 py-0.5 text-[9px] font-black text-white shadow-2xs">
                                   <Lock className="size-2.5" /> Terproteksi
                                 </span>
                               )}
@@ -1384,11 +1384,11 @@ export default function MasterHakAksesPage() {
                           {/* Pengguna & Izin */}
                           <TableCell className="px-4 py-3.5 text-center">
                             <div className="flex flex-col items-center gap-1">
-                              <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-emerald-200/80 dark:border-emerald-700/80 px-2 py-0.5 text-xs font-extrabold text-slate-700 dark:text-slate-300">
-                                <Users className="size-3 text-slate-400" />
+                              <span className="inline-flex items-center gap-1 rounded-lg bg-slate-700 dark:bg-slate-700 px-2 py-0.5 text-xs font-extrabold text-white shadow-2xs">
+                                <Users className="size-3 text-white/80" />
                                 {role.jumlah_pengguna ?? 0} user
                               </span>
-                              <span className="inline-flex items-center gap-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.5 text-[11px] font-black text-blue-800 dark:text-blue-300">
+                              <span className="inline-flex items-center gap-1 rounded-lg bg-sky-600 px-2 py-0.5 text-[11px] font-black text-white shadow-2xs">
                                 <Key className="size-2.5" />
                                 {role.permissions?.length ?? role.jumlah_izin ?? 0} izin
                               </span>

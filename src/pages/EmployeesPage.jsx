@@ -1879,7 +1879,7 @@ export default function EmployeesPage() {
 
   // Soft Pastel Squircle Action Buttons (Toolbar Row 1 Header)
   const renderActionButtons = (
-    <div className="flex items-center gap-2.5 flex-nowrap shrink-0 overflow-x-auto py-1">
+    <div className="flex flex-wrap items-center gap-2.5 py-1">
       {/* Impor CSV/Excel Data Button - Soft Pastel Sky Blue */}
       {canImportEmployee && (
         <IconButton
@@ -2393,21 +2393,21 @@ export default function EmployeesPage() {
         />
 
         {/* 2. UNIT PERFORMANCE SCOPE & HERO UI FILTER BAR */}
-        <motion.div variants={itemVariants} className="print:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 rounded-2xl border-2 border-emerald-200/80 bg-emerald-50/50 dark:border-emerald-800/60 dark:bg-emerald-950/30 p-4 shadow-xs">
+        <motion.div variants={itemVariants} className="print:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 rounded-2xl border-2 border-emerald-300 bg-white dark:border-emerald-700/80 dark:bg-card-dark p-4 shadow-xs">
           <div className="flex items-center gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
-              <Trophy className="size-5" />
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+              <Trophy className="size-5 text-white" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-sm font-black text-emerald-950 dark:text-emerald-300 uppercase tracking-wider">
-                  Pencapaian Terbaik Pegawai & Pendidik
+                <h2 className="text-sm font-black text-emerald-950 dark:text-emerald-200 uppercase tracking-wider">
+                  Pencapaian Terbaik Pegawai &amp; Pendidik
                 </h2>
-                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+                <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-2xs">
                   {selectedUnitName ? selectedUnitName : 'Semua Unit'}
                 </span>
                 {selectedJabatanName && (
-                  <span className="rounded-full bg-emerald-50 text-emerald-700  px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300  dark:bg-emerald-50/70 dark:text-emerald-700 dark:text-emerald-300 ">
+                  <span className="rounded-full bg-teal-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-2xs">
                     Jabatan: {selectedJabatanName}
                   </span>
                 )}

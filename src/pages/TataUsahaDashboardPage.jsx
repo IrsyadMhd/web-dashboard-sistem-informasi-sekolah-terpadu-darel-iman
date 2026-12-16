@@ -452,7 +452,7 @@ export default function TataUsahaDashboardPage() {
     [authUser]
   )
   const canManageAlumni = useMemo(
-    () => canAccessPath('/dashboard/master/alumni', ['alumni.view', 'student.view']),
+    () => canAccessPath('/dashboard/kelola-alumni', ['alumni.view', 'student.view']),
     [authUser]
   )
   const [loading, setLoading] = useState(true)
@@ -614,7 +614,7 @@ export default function TataUsahaDashboardPage() {
                   variant="secondary"
                   icon={GraduationCap}
                   label="Kelola Alumni & Mutasi"
-                  onClick={() => navigate('/dashboard/master/alumni')}
+                  onClick={() => navigate('/dashboard/kelola-alumni')}
                 />
               )}
             </div>

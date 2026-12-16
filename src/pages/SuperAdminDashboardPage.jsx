@@ -788,7 +788,7 @@ export default function SuperAdminDashboardPage() {
                                             </span>
                                         )}
                                     </div>
-                                    <p className="text-xs text-slate-400 font-medium truncate mt-0.5">
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5 leading-relaxed">
                                         Konfigurasi parameter agregasi analitik & master unit sekolah
                                     </p>
                                 </div>
@@ -1223,6 +1223,7 @@ export default function SuperAdminDashboardPage() {
                         searchPlaceholder="Cari nama unit pendidikan atau kode unit..."
                         clientPagination={true}
                         clientPageSize={pageSize}
+                        perPageOptions={[5, 10, 20, 50, 'all']}
                         isLoading={isLoading}
                         actions={
                             <PageToolbarActions

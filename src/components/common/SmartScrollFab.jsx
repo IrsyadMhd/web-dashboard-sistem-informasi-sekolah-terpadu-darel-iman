@@ -15,7 +15,7 @@ export default function SmartScrollFab({
     threshold = 350,
     downTooltip = 'Langsung ke Tabel Data',
     upTooltip = 'Kembali ke Paling Atas',
-    className = 'fixed right-4 sm:right-6 bottom-36 sm:bottom-24 z-40 print:hidden group',
+    className = 'fixed right-3 bottom-44 sm:right-6 sm:bottom-40 z-40 print:hidden group',
     isGlobal = false,
 }) {
     const [isScrolledDown, setIsScrolledDown] = useState(false)
@@ -67,36 +67,18 @@ export default function SmartScrollFab({
                 <span>{currentTooltip}</span>
             </div>
 
-            {/* Squircle Action Button (Solid Emerald) */}
+            {/* Squircle Action Button (Solid Emerald - always visible icon) */}
             <button
                 type="button"
                 onClick={handleQuickScroll}
                 aria-label={currentTooltip}
-                className="flex size-12 items-center justify-center rounded-xl bg-[#059669] hover:bg-[#047857] text-white border-2 border-emerald-500 shadow-lg shadow-[#059669]/30 hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4 focus:ring-emerald-500/30"
+                className="flex size-10 sm:size-12 items-center justify-center rounded-xl bg-[#059669] hover:bg-[#047857] text-white border-2 border-emerald-400/90 shadow-lg shadow-[#059669]/35 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4 focus:ring-emerald-500/30"
             >
-                <AnimatePresence mode="wait">
-                    {isScrolledDown ? (
-                        <motion.div
-                            key="arrow-up"
-                            initial={{ opacity: 0, y: 6, rotate: -45 }}
-                            animate={{ opacity: 1, y: 0, rotate: 0 }}
-                            exit={{ opacity: 0, y: -6, rotate: 45 }}
-                            transition={{ duration: 0.18 }}
-                        >
-                            <ArrowUp className="size-5 !text-white stroke-white" strokeWidth={2.5} />
-                        </motion.div>
-                    ) : (
-                        <motion.div
-                            key="arrow-down"
-                            initial={{ opacity: 0, y: -6, rotate: 45 }}
-                            animate={{ opacity: 1, y: 0, rotate: 0 }}
-                            exit={{ opacity: 0, y: 6, rotate: -45 }}
-                            transition={{ duration: 0.18 }}
-                        >
-                            <ArrowDown className="size-5 !text-white stroke-white" strokeWidth={2.5} />
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+                {isScrolledDown ? (
+                    <ArrowUp className="size-4.5 sm:size-5 text-white transition-transform duration-200" strokeWidth={2.5} />
+                ) : (
+                    <ArrowDown className="size-4.5 sm:size-5 text-white transition-transform duration-200" strokeWidth={2.5} />
+                )}
             </button>
         </div>
     )

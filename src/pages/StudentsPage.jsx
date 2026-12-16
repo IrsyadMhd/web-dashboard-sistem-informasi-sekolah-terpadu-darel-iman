@@ -1525,13 +1525,13 @@ export default function StudentsPage() {
           <div className="relative overflow-visible z-20 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-4 sm:p-5 mb-6 shadow-md shadow-emerald-500/10">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-700/80 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-sm shrink-0">
-                  <Building2 className="size-5" />
+                <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm shrink-0">
+                  <Building2 className="size-5 text-white" />
                 </div>
                 <div>
-                  <p className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                  <p className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
                     Cakupan Data & KPI Unit Pendidikan
-                    <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-black text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-2 border-emerald-300 dark:border-emerald-800">
+                    <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-black text-white shadow-2xs">
                       {isGlobalUser ? (selectedUnitName ? `Unit: ${selectedUnitName}` : 'Semua Unit') : 'Unit Terkunci'}
                     </span>
                   </p>
@@ -1854,7 +1854,7 @@ export default function StudentsPage() {
               }}
               serverControlled
               renderTable={() => (
-                <TableRoot className="w-full table-fixed text-left text-sm text-slate-600" aria-label="Daftar siswa">
+                <TableRoot className="min-w-[820px] w-full table-fixed text-left text-sm text-slate-600" aria-label="Daftar siswa">
                   <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
                     <TableRow className="border-b border-emerald-200/90 dark:border-emerald-800/60 bg-transparent text-emerald-950 dark:text-emerald-200">
                       <TableHead className="w-[34%] bg-transparent px-4 py-3.5 font-extrabold text-xs uppercase tracking-wider text-emerald-950 dark:text-emerald-200" sortKey="nama" activeSortKey={studentSortKey} sortDir={studentSortDir} onSort={handleStudentSort}>Identitas Siswa</TableHead>
@@ -1896,8 +1896,8 @@ export default function StudentsPage() {
                           />
                         </TableCell>
                         <TableCell className="px-3 py-3">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200/80 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-800/60">
-                            <GraduationCap className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-600 text-white shadow-2xs">
+                            <GraduationCap className="w-3.5 h-3.5 text-white shrink-0" />
                             <span>Kelas {item.kelas || '-'}</span>
                           </span>
                         </TableCell>
@@ -1907,7 +1907,7 @@ export default function StudentsPage() {
                             {item.raw?.portal_gate_manual_partial_unlock ? (
                               <span
                                 title={item.raw?.portal_gate_reason || 'Sebagian menu portal dibuka manual oleh admin'}
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/60"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-600 text-white shadow-2xs"
                               >
                                 <Unlock className="w-2.5 h-2.5" />
                                 <span>Terbuka Sebagian (Manual)</span>
@@ -1915,7 +1915,7 @@ export default function StudentsPage() {
                             ) : item.raw?.portal_gate_payment_status === 'PENDING_VERIFICATION' && !item.raw?.portal_gate_manual_override ? (
                               <span
                                 title={item.raw?.portal_gate_reason || 'Menunggu verifikasi sinkronisasi SIPDEI'}
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/60"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white shadow-2xs"
                               >
                                 <Lock className="w-2.5 h-2.5" />
                                 <span>Menunggu Verifikasi SIPDEI</span>
@@ -1927,7 +1927,7 @@ export default function StudentsPage() {
                                     ? (item.raw?.portal_gate_unlock_reason || 'Akses portal dibuka manual oleh admin')
                                     : (item.raw?.portal_gate_reason || 'Portal terbuka (SPP terverifikasi / sesuai aturan akses)')
                                 }
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white shadow-2xs"
                               >
                                 <Unlock className="w-2.5 h-2.5" />
                                 <span>{item.raw?.portal_gate_manual_override ? 'Portal Terbuka (Manual)' : 'Portal Terbuka'}</span>
@@ -1940,7 +1940,7 @@ export default function StudentsPage() {
                                     ? 'Portal siswa terkunci (NIS belum ditemukan di SIPDEI)'
                                     : 'Portal siswa terkunci (Menunggu pelunasan atau buka kunci manual)')
                                 }
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/60"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white shadow-2xs"
                               >
                                 <Lock className="w-2.5 h-2.5" />
                                 <span>Portal Terkunci</span>

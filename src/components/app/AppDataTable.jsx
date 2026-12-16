@@ -238,9 +238,9 @@ export default function AppDataTable({
     >
       {/* Card Header (Row 1): Title / Description on Left, Action Buttons on Right */}
       {(title || description || actions) && (
-        <div className={cn("flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent px-4 py-4 sm:px-6 md:px-8 print:hidden", headerClassName)}>
+        <div className={cn("flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent px-4 py-4 sm:px-6 md:px-8 print:hidden", headerClassName)}>
           {(title || description) && (
-            <div className="flex min-w-0 flex-1 items-center gap-3.5">
+            <div className="flex min-w-[240px] flex-1 items-center gap-3.5">
               {/* Squircle Header Icon Container */}
               <div className={cn(
                 "flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 border-0",
@@ -270,7 +270,7 @@ export default function AppDataTable({
             </div>
           )}
           {actions && (
-            <div className="flex shrink-0 flex-wrap items-center gap-2 self-start sm:self-auto">
+            <div className="flex max-w-full flex-wrap items-center gap-2 self-start md:self-auto">
               {actions}
             </div>
           )}
