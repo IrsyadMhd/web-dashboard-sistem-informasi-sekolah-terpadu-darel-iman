@@ -296,6 +296,29 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
  )}
  </p>
  <div className="flex items-center gap-2.5 flex-nowrap shrink-0 overflow-x-auto py-1">
+ {Array.isArray(rows) && rows.length > 0 && (
+ <button
+ type="button"
+ onClick={() => {
+ const keys = Object.keys(rows[0]).filter((k) => rows[0][k] === null || typeof rows[0][k] !== 'object')
+ const headers = keys.length > 0 ? keys : ['id']
+ const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`
+ const csv = [headers.map(esc).join(','), ...rows.map((r) => headers.map((h) => esc(r?.[h])).join(','))].join('\n')
+ const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+ const url = URL.createObjectURL(blob)
+ const a = document.createElement('a')
+ a.href = url
+ a.download = `rincian-tu-${type || 'data'}.csv`
+ document.body.appendChild(a)
+ a.click()
+ document.body.removeChild(a)
+ URL.revokeObjectURL(url)
+ }}
+ className="h-9.5 px-3.5 rounded-xl border-2 border-emerald-200 bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200 dark:hover:bg-emerald-600 text-xs font-black transition-all cursor-pointer active:scale-95"
+ >
+ Unduh CSV
+ </button>
+ )}
  <SquircleActionButton
  variant="neutral"
  icon={X}

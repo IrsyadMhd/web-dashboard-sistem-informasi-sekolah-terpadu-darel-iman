@@ -78,6 +78,8 @@ export function PageToolbarActions({
           <Button
             type="button"
             variant="print"
+            aria-label={printLabel}
+            title={printLabel}
             onClick={onPrint}
             size={isIconOnly ? "icon" : "default"}
             className={cn(
@@ -97,6 +99,8 @@ export function PageToolbarActions({
           <Button
             type="button"
             variant="import"
+            aria-label={importLabel}
+            title={importLabel}
             onClick={onImport}
             size={isIconOnly ? "icon" : "default"}
             className={cn(
@@ -116,6 +120,8 @@ export function PageToolbarActions({
           <Button
             type="button"
             variant="export"
+            aria-label={exportLabel}
+            title={exportLabel}
             onClick={onExport}
             size={isIconOnly ? "icon" : "default"}
             className={cn(
@@ -162,6 +168,8 @@ export function PageToolbarActions({
           <Button
             type="button"
             variant="create"
+            aria-label={effectivePrimaryAction.label || 'Tambah Data'}
+            title={effectivePrimaryAction.label || 'Tambah Data'}
             onClick={effectivePrimaryAction.onClick}
             disabled={effectivePrimaryAction.disabled || effectivePrimaryAction.loading}
             size={isIconOnly ? "icon" : "default"}

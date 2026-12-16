@@ -818,17 +818,28 @@ export default function TataUsahaDashboardPage() {
               <div className="flex flex-wrap items-center gap-2.5">
                 <div className="w-full sm:w-64">
                   <HeroUiFilterSelect
-                    value={selectedUnitId}
-                    onChange={(val) => setSelectedUnitId(val)}
-                    options={[
-                      { value: 'all', label: 'Semua Unit Pendidikan' },
-                      ...availableUnits.map((u) => ({
-                        value: String(u.id),
-                        label: u.nama_unit || u.name,
-                        subtext: u.kode_unit ? `Kode: ${u.kode_unit}` : undefined,
-                      })),
-                    ]}
-                    placeholder="Pilih Unit..."
+                    value={availableUnits.length === 1 ? String(availableUnits[0].id) : selectedUnitId}
+                    onChange={(val) => {
+                      if (availableUnits.length <= 1) return
+                      setSelectedUnitId(val)
+                    }}
+                    disabled={availableUnits.length <= 1}
+                    options={
+                      availableUnits.length === 1
+                        ? availableUnits.map((u) => ({
+                            value: String(u.id),
+                            label: u.nama_unit || u.name,
+                          }))
+                        : [
+                            { value: 'all', label: 'Semua Unit Pendidikan' },
+                            ...availableUnits.map((u) => ({
+                              value: String(u.id),
+                              label: u.nama_unit || u.name,
+                              subtext: u.kode_unit ? `Kode: ${u.kode_unit}` : undefined,
+                            })),
+                          ]
+                    }
+                    placeholder={availableUnits.length === 1 ? (availableUnits[0]?.nama_unit || availableUnits[0]?.name || 'Unit Terkunci') : 'Pilih Unit...'}
                     icon={Building2}
                     searchable={availableUnits.length > 5}
                     ariaLabel="Filter Unit Pendidikan"

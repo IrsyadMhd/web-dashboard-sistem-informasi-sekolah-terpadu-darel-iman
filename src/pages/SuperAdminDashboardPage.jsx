@@ -565,17 +565,17 @@ export default function SuperAdminDashboardPage() {
             icon: ShieldCheck,
             tone: 'emerald',
             modalKey: 'active_users',
-            badgeText: 'User System',
+            badgeText: 'Pengguna Sistem',
             subtext: 'Akun Terverifikasi',
             ctaText: 'Akun Pengguna',
         },
         {
-            title: 'Role Spatie Terdaftar',
+            title: 'Role Sistem Terdaftar',
             formattedValue: formatAngka(kpis.active_roles?.total),
             icon: Key,
             tone: 'indigo',
             modalKey: 'active_roles',
-            badgeText: 'Spatie Roles',
+            badgeText: 'Role Sistem',
             subtext: 'Peran Otoritas Hak Akses',
             ctaText: 'Daftar Role',
         },
@@ -585,9 +585,9 @@ export default function SuperAdminDashboardPage() {
             icon: UserX,
             tone: 'rose',
             modalKey: 'users_without_role',
-            badgeText: 'Perlu Action',
+            badgeText: 'Perlu Tindakan',
             subtext: 'Belum Ada Penugasan Peran',
-            ctaText: 'Review Akses',
+            ctaText: 'Tinjau Akses',
         },
     ]
 
@@ -610,7 +610,7 @@ export default function SuperAdminDashboardPage() {
             >
                 {/* 1. Header & Quick Toolbar Handlers */}
                 <motion.div variants={itemVariants} className="space-y-4">
-                    <AppBreadcrumb items={[{ label: `Dashboard Utama ${welcomeRoleName}` }]} />
+                    <AppBreadcrumb items={[{ label: welcomeRoleName }]} />
 
                     <HeroUiHeader
                         icon={ShieldCheck}

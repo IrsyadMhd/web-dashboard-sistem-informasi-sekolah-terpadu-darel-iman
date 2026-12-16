@@ -513,9 +513,34 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
         isServerPaginated: false,
       }
 
-  const displayItems = paginationMeta?.isServerPaginated
-    ? items
-    : filteredItems.slice((page - 1) * perPage, page * perPage)
+  const displayItems =
+    paginationMeta?.isServerPaginated && items.length <= perPage
+      ? items
+      : filteredItems.slice((page - 1) * perPage, page * perPage)
+
+  const handleExportCsv = () => {
+    const source = filteredItems.length > 0 ? filteredItems : items
+    if (!source || source.length === 0) return
+    const sampleKeys = Object.keys(source[0]).filter((k) => {
+      const v = source[0][k]
+      return v === null || typeof v !== 'object'
+    })
+    const headers = sampleKeys.length > 0 ? sampleKeys : ['id']
+    const escapeCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`
+    const csvRows = [
+      headers.map(escapeCell).join(','),
+      ...source.map((row) => headers.map((h) => escapeCell(row?.[h])).join(',')),
+    ]
+    const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `${String(config.title || 'rincian-kpi').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
+  }
 
   const handleOpenRowDetail = (rowId) => {
     setSelectedDetailType(resolvedType)
@@ -570,6 +595,15 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
                 Gunakan filter di atas untuk mempersempit pencarian
               </span>
               <div className="flex items-center gap-2.5 ml-auto">
+                {items.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleExportCsv}
+                    className="h-9.5 px-4 rounded-xl border-2 border-emerald-200 bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200 dark:hover:bg-emerald-600 text-xs font-black transition-all cursor-pointer active:scale-95"
+                  >
+                    Unduh CSV
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={onClose}
@@ -692,7 +726,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
  ) : items.length === 0 ? (
  <EmptyState
  title="Belum Ada Data"
- description={`Tidak ada record data ${config.title.toLowerCase()} yang sesuai dengan filter pencarian.`}
+ description={`Tidak ada ${config.title.toLowerCase()} yang sesuai dengan filter pencarian.`}
  />
  ) : (
  <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
