@@ -6,8 +6,9 @@ import {
 } from 'react'
 import {
   ArrowRightLeft as ArrowBothDirectionHorizontal2
-,
-  Search} from 'lucide-react'
+  ,
+  Search
+} from 'lucide-react'
 import {
   Award,
   BarChart3,
@@ -16,7 +17,6 @@ import {
   GraduationCap,
   RefreshCcw,
   ShieldAlert,
-  ShieldCheck,
   Sparkles,
   TrendingUp,
   UserCheck,
@@ -38,7 +38,7 @@ import {
   Cell
 } from 'recharts'
 import ActionDropdown from '../../components/app/ActionDropdown'
-import { AppBadge, AppBreadcrumb, AppDataTable, HeroUiHeader } from '../../components/app'
+import { AppBadge, AppDataTable } from '../../components/app'
 import { Pagination } from '../../components/ui/pagination'
 import api from '../../services/api'
 import useDebounce from '../../hooks/useDebounce'
@@ -73,145 +73,145 @@ import {
 } from '../../stores/authStore'
 
 export function FoundationGraduationAlumniPage() {
- const user = useAuthStore((state) => state.user)
- const roles = (user?.roles || [user?.role || '']).map((r) => String(r?.name || r).toLowerCase())
- const isCrossUnitAuthorized = roles.some((r) =>
- r.includes('superadmin') ||
- r.includes('admin') ||
- r.includes('yayasan') ||
- r.includes('pengurus') ||
- r.includes('pimpinan')
- ) || true
+  const user = useAuthStore((state) => state.user)
+  const roles = (user?.roles || [user?.role || '']).map((r) => String(r?.name || r).toLowerCase())
+  const isCrossUnitAuthorized = roles.some((r) =>
+    r.includes('superadmin') ||
+    r.includes('admin') ||
+    r.includes('yayasan') ||
+    r.includes('pengurus') ||
+    r.includes('pimpinan')
+  ) || true
 
- const [alumniList, setAlumniList] = useState([])
- const [units, setUnits] = useState([])
- const [loading, setLoading] = useState(true)
- const [error, setError] = useState(false)
- const [isFetching, setIsFetching] = useState(false)
+  const [alumniList, setAlumniList] = useState([])
+  const [units, setUnits] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(false)
+  const [isFetching, setIsFetching] = useState(false)
 
- const [activeTab, setActiveTab] = useState('alumni') // 'alumni' | 'kelulusan'
- const [search, setSearch] = useState('')
- const debouncedSearch = useDebounce(search, 350)
- const [selectedUnit, setSelectedUnit] = useState('all')
- const [page, setPage] = useState(1)
- const [perPage, setPerPage] = useState(10)
- const [sortKey, setSortKey] = useState('nama')
- const [sortOrder, setSortOrder] = useState('asc')
+  const [activeTab, setActiveTab] = useState('alumni') // 'alumni' | 'kelulusan'
+  const [search, setSearch] = useState('')
+  const debouncedSearch = useDebounce(search, 350)
+  const [selectedUnit, setSelectedUnit] = useState('all')
+  const [page, setPage] = useState(1)
+  const [perPage, setPerPage] = useState(10)
+  const [sortKey, setSortKey] = useState('nama')
+  const [sortOrder, setSortOrder] = useState('asc')
 
- const [selectedAlumniId, setSelectedAlumniId] = useState(null)
- const [showExport, setShowExport] = useState(false)
- const [activeKpiModal, setActiveKpiModal] = useState(null)
+  const [selectedAlumniId, setSelectedAlumniId] = useState(null)
+  const [showExport, setShowExport] = useState(false)
+  const [activeKpiModal, setActiveKpiModal] = useState(null)
 
- useEffect(() => {
- api.get('/foundation/units')
- .then((res) => {
- const raw = res.data?.data || res.data || []
- setUnits(Array.isArray(raw) ? raw : [])
- })
- .catch(() => {})
- }, [])
+  useEffect(() => {
+    api.get('/foundation/units')
+      .then((res) => {
+        const raw = res.data?.data || res.data || []
+        setUnits(Array.isArray(raw) ? raw : [])
+      })
+      .catch(() => { })
+  }, [])
 
- const fetchAlumni = useCallback(async (silent = false) => {
- if (!silent) setLoading(true)
- else setIsFetching(true)
- setError(false)
- try {
- const endpoint = activeTab === 'alumni' ? '/foundation/alumni' : '/foundation/graduations'
- const params = {
- search: debouncedSearch || undefined,
- unit_id: selectedUnit !== 'all' ? selectedUnit : undefined,
- per_page: 100,
- }
- const res = await api.get(endpoint, { params })
- const resData = res.data
- let list = []
- if (Array.isArray(resData)) {
- list = resData
- } else if (resData?.data) {
- list = Array.isArray(resData.data) ? resData.data : resData.data.data || []
- }
- setAlumniList(list)
- } catch (err) {
- console.error('Failed to fetch foundation alumni:', err)
- setError(true)
- } finally {
- setLoading(false)
- setIsFetching(false)
- }
- }, [debouncedSearch, selectedUnit, activeTab])
+  const fetchAlumni = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true)
+    else setIsFetching(true)
+    setError(false)
+    try {
+      const endpoint = activeTab === 'alumni' ? '/foundation/alumni' : '/foundation/graduations'
+      const params = {
+        search: debouncedSearch || undefined,
+        unit_id: selectedUnit !== 'all' ? selectedUnit : undefined,
+        per_page: 100,
+      }
+      const res = await api.get(endpoint, { params })
+      const resData = res.data
+      let list = []
+      if (Array.isArray(resData)) {
+        list = resData
+      } else if (resData?.data) {
+        list = Array.isArray(resData.data) ? resData.data : resData.data.data || []
+      }
+      setAlumniList(list)
+    } catch (err) {
+      console.error('Failed to fetch foundation alumni:', err)
+      setError(true)
+    } finally {
+      setLoading(false)
+      setIsFetching(false)
+    }
+  }, [debouncedSearch, selectedUnit, activeTab])
 
- useEffect(() => {
- setPage(1)
- fetchAlumni()
- }, [fetchAlumni])
+  useEffect(() => {
+    setPage(1)
+    fetchAlumni()
+  }, [fetchAlumni])
 
- // Filter dilakukan di backend via params (search, unit_id).
- // FE tidak perlu filter ulang — langsung pakai data dari API.
+  // Filter dilakukan di backend via params (search, unit_id).
+  // FE tidak perlu filter ulang — langsung pakai data dari API.
 
- const graduationYear = (a) => {
- if (!a.tahun_masuk) return '-'
- const year = Number(a.tahun_masuk) + 3
- return Number.isNaN(year) ? '-' : year
- }
+  const graduationYear = (a) => {
+    if (!a.tahun_masuk) return '-'
+    const year = Number(a.tahun_masuk) + 3
+    return Number.isNaN(year) ? '-' : year
+  }
 
- const handleSort = (key) => {
- if (sortKey === key) {
- setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))
- } else {
- setSortKey(key)
- setSortOrder('asc')
- }
- }
+  const handleSort = (key) => {
+    if (sortKey === key) {
+      setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))
+    } else {
+      setSortKey(key)
+      setSortOrder('asc')
+    }
+  }
 
- const sortedList = useMemo(() => {
- return [...alumniList].sort((a, b) => {
- let aVal = ''
- let bVal = ''
- if (sortKey === 'nama') {
- aVal = (a.full_name || a.nama || '').toString().toLowerCase()
- bVal = (b.full_name || b.nama || '').toString().toLowerCase()
- } else if (sortKey === 'nis') {
- aVal = (a.nis || a.nisn || '').toString().toLowerCase()
- bVal = (b.nis || b.nisn || '').toString().toLowerCase()
- } else if (sortKey === 'unit') {
- aVal = (a.education_unit?.name || a.unit?.name || '').toString().toLowerCase()
- bVal = (b.education_unit?.name || b.unit?.name || '').toString().toLowerCase()
- } else if (sortKey === 'lulus') {
- aVal = Number(graduationYear(a)) || 0
- bVal = Number(graduationYear(b)) || 0
- }
+  const sortedList = useMemo(() => {
+    return [...alumniList].sort((a, b) => {
+      let aVal = ''
+      let bVal = ''
+      if (sortKey === 'nama') {
+        aVal = (a.full_name || a.nama || '').toString().toLowerCase()
+        bVal = (b.full_name || b.nama || '').toString().toLowerCase()
+      } else if (sortKey === 'nis') {
+        aVal = (a.nis || a.nisn || '').toString().toLowerCase()
+        bVal = (b.nis || b.nisn || '').toString().toLowerCase()
+      } else if (sortKey === 'unit') {
+        aVal = (a.education_unit?.name || a.unit?.name || '').toString().toLowerCase()
+        bVal = (b.education_unit?.name || b.unit?.name || '').toString().toLowerCase()
+      } else if (sortKey === 'lulus') {
+        aVal = Number(graduationYear(a)) || 0
+        bVal = Number(graduationYear(b)) || 0
+      }
 
- if (aVal < bVal) return sortOrder === 'asc' ? -1 : 1
- if (aVal > bVal) return sortOrder === 'asc' ? 1 : -1
- return 0
- })
- }, [alumniList, sortKey, sortOrder])
+      if (aVal < bVal) return sortOrder === 'asc' ? -1 : 1
+      if (aVal > bVal) return sortOrder === 'asc' ? 1 : -1
+      return 0
+    })
+  }, [alumniList, sortKey, sortOrder])
 
- const totalItems = sortedList.length
- const lastPage = Math.max(1, Math.ceil(totalItems / perPage))
- const paginatedList = sortedList.slice((page - 1) * perPage, page * perPage)
+  const totalItems = sortedList.length
+  const lastPage = Math.max(1, Math.ceil(totalItems / perPage))
+  const paginatedList = sortedList.slice((page - 1) * perPage, page * perPage)
 
- const totalData = alumniList.length
- const maleCount = alumniList.filter((a) => a.gender === 'male' || a.gender === 'L').length
- const femaleCount = alumniList.filter((a) => a.gender === 'female' || a.gender === 'P').length
+  const totalData = alumniList.length
+  const maleCount = alumniList.filter((a) => a.gender === 'male' || a.gender === 'L').length
+  const femaleCount = alumniList.filter((a) => a.gender === 'female' || a.gender === 'P').length
 
- const handleRefresh = () => {
- setPage(1)
- fetchAlumni(Boolean(alumniList.length))
- }
+  const handleRefresh = () => {
+    setPage(1)
+    fetchAlumni(Boolean(alumniList.length))
+  }
 
- const unitBreakdownData = useMemo(() => {
- if (!units.length) {
- const counts = {}
- alumniList.forEach((item) => {
- const uName = item.education_unit?.name || item.unit?.name || 'Unit Terpadu'
- counts[uName] = (counts[uName] || 0) + 1
- })
- return Object.keys(counts).map((name) => ({
- name,
- total: counts[name],
- }))
- }
+  const unitBreakdownData = useMemo(() => {
+    if (!units.length) {
+      const counts = {}
+      alumniList.forEach((item) => {
+        const uName = item.education_unit?.name || item.unit?.name || 'Unit Terpadu'
+        counts[uName] = (counts[uName] || 0) + 1
+      })
+      return Object.keys(counts).map((name) => ({
+        name,
+        total: counts[name],
+      }))
+    }
 
     return units.map((u) => {
       const uName = u.name || u.code || 'Unit'
@@ -226,26 +226,26 @@ export function FoundationGraduationAlumniPage() {
         total: Number(count ?? 0),
       }
     })
- }, [units, alumniList])
+  }, [units, alumniList])
 
- const genderPieData = useMemo(
- () => [
- { name: 'Laki-Laki', value: Number(maleCount ?? 0), color: '#3B82F6' },
- { name: 'Perempuan', value: Number(femaleCount ?? 0), color: '#EC4899' },
- ],
- [maleCount, femaleCount]
- )
+  const genderPieData = useMemo(
+    () => [
+      { name: 'Laki-Laki', value: Number(maleCount ?? 0), color: '#3B82F6' },
+      { name: 'Perempuan', value: Number(femaleCount ?? 0), color: '#EC4899' },
+    ],
+    [maleCount, femaleCount]
+  )
 
- const exportRows = paginatedList.map((a, idx) => ({
- No: (page - 1) * perPage + idx + 1,
- 'NIS / NISN': a.nis || a.nisn || '-',
- Nama: a.full_name || a.nama || '-',
- 'Unit Asal': a.education_unit?.name || a.unit?.name || '-',
- 'Tahun Lulus': graduationYear(a),
- Status: activeTab === 'alumni' ? 'Alumni Lulus' : 'Kelulusan',
- }))
+  const exportRows = paginatedList.map((a, idx) => ({
+    No: (page - 1) * perPage + idx + 1,
+    'NIS / NISN': a.nis || a.nisn || '-',
+    Nama: a.full_name || a.nama || '-',
+    'Unit Asal': a.education_unit?.name || a.unit?.name || '-',
+    'Tahun Lulus': graduationYear(a),
+    Status: activeTab === 'alumni' ? 'Alumni Lulus' : 'Kelulusan',
+  }))
 
-   const alumniColumns = useMemo(() => [
+  const alumniColumns = useMemo(() => [
     {
       key: 'no',
       label: 'NO',
@@ -336,208 +336,209 @@ export function FoundationGraduationAlumniPage() {
   )
 
   return (
- <MasterDataPage hideBreadcrumb className="foundation-graduation-page">
- <AppBreadcrumb
- items={[
- { label: 'Yayasan', to: '/dashboard/yayasan' },
- { label: 'Kelulusan & Alumni Yayasan' },
- ]}
- />
- <HeroUiHeader
- icon={GraduationCap}
- title="Kelulusan & Alumni Yayasan"
- description="Rekapitulasi data alumni, lulusan terbaru, dan distribusi kelulusan lintas seluruh unit pendidikan."
- roleBadge={{ text: 'Pengawasan Yayasan (Read-Only)', icon: ShieldCheck }}
- />
- {/* Stat Cards Ringkasan Alumni */}
- <MasterStatsGrid>
- <MasterStatCard icon={Sparkles} label={activeTab === 'alumni' ? 'Total Alumni' : 'Total Kelulusan'} value={totalData} description={activeTab === 'alumni' ? 'Terdata di sistem' : 'Siswa berstatus tidak aktif'} variant="success" delay={40} onClick={() => setActiveKpiModal(activeTab)} />
- <MasterStatCard icon={Award} label="Lulusan Terbaru" value={alumniList.filter((a) => graduationYear(a) >= new Date().getFullYear() - 1).length} description="Tahun ajaran berjalan" variant="info" delay={80} onClick={() => setActiveKpiModal('kelulusan')} />
- <MasterStatCard icon={UserRound} label="Laki-Laki" value={maleCount} description="Data laki-laki" variant="warning" delay={120} onClick={() => setActiveKpiModal(activeTab)} />
- <MasterStatCard icon={UserCheck} label="Perempuan" value={femaleCount} description="Data perempuan" variant="success" delay={160} onClick={() => setActiveKpiModal(activeTab)} />
- </MasterStatsGrid>
+    <MasterDataPage hideBreadcrumb className="foundation-graduation-page">
+      <AppBreadcrumb
+        items={[
+          { label: 'Yayasan', to: '/dashboard/yayasan' },
+          { label: 'Kelulusan & Alumni Yayasan' },
+        ]}
+      />
+      <HeroUiHeader
+        icon={GraduationCap}
+        title="Kelulusan & Alumni Yayasan"
+        description="Rekapitulasi data alumni, lulusan terbaru, dan distribusi kelulusan lintas seluruh unit pendidikan."
+        roleBadge={{ text: 'Pengawasan Yayasan (Read-Only)', icon: ShieldCheck }}
+        className="mb-6"
+      />
+      {/* Stat Cards Ringkasan Alumni */}
+      <MasterStatsGrid>
+        <MasterStatCard icon={Sparkles} label={activeTab === 'alumni' ? 'Total Alumni' : 'Total Kelulusan'} value={totalData} description={activeTab === 'alumni' ? 'Terdata di sistem' : 'Siswa berstatus tidak aktif'} variant="success" delay={40} onClick={() => setActiveKpiModal(activeTab)} />
+        <MasterStatCard icon={Award} label="Lulusan Terbaru" value={alumniList.filter((a) => graduationYear(a) >= new Date().getFullYear() - 1).length} description="Tahun ajaran berjalan" variant="info" delay={80} onClick={() => setActiveKpiModal('kelulusan')} />
+        <MasterStatCard icon={UserRound} label="Laki-Laki" value={maleCount} description="Data laki-laki" variant="warning" delay={120} onClick={() => setActiveKpiModal(activeTab)} />
+        <MasterStatCard icon={UserCheck} label="Perempuan" value={femaleCount} description="Data perempuan" variant="success" delay={160} onClick={() => setActiveKpiModal(activeTab)} />
+      </MasterStatsGrid>
 
- {/* Soft Pastel Squircle KPI & Quick Action Navigation Buttons */}
- <section className="mb-6">
- <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
- <div
- onClick={() => setActiveKpiModal('peningkatan')}
- className="group flex items-center justify-between gap-2.5 rounded-2xl border-2 border-emerald-200/90 bg-emerald-50/50 p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md dark:border-emerald-800/60 dark:bg-[#1B2433] text-left cursor-pointer"
- >
- <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
- <GraduationCap className="h-5 w-5" />
- </div>
- <div className="min-w-0">
- <p className="text-xs font-extrabold text-emerald-950 dark:text-white leading-snug group-hover:text-emerald-700 dark:group-hover:text-emerald-300">Siswa Aktif</p>
- <p className="text-[11px] text-emerald-700/85 dark:text-emerald-400/80 font-semibold leading-tight mt-0.5">Terdaftar Tahun Ajaran</p>
- </div>
- </div>
- <span className="shrink-0 rounded-lg bg-emerald-100 px-2 py-1 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300">Aktif</span>
- </div>
+      {/* Soft Pastel Squircle KPI & Quick Action Navigation Buttons */}
+      <section className="mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div
+            onClick={() => setActiveKpiModal('peningkatan')}
+            className="group flex items-center justify-between gap-2.5 rounded-2xl border-2 border-emerald-200/90 bg-emerald-50/50 p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md dark:border-emerald-800/60 dark:bg-[#1B2433] text-left cursor-pointer"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+                <GraduationCap className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-extrabold text-emerald-950 dark:text-white leading-snug group-hover:text-emerald-700 dark:group-hover:text-emerald-300">Siswa Aktif</p>
+                <p className="text-[11px] text-emerald-700/85 dark:text-emerald-400/80 font-semibold leading-tight mt-0.5">Terdaftar Tahun Ajaran</p>
+              </div>
+            </div>
+            <span className="shrink-0 rounded-lg bg-emerald-100 px-2 py-1 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300">Aktif</span>
+          </div>
 
- <div
- onClick={() => setActiveKpiModal('siswa_mobility')}
- className="group flex items-center justify-between gap-2.5 rounded-2xl border-2 border-sky-200/90 bg-sky-50/50 p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-md dark:border-sky-800/60 dark:bg-[#1B2433] text-left cursor-pointer"
- >
- <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
- <UserCheck className="h-5 w-5" />
- </div>
- <div className="min-w-0">
- <p className="text-xs font-extrabold text-sky-950 dark:text-white leading-snug group-hover:text-sky-700 dark:group-hover:text-sky-300">Siswa Masuk</p>
- <p className="text-[11px] text-sky-700/85 dark:text-sky-400/80 font-semibold leading-tight mt-0.5">Penerimaan Baru</p>
- </div>
- </div>
- <span className="shrink-0 rounded-lg bg-sky-100 px-2 py-1 text-[10px] font-extrabold text-sky-700 dark:bg-sky-900/60 dark:text-sky-300">Baru</span>
- </div>
+          <div
+            onClick={() => setActiveKpiModal('siswa_mobility')}
+            className="group flex items-center justify-between gap-2.5 rounded-2xl border-2 border-sky-200/90 bg-sky-50/50 p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-md dark:border-sky-800/60 dark:bg-[#1B2433] text-left cursor-pointer"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+                <UserCheck className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-extrabold text-sky-950 dark:text-white leading-snug group-hover:text-sky-700 dark:group-hover:text-sky-300">Siswa Masuk</p>
+                <p className="text-[11px] text-sky-700/85 dark:text-sky-400/80 font-semibold leading-tight mt-0.5">Penerimaan Baru</p>
+              </div>
+            </div>
+            <span className="shrink-0 rounded-lg bg-sky-100 px-2 py-1 text-[10px] font-extrabold text-sky-700 dark:bg-sky-900/60 dark:text-sky-300">Baru</span>
+          </div>
 
- <div
- onClick={() => setActiveKpiModal('siswa_mobility')}
- className="group flex items-center justify-between gap-2.5 rounded-2xl border-2 border-amber-200/90 bg-amber-50/50 p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md dark:border-amber-800/60 dark:bg-[#1B2433] text-left cursor-pointer"
- >
- <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
- <UserMinus className="h-5 w-5" />
- </div>
- <div className="min-w-0">
- <p className="text-xs font-extrabold text-amber-950 dark:text-white leading-snug group-hover:text-amber-700 dark:group-hover:text-amber-300">Mutasi Keluar</p>
- <p className="text-[11px] text-amber-700/85 dark:text-amber-400/80 font-semibold leading-tight mt-0.5">Riwayat Mutasi</p>
- </div>
- </div>
- <span className="shrink-0 rounded-lg bg-amber-100 px-2 py-1 text-[10px] font-extrabold text-amber-700 dark:bg-amber-900/60 dark:text-amber-300">Mutasi</span>
- </div>
+          <div
+            onClick={() => setActiveKpiModal('siswa_mobility')}
+            className="group flex items-center justify-between gap-2.5 rounded-2xl border-2 border-amber-200/90 bg-amber-50/50 p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md dark:border-amber-800/60 dark:bg-[#1B2433] text-left cursor-pointer"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+                <UserMinus className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-extrabold text-amber-950 dark:text-white leading-snug group-hover:text-amber-700 dark:group-hover:text-amber-300">Mutasi Keluar</p>
+                <p className="text-[11px] text-amber-700/85 dark:text-amber-400/80 font-semibold leading-tight mt-0.5">Riwayat Mutasi</p>
+              </div>
+            </div>
+            <span className="shrink-0 rounded-lg bg-amber-100 px-2 py-1 text-[10px] font-extrabold text-amber-700 dark:bg-amber-900/60 dark:text-amber-300">Mutasi</span>
+          </div>
 
- <div
- onClick={() => setActiveKpiModal(activeTab)}
- className="group flex items-center justify-between gap-2.5 rounded-2xl border-2 border-purple-200/90 bg-purple-50/60 p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:shadow-md dark:border-purple-800/60 dark:bg-purple-950/40 text-left cursor-pointer"
- >
- <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
- <Award className="h-5 w-5" />
- </div>
- <div className="min-w-0">
- <p className="text-xs font-extrabold text-purple-950 dark:text-white leading-snug group-hover:text-purple-700 dark:group-hover:text-purple-300">Lulusan & Alumni</p>
- <p className="text-[11px] text-purple-700/85 dark:text-purple-300 font-semibold leading-tight mt-0.5">{totalData} Data Alumni</p>
- </div>
- </div>
- <span className="shrink-0 rounded-lg bg-purple-200/80 px-2 py-1 text-[10px] font-extrabold text-purple-800 dark:bg-purple-900 dark:text-purple-200">Alumni</span>
- </div>
- </div>
- </section>
+          <div
+            onClick={() => setActiveKpiModal(activeTab)}
+            className="group flex items-center justify-between gap-2.5 rounded-2xl border-2 border-purple-200/90 bg-purple-50/60 p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:shadow-md dark:border-purple-800/60 dark:bg-purple-950/40 text-left cursor-pointer"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+                <Award className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-extrabold text-purple-950 dark:text-white leading-snug group-hover:text-purple-700 dark:group-hover:text-purple-300">Lulusan & Alumni</p>
+                <p className="text-[11px] text-purple-700/85 dark:text-purple-300 font-semibold leading-tight mt-0.5">{totalData} Data Alumni</p>
+              </div>
+            </div>
+            <span className="shrink-0 rounded-lg bg-purple-200/80 px-2 py-1 text-[10px] font-extrabold text-purple-800 dark:bg-purple-900 dark:text-purple-200">Alumni</span>
+          </div>
+        </div>
+      </section>
 
- {/* Seksi Analisis Lintas Unit & Grafik Analytics Kelulusan */}
- <section className="mb-6 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-sm dark:bg-[#1B2433]">
- <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
- <div className="flex items-center gap-3">
- <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
- 
-            <BarChart3 className="size-6 sm:size-7 h-5 w-5 text-white" />
- </div>
- <div>
- <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
- Analisis Kelulusan & Alumni Lintas Unit
- {isCrossUnitAuthorized && (
- <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
- Otorisasi Lintas Unit ({user?.roles?.[0]?.name || user?.role || 'Pengurus Yayasan'})
- </span>
- )}
- </h2>
- <p className="text-xs text-slate-500 font-medium dark:text-slate-400">
- Visualisasi rekapitulasi kelulusan & alumni secara terpadu di seluruh unit pendidikan
- </p>
- </div>
- </div>
+      {/* Seksi Analisis Lintas Unit & Grafik Analytics Kelulusan */}
+      <section className="mb-6 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-sm dark:bg-[#1B2433]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
+          <div className="flex items-center gap-3">
+            <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
 
- <div className="flex items-center gap-2">
- <MasterFilterSelect
- value={selectedUnit}
- onChange={(e) => { setSelectedUnit(e.target.value); setPage(1) }}
- aria-label="Filter Lintas Unit"
- className="min-w-[200px]"
- >
- <option value="all">🌐 Semua Unit (Lintas Unit)</option>
- {units.map((u) => (
- <option key={u.id} value={u.id}>
- {u.name || u.code}
- </option>
- ))}
- </MasterFilterSelect>
+              <BarChart3 className="size-6 sm:size-7 h-5 w-5 text-white" />
+            </div>
+            <div>
+              <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                Analisis Kelulusan & Alumni Lintas Unit
+                {isCrossUnitAuthorized && (
+                  <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+                    Otorisasi Lintas Unit ({user?.roles?.[0]?.name || user?.role || 'Pengurus Yayasan'})
+                  </span>
+                )}
+              </h2>
+              <p className="text-xs text-slate-500 font-medium dark:text-slate-400">
+                Visualisasi rekapitulasi kelulusan & alumni secara terpadu di seluruh unit pendidikan
+              </p>
+            </div>
+          </div>
 
- <button
- type="button"
- onClick={() => setActiveKpiModal(activeTab)}
- className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-emerald-700 transition-colors cursor-pointer"
- >
- <Eye className="h-4 w-4" />
- <span>Tampilkan Modal Data</span>
- </button>
- </div>
- </div>
+          <div className="flex items-center gap-2">
+            <MasterFilterSelect
+              value={selectedUnit}
+              onChange={(e) => { setSelectedUnit(e.target.value); setPage(1) }}
+              aria-label="Filter Lintas Unit"
+              className="min-w-[200px]"
+            >
+              <option value="all">🌐 Semua Unit (Lintas Unit)</option>
+              {units.map((u) => (
+                <option key={u.id} value={u.id}>
+                  {u.name || u.code}
+                </option>
+              ))}
+            </MasterFilterSelect>
 
- {/* Recharts Analytics Grid */}
- <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-5">
- {/* Grafik 1: Distribusi Kelulusan Per Unit (BarChart) */}
- <div className="lg:col-span-2 rounded-xl border border-emerald-200/80 bg-slate-50/50 p-4 dark:border-emerald-800/60 dark:bg-slate-900/40">
- <h3 className="text-xs font-bold text-slate-800 dark:text-slate-100 mb-3 flex items-center gap-2">
- <TrendingUp className="h-4 w-4 text-emerald-600" />
- <span>Grafik Total Kelulusan & Alumni Per Unit Pendidikan</span>
- </h3>
- <div className="h-64 w-full">
- <ResponsiveContainer width="100%" height="100%">
- <BarChart data={unitBreakdownData} margin={{ top: 10, right: 20, left: -10, bottom: 45 }}>
- <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
- <XAxis
- dataKey="shortName"
- tick={{ fontSize: 9.5, fill: '#475569', fontWeight: 700 }}
- interval={0}
- angle={-35}
- textAnchor="end"
- height={50}
- />
- <YAxis tick={{ fontSize: 11, fill: '#64748B' }} />
- <Tooltip
- formatter={(val, _name, item) => [val, item?.payload?.fullName || 'Total Lulusan']}
- contentStyle={{ backgroundColor: '#0F172A', borderColor: '#334155', borderRadius: '12px', color: '#FFF', fontSize: '12px' }}
- />
- <Bar dataKey="total" name="Total Lulusan" fill="#059669" radius={[6, 6, 0, 0]} />
- </BarChart>
- </ResponsiveContainer>
- </div>
- </div>
+            <button
+              type="button"
+              onClick={() => setActiveKpiModal(activeTab)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-emerald-700 transition-colors cursor-pointer"
+            >
+              <Eye className="h-4 w-4" />
+              <span>Tampilkan Modal Data</span>
+            </button>
+          </div>
+        </div>
 
- {/* Grafik 2: Komposisi Gender & Status Lintas Unit (PieChart) */}
- <div className="rounded-xl border border-emerald-200/80 bg-slate-50/50 p-4 dark:border-emerald-800/60 dark:bg-slate-900/40">
- <h3 className="text-xs font-bold text-slate-800 dark:text-slate-100 mb-3 flex items-center gap-2">
- <Award className="h-4 w-4 text-purple-600" />
- <span>Komposisi Lulusan Lintas Unit</span>
- </h3>
- <div className="h-64 w-full flex items-center justify-center">
- <ResponsiveContainer width="100%" height="100%">
- <PieChart>
- <Pie
- data={genderPieData}
- cx="50%"
- cy="50%"
- innerRadius={50}
- outerRadius={85}
- paddingAngle={5}
- dataKey="value"
- >
- {genderPieData.map((entry, index) => (
- <Cell key={`cell-${index}`} fill={entry.color} />
- ))}
- </Pie>
- <Tooltip contentStyle={{ backgroundColor: '#0F172A', borderRadius: '12px', color: '#FFF' }} />
- <Legend verticalAlign="bottom" height={36} iconType="circle" wrapperStyle={{ fontSize: '11px' }} />
- </PieChart>
- </ResponsiveContainer>
- </div>
- </div>
- </div>
- </section>
+        {/* Recharts Analytics Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-5">
+          {/* Grafik 1: Distribusi Kelulusan Per Unit (BarChart) */}
+          <div className="lg:col-span-2 rounded-xl border border-emerald-200/80 bg-slate-50/50 p-4 dark:border-emerald-800/60 dark:bg-slate-900/40">
+            <h3 className="text-xs font-bold text-slate-800 dark:text-slate-100 mb-3 flex items-center gap-2">
+              <TrendingUp className="h-4 w-4 text-emerald-600" />
+              <span>Grafik Total Kelulusan & Alumni Per Unit Pendidikan</span>
+            </h3>
+            <div className="h-64 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={unitBreakdownData} margin={{ top: 10, right: 20, left: -10, bottom: 45 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
+                  <XAxis
+                    dataKey="shortName"
+                    tick={{ fontSize: 9.5, fill: '#475569', fontWeight: 700 }}
+                    interval={0}
+                    angle={-35}
+                    textAnchor="end"
+                    height={50}
+                  />
+                  <YAxis tick={{ fontSize: 11, fill: '#64748B' }} />
+                  <Tooltip
+                    formatter={(val, _name, item) => [val, item?.payload?.fullName || 'Total Lulusan']}
+                    contentStyle={{ backgroundColor: '#0F172A', borderColor: '#334155', borderRadius: '12px', color: '#FFF', fontSize: '12px' }}
+                  />
+                  <Bar dataKey="total" name="Total Lulusan" fill="#059669" radius={[6, 6, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
 
- <AppDataTable
+          {/* Grafik 2: Komposisi Gender & Status Lintas Unit (PieChart) */}
+          <div className="rounded-xl border border-emerald-200/80 bg-slate-50/50 p-4 dark:border-emerald-800/60 dark:bg-slate-900/40">
+            <h3 className="text-xs font-bold text-slate-800 dark:text-slate-100 mb-3 flex items-center gap-2">
+              <Award className="h-4 w-4 text-purple-600" />
+              <span>Komposisi Lulusan Lintas Unit</span>
+            </h3>
+            <div className="h-64 w-full flex items-center justify-center">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={genderPieData}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={50}
+                    outerRadius={85}
+                    paddingAngle={5}
+                    dataKey="value"
+                  >
+                    {genderPieData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip contentStyle={{ backgroundColor: '#0F172A', borderRadius: '12px', color: '#FFF' }} />
+                  <Legend verticalAlign="bottom" height={36} iconType="circle" wrapperStyle={{ fontSize: '11px' }} />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <AppDataTable
         id="tabel-kelulusan-alumni"
         title={activeTab === 'alumni' ? 'Daftar Alumni Lulus' : 'Daftar Siswa Lulus'}
         countLabel={`${totalItems} ${activeTab}`}
@@ -634,35 +635,35 @@ export function FoundationGraduationAlumniPage() {
         totalCount={totalItems}
         onPageChange={setPage}
         onView={(a) => setSelectedStudentId(a.student_id || a.id)}
-      
-          itemsPerPage={perPage}
-          onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
-        />
 
- <KpiDetailDrawer
- type="siswa"
- id={selectedAlumniId}
- isOpen={Boolean(selectedAlumniId)}
- onClose={() => setSelectedAlumniId(null)}
- />
+        itemsPerPage={perPage}
+        onItemsPerPageChange={(val) => { setPerPage(val === 'all' ? 100 : Number(val)); setPage(1); }}
+      />
 
- <FoundationUnitKpiModal
- type={activeKpiModal || 'alumni'}
- isOpen={Boolean(activeKpiModal)}
- onClose={() => setActiveKpiModal(null)}
- units={units}
- />
+      <KpiDetailDrawer
+        type="siswa"
+        id={selectedAlumniId}
+        isOpen={Boolean(selectedAlumniId)}
+        onClose={() => setSelectedAlumniId(null)}
+      />
 
- <FoundationExportModal
- isOpen={showExport}
- onClose={() => setShowExport(false)}
- title="Data Alumni & Kelulusan Yayasan"
- rows={exportRows}
- filename="Alumni_Kelulusan_Yayasan"
- />
+      <FoundationUnitKpiModal
+        type={activeKpiModal || 'alumni'}
+        isOpen={Boolean(activeKpiModal)}
+        onClose={() => setActiveKpiModal(null)}
+        units={units}
+      />
 
- {/* Smart Floating Scroll Navigator */}
- <SmartScrollFab targetId="tabel-kelulusan-alumni" downTooltip="Langsung ke Tabel Alumni" />
- </MasterDataPage>
- )
+      <FoundationExportModal
+        isOpen={showExport}
+        onClose={() => setShowExport(false)}
+        title="Data Alumni & Kelulusan Yayasan"
+        rows={exportRows}
+        filename="Alumni_Kelulusan_Yayasan"
+      />
+
+      {/* Smart Floating Scroll Navigator */}
+      <SmartScrollFab targetId="tabel-kelulusan-alumni" downTooltip="Langsung ke Tabel Alumni" />
+    </MasterDataPage>
+  )
 }
