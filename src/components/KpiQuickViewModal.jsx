@@ -425,6 +425,17 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
             to: resData.data.to ?? Math.min(page * perPage, resData.data.total),
             isServerPaginated: true,
           }
+        } else if (Array.isArray(resData.data) && resData.meta && typeof resData.meta.total === 'number') {
+          dataList = resData.data
+          pagination = {
+            current_page: resData.meta.current_page || page,
+            last_page: resData.meta.last_page || 1,
+            total: resData.meta.total,
+            per_page: resData.meta.per_page || perPage,
+            from: resData.meta.from ?? ((page - 1) * perPage + 1),
+            to: resData.meta.to ?? Math.min(page * perPage, resData.meta.total),
+            isServerPaginated: true,
+          }
         } else if (Array.isArray(resData.data)) {
           dataList = resData.data
         } else if (Array.isArray(resData)) {

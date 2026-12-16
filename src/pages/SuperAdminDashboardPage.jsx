@@ -43,7 +43,8 @@ import {
     Pie,
     Cell
 } from 'recharts'
-import { Tooltip as HeroTooltip } from '@heroui/react'
+import { Tooltip as UiTooltip } from '../components/ui/tooltip'
+import { globalToast } from '../components/app/ToastProvider'
 
 import {
     AppBreadcrumb,
@@ -293,6 +294,7 @@ export default function SuperAdminDashboardPage() {
         link.click()
         document.body.removeChild(link)
         URL.revokeObjectURL(url)
+        globalToast.success('Export CSV Berhasil', `${filteredUnits.length} data unit pendidikan berhasil diunduh.`)
     }
 
     const handleCopyIp = (ip) => {
@@ -1426,7 +1428,7 @@ export default function SuperAdminDashboardPage() {
                                         <code className="px-2 py-0.5 rounded-md font-mono bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800/60 font-bold text-xs">
                                             {selectedLoginAudit.ip_address || '127.0.0.1'}
                                         </code>
-                                        <HeroTooltip content={isCopiedIp ? 'Tersalin!' : 'Salin IP'}>
+                                        <UiTooltip content={isCopiedIp ? 'Tersalin!' : 'Salin IP'}>
                                             <button
                                                 type="button"
                                                 onClick={() => handleCopyIp(selectedLoginAudit.ip_address || '127.0.0.1')}
@@ -1435,7 +1437,7 @@ export default function SuperAdminDashboardPage() {
                                             >
                                                 {isCopiedIp ? <Check className="size-3 text-emerald-600" /> : <Copy className="size-3" />}
                                             </button>
-                                        </HeroTooltip>
+                                        </UiTooltip>
                                     </div>
                                 </div>
                                 <div className="p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-900/50">

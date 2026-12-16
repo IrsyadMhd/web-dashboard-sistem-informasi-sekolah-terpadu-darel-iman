@@ -247,15 +247,15 @@ const squircleVariants = {
 	},
 	edit: {
 		icon: Pencil,
-		iconColor: 'text-amber-500 dark:text-amber-400',
+		iconColor: 'text-white',
 		classes:
-			'border border-amber-300 dark:border-amber-700 bg-amber-50 text-amber-800 hover:bg-amber-100/80 dark:bg-amber-950/60 dark:text-amber-300 shadow-2xs',
+			'bg-amber-500 hover:bg-amber-600 dark:bg-amber-500 dark:hover:bg-amber-600 text-white font-semibold shadow-xs',
 	},
 	delete: {
 		icon: Trash2,
-		iconColor: 'text-rose-600 dark:text-rose-400',
+		iconColor: 'text-white',
 		classes:
-			'border border-rose-300 dark:border-rose-700 bg-rose-50 text-rose-700 hover:bg-rose-100/80 dark:bg-rose-950/60 dark:text-rose-300 shadow-2xs',
+			'bg-rose-600 hover:bg-rose-700 dark:bg-rose-600 dark:hover:bg-rose-700 text-white font-semibold shadow-xs',
 	},
 	danger: {
 		icon: Trash2,
@@ -265,8 +265,9 @@ const squircleVariants = {
 	},
 	restore: {
 		icon: RotateCcw,
+		iconColor: 'text-white',
 		classes:
-			'border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 text-emerald-800 hover:bg-emerald-100/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60',
+			'bg-sky-600 hover:bg-sky-700 dark:bg-sky-600 dark:hover:bg-sky-700 text-white font-semibold shadow-xs',
 	},
 	setActive: {
 		icon: Star,
