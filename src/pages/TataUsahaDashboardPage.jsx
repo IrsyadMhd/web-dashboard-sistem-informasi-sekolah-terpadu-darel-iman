@@ -805,7 +805,7 @@ export default function TataUsahaDashboardPage() {
           <div className="relative overflow-hidden rounded-xl border-2 border-emerald-500/25 bg-white shadow-md shadow-sm dark:border-emerald-600/35 dark:bg-[#1B2433]">
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
               <div className="flex items-center gap-2.5">
-                <div className="flex size-8 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs">
+                <div className="flex size-8 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                   <Filter className="size-4" />
                 </div>
                 <div>

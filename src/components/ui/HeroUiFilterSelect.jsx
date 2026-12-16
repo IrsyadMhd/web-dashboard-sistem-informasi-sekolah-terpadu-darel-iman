@@ -167,7 +167,7 @@ export default function HeroUiFilterSelect({
             setSearch('')
           }
         }}
-        className={`${sizeClasses[size] || sizeClasses.sm} w-full flex items-center justify-between gap-2 rounded-xl border-2 px-3.5 text-xs font-bold text-slate-800 placeholder:text-slate-400/80 transition-all duration-200 hover:border-emerald-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 shadow-xs ${
+        className={`${sizeClasses[size] || sizeClasses.sm} w-full flex items-center justify-between gap-2 rounded-xl border-2 px-3.5 text-xs font-bold text-slate-800 placeholder:text-slate-400/80 transition-all duration-200 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100 ${disabled ? 'cursor-default opacity-90 bg-white/95 dark:bg-slate-900/90' : 'cursor-pointer hover:border-emerald-400 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20'} shadow-xs ${
           isOpen
             ? 'border-emerald-500 bg-white ring-2 ring-emerald-500/20 dark:border-emerald-500 dark:bg-slate-900 text-slate-900 dark:text-white'
             : hasValue
@@ -193,27 +193,29 @@ export default function HeroUiFilterSelect({
           )}
         </div>
 
-        <div className="flex items-center gap-1 shrink-0">
-          {allowClear && hasValue && (
-            <span
-              role="button"
-              tabIndex={0}
-              onClick={handleClear}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') handleClear(e)
-              }}
-              title="Atur Ulang Filter Ini"
-              className="p-1 rounded-full text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer"
-            >
-              <X className="size-3" />
-            </span>
-          )}
-          <ChevronDown
-            className={`size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 transition-transform duration-200 ${
-              isOpen ? 'rotate-180' : ''
-            }`}
-          />
-        </div>
+        {!disabled && (
+          <div className="flex items-center gap-1 shrink-0">
+            {allowClear && hasValue && (
+              <span
+                role="button"
+                tabIndex={0}
+                onClick={handleClear}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') handleClear(e)
+                }}
+                title="Atur Ulang Filter Ini"
+                className="p-1 rounded-full text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer"
+              >
+                <X className="size-3" />
+              </span>
+            )}
+            <ChevronDown
+              className={`size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 transition-transform duration-200 ${
+                isOpen ? 'rotate-180' : ''
+              }`}
+            />
+          </div>
+        )}
       </button>
 
       {(() => {

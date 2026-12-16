@@ -1021,24 +1021,48 @@ function RenderStatsOverview({ type, items, stats, loading }) {
  const normalizedType = KEY_ALIASES[type] || type
  const list = statCardsMap[normalizedType] || statCardsMap.unit_pendidikan
 
- return list.map((card, idx) => (
- <div key={idx} className="p-3 rounded-xl bg-white dark:bg-[#13221f] border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs space-y-1">
- <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
+ return list.map((card, idx) => {
+ const accentBar = card.color?.includes('sky') || card.color?.includes('blue')
+   ? 'from-sky-500 to-blue-600 border-sky-300 dark:border-sky-700/80'
+   : card.color?.includes('rose')
+     ? 'from-rose-500 to-red-600 border-rose-300 dark:border-rose-700/80'
+     : card.color?.includes('amber')
+       ? 'from-amber-500 to-orange-500 border-amber-300 dark:border-amber-700/80'
+       : card.color?.includes('indigo') || card.color?.includes('purple')
+         ? 'from-indigo-500 to-violet-600 border-indigo-300 dark:border-indigo-700/80'
+         : 'from-emerald-500 to-teal-600 border-emerald-300 dark:border-emerald-700/80'
+ const badgeBg = card.color?.includes('sky') || card.color?.includes('blue')
+   ? 'bg-sky-600 text-white'
+   : card.color?.includes('rose')
+     ? 'bg-rose-600 text-white'
+     : card.color?.includes('amber')
+       ? 'bg-amber-500 text-white'
+       : card.color?.includes('indigo') || card.color?.includes('purple')
+         ? 'bg-indigo-600 text-white'
+         : 'bg-emerald-600 text-white'
+
+ return (
+ <div key={idx} className={`relative overflow-hidden rounded-2xl bg-white dark:bg-[#13221f] border-2 ${accentBar.split(' ').slice(2).join(' ')} shadow-sm`}>
+ <div className={`h-1 w-full bg-gradient-to-r ${accentBar.split(' ').slice(0, 2).join(' ')}`} />
+ <div className="p-3.5 space-y-1.5">
+ <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
  <span>{card.label}</span>
  {card.trend && (
- <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
- <TrendingUp className="h-3 w-3" />
+ <span className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-black shadow-2xs ${badgeBg}`}>
+ <TrendingUp className="h-2.5 w-2.5" />
  {card.trend}
  </span>
  )}
  </div>
- <div className={`text-lg sm:text-xl font-black ${card.color} dark:text-white`}>
+ <div className={`text-xl font-black ${card.color} dark:text-white`}>
         {typeof card.val === "number" || (card.val !== null && card.val !== "" && !isNaN(card.val) && !isNaN(Number(card.val)))
           ? Number(card.val).toLocaleString("id-ID")
           : (card.val ?? 0)}
  </div>
  </div>
- ))
+ </div>
+ )
+ })
 }
 
 // Sub-component: Skeleton Table

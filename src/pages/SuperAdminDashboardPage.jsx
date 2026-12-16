@@ -725,8 +725,8 @@ export default function SuperAdminDashboardPage() {
                         <div className="p-5 sm:p-6">
                             {recentLogins.length === 0 ? (
                                 <div className="text-center py-8 flex flex-col items-center justify-center">
-                                    <div className="size-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-2 border border-emerald-200 dark:border-emerald-800">
-                                        <UserX className="size-6" />
+                                    <div className="size-12 rounded-2xl bg-emerald-600 flex items-center justify-center text-white mb-2 shadow-xs">
+                                        <UserX className="size-6 text-white" />
                                     </div>
                                     <p className="text-xs font-bold text-slate-700 dark:text-slate-300">Belum ada sesi login terkini</p>
                                     <p className="text-[11px] text-slate-400 mt-0.5">Riwayat autentikasi pengguna akan tercatat otomatis saat sesi dimulai.</p>
@@ -749,8 +749,8 @@ export default function SuperAdminDashboardPage() {
                                             }}
                                             className="relative overflow-hidden flex items-start gap-3 p-3.5 rounded-2xl border-2 border-emerald-500/25 dark:border-emerald-700/40 bg-slate-50/70 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-slate-800/80 hover:border-emerald-500/50 hover:shadow-md transition-all duration-200 cursor-pointer group active:scale-[0.98]"
                                         >
-                                            <Avatar className="size-10 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-800/80 dark:text-emerald-300 font-black text-xs shrink-0 shadow-sm group-hover:scale-105 transition-transform mt-0.5">
-                                                <AvatarFallback>
+                                            <Avatar className="size-10 rounded-xl bg-emerald-600 text-white font-black text-xs shrink-0 shadow-xs group-hover:scale-105 transition-transform mt-0.5">
+                                                <AvatarFallback className="text-white font-black">
                                                     {(userItem.name || 'U').substring(0, 2).toUpperCase()}
                                                 </AvatarFallback>
                                             </Avatar>
@@ -1353,20 +1353,20 @@ export default function SuperAdminDashboardPage() {
                         className="max-w-xl"
                     >
                         <DialogHeader>
-                            <div className="flex items-center gap-3">
-                                <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/25">
+                            <div className="flex items-center gap-3 pr-8">
+                                <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
                                     <ShieldCheck className="size-5 text-white" />
                                 </div>
                                 <div className="min-w-0 text-left">
                                     <div className="flex items-center gap-2 flex-wrap">
-                                        <DialogTitle className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-tight">
+                                        <DialogTitle className="text-lg sm:text-xl font-extrabold text-white leading-tight">
                                             Audit Rincian Sesi Masuk Pengguna
                                         </DialogTitle>
-                                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100/90 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider shadow-2xs">
-                                            <Sparkles className="size-3 text-emerald-600" /> Sesi Terverifikasi
+                                        <span className="inline-flex items-center gap-1 rounded-full bg-white/20 text-white border border-white/30 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider shadow-2xs">
+                                            <Sparkles className="size-3 text-amber-300" /> Sesi Terverifikasi
                                         </span>
                                     </div>
-                                    <DialogDescription className="text-xs text-slate-500 font-medium dark:text-slate-400 mt-0.5 truncate">
+                                    <DialogDescription className="text-xs text-emerald-100 font-medium mt-0.5 truncate">
                                         Informasi autentikasi pengguna, hak akses, alamat IP, dan perangkat sesi aktif
                                     </DialogDescription>
                                 </div>
@@ -1468,7 +1468,7 @@ export default function SuperAdminDashboardPage() {
                                         {selectedLoginAudit.roles.map((r) => (
                                             <span
                                                 key={r}
-                                                className="inline-flex items-center rounded-full bg-emerald-100/90 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 text-[10px] font-bold h-5 px-2 shadow-2xs"
+                                                className="inline-flex items-center rounded-full bg-emerald-600 text-white text-[10px] font-bold h-5 px-2.5 shadow-2xs"
                                             >
                                                 {r}
                                             </span>

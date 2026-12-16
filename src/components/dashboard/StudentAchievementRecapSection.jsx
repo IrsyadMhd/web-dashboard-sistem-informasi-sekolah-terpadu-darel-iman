@@ -222,288 +222,159 @@ export default function StudentAchievementRecapSection({
 
  return (
  <section className="space-y-4">
- {/* 1. Summary Cards Top (5 Columns with Embedded Student Profiles & Interactive Filter) */}
- <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
- {/* Card 1: Total Prestasi */}
- <div
- onClick={() => {
- setCategoryFilter('all')
- setCurrentPage(1)
- }}
- className={`cursor-pointer rounded-[20px] border-2 p-4 shadow-sm transition-all hover:shadow-md ${
- categoryFilter === 'all'
-          ? 'border-amber-300 dark:border-amber-700/80 bg-amber-500/10 shadow-md ring-2 ring-amber-500/20 dark:bg-amber-500/15'
-          : 'border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] hover:border-amber-300 dark:hover:border-amber-700/80'
- }`}
- >
- <div className="flex items-center justify-between pb-2 border-b border-emerald-100/80 dark:border-emerald-800/80">
- <div className="flex items-center gap-2.5">
- <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400">
- <Award className="h-5 w-5" />
- </div>
- <div>
- <p className="text-xs font-bold text-slate-500 dark:text-slate-400">Total Prestasi</p>
- <span className="text-[10px] text-slate-400 font-medium">Seluruh Kategori</span>
- </div>
- </div>
- <span className="rounded-xl bg-amber-500/15 px-2.5 py-0.5 text-xs font-extrabold text-amber-700 dark:bg-amber-500/25 dark:text-amber-300">
- {stats.total}
- </span>
- </div>
+ {/* 1. Summary Cards Top (5 Columns - Uniform Height, Vibrant Solid Badges, Crisp Alignment) */}
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-stretch">
+ {[
+  {
+   key: 'all',
+   label: 'Total Prestasi',
+   subtitle: 'Seluruh Kategori',
+   count: stats.total,
+   students: getCategoryStudents('all'),
+   icon: Award,
+   iconBox: 'bg-amber-500 text-white shadow-sm shadow-amber-500/25',
+   countBadge: 'bg-amber-500 text-white',
+   avatarFallback: 'bg-amber-600 text-white',
+   activeBorder: 'border-amber-500 ring-2 ring-amber-500/25 shadow-md',
+   hoverBorder: 'hover:border-amber-400 dark:hover:border-amber-600',
+   moreColor: 'text-amber-600 dark:text-amber-400',
+   moreLabel: 'siswa berprestasi lainnya',
+  },
+  {
+   key: 'tahfizh',
+   label: 'Tahfizh & MTQ',
+   subtitle: 'Hafalan & Kaligrafi',
+   count: stats.tahfizh,
+   students: getCategoryStudents('tahfizh'),
+   icon: BookOpen,
+   iconBox: 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/25',
+   countBadge: 'bg-emerald-600 text-white',
+   avatarFallback: 'bg-emerald-600 text-white',
+   activeBorder: 'border-emerald-500 ring-2 ring-emerald-500/25 shadow-md',
+   hoverBorder: 'hover:border-emerald-400 dark:hover:border-emerald-600',
+   moreColor: 'text-emerald-600 dark:text-emerald-400',
+   moreLabel: 'siswa keagamaan lainnya',
+  },
+  {
+   key: 'karakter',
+   label: 'Karakter & Akhlak',
+   subtitle: 'Ibadah & Rapor Sikap',
+   count: stats.karakter,
+   students: getCategoryStudents('karakter'),
+   icon: ShieldCheck,
+   iconBox: 'bg-violet-600 text-white shadow-sm shadow-violet-600/25',
+   countBadge: 'bg-violet-600 text-white',
+   avatarFallback: 'bg-violet-600 text-white',
+   activeBorder: 'border-violet-500 ring-2 ring-violet-500/25 shadow-md',
+   hoverBorder: 'hover:border-violet-400 dark:hover:border-violet-600',
+   moreColor: 'text-violet-600 dark:text-violet-400',
+   moreLabel: 'santri lainnya',
+  },
+  {
+   key: 'akademik',
+   label: 'Akademik & Sains',
+   subtitle: 'Olimpiade & Cerdas Cermat',
+   count: stats.akademik,
+   students: getCategoryStudents('akademik'),
+   icon: Sparkles,
+   iconBox: 'bg-cyan-600 text-white shadow-sm shadow-cyan-600/25',
+   countBadge: 'bg-cyan-600 text-white',
+   avatarFallback: 'bg-cyan-600 text-white',
+   activeBorder: 'border-cyan-500 ring-2 ring-cyan-500/25 shadow-md',
+   hoverBorder: 'hover:border-cyan-400 dark:hover:border-cyan-600',
+   moreColor: 'text-cyan-600 dark:text-cyan-400',
+   moreLabel: 'siswa akademik lainnya',
+  },
+  {
+   key: 'ekstrakurikuler',
+   label: 'Pentas PAI & Ekstra',
+   subtitle: 'Silat, Panahan & Futsal',
+   count: stats.ekstrakurikuler,
+   students: getCategoryStudents('ekstrakurikuler'),
+   icon: Trophy,
+   iconBox: 'bg-sky-600 text-white shadow-sm shadow-sky-600/25',
+   countBadge: 'bg-sky-600 text-white',
+   avatarFallback: 'bg-sky-600 text-white',
+   activeBorder: 'border-sky-500 ring-2 ring-sky-500/25 shadow-md',
+   hoverBorder: 'hover:border-sky-400 dark:hover:border-sky-600',
+   moreColor: 'text-sky-600 dark:text-sky-400',
+   moreLabel: 'siswa lainnya',
+  },
+ ].map((card) => {
+  const IconComp = card.icon
+  const isActive = categoryFilter === card.key
+  return (
+   <div
+    key={card.key}
+    role="button"
+    tabIndex={0}
+    onClick={() => {
+     setCategoryFilter(card.key)
+     setCurrentPage(1)
+    }}
+    onKeyDown={(e) => {
+     if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      setCategoryFilter(card.key)
+      setCurrentPage(1)
+     }
+    }}
+    className={`flex h-full flex-col cursor-pointer rounded-[20px] border-2 bg-white dark:bg-[#1B2433] p-4 shadow-sm transition-all hover:shadow-md ${
+     isActive
+      ? card.activeBorder
+      : `border-emerald-200 dark:border-emerald-800/80 ${card.hoverBorder}`
+    }`}
+   >
+    <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-emerald-100 dark:border-emerald-800/80 min-h-[54px]">
+     <div className="flex items-center gap-2.5 min-w-0">
+      <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${card.iconBox}`}>
+       <IconComp className="h-4.5 w-4.5" />
+      </div>
+      <div className="min-w-0">
+       <p className="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">{card.label}</p>
+       <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block truncate">{card.subtitle}</span>
+      </div>
+     </div>
+     <span className={`shrink-0 rounded-lg px-2 py-0.5 text-xs font-black shadow-xs ${card.countBadge}`}>
+      {card.count}
+     </span>
+    </div>
 
- <div className="mt-2.5 space-y-1.5">
- {getCategoryStudents('all').slice(0, 2).map((st, i) => (
- <div key={i} className="flex items-center gap-2 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 p-2">
- <Avatar size="xs" className="shrink-0">
- {st.avatar_url ? (
- <AvatarImage src={st.avatar_url} alt={st.nama_siswa} />
- ) : (
- <AvatarFallback className="bg-amber-600 text-amber-600 font-extrabold text-[9px]">
- {getInitials(st.nama_siswa)}
- </AvatarFallback>
- )}
- </Avatar>
- <div className="min-w-0 flex-1">
- <p className="text-xs font-extrabold text-slate-900 dark:text-white truncate">{st.nama_siswa}</p>
- <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">{st.kelas_nama} • NIS {st.nis}</p>
- </div>
- </div>
- ))}
- {getCategoryStudents('all').length > 2 && (
- <p className="text-[10px] font-bold text-amber-600 dark:text-amber-400 text-center pt-0.5">
- +{getCategoryStudents('all').length - 2} siswa berprestasi lainnya
- </p>
- )}
- </div>
- </div>
-
- {/* Card 2: Keagamaan & Tahfizh */}
- <div
- onClick={() => {
- setCategoryFilter('tahfizh')
- setCurrentPage(1)
- }}
- className={`cursor-pointer rounded-[20px] border-2 p-4 shadow-sm transition-all hover:shadow-md ${
- categoryFilter === 'tahfizh'
-          ? 'border-emerald-300 dark:border-emerald-700/80 bg-emerald-500/10 shadow-md ring-2 ring-emerald-500/20 dark:bg-emerald-500/15'
-          : 'border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-700/80'
- }`}
- >
- <div className="flex items-center justify-between pb-2 border-b border-emerald-100/80 dark:border-emerald-800/80">
- <div className="flex items-center gap-2.5">
- <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400">
- <BookOpen className="h-5 w-5" />
- </div>
- <div>
- <p className="text-xs font-bold text-slate-500 dark:text-slate-400">Tahfizh & MTQ</p>
- <span className="text-[10px] text-slate-400 font-medium">Hafalan & Kaligrafi</span>
- </div>
- </div>
- <span className="rounded-xl bg-emerald-500/15 px-2.5 py-0.5 text-xs font-extrabold text-emerald-700 dark:bg-emerald-500/25 dark:text-emerald-300">
- {stats.tahfizh}
- </span>
- </div>
-
- <div className="mt-2.5 space-y-1.5">
- {getCategoryStudents('tahfizh').length === 0 ? (
- <p className="text-[10px] text-slate-400 py-3 text-center">Belum ada data</p>
- ) : (
- getCategoryStudents('tahfizh').slice(0, 2).map((st, i) => (
- <div key={i} className="flex items-center gap-2 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 p-2">
- <Avatar size="xs" className="shrink-0">
- {st.avatar_url ? (
- <AvatarImage src={st.avatar_url} alt={st.nama_siswa} />
- ) : (
- <AvatarFallback className="bg-emerald-700 text-emerald-600 font-extrabold text-[9px]">
- {getInitials(st.nama_siswa)}
- </AvatarFallback>
- )}
- </Avatar>
- <div className="min-w-0 flex-1">
- <p className="text-xs font-extrabold text-slate-900 dark:text-white truncate">{st.nama_siswa}</p>
- <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">{st.kelas_nama} • NIS {st.nis}</p>
- </div>
- </div>
- ))
- )}
- {getCategoryStudents('tahfizh').length > 2 && (
- <p className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 text-center pt-0.5">
- +{getCategoryStudents('tahfizh').length - 2} siswa keagamaan lainnya
- </p>
- )}
- </div>
- </div>
-
- {/* Card 3: Karakter & Akhlak */}
- <div
- onClick={() => {
- setCategoryFilter('karakter')
- setCurrentPage(1)
- }}
- className={`cursor-pointer rounded-[20px] border-2 p-4 shadow-sm transition-all hover:shadow-md ${
- categoryFilter === 'karakter'
-          ? 'border-purple-300 dark:border-purple-700/80 bg-purple-500/10 shadow-md ring-2 ring-purple-500/20 dark:bg-purple-500/15'
-          : 'border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] hover:border-purple-300 dark:hover:border-purple-700/80'
- }`}
- >
- <div className="flex items-center justify-between pb-2 border-b border-emerald-100/80 dark:border-emerald-800/80">
- <div className="flex items-center gap-2.5">
- <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-500/10 text-purple-600 dark:bg-purple-500/20 dark:text-purple-400">
- <ShieldCheck className="h-5 w-5" />
- </div>
- <div>
- <p className="text-xs font-bold text-slate-500 dark:text-slate-400">Karakter & Akhlak</p>
- <span className="text-[10px] text-slate-400 font-medium">Ibadah & Rapor Sikap</span>
- </div>
- </div>
- <span className="rounded-xl bg-purple-500/15 px-2.5 py-0.5 text-xs font-extrabold text-purple-700 dark:bg-purple-500/25 dark:text-purple-300">
- {stats.karakter}
- </span>
- </div>
-
- <div className="mt-2.5 space-y-1.5">
- {getCategoryStudents('karakter').length === 0 ? (
- <p className="text-[10px] text-slate-400 py-3 text-center">Belum ada data</p>
- ) : (
- getCategoryStudents('karakter').slice(0, 2).map((st, i) => (
- <div key={i} className="flex items-center gap-2 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 p-2">
- <Avatar size="xs" className="shrink-0">
- {st.avatar_url ? (
- <AvatarImage src={st.avatar_url} alt={st.nama_siswa} />
- ) : (
- <AvatarFallback className="bg-purple-700 text-white font-extrabold text-[9px]">
- {getInitials(st.nama_siswa)}
- </AvatarFallback>
- )}
- </Avatar>
- <div className="min-w-0 flex-1">
- <p className="text-xs font-extrabold text-slate-900 dark:text-white truncate">{st.nama_siswa}</p>
- <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">{st.kelas_nama} • NIS {st.nis}</p>
- </div>
- </div>
- ))
- )}
- {getCategoryStudents('karakter').length > 2 && (
- <p className="text-[10px] font-bold text-purple-600 dark:text-purple-400 text-center pt-0.5">
- +{getCategoryStudents('karakter').length - 2} santri lainnya
- </p>
- )}
- </div>
- </div>
-
- {/* Card 4: Akademik & Sains */}
- <div
- onClick={() => {
- setCategoryFilter('akademik')
- setCurrentPage(1)
- }}
- className={`cursor-pointer rounded-[20px] border-2 p-4 shadow-sm transition-all hover:shadow-md ${
- categoryFilter === 'akademik'
-          ? 'border-cyan-300 dark:border-cyan-700/80 bg-cyan-500/10 shadow-md ring-2 ring-cyan-500/20 dark:bg-cyan-500/15'
-          : 'border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] hover:border-cyan-300 dark:hover:border-cyan-700/80'
- }`}
- >
- <div className="flex items-center justify-between pb-2 border-b border-emerald-100/80 dark:border-emerald-800/80">
- <div className="flex items-center gap-2.5">
- <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600 dark:bg-cyan-500/20 dark:text-cyan-400">
- <Sparkles className="h-5 w-5" />
- </div>
- <div>
- <p className="text-xs font-bold text-slate-500 dark:text-slate-400">Akademik & Sains</p>
- <span className="text-[10px] text-slate-400 font-medium">Olimpiade, LKTI & Cerdas Cermat</span>
- </div>
- </div>
- <span className="rounded-xl bg-cyan-500/15 px-2.5 py-0.5 text-xs font-extrabold text-cyan-700 dark:bg-cyan-500/25 dark:text-cyan-300">
- {stats.akademik}
- </span>
- </div>
-
- <div className="mt-2.5 space-y-1.5">
- {getCategoryStudents('akademik').length === 0 ? (
- <p className="text-[10px] text-slate-400 py-3 text-center">Belum ada data</p>
- ) : (
- getCategoryStudents('akademik').slice(0, 2).map((st, i) => (
- <div key={i} className="flex items-center gap-2 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 p-2">
- <Avatar size="xs" className="shrink-0">
- {st.avatar_url ? (
- <AvatarImage src={st.avatar_url} alt={st.nama_siswa} />
- ) : (
- <AvatarFallback className="bg-cyan-700 text-white font-extrabold text-[9px]">
- {getInitials(st.nama_siswa)}
- </AvatarFallback>
- )}
- </Avatar>
- <div className="min-w-0 flex-1">
- <p className="text-xs font-extrabold text-slate-900 dark:text-white truncate">{st.nama_siswa}</p>
- <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">{st.kelas_nama} • NIS {st.nis}</p>
- </div>
- </div>
- ))
- )}
- {getCategoryStudents('akademik').length > 2 && (
- <p className="text-[10px] font-bold text-cyan-600 dark:text-cyan-400 text-center pt-0.5">
- +{getCategoryStudents('akademik').length - 2} siswa akademik lainnya
- </p>
- )}
- </div>
- </div>
-
- {/* Card 5: Olahraga, Seni & Pentas PAI */}
- <div
- onClick={() => {
- setCategoryFilter('ekstrakurikuler')
- setCurrentPage(1)
- }}
- className={`cursor-pointer rounded-[20px] border-2 p-4 shadow-sm transition-all hover:shadow-md ${
- categoryFilter === 'ekstrakurikuler'
-          ? 'border-sky-300 dark:border-sky-700/80 bg-sky-500/10 shadow-md ring-2 ring-sky-500/20 dark:bg-sky-500/15'
-          : 'border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] hover:border-sky-300 dark:hover:border-sky-700/80'
- }`}
- >
- <div className="flex items-center justify-between pb-2 border-b border-emerald-100/80 dark:border-emerald-800/80">
- <div className="flex items-center gap-2.5">
- <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400">
- <Trophy className="h-5 w-5" />
- </div>
- <div>
- <p className="text-xs font-bold text-slate-500 dark:text-slate-400">Pentas PAI & Ekstra</p>
- <span className="text-[10px] text-slate-400 font-medium">Pentas PAI, Silat, Panahan & Futsal</span>
- </div>
- </div>
- <span className="rounded-xl bg-sky-500/15 px-2.5 py-0.5 text-xs font-extrabold text-sky-700 dark:bg-sky-500/25 dark:text-sky-300">
- {stats.ekstrakurikuler}
- </span>
- </div>
-
- <div className="mt-2.5 space-y-1.5">
- {getCategoryStudents('ekstrakurikuler').length === 0 ? (
- <p className="text-[10px] text-slate-400 py-3 text-center">Belum ada data</p>
- ) : (
- getCategoryStudents('ekstrakurikuler').slice(0, 2).map((st, i) => (
- <div key={i} className="flex items-center gap-2 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 p-2">
- <Avatar size="xs" className="shrink-0">
- {st.avatar_url ? (
- <AvatarImage src={st.avatar_url} alt={st.nama_siswa} />
- ) : (
- <AvatarFallback className="bg-sky-700 text-white font-extrabold text-[9px]">
- {getInitials(st.nama_siswa)}
- </AvatarFallback>
- )}
- </Avatar>
- <div className="min-w-0 flex-1">
- <p className="text-xs font-extrabold text-slate-900 dark:text-white truncate">{st.nama_siswa}</p>
- <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">{st.kelas_nama} • NIS {st.nis}</p>
- </div>
- </div>
- ))
- )}
- {getCategoryStudents('ekstrakurikuler').length > 2 && (
- <p className="text-[10px] font-bold text-sky-600 dark:text-sky-400 text-center pt-0.5">
- +{getCategoryStudents('ekstrakurikuler').length - 2} siswa lainnya
- </p>
- )}
- </div>
- </div>
+    <div className="mt-3 flex-1 flex flex-col justify-center space-y-1.5 min-h-[52px]">
+     {card.students.length === 0 ? (
+      <p className="text-[11px] font-medium text-slate-400 dark:text-slate-500 py-2 text-center">
+       Belum ada data
+      </p>
+     ) : (
+      <>
+       {card.students.slice(0, 2).map((st, i) => (
+        <div key={i} className="flex items-center gap-2 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-800 p-2">
+         <Avatar size="xs" className="shrink-0">
+          {st.avatar_url ? (
+           <AvatarImage src={st.avatar_url} alt={st.nama_siswa} />
+          ) : (
+           <AvatarFallback className={`${card.avatarFallback} font-extrabold text-[9px]`}>
+            {getInitials(st.nama_siswa)}
+           </AvatarFallback>
+          )}
+         </Avatar>
+         <div className="min-w-0 flex-1">
+          <p className="text-xs font-extrabold text-slate-900 dark:text-white truncate">{st.nama_siswa}</p>
+          <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">{st.kelas_nama} • NIS {st.nis}</p>
+         </div>
+        </div>
+       ))}
+       {card.students.length > 2 && (
+        <p className={`text-[10px] font-bold ${card.moreColor} text-center pt-0.5`}>
+         +{card.students.length - 2} {card.moreLabel}
+        </p>
+       )}
+      </>
+     )}
+    </div>
+   </div>
+  )
+ })}
  </div>
 
  {/* 2. HeroUI Master Data Table Container */}
@@ -822,12 +693,12 @@ export default function StudentAchievementRecapSection({
  {selectedDetail && (
  <>
  {/* Profil Siswa */}
- <div className="flex items-center gap-3 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 p-3 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="flex items-center gap-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 p-3 border border-emerald-200 dark:border-emerald-800/60">
  <Avatar size="md">
  {selectedDetail.avatar_url ? (
  <AvatarImage src={selectedDetail.avatar_url} alt={selectedDetail.nama_siswa} />
  ) : (
- <AvatarFallback className="bg-emerald-600 text-amber-600 font-bold text-sm">
+ <AvatarFallback className="bg-emerald-600 text-white font-bold text-sm">
  {getInitials(selectedDetail.nama_siswa)}
  </AvatarFallback>
  )}

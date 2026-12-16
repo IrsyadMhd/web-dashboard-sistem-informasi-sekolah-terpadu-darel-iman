@@ -51,6 +51,8 @@ export function Modal({ isOpen, onClose, title, description, children, maxWidth 
 
         {/* Dialog Content */}
         <motion.div
+          role="dialog"
+          aria-modal="true"
           initial={{ opacity: 0, scale: 0.94, y: 50 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 35 }}

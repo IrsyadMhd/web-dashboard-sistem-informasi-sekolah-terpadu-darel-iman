@@ -986,8 +986,8 @@ export default function KepalaSekolahDashboardPage() {
 
           {/* Baris Informasi Alamat, Pimpinan, dan Kontak Resepsionis */}
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-3 pt-4 text-xs text-slate-700 dark:text-slate-300">
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-white/70 dark:bg-slate-900/60 border border-emerald-500/20 dark:border-emerald-800/40 shadow-2xs backdrop-blur-sm">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-300/40">
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-white/90 dark:bg-slate-900/70 border border-emerald-200/80 dark:border-emerald-800/40 shadow-2xs backdrop-blur-sm">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                 <MapPin className="size-4" />
               </div>
               <div className="min-w-0 flex-1">
@@ -1000,8 +1000,8 @@ export default function KepalaSekolahDashboardPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-white/70 dark:bg-slate-900/60 border border-emerald-500/20 dark:border-emerald-800/40 shadow-2xs backdrop-blur-sm">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-teal-100 dark:bg-teal-950/80 text-teal-700 dark:text-teal-300 border border-teal-300/40">
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-white/90 dark:bg-slate-900/70 border border-emerald-200/80 dark:border-emerald-800/40 shadow-2xs backdrop-blur-sm">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
                 <UserCheck className="size-4" />
               </div>
               <div className="min-w-0 flex-1">
@@ -1014,8 +1014,8 @@ export default function KepalaSekolahDashboardPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-white/70 dark:bg-slate-900/60 border border-emerald-500/20 dark:border-emerald-800/40 shadow-2xs backdrop-blur-sm">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-300/40">
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-white/90 dark:bg-slate-900/70 border border-emerald-200/80 dark:border-emerald-800/40 shadow-2xs backdrop-blur-sm">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white shadow-xs">
                 <Phone className="size-4" />
               </div>
               <div className="min-w-0 flex-1">
@@ -1309,55 +1309,61 @@ export default function KepalaSekolahDashboardPage() {
             )}
 
             {monitoringPillar === 'siswa' && (
-              <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                <div className="inline-flex flex-wrap items-center gap-1.5 bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 p-1 rounded-2xl text-xs font-extrabold shadow-2xs">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <div className="inline-flex flex-wrap items-center gap-1 bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 p-1 rounded-2xl text-xs font-extrabold shadow-2xs">
                   <button
                     type="button"
                     onClick={() => setAttendanceStatusFilter('all')}
-                    className={`inline-flex items-center justify-center text-center px-3 py-1.5 rounded-xl border transition-all cursor-pointer active:scale-95 ${attendanceStatusFilter === 'all' ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm font-black' : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60'}`}
+                    className={`inline-flex items-center justify-center text-center px-2.5 py-1.5 rounded-xl border transition-all cursor-pointer active:scale-95 ${attendanceStatusFilter === 'all' ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm font-black' : 'bg-white text-slate-700 border-emerald-200 hover:bg-emerald-50 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60'}`}
                   >
                     Semua ({studentAttendanceList.length})
                   </button>
                   <button
                     type="button"
                     onClick={() => setAttendanceStatusFilter('Hadir')}
-                    className={`inline-flex items-center justify-center text-center px-3 py-1.5 rounded-xl border transition-all cursor-pointer active:scale-95 ${attendanceStatusFilter === 'Hadir' ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm font-black' : 'bg-emerald-100/50 text-emerald-800 border-emerald-200/80 hover:bg-emerald-200/60 dark:bg-slate-800/80 dark:text-emerald-300 dark:border-emerald-800/60'}`}
+                    className={`inline-flex items-center justify-center text-center gap-1.5 px-2.5 py-1.5 rounded-xl border transition-all cursor-pointer active:scale-95 ${attendanceStatusFilter === 'Hadir' ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm font-black' : 'bg-white text-slate-700 border-emerald-200 hover:bg-emerald-50 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60'}`}
                   >
+                    <span className={`size-1.5 rounded-full ${attendanceStatusFilter === 'Hadir' ? 'bg-white' : 'bg-emerald-500'}`} />
                     Hadir ({hadirCount})
                   </button>
                   <button
                     type="button"
                     onClick={() => setAttendanceStatusFilter('Terlambat')}
-                    className={`inline-flex items-center justify-center text-center px-3 py-1.5 rounded-xl border transition-all cursor-pointer active:scale-95 ${attendanceStatusFilter === 'Terlambat' ? 'bg-amber-500 text-white border-amber-600 shadow-sm font-black' : 'bg-amber-50 text-amber-800 border-amber-200/80 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60'}`}
+                    className={`inline-flex items-center justify-center text-center gap-1.5 px-2.5 py-1.5 rounded-xl border transition-all cursor-pointer active:scale-95 ${attendanceStatusFilter === 'Terlambat' ? 'bg-amber-500 text-white border-amber-600 shadow-sm font-black' : 'bg-white text-slate-700 border-emerald-200 hover:bg-amber-50 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60'}`}
                   >
+                    <span className={`size-1.5 rounded-full ${attendanceStatusFilter === 'Terlambat' ? 'bg-white' : 'bg-amber-500'}`} />
                     Terlambat ({terlambatCount})
                   </button>
                   <button
                     type="button"
                     onClick={() => setAttendanceStatusFilter('Izin')}
-                    className={`inline-flex items-center justify-center text-center px-3 py-1.5 rounded-xl border transition-all cursor-pointer active:scale-95 ${attendanceStatusFilter === 'Izin' ? 'bg-sky-600 text-white border-sky-700 shadow-sm font-black' : 'bg-sky-50 text-sky-800 border-sky-200/80 hover:bg-sky-100 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/60'}`}
+                    className={`inline-flex items-center justify-center text-center gap-1.5 px-2.5 py-1.5 rounded-xl border transition-all cursor-pointer active:scale-95 ${attendanceStatusFilter === 'Izin' ? 'bg-sky-600 text-white border-sky-700 shadow-sm font-black' : 'bg-white text-slate-700 border-emerald-200 hover:bg-sky-50 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60'}`}
                   >
+                    <span className={`size-1.5 rounded-full ${attendanceStatusFilter === 'Izin' ? 'bg-white' : 'bg-sky-500'}`} />
                     Izin ({izinCount})
                   </button>
                   <button
                     type="button"
                     onClick={() => setAttendanceStatusFilter('Sakit')}
-                    className={`inline-flex items-center justify-center text-center px-3 py-1.5 rounded-xl border transition-all cursor-pointer active:scale-95 ${attendanceStatusFilter === 'Sakit' ? 'bg-rose-600 text-white border-rose-700 shadow-sm font-black' : 'bg-rose-50 text-rose-800 border-rose-200/80 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60'}`}
+                    className={`inline-flex items-center justify-center text-center gap-1.5 px-2.5 py-1.5 rounded-xl border transition-all cursor-pointer active:scale-95 ${attendanceStatusFilter === 'Sakit' ? 'bg-rose-600 text-white border-rose-700 shadow-sm font-black' : 'bg-white text-slate-700 border-emerald-200 hover:bg-rose-50 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60'}`}
                   >
+                    <span className={`size-1.5 rounded-full ${attendanceStatusFilter === 'Sakit' ? 'bg-white' : 'bg-rose-500'}`} />
                     Sakit ({sakitCount})
                   </button>
                   <button
                     type="button"
                     onClick={() => setAttendanceStatusFilter('Alpha')}
-                    className={`inline-flex items-center justify-center text-center px-3 py-1.5 rounded-xl border transition-all cursor-pointer active:scale-95 ${attendanceStatusFilter === 'Alpha' ? 'bg-rose-700 text-white border-rose-800 shadow-sm font-black' : 'bg-rose-50 text-rose-800 border-rose-200/80 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60'}`}
+                    className={`inline-flex items-center justify-center text-center gap-1.5 px-2.5 py-1.5 rounded-xl border transition-all cursor-pointer active:scale-95 ${attendanceStatusFilter === 'Alpha' ? 'bg-rose-700 text-white border-rose-800 shadow-sm font-black' : 'bg-white text-slate-700 border-emerald-200 hover:bg-rose-50 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60'}`}
                   >
+                    <span className={`size-1.5 rounded-full ${attendanceStatusFilter === 'Alpha' ? 'bg-white' : 'bg-rose-700'}`} />
                     Alpha ({alphaCount})
                   </button>
                   <button
                     type="button"
                     onClick={() => setAttendanceStatusFilter('inactive')}
-                    className={`inline-flex items-center justify-center text-center px-3 py-1.5 rounded-xl border transition-all cursor-pointer active:scale-95 ${attendanceStatusFilter === 'inactive' ? 'bg-slate-700 text-white border-slate-800 shadow-sm font-black' : 'bg-slate-100 text-slate-700 border-slate-200/80 hover:bg-slate-200/70 dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700'}`}
+                    className={`inline-flex items-center justify-center text-center gap-1.5 px-2.5 py-1.5 rounded-xl border transition-all cursor-pointer active:scale-95 ${attendanceStatusFilter === 'inactive' ? 'bg-slate-700 text-white border-slate-800 shadow-sm font-black' : 'bg-white text-slate-700 border-emerald-200 hover:bg-slate-100 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60'}`}
                   >
+                    <span className={`size-1.5 rounded-full ${attendanceStatusFilter === 'inactive' ? 'bg-white' : 'bg-slate-400'}`} />
                     Belum Presensi ({noActivityCount})
                   </button>
                 </div>
@@ -1365,10 +1371,10 @@ export default function KepalaSekolahDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsAttendanceModalOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 text-xs font-black text-white cursor-pointer shrink-0 transition-all active:scale-95 shadow-sm"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3.5 py-2 text-xs font-black text-white cursor-pointer shrink-0 transition-all active:scale-95 shadow-sm"
                 >
                   <Eye className="h-3.5 w-3.5 text-white" />
-                  <span>Buka Tabel Presensi Lengkap</span>
+                  <span>Tabel Presensi</span>
                 </button>
               </div>
             )}
@@ -1428,19 +1434,23 @@ export default function KepalaSekolahDashboardPage() {
                             <div className="space-y-2.5">
                               <div className="flex items-center justify-between gap-2">
                                 <span className="inline-flex items-center gap-1 text-xs font-extrabold text-slate-600 dark:text-slate-300">
-                                  <Clock className="h-3.5 w-3.5 text-blue-600" />
-                                  {sess.start_time || sess.jam_mulai} - {sess.end_time || sess.jam_selesai} WIB
+                                  <Clock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                                  {(sess.day_name || sess.hari) ? `${sess.day_name || sess.hari} • ` : ''}{sess.start_time || sess.jam_mulai} - {sess.end_time || sess.jam_selesai} WIB
                                 </span>
                                 {isCompleted ? (
-                                  <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-600 text-white shadow-2xs">
                                     Selesai
                                   </span>
                                 ) : isOngoing ? (
-                                  <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-100 text-sky-800 border border-sky-300 animate-pulse">
+                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-sky-600 text-white animate-pulse shadow-2xs">
                                     Sedang KBM
                                   </span>
+                                ) : sess.status === 'missed' ? (
+                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-rose-600 text-white shadow-2xs">
+                                    Jam Kosong
+                                  </span>
                                 ) : (
-                                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">
+                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-white shadow-2xs">
                                     Terjadwal
                                   </span>
                                 )}
@@ -1456,15 +1466,15 @@ export default function KepalaSekolahDashboardPage() {
                               </div>
 
                               <div className="flex items-center gap-2 pt-2 border-t border-emerald-100/80 dark:border-emerald-900/40">
-                                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-white font-black text-[10px]">
+                                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-white font-black text-[10px] shrink-0 shadow-2xs">
                                   {getInitials(sess.teacher_name || sess.guru)}
                                 </div>
                                 <div className="min-w-0 flex-1">
                                   <p className="text-xs font-black text-slate-800 dark:text-slate-100 truncate">
                                     {sess.teacher_name || sess.guru}
                                   </p>
-                                  <p className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold truncate">
-                                    {isCompleted ? 'Presensi Terekam' : isOngoing ? 'Hadir di Kelas' : 'Belum Presensi'}
+                                  <p className={`text-[10px] font-bold truncate ${isCompleted ? 'text-emerald-700 dark:text-emerald-400' : isOngoing ? 'text-sky-600 dark:text-sky-400' : sess.status === 'missed' ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400'}`}>
+                                    {isCompleted ? 'Presensi Terekam' : isOngoing ? 'Hadir di Kelas' : sess.status === 'missed' ? 'Melewati Jam Jadwal' : 'Menunggu Presensi'}
                                   </p>
                                 </div>
                               </div>
@@ -1477,7 +1487,7 @@ export default function KepalaSekolahDashboardPage() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedKbmSession(sess)}
-                                className="text-xs font-black text-blue-600 hover:text-blue-700 flex items-center gap-1 cursor-pointer"
+                                className="text-xs font-black text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 flex items-center gap-1 cursor-pointer"
                               >
                                 <span>Detail KBM</span>
                                 <ChevronRight className="h-3 w-3" />
@@ -2655,9 +2665,9 @@ export default function KepalaSekolahDashboardPage() {
                           className="h-full rounded-[22px] border-2 border-emerald-300 bg-white dark:bg-card-dark dark:border-emerald-700/80 dark:from-[#151D2A] dark:to-emerald-950/20 p-3.5 space-y-2.5 shadow-xs hover:border-emerald-400 hover:shadow-md hover:shadow-md shadow-emerald-500/10 transition-all flex flex-col justify-between"
                         >
                           <div className="flex items-center gap-3">
-                            <Avatar size="md" className="ring-2 ring-emerald-500/40 border-2 border-emerald-400/50 dark:border-emerald-500/40 shrink-0 shadow-xs">
+                            <Avatar size="md" className="ring-2 ring-emerald-500/40 border-2 border-emerald-500/50 shrink-0 shadow-xs">
                               {pPhoto && <AvatarImage src={pPhoto} alt={pName} />}
-                              <AvatarFallback className="h-full w-full rounded-full flex items-center justify-center bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-100 dark:from-emerald-950 dark:to-slate-900 text-emerald-700 dark:text-emerald-300 font-black text-xs border border-emerald-200/60 dark:border-emerald-800/60">
+                              <AvatarFallback className="h-full w-full rounded-full flex items-center justify-center bg-emerald-600 text-white font-black text-xs">
                                 <User className="size-4" />
                               </AvatarFallback>
                             </Avatar>
@@ -2671,10 +2681,10 @@ export default function KepalaSekolahDashboardPage() {
                             </div>
                           </div>
 
-                          {(pPhone || pEmail) && (
-                            <div className="pt-2 border-t border-emerald-100/80 dark:border-emerald-900/40 flex items-center justify-between text-[10.5px]">
-                              {pEmail && <span className="text-slate-400 truncate max-w-[130px]">{pEmail}</span>}
-                              {pPhone && <span className="text-slate-500 dark:text-slate-400 font-semibold truncate">{pPhone}</span>}
+                          {((pPhone && pPhone !== '-') || (pEmail && pEmail !== '-')) && (
+                            <div className="pt-2 border-t border-emerald-100/80 dark:border-emerald-900/40 flex items-center justify-between text-[10.5px] gap-2">
+                              {pEmail && pEmail !== '-' && <span className="text-slate-500 dark:text-slate-400 truncate max-w-[140px]">{pEmail}</span>}
+                              {pPhone && pPhone !== '-' && <span className="text-slate-600 dark:text-slate-300 font-bold truncate ml-auto">{pPhone}</span>}
                             </div>
                           )}
                         </div>

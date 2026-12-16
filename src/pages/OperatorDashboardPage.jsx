@@ -54,20 +54,20 @@ import {
 import { useAuthStore } from '../stores/authStore'
 
 const containerVariants = {
- hidden: { opacity: 0 },
- visible: {
- opacity: 1,
- transition: { staggerChildren: 0.08, delayChildren: 0.05 },
- },
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08, delayChildren: 0.05 },
+  },
 }
 
 const itemVariants = {
- hidden: { opacity: 0, y: 16 },
- visible: {
- opacity: 1,
- y: 0,
- transition: { type: 'spring', stiffness: 350, damping: 26 },
- },
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { type: 'spring', stiffness: 350, damping: 26 },
+  },
 }
 
 const MODERN_CARD_TONES = {
@@ -292,91 +292,91 @@ function ModernKpiCard({
 }
 
 export default function OperatorDashboardPage() {
- const navigate = useNavigate()
- const user = useAuthStore((state) => state.user)
- const [loading, setLoading] = useState(true)
- const [error, setError] = useState(null)
- const [data, setData] = useState(null)
- const [activeModal, setActiveModal] = useState(null)
+  const navigate = useNavigate()
+  const user = useAuthStore((state) => state.user)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+  const [data, setData] = useState(null)
+  const [activeModal, setActiveModal] = useState(null)
 
- const fetchDashboard = async () => {
- setLoading(true)
- setError(null)
- try {
- const res = await managementDashboardService.getOperator()
- if (res && res.data) {
- setData(res.data)
- } else {
- setError('Format respon server tidak valid.')
- }
- } catch (err) {
- console.error('Failed to load Operator dashboard:', err)
- setError(err.response?.data?.message || 'Gagal memuat data dashboard Operator.')
- } finally {
- setLoading(false)
- }
- }
+  const fetchDashboard = async () => {
+    setLoading(true)
+    setError(null)
+    try {
+      const res = await managementDashboardService.getOperator()
+      if (res && res.data) {
+        setData(res.data)
+      } else {
+        setError('Format respon server tidak valid.')
+      }
+    } catch (err) {
+      console.error('Failed to load Operator dashboard:', err)
+      setError(err.response?.data?.message || 'Gagal memuat data dashboard Operator.')
+    } finally {
+      setLoading(false)
+    }
+  }
 
- useEffect(() => {
- fetchDashboard()
- }, [])
+  useEffect(() => {
+    fetchDashboard()
+  }, [])
 
- if (loading && !data) return <SkeletonDashboard />
- if (error && !data) return <ErrorState message={error} onRetry={fetchDashboard} />
+  if (loading && !data) return <SkeletonDashboard />
+  if (error && !data) return <ErrorState message={error} onRetry={fetchDashboard} />
 
- const kpis = data?.kpis || {}
- const context = data?.context || {}
- const charts = data?.charts || {}
- const tables = data?.tables || {}
- const unitObj = context?.unit || null
- const unitLabel = unitObj?.nama || unitObj?.name || ''
- const userRoles = Array.isArray(user?.roles) ? user.roles.map((r) => (typeof r === 'string' ? r : r?.name || '')) : []
- const userPerms = Array.isArray(user?.permissions) ? user.permissions : []
- const isSuperOrAdmin =
-   Boolean(user?.is_superadmin) ||
-   userRoles.some((r) => ['Super Admin', 'Superadmin', 'Admin', 'Administrator'].includes(r))
- const canManageSettings = isSuperOrAdmin || userPerms.includes('sistem.pengaturan')
- const canManageHakAkses =
-   isSuperOrAdmin ||
-   userPerms.some((p) => ['sistem.hak_akses', 'employee.role_access.manage', 'permission.manage', 'role.manage'].includes(p))
+  const kpis = data?.kpis || {}
+  const context = data?.context || {}
+  const charts = data?.charts || {}
+  const tables = data?.tables || {}
+  const unitObj = context?.unit || null
+  const unitLabel = unitObj?.nama || unitObj?.name || ''
+  const userRoles = Array.isArray(user?.roles) ? user.roles.map((r) => (typeof r === 'string' ? r : r?.name || '')) : []
+  const userPerms = Array.isArray(user?.permissions) ? user.permissions : []
+  const isSuperOrAdmin =
+    Boolean(user?.is_superadmin) ||
+    userRoles.some((r) => ['Super Admin', 'Superadmin', 'Admin', 'Administrator'].includes(r))
+  const canManageSettings = isSuperOrAdmin || userPerms.includes('sistem.pengaturan')
+  const canManageHakAkses =
+    isSuperOrAdmin ||
+    userPerms.some((p) => ['sistem.hak_akses', 'employee.role_access.manage', 'permission.manage', 'role.manage'].includes(p))
 
- const formatNumber = (num) => (num !== undefined && num !== null ? Number(num).toLocaleString('id-ID') : '0')
+  const formatNumber = (num) => (num !== undefined && num !== null ? Number(num).toLocaleString('id-ID') : '0')
 
- const auditColumns = [
- {
- key: 'action',
- label: 'Aktivitas System Audit',
- render: (row) => <span className="font-extrabold text-slate-900 dark:text-white text-xs">{row.action}</span>,
- },
- {
- key: 'module',
- label: 'Modul', sortable: true,
- render: (row) => <AppBadge variant="info">{row.module || 'System'}</AppBadge>,
- },
- {
- key: 'user',
- label: 'Pengguna', sortable: true,
- render: (row) => <span className="font-semibold text-slate-700 dark:text-slate-300 text-xs">{row.user || 'Admin'}</span>,
- },
- {
- key: 'timestamp',
- label: 'Waktu', sortable: true,
- render: (row) => <span className="text-xs text-slate-500 font-medium font-mono">{row.timestamp}</span>,
- },
- ]
+  const auditColumns = [
+    {
+      key: 'action',
+      label: 'Aktivitas System Audit',
+      render: (row) => <span className="font-extrabold text-slate-900 dark:text-white text-xs">{row.action}</span>,
+    },
+    {
+      key: 'module',
+      label: 'Modul', sortable: true,
+      render: (row) => <AppBadge variant="info">{row.module || 'System'}</AppBadge>,
+    },
+    {
+      key: 'user',
+      label: 'Pengguna', sortable: true,
+      render: (row) => <span className="font-semibold text-slate-700 dark:text-slate-300 text-xs">{row.user || 'Admin'}</span>,
+    },
+    {
+      key: 'timestamp',
+      label: 'Waktu', sortable: true,
+      render: (row) => <span className="text-xs text-slate-500 font-medium font-mono">{row.timestamp}</span>,
+    },
+  ]
 
- return (
- <PageContainer maxW="7xl">
- <motion.div
- variants={containerVariants}
- initial="hidden"
- animate="visible"
- className="space-y-6 pb-12"
- >
- {/* ── Breadcrumb ── */}
- <motion.div variants={itemVariants}>
- <AppBreadcrumb items={[{ label: 'Dashboard Operator Sekolah' }]} />
- </motion.div>
+  return (
+    <PageContainer maxW="7xl">
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="space-y-6 pb-12"
+      >
+        {/* ── Breadcrumb ── */}
+        <motion.div variants={itemVariants}>
+          <AppBreadcrumb items={[{ label: 'Dashboard Operator Sekolah' }]} />
+        </motion.div>
 
         {/* ── Modern Hero Card HeroUI ── */}
         <motion.div variants={itemVariants} className="print:hidden">
@@ -422,205 +422,205 @@ export default function OperatorDashboardPage() {
           />
         </motion.div>
 
- {/* ── Section 1: KPI Summary Cards ── */}
- <motion.div variants={itemVariants}>
- <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
- <ModernKpiCard
- icon={Users}
- label="Total Pengguna Terdaftar"
- subtext="Akun pengguna dalam sistem"
- value={formatNumber(kpis.total_users?.total)}
- tag="Akun Sistem"
- tone="emerald"
- onClick={() => setActiveModal('total_users')}
- />
- <ModernKpiCard
- icon={BookOpen}
- label="Data Siswa Aktif"
- subtext="Santri & murid terdaftar"
- value={formatNumber(kpis.total_students?.total)}
- tag="Siswa"
- tone="blue"
- onClick={() => setActiveModal('total_students')}
- />
- <ModernKpiCard
- icon={Building2}
- label="Data Pegawai & Guru"
- subtext="Pendidik & staf kependidikan"
- value={formatNumber(kpis.total_employees?.total)}
- tag="SDM"
- tone="teal"
- onClick={() => setActiveModal('total_employees')}
- />
- <ModernKpiCard
- icon={CheckCircle2}
- label="Kelas Aktif Terkelola"
- subtext="Rombel aktif beroperasi"
- value={formatNumber(kpis.active_classes?.total)}
- tag="Kelas"
- tone="amber"
- onClick={() => navigate('/dashboard/master/kelas')}
- />
- </div>
- </motion.div>
+        {/* ── Section 1: KPI Summary Cards ── */}
+        <motion.div variants={itemVariants}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <ModernKpiCard
+              icon={Users}
+              label="Total Pengguna Terdaftar"
+              subtext="Akun pengguna dalam sistem"
+              value={formatNumber(kpis.total_users?.total)}
+              tag="Akun Sistem"
+              tone="emerald"
+              onClick={() => setActiveModal('total_users')}
+            />
+            <ModernKpiCard
+              icon={BookOpen}
+              label="Data Siswa Aktif"
+              subtext="Santri & murid terdaftar"
+              value={formatNumber(kpis.total_students?.total)}
+              tag="Siswa"
+              tone="blue"
+              onClick={() => setActiveModal('total_students')}
+            />
+            <ModernKpiCard
+              icon={Building2}
+              label="Data Pegawai & Guru"
+              subtext="Pendidik & staf kependidikan"
+              value={formatNumber(kpis.total_employees?.total)}
+              tag="SDM"
+              tone="teal"
+              onClick={() => setActiveModal('total_employees')}
+            />
+            <ModernKpiCard
+              icon={CheckCircle2}
+              label="Kelas Aktif Terkelola"
+              subtext="Rombel aktif beroperasi"
+              value={formatNumber(kpis.active_classes?.total)}
+              tag="Kelas"
+              tone="amber"
+              onClick={() => navigate('/dashboard/master/kelas')}
+            />
+          </div>
+        </motion.div>
 
- {/* ── Section 2: Quick Action Bar ── */}
- <motion.div
- variants={itemVariants}
- className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 sm:p-6 shadow-sm dark:bg-[#1B2433]"
- >
- <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
- <div className="flex items-center gap-3">
- <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
- <Sparkles className="size-5 text-white" />
- </div>
- <div>
- <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
- Aksi Pintas Operator Sekolah
- </h3>
- <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
- Akses cepat pemeliharaan master data dan otorisasi aplikasi
- </p>
- </div>
- </div>
+        {/* ── Section 2: Quick Action Bar ── */}
+        <motion.div
+          variants={itemVariants}
+          className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 sm:p-6 shadow-sm dark:bg-[#1B2433]"
+        >
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-3">
+              <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+                <Sparkles className="size-5 text-white" />
+              </div>
+              <div>
+                <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                  Aksi Pintas Operator Sekolah
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  Akses cepat pemeliharaan master data dan otorisasi aplikasi
+                </p>
+              </div>
+            </div>
 
- <div className="flex flex-wrap items-center gap-2">
- <button
- type="button"
- onClick={() => navigate('/dashboard/master/siswa')}
- className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer active:scale-95"
- >
- <Database className="size-3.5 text-white" />
- <span>Master Siswa</span>
- </button>
- <button
- type="button"
- onClick={() => navigate('/dashboard/master/kelas')}
- className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition cursor-pointer active:scale-95"
- >
- <CheckCircle2 className="size-3.5 text-white" />
- <span>Master Kelas</span>
- </button>
- {canManageSettings && (
- <button
- type="button"
- onClick={() => navigate('/dashboard/pengaturan')}
- className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition cursor-pointer active:scale-95"
- >
- <Settings className="size-3.5 text-white" />
- <span>Pengaturan Sistem</span>
- </button>
- )}
- {canManageHakAkses && (
- <button
- type="button"
- onClick={() => navigate('/dashboard/hak-akses')}
- className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer active:scale-95"
- >
- <ShieldCheck className="size-3.5 text-white" />
- <span>Hak Akses &amp; Peran</span>
- </button>
- )}
- <button
- type="button"
- onClick={() => navigate('/dashboard/notifications')}
- className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition cursor-pointer active:scale-95"
- >
- <Activity className="size-3.5 text-white" />
- <span>Riwayat Notifikasi</span>
- </button>
- </div>
- </div>
- </motion.div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => navigate('/dashboard/master/siswa')}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer active:scale-95"
+              >
+                <Database className="size-3.5 text-white" />
+                <span>Master Siswa</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/dashboard/master/kelas')}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition cursor-pointer active:scale-95"
+              >
+                <CheckCircle2 className="size-3.5 text-white" />
+                <span>Master Kelas</span>
+              </button>
+              {canManageSettings && (
+                <button
+                  type="button"
+                  onClick={() => navigate('/dashboard/pengaturan')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition cursor-pointer active:scale-95"
+                >
+                  <Settings className="size-3.5 text-white" />
+                  <span>Pengaturan Sistem</span>
+                </button>
+              )}
+              {canManageHakAkses && (
+                <button
+                  type="button"
+                  onClick={() => navigate('/dashboard/hak-akses')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer active:scale-95"
+                >
+                  <ShieldCheck className="size-3.5 text-white" />
+                  <span>Hak Akses &amp; Peran</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => navigate('/dashboard/notifications')}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition cursor-pointer active:scale-95"
+              >
+                <Activity className="size-3.5 text-white" />
+                <span>Riwayat Notifikasi</span>
+              </button>
+            </div>
+          </div>
+        </motion.div>
 
- {/* ── Section 3: Data Density Chart & Audit Log Table ── */}
- <motion.div variants={itemVariants} className="space-y-4">
- <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
- {/* Visual Analytics Chart */}
- <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] flex flex-col justify-between">
- <div>
- <div className="flex items-center justify-between p-4 sm:p-5 -mx-5 -mt-5 mb-4 sm:-mx-6 sm:-mt-6 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
- <div className="flex items-center gap-2.5">
- <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
- <BarChart3 className="size-4 text-white" />
- </div>
- <div>
- <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
- Volume Master Data
- </h3>
- <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
- Kepadatan data tersimpan pada sistem
- </p>
- </div>
- </div>
- </div>
+        {/* ── Section 3: Data Density Chart & Audit Log Table ── */}
+        <motion.div variants={itemVariants} className="space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+            {/* Visual Analytics Chart */}
+            <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between p-4 sm:p-5 -mx-5 -mt-5 mb-4 sm:-mx-6 sm:-mt-6 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+                      <BarChart3 className="size-4 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                        Volume Master Data
+                      </h3>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                        Kepadatan data tersimpan pada sistem
+                      </p>
+                    </div>
+                  </div>
+                </div>
 
- <div className="h-64 w-full pt-2">
- <ResponsiveContainer width="100%" height="100%">
- <BarChart data={charts.data_density || []}>
- <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
- <XAxis dataKey="name" stroke="#888888" fontSize={11} />
- <YAxis stroke="#888888" fontSize={11} />
- <Tooltip
- content={({ active, payload, label }) => {
- if (!active || !payload?.length) return null
- return (
- <div className="rounded-xl border-2 border-emerald-300 bg-white px-3 py-2 shadow-lg dark:border-emerald-700 dark:bg-slate-900">
- <p className="text-xs font-black text-slate-900 dark:text-white">{label}</p>
- <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
- Jumlah Record: {Number(payload[0]?.value ?? 0).toLocaleString('id-ID')}
- </p>
- </div>
- )
- }}
- />
- <Bar dataKey="total" fill="#10B981" radius={[6, 6, 0, 0]} name="Jumlah Record" />
- </BarChart>
- </ResponsiveContainer>
- </div>
- </div>
- </div>
+                <div className="h-64 w-full pt-2">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={charts.data_density || []}>
+                      <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
+                      <XAxis dataKey="name" stroke="#888888" fontSize={11} />
+                      <YAxis stroke="#888888" fontSize={11} />
+                      <Tooltip
+                        content={({ active, payload, label }) => {
+                          if (!active || !payload?.length) return null
+                          return (
+                            <div className="rounded-xl border-2 border-emerald-300 bg-white px-3 py-2 shadow-lg dark:border-emerald-700 dark:bg-slate-900">
+                              <p className="text-xs font-black text-slate-900 dark:text-white">{label}</p>
+                              <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                                Jumlah Record: {Number(payload[0]?.value ?? 0).toLocaleString('id-ID')}
+                              </p>
+                            </div>
+                          )
+                        }}
+                      />
+                      <Bar dataKey="total" fill="#10B981" radius={[6, 6, 0, 0]} name="Jumlah Record" />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
 
- {/* Audit Log Table Container */}
- <div className="lg:col-span-2 relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-card-dark">
- <div className="p-4 sm:p-5 flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
- <div className="flex items-center gap-2.5">
- <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
- <FileText className="size-4 text-white" />
- </div>
- <div>
- <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
- Riwayat Aktivitas Operator
- </h3>
- <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
- Catatan riwayat pengubahan data dan otorisasi sistem
- </p>
- </div>
- </div>
- </div>
+            {/* Audit Log Table Container */}
+            <div className="lg:col-span-2 relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-card-dark">
+              <div className="p-4 sm:p-5 flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+                    <FileText className="size-4 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                      Riwayat Aktivitas Operator
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                      Catatan riwayat pengubahan data dan otorisasi sistem
+                    </p>
+                  </div>
+                </div>
+              </div>
 
- <div className="p-4 sm:p-5">
- <AppDataTable
- data={tables.recent_activities || []}
- columns={auditColumns}
- keyField="timestamp"
- searchPlaceholder="Cari riwayat aktivitas operator..."
- />
- </div>
- </div>
- </div>
- </motion.div>
+              <div className="p-4 sm:p-5">
+                <AppDataTable
+                  data={tables.recent_activities || []}
+                  columns={auditColumns}
+                  keyField="timestamp"
+                  searchPlaceholder="Cari riwayat aktivitas operator..."
+                />
+              </div>
+            </div>
+          </div>
+        </motion.div>
 
- {/* ── KPI Detail Modal ── */}
- <ModalErrorBoundary onClose={() => setActiveModal(null)}>
- <KpiQuickViewModal
- type={activeModal}
- isOpen={Boolean(activeModal)}
- onClose={() => setActiveModal(null)}
- initialUnitId={unitObj?.id || user?.unit_id || user?.education_unit_id}
- />
- </ModalErrorBoundary>
- </motion.div>
- </PageContainer>
- )
+        {/* ── KPI Detail Modal ── */}
+        <ModalErrorBoundary onClose={() => setActiveModal(null)}>
+          <KpiQuickViewModal
+            type={activeModal}
+            isOpen={Boolean(activeModal)}
+            onClose={() => setActiveModal(null)}
+            initialUnitId={unitObj?.id || user?.unit_id || user?.education_unit_id}
+          />
+        </ModalErrorBoundary>
+      </motion.div>
+    </PageContainer>
+  )
 }
