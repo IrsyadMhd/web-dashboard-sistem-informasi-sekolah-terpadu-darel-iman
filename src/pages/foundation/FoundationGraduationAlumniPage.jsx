@@ -335,7 +335,11 @@ export function FoundationGraduationAlumniPage() {
   )
 
   return (
- <MasterDataPage hideBreadcrumb className="foundation-graduation-page">
+ <MasterDataPage
+ title="Kelulusan & Alumni Yayasan"
+ description="Rekapitulasi data alumni, lulusan terbaru, dan distribusi kelulusan lintas seluruh unit pendidikan."
+ className="foundation-graduation-page"
+ >
  {/* Stat Cards Ringkasan Alumni */}
  <MasterStatsGrid>
  <MasterStatCard icon={Sparkles} label={activeTab === 'alumni' ? 'Total Alumni' : 'Total Kelulusan'} value={totalData} description={activeTab === 'alumni' ? 'Terdata di sistem' : 'Siswa berstatus tidak aktif'} variant="success" delay={40} onClick={() => setActiveKpiModal(activeTab)} />

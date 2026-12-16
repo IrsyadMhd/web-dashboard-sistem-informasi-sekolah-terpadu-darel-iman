@@ -548,7 +548,7 @@ export default function LaporanSiswaPage() {
  ], [daftarKelas])
 
  const genderOptions = useMemo(() => [
- { value: 'semua', label: 'Semua Gender' },
+ { value: 'semua', label: 'Semua Jenis Kelamin' },
  { value: 'L', label: 'Laki-laki (L)' },
  { value: 'P', label: 'Perempuan (P)' },
  ], [])
