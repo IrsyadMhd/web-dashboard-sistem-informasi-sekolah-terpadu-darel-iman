@@ -17,6 +17,7 @@ import {
   GraduationCap,
   RefreshCcw,
   ShieldAlert,
+  ShieldCheck,
   Sparkles,
   TrendingUp,
   UserCheck,
