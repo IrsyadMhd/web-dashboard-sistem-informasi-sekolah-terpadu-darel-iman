@@ -3,6 +3,7 @@ import PropTypes from 'prop-types'
 import { Avatar as HeroAvatar, AvatarGroup as HeroAvatarGroup } from '@heroui/react'
 import { User } from 'lucide-react'
 import { cn } from '../../lib/utils'
+import IslamicAvatarIcon, { resolveIslamicAvatar } from './IslamicAvatarIcon'
 
 const sizeMap = {
 	xs: 'size-6 text-[10px]',
@@ -50,14 +51,18 @@ export function getInitialsFromName(name) {
 	return (parts[0][0] + parts[1][0]).toUpperCase()
 }
 
-export function Avatar({ className, size = 'md', src, name, children, ...props }) {
+export function Avatar({ className, size = 'md', src, name, gender = null, category = null, hubungan = null, children, ...props }) {
 	const [imgError, setImgError] = React.useState(false)
 	React.useEffect(() => {
 		setImgError(false)
 	}, [src])
 
 	const hasValidSrc = Boolean(src) && !imgError
-	const toneGrad = getDeterministicGradient(name)
+	const islamicAvatar = React.useMemo(
+		() => resolveIslamicAvatar({ gender, category, hubungan }),
+		[gender, category, hubungan],
+	)
+	const toneGrad = islamicAvatar ? islamicAvatar.gradient : getDeterministicGradient(name)
 	const initials = getInitialsFromName(name)
 
 	return (
@@ -68,6 +73,7 @@ export function Avatar({ className, size = 'md', src, name, children, ...props }
 				sizeMap[size] || sizeMap.md,
 				className
 			)}
+			data-avatar-variant={!hasValidSrc ? (islamicAvatar?.variant || (initials ? 'initials' : 'generic')) : undefined}
 			{...props}
 		>
 			{hasValidSrc ? (
@@ -78,7 +84,14 @@ export function Avatar({ className, size = 'md', src, name, children, ...props }
 					className="h-full w-full object-cover rounded-full overflow-hidden"
 				/>
 			) : (
-				children || (initials ? <span>{initials}</span> : <User className="size-1/2 text-white" />)
+				children ||
+				(islamicAvatar ? (
+					<IslamicAvatarIcon variant={islamicAvatar.variant} className="h-[78%] w-[78%] text-white" />
+				) : initials ? (
+					<span>{initials}</span>
+				) : (
+					<User className="size-1/2 text-white" />
+				))
 			)}
 		</div>
 	)
@@ -159,6 +172,9 @@ Avatar.propTypes = {
 	size: PropTypes.string,
 	src: PropTypes.string,
 	name: PropTypes.string,
+	gender: PropTypes.string,
+	category: PropTypes.string,
+	hubungan: PropTypes.string,
 	children: PropTypes.node,
 }
 

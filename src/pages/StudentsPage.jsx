@@ -1879,6 +1879,8 @@ export default function StudentsPage() {
                             <PersonIdentityCell
                               src={item.foto}
                               name={item.nama}
+                              gender={item.gender || item.jenis_kelamin || item.raw?.jenis_kelamin}
+                              category="student"
                               subtitle={`NIS ${item.nis} · NISN ${item.nisn || '-'}${item.raw?.sipdei_payment_id ? ` · SIPDEI ${item.raw.sipdei_payment_id}` : ''}`}
                             />
                             {item.orangTua && (
@@ -2037,7 +2039,14 @@ export default function StudentsPage() {
                   <div className="lg:col-span-4 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-xs space-y-4 text-xs">
                     {/* Photo + Name + Status */}
                     <div className="flex items-start gap-3">
-                      <PersonAvatar src={selectedStudent.foto} name={selectedStudent.nama} size="detail" className="border border-emerald-200/80 dark:border-emerald-800/60 shadow" />
+                      <PersonAvatar
+                        src={selectedStudent.foto}
+                        name={selectedStudent.nama}
+                        gender={selectedStudent.gender || selectedStudent.jenis_kelamin || selectedStudent.raw?.jenis_kelamin}
+                        category="student"
+                        size="detail"
+                        className="border border-emerald-200/80 dark:border-emerald-800/60 shadow"
+                      />
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <h3 className="text-sm font-extrabold text-slate-900 leading-tight">{selectedStudent.nama}</h3>
@@ -2544,7 +2553,7 @@ export default function StudentsPage() {
                           <TableRow key={idx} className="hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30 transition-colors">
                             <TableCell className="py-2 px-3 font-mono font-medium text-slate-700 dark:text-slate-300">{row.nis}</TableCell>
                             <TableCell className="py-2 px-3 font-mono text-slate-500 dark:text-slate-400">{row.nisn}</TableCell>
-                            <TableCell className="py-2 px-3 font-bold text-slate-900 dark:text-emerald-600">{row.nama}</TableCell>
+                            <TableCell className="py-2 px-3 font-bold text-slate-900 dark:text-slate-100">{row.nama}</TableCell>
                             <TableCell className="py-2 px-3 text-slate-600 dark:text-slate-300">{row.gender}</TableCell>
                             <TableCell className="py-2 px-3 text-slate-600 dark:text-slate-300">{row.unit}</TableCell>
                             <TableCell className="py-2 px-3 font-semibold text-emerald-700 dark:text-emerald-400">{row.kelas}</TableCell>
@@ -2678,7 +2687,7 @@ export default function StudentsPage() {
                             <TableRow key={idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
                               <TableCell className="px-3 py-2 font-mono text-slate-500">{item.baris}</TableCell>
                               <TableCell className="px-3 py-2 font-mono font-bold text-slate-800 dark:text-slate-200">{item.kode || '-'}</TableCell>
-                              <TableCell className="px-3 py-2 font-semibold text-slate-900 dark:text-emerald-600">{item.nama}</TableCell>
+                              <TableCell className="px-3 py-2 font-semibold text-slate-900 dark:text-slate-100">{item.nama}</TableCell>
                               <TableCell className="px-3 py-2">
                                 <span className={cn(
                                   "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold",
@@ -2877,7 +2886,13 @@ export default function StudentsPage() {
                           <TableRow key={std.id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
                             <TableCell className="p-3">
                               <div className="flex items-center gap-3">
-                                <PersonAvatar src={std.foto} name={std.nama} size="sm" />
+                                <PersonAvatar
+                                  src={std.foto}
+                                  name={std.nama}
+                                  gender={std.gender || std.jenis_kelamin || std.raw?.jenis_kelamin}
+                                  category="student"
+                                  size="sm"
+                                />
                                 <div>
                                   <p className="font-bold text-slate-900 dark:text-white">{std.nama}</p>
                                   <p className="font-mono text-[10px] text-slate-400">NIS: {std.nis} | NISN: {std.nisn}</p>
@@ -3131,6 +3146,8 @@ export default function StudentsPage() {
                   <PersonAvatar
                     name={studentToMutate.name || studentToMutate.full_name}
                     src={resolveAvatarUrl(studentToMutate.foto_url || studentToMutate.avatar)}
+                    gender={studentToMutate.gender || studentToMutate.jenis_kelamin || studentToMutate.raw?.jenis_kelamin}
+                    category="student"
                     size="md"
                     className="rounded-xl border border-emerald-200/80 shadow-sm"
                   />
@@ -3250,6 +3267,8 @@ export default function StudentsPage() {
                         <PersonAvatar
                           name={student.nama_lengkap || student.nama || student.full_name || 'Siswa'}
                           src={resolveAvatarUrl(student.foto_url || student.avatar)}
+                          gender={student.gender || student.jenis_kelamin}
+                          category="student"
                           size="md"
                           className="rounded-xl border border-emerald-200/80 shadow-sm shrink-0"
                         />
@@ -3462,6 +3481,8 @@ export default function StudentsPage() {
                     <PersonAvatar
                       src={deleteTarget.foto || deleteTarget.foto_url}
                       name={deleteTarget.nama || deleteTarget.full_name}
+                      gender={deleteTarget.gender || deleteTarget.jenis_kelamin || deleteTarget.raw?.jenis_kelamin}
+                      category="student"
                       size="sm"
                       className="border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm"
                     />

@@ -2140,6 +2140,8 @@ export default function EducationUnitsPage() {
                                   <PersonIdentityCell
                                     src={guru.foto || guru.avatar}
                                     name={guru.nama_lengkap || guru.nama || guru.name}
+                                    gender={guru.jenis_kelamin || guru.gender}
+                                    category="staff"
                                     subtitle={guru.position?.name || guru.jabatan || 'Guru / Pendidik'}
                                   />
                                   <HeroStatusBadge active={guru.is_active !== false} />
@@ -2162,6 +2164,8 @@ export default function EducationUnitsPage() {
                                   <PersonIdentityCell
                                     src={siswa.foto}
                                     name={siswa.nama || siswa.full_name}
+                                    gender={siswa.jenis_kelamin || siswa.gender}
+                                    category="student"
                                     subtitle={`NIS: ${siswa.nis || '-'}`}
                                   />
                                   <HeroStatusBadge active={siswa.is_active !== false} />
@@ -3650,7 +3654,7 @@ export default function EducationUnitsPage() {
                             {importPreviewData.map((r, i) => (
                               <TableRow key={i} className="hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30 transition-colors">
                                 <TableCell className="px-3 py-2 font-mono font-semibold text-slate-700 dark:text-slate-300">{r.kode}</TableCell>
-                                <TableCell className="px-3 py-2 font-medium text-slate-900 dark:text-emerald-600">{r.nama}</TableCell>
+                                <TableCell className="px-3 py-2 font-medium text-slate-900 dark:text-slate-100">{r.nama}</TableCell>
                                 <TableCell className="px-3 py-2 text-slate-600 dark:text-slate-300">{r.tingkat}</TableCell>
                                 <TableCell className="px-3 py-2">
                                   <span className={cn(
@@ -3792,7 +3796,7 @@ export default function EducationUnitsPage() {
                               <TableRow key={idx} className="hover:bg-emerald-50/40 transition-colors dark:hover:bg-emerald-950/30">
                                 <TableCell className="px-3 py-2 font-mono text-slate-500">{item.baris}</TableCell>
                                 <TableCell className="px-3 py-2 font-mono font-bold text-slate-800 dark:text-slate-200">{item.kode || '-'}</TableCell>
-                                <TableCell className="px-3 py-2 font-semibold text-slate-900 dark:text-emerald-600">{item.nama}</TableCell>
+                                <TableCell className="px-3 py-2 font-semibold text-slate-900 dark:text-slate-100">{item.nama}</TableCell>
                                 <TableCell className="px-3 py-2">
                                   <span className={cn(
                                     "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold",

@@ -734,6 +734,8 @@ export default function SuperAdminDashboardPage() {
                                         >
                                             <Avatar
                                                 name={userItem.name}
+                                                gender={userItem.jenis_kelamin || userItem.gender}
+                                                category="staff"
                                                 className="size-10 rounded-xl font-black text-xs shrink-0 shadow-xs group-hover:scale-105 transition-transform mt-0.5"
                                             />
                                             <div className="min-w-0 flex-1">
@@ -1323,6 +1325,8 @@ export default function SuperAdminDashboardPage() {
                             <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border-2 border-emerald-200 dark:border-emerald-800/70">
                                 <Avatar
                                     name={selectedLoginAudit.name}
+                                    gender={selectedLoginAudit.jenis_kelamin || selectedLoginAudit.gender}
+                                    category="staff"
                                     className="size-14 rounded-xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white font-black text-lg shadow-md shadow-emerald-600/25 shrink-0"
                                 />
                                 <div className="min-w-0 flex-1">

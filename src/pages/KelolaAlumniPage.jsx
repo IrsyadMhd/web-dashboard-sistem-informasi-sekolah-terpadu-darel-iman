@@ -198,6 +198,8 @@ function AlumniHoverCard({ row, children }) {
  <PersonIdentityCell
  src={row.photo || row.avatar || row.foto}
  name={row.full_name || row.nama || '-'}
+ gender={row.jenis_kelamin || row.gender}
+ category="student"
  subtitle={`NIS: ${row.nis || row.nisn || '-'}`}
  />
  </div>
@@ -2691,6 +2693,8 @@ export default function KelolaAlumniPage() {
  <PersonIdentityCell
  name={sName}
  subtitle={sNis !== '-' ? `NIS: ${sNis}` : 'Siswa'}
+ gender={row.jenis_kelamin || row.gender}
+ category="student"
  src={row.photo_url || row.avatar_url || row.foto}
  />
  </td>
@@ -3339,6 +3343,8 @@ export default function KelolaAlumniPage() {
  <PersonIdentityCell
  src={row.photo || row.avatar || row.foto}
  name={row.full_name || row.nama || '-'}
+ gender={row.jenis_kelamin || row.gender}
+ category="student"
  subtitle={`NIS: ${row.nis || row.nisn || '-'}`}
  />
  </td>
@@ -3490,6 +3496,8 @@ export default function KelolaAlumniPage() {
  <PersonIdentityCell
  src={selectedAlumniDetail.photo || selectedAlumniDetail.avatar || selectedAlumniDetail.foto}
  name={selectedAlumniDetail.full_name || selectedAlumniDetail.nama || '-'}
+ gender={selectedAlumniDetail.jenis_kelamin || selectedAlumniDetail.gender}
+ category="student"
  subtitle={`NIS: ${selectedAlumniDetail.nis || selectedAlumniDetail.nisn || '-'}`}
  className="flex-1"
  />

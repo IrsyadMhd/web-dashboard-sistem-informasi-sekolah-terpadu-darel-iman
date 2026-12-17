@@ -843,7 +843,7 @@ export default function MasterJabatanPage() {
                 </HoverCardTrigger>
                 <HoverCardContent className="w-64 p-3.5 border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:border-emerald-800/60 dark:bg-card-dark shadow-xl rounded-xl">
                   <div className="flex items-center gap-2.5 mb-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs">
                       <FaSitemap className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
@@ -1567,7 +1567,7 @@ export default function MasterJabatanPage() {
                             </td>
                             <td className="px-4 py-3">
                               <div className="space-y-0.5">
-                                <span className="inline-flex rounded-lg bg-slate-100 px-2 py-0.5 text-[10px] font-bold dark:bg-slate-800">
+                                <span className="inline-flex rounded-lg bg-slate-700 px-2 py-0.5 text-[10px] font-bold text-white shadow-2xs dark:bg-slate-700">
                                   {item.satuan_kerja || '-'}
                                 </span>
                                 <p className="text-[10px] text-slate-500">{item.unit_sekolah?.nama || item.unit_sekolah?.name || 'Semua Unit'}</p>

@@ -1723,6 +1723,8 @@ export default function LaporanSiswaPage() {
                           <PersonIdentityCell
                             src={item.foto_url}
                             name={item.nama}
+                            gender={item.jenis_kelamin || item.jk || item.gender}
+                            category="student"
                             subtitle={item.nis ? `NIS: ${item.nis} • ${item.jenis_kelamin || item.jk || '-'}` : null}
                           />
                         </HoverCardTrigger>
@@ -2452,7 +2454,7 @@ export default function LaporanSiswaPage() {
 
  return (
  <TableRow key={item.id || idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20">
- <TableCell className="font-extrabold text-slate-900 dark:text-emerald-600">
+ <TableCell className="font-extrabold text-slate-900 dark:text-slate-100">
  {studentName}
  </TableCell>
  <TableCell className="text-center">

@@ -1652,6 +1652,8 @@ export default function DashboardLayout() {
                     <PersonAvatar
                       src={user?.photo_url || user?.avatar_url || user?.avatar || user?.photo || user?.profile_photo_url}
                       name={namaTampil}
+                      gender={user?.jenis_kelamin || user?.gender || user?.employee?.jenis_kelamin}
+                      category="staff"
                       size="sm"
                       className="border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 shadow-sm"
                     />
@@ -1931,6 +1933,8 @@ export default function DashboardLayout() {
                   <PersonAvatar
                     src={user?.photo_url || user?.avatar_url || user?.avatar || user?.photo || user?.profile_photo_url}
                     name={namaTampil}
+                    gender={user?.jenis_kelamin || user?.gender || user?.employee?.jenis_kelamin}
+                    category="staff"
                     size="table"
                     shape="square"
                     alt={`Foto profil ${namaTampil}`}
@@ -1966,6 +1970,8 @@ export default function DashboardLayout() {
                             <PersonAvatar
                               src={user?.photo_url || user?.avatar_url || user?.avatar || user?.photo || user?.profile_photo_url}
                               name={namaTampil}
+                              gender={user?.jenis_kelamin || user?.gender || user?.employee?.jenis_kelamin}
+                              category="staff"
                               size="card"
                               shape="square"
                               alt={`Foto profil ${namaTampil}`}

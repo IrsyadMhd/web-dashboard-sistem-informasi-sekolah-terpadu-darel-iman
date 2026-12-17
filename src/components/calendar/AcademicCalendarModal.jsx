@@ -1104,7 +1104,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                 {dateRangeDisplay?.title}
                             </h3>
                             {dateRangeDisplay?.badge && (
-                                <span className="shrink-0 whitespace-nowrap rounded-md bg-emerald-100/80 border border-emerald-200/80 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-sky-950/60 dark:text-sky-300">
+                                <span className="shrink-0 whitespace-nowrap rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                                     {dateRangeDisplay.badge}
                                 </span>
                             )}
@@ -1950,7 +1950,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                                                 <span className="text-xs font-black text-slate-900 dark:text-white">
                                                                     {monthNames[mIdx]} {semYear}
                                                                 </span>
-                                                                <span className="rounded-lg bg-emerald-100 px-2 py-0.5 text-[10px] font-black text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                                                                <span className="rounded-lg bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white shadow-2xs">
                                                                     {mEvts.length}
                                                                 </span>
                                                             </div>
@@ -1997,7 +1997,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                                         <span className="text-xs font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                                                             {grp.label}
                                                         </span>
-                                                        <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-black text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                                                        <span className="rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white shadow-2xs">
                                                             {grp.items.length} Agenda
                                                         </span>
                                                     </div>
@@ -2233,7 +2233,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                         Seluruh Kegiatan
                                     </h4>
                                 </div>
-                                <span className="rounded-lg bg-emerald-100 px-2 py-0.5 text-[10px] font-black text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                                <span className="rounded-lg bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white shadow-2xs">
                                     {filteredEventsList.length}
                                 </span>
                             </div>
@@ -2417,7 +2417,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                                         </span>
                                                     )}
                                                     {currentDetailEvent.isRuleChange && (
-                                                        <span className="inline-flex items-center px-2 py-0.5 rounded-md border border-indigo-300 bg-indigo-50 text-indigo-800 dark:border-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 text-[10px] font-bold">
+                                                        <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-bold shadow-2xs">
                                                             Perubahan Aturan
                                                         </span>
                                                     )}
@@ -2593,7 +2593,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                                     </div>
                                                     <div className="flex items-center justify-between">
                                                         <span className="font-bold text-slate-500 dark:text-slate-400">Status Agenda:</span>
-                                                        <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
+                                                        <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-600 text-white shadow-2xs">
                                                             {currentDetailEvent.status || 'Aktif'}
                                                         </span>
                                                     </div>

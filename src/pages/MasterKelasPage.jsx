@@ -1288,6 +1288,8 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
         <PersonIdentityCell
           src={item.wali_kelas?.photo_url || item.wali_kelas?.avatar_url || item.wali_kelas?.foto}
           name={item.wali_kelas?.nama_tampil || item.wali_kelas?.nama_lengkap || item.wali_kelas?.name || 'Belum diatur'}
+          gender={item.wali_kelas?.jenis_kelamin || item.wali_kelas?.gender}
+          category="staff"
           subtitle={item.wali_kelas?.niy ? `NIY ${item.wali_kelas.niy}` : 'Wali kelas'}
         />
       ),
@@ -1535,7 +1537,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  {importPreviewData.map((r, i) => (
  <TableRow key={i} className="hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30 transition-colors">
  <TableCell className="px-3 py-2 font-mono font-semibold text-slate-700 dark:text-slate-300">{r.kode}</TableCell>
- <TableCell className="px-3 py-2 font-medium text-slate-900 dark:text-emerald-600">{r.nama}</TableCell>
+ <TableCell className="px-3 py-2 font-medium text-slate-900 dark:text-slate-100">{r.nama}</TableCell>
  <TableCell className="px-3 py-2 text-slate-600 dark:text-slate-300">{r.tingkat}</TableCell>
  <TableCell className="px-3 py-2">
  <span className={cn(
@@ -1686,7 +1688,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <TableRow key={idx} className="hover:bg-emerald-50/40 transition-colors dark:hover:bg-emerald-950/30">
  <TableCell className="px-3 py-2 font-mono text-slate-500">{item.baris}</TableCell>
  <TableCell className="px-3 py-2 font-mono font-bold text-slate-800 dark:text-slate-200">{item.kode}</TableCell>
- <TableCell className="px-3 py-2 font-semibold text-slate-900 dark:text-emerald-600">{item.nama}</TableCell>
+ <TableCell className="px-3 py-2 font-semibold text-slate-900 dark:text-slate-100">{item.nama}</TableCell>
  <TableCell className="px-3 py-2">
  <span className={cn(
  "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold",
@@ -2662,6 +2664,8 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <PersonAvatar
  src={selectedKelasSiswa.wali_kelas?.photo_url || selectedKelasSiswa.wali_kelas?.avatar_url || selectedKelasSiswa.wali_kelas?.foto}
  name={selectedKelasSiswa.wali_kelas?.nama_tampil || selectedKelasSiswa.wali_kelas?.name || 'Belum Ditugaskan'}
+ gender={selectedKelasSiswa.wali_kelas?.jenis_kelamin || selectedKelasSiswa.wali_kelas?.gender}
+ category="staff"
  size="detail"
  />
  <div>
@@ -2802,6 +2806,8 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <PersonIdentityCell
  src={siswaItem.photo_url || siswaItem.photo}
  name={siswaItem.full_name || siswaItem.nama || 'Siswa'}
+ gender={siswaItem.jenis_kelamin || siswaItem.gender}
+ category="student"
  />
  </TableCell>
  <TableCell className="py-3 px-4">

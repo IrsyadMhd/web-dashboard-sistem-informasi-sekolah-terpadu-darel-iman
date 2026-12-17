@@ -370,6 +370,9 @@ export default function ParentsPage() {
                       <PersonIdentityCell
                         src={parent.photo_url || parent.avatar_url || parent.foto}
                         name={parent.nama}
+                        gender={parent.jenis_kelamin || parent.gender}
+                        hubungan={parent.hubungan}
+                        category="parent"
                         subtitle={parent.email !== '-' ? parent.email : (parent.nik !== '-' ? `NIK: ${parent.nik}` : '')}
                       />
                       <MasterBadge
@@ -447,6 +450,9 @@ export default function ParentsPage() {
  <PersonAvatar
  src={selectedParent.photo_url || selectedParent.avatar_url || selectedParent.foto}
  name={selectedParent.nama}
+ gender={selectedParent.jenis_kelamin || selectedParent.gender}
+ hubungan={selectedParent.hubungan}
+ category="parent"
  size="card"
  />
  <div>

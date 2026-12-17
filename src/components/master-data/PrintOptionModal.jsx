@@ -200,7 +200,7 @@ export function PrintOptionModal({
                     </div>
                   </div>
                 </div>
-                <span className="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/80 text-[#047857] dark:text-emerald-300 font-black text-[10px] tracking-wider uppercase border border-emerald-200/80 dark:border-emerald-800/60">
+                <span className="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-black text-[10px] tracking-wider uppercase shadow-xs">
                   {currentUnit.isUnitScope !== false ? currentUnit.unitType : 'PUSAT / YAYASAN'}
                 </span>
               </div>

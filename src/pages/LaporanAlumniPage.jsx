@@ -1378,7 +1378,7 @@ export default function LaporanAlumniPage() {
                             {index + 1}
                           </TableCell>
 
-                          <TableCell className="text-left font-extrabold text-slate-900 dark:text-emerald-600 text-xs">
+                          <TableCell className="text-left font-extrabold text-slate-900 dark:text-slate-100 text-xs">
                             <div className="flex items-center gap-2">
                               <span className="size-7 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 flex items-center justify-center text-xs font-black shadow-2xs">
                                 {item.tahun.slice(-2)}
@@ -1458,7 +1458,7 @@ export default function LaporanAlumniPage() {
                   {/* Grand Total Footer */}
                   <tfoot className="border-t-2 border-emerald-200/80 dark:border-emerald-700/80 bg-slate-50/80 dark:bg-slate-900/60 font-bold text-xs">
                     <TableRow>
-                      <TableCell colSpan={2} className="text-left font-black text-slate-900 dark:text-emerald-600 uppercase tracking-wider py-3.5">
+                      <TableCell colSpan={2} className="text-left font-black text-slate-900 dark:text-slate-100 uppercase tracking-wider py-3.5">
                         TOTAL KESELURUHAN PER TAHUN
                       </TableCell>
                       <TableCell className="text-center">
@@ -1668,6 +1668,8 @@ export default function LaporanAlumniPage() {
                               <PersonIdentityCell
                                 src={item.foto_url}
                                 name={studentName}
+                                gender={item.jenis_kelamin || item.gender || item.jk}
+                                category="student"
                                 subtitle={`NIS: ${studentNis}`}
                               />
                             </button>

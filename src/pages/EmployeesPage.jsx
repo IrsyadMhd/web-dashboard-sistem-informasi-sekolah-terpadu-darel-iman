@@ -1718,6 +1718,8 @@ export default function EmployeesPage() {
           <PersonAvatar
             src={row.photo_url || row.avatar_url || row.user?.photo_url || row.user?.avatar_url || row.foto}
             name={fullName}
+            gender={row.jenis_kelamin || row.gender}
+            category="staff"
             size="md"
           />
           <div className="min-w-0 flex-1">
@@ -2051,7 +2053,13 @@ export default function EmployeesPage() {
         <HoverCardContent className="w-80 p-4 border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-card-dark rounded-xl shadow-2xl space-y-3 z-50 text-left">
           {/* Profile Card Header */}
           <div className="flex items-center gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3">
-            <PersonAvatar src={getEmployeePhotoUrl(employee)} name={fullName} size="md" />
+            <PersonAvatar
+              src={getEmployeePhotoUrl(employee)}
+              name={fullName}
+              gender={employee.jenis_kelamin || employee.gender}
+              category="staff"
+              size="md"
+            />
             <div className="min-w-0 flex-1">
               <h4 className="font-extrabold text-xs text-slate-900 dark:text-white " title={fullName}>{fullName}</h4>
               <p className="text-[10px] text-slate-400 font-mono">NIY: {employee.niy || '-'}</p>
@@ -2199,6 +2207,8 @@ export default function EmployeesPage() {
             <PersonAvatar
               src={getEmployeePhotoUrl(row)}
               name={namaFull}
+              gender={row.jenis_kelamin || row.gender}
+              category="staff"
               size="table"
               className="h-9 w-10 shrink-0 shadow-xs border border-emerald-200/60 dark:border-emerald-800/60"
             />
@@ -2727,7 +2737,13 @@ export default function EmployeesPage() {
                           <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-black shadow-2xs ${rankColor}`}>
                             {index + 1}
                           </span>
-                          <PersonAvatar src={getEmployeePhotoUrl(emp)} name={fullName} size="sm" />
+                          <PersonAvatar
+                            src={getEmployeePhotoUrl(emp)}
+                            name={fullName}
+                            gender={emp.jenis_kelamin || emp.gender}
+                            category="staff"
+                            size="sm"
+                          />
                           <div className="min-w-0 flex-1">
                             <p className="truncate text-xs font-extrabold text-slate-900 dark:text-white" title={fullName}>
                               {fullName}
@@ -2741,8 +2757,8 @@ export default function EmployeesPage() {
                           </div>
                         </div>
                         <div className="text-right shrink-0 flex flex-col items-end gap-1">
-                          <span className="inline-flex items-center gap-1 rounded-md bg-amber-100/90 px-2 py-0.5 text-[10px] font-extrabold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                            <Medal className="size-2.5 text-amber-600 dark:text-amber-400" />
+                          <span className="inline-flex items-center gap-1 rounded-md bg-amber-600 px-2 py-0.5 text-[10px] font-extrabold text-white shadow-2xs">
+                            <Medal className="size-2.5 text-white" />
                             {rankLabel}
                           </span>
                           <span className={`text-[10px] font-bold ${emp.indeks_skor > 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}>
@@ -2814,7 +2830,13 @@ export default function EmployeesPage() {
                           <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-black shadow-2xs ${rankColor}`}>
                             {index + 1}
                           </span>
-                          <PersonAvatar src={getEmployeePhotoUrl(emp)} name={fullName} size="sm" />
+                          <PersonAvatar
+                            src={getEmployeePhotoUrl(emp)}
+                            name={fullName}
+                            gender={emp.jenis_kelamin || emp.gender}
+                            category="staff"
+                            size="sm"
+                          />
                           <div className="min-w-0 flex-1">
                             <p className="truncate text-xs font-extrabold text-slate-900 dark:text-white" title={fullName}>
                               {fullName}
@@ -3213,6 +3235,8 @@ export default function EmployeesPage() {
               <PersonAvatar
                 src={detailEmployee.photo_url || detailEmployee.avatar_url || detailEmployee.user?.photo_url || detailEmployee.user?.avatar_url || detailEmployee.foto}
                 name={detailEmployee.gelar_depan ? `${detailEmployee.gelar_depan} ${detailEmployee.nama_lengkap}` : detailEmployee.nama_lengkap}
+                gender={detailEmployee.jenis_kelamin || detailEmployee.gender}
+                category="staff"
                 size="detail"
                 className="h-28 w-28 shrink-0 shadow-md"
               />
@@ -3379,7 +3403,7 @@ export default function EmployeesPage() {
                             <TableCell className="py-2.5 px-3 font-semibold">{t.kelas || t.classroom?.name || t.classroom?.nama_kelas || t.metadata?.kelas || '-'}</TableCell>
                             <TableCell className="py-2.5 px-3">{t.tahun || t.metadata?.tahun || '-'}</TableCell>
                             <TableCell className="py-2.5 px-3 text-center">
-                              <span className="rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 font-bold">Aktif</span>
+                              <span className="rounded-full bg-emerald-600 text-white px-2.5 py-0.5 text-[10px] font-bold shadow-2xs">Aktif</span>
                             </TableCell>
                             {isGlobalPersonnelManager && (
                               <TableCell className="py-2.5 px-3 text-center">
@@ -4661,7 +4685,7 @@ export default function EmployeesPage() {
                         <TableRow key={idx} className="hover:bg-emerald-50/40 transition-colors dark:hover:bg-emerald-950/30">
                           <TableCell className="px-3 py-2 font-mono text-slate-500">{item.baris}</TableCell>
                           <TableCell className="px-3 py-2 font-mono font-bold text-slate-800 dark:text-slate-200">{item.kode || '-'}</TableCell>
-                          <TableCell className="px-3 py-2 font-semibold text-slate-900 dark:text-emerald-600">{item.nama}</TableCell>
+                          <TableCell className="px-3 py-2 font-semibold text-slate-900 dark:text-slate-100">{item.nama}</TableCell>
                           <TableCell className="px-3 py-2">
                             <span className={cn(
                               "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold",
@@ -4802,7 +4826,13 @@ export default function EmployeesPage() {
                             }}
                             className="flex items-center gap-2.5 cursor-pointer"
                           >
-                            <PersonAvatar src={getEmployeePhotoUrl(emp)} name={fullName} size="sm" />
+                            <PersonAvatar
+                            src={getEmployeePhotoUrl(emp)}
+                            name={fullName}
+                            gender={emp.jenis_kelamin || emp.gender}
+                            category="staff"
+                            size="sm"
+                          />
                             <div>
                               <p className="font-extrabold text-slate-900 dark:text-white hover:text-emerald-600 transition">{fullName}</p>
                               <p className="font-mono text-[10px] text-slate-400">NIY: {emp.niy || '-'}</p>

@@ -418,7 +418,7 @@ export default function MasterDataDinamisPage() {
       key: 'group',
       label: 'Grup / Kategori',
       render: (r) => (
-        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-mono">
+        <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-600 text-white font-mono shadow-2xs">
           {r?.group}
         </span>
       ),

@@ -8,12 +8,23 @@ export const PersonIdentityCell = React.forwardRef(function PersonIdentityCell({
 	subtitle,
 	size = 'table',
 	avatarShape = 'circle',
+	gender = null,
+	category = null,
+	hubungan = null,
 	className = '',
 	...props
 }, ref) {
 	return (
 		<div ref={ref} className={`flex items-center gap-3 ${className}`} {...props}>
-			<PersonAvatar src={src} name={name} size={size} shape={avatarShape} />
+			<PersonAvatar
+				src={src}
+				name={name}
+				size={size}
+				shape={avatarShape}
+				gender={gender}
+				category={category}
+				hubungan={hubungan}
+			/>
 			<div className="flex flex-col min-w-0">
 				<span className="font-semibold text-slate-900 dark:text-slate-100 truncate text-xs" title={typeof name === 'string' ? name : undefined}>
 					{name || '-'}
@@ -34,6 +45,9 @@ PersonIdentityCell.propTypes = {
 	subtitle: PropTypes.node,
 	size: PropTypes.string,
 	avatarShape: PropTypes.string,
+	gender: PropTypes.string,
+	category: PropTypes.string,
+	hubungan: PropTypes.string,
 	className: PropTypes.string,
 }
 

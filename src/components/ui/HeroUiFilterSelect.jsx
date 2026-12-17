@@ -20,6 +20,7 @@ export default function HeroUiFilterSelect({
   label = null,
   widthClass = '',
   className = '',
+  triggerClassName = '',
   popoverWidth = 'w-full',
   searchable = false,
   allowClear = false,
@@ -173,7 +174,7 @@ export default function HeroUiFilterSelect({
             : hasValue
               ? 'border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-bold'
               : 'border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-emerald-400'
-        }`}
+        } ${triggerClassName}`}
       >
         <div className="flex items-center gap-2 truncate">
           {(() => {

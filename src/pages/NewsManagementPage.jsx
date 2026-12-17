@@ -5,6 +5,7 @@ import AppModal from '../components/app/AppModal'
 import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import HeroUiFilterSelect from "../components/ui/HeroUiFilterSelect"
+import PersonAvatar from "../components/ui/PersonAvatar"
 import React, { useState, useEffect, useMemo } from 'react'
 import {
   motion,
@@ -989,9 +990,13 @@ export default function NewsManagementPage() {
                   {/* Penerbit & Tanggal */}
                   <TableCell className="py-3.5">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 font-black text-xs flex items-center justify-center shrink-0 border border-emerald-200/80 dark:border-emerald-800/60">
-                        {(row.penerbit || 'A').charAt(0).toUpperCase()}
-                      </div>
+                      <PersonAvatar
+                        src={row.penerbit_avatar || row.author_avatar || row.user?.photo_url}
+                        name={row.penerbit || 'Admin'}
+                        gender={row.penerbit_gender || row.user?.jenis_kelamin}
+                        category="staff"
+                        size="sm"
+                      />
                       <div>
                         <p className="font-bold text-xs text-slate-800 dark:text-slate-200">{row.penerbit}</p>
                         <div className="flex items-center gap-1.5 text-[10px] text-slate-500 mt-0.5">
