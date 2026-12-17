@@ -394,13 +394,13 @@ export default function StudentFormModal({
  latitude: meta.latitude || '',
  longitude: meta.longitude || '',
 
- sekolah_asal: meta.sekolah_asal || '',
- status_sekolah_asal: meta.status_sekolah_asal || 'Formal',
+ sekolah_asal: (meta.sekolah_asal && typeof meta.sekolah_asal === 'object' ? meta.sekolah_asal.nama : meta.sekolah_asal) || '',
+ status_sekolah_asal: meta.status_sekolah_asal || (meta.sekolah_asal && typeof meta.sekolah_asal === 'object' ? meta.sekolah_asal.status : '') || 'Formal',
  provinsi_sekolah_asal: meta.provinsi_sekolah_asal || '',
- kota_kab_sekolah_asal: meta.kota_kab_sekolah_asal || '',
- kecamatan_sekolah_asal: meta.kecamatan_sekolah_asal || '',
+ kota_kab_sekolah_asal: meta.kota_kab_sekolah_asal || (meta.sekolah_asal && typeof meta.sekolah_asal === 'object' ? meta.sekolah_asal.kota_kab : '') || '',
+ kecamatan_sekolah_asal: meta.kecamatan_sekolah_asal || (meta.sekolah_asal && typeof meta.sekolah_asal === 'object' ? meta.sekolah_asal.kecamatan : '') || '',
  kelurahan_sekolah_asal: meta.kelurahan_sekolah_asal || '',
- nomor_hp_wa_sekolah_asal: meta.nomor_hp_wa_sekolah_asal || '',
+ nomor_hp_wa_sekolah_asal: meta.nomor_hp_wa_sekolah_asal || (meta.sekolah_asal && typeof meta.sekolah_asal === 'object' ? meta.sekolah_asal.no_hp : '') || '',
  nominal_spp: formatRp(meta.nominal_spp || ''),
  nominal_ortu_asuh: formatRp(meta.nominal_ortu_asuh || ''),
  penerima_kps_pkh: toYesNo(meta.penerima_kps_pkh),
@@ -1072,6 +1072,8 @@ export default function StudentFormModal({
  unit_id: formData.unit_id || null,
  kelas_id: formData.kelas_id || null,
  is_active: formData.status_siswa === 'aktif',
+ photo: formData.foto_url || '',
+ foto: formData.foto_url || '',
  metadata: { ...formData }
  }
  delete payload.metadata.id
@@ -1238,6 +1240,8 @@ export default function StudentFormModal({
  <PersonAvatar
  src={formData.foto_url}
  name={formData.full_name}
+ gender={formData.gender}
+ category="student"
  size="detail"
  className="h-16 w-16 shrink-0 border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm"
  />

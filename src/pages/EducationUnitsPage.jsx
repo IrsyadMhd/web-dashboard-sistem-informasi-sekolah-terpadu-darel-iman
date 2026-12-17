@@ -96,6 +96,7 @@ import {
 import {
   PersonIdentityCell
 } from '../components/ui/PersonIdentityCell'
+import UnitLogoAvatar from '../components/ui/UnitLogoAvatar'
 import ActionDropdown from '../components/app/ActionDropdown'
 import {
   isFoundationUser
@@ -269,7 +270,7 @@ function parseFromApi(item) {
     accreditation: meta.accreditation || '',
     sk_pendirian: meta.sk_pendirian || '',
     tgl_sk: meta.tgl_sk || '',
-    logo_url: meta.logo_url || '',
+    logo_url: item?.logo_url || meta.logo_url || meta.logo || (meta.logo_path ? `/storage/${String(meta.logo_path).replace(/^\/+/, '')}` : ''),
     is_active: item?.is_active ?? true,
     cbt_enabled: item?.cbt_enabled ?? meta.cbt_enabled ?? (String(item?.level || item?.code || item?.name || '').toUpperCase().includes('SMA')),
     description: item?.description || '',
@@ -1266,13 +1267,13 @@ export default function EducationUnitsPage() {
         const style = getUnitStyle(row.unit_type)
         return (
           <div className="flex min-w-0 items-center gap-3">
-            {row.logo_url ? (
-              <img src={row.logo_url} alt="" className="h-9 w-10 shrink-0 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 object-cover shadow-sm" />
-            ) : (
-              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[10px] font-black shadow-sm ${style.bg} ${style.text}`}>
-                {row.unit_type || 'UP'}
-              </span>
-            )}
+            <UnitLogoAvatar
+              src={row.logo_url}
+              unitType={row.unit_type}
+              name={row.name}
+              size="md"
+              className="shrink-0"
+            />
             <span className="min-w-0 flex-1">
               <HoverCard>
                 <HoverCardTrigger
@@ -1287,13 +1288,14 @@ export default function EducationUnitsPage() {
                   {row.name || '—'}
                 </HoverCardTrigger>
                 <HoverCardContent className="w-64 p-0 overflow-hidden border-2 border-emerald-300/80 bg-white dark:border-emerald-700/80 dark:bg-card-dark shadow-xl rounded-xl">
-                  <div className={`relative h-24 w-full ${style.bg} ${style.text} flex items-center justify-center font-black text-xl`}>
-                    {row.logo_url ? (
-                      <img src={row.logo_url} alt={row.name} className="h-full w-full object-cover" />
-                    ) : (
-                      <span>{row.unit_type || 'UP'}</span>
-                    )}
-                  </div>
+                  <UnitLogoAvatar
+                    src={row.logo_url}
+                    unitType={row.unit_type}
+                    name={row.name}
+                    size="banner"
+                    shape="none"
+                    className="border-0 rounded-none w-full"
+                  />
                   <div className="p-3.5 space-y-1.5">
                     <div className="flex justify-between items-start gap-2">
                       <h4 className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
@@ -1374,13 +1376,13 @@ export default function EducationUnitsPage() {
     return (
       <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-card-dark">
         <div className="flex items-start gap-3">
-          {row.logo_url ? (
-            <img src={row.logo_url} alt="" className="h-9 w-12 shrink-0 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 object-cover" />
-          ) : (
-            <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-[10px] font-black ${style.bg} ${style.text}`}>
-              {row.unit_type || 'UP'}
-            </span>
-          )}
+          <UnitLogoAvatar
+            src={row.logo_url}
+            unitType={row.unit_type}
+            name={row.name}
+            size="lg"
+            className="shrink-0"
+          />
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-2">
               <div>
@@ -1832,13 +1834,13 @@ export default function EducationUnitsPage() {
           <>
                   {/* Hero Card */}
                   <div className="flex items-center gap-4 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/30 dark:bg-slate-900/40 p-4 shadow-2xs">
-                    {detailUnit.logo_url ? (
-                      <img src={detailUnit.logo_url} alt={detailUnit.name} className="h-16 w-16 shrink-0 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 object-cover shadow-sm" />
-                    ) : (
-                      <span className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-xl text-xs font-black shadow-sm ${getUnitStyle(detailUnit.unit_type).bg} ${getUnitStyle(detailUnit.unit_type).text}`}>
-                        {detailUnit.unit_type || 'UP'}
-                      </span>
-                    )}
+                    <UnitLogoAvatar
+                      src={detailUnit.logo_url}
+                      unitType={detailUnit.unit_type}
+                      name={detailUnit.name}
+                      size="detail"
+                      className="shrink-0"
+                    />
                     <div className="min-w-0 flex-1">
                       <h2 className="text-base font-black text-slate-900 dark:text-white">{detailUnit.name}</h2>
                       <div className="mt-1 flex flex-wrap items-center gap-2">
@@ -2276,9 +2278,13 @@ export default function EducationUnitsPage() {
                             return (
                               <div key={u.id || idx} className="flex flex-wrap items-center justify-between gap-3 p-3.5 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
                                 <div className="flex items-center gap-3 min-w-0">
-                                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[10px] font-black ${uStyle.bg} ${uStyle.text}`}>
-                                    {u.unit_type || 'UP'}
-                                  </span>
+                                  <UnitLogoAvatar
+                                    src={u.logo_url}
+                                    unitType={u.unit_type}
+                                    name={u.name}
+                                    size="md"
+                                    className="shrink-0"
+                                  />
                                   <div className="min-w-0">
                                     <p className="font-extrabold text-slate-900 dark:text-white text-xs truncate">
                                       {u.name}
@@ -2461,7 +2467,13 @@ export default function EducationUnitsPage() {
                         <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">Foto / Logo Unit</label>
                         {formData.logo_url ? (
                           <div className="flex items-center gap-4 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800 bg-emerald-50/70 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30">
-                            <img src={formData.logo_url} alt="Logo" className="h-14 w-14 shrink-0 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 object-cover shadow-xs" />
+                            <UnitLogoAvatar
+                              src={formData.logo_url}
+                              unitType={formData.unit_type}
+                              name={formData.name}
+                              size="detail"
+                              className="shrink-0"
+                            />
                             <div>
                               <p className="text-xs font-extrabold text-slate-800 dark:text-slate-100">Logo unit terpasang</p>
                               <button type="button" onClick={() => setFormData(p => ({ ...p, logo_url: '' }))} className="mt-1 text-xs font-bold text-rose-600 hover:underline cursor-pointer">Hapus & Upload Ulang</button>
@@ -2469,11 +2481,15 @@ export default function EducationUnitsPage() {
                           </div>
                         ) : (
                           <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 p-6 text-center transition-all hover:border-emerald-300 dark:hover:border-emerald-200/80 hover:bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:hover:border-emerald-200/80">
-                            <div className="mb-2 flex size-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 shadow-xs">
-                              <Upload className="size-5" />
-                            </div>
-                            <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Klik untuk Unggah Logo Unit</span>
-                            <span className="mt-0.5 text-[10px] text-slate-400">Format PNG, JPG maks 2MB</span>
+                            <UnitLogoAvatar
+                              src=""
+                              unitType={formData.unit_type}
+                              name={formData.name || 'Unit'}
+                              size="lg"
+                              className="mb-2"
+                            />
+                            <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Klik untuk Unggah Logo Unit (Saat Ini Ikon Default)</span>
+                            <span className="mt-0.5 text-[10px] text-slate-400">Format PNG, JPG maks 2MB — otomatis menggantikan ikon default setelah diunggah</span>
                             <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
                           </label>
                         )}

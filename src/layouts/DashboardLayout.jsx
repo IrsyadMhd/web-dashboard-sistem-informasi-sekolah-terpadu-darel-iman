@@ -60,6 +60,7 @@ import { FAB } from '../components/ui/fab'
 import ActiveScheduleNotice from '../components/attendance/ActiveScheduleNotice'
 import FloatingChatWidget from '../components/portal/FloatingChatWidget'
 import PersonAvatar from '../components/ui/PersonAvatar'
+import UnitLogoAvatar from '../components/ui/UnitLogoAvatar'
 import HeroUiFilterSelect from '../components/ui/HeroUiFilterSelect'
 import GlobalSearchModal from '../components/GlobalSearchModal'
 import NotificationCenter from '../components/app/NotificationCenter'
@@ -1784,13 +1785,22 @@ export default function DashboardLayout() {
                             setActiveUnit(unit.id)
                             setUnitDropdownOpen(false)
                           }}
-                          className={`w-full text-left flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${activeUnit === unit.id
+                          className={`w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${activeUnit === unit.id
                             ? 'bg-sky-100 text-sky-900 font-bold dark:bg-sky-950/80 dark:text-sky-300'
                             : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800/60'
                             }`}
                         >
-                          <span>{unit.name}</span>
-                          {activeUnit === unit.id && <span className="h-2 w-2 rounded-full bg-sky-600 dark:bg-sky-400" />}
+                          <span className="flex items-center gap-2 min-w-0">
+                            <UnitLogoAvatar
+                              src={unit}
+                              unitType={unit.level || unit.code}
+                              name={unit.name}
+                              size="xs"
+                              className="rounded-lg"
+                            />
+                            <span className="truncate">{unit.name}</span>
+                          </span>
+                          {activeUnit === unit.id && <span className="h-2 w-2 rounded-full bg-sky-600 dark:bg-sky-400 shrink-0" />}
                         </button>
                       ))}
                     </div>

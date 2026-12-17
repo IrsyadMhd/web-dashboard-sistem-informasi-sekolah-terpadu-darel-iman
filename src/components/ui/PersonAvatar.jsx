@@ -101,11 +101,8 @@ export function resolveAvatarUrl(src) {
 
     let url = trimmed
     if (/^https?:\/\//i.test(url)) {
-        if (typeof window !== 'undefined' && window.location) {
-            const currentHost = window.location.hostname || 'localhost'
-            if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/storage\/|\/app\/|\/uploads\/)/i.test(url)) {
-                url = url.replace(/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i, backendOrigin)
-            }
+        if (/^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)(:\d+)?(\/storage\/|\/app\/|\/uploads\/)/i.test(url)) {
+            url = url.replace(/^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)(:\d+)?/i, backendOrigin)
         }
         return url
     }

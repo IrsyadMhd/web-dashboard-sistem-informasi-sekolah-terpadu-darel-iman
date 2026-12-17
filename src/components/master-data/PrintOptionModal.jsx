@@ -21,6 +21,7 @@ import { useAuthStore } from '../../stores/authStore'
 import { resolveUnitDetails, isCentralOrYayasanRole, canRenderUnitLogoForRole } from '../../utils/printHelper'
 import { PrintHeader } from '../common/PrintHeader'
 import AppModal from '../app/AppModal'
+import UnitLogoAvatar from '../ui/UnitLogoAvatar'
 import {
   Select,
   SelectTrigger,
@@ -175,20 +176,13 @@ export function PrintOptionModal({
               {/* 1. Active Unit / Scope Badge */}
               <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="size-9 rounded-xl bg-white dark:bg-slate-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 p-1 flex items-center justify-center shrink-0 shadow-2xs">
-                    {currentUnit.isUnitScope !== false && canRenderUnitLogoForRole(user) && currentUnit.logoUrl ? (
-                      <img
-                        src={currentUnit.logoUrl}
-                        alt={currentUnit.unitType}
-                        className="max-h-full max-w-full object-contain"
-                        onError={(e) => {
-                          e.target.style.display = 'none'
-                        }}
-                      />
-                    ) : (
-                      <Building className="size-4.5 text-emerald-600 dark:text-emerald-400" />
-                    )}
-                  </div>
+                  <UnitLogoAvatar
+                    src={currentUnit.isUnitScope !== false && canRenderUnitLogoForRole(user) ? currentUnit.logoUrl : null}
+                    unitType={currentUnit.unitType}
+                    name={currentUnit.name || 'Unit Pendidikan'}
+                    size="md"
+                    imgClassName="h-full w-full object-contain p-1"
+                  />
                   <div className="min-w-0">
                     <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
                       {currentUnit.isUnitScope !== false ? 'Unit Header Cetak' : 'Lingkup Dokumen Cetak'}
