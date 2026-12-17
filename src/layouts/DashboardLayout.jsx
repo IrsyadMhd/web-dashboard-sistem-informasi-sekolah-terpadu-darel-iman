@@ -479,6 +479,26 @@ export default function DashboardLayout() {
   }, [])
 
   const namaTampil = user?.name || 'Pengguna'
+  const userGender =
+    user?.jenis_kelamin ||
+    user?.gender ||
+    user?.employee?.jenis_kelamin ||
+    user?.student?.gender ||
+    user?.metadata?.jenis_kelamin ||
+    user?.metadata?.gender ||
+    null
+  const userHubungan = user?.hubungan || user?.parent?.hubungan || user?.metadata?.hubungan || null
+  const userAvatarCategory = useMemo(() => {
+    const firstRole = Array.isArray(user?.roles) ? user.roles[0] : user?.role
+    const roleLabel = String(
+      typeof firstRole === 'string' ? firstRole : firstRole?.name || firstRole?.display_name || '',
+    ).toLowerCase()
+    if (roleLabel.includes('siswa') || roleLabel.includes('santri')) return 'student'
+    if (roleLabel.includes('orang tua') || roleLabel.includes('orang_tua') || roleLabel.includes('wali')) {
+      return 'parent'
+    }
+    return 'staff'
+  }, [user])
   const impersonatedSession = useMemo(() => {
     try {
       return JSON.parse(localStorage.getItem('school_erp_superadmin_session') || 'null')
@@ -1652,8 +1672,9 @@ export default function DashboardLayout() {
                     <PersonAvatar
                       src={user?.photo_url || user?.avatar_url || user?.avatar || user?.photo || user?.profile_photo_url}
                       name={namaTampil}
-                      gender={user?.jenis_kelamin || user?.gender || user?.employee?.jenis_kelamin}
-                      category="staff"
+                      gender={userGender}
+                      hubungan={userHubungan}
+                      category={userAvatarCategory}
                       size="sm"
                       className="border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 shadow-sm"
                     />
@@ -1933,8 +1954,9 @@ export default function DashboardLayout() {
                   <PersonAvatar
                     src={user?.photo_url || user?.avatar_url || user?.avatar || user?.photo || user?.profile_photo_url}
                     name={namaTampil}
-                    gender={user?.jenis_kelamin || user?.gender || user?.employee?.jenis_kelamin}
-                    category="staff"
+                    gender={userGender}
+                    hubungan={userHubungan}
+                    category={userAvatarCategory}
                     size="table"
                     shape="square"
                     alt={`Foto profil ${namaTampil}`}
@@ -1970,8 +1992,9 @@ export default function DashboardLayout() {
                             <PersonAvatar
                               src={user?.photo_url || user?.avatar_url || user?.avatar || user?.photo || user?.profile_photo_url}
                               name={namaTampil}
-                              gender={user?.jenis_kelamin || user?.gender || user?.employee?.jenis_kelamin}
-                              category="staff"
+                              gender={userGender}
+                              hubungan={userHubungan}
+                              category={userAvatarCategory}
                               size="card"
                               shape="square"
                               alt={`Foto profil ${namaTampil}`}

@@ -1,5 +1,5 @@
-import { useRef, useState, useEffect } from 'react'
-import CustomSelect from '@/components/ui/CustomSelect'
+import { useRef, useState, useEffect, useMemo } from 'react'
+import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
 import { FiCamera, FiCheck, FiAlertTriangle, FiXCircle } from 'react-icons/fi'
 import PersonAvatar from '../ui/PersonAvatar'
 import { useAuthStore } from '../../stores/authStore'
@@ -51,11 +51,38 @@ export default function UserProfileCard() {
  }) + ' WIB'
  : 'Sesi Aktif'
 
+ const resolvedAvatarCategory = useMemo(() => {
+ const firstRole = userRoles[0]
+ const roleLabel = String(
+ typeof firstRole === 'string' ? firstRole : firstRole?.name || firstRole?.display_name || '',
+ ).toLowerCase()
+ if (roleLabel.includes('siswa') || roleLabel.includes('santri')) return 'student'
+ if (roleLabel.includes('orang tua') || roleLabel.includes('orang_tua') || roleLabel.includes('wali')) {
+ return 'parent'
+ }
+ return 'staff'
+ }, [userRoles])
+
+ const resolveGenderCode = (raw) => {
+ const norm = String(raw || '').trim().toLowerCase()
+ if (norm === 'l' || norm === 'laki-laki' || norm === 'male') return 'L'
+ if (norm === 'p' || norm === 'perempuan' || norm === 'female') return 'P'
+ return ''
+ }
+
  const [profile, setProfile] = useState({
  fullName: user?.name || user?.fullName || '',
  nip: user?.nip || user?.employee?.niy || user?.employee?.nik || '',
  email: user?.email || '',
  phone: user?.phone || user?.employee?.no_hp || '',
+ jenis_kelamin: resolveGenderCode(
+ user?.jenis_kelamin ||
+ user?.gender ||
+ user?.employee?.jenis_kelamin ||
+ user?.student?.gender ||
+ user?.metadata?.jenis_kelamin ||
+ user?.metadata?.gender
+ ),
  role: user?.role || user?.roles?.[0] || '',
  unit: user?.unit || user?.employee?.unit?.name || '',
  avatar: user?.avatar || user?.foto || user?.employee?.foto || null,
@@ -71,11 +98,20 @@ export default function UserProfileCard() {
  authService.profile().then((res) => {
  const data = res?.data || res
  if (data) {
+ const resolvedGender = resolveGenderCode(
+ data.jenis_kelamin ||
+ data.gender ||
+ data.employee?.jenis_kelamin ||
+ data.student?.gender ||
+ data.metadata?.jenis_kelamin ||
+ data.metadata?.gender
+ )
  setProfile({
  fullName: data.fullName || data.name || data.employee?.nama_lengkap || '',
  nip: data.employee?.niy || data.employee?.nik || data.nip || '',
  email: data.email || '',
  phone: data.phone || data.employee?.no_hp || '',
+ jenis_kelamin: resolvedGender,
  role: Array.isArray(data.roles) && data.roles.length > 0 ? data.roles[0] : (data.role || data.employee?.position?.name || ''),
  unit: data.unit || data.employee?.unit?.name || '',
  avatar: data.foto || data.avatar || data.employee?.foto || null,
@@ -89,8 +125,13 @@ export default function UserProfileCard() {
  fullName: data.fullName || data.name || data.employee?.nama_lengkap,
  email: data.email,
  phone: data.phone || data.employee?.no_hp,
+ jenis_kelamin: resolvedGender || null,
+ gender: resolvedGender || null,
  avatar: data.foto || data.avatar || data.employee?.foto,
  unit: data.unit || data.employee?.unit?.name,
+ employee: data.employee ?? user?.employee,
+ student: data.student ?? user?.student,
+ metadata: data.metadata ?? user?.metadata,
  },
  })
  }
@@ -155,6 +196,14 @@ export default function UserProfileCard() {
  nip: user?.nip || user?.employee?.niy || user?.employee?.nik || '',
  phone: user?.phone || user?.no_hp || '',
  email: user?.email || '',
+ jenis_kelamin: resolveGenderCode(
+ user?.jenis_kelamin ||
+ user?.gender ||
+ user?.employee?.jenis_kelamin ||
+ user?.student?.gender ||
+ user?.metadata?.jenis_kelamin ||
+ user?.metadata?.gender
+ ),
  role: user?.role || (Array.isArray(user?.roles) ? user.roles[0] : ''),
  unit: user?.unit || user?.education_unit?.name || '',
  avatar: user?.foto || user?.avatar || '',
@@ -181,6 +230,7 @@ export default function UserProfileCard() {
  name: profile.fullName,
  email: profile.email,
  phone: profile.phone,
+ jenis_kelamin: profile.jenis_kelamin || null,
  foto: uploadedAvatar,
  }
 
@@ -196,15 +246,27 @@ export default function UserProfileCard() {
  const response = await authService.updateProfile(payload)
  const updatedData = response?.data || response
 
+ const savedGender = resolveGenderCode(
+ updatedData?.jenis_kelamin ||
+ updatedData?.gender ||
+ updatedData?.employee?.jenis_kelamin ||
+ updatedData?.metadata?.jenis_kelamin ||
+ profile.jenis_kelamin
+ )
+
  const updatedUser = {
  ...user,
  name: updatedData?.name || profile.fullName,
  fullName: updatedData?.fullName || updatedData?.name || profile.fullName,
  email: updatedData?.email || profile.email,
  phone: updatedData?.phone || profile.phone,
+ jenis_kelamin: savedGender || null,
+ gender: savedGender || null,
  role: profile.role || user?.role,
  unit: updatedData?.unit || profile.unit,
  avatar: updatedData?.foto || updatedData?.avatar || uploadedAvatar || profile.avatar,
+ employee: updatedData?.employee ?? user?.employee,
+ metadata: updatedData?.metadata ?? { ...(user?.metadata || {}), jenis_kelamin: savedGender || null },
  }
 
  setSession({ token, user: updatedUser })
@@ -267,7 +329,15 @@ export default function UserProfileCard() {
  {/* Left Avatar Card */}
  <div className="lg:col-span-4 bg-emerald-50/40 dark:bg-slate-800/40 p-6 rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60 flex flex-col items-center text-center">
  <div className="relative mb-4">
- <PersonAvatar src={profile.avatar} name={profile.fullName} size="profile" className="ring-4 ring-emerald-600/20" />
+ <PersonAvatar
+ src={profile.avatar}
+ name={profile.fullName}
+ gender={profile.jenis_kelamin}
+ hubungan={user?.hubungan}
+ category={resolvedAvatarCategory}
+ size="profile"
+ className="ring-4 ring-emerald-600/20"
+ />
  <button
  type="button"
  onClick={handlePhotoClick}
@@ -368,6 +438,26 @@ export default function UserProfileCard() {
  />
  </div>
 
+ {/* Jenis Kelamin (Menentukan Ikon Avatar Peci / Hijab) */}
+ <div>
+ <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+ Jenis Kelamin (Avatar Peci / Hijab)
+ </label>
+ <HeroUiFilterSelect
+ value={profile.jenis_kelamin}
+ onChange={(val) => setProfile({ ...profile, jenis_kelamin: String(val || '') })}
+ options={[
+ { value: '', label: 'Pilih Jenis Kelamin' },
+ { value: 'L', label: 'Laki-laki (Peci)' },
+ { value: 'P', label: 'Perempuan (Hijab)' },
+ ]}
+ placeholder="Pilih Jenis Kelamin"
+ ariaLabel="Pilih Jenis Kelamin"
+ widthClass="w-full"
+ popoverWidth="w-60"
+ />
+ </div>
+
  {/* Role / Jabatan */}
  {!shouldHideRoleField && (
  <div>
@@ -379,27 +469,35 @@ export default function UserProfileCard() {
  </Badge>
  )}
  </label>
- <CustomSelect
+ <HeroUiFilterSelect
  value={profile.role}
- onChange={(e) => setProfile({ ...profile, role: e.target.value })}
+ onChange={(val) => setProfile({ ...profile, role: String(val || '') })}
  disabled={!canEditUnitAndRole}
- className={`w-full px-3.5 py-2.5 text-sm rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent transition-all shadow-xs ${
- !canEditUnitAndRole ? 'bg-slate-100 dark:bg-slate-800 text-slate-500 cursor-not-allowed' : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100'
- }`}
- >
- <option value={profile.role}>{profile.role || 'Pilih Role'}</option>
- <option value="Super Admin">Super Admin</option>
- <option value="Admin">Admin</option>
- <option value="Pengurus Yayasan">Pengurus Yayasan</option>
- <option value="Kepala Sekolah">Kepala Sekolah</option>
- <option value="Divisi Pendidikan">Divisi Pendidikan</option>
- <option value="Guru">Guru</option>
- <option value="Tata Usaha">Tata Usaha</option>
- <option value="Operator">Operator</option>
- <option value="Musyrif">Musyrif</option>
- <option value="Siswa">Siswa</option>
- <option value="Orang Tua">Orang Tua</option>
- </CustomSelect>
+ options={[
+ ...(profile.role && ![
+ 'Super Admin', 'Admin', 'Pengurus Yayasan', 'Kepala Sekolah',
+ 'Divisi Pendidikan', 'Guru', 'Tata Usaha', 'Operator',
+ 'Musyrif', 'Siswa', 'Orang Tua',
+ ].includes(profile.role)
+ ? [{ value: profile.role, label: profile.role }]
+ : []),
+ { value: 'Super Admin', label: 'Super Admin' },
+ { value: 'Admin', label: 'Admin' },
+ { value: 'Pengurus Yayasan', label: 'Pengurus Yayasan' },
+ { value: 'Kepala Sekolah', label: 'Kepala Sekolah' },
+ { value: 'Divisi Pendidikan', label: 'Divisi Pendidikan' },
+ { value: 'Guru', label: 'Guru' },
+ { value: 'Tata Usaha', label: 'Tata Usaha' },
+ { value: 'Operator', label: 'Operator' },
+ { value: 'Musyrif', label: 'Musyrif' },
+ { value: 'Siswa', label: 'Siswa' },
+ { value: 'Orang Tua', label: 'Orang Tua' },
+ ]}
+ placeholder="Pilih Role"
+ ariaLabel="Role atau Jabatan"
+ widthClass="w-full"
+ popoverWidth="w-64"
+ />
  {!canEditUnitAndRole && (
  <p className="text-xs text-slate-400 mt-1 font-medium flex items-center gap-1">
  <span>🔒</span>
@@ -419,21 +517,25 @@ export default function UserProfileCard() {
  </Badge>
  )}
  </label>
- <CustomSelect
+ <HeroUiFilterSelect
  value={profile.unit}
- onChange={(e) => setProfile({ ...profile, unit: e.target.value })}
+ onChange={(val) => setProfile({ ...profile, unit: String(val || '') })}
  disabled={!canEditUnitAndRole}
- className={`w-full px-3.5 py-2.5 text-sm rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-700/80 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent transition-all shadow-xs ${
- !canEditUnitAndRole ? 'bg-slate-100 dark:bg-slate-800 text-slate-500 cursor-not-allowed' : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100'
- }`}
- >
- <option value={profile.unit}>{profile.unit || 'Pilih Unit'}</option>
- {unitOptions.map((u) => (
- <option key={u.id || u.nama_unit} value={u.nama_unit || u.name}>
- {u.nama_unit || u.name}
- </option>
- ))}
- </CustomSelect>
+ options={[
+ { value: '', label: 'Pilih Unit' },
+ ...(profile.unit && !unitOptions.some((u) => (u.nama_unit || u.name) === profile.unit)
+ ? [{ value: profile.unit, label: profile.unit }]
+ : []),
+ ...unitOptions.map((u) => ({
+ value: u.nama_unit || u.name,
+ label: u.nama_unit || u.name,
+ })),
+ ]}
+ placeholder="Pilih Unit"
+ ariaLabel="Unit Pendidikan"
+ widthClass="w-full"
+ popoverWidth="w-64"
+ />
  {!canEditUnitAndRole && (
  <p className="text-xs text-slate-400 mt-1 font-medium flex items-center gap-1">
  <span>🔒</span>
@@ -444,7 +546,7 @@ export default function UserProfileCard() {
  </div>
 
  {/* Form Actions */}
- <div className="flex items-center justify-end gap-1.5 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap pt-4 border-t border-emerald-100/80 dark:border-emerald-800/60">
+ <div className="flex items-center justify-end gap-1.5 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap pt-4 pb-10 sm:pb-4 border-t border-emerald-100/80 dark:border-emerald-800/60">
  <Button
  type="button"
  variant="ghost"
