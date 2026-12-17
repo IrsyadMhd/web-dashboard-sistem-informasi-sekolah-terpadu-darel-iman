@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import CustomSelect from '@/components/ui/CustomSelect'
+import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
 import { downloadStudentIdCard, printStudentIdCard } from '../../services/idCardPrintService.jsx'
 import StudentIdCard from '../card-print/StudentIdCard'
 import {
@@ -83,6 +83,7 @@ function normalizeStudent(item) {
  kelas: kelasStr,
  rombel: rombelStr,
  status: item?.status || (item?.is_active === false ? 'Nonaktif' : 'Aktif'),
+ gender: item?.gender || item?.jenis_kelamin || meta.gender || meta.jenis_kelamin || item?.raw?.gender || item?.raw?.jenis_kelamin || '',
  foto: item?.foto || meta.foto_url || meta.foto || meta.photo_url || meta.photo || meta.avatar || meta.avatar_url || meta.url_foto || item?.raw?.foto_url || item?.raw?.user?.avatar || '',
  tanggalLahir: item?.tanggal_lahir || item?.birth_date || meta.tanggal_lahir || meta.birth_date || '',
  golonganDarah: item?.golongan_darah || item?.blood_type || meta.golongan_darah || meta.blood_type || '-',
@@ -123,6 +124,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  kelas: selectedStudent?.kelas || '-',
  rombel: selectedStudent?.rombel || '-',
  status: selectedStudent?.status || 'Aktif',
+ gender: selectedStudent?.gender || selectedStudent?.raw?.gender || selectedStudent?.raw?.jenis_kelamin || meta.gender || meta.jenis_kelamin || '',
  tahunAjaran: meta.tahun_ajaran_berjalan || meta.akademik?.tahun_ajaran || '-',
  tanggalLahir: selectedStudent?.tanggalLahir || selectedStudent?.raw?.birth_date || '-',
  golonganDarah: selectedStudent?.golonganDarah || '-',
@@ -528,17 +530,33 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600" />
  <input value={studentSearch} onChange={(event) => setStudentSearch(event.target.value)} placeholder="Cari nama siswa, NIS, atau NISN..." className="h-9 w-full rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-white pl-9 pr-3 text-sm outline-none focus:border-emerald-500 focus:ring-3 focus:ring-emerald-100" />
  </label>
- <CustomSelect
- value={selectedStudent?.id || ''}
- onChange={(event) => setSelectedStudent(studentOptions.find((item) => String(item.id) === event.target.value) || null)}
- className="mt-2 h-10 w-full rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-emerald-500"
- >
- <option value="">Pilih siswa...</option>
- {studentOptions.map((item) => <option key={item.id} value={item.id}>{item.nama} · {item.nis} · {item.nisn}</option>)}
- </CustomSelect>
+ <div className="mt-2">
+ <HeroUiFilterSelect
+ value={String(selectedStudent?.id || '')}
+ onChange={(val) => setSelectedStudent(studentOptions.find((item) => String(item.id) === String(val)) || null)}
+ options={[
+ { value: '', label: 'Pilih siswa...' },
+ ...studentOptions.map((item) => ({
+ value: String(item.id),
+ label: `${item.nama} · ${item.nis} · ${item.nisn}`,
+ })),
+ ]}
+ placeholder="Pilih siswa..."
+ ariaLabel="Pilih siswa untuk cetak kartu"
+ widthClass="w-full"
+ popoverWidth="w-80"
+ />
+ </div>
  {selectedStudent && (
  <div className="mt-2 flex items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 p-3">
- <PersonAvatar src={data.foto} name={data.nama} size="table" className="border-emerald-200/80 shrink-0" />
+ <PersonAvatar
+ src={data.foto}
+ name={data.nama}
+ gender={data.gender}
+ category="student"
+ size="table"
+ className="border-emerald-200/80 shrink-0"
+ />
  <span className="min-w-0 flex-1">
  <strong className="block text-xs font-bold text-slate-800 leading-snug line-clamp-2" title={data.nama}>{data.nama}</strong>
  <small className="block truncate text-[9.5px] text-slate-500 font-medium">NIS {data.nis} · NISN {data.nisn}</small>

@@ -7,7 +7,7 @@ import { TableRoot, TableHeader, TableBody, TableRow, TableHead, TableCell } fro
 import { Button } from '@/components/ui/button'
 import { Pagination } from '@/components/ui/pagination'
 import { Badge } from '@/components/ui/badge'
-import { Avatar, AvatarImage, AvatarFallback, AvatarBadge } from '@/components/ui/avatar'
+import PersonAvatar from '@/components/ui/PersonAvatar'
 import { HoverCard, HoverCardTrigger, HoverCardContent } from '@/components/ui/hover-card'
 
 function getInitials(name) {
@@ -189,13 +189,17 @@ export function ReportDetailTable({
  className="inline-flex items-center gap-3 cursor-pointer group/name text-left focus:outline-none w-full min-w-0"
  onClick={() => onViewDetail && onViewDetail(row)}
  >
- <Avatar size="sm" className="ring-2 ring-emerald-500/20 group-hover/name:ring-emerald-500 transition-all shadow-xs shrink-0">
- {row.foto_url && <AvatarImage src={row.foto_url} alt={row.nama} />}
- <AvatarFallback className="bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-extrabold text-xs">
- {getInitials(row.nama)}
- </AvatarFallback>
- <AvatarBadge status={row.status === 'Aktif' ? 'online' : 'offline'} size="sm" />
- </Avatar>
+ <div className="relative shrink-0">
+ <PersonAvatar
+ src={row.foto_url}
+ name={row.nama}
+ gender={row.jenis_kelamin || row.gender}
+ category={row.niy || row.jenis_sdm === 'Guru' || row.jenis_sdm === 'Pegawai' ? 'staff' : 'student'}
+ size="sm"
+ className="ring-2 ring-emerald-500/20 group-hover/name:ring-emerald-500 transition-all shadow-xs"
+ />
+ <span className={`absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-2 border-white dark:border-[#1B2433] ${row.status === 'Aktif' ? 'bg-emerald-500' : 'bg-slate-400'}`} />
+ </div>
 
  <div className="flex flex-col min-w-0 flex-1">
  <div className="flex items-center gap-2">
@@ -223,13 +227,17 @@ export function ReportDetailTable({
 
  <HoverCardContent side="top" align="start" className="w-80 p-4 border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] rounded-xl shadow-xl space-y-3 z-50">
  <div className="flex items-center gap-3 pb-3 border-b border-emerald-100/80 dark:border-emerald-800/80">
- <Avatar size="lg" className="ring-2 ring-emerald-500/30 shrink-0">
- {row.foto_url && <AvatarImage src={row.foto_url} alt={row.nama} />}
- <AvatarFallback className="bg-emerald-600 text-white font-extrabold text-sm">
- {getInitials(row.nama)}
- </AvatarFallback>
- <AvatarBadge status={row.status === 'Aktif' ? 'online' : 'offline'} size="lg" />
- </Avatar>
+ <div className="relative shrink-0">
+ <PersonAvatar
+ src={row.foto_url}
+ name={row.nama}
+ gender={row.jenis_kelamin || row.gender}
+ category={row.niy || row.jenis_sdm === 'Guru' || row.jenis_sdm === 'Pegawai' ? 'staff' : 'student'}
+ size="lg"
+ className="ring-2 ring-emerald-500/30"
+ />
+ <span className={`absolute bottom-0 right-0 size-3 rounded-full border-2 border-white dark:border-[#1B2433] ${row.status === 'Aktif' ? 'bg-emerald-500' : 'bg-slate-400'}`} />
+ </div>
  <div className="min-w-0 flex-1">
  <h4 className="font-extrabold text-xs text-slate-900 dark:text-white ">{row.nama}</h4>
  <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold font-mono mt-0.5">

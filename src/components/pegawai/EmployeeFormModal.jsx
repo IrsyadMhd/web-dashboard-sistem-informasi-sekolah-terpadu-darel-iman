@@ -276,6 +276,8 @@ export default function EmployeeFormModal({
  <PersonAvatar
  src={formData.foto}
  name={formData.nama_lengkap}
+ gender={formData.jenis_kelamin || formData.gender}
+ category="staff"
  size="detail"
  className="h-16 w-16 shrink-0 border-2 border-[#b6f6d9] dark:border-emerald-800/60 shadow-sm"
  />

@@ -2,7 +2,7 @@ import React from 'react'
 import EmptyState from './EmptyState'
 import ErrorState from './ErrorState'
 import { Activity, Clock } from 'lucide-react'
-import { Avatar, AvatarFallback } from '../ui/avatar'
+import PersonAvatar from '../ui/PersonAvatar'
 
 const getRoleBadgeProps = (roleStr) => {
   const r = (roleStr || '').toLowerCase()
@@ -64,11 +64,21 @@ export default function ActivityFeed({
                   key={item.id || idx}
                   className="flex items-start gap-3 p-3 rounded-xl border border-emerald-200/70 dark:border-emerald-800/70 bg-slate-50/60 dark:bg-slate-900/40 hover:bg-emerald-50/60 dark:hover:bg-emerald-950/40 hover:border-emerald-400/50 transition-all duration-200 group"
                 >
-                  <Avatar className="size-9 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300 font-black text-xs shrink-0 shadow-sm group-hover:scale-105 transition-transform mt-0.5">
-                    <AvatarFallback>
-                      {(userName || 'U').substring(0, 2).toUpperCase()}
-                    </AvatarFallback>
-                  </Avatar>
+                  <PersonAvatar
+                    src={item.user?.photo_url || item.user?.avatar_url || item.avatar_url || item.foto}
+                    name={userName}
+                    gender={item.user?.jenis_kelamin || item.user?.gender || item.jenis_kelamin || item.gender}
+                    category={
+                      String(userRole || '').toLowerCase().includes('siswa')
+                        ? 'student'
+                        : String(userRole || '').toLowerCase().includes('ortu') || String(userRole || '').toLowerCase().includes('orang tua')
+                        ? 'parent'
+                        : 'staff'
+                    }
+                    size="sm"
+                    shape="square"
+                    className="rounded-xl shadow-sm group-hover:scale-105 transition-transform mt-0.5"
+                  />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1">
                       <p

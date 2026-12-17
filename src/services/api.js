@@ -258,12 +258,105 @@ api.interceptors.response.use(
       return Promise.reject(error)
     }
 
-    // Sanitasi Global Anti-SQL/PHP Stack Trace Leak
+    // Sanitasi Global Anti-SQL/PHP Stack Trace Leak & Pesan Validasi Teknis Bahasa Inggris
     const TECHNICAL_ERROR_REGEX = /(?:SQLSTATE|PDOException|Undefined column|syntax error|at \/|Stack trace|QueryException|column .* does not exist|relation .* does not exist|violates foreign key|duplicate key)/i
 
-    if (error?.response?.data?.message && typeof error.response.data.message === 'string') {
-      if (TECHNICAL_ERROR_REGEX.test(error.response.data.message)) {
-        error.response.data.message = 'Terjadi kendala internal pada server. Silakan coba beberapa saat lagi.'
+    const FIELD_LABEL_MAP = {
+      'metadata.sekolah asal': 'Nama Sekolah Asal',
+      'metadata.sekolah_asal': 'Nama Sekolah Asal',
+      'metadata.status sekolah asal': 'Status Sekolah Asal',
+      'metadata.no kk': 'Nomor Kartu Keluarga (KK)',
+      'metadata.no_kk': 'Nomor Kartu Keluarga (KK)',
+      'metadata.nik': 'NIK',
+      'metadata.nisn': 'NISN',
+      'metadata.email': 'Email',
+      'metadata.foto url': 'Foto Profil',
+      'metadata.jenis tempat tinggal': 'Jenis Tempat Tinggal',
+      'metadata.moda transportasi': 'Moda Transportasi',
+      'full name': 'Nama Lengkap',
+      'full_name': 'Nama Lengkap',
+      'unit id': 'Unit Pendidikan',
+      'unit_id': 'Unit Pendidikan',
+      'kelas id': 'Kelas',
+      'kelas_id': 'Kelas',
+      'birth date': 'Tanggal Lahir',
+      'birth_date': 'Tanggal Lahir',
+      'birth place': 'Tempat Lahir',
+      'birth_place': 'Tempat Lahir',
+      'jenis kelamin': 'Jenis Kelamin',
+      'jenis_kelamin': 'Jenis Kelamin',
+      gender: 'Jenis Kelamin',
+      phone: 'Nomor Handphone',
+      email: 'Alamat Email',
+      nis: 'NIS',
+      nisn: 'NISN',
+      nik: 'NIK',
+      niy: 'NIY',
+    }
+
+    const humanizeFieldName = (rawField = '') => {
+      const cleaned = String(rawField)
+        .replace(/^metadata\./i, 'metadata.')
+        .replace(/_/g, ' ')
+        .trim()
+      const lower = cleaned.toLowerCase()
+      if (FIELD_LABEL_MAP[lower]) return FIELD_LABEL_MAP[lower]
+      if (FIELD_LABEL_MAP[rawField.toLowerCase()]) return FIELD_LABEL_MAP[rawField.toLowerCase()]
+      const withoutMeta = cleaned.replace(/^metadata\./i, '').trim()
+      return withoutMeta.charAt(0).toUpperCase() + withoutMeta.slice(1)
+    }
+
+    const sanitizeValidationText = (msg) => {
+      if (typeof msg !== 'string') return msg
+      const trimmed = msg.trim()
+      if (!trimmed) return trimmed
+      if (TECHNICAL_ERROR_REGEX.test(trimmed)) {
+        return 'Terjadi kendala pemrosesan data pada server. Silakan coba beberapa saat lagi.'
+      }
+      // Tangani format pesan validasi Laravel berbahasa Inggris ("The <field> field ...")
+      const enMatch = trimmed.match(/^The (.+?) field (.+?)(?:\s*\(and \d+ more errors?\))?\.?$/i)
+      if (enMatch) {
+        const fieldLabel = humanizeFieldName(enMatch[1])
+        const ruleText = enMatch[2].toLowerCase()
+        if (ruleText.includes('required')) return `${fieldLabel} wajib diisi.`
+        if (ruleText.includes('must be a string')) return `${fieldLabel} harus berupa teks yang valid.`
+        if (ruleText.includes('must be a valid email')) return `${fieldLabel} harus berupa alamat email yang valid.`
+        if (ruleText.includes('must be an integer') || ruleText.includes('must be a number')) return `${fieldLabel} harus berupa angka yang valid.`
+        if (ruleText.includes('must be a valid uuid') || ruleText.includes('is invalid')) return `Pilihan ${fieldLabel} tidak valid.`
+        if (ruleText.includes('must be a valid date')) return `${fieldLabel} harus berupa format tanggal yang valid.`
+        if (ruleText.includes('has already been taken')) return `${fieldLabel} sudah terdaftar.`
+        const minMatch = ruleText.match(/must be at least (\d+)/)
+        if (minMatch) return `${fieldLabel} minimal ${minMatch[1]} karakter/angka.`
+        const maxMatch = ruleText.match(/must not be greater than (\d+)/)
+        if (maxMatch) return `${fieldLabel} maksimal ${maxMatch[1]} karakter/angka.`
+        return `Isian ${fieldLabel} belum valid. Mohon periksa kembali.`
+      }
+      const selectedMatch = trimmed.match(/^The selected (.+?) is invalid\.?$/i)
+      if (selectedMatch) {
+        return `Pilihan ${humanizeFieldName(selectedMatch[1])} tidak valid.`
+      }
+      const takenMatch = trimmed.match(/^The (.+?) has already been taken\.?$/i)
+      if (takenMatch) {
+        return `${humanizeFieldName(takenMatch[1])} sudah terdaftar sebelumnya.`
+      }
+      // Hilangkan atau indonesiakan sufiks Laravel "(and N more errors)" serta prefiks teknis "metadata."
+      return trimmed
+        .replace(/\(\s*and (\d+) more errors?\s*\)/gi, '(dan $1 isian lainnya belum valid)')
+        .replace(/\bmetadata\.([a-z0-9_]+)/gi, (_, k) => humanizeFieldName(k))
+    }
+
+    if (error?.response?.data) {
+      if (typeof error.response.data.message === 'string') {
+        error.response.data.message = sanitizeValidationText(error.response.data.message)
+      }
+      if (error.response.data.errors && typeof error.response.data.errors === 'object') {
+        const cleanErrors = {}
+        Object.entries(error.response.data.errors).forEach(([k, v]) => {
+          cleanErrors[k] = Array.isArray(v)
+            ? v.map((item) => sanitizeValidationText(item))
+            : sanitizeValidationText(v)
+        })
+        error.response.data.errors = cleanErrors
       }
     }
 

@@ -16,11 +16,7 @@ import {
  ArrowDown,
 } from 'lucide-react'
 
-import {
- Avatar,
- AvatarImage,
- AvatarFallback,
-} from '@/components/ui/avatar'
+import PersonAvatar from '@/components/ui/PersonAvatar'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -349,15 +345,14 @@ export default function StudentAchievementRecapSection({
       <>
        {card.students.slice(0, 2).map((st, i) => (
         <div key={i} className="flex items-center gap-2 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-800 p-2">
-         <Avatar size="xs" className="shrink-0">
-          {st.avatar_url ? (
-           <AvatarImage src={st.avatar_url} alt={st.nama_siswa} />
-          ) : (
-           <AvatarFallback className={`${card.avatarFallback} font-extrabold text-[9px]`}>
-            {getInitials(st.nama_siswa)}
-           </AvatarFallback>
-          )}
-         </Avatar>
+         <PersonAvatar
+          src={st.avatar_url || st.photo_url || st.foto}
+          name={st.nama_siswa}
+          gender={st.gender || st.jenis_kelamin}
+          category="student"
+          size="xs"
+          className="shrink-0"
+         />
          <div className="min-w-0 flex-1">
           <p className="text-xs font-extrabold text-slate-900 dark:text-white truncate">{st.nama_siswa}</p>
           <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">{st.kelas_nama} • NIS {st.nis}</p>
@@ -558,15 +553,14 @@ export default function StudentAchievementRecapSection({
 
  {/* Kolom Avatar Siswa */}
  <TableCell className="text-center py-2">
- <Avatar size="md" className="mx-auto ring-2 ring-emerald-500/20 shadow-xs">
- {item.avatar_url ? (
- <AvatarImage src={item.avatar_url} alt={item.nama_siswa} />
- ) : (
- <AvatarFallback className={item.gender === 'female' ? "bg-teal-700 text-white font-extrabold text-xs" : "bg-emerald-700 text-white font-extrabold text-xs"}>
- {getInitials(item.nama_siswa)}
- </AvatarFallback>
- )}
- </Avatar>
+ <PersonAvatar
+ src={item.avatar_url || item.photo_url || item.foto}
+ name={item.nama_siswa}
+ gender={item.gender || item.jenis_kelamin}
+ category="student"
+ size="md"
+ className="mx-auto ring-2 ring-emerald-500/20 shadow-xs"
+ />
  </TableCell>
 
  {/* Siswa & Profil */}
@@ -694,15 +688,13 @@ export default function StudentAchievementRecapSection({
  <>
  {/* Profil Siswa */}
  <div className="flex items-center gap-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 p-3 border border-emerald-200 dark:border-emerald-800/60">
- <Avatar size="md">
- {selectedDetail.avatar_url ? (
- <AvatarImage src={selectedDetail.avatar_url} alt={selectedDetail.nama_siswa} />
- ) : (
- <AvatarFallback className="bg-emerald-600 text-white font-bold text-sm">
- {getInitials(selectedDetail.nama_siswa)}
- </AvatarFallback>
- )}
- </Avatar>
+ <PersonAvatar
+ src={selectedDetail.avatar_url || selectedDetail.photo_url || selectedDetail.foto}
+ name={selectedDetail.nama_siswa}
+ gender={selectedDetail.gender || selectedDetail.jenis_kelamin}
+ category="student"
+ size="md"
+ />
  <div>
  <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">
  {selectedDetail.nama_siswa}

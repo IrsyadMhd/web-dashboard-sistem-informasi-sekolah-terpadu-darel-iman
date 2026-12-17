@@ -437,6 +437,8 @@ export default function StudentProfileWorkspace({
  <PersonAvatar
  src={customPhoto || student.photo_url || student.avatar_url || photo}
  name={name}
+ gender={student.gender || student.jenis_kelamin}
+ category="student"
  size="detail"
  className="h-28 w-28 rounded-xl border-2 border-white/80 dark:border-slate-900 transition-all duration-300 group-hover:scale-[1.02] group-hover:brightness-95 object-cover"
  />

@@ -25,6 +25,9 @@ export default function MobileDataCard({
  title,
  subtitle,
  avatarSrc,
+ avatarGender = null,
+ avatarCategory = null,
+ avatarHubungan = null,
  badge,
  badgeVariant = 'primary',
  fields = [],
@@ -68,7 +71,15 @@ export default function MobileDataCard({
  )}
 
  {avatarSrc || (typeof title === 'string' && subtitle) ? (
- <PersonIdentityCell src={avatarSrc} name={title} subtitle={subtitle} size="md" />
+ <PersonIdentityCell
+ src={avatarSrc}
+ name={title}
+ subtitle={subtitle}
+ gender={avatarGender}
+ category={avatarCategory}
+ hubungan={avatarHubungan}
+ size="md"
+ />
  ) : (
  <div className="min-w-0">
  <h4 className=" text-sm font-extrabold text-slate-900 dark:text-white">

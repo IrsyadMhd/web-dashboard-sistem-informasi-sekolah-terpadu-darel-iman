@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import { getCardLogoUrl } from '../../utils/cardLogoHelper'
-import { resolveAvatarUrl } from '../ui/PersonAvatar'
+import PersonAvatar from '../ui/PersonAvatar'
 import { resolveFoundationName } from '../../utils/printHelper'
 import { usePengaturanStore } from '../../stores/pengaturanStore'
 
@@ -168,20 +168,15 @@ export default function EmployeeCardVertical({
  }
  }}
  >
- <span className="employee-id-card__photo-initials">{initials}</span>
- {(() => {
- const resolved = resolveAvatarUrl(employee)
- if (!resolved) return null
- return (
- <img
- src={resolved}
- alt={namaLengkap}
- onError={(e) => {
- e.currentTarget.style.display = 'none'
- }}
+ <PersonAvatar
+ src={employee}
+ name={namaLengkap}
+ gender={employee?.jenis_kelamin || employee?.gender}
+ category="staff"
+ size="profile"
+ shape={photoShape === 'circle' ? 'circle' : 'square'}
+ className="h-full! w-full! border-0 rounded-none! shadow-none"
  />
- )
- })()}
  </div>
 
  <div
