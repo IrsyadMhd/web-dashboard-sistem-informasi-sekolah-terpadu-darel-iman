@@ -1229,217 +1229,217 @@ export default function MasterHakAksesPage() {
               </section>
             )}
             <AppDataTable
-            title="Matriks Peran & Role"
-            description="Definisi kelompok peran, tier otoritas, dan pemetaan izin akses sistem."
-            countLabel={`${filteredRoles.length} role`}
-            icon={Shield}
-            actions={
-              <PageToolbarActions
-                onPrint={handlePrintClick}
-                primaryAction={
-                  canManageGlobalAccess
-                    ? {
-                      label: 'Tambah Role',
-                      icon: Plus,
-                      onClick: handleOpenCreateRole,
-                    }
-                    : null
-                }
-              />
-            }
-            search={search}
-            onSearchChange={(v) => setSearch(v)}
-            searchPlaceholder="Cari nama role sistem..."
-            filters={
-              <MasterFilterSelect
-                aria-label="Filter Kelompok Role"
-                value={roleCategoryFilter}
-                onChange={(e) => setRoleCategoryFilter(e.target.value)}
-              >
-                <option value="semua">Semua Kelompok Role</option>
-                {Object.entries(ROLE_GROUPS).map(([key, g]) => (
-                  <option key={key} value={key}>
-                    {g.label}
-                  </option>
-                ))}
-              </MasterFilterSelect>
-            }
-            onResetFilters={resetFilters}
-            hasActiveFilters={hasActiveFilters}
-            isLoading={isLoadingRoles}
-            isEmpty={!isLoadingRoles && filteredRoles.length === 0}
-            emptyTitle="Role Tidak Ditemukan"
-            emptyDescription="Sesuaikan kata kunci pencarian atau kategori kelompok role."
-            page={1}
-            totalPages={1}
-            totalItems={filteredRoles.length}
-            itemsPerPage={filteredRoles.length || 1}
-            renderTable={() => (
-              <div className="w-full overflow-x-auto">
-                <TableRoot className="w-full min-w-[950px] border-collapse text-left text-xs" aria-label="Tabel Matriks Role">
-                  <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-emerald-950 dark:text-emerald-200">
-                    <TableRow>
-                      <TableHead className="px-4 py-3.5 font-black text-xs uppercase tracking-wider">Nama Role & Kelompok</TableHead>
-                      <TableHead className="w-36 px-4 py-3.5 text-center font-black text-xs uppercase tracking-wider">Tier & Cakupan</TableHead>
-                      <TableHead className="w-32 px-4 py-3.5 text-center font-black text-xs uppercase tracking-wider">Pengguna & Izin</TableHead>
-                      <TableHead className="px-4 py-3.5 font-black text-xs uppercase tracking-wider">Izin Akses Terdaftar</TableHead>
-                      <TableHead className="w-24 px-4 py-3.5 text-right select-none" />
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 bg-white dark:bg-[#1B2433]">
-                    {filteredRoles.map((role, idx) => {
-                      const categoryGroup = getRoleCategoryGroup(role.name)
-                      const tier = getTierForRole(role.name)
-                      const colors = tier ? TIER_COLOR_MAP[tier.color] || TIER_COLOR_MAP.gray : TIER_COLOR_MAP.emerald
-                      const dbScopeMap = {
-                        global: { text: 'Lintas Semua Unit', bg: 'bg-indigo-600 text-white border-indigo-600' },
-                        cross_unit: { text: 'Lintas Unit Binaan', bg: 'bg-sky-600 text-white border-sky-600' },
-                        education_unit: { text: 'Per Unit Sekolah', bg: 'bg-emerald-600 text-white border-emerald-600' },
-                        own_assignments: { text: 'Penugasan / Kelas', bg: 'bg-teal-600 text-white border-teal-600' },
-                        linked_children: { text: 'Data Anak Wali', bg: 'bg-amber-600 text-white border-amber-600' },
-                        self: { text: 'Data Pribadi', bg: 'bg-slate-600 text-white border-slate-600' },
+              title="Matriks Peran & Role"
+              description="Definisi kelompok peran, tier otoritas, dan pemetaan izin akses sistem."
+              countLabel={`${filteredRoles.length} role`}
+              icon={Shield}
+              actions={
+                <PageToolbarActions
+                  onPrint={handlePrintClick}
+                  primaryAction={
+                    canManageGlobalAccess
+                      ? {
+                        label: 'Tambah Role',
+                        icon: Plus,
+                        onClick: handleOpenCreateRole,
                       }
-                      const scopeInfo = (role.scope_type && dbScopeMap[role.scope_type]) || (tier ? SCOPE_LABEL[tier.scope] || SCOPE_LABEL.global : SCOPE_LABEL.unit)
-                      const { allowed } = canEditRole(userRoles, role.name)
-                      const isProtected = Boolean(role.is_system_protected || tier?.isProtected)
+                      : null
+                  }
+                />
+              }
+              search={search}
+              onSearchChange={(v) => setSearch(v)}
+              searchPlaceholder="Cari nama role sistem..."
+              filters={
+                <MasterFilterSelect
+                  aria-label="Filter Kelompok Role"
+                  value={roleCategoryFilter}
+                  onChange={(e) => setRoleCategoryFilter(e.target.value)}
+                >
+                  <option value="semua">Semua Kelompok Role</option>
+                  {Object.entries(ROLE_GROUPS).map(([key, g]) => (
+                    <option key={key} value={key}>
+                      {g.label}
+                    </option>
+                  ))}
+                </MasterFilterSelect>
+              }
+              onResetFilters={resetFilters}
+              hasActiveFilters={hasActiveFilters}
+              isLoading={isLoadingRoles}
+              isEmpty={!isLoadingRoles && filteredRoles.length === 0}
+              emptyTitle="Role Tidak Ditemukan"
+              emptyDescription="Sesuaikan kata kunci pencarian atau kategori kelompok role."
+              page={1}
+              totalPages={1}
+              totalItems={filteredRoles.length}
+              itemsPerPage={filteredRoles.length || 1}
+              renderTable={() => (
+                <div className="w-full overflow-x-auto">
+                  <TableRoot className="w-full min-w-[950px] border-collapse text-left text-xs" aria-label="Tabel Matriks Role">
+                    <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-emerald-950 dark:text-emerald-200">
+                      <TableRow>
+                        <TableHead className="px-4 py-3.5 font-black text-xs uppercase tracking-wider">Nama Role & Kelompok</TableHead>
+                        <TableHead className="w-36 px-4 py-3.5 text-center font-black text-xs uppercase tracking-wider">Tier & Cakupan</TableHead>
+                        <TableHead className="w-32 px-4 py-3.5 text-center font-black text-xs uppercase tracking-wider">Pengguna & Izin</TableHead>
+                        <TableHead className="px-4 py-3.5 font-black text-xs uppercase tracking-wider">Izin Akses Terdaftar</TableHead>
+                        <TableHead className="w-24 px-4 py-3.5 text-right select-none" />
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 bg-white dark:bg-[#1B2433]">
+                      {filteredRoles.map((role, idx) => {
+                        const categoryGroup = getRoleCategoryGroup(role.name)
+                        const tier = getTierForRole(role.name)
+                        const colors = tier ? TIER_COLOR_MAP[tier.color] || TIER_COLOR_MAP.gray : TIER_COLOR_MAP.emerald
+                        const dbScopeMap = {
+                          global: { text: 'Lintas Semua Unit', bg: 'bg-indigo-600 text-white border-indigo-600' },
+                          cross_unit: { text: 'Lintas Unit Binaan', bg: 'bg-sky-600 text-white border-sky-600' },
+                          education_unit: { text: 'Per Unit Sekolah', bg: 'bg-emerald-600 text-white border-emerald-600' },
+                          own_assignments: { text: 'Penugasan / Kelas', bg: 'bg-teal-600 text-white border-teal-600' },
+                          linked_children: { text: 'Data Anak Wali', bg: 'bg-amber-600 text-white border-amber-600' },
+                          self: { text: 'Data Pribadi', bg: 'bg-slate-600 text-white border-slate-600' },
+                        }
+                        const scopeInfo = (role.scope_type && dbScopeMap[role.scope_type]) || (tier ? SCOPE_LABEL[tier.scope] || SCOPE_LABEL.global : SCOPE_LABEL.unit)
+                        const { allowed } = canEditRole(userRoles, role.name)
+                        const isProtected = Boolean(role.is_system_protected || tier?.isProtected)
 
-                      return (
-                        <TableRow key={role.id || role.name} className="hover:bg-emerald-50/35 dark:hover:bg-emerald-950/20 transition-colors">
+                        return (
+                          <TableRow key={role.id || role.name} className="hover:bg-emerald-50/35 dark:hover:bg-emerald-950/20 transition-colors">
 
-                          {/* Nama Role & Kelompok */}
-                          <TableCell className="px-4 py-3.5">
-                            <div className="flex items-center gap-3">
-                              <div className={cn('flex size-10 shrink-0 items-center justify-center rounded-xl border shadow-2xs', colors.bg, colors.border)}>
-                                <Shield className={cn('size-5', colors.text)} />
-                              </div>
-                              <div className="min-w-0">
-                                <div className="flex items-center gap-2 flex-wrap">
-                                  <strong className="text-sm font-black text-slate-900 dark:text-white">
-                                    {role.name}
-                                  </strong>
-                                  {role.is_default_preset && (
-                                    <span className="rounded-md bg-emerald-600 px-2 py-0.5 text-[9px] font-black text-white shadow-2xs">
-                                      Bawaan Sistem
+                            {/* Nama Role & Kelompok */}
+                            <TableCell className="px-4 py-3.5">
+                              <div className="flex items-center gap-3">
+                                <div className={cn('flex size-10 shrink-0 items-center justify-center rounded-xl border shadow-2xs', colors.bg, colors.border)}>
+                                  <Shield className={cn('size-5', colors.text)} />
+                                </div>
+                                <div className="min-w-0">
+                                  <div className="flex items-center gap-2 flex-wrap">
+                                    <strong className="text-sm font-black text-slate-900 dark:text-white">
+                                      {role.name}
+                                    </strong>
+                                    {role.is_default_preset && (
+                                      <span className="rounded-md bg-emerald-600 px-2 py-0.5 text-[9px] font-black text-white shadow-2xs">
+                                        Bawaan Sistem
+                                      </span>
+                                    )}
+                                    {!tier && !role.is_default_preset && (
+                                      <span className="rounded-md bg-teal-600 px-2 py-0.5 text-[9px] font-black text-white shadow-2xs">
+                                        Role Dinamis
+                                      </span>
+                                    )}
+                                  </div>
+                                  <div className="mt-1 flex items-center gap-1.5 flex-wrap">
+                                    <span className={cn('inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-extrabold border', categoryGroup.badgeColor)}>
+                                      {tier ? categoryGroup.label : (role.portal_group || 'Staf Dinamis')}
                                     </span>
-                                  )}
-                                  {!tier && !role.is_default_preset && (
-                                    <span className="rounded-md bg-teal-600 px-2 py-0.5 text-[9px] font-black text-white shadow-2xs">
-                                      Role Dinamis
-                                    </span>
+                                    {role.default_route && (
+                                      <code className="rounded-md bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-mono text-slate-600 dark:text-slate-300">
+                                        {role.default_route}
+                                      </code>
+                                    )}
+                                  </div>
+                                  {role.description && (
+                                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+                                      {role.description}
+                                    </p>
                                   )}
                                 </div>
-                                <div className="mt-1 flex items-center gap-1.5 flex-wrap">
-                                  <span className={cn('inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-extrabold border', categoryGroup.badgeColor)}>
-                                    {tier ? categoryGroup.label : (role.portal_group || 'Staf Dinamis')}
+                              </div>
+                            </TableCell>
+
+                            {/* Tier & Cakupan */}
+                            <TableCell className="px-4 py-3.5 text-center">
+                              <div className="flex flex-col items-center gap-1">
+                                {role.level ? (
+                                  <span className="rounded-full px-2 py-0.5 text-[9px] font-black bg-emerald-700 text-white shadow-2xs">
+                                    Tingkat {role.level}
                                   </span>
-                                  {role.default_route && (
-                                    <code className="rounded-md bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-mono text-slate-600 dark:text-slate-300">
-                                      {role.default_route}
-                                    </code>
+                                ) : null}
+                                {tier ? (
+                                  <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-black border shadow-2xs', colors.bg, colors.text, colors.border)}>
+                                    {tier.label}
+                                  </span>
+                                ) : null}
+                                <span className={cn('rounded-full px-2 py-0.5 text-[9px] font-bold border shadow-2xs', scopeInfo.bg)}>
+                                  {scopeInfo.text}
+                                </span>
+                                {role.is_read_only && (
+                                  <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-600 px-2 py-0.5 text-[9px] font-black text-white shadow-2xs">
+                                    Mode Baca
+                                  </span>
+                                )}
+                                {role.use_custom_menu_access && (
+                                  <span className="inline-flex items-center gap-0.5 rounded-full bg-teal-600 px-2 py-0.5 text-[9px] font-black text-white shadow-2xs">
+                                    {(role.allowed_menu_ids || []).length} Menu Kustom
+                                  </span>
+                                )}
+                                {isProtected && (
+                                  <span className="inline-flex items-center gap-0.5 rounded-full bg-rose-600 px-2 py-0.5 text-[9px] font-black text-white shadow-2xs">
+                                    <Lock className="size-2.5" /> Terproteksi
+                                  </span>
+                                )}
+                              </div>
+                            </TableCell>
+
+                            {/* Pengguna & Izin */}
+                            <TableCell className="px-4 py-3.5 text-center">
+                              <div className="flex flex-col items-center gap-1">
+                                <span className="inline-flex items-center gap-1 rounded-lg bg-slate-700 dark:bg-slate-700 px-2 py-0.5 text-xs font-extrabold text-white shadow-2xs">
+                                  <Users className="size-3 text-white/80" />
+                                  {role.jumlah_pengguna ?? 0} user
+                                </span>
+                                <span className="inline-flex items-center gap-1 rounded-lg bg-sky-600 px-2 py-0.5 text-[11px] font-black text-white shadow-2xs">
+                                  <Key className="size-2.5" />
+                                  {role.permissions?.length ?? role.jumlah_izin ?? 0} izin
+                                </span>
+                              </div>
+                            </TableCell>
+
+                            {/* Izin Akses Chips */}
+                            <TableCell className="px-4 py-3.5">
+                              <div className="flex flex-wrap gap-1">
+                                {(role.permissions || []).slice(0, 3).map((p) => (
+                                  <span
+                                    key={p}
+                                    className="rounded-full bg-emerald-50 dark:bg-emerald-950/60 border-2 border-emerald-300 dark:border-emerald-800/80 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:text-emerald-300"
+                                    title={p}
+                                  >
+                                    {getPermissionLabel(p)}
+                                  </span>
+                                ))}
+                                {(role.permissions || []).length > 3 && (
+                                  <span className="rounded-full bg-slate-100 dark:bg-slate-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:text-slate-400">
+                                    +{(role.permissions || []).length - 3} lainnya
+                                  </span>
+                                )}
+                                {(role.permissions || []).length === 0 && (
+                                  <span className="text-xs italic text-slate-400">Belum ada izin</span>
+                                )}
+                              </div>
+                            </TableCell>
+
+                            {/* Aksi */}
+                            <TableCell className="px-4 py-3.5 text-center">
+                              {!allowed ? (
+                                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-400">
+                                  <Lock className="size-3" /> Hanya Lihat
+                                </span>
+                              ) : (
+                                <div className="flex items-center justify-center gap-1.5">
+                                  <IconButton icon={Pencil} tooltip="Edit Matriks Izin Role" variant="edit" onClick={() => handleOpenEditRole(role)} />
+                                  {!isProtected && !role.is_default_preset && (
+                                    <IconButton icon={Trash2} tooltip="Hapus Role" variant="danger" onClick={() => handleDeleteRole(role)} />
                                   )}
                                 </div>
-                                {role.description && (
-                                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
-                                    {role.description}
-                                  </p>
-                                )}
-                              </div>
-                            </div>
-                          </TableCell>
-
-                          {/* Tier & Cakupan */}
-                          <TableCell className="px-4 py-3.5 text-center">
-                            <div className="flex flex-col items-center gap-1">
-                              {role.level ? (
-                                <span className="rounded-full px-2 py-0.5 text-[9px] font-black bg-emerald-700 text-white shadow-2xs">
-                                  Tingkat {role.level}
-                                </span>
-                              ) : null}
-                              {tier ? (
-                                <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-black border shadow-2xs', colors.bg, colors.text, colors.border)}>
-                                  {tier.label}
-                                </span>
-                              ) : null}
-                              <span className={cn('rounded-full px-2 py-0.5 text-[9px] font-bold border shadow-2xs', scopeInfo.bg)}>
-                                {scopeInfo.text}
-                              </span>
-                              {role.is_read_only && (
-                                <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-600 px-2 py-0.5 text-[9px] font-black text-white shadow-2xs">
-                                  Mode Baca
-                                </span>
                               )}
-                              {role.use_custom_menu_access && (
-                                <span className="inline-flex items-center gap-0.5 rounded-full bg-teal-600 px-2 py-0.5 text-[9px] font-black text-white shadow-2xs">
-                                  {(role.allowed_menu_ids || []).length} Menu Kustom
-                                </span>
-                              )}
-                              {isProtected && (
-                                <span className="inline-flex items-center gap-0.5 rounded-full bg-rose-600 px-2 py-0.5 text-[9px] font-black text-white shadow-2xs">
-                                  <Lock className="size-2.5" /> Terproteksi
-                                </span>
-                              )}
-                            </div>
-                          </TableCell>
-
-                          {/* Pengguna & Izin */}
-                          <TableCell className="px-4 py-3.5 text-center">
-                            <div className="flex flex-col items-center gap-1">
-                              <span className="inline-flex items-center gap-1 rounded-lg bg-slate-700 dark:bg-slate-700 px-2 py-0.5 text-xs font-extrabold text-white shadow-2xs">
-                                <Users className="size-3 text-white/80" />
-                                {role.jumlah_pengguna ?? 0} user
-                              </span>
-                              <span className="inline-flex items-center gap-1 rounded-lg bg-sky-600 px-2 py-0.5 text-[11px] font-black text-white shadow-2xs">
-                                <Key className="size-2.5" />
-                                {role.permissions?.length ?? role.jumlah_izin ?? 0} izin
-                              </span>
-                            </div>
-                          </TableCell>
-
-                          {/* Izin Akses Chips */}
-                          <TableCell className="px-4 py-3.5">
-                            <div className="flex flex-wrap gap-1">
-                              {(role.permissions || []).slice(0, 3).map((p) => (
-                                <span
-                                  key={p}
-                                  className="rounded-full bg-emerald-50 dark:bg-emerald-950/60 border-2 border-emerald-300 dark:border-emerald-800/80 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:text-emerald-300"
-                                  title={p}
-                                >
-                                  {getPermissionLabel(p)}
-                                </span>
-                              ))}
-                              {(role.permissions || []).length > 3 && (
-                                <span className="rounded-full bg-slate-100 dark:bg-slate-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:text-slate-400">
-                                  +{(role.permissions || []).length - 3} lainnya
-                                </span>
-                              )}
-                              {(role.permissions || []).length === 0 && (
-                                <span className="text-xs italic text-slate-400">Belum ada izin</span>
-                              )}
-                            </div>
-                          </TableCell>
-
-                          {/* Aksi */}
-                          <TableCell className="px-4 py-3.5 text-center">
-                            {!allowed ? (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-400">
-                                <Lock className="size-3" /> Hanya Lihat
-                              </span>
-                            ) : (
-                              <div className="flex items-center justify-center gap-1.5">
-                                <IconButton icon={Pencil} tooltip="Edit Matriks Izin Role" variant="edit" onClick={() => handleOpenEditRole(role)} />
-                                {!isProtected && !role.is_default_preset && (
-                                  <IconButton icon={Trash2} tooltip="Hapus Role" variant="danger" onClick={() => handleDeleteRole(role)} />
-                                )}
-                              </div>
-                            )}
-                          </TableCell>
-                        </TableRow>
-                      )
-                    })}
-                  </TableBody>
-                </TableRoot>
-              </div>
-            )}
+                            </TableCell>
+                          </TableRow>
+                        )
+                      })}
+                    </TableBody>
+                  </TableRoot>
+                </div>
+              )}
             />
           </>
         )}

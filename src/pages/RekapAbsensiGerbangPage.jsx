@@ -1193,6 +1193,18 @@ export default function RekapAbsensiGerbangPage() {
         badge="Rekap & Scanner Gerbang"
         icon={Clock}
         className="mb-6"
+        actions={
+          !isGuru && (
+            <button
+              type="button"
+              onClick={() => setShowScheduleModal(true)}
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 text-xs font-extrabold shadow-sm transition-all active:scale-95 cursor-pointer"
+            >
+              <Settings className="size-4 text-white" />
+              <span>Atur Jadwal Gerbang</span>
+            </button>
+          )
+        }
       />
 
       {/* ── TERMINAL PEMINDAI GERBANG (INTEGRATED SCANNER TERMINAL) ──────────── */}
@@ -2735,12 +2747,12 @@ export default function RekapAbsensiGerbangPage() {
                     <button
                       type="submit"
                       disabled={savingSchedule}
-                      className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-5 py-2.5 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer shadow-sm"
+                      className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 text-xs font-extrabold transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer shadow-sm"
                     >
                       {savingSchedule ? (
-                        <span className="size-3.5 animate-spin rounded-full border-2 border-emerald-200/80 border-t-transparent" />
+                        <span className="size-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
                       ) : (
-                        <CheckCircle2 className="size-3.5 text-slate-600" strokeWidth={2.2} />
+                        <CheckCircle2 className="size-3.5 text-white" strokeWidth={2.2} />
                       )}
                       <span>{savingSchedule ? 'Menyimpan...' : 'Simpan Pengaturan'}</span>
                     </button>
@@ -2755,7 +2767,7 @@ export default function RekapAbsensiGerbangPage() {
                     </h4>
                     <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
                       <TableRoot className="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-                        <TableHeader className="bg-white dark:bg-[#1B2433] border-b border-emerald-200/80 dark:border-emerald-800/60 dark:from-emerald-950/80 dark:via-teal-950/60 dark:to-emerald-950/80 text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300">
+                        <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 text-xs font-extrabold uppercase text-emerald-950 dark:text-emerald-200">
                           <TableRow>
                             <TableHead className="px-3.5 py-2">Unit</TableHead>
                             <TableHead className="px-3.5 py-2">Masuk</TableHead>
@@ -2767,7 +2779,7 @@ export default function RekapAbsensiGerbangPage() {
                         <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
                           {allUnitsSchedules.map((u) => (
                             <TableRow key={u.unit_id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20">
-                              <TableCell className="px-3.5 py-2 font-bold text-slate-900 dark:text-emerald-600">{u.unit_name}</TableCell>
+                              <TableCell className="px-3.5 py-2 font-bold text-slate-900 dark:text-white">{u.unit_name}</TableCell>
                               <TableCell className="px-3.5 py-2 font-bold text-emerald-700 dark:text-emerald-400">{u.schedule.jam_masuk}</TableCell>
                               <TableCell className="px-3.5 py-2">{u.schedule.toleransi_menit}m</TableCell>
                               <TableCell className="px-3.5 py-2 font-bold text-indigo-700 dark:text-indigo-400">{u.schedule.jam_pulang}</TableCell>
