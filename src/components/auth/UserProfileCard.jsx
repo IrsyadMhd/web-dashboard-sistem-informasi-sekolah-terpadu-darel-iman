@@ -438,18 +438,18 @@ export default function UserProfileCard() {
  />
  </div>
 
- {/* Jenis Kelamin (Menentukan Ikon Avatar Peci / Hijab) */}
+ {/* Jenis Kelamin */}
  <div>
  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
- Jenis Kelamin (Avatar Peci / Hijab)
+ Jenis Kelamin
  </label>
  <HeroUiFilterSelect
  value={profile.jenis_kelamin}
  onChange={(val) => setProfile({ ...profile, jenis_kelamin: String(val || '') })}
  options={[
  { value: '', label: 'Pilih Jenis Kelamin' },
- { value: 'L', label: 'Laki-laki (Peci)' },
- { value: 'P', label: 'Perempuan (Hijab)' },
+ { value: 'L', label: 'Laki-laki' },
+ { value: 'P', label: 'Perempuan' },
  ]}
  placeholder="Pilih Jenis Kelamin"
  ariaLabel="Pilih Jenis Kelamin"

@@ -2812,6 +2812,8 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                             item.employee?.foto
                           }
                           name={formatScheduleTeachers(item, item.activity_type && item.activity_type !== 'kbm' ? 'Umum / Mandiri' : '-')}
+                          gender={item.employee?.jenis_kelamin || item.employee?.gender}
+                          category="staff"
                           subtitle={
                             item.employee?.niy ? `NIY ${item.employee.niy}` : (item.activity_type && item.activity_type !== 'kbm' ? 'Pembina / Pendamping' : 'Guru pengampu')
                           }
@@ -3007,6 +3009,8 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                         detailDrawerItem.employee?.avatar_url
                       }
                       name={formatScheduleTeachers(detailDrawerItem, '-')}
+                      gender={detailDrawerItem.employee?.jenis_kelamin || detailDrawerItem.employee?.gender}
+                      category="staff"
                       subtitle={
                         detailDrawerItem.employee?.niy
                           ? `NIY ${detailDrawerItem.employee.niy}`

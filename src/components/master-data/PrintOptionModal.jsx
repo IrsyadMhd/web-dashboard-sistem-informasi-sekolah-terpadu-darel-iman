@@ -349,7 +349,7 @@ export function PrintOptionModal({
                     value={String(selectedTeacherId || '')}
                     onChange={(val) => onTeacherChange && onTeacherChange(String(val || ''))}
                   >
-                    <SelectTrigger className="w-full h-10 px-3 text-xs font-semibold bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 rounded-xl dark:text-emerald-600 shadow-2xs">
+                    <SelectTrigger className="w-full h-10 px-3 text-xs font-semibold bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-700/80 rounded-xl dark:text-slate-100 shadow-2xs">
                       <SelectValue placeholder="-- Semua Guru (Cetak Seluruh Data) --" />
                     </SelectTrigger>
                     <SelectContent className="z-50 max-h-60 overflow-y-auto bg-white dark:bg-[#1B2433] border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl shadow-xl p-1">

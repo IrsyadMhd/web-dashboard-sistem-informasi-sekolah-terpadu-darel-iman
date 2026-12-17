@@ -14,6 +14,7 @@ import AppBreadcrumb from '../components/app/AppBreadcrumb'
 import PageContainer from '../components/app/PageContainer'
 import AppModal from '../components/app/AppModal'
 import AppTabs from '../components/app/AppTabs'
+import TimePicker from '../components/ui/time-picker'
 import {
   useToast
 } from '../components/app'
@@ -2636,21 +2637,27 @@ export default function PengaturanPage() {
                       </SelectContent>
                     </Select>
 
-                    <Field
-                      label="Jam Masuk Absensi Gerbang (HH:MM)"
-                      type="time"
-                      value={form.jam_masuk_gerbang || '07:15'}
-                      onChange={(v) => update('jam_masuk_gerbang', v)}
-                      icon={Clock}
-                    />
+                    <div className="block space-y-2 text-xs font-bold text-slate-700 dark:text-slate-200">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <Clock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <span className="truncate">Jam Masuk Absensi Gerbang (HH:MM)</span>
+                      </div>
+                      <TimePicker
+                        value={form.jam_masuk_gerbang || '07:15'}
+                        onChange={(v) => update('jam_masuk_gerbang', v)}
+                      />
+                    </div>
 
-                    <Field
-                      label="Jam Pulang Absensi Gerbang (HH:MM)"
-                      type="time"
-                      value={form.jam_pulang_gerbang || '15:30'}
-                      onChange={(v) => update('jam_pulang_gerbang', v)}
-                      icon={Clock}
-                    />
+                    <div className="block space-y-2 text-xs font-bold text-slate-700 dark:text-slate-200">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <Clock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <span className="truncate">Jam Pulang Absensi Gerbang (HH:MM)</span>
+                      </div>
+                      <TimePicker
+                        value={form.jam_pulang_gerbang || '15:30'}
+                        onChange={(v) => update('jam_pulang_gerbang', v)}
+                      />
+                    </div>
 
                     <Field
                       label="Toleransi Keterlambatan (Menit)"

@@ -832,7 +832,12 @@ export default function LaporanPegawaiPage() {
                           onClick={() => setSelectedRowModal(item)}
                           className="font-extrabold text-slate-900 dark:text-white text-xs border-b border-dashed border-slate-400/60 hover:border-emerald-600 transition-colors cursor-pointer text-left"
                         >
-                          <PersonIdentityCell name={nameStr} subtitle={nipStr !== '-' ? `NIP: ${nipStr}` : null} />
+                          <PersonIdentityCell
+                            name={nameStr}
+                            gender={genderStr}
+                            category="staff"
+                            subtitle={nipStr !== '-' ? `NIP: ${nipStr}` : null}
+                          />
                         </button>
                       </TableCell>
 
