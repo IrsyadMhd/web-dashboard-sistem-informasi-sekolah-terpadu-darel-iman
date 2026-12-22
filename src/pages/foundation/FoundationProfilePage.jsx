@@ -382,7 +382,7 @@ export function FoundationProfilePage() {
                     <ShieldCheck className="h-3.5 w-3.5 text-white" />
                     {roleBadgeLabel}
                   </span>
-                  <Badge variant="success" className="bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 font-extrabold text-[10px] rounded-xl px-2.5 py-0.5 border border-emerald-300/80 dark:border-emerald-700/60">
+                  <Badge variant="success" className="bg-emerald-600 text-white dark:bg-emerald-950/70 dark:text-emerald-300 font-extrabold text-[10px] rounded-xl px-2.5 py-0.5 border border-emerald-300/80 dark:border-emerald-700/60">
                     Aktif
                   </Badge>
                 </div>
@@ -415,7 +415,7 @@ export function FoundationProfilePage() {
         {/* 2. Tabs Bar */}
         <motion.div
           variants={itemVariants}
-          className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/50 dark:bg-emerald-950/20 p-2 shadow-sm dark:bg-[#1B2433] flex items-center gap-2 overflow-x-auto scrollbar-none"
+          className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/20 p-2 shadow-sm dark:bg-[#1B2433] flex items-center gap-2 overflow-x-auto scrollbar-none"
         >
           {[
             { id: 'pribadi', label: 'Informasi Pribadi', icon: UserRound },
@@ -461,7 +461,7 @@ export function FoundationProfilePage() {
                 <button
                   type="button"
                   onClick={() => setEditModalOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 px-3.5 py-1.5 text-xs font-bold hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 px-3.5 py-1.5 text-xs font-bold hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer"
                 >
                   <Edit3 className="w-3.5 h-3.5 text-emerald-600" />
                   <span>Ubah Data Kontak</span>
@@ -469,7 +469,7 @@ export function FoundationProfilePage() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-                <div className="p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+                <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
                   <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">Nama Resmi (Sesuai SK)</span>
                   <p className="font-extrabold text-emerald-950 dark:text-white text-sm">{namaLengkap}</p>
                   <span className="text-[10px] text-amber-600 dark:text-amber-400 font-semibold block pt-1">
@@ -477,36 +477,36 @@ export function FoundationProfilePage() {
                   </span>
                 </div>
 
-                <div className="p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+                <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
                   <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">Nama Panggilan</span>
                   <p className="font-extrabold text-emerald-950 dark:text-white text-sm">{employee?.nama_panggilan || '-'}</p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+                <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
                   <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">NIY / NIP</span>
                   <p className="font-extrabold text-emerald-950 dark:text-white text-sm">{employee?.niy || '-'}</p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+                <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
                   <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">NIK (No. KTP)</span>
                   <p className="font-extrabold text-emerald-950 dark:text-white text-sm">{employee?.nik || '-'}</p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+                <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
                   <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">Jenis Kelamin</span>
                   <p className="font-extrabold text-emerald-950 dark:text-white text-sm">
                     {employee?.jenis_kelamin === 'L' ? 'Laki-laki' : employee?.jenis_kelamin === 'P' ? 'Perempuan' : '-'}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+                <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
                   <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">Tempat & Tanggal Lahir</span>
                   <p className="font-extrabold text-emerald-950 dark:text-white text-sm">
                     {employee?.tempat_lahir || '-'}, {employee?.tanggal_lahir || '-'}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+                <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
                   <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">Nomor HP / Whatsapp</span>
                   <p className="font-extrabold text-emerald-950 dark:text-white text-sm flex items-center gap-2">
                     <Phone className="w-3.5 h-3.5 text-emerald-600" />
@@ -514,7 +514,7 @@ export function FoundationProfilePage() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+                <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
                   <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">Alamat Email</span>
                   <p className="font-extrabold text-emerald-950 dark:text-white text-sm flex items-center gap-2">
                     <Mail className="w-3.5 h-3.5 text-teal-600" />
@@ -522,7 +522,7 @@ export function FoundationProfilePage() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1 md:col-span-2">
+                <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1 md:col-span-2">
                   <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">Alamat Tempat Tinggal</span>
                   <p className="font-extrabold text-emerald-950 dark:text-white text-sm flex items-start gap-2">
                     <MapPin className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
@@ -542,22 +542,22 @@ export function FoundationProfilePage() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-                <div className="p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+                <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
                   <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">Unit Kerja / Institusi</span>
                   <p className="font-extrabold text-emerald-950 dark:text-white text-sm">{unitName}</p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+                <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
                   <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">Jabatan Organisasi</span>
                   <p className="font-extrabold text-emerald-950 dark:text-white text-sm">{jabatanName}</p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+                <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
                   <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">Divisi / Departemen</span>
                   <p className="font-extrabold text-emerald-950 dark:text-white text-sm">{divisionName}</p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+                <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
                   <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">Role Hak Akses Sistem</span>
                   <div className="flex items-center gap-1.5 flex-wrap pt-1">
                     {userRoles.map((r) => (
@@ -568,12 +568,12 @@ export function FoundationProfilePage() {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+                <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
                   <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">Status Kepegawaian</span>
                   <p className="font-extrabold text-emerald-950 dark:text-white text-sm">{employee?.status_pegawai || 'Tetap'}</p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+                <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
                   <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">Mulai Bertugas</span>
                   <p className="font-extrabold text-emerald-950 dark:text-white text-sm">{employee?.tanggal_masuk || '-'}</p>
                 </div>
@@ -591,7 +591,7 @@ export function FoundationProfilePage() {
                     'Laporan Lintas Unit',
                     'Notifikasi & Komunikasi',
                   ].map((perm) => (
-                    <div key={perm} className="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-200 text-xs font-bold">
+                    <div key={perm} className="flex items-center gap-2 p-2.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-200 text-xs font-bold">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                       <span>{perm}</span>
                     </div>
@@ -610,7 +610,7 @@ export function FoundationProfilePage() {
               </div>
 
               {passwordError && (
-                <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/50 border-2 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-3">
+                <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-rose-950/50 border-2 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-3">
                   <AlertCircle className="w-5 h-5 shrink-0" />
                   <span>{passwordError}</span>
                 </div>
@@ -627,7 +627,7 @@ export function FoundationProfilePage() {
                       placeholder="Masukkan password saat ini"
                       value={passwordForm.current_password}
                       onChange={(e) => setPasswordForm({ ...passwordForm, current_password: e.target.value })}
-                      className="w-full pl-10 pr-10 py-2.5 bg-emerald-50/20 dark:bg-emerald-950/20 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                      className="w-full pl-10 pr-10 py-2.5 bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                     />
                     <button
                       type="button"
@@ -651,7 +651,7 @@ export function FoundationProfilePage() {
                       placeholder="Minimal 8 karakter"
                       value={passwordForm.password}
                       onChange={(e) => setPasswordForm({ ...passwordForm, password: e.target.value })}
-                      className="w-full pl-10 pr-10 py-2.5 bg-emerald-50/20 dark:bg-emerald-950/20 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                      className="w-full pl-10 pr-10 py-2.5 bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                     />
                     <button
                       type="button"
@@ -674,7 +674,7 @@ export function FoundationProfilePage() {
                       placeholder="Ulangi password baru"
                       value={passwordForm.password_confirmation}
                       onChange={(e) => setPasswordForm({ ...passwordForm, password_confirmation: e.target.value })}
-                      className="w-full pl-10 pr-10 py-2.5 bg-emerald-50/20 dark:bg-emerald-950/20 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                      className="w-full pl-10 pr-10 py-2.5 bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                     />
                     <button
                       type="button"
@@ -709,7 +709,7 @@ export function FoundationProfilePage() {
               </div>
 
               <div className="space-y-4 text-xs">
-                <div className="flex items-center justify-between p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60">
+                <div className="flex items-center justify-between p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60">
                   <div>
                     <h4 className="font-extrabold text-emerald-950 dark:text-white">Notifikasi Email</h4>
                     <p className="text-xs text-slate-500 dark:text-slate-400">Terima rangkuman laporan bulanan melalui email.</p>
@@ -722,7 +722,7 @@ export function FoundationProfilePage() {
                   />
                 </div>
 
-                <div className="flex items-center justify-between p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60">
+                <div className="flex items-center justify-between p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60">
                   <div>
                     <h4 className="font-extrabold text-emerald-950 dark:text-white">Notifikasi Aplikasi</h4>
                     <p className="text-xs text-slate-500 dark:text-slate-400">Tampilkan notifikasi pop-up saat ada data mutasi/laporan baru.</p>
@@ -735,10 +735,10 @@ export function FoundationProfilePage() {
                   />
                 </div>
 
-                <div className="flex items-center justify-between p-4 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60">
+                <div className="flex items-center justify-between p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-emerald-200/80 dark:border-emerald-800/60">
                   <div>
                     <h4 className="font-extrabold text-emerald-950 dark:text-white">Bahasa Antarmuka</h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Pilihan bahasa tampilan Dareliman Edu.</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Pilihan bahasa tampilan aplikasi.</p>
                   </div>
                   <div className="w-48">
                     <HeroUiFilterSelect
@@ -767,9 +767,9 @@ export function FoundationProfilePage() {
               </div>
 
               <div className="space-y-3 text-xs">
-                <div className="p-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/50 dark:bg-emerald-950/30 flex items-center justify-between">
+                <div className="p-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/30 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold">
+                    <div className="w-9 h-9 rounded-xl bg-[#F2FBF7] dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold">
                       <Activity className="w-4 h-4" />
                     </div>
                     <div>
@@ -833,7 +833,7 @@ export function FoundationProfilePage() {
                 placeholder="Contoh: Pak H. Ahmad"
                 value={editForm.nama_panggilan}
                 onChange={(e) => setEditForm({ ...editForm, nama_panggilan: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-emerald-50/20 dark:bg-emerald-950/20 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-900 dark:text-white"
+                className="w-full px-3.5 py-2.5 bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-900 dark:text-white"
               />
             </div>
 
@@ -845,7 +845,7 @@ export function FoundationProfilePage() {
                 placeholder="08xxxxxxxxxx"
                 value={editForm.phone}
                 onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-emerald-50/20 dark:bg-emerald-950/20 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-900 dark:text-white"
+                className="w-full px-3.5 py-2.5 bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-900 dark:text-white"
               />
             </div>
 
@@ -857,7 +857,7 @@ export function FoundationProfilePage() {
                 placeholder="email@domain.com"
                 value={editForm.email}
                 onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-emerald-50/20 dark:bg-emerald-950/20 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-900 dark:text-white"
+                className="w-full px-3.5 py-2.5 bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-900 dark:text-white"
               />
             </div>
 
@@ -868,7 +868,7 @@ export function FoundationProfilePage() {
                 placeholder="Alamat domisili..."
                 value={editForm.alamat}
                 onChange={(e) => setEditForm({ ...editForm, alamat: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-emerald-50/20 dark:bg-emerald-950/20 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-900 dark:text-white"
+                className="w-full px-3.5 py-2.5 bg-[#F2FBF7] dark:bg-emerald-950/20 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-900 dark:text-white"
               />
             </div>
           </form>
@@ -922,7 +922,7 @@ export function FoundationProfilePage() {
           }
         >
           <div className="space-y-4 text-xs text-center">
-            <div className="w-32 h-32 mx-auto rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/30 border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 overflow-hidden flex items-center justify-center relative shadow-inner">
+            <div className="w-32 h-32 mx-auto rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/30 border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 overflow-hidden flex items-center justify-center relative shadow-inner">
               {previewUrl ? (
                 <img src={previewUrl} alt="Preview" className="w-full h-full object-cover" />
               ) : profile?.foto ? (
@@ -942,7 +942,7 @@ export function FoundationProfilePage() {
 
             <label
               htmlFor="avatar-input"
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-300 dark:border-emerald-700/80 text-emerald-800 dark:text-emerald-200 font-extrabold text-xs rounded-xl cursor-pointer hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition shadow-xs"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-emerald-300 dark:border-emerald-700/80 text-emerald-800 dark:text-emerald-200 font-extrabold text-xs rounded-xl cursor-pointer hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition shadow-xs"
             >
               <Camera className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>Pilih File Foto</span>

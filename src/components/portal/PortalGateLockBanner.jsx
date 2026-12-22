@@ -52,10 +52,10 @@ export default function PortalGateLockBanner({ gate, onOpenBills, onOpenChat, on
 
   const toneClass =
     info.tone === 'rose'
-      ? 'border-rose-300 dark:border-rose-800/80 bg-rose-50/70 dark:bg-rose-950/30'
+      ? 'border-rose-300 dark:border-rose-800/80 bg-[#F2FBF7] dark:bg-rose-950/30'
       : info.tone === 'sky'
-        ? 'border-sky-300 dark:border-sky-800/80 bg-sky-50/70 dark:bg-sky-950/30'
-        : 'border-amber-300 dark:border-amber-800/80 bg-amber-50/70 dark:bg-amber-950/30'
+        ? 'border-sky-300 dark:border-sky-800/80 bg-[#F2FBF7] dark:bg-sky-950/30'
+        : 'border-amber-300 dark:border-amber-800/80 bg-[#F2FBF7] dark:bg-amber-950/30'
 
   return (
     <div className={`rounded-[22px] border-2 p-6 shadow-sm space-y-4 ${toneClass}`}>

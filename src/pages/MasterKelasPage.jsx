@@ -171,8 +171,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -187,8 +187,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -203,8 +203,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -219,8 +219,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -235,8 +235,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -251,8 +251,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -267,8 +267,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -283,8 +283,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -299,8 +299,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -315,8 +315,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -331,8 +331,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -1063,7 +1063,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  if (exportFormat === 'pdf') {
  setShowExportModal(false)
  handleDownloadPdfTable(printScopeMode)
- pushToast('Export Berhasil', 'Dokumen PDF kelas siap dicetak atau diunduh.', 'success')
+ pushToast('Ekspor Berhasil', 'Dokumen PDF kelas siap dicetak atau diunduh.', 'success')
  return
  }
  setShowExportModal(false)
@@ -1074,7 +1074,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  if (selectedSemesterFilter) params.semester_id = selectedSemesterFilter
  if (selectedStatusFilter) params.status = selectedStatusFilter
  await downloadFileFromApi('/kelas/export', params, exportFormat, 'Data_Master_Kelas')
- pushToast('Export Berhasil', `Data kelas berhasil diexport ke format .${exportFormat.toUpperCase()}.`, 'success')
+ pushToast('Ekspor Berhasil', `Data kelas berhasil diexport ke format .${exportFormat.toUpperCase()}.`, 'success')
  }
 
  // ── Import Handlers ──────────────────────────────────────────────────────
@@ -1209,7 +1209,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  )
  } else {
  pushToast(
- 'Import Berhasil',
+ 'Impor Berhasil',
  `Data kelas berhasil diimpor. Berhasil: ${createdCount}, Gagal: ${failedCount}`,
  failedCount > 0 && createdCount === 0 ? 'error' : 'success'
  )
@@ -1217,7 +1217,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  } catch (err) {
  setIsImporting(false)
  const msg = err?.response?.data?.message || err.message || 'Gagal memproses impor data kelas.'
- pushToast('Import Gagal', msg, 'error')
+ pushToast('Impor Gagal', msg, 'error')
  }
  }
 
@@ -1306,7 +1306,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
             variant="outline"
             size="sm"
             onClick={(e) => { e.stopPropagation(); openSiswaModal(item) }}
-            className="group/btn inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/80 bg-emerald-50/50 px-2 py-0.5 text-[11px] font-bold text-slate-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-slate-200 cursor-pointer shadow-2xs h-auto"
+            className="group/btn inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/80 bg-[#F2FBF7] px-2 py-0.5 text-[11px] font-bold text-slate-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-slate-200 cursor-pointer shadow-2xs h-auto"
             title="Klik untuk melihat data siswa"
           >
             <span><strong>{item.jumlah_siswa || 0}</strong>/{item.kapasitas || 30}</span>
@@ -1360,8 +1360,8 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
           isOpen={showExportModal}
           onClose={() => setShowExportModal(false)}
           icon={Download}
-          title="Export Data Kelas"
-          badge="Batch Export"
+          title="Ekspor Data Kelas"
+          badge="Ekspor Massal"
           description="Pilih format berkas untuk mengekspor data rombongan belajar sesuai filter aktif."
           maxWidth="max-w-md"
           footer={
@@ -1397,7 +1397,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  className={cn(
  "flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 transition-all",
  exportFormat === opt.value
- ? "border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/40"
+ ? "border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/40"
  : "border-emerald-200/80 hover:border-emerald-300 hover:bg-emerald-50/40 dark:border-emerald-800/60 dark:hover:border-emerald-700/80 dark:hover:bg-emerald-950/30"
  )}
  >
@@ -1426,8 +1426,8 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
           onClose={() => { if (!isImporting) setShowImportModal(false) }}
           disableBackdropClose={isImporting}
           icon={Upload}
-          title="Import Data Kelas"
-          badge="Batch Import"
+          title="Impor Data Kelas"
+          badge="Impor Massal"
           description="Unggah berkas Excel/CSV untuk menambahkan atau memperbarui rombongan belajar."
           maxWidth="max-w-4xl"
           footer={
@@ -1473,10 +1473,10 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <button
  type="button"
  onClick={() => handleDownloadTemplate('xlsx')}
- className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 hover:bg-emerald-100/70 text-[#059669] px-3 py-1.5 text-xs font-bold transition-all dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 cursor-pointer hover:scale-[1.02] active:scale-95"
+ className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] hover:bg-emerald-100/70 text-[#059669] px-3 py-1.5 text-xs font-bold transition-all dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 cursor-pointer hover:scale-[1.02] active:scale-95"
  >
  <div className="flex size-5 items-center justify-center rounded-md bg-emerald-600 text-white">
- <Download className="size-3 text-emerald-600" strokeWidth={2.2} />
+ <Download className="size-3 text-white" strokeWidth={2.2} />
  </div>
  <span>Excel (.xlsx)</span>
  </button>
@@ -1505,7 +1505,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  Mendukung format Microsoft Excel (.xlsx, .xls) & CSV
  </p>
  {importFile && (
- <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-100/80 px-3 py-1 text-xs font-bold text-[#059669] border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60">
+ <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#F2FBF7] px-3 py-1 text-xs font-bold text-[#059669] border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60">
  <CheckCircle2 className="size-3.5" />
  <span>{(importFile.size / 1024).toFixed(1)} KB · Berkas Siap Diunggah</span>
  </div>
@@ -1543,12 +1543,12 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <span className={cn(
  "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold",
  r.status === 'Valid' || r.status === 'Siap Impor' || r.status === 'Baru'
- ? "bg-emerald-50 text-[#059669] border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800/60"
+ ? "bg-[#F2FBF7] text-[#059669] border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800/60"
  : r.isDuplicate || r.status === 'Sudah Ada'
  ? overwriteExisting
- ? "bg-amber-50 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/60 dark:text-amber-300"
- : "bg-sky-50 text-sky-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300"
- : "bg-rose-50 text-rose-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-400 dark:border-emerald-800/60"
+ ? "bg-[#F2FBF7] text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/60 dark:text-amber-300"
+ : "bg-[#F2FBF7] text-sky-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300"
+ : "bg-[#F2FBF7] text-rose-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-400 dark:border-emerald-800/60"
  )}>
  {r.isDuplicate
  ? (overwriteExisting ? 'Sudah Ada (Akan Ditimpa)' : 'Sudah Ada (Dilewati)')
@@ -1586,7 +1586,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  Timpa Data Jika Kode Kelas Sudah Ada
  </span>
  {overwriteExisting ? (
- <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300">
+ <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300">
  <RefreshCcw className="size-2.5" />
  Opsi Timpa Aktif
  </span>
@@ -1606,7 +1606,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  </div>
 
  {/* Guidance Banner */}
- <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-start gap-2.5">
+ <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-start gap-2.5">
  <ShieldCheck className="size-4.5 text-[#059669] dark:text-emerald-400 shrink-0 mt-0.5" />
  <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
  Sistem akan otomatis memvalidasi keunikan kode kelas dan menyinkronkan data rombongan belajar tanpa merusak integritas relasi yang sudah ada.
@@ -1642,19 +1642,19 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
             <div className="space-y-4">
  {/* KPI Summary Cards */}
  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
- <div className="p-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/30 text-center">
+ <div className="p-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] dark:bg-emerald-950/30 text-center">
  <p className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase">Baru Ditambah</p>
  <p className="text-xl font-black text-emerald-700 dark:text-emerald-400 mt-0.5">{duplicateModalData.berhasil}</p>
  </div>
- <div className="p-3 rounded-xl border-2 border-amber-300 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/30 text-center">
+ <div className="p-3 rounded-xl border-2 border-amber-300 dark:border-amber-800 bg-[#F2FBF7] dark:bg-amber-950/30 text-center">
  <p className="text-[10px] font-bold text-amber-800 dark:text-amber-300 uppercase">Ditimpa / Diupdate</p>
  <p className="text-xl font-black text-amber-700 dark:text-amber-400 mt-0.5">{duplicateModalData.diperbarui}</p>
  </div>
- <div className="p-3 rounded-xl border-2 border-sky-300 dark:border-sky-800 bg-sky-50/50 dark:bg-sky-950/30 text-center">
+ <div className="p-3 rounded-xl border-2 border-sky-300 dark:border-sky-800 bg-[#F2FBF7] dark:bg-sky-950/30 text-center">
  <p className="text-[10px] font-bold text-sky-800 dark:text-sky-300 uppercase">Duplikat Dilewati</p>
  <p className="text-xl font-black text-sky-700 dark:text-sky-400 mt-0.5">{duplicateModalData.duplikat}</p>
  </div>
- <div className="p-3 rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/50 dark:bg-rose-950/30 text-center">
+ <div className="p-3 rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-[#F2FBF7] dark:bg-rose-950/30 text-center">
  <p className="text-[10px] font-bold text-rose-800 dark:text-rose-300 uppercase">Gagal Diproses</p>
  <p className="text-xl font-black text-rose-700 dark:text-rose-400 mt-0.5">{duplicateModalData.gagal}</p>
  </div>
@@ -1667,7 +1667,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <p className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
  <AlertTriangle className="size-3.5 text-amber-600 dark:text-amber-400" />
  <span>Daftar Data yang Sama (Kode Kelas Terdaftar)</span>
- <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+ <span className="inline-flex items-center rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-amber-950 dark:text-amber-300">
  {duplicateModalData.duplicates.length} baris
  </span>
  </p>
@@ -1693,8 +1693,8 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <span className={cn(
  "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold",
  item.status === 'Ditimpa'
- ? "bg-amber-100 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300"
- : "bg-sky-100 text-sky-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300"
+ ? "bg-amber-500 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300"
+ : "bg-sky-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300"
  )}>
  {item.status}
  </span>
@@ -1710,7 +1710,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
 
  {/* Error List if exists */}
  {duplicateModalData.errors && duplicateModalData.errors.length > 0 && (
- <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/70 p-3.5 dark:border-emerald-800/60 dark:bg-rose-950/30 text-xs">
+ <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-rose-950/30 text-xs">
  <p className="font-bold text-rose-800 dark:text-rose-300 flex items-center gap-1.5 mb-1.5">
  <XCircle className="size-3.5" />
  <span>Catatan Kesalahan Baris Data:</span>
@@ -1761,7 +1761,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <div
  onClick={() => setPrintScopeMode('all')}
  className={`flex items-start gap-3.5 p-4 rounded-xl border cursor-pointer transition-all duration-200 ${printScopeMode === 'all'
- ? 'border-[#059669] bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/40 shadow-xs ring-1 ring-[#059669]'
+ ? 'border-[#059669] bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/40 shadow-xs ring-1 ring-[#059669]'
  : 'border-emerald-200/80 bg-white hover:bg-slate-50/80 dark:border-emerald-800/60 dark:bg-slate-900/40'
  }`}
  >
@@ -1786,7 +1786,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <div
  onClick={() => setPrintScopeMode('wali')}
  className={`flex items-start gap-3.5 p-4 rounded-xl border cursor-pointer transition-all duration-200 ${printScopeMode === 'wali'
- ? 'border-[#059669] bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/40 shadow-xs ring-1 ring-[#059669]'
+ ? 'border-[#059669] bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/40 shadow-xs ring-1 ring-[#059669]'
  : 'border-emerald-200/80 bg-white hover:bg-slate-50/80 dark:border-emerald-800/60 dark:bg-slate-900/40'
  }`}
  >
@@ -1811,7 +1811,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <div
  onClick={() => setPrintScopeMode('kapasitas')}
  className={`flex items-start gap-3.5 p-4 rounded-xl border cursor-pointer transition-all duration-200 ${printScopeMode === 'kapasitas'
- ? 'border-[#059669] bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/40 shadow-xs ring-1 ring-[#059669]'
+ ? 'border-[#059669] bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/40 shadow-xs ring-1 ring-[#059669]'
  : 'border-emerald-200/80 bg-white hover:bg-slate-50/80 dark:border-emerald-800/60 dark:bg-slate-900/40'
  }`}
  >
@@ -1841,7 +1841,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  setPrintOptionModalOpen(false)
  handlePrintClean(printScopeMode)
  }}
- className="w-full flex items-center justify-between p-3.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 hover:bg-emerald-100/70 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 text-left transition-all duration-200 cursor-pointer shadow-2xs hover:shadow-xs group"
+ className="w-full flex items-center justify-between p-3.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] hover:bg-emerald-100/70 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 text-left transition-all duration-200 cursor-pointer shadow-2xs hover:shadow-xs group"
  >
  <div className="flex items-center gap-3">
  <div className="size-9 rounded-xl bg-white dark:bg-card-dark flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform border border-emerald-200/80 dark:border-emerald-800/60">
@@ -1860,7 +1860,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  setPrintOptionModalOpen(false)
  handleDownloadPdfTable(printScopeMode)
  }}
- className="w-full flex items-center justify-between p-3.5 rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/70 hover:bg-rose-100/70 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:hover:bg-rose-900/40 text-left transition-all duration-200 cursor-pointer shadow-2xs hover:shadow-xs group"
+ className="w-full flex items-center justify-between p-3.5 rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-[#F2FBF7] hover:bg-rose-100/70 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:hover:bg-rose-900/40 text-left transition-all duration-200 cursor-pointer shadow-2xs hover:shadow-xs group"
  >
  <div className="flex items-center gap-3">
  <div className="size-9 rounded-xl bg-white dark:bg-card-dark flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform border border-emerald-200/80 dark:border-emerald-800/60">
@@ -1902,7 +1902,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  {/* ── Unit Performance & KPI Scope Bar (Hero UI Component) ── */}
  <motion.div
  variants={itemVariants}
- className="relative overflow-visible z-20 rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/20 dark:bg-emerald-950/20 p-4 sm:p-5 shadow-sm"
+ className="relative overflow-visible z-20 rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/20 p-4 sm:p-5 shadow-sm"
  >
  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
  <div className="flex items-center gap-3">
@@ -1912,7 +1912,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <div>
  <p className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
  Cakupan Data & KPI Rombongan Belajar
- <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-black text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-2 border-emerald-300 dark:border-emerald-800">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-black text-white dark:bg-emerald-950 dark:text-emerald-300 border-2 border-emerald-300 dark:border-emerald-800">
  {canSeeUnitFilter ? (selectedUnitName ? `Unit: ${selectedUnitName}` : 'Semua Unit') : 'Unit Terkunci'}
  </span>
  </p>
@@ -1953,7 +1953,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  />
  </div>
  ) : (
- <div className="inline-flex items-center gap-2 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/80 px-3.5 py-2 text-xs font-bold text-emerald-900 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200">
+ <div className="inline-flex items-center gap-2 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] px-3.5 py-2 text-xs font-bold text-emerald-900 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200">
  <Lock className="size-4 text-emerald-600 dark:text-emerald-400" />
  <span>Unit: {selectedUnitName || user?.unit_name || 'Unit Sekolah Anda'}</span>
  </div>
@@ -1967,7 +1967,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  setSelectedKelasFilter('')
  setPage(1)
  }}
- title="Reset Filter Unit ke Semua Unit"
+ title="Atur Ulang Filter Unit ke Semua Unit"
  className="px-3 py-2 text-xs font-bold text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/50 dark:text-slate-400 dark:hover:text-emerald-300 rounded-xl transition cursor-pointer"
  >
  Atur Ulang
@@ -2519,8 +2519,8 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  Status Operasional Rombel
  </p>
  {formData.status === 'Aktif' && (
- <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100/90 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800 border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60">
- <Sparkles className="size-2.5 text-emerald-600 dark:text-emerald-400" />
+ <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold text-white border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60">
+ <Sparkles className="size-2.5 text-white dark:text-emerald-400" />
  Aktif
  </span>
  )}
@@ -2788,7 +2788,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  const isChecked = selectedStudentIds.includes(siswaItem.id)
 
  return (
- <TableRow key={siswaItem.id || idx} className={`transition-colors ${isChecked ? 'bg-purple-50/60 dark:bg-purple-950/20' : 'hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30'}`}>
+ <TableRow key={siswaItem.id || idx} className={`transition-colors ${isChecked ? 'bg-[#F2FBF7] dark:bg-purple-950/20' : 'hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30'}`}>
  {canManageSiswaKelas && (
  <TableCell className="py-3 px-3 text-center">
  <input
@@ -2831,7 +2831,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  size="xs"
  variant="ghost"
  onClick={() => openSingleMoveDialog(siswaItem)}
- className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-purple-700 bg-purple-50 dark:bg-purple-950/50 dark:text-purple-300 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-purple-100 dark:hover:bg-purple-900/60 transition-colors"
+ className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-purple-700 bg-[#F2FBF7] dark:bg-purple-950/50 dark:text-purple-300 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-purple-100 dark:hover:bg-purple-900/60 transition-colors"
  title="Pindahkan siswa ke kelas lain"
  >
  <ArrowRightLeft className="h-3 w-3" /> Pindah
@@ -2903,7 +2903,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <span className="font-bold text-sm text-emerald-700 dark:text-emerald-400">{selectedKelasSiswa.nama_kelas} ({selectedKelasSiswa.kode_kelas})</span>
  </div>
 
- <div className="p-3.5 bg-amber-50/80 dark:bg-amber-950/40 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-amber-900 dark:text-amber-300 space-y-1 leading-relaxed">
+ <div className="p-3.5 bg-[#F2FBF7] dark:bg-amber-950/40 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-amber-900 dark:text-amber-300 space-y-1 leading-relaxed">
  <span className="font-extrabold block">Ketentuan Pemindahan Kelas:</span>
  <span>Siswa pada Tingkat {selectedKelasSiswa.tingkat || 1} hanya dapat dipindahkan ke rombel lain pada tingkat yang sama (Tingkat {selectedKelasSiswa.tingkat || 1}).</span>
  </div>
@@ -3011,8 +3011,8 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  className={cn(
  "rounded-xl border p-3.5 text-xs font-semibold leading-relaxed flex items-start gap-2.5",
  isEditMode
- ? "border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/70 text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-300"
- : "border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-300"
+ ? "border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-300"
+ : "border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-300"
  )}
  >
  <div
@@ -3020,7 +3020,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  "flex size-5 shrink-0 items-center justify-center rounded-lg text-white mt-0.5",
  isEditMode
  ? "bg-white dark:bg-card-dark"
- : "bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300"
+ : "bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300"
  )}
  >
  <Sparkles className="size-3 text-emerald-600" />
@@ -3075,7 +3075,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
           {deleteTarget && (
             <>
  {/* Target Info Summary Card */}
- <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/40 p-3.5 dark:border-emerald-800/60 dark:bg-rose-950/20 space-y-2.5">
+ <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-rose-950/20 space-y-2.5">
  <div className="flex items-center justify-between">
  <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Nama Kelas</span>
  <span className="text-xs font-extrabold text-slate-900 dark:text-white text-right max-w-[220px] truncate">
@@ -3099,7 +3099,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  </div>
 
  {/* Danger Notice Box */}
- <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/70 p-3.5 text-xs font-semibold text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300 leading-relaxed flex items-start gap-2.5">
+ <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-[#F2FBF7] p-3.5 text-xs font-semibold text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300 leading-relaxed flex items-start gap-2.5">
  <div className="flex size-5 shrink-0 items-center justify-center rounded-lg bg-rose-600 text-white mt-0.5">
  <AlertTriangle className="size-3 text-white" />
  </div>
@@ -3230,7 +3230,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
                                   {jml} / {cap}
                                 </td>
                                 <td className="p-3 text-center">
-                                  <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${aktif ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'}`}>
+                                  <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${aktif ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300'}`}>
                                     {aktif ? 'Aktif' : 'Non-Aktif'}
                                   </span>
                                 </td>

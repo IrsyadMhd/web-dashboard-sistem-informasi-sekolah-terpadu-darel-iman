@@ -164,7 +164,7 @@ export default function GuruBkDashboardPage() {
         <button
           type="button"
           onClick={() => setSelectedCase(row)}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-600 hover:text-white transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-[#F2FBF7] px-2.5 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-600 hover:text-white transition-all cursor-pointer"
         >
           <Eye className="h-3.5 w-3.5" /> Detail
         </button>
@@ -225,7 +225,7 @@ export default function GuruBkDashboardPage() {
               onClick={resetFilters}
               className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border-2 border-emerald-200 bg-white hover:bg-emerald-50 text-emerald-700 text-xs font-bold transition-all cursor-pointer"
             >
-              <RotateCcw className="h-3.5 w-3.5" /> Reset Filter
+              <RotateCcw className="h-3.5 w-3.5" /> Atur Ulang Filter
             </button>
           )}
         </AppFilterBar>
@@ -270,7 +270,7 @@ export default function GuruBkDashboardPage() {
         </section>
 
         {/* Security Banner */}
-        <section className="flex items-center gap-3 p-4 rounded-xl border-2 border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 dark:border-emerald-800/60 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200">
+        <section className="flex items-center gap-3 p-4 rounded-xl border-2 border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200">
           <ShieldCheck className="h-6 w-6 text-[#059669] dark:text-[#10B981] shrink-0" />
           <div className="text-xs">
             <span className="font-bold block text-sm">Proteksi Kerahasiaan Data BK Terjamin</span>
@@ -303,21 +303,21 @@ export default function GuruBkDashboardPage() {
               <button
                 type="button"
                 onClick={() => navigate('/dashboard/laporan-siswa')}
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-emerald-200 bg-emerald-50 hover:bg-emerald-100 px-4 py-2.5 text-xs font-bold text-emerald-800 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-emerald-200 bg-[#F2FBF7] hover:bg-emerald-100 px-4 py-2.5 text-xs font-bold text-emerald-800 transition-all cursor-pointer"
               >
                 <Users className="h-4 w-4" /> Data & Profil Siswa
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/dashboard/mutabaah')}
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-sky-200 bg-sky-50 hover:bg-sky-100 px-4 py-2.5 text-xs font-bold text-sky-800 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-sky-200 bg-[#F2FBF7] hover:bg-sky-100 px-4 py-2.5 text-xs font-bold text-sky-800 transition-all cursor-pointer"
               >
                 <BookOpen className="h-4 w-4" /> Pantau Mutaba'ah
               </button>
               <button
                 type="button"
                 onClick={() => setActiveModal('total_konseling')}
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-amber-200 bg-amber-50 hover:bg-amber-100 px-4 py-2.5 text-xs font-bold text-amber-800 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-amber-200 bg-[#F2FBF7] hover:bg-amber-100 px-4 py-2.5 text-xs font-bold text-amber-800 transition-all cursor-pointer"
               >
                 <ClipboardList className="h-4 w-4" /> Rekap Seluruh Kasus BK
               </button>

@@ -54,7 +54,7 @@ const MODERN_CARD_TONES = {
  card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-emerald-400 dark:border-emerald-700/50 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900',
  glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
  iconBox: 'bg-slate-100 border border-emerald-200/70 text-slate-700 shadow-xs dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300',
- tag: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300',
+ tag: 'bg-emerald-600 text-white dark:bg-emerald-900/60 dark:text-emerald-300',
  title: 'text-emerald-700 dark:text-emerald-400',
  val: 'text-emerald-700 dark:text-emerald-300',
  sub: 'text-emerald-600/80 dark:text-emerald-400/80',
@@ -63,7 +63,7 @@ const MODERN_CARD_TONES = {
  card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-blue-400 dark:border-blue-700/50 dark:from-blue-950/40 dark:via-indigo-950/20 dark:to-slate-900',
  glow: 'bg-blue-400/20 group-hover:bg-blue-400/30',
  iconBox: 'bg-slate-100 border border-emerald-200/70 text-slate-700 dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300 shadow-sm',
- tag: 'bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300',
+ tag: 'bg-sky-600 text-white dark:bg-blue-900/60 dark:text-blue-300',
  title: 'text-blue-700 dark:text-blue-400',
  val: 'text-blue-700 dark:text-blue-300',
  sub: 'text-sky-600/80 dark:text-sky-400/80',
@@ -72,7 +72,7 @@ const MODERN_CARD_TONES = {
  card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-purple-400 dark:border-purple-700/50 dark:from-purple-950/40 dark:via-fuchsia-950/20 dark:to-slate-900',
  glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
  iconBox: 'bg-white dark:bg-[#1B2433] shadow-sm',
- tag: 'bg-purple-100 text-purple-700 dark:bg-purple-900/60 dark:text-purple-300',
+ tag: 'bg-violet-600 text-white dark:bg-purple-900/60 dark:text-purple-300',
  title: 'text-purple-700 dark:text-purple-400',
  val: 'text-purple-700 dark:text-purple-300',
  sub: 'text-purple-600/80 dark:text-purple-400/80',
@@ -81,7 +81,7 @@ const MODERN_CARD_TONES = {
  card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-rose-400 dark:border-rose-700/50 dark:from-rose-950/40 dark:via-pink-950/20 dark:to-slate-900',
  glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
  iconBox: 'bg-white dark:bg-[#1B2433] shadow-sm',
- tag: 'bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300',
+ tag: 'bg-rose-600 text-white dark:bg-rose-900/60 dark:text-rose-300',
  title: 'text-rose-700 dark:text-rose-400',
  val: 'text-rose-700 dark:text-rose-300',
  sub: 'text-rose-600/80 dark:text-rose-400/80',
@@ -90,7 +90,7 @@ const MODERN_CARD_TONES = {
  card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-amber-400 dark:border-amber-700/50 dark:from-amber-950/40 dark:via-orange-950/20 dark:to-slate-900',
  glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
  iconBox: 'bg-white dark:bg-[#1B2433] shadow-sm',
- tag: 'bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300',
+ tag: 'bg-amber-500 text-white dark:bg-amber-900/60 dark:text-amber-300',
  title: 'text-amber-700 dark:text-amber-400',
  val: 'text-amber-700 dark:text-amber-300',
  sub: 'text-amber-600/80 dark:text-amber-400/80',
@@ -544,35 +544,35 @@ export default function LmsPresensiPage() {
  switch (status?.toLowerCase()) {
  case 'hadir':
  return (
- <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+ <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-600 text-white dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
  <CheckCircle2 className="w-3.5 h-3.5" />
  {label || 'Hadir'}
  </span>
  )
  case 'izin':
  return (
- <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
+ <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-600 text-white dark:bg-indigo-900/30 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
  <Clock className="w-3.5 h-3.5" />
  {label || 'Izin'}
  </span>
  )
  case 'sakit':
  return (
- <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 dark:bg-sky-900/30 dark:text-sky-400 border border-sky-200 dark:border-sky-800">
+ <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-600 text-white dark:bg-sky-900/30 dark:text-sky-400 border border-sky-200 dark:border-sky-800">
  <AlertCircle className="w-3.5 h-3.5" />
  {label || 'Sakit'}
  </span>
  )
  case 'alpa':
  return (
- <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400 border border-rose-200 dark:border-rose-800">
+ <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-600 text-white dark:bg-rose-900/30 dark:text-rose-400 border border-rose-200 dark:border-rose-800">
  <XCircle className="w-3.5 h-3.5" />
  {label || 'Alpa'}
  </span>
  )
  case 'terlambat':
  return (
- <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
+ <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500 text-white dark:bg-amber-900/30 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
  <Clock className="w-3.5 h-3.5" />
  {label || 'Terlambat'}
  </span>
@@ -725,7 +725,7 @@ export default function LmsPresensiPage() {
  <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight">
  Daftar Log Presensi Siswa
  </h2>
- <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border-2 border-emerald-300">
+ <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 border-2 border-emerald-300">
  {pagination.total} Data
  </span>
  </div>
@@ -876,7 +876,7 @@ export default function LmsPresensiPage() {
                 >
                   <TableCell className="px-5 py-4">
                     <div className="flex items-center gap-2.5">
-                      <div className="h-8 w-8 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">
+                      <div className="h-8 w-8 rounded-xl border border-emerald-200 bg-[#F2FBF7] text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">
                         {(item.siswa?.full_name || 'S').slice(0, 2).toUpperCase()}
                       </div>
                       <div>
@@ -923,21 +923,21 @@ export default function LmsPresensiPage() {
                     <div className="flex items-center justify-end gap-1.5">
                       <button
                         onClick={() => setDetailItem(item)}
-                        className="p-1.5 rounded-xl border border-sky-200 bg-sky-50 text-sky-600 hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-xl border border-sky-200 bg-[#F2FBF7] text-sky-600 hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300 transition-colors cursor-pointer"
                         title="Lihat Detail"
                       >
                         <Eye className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleOpenEditModal(item)}
-                        className="p-1.5 rounded-xl border border-amber-200 bg-amber-50 text-amber-600 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-xl border border-amber-200 bg-[#F2FBF7] text-amber-600 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 transition-colors cursor-pointer"
                         title="Edit"
                       >
                         <Edit3 className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleDelete(item)}
-                        className="p-1.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-xl border border-rose-200 bg-[#F2FBF7] text-rose-600 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300 transition-colors cursor-pointer"
                         title="Hapus"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -953,7 +953,7 @@ export default function LmsPresensiPage() {
 
  {/* Pagination Bar (Modern HeroUI Emerald Squircle) */}
  {pagination.total > 0 && (
- <div className="px-6 py-4 border-t border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/20 dark:bg-emerald-950/10">
+ <div className="px-6 py-4 border-t border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/10">
  <AppPagination
  currentPage={pagination.current_page}
  totalPages={pagination.last_page}
@@ -1050,7 +1050,7 @@ export default function LmsPresensiPage() {
  <button
  type="button"
  onClick={() => handleSetAllStatus('hadir')}
- className="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 dark:bg-emerald-900/40 dark:text-emerald-300 transition-colors flex items-center gap-1.5 cursor-pointer"
+ className="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-200 dark:bg-emerald-900/40 dark:text-emerald-300 transition-colors flex items-center gap-1.5 cursor-pointer"
  >
  <CheckCircle2 className="w-3.5 h-3.5" />
  Set Semua HADIR
@@ -1058,7 +1058,7 @@ export default function LmsPresensiPage() {
  <button
  type="button"
  onClick={() => handleSetAllStatus('izin')}
- className="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-100 text-indigo-800 hover:bg-indigo-200 dark:bg-indigo-900/40 dark:text-indigo-300 transition-colors flex items-center gap-1.5 cursor-pointer"
+ className="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-200 dark:bg-indigo-900/40 dark:text-indigo-300 transition-colors flex items-center gap-1.5 cursor-pointer"
  >
  <Clock className="w-3.5 h-3.5" />
  Set Semua IZIN
@@ -1066,7 +1066,7 @@ export default function LmsPresensiPage() {
  <button
  type="button"
  onClick={() => handleSetAllStatus('sakit')}
- className="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-sky-800 hover:bg-sky-200 dark:bg-sky-900/40 dark:text-sky-300 transition-colors flex items-center gap-1.5 cursor-pointer"
+ className="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white hover:bg-sky-200 dark:bg-sky-900/40 dark:text-sky-300 transition-colors flex items-center gap-1.5 cursor-pointer"
  >
  <AlertCircle className="w-3.5 h-3.5" />
  Set Semua SAKIT
@@ -1095,7 +1095,7 @@ export default function LmsPresensiPage() {
                       <TableRow key={st.siswa_id} className="hover:bg-emerald-50/30 dark:hover:bg-emerald-950/20">
                         <TableCell className="px-5 py-4 font-semibold text-slate-800 dark:text-emerald-600">
                           <div className="flex items-center gap-2.5">
-                            <div className="h-8 w-8 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">
+                            <div className="h-8 w-8 rounded-xl border border-emerald-200 bg-[#F2FBF7] text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">
                               {(st.full_name || 'S').slice(0, 2).toUpperCase()}
                             </div>
                             <span className="text-xs font-bold text-slate-900 dark:text-white">{st.full_name}</span>
@@ -1299,7 +1299,7 @@ export default function LmsPresensiPage() {
  >
  {detailItem && (
  <div className="space-y-4 text-xs font-medium">
- <div className="p-4 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
  <div className="text-xs font-bold text-slate-500 mb-1.5 uppercase tracking-wider">Status Kehadiran</div>
  {renderBadge(detailItem.status_hadir, detailItem.status_label)}
  </div>

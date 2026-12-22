@@ -163,7 +163,7 @@ const warnaStatus = {
 // ── MODERN CARD TONES (§C HeroUI_Pengaturan_Halaman — baku global) ──
 const toneStyles = {
   emerald: {
-    card: '!bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    card: 'bg-white hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-sm dark:!bg-emerald-600 dark:!text-white',
     iconBg: '!bg-emerald-600 !text-white shadow-sm dark:!bg-emerald-600 dark:!text-white',
@@ -175,7 +175,7 @@ const toneStyles = {
     cta: 'text-emerald-700 dark:text-emerald-400',
   },
   violet: {
-    card: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-purple-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    card: 'bg-white hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-purple-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
     iconBg: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
@@ -187,7 +187,7 @@ const toneStyles = {
     cta: 'text-purple-700 dark:text-purple-400',
   },
   purple: {
-    card: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-purple-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    card: 'bg-white hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-purple-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
     iconBg: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
@@ -199,7 +199,7 @@ const toneStyles = {
     cta: 'text-purple-700 dark:text-purple-400',
   },
   sky: {
-    card: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-sky-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    card: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-sky-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconBg: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
@@ -211,7 +211,7 @@ const toneStyles = {
     cta: 'text-sky-700 dark:text-sky-400',
   },
   blue: {
-    card: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-sky-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    card: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-sky-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconBg: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
@@ -223,7 +223,7 @@ const toneStyles = {
     cta: 'text-sky-700 dark:text-sky-400',
   },
   rose: {
-    card: '!bg-rose-100/90 hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-rose-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    card: 'bg-white hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-rose-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-600 !text-white shadow-sm dark:!bg-rose-600 dark:!text-white',
     iconBg: '!bg-rose-600 !text-white shadow-sm dark:!bg-rose-600 dark:!text-white',
@@ -235,7 +235,7 @@ const toneStyles = {
     cta: 'text-rose-700 dark:text-rose-400',
   },
   amber: {
-    card: '!bg-amber-100/90 hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-amber-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    card: 'bg-white hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-amber-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-600 !text-white shadow-sm dark:!bg-amber-600 dark:!text-white',
     iconBg: '!bg-amber-600 !text-white shadow-sm dark:!bg-amber-600 dark:!text-white',
@@ -1234,7 +1234,7 @@ export default function RekapAbsensiGerbangPage() {
                           <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
                             Terminal Pemindai Absensi Gerbang
                           </h3>
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
                             <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
                             Live
                           </span>
@@ -1251,7 +1251,7 @@ export default function RekapAbsensiGerbangPage() {
                         onClick={() => setSoundEnabled(!soundEnabled)}
                         title={soundEnabled ? 'Suara aktif (klik untuk membisukan)' : 'Suara dibisukan (klik untuk mengaktifkan)'}
                         className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${soundEnabled
-                          ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300'
+                          ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300'
                           : 'border-emerald-300 bg-slate-100 text-slate-500 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300'
                           }`}
                       >
@@ -1262,7 +1262,7 @@ export default function RekapAbsensiGerbangPage() {
                   </div>
 
                   {/* Scan Mode Switcher (MASUK / PULANG) */}
-                  <div className="grid grid-cols-2 gap-2 rounded-xl bg-emerald-50 p-1.5 dark:bg-emerald-950/40" role="tablist" aria-label="Mode presensi gerbang">
+                  <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#F2FBF7] p-1.5 dark:bg-emerald-950/40" role="tablist" aria-label="Mode presensi gerbang">
                     <button
                       type="button"
                       role="tab"
@@ -1315,7 +1315,7 @@ export default function RekapAbsensiGerbangPage() {
                         aria-selected={scanMethod === 'QRCODE'}
                         onClick={() => setScanMethod('QRCODE')}
                         className={`flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl border p-2.5 sm:p-3 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 cursor-pointer ${scanMethod === 'QRCODE'
-                          ? 'border-2 border-emerald-500 bg-emerald-50 text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200 shadow-xs font-bold'
+                          ? 'border-2 border-emerald-500 bg-[#F2FBF7] text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200 shadow-xs font-bold'
                           : 'border-2 border-emerald-100 hover:border-emerald-300 bg-white text-slate-700 hover:bg-emerald-50/30 dark:border-emerald-900/40 dark:bg-card-dark dark:text-slate-200 dark:hover:border-emerald-700 font-semibold'
                           }`}
                       >
@@ -1328,7 +1328,7 @@ export default function RekapAbsensiGerbangPage() {
                         aria-selected={scanMethod === 'RFID'}
                         onClick={() => setScanMethod('RFID')}
                         className={`flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl border p-2.5 sm:p-3 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 cursor-pointer ${scanMethod === 'RFID'
-                          ? 'border-2 border-emerald-500 bg-emerald-50 text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200 shadow-xs font-bold'
+                          ? 'border-2 border-emerald-500 bg-[#F2FBF7] text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200 shadow-xs font-bold'
                           : 'border-2 border-emerald-100 hover:border-emerald-300 bg-white text-slate-700 hover:bg-emerald-50/30 dark:border-emerald-900/40 dark:bg-card-dark dark:text-slate-200 dark:hover:border-emerald-700 font-semibold'
                           }`}
                       >
@@ -1341,7 +1341,7 @@ export default function RekapAbsensiGerbangPage() {
                         aria-selected={scanMethod === 'MANUAL'}
                         onClick={() => setScanMethod('MANUAL')}
                         className={`flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl border p-2.5 sm:p-3 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 cursor-pointer ${scanMethod === 'MANUAL'
-                          ? 'border-2 border-emerald-500 bg-emerald-50 text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200 shadow-xs font-bold'
+                          ? 'border-2 border-emerald-500 bg-[#F2FBF7] text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200 shadow-xs font-bold'
                           : 'border-2 border-emerald-100 hover:border-emerald-300 bg-white text-slate-700 hover:bg-emerald-50/30 dark:border-emerald-900/40 dark:bg-card-dark dark:text-slate-200 dark:hover:border-emerald-700 font-semibold'
                           }`}
                       >
@@ -1354,7 +1354,7 @@ export default function RekapAbsensiGerbangPage() {
                   {/* Dynamic View: QRCODE Method */}
                   {scanMethod === 'QRCODE' && (
                     <div className="space-y-4">
-                      <div className="relative overflow-hidden rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                      <div className="relative overflow-hidden rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <motion.div
                           className="absolute left-0 right-0 h-0.5 bg-white dark:bg-[#1B2433] shadow-[0_0_8px_rgba(16,185,129,0.8)] pointer-events-none"
                           animate={{ top: ['0%', '100%', '0%'] }}
@@ -1405,7 +1405,7 @@ export default function RekapAbsensiGerbangPage() {
                           <button
                             type="submit"
                             disabled={processingScan || !cardInput.trim()}
-                            className="absolute right-1.5 inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-4 py-2 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+                            className="absolute right-1.5 inline-flex items-center gap-1.5 rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-4 py-2 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
                           >
                             {processingScan ? (
                               <span className="size-3.5 animate-spin rounded-full border-2 border-emerald-200/80 border-t-transparent" />
@@ -1420,7 +1420,7 @@ export default function RekapAbsensiGerbangPage() {
                   {/* Dynamic View: RFID Method */}
                   {scanMethod === 'RFID' && (
                     <div className="space-y-4">
-                      <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-blue-50/60 p-4 dark:border-emerald-800/60 dark:bg-blue-950/30 flex items-center justify-between">
+                      <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-blue-950/30 flex items-center justify-between">
                         <motion.div
                           className="absolute left-0 right-0 h-0.5 bg-white dark:bg-[#1B2433] shadow-[0_0_8px_rgba(59,130,246,0.8)] pointer-events-none"
                           animate={{ top: ['0%', '100%', '0%'] }}
@@ -1439,7 +1439,7 @@ export default function RekapAbsensiGerbangPage() {
                             </p>
                           </div>
                         </div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-extrabold text-emerald-800 border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-extrabold text-white border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60">
                           <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
                           Standby RFID
                         </span>
@@ -1522,7 +1522,7 @@ export default function RekapAbsensiGerbangPage() {
                                 disabled={processingScan}
                                 onClick={() => executeScan('', st.id)}
                                 className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-extrabold text-white border transition-all duration-200 hover:scale-[1.03] active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer ${scanMode === 'checkin'
-                                  ? 'bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 border-emerald-300/40'
+                                  ? 'bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 border-emerald-300/40'
                                   : 'bg-white dark:bg-[#1B2433] border-emerald-200/80 dark:border-emerald-800/60'
                                   }`}
                               >
@@ -1570,8 +1570,8 @@ export default function RekapAbsensiGerbangPage() {
                       >
                         <div className="flex items-start gap-3.5">
                           <div className={`flex size-11 shrink-0 items-center justify-center rounded-xl  shadow-md ${lastScanResult.success
-                            ? 'bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm'
-                            : 'bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 shadow-sm'
+                            ? 'bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm'
+                            : 'bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 shadow-sm'
                             }`}>
                             {lastScanResult.success ? (
                               <CheckCircle2 className="size-6 text-slate-600" strokeWidth={2.3} />
@@ -1582,8 +1582,8 @@ export default function RekapAbsensiGerbangPage() {
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2 flex-wrap">
                               <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase border ${lastScanResult.success
-                                ? 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-900/60 dark:text-emerald-300'
-                                : 'bg-rose-100 text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-900/60 dark:text-rose-300'
+                                ? 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-900/60 dark:text-emerald-300'
+                                : 'bg-rose-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-900/60 dark:text-rose-300'
                                 }`}>
                                 {lastScanResult.success ? 'Berhasil Terverifikasi' : 'Pindai Ditolak'}
                               </span>
@@ -1611,9 +1611,9 @@ export default function RekapAbsensiGerbangPage() {
                         </div>
                       </motion.div>
                     ) : (
-                      <div className="rounded-xl border-2 border-dashed border-emerald-200/80 dark:border-emerald-800/60 p-6 text-center dark:border-emerald-800/60 bg-emerald-50/20 dark:bg-emerald-950/10">
-                        <div className="flex size-12 mx-auto items-center justify-center rounded-xl bg-emerald-100/70 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 mb-2.5">
-                          <QrCode className="size-6 text-emerald-600 dark:text-emerald-400" />
+                      <div className="rounded-xl border-2 border-dashed border-emerald-200/80 dark:border-emerald-800/60 p-6 text-center dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/10">
+                        <div className="flex size-12 mx-auto items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-900/40 dark:text-emerald-300 mb-2.5">
+                          <QrCode className="size-6 text-white dark:text-emerald-400" />
                         </div>
                         <h4 className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
                           Siap Memindai Kartu Gerbang
@@ -1709,7 +1709,7 @@ export default function RekapAbsensiGerbangPage() {
                     <button
                       type="button"
                       onClick={resetFilters}
-                      className="inline-flex items-center gap-1.5 h-8 rounded-lg border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 dark:text-emerald-200 px-2.5 text-xs font-extrabold transition active:scale-95 shrink-0 cursor-pointer shadow-xs"
+                      className="inline-flex items-center gap-1.5 h-8 rounded-lg border-2 border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 dark:text-emerald-200 px-2.5 text-xs font-extrabold transition active:scale-95 shrink-0 cursor-pointer shadow-xs"
                     >
                       <RefreshCcw className="size-3 text-emerald-700 dark:text-emerald-400" />
                       <span>Atur Ulang</span>
@@ -2031,7 +2031,7 @@ export default function RekapAbsensiGerbangPage() {
  {/* Main Datatable Outer Container */}
             <motion.div variants={itemVariants} initial="hidden" animate="visible" className="relative z-10 overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
               {/* Header Baris 1: Title & Action Buttons */}
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-4 py-3.5 sm:px-6 md:px-8 bg-emerald-50/50 dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-800/80">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-4 py-3.5 sm:px-6 md:px-8 bg-[#F2FBF7] dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-800/80">
                 <div className="flex items-center gap-3">
                   <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white shrink-0 shadow-xs">
                     <Users className="size-5" />
@@ -2061,7 +2061,7 @@ export default function RekapAbsensiGerbangPage() {
                   />
                   <SquircleActionButton
                     variant="export"
-                    label="Export CSV"
+                    label="Ekspor CSV"
                     onClick={handleExportCSV}
                   />
                   <SquircleActionButton
@@ -2074,7 +2074,7 @@ export default function RekapAbsensiGerbangPage() {
               </div>
 
               {/* Toolbar Baris 2: Search Input & Per-Page Controls */}
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-4 py-3 sm:px-6 md:px-8 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-4 py-3 sm:px-6 md:px-8 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/20">
                 <div className="relative w-full sm:max-w-md">
                   <Search className="pointer-events-none absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 size-4 text-emerald-600/70 dark:text-emerald-400" />
                   <input
@@ -2211,11 +2211,11 @@ export default function RekapAbsensiGerbangPage() {
                                       </div>
 
                                       <div className="grid grid-cols-2 gap-2 pt-2 border-t border-emerald-200/80 dark:border-emerald-800/60 text-center text-xs">
-                                        <div className="bg-emerald-50 dark:bg-emerald-950/40 p-2 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60">
+                                        <div className="bg-[#F2FBF7] dark:bg-emerald-950/40 p-2 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60">
                                           <span className="block text-[9px] font-bold text-emerald-600">Jam Masuk</span>
                                           <span className="font-extrabold text-emerald-800 dark:text-emerald-300">{row.check_in_time || '-'}</span>
                                         </div>
-                                        <div className="bg-sky-50 dark:bg-sky-950/40 p-2 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60">
+                                        <div className="bg-[#F2FBF7] dark:bg-sky-950/40 p-2 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60">
                                           <span className="block text-[9px] font-bold text-sky-600">Jam Pulang</span>
                                           <span className="font-extrabold text-sky-800 dark:text-sky-300">{row.check_out_time || '-'}</span>
                                         </div>
@@ -2233,7 +2233,7 @@ export default function RekapAbsensiGerbangPage() {
                                 </HoverCard>
                                 <div className="flex flex-col gap-0.5">
                                   <div className="flex items-center gap-1.5 flex-wrap text-[11px]">
-                                    <span className="px-2 py-0.5 rounded-md font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/60">
+                                    <span className="px-2 py-0.5 rounded-md font-bold bg-emerald-600 text-white border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/60">
                                       {unitName}
                                     </span>
                                     <span className="font-semibold text-slate-700 dark:text-slate-300">
@@ -2515,7 +2515,7 @@ export default function RekapAbsensiGerbangPage() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-[#b6f6d9] dark:border-emerald-700/80">
+                    <div className="p-3.5 rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-[#b6f6d9] dark:border-emerald-700/80">
                       <span className="block text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
                         Jam Scan Masuk
                       </span>
@@ -2524,7 +2524,7 @@ export default function RekapAbsensiGerbangPage() {
                       </span>
                     </div>
 
-                    <div className="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border-2 border-sky-200 dark:border-sky-800/60">
+                    <div className="p-3.5 rounded-2xl bg-[#F2FBF7] dark:bg-sky-950/40 border-2 border-sky-200 dark:border-sky-800/60">
                       <span className="block text-[10px] font-bold text-sky-700 dark:text-sky-400 uppercase tracking-wider">
                         Jam Scan Pulang
                       </span>
@@ -2617,7 +2617,7 @@ export default function RekapAbsensiGerbangPage() {
                 </div>
 
                 {cameraError && (
-                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/90 p-4 text-xs dark:border-emerald-800/60 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 space-y-2.5">
+                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 text-xs dark:border-emerald-800/60 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 space-y-2.5">
                     <div className="flex items-start gap-2.5">
                       <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
                       <div className="space-y-1">
@@ -2632,7 +2632,7 @@ export default function RekapAbsensiGerbangPage() {
                       <button
                         type="button"
                         onClick={startCamera}
-                        className="inline-flex items-center gap-2 rounded-xl bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 px-4 py-2 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-2 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 px-4 py-2 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 cursor-pointer shrink-0"
                       >
                         <RefreshCw className="size-3.5 text-slate-600" strokeWidth={2.2} />
                         <span>Coba Lagi</span>
@@ -2663,7 +2663,7 @@ export default function RekapAbsensiGerbangPage() {
                     <button
                       type="submit"
                       disabled={processingScan || !modalCardInput.trim()}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-5 py-2.5 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-5 py-2.5 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
                     >
                       {processingScan ? (
                         <span className="size-3.5 animate-spin rounded-full border-2 border-emerald-200/80 border-t-transparent" />

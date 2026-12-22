@@ -6,7 +6,7 @@ import { cn } from '../../lib/utils'
 export function Skeleton({ className, ...props }) {
  return (
  <HeroSkeleton
- className={cn('rounded-xl bg-emerald-50 dark:bg-emerald-950/40', className)}
+ className={cn('rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40', className)}
  {...props}
  />
  )

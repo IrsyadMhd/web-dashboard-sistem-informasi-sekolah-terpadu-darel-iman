@@ -825,7 +825,7 @@ export default function KelolaNavigasiMenuPage() {
       {/* Main Container */}
  <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-200/80 bg-white shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  {/* Navigation Tabs (Web vs Mobile vs Modules) */}
- <nav className="flex overflow-x-auto no-scrollbar border-b border-emerald-200/80 bg-emerald-50/40 p-3 dark:border-emerald-800/60 dark:bg-[#13221f]/50">
+ <nav className="flex overflow-x-auto no-scrollbar border-b border-emerald-200/80 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-[#13221f]/50">
  <AppTabs
  tabs={platformTabs}
  activeTab={activePlatformTab}
@@ -847,7 +847,7 @@ export default function KelolaNavigasiMenuPage() {
  className={`rounded-xl px-3 py-1.5 text-xs font-bold transition whitespace-nowrap ${
  selectedMobileRole === role.id
  ? 'bg-emerald-600 text-white shadow-sm shadow-sm'
- : 'border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/50 dark:bg-emerald-950/20 text-slate-700 dark:text-slate-300 opacity-70 hover:opacity-100'
+ : 'border-2 border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/20 text-slate-700 dark:text-slate-300 opacity-70 hover:opacity-100'
  }`}
  >
  {role.label}
@@ -857,13 +857,13 @@ export default function KelolaNavigasiMenuPage() {
  </div>
  ) : activePlatformTab === 'web' ? (
  <div className="flex flex-wrap items-center gap-2">
- <span className="rounded-lg bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+ <span className="rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white dark:bg-emerald-950/60 dark:text-emerald-300">
  Total {currentMenus.length} Menu Sidebar Web
  </span>
  </div>
  ) : (
  <div className="flex flex-wrap items-center gap-2">
- <span className="rounded-lg bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+ <span className="rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white dark:bg-emerald-950/60 dark:text-emerald-300">
  Total {filteredModules.length} Modul Induk
  </span>
  <span className="text-xs text-slate-500 dark:text-slate-400">
@@ -965,7 +965,7 @@ export default function KelolaNavigasiMenuPage() {
                         </div>
 
                         <div className="flex items-center gap-2.5">
-                          <span className="grid h-8 w-8 place-items-center rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800 shrink-0">
+                          <span className="grid h-8 w-8 place-items-center rounded-xl bg-[#F2FBF7] text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800 shrink-0">
                             {renderLucideIcon(mod.icon || 'Layers', 'h-4 w-4 text-emerald-600 dark:text-emerald-400')}
                           </span>
                           <div>
@@ -980,7 +980,7 @@ export default function KelolaNavigasiMenuPage() {
                       </div>
                     </td>
  <td className="py-3 px-4 whitespace-nowrap">
- <span className="rounded-lg bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300 px-2 py-0.5 text-[10px] font-bold uppercase">
+ <span className="rounded-lg bg-teal-600 text-white dark:bg-teal-950/60 dark:text-teal-300 px-2 py-0.5 text-[10px] font-bold uppercase">
  {mod.platform || 'both'}
  </span>
  </td>
@@ -991,7 +991,7 @@ export default function KelolaNavigasiMenuPage() {
  setSelectedModuleFilter(String(mod.id))
  setActivePlatformTab(mod.platform === 'mobile' ? 'mobile' : 'web')
  }}
- className="rounded-lg bg-emerald-50 border border-emerald-200/80 hover:bg-emerald-100 text-emerald-800 hover:text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 px-2.5 py-1 text-xs font-bold transition"
+ className="rounded-lg bg-[#F2FBF7] border border-emerald-200/80 hover:bg-emerald-100 text-emerald-800 hover:text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 px-2.5 py-1 text-xs font-bold transition"
  title="Lihat daftar menu dalam modul ini"
  >
  {(mod.menus || []).length} menu
@@ -1003,8 +1003,8 @@ export default function KelolaNavigasiMenuPage() {
  onClick={() => handleToggleModuleActive(mod)}
  className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold transition ${
  mod.is_active !== false
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300'
- : 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300'
+ : 'bg-rose-600 text-white dark:bg-rose-950/80 dark:text-rose-300'
  }`}
  >
  {mod.is_active !== false ? 'Aktif' : 'Nonaktif'}
@@ -1105,7 +1105,7 @@ export default function KelolaNavigasiMenuPage() {
                         </div>
 
                         <div className="flex items-center gap-2.5">
-                          <span className="grid h-8 w-8 place-items-center rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800 shrink-0">
+                          <span className="grid h-8 w-8 place-items-center rounded-xl bg-[#F2FBF7] text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800 shrink-0">
                             {renderLucideIcon(menu.icon, 'h-4 w-4 text-emerald-600 dark:text-emerald-400')}
                           </span>
                           <div>
@@ -1125,7 +1125,7 @@ export default function KelolaNavigasiMenuPage() {
                     </td>
  {/* Path / Route */}
  <td className="py-3 px-4 whitespace-nowrap">
- <span className="font-mono text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-md">
+ <span className="font-mono text-xs text-white dark:text-emerald-300 bg-emerald-600 dark:bg-emerald-950/40 px-2 py-0.5 rounded-md">
  {menu.path}
  </span>
  </td>
@@ -1137,7 +1137,7 @@ export default function KelolaNavigasiMenuPage() {
  menu.target_roles.slice(0, 3).map((r) => (
  <span
  key={r}
- className="rounded bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300 px-1.5 py-0.5 text-[10px] font-semibold"
+ className="rounded bg-teal-600 text-white dark:bg-teal-950/60 dark:text-teal-300 px-1.5 py-0.5 text-[10px] font-semibold"
  >
  {r}
  </span>
@@ -1152,7 +1152,7 @@ export default function KelolaNavigasiMenuPage() {
  )}
  {Array.isArray(menu.required_permissions) && menu.required_permissions.length > 0 && (
  <span
- className="rounded bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 px-1.5 py-0.5 text-[10px] font-mono"
+ className="rounded bg-amber-500 text-white dark:bg-amber-950/60 dark:text-amber-300 px-1.5 py-0.5 text-[10px] font-mono"
  title={menu.required_permissions.join(', ')}
  >
  {menu.required_permissions.length === 1
@@ -1170,8 +1170,8 @@ export default function KelolaNavigasiMenuPage() {
  onClick={() => handleToggleActive(menu)}
  className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold transition ${
  menu.is_active
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300'
- : 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300'
+ : 'bg-rose-600 text-white dark:bg-rose-950/80 dark:text-rose-300'
  }`}
  >
  {menu.is_active ? 'Aktif' : 'Nonaktif'}
@@ -1260,7 +1260,7 @@ export default function KelolaNavigasiMenuPage() {
  onClick={() => setFormData({ ...formData, platform: p.id })}
  className={`flex items-center justify-center gap-2 rounded-xl border p-2.5 text-xs font-bold transition ${
  formData.platform === p.id
- ? 'border-emerald-600 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ ? 'border-emerald-600 bg-[#F2FBF7] text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
  : 'border-emerald-200/80 bg-white text-slate-600 hover:bg-emerald-50/40 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-300'
  }`}
  >
@@ -1288,7 +1288,7 @@ export default function KelolaNavigasiMenuPage() {
  </div>
 
  {/* Name Sync Box */}
- <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-3.5 dark:border-emerald-900/60 dark:bg-emerald-950/20 space-y-3">
+ <div className="rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-3.5 dark:border-emerald-900/60 dark:bg-emerald-950/20 space-y-3">
  <div className="flex items-center justify-between">
  <span className="text-xs font-black text-slate-900 dark:text-white flex items-center gap-1.5">
  <Sliders className="h-4 w-4 text-emerald-600" />
@@ -1366,7 +1366,7 @@ export default function KelolaNavigasiMenuPage() {
  <button
  type="button"
  onClick={handleAutoMatchIcon}
- className="inline-flex items-center gap-1 rounded-xl bg-teal-100 px-2.5 py-1 text-xs font-bold text-teal-800 hover:bg-teal-200 dark:bg-teal-950/80 dark:text-teal-300 transition shadow-xs cursor-pointer"
+ className="inline-flex items-center gap-1 rounded-xl bg-[#F2FBF7] px-2.5 py-1 text-xs font-bold text-teal-800 hover:bg-teal-200 dark:bg-teal-950/80 dark:text-teal-300 transition shadow-xs cursor-pointer"
  title="Cocokkan Ikon Mobile otomatis dari Ikon Web"
  >
  <Sparkles className="h-3 w-3" /> Cocokkan Otomatis
@@ -1548,7 +1548,7 @@ export default function KelolaNavigasiMenuPage() {
  key={r.id}
  className={`flex items-center gap-2 rounded-xl border p-2 text-xs font-semibold cursor-pointer transition ${
  checked
- ? 'border-emerald-300 bg-emerald-50/60 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200'
+ ? 'border-emerald-300 bg-[#F2FBF7] text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200'
  : 'border-emerald-200/80 bg-white text-slate-600 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-400'
  }`}
  >
@@ -1602,7 +1602,7 @@ export default function KelolaNavigasiMenuPage() {
  {formData.required_permissions.map((perm) => (
  <span
  key={perm}
- className="inline-flex items-center gap-1 rounded-lg bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200 px-2 py-0.5 text-[10px] font-mono font-bold"
+ className="inline-flex items-center gap-1 rounded-lg bg-amber-500 text-white dark:bg-amber-950/60 dark:text-amber-200 px-2 py-0.5 text-[10px] font-mono font-bold"
  >
  {perm}
  <button
@@ -1630,7 +1630,7 @@ export default function KelolaNavigasiMenuPage() {
  type="text"
  value={permissionSearchQuery}
  onChange={(e) => setPermissionSearchQuery(e.target.value)}
- placeholder="Cari permission (contoh: view_students, manage_attendance)..."
+ placeholder="Cari hak akses (contoh: lihat data siswa, kelola absensi)..."
  className="h-8 w-full rounded-xl border-2 border-[#b6f6d9] bg-white pl-8 pr-3 text-xs text-slate-800 outline-none focus:border-emerald-600 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
  />
  </div>
@@ -1648,7 +1648,7 @@ export default function KelolaNavigasiMenuPage() {
  key={permName}
  className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 text-xs font-mono cursor-pointer transition ${
  isChecked
- ? 'border-amber-300 bg-amber-50/70 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200'
+ ? 'border-amber-300 bg-[#F2FBF7] text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200'
  : 'border-emerald-200/80 bg-white text-slate-600 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-400'
  }`}
  >
@@ -1914,7 +1914,7 @@ export default function KelolaNavigasiMenuPage() {
  }}
  className={`group relative flex flex-col items-center justify-center gap-2 rounded-xl border p-3.5 transition-all text-center cursor-pointer ${
  isSelected
- ? 'border-emerald-500 bg-emerald-50/80 shadow-md shadow-sm ring-2 ring-emerald-500/30 dark:border-emerald-500 dark:bg-emerald-950/50'
+ ? 'border-emerald-500 bg-[#F2FBF7] shadow-md shadow-sm ring-2 ring-emerald-500/30 dark:border-emerald-500 dark:bg-emerald-950/50'
  : 'border-emerald-200/90 bg-white hover:border-emerald-300 hover:bg-emerald-50/30 hover:scale-[1.02] dark:border-emerald-800/60 dark:bg-slate-900/60 dark:hover:border-emerald-700/60'
  }`}
  >
@@ -1953,7 +1953,7 @@ export default function KelolaNavigasiMenuPage() {
  }}
  className={`group relative flex flex-col items-center justify-center gap-1.5 rounded-xl border p-3 transition-all text-center cursor-pointer ${
  isSelected
- ? 'border-emerald-500 bg-emerald-50/80 shadow-md shadow-sm ring-2 ring-emerald-500/30 dark:border-emerald-500 dark:bg-emerald-950/50'
+ ? 'border-emerald-500 bg-[#F2FBF7] shadow-md shadow-sm ring-2 ring-emerald-500/30 dark:border-emerald-500 dark:bg-emerald-950/50'
  : 'border-emerald-200/90 bg-white hover:border-emerald-300 hover:bg-emerald-50/30 hover:scale-[1.02] dark:border-emerald-800/60 dark:bg-slate-900/60 dark:hover:border-emerald-700/60'
  }`}
  >
@@ -2106,7 +2106,7 @@ export default function KelolaNavigasiMenuPage() {
  onClick={() => setModuleFormData({ ...moduleFormData, platform: p.id })}
  className={`rounded-xl border p-2 text-xs font-bold transition ${
  moduleFormData.platform === p.id
- ? 'border-emerald-600 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ ? 'border-emerald-600 bg-[#F2FBF7] text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
  : 'border-emerald-200/80 bg-white text-slate-600 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-300'
  }`}
  >

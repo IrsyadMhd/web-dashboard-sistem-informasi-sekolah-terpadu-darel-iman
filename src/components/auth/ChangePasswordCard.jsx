@@ -227,7 +227,7 @@ export default function ChangePasswordCard() {
  </div>
  </div>
 
- <div className="mt-6 pt-4 border-t border-emerald-100/80 dark:border-emerald-800/60 text-xs text-slate-500 dark:text-slate-400 bg-emerald-50/50 dark:bg-emerald-950/20 rounded-xl p-3 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="mt-6 pt-4 border-t border-emerald-100/80 dark:border-emerald-800/60 text-xs text-slate-500 dark:text-slate-400 bg-[#F2FBF7] dark:bg-emerald-950/20 rounded-xl p-3 border border-emerald-200/80 dark:border-emerald-800/60">
  <span className="font-medium text-slate-700 dark:text-slate-300 block">Informasi Keamanan:</span>
  Perubahan password memerlukan autentikasi password lama Anda yang aktif.
  </div>

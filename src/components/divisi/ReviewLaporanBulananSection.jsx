@@ -337,7 +337,7 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  <div className="py-16 text-center text-slate-400">
  {items.length === 0 ? (
  <div className="space-y-3 max-w-md mx-auto px-4">
- <div className="w-14 h-14 mx-auto rounded-xl bg-teal-100 dark:bg-teal-950/60 text-teal-600 dark:text-teal-300 flex items-center justify-center shadow-inner">
+ <div className="w-14 h-14 mx-auto rounded-xl bg-teal-600 dark:bg-teal-950/60 text-white dark:text-teal-300 flex items-center justify-center shadow-inner">
  <Sparkles className="w-7 h-7" />
  </div>
  <h4 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
@@ -388,7 +388,7 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  <TableRow key={item.id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition-colors">
  <TableCell>
  <div className="py-1 space-y-0.5">
- <span className="text-[10px] font-black font-mono text-teal-700 dark:text-teal-300 bg-teal-100/80 dark:bg-teal-950 px-1.5 py-0.5 rounded border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="text-[10px] font-black font-mono text-white dark:text-teal-300 bg-teal-600 dark:bg-teal-950 px-1.5 py-0.5 rounded border border-emerald-200/80 dark:border-emerald-800/60">
  {item.kode_laporan}
  </span>
  <p className="font-extrabold text-slate-900 dark:text-white text-xs leading-snug">
@@ -432,10 +432,10 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  <span
  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border ${
  isDisetujui
- ? 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300'
+ ? 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300'
  : isRevisi
- ? 'bg-rose-100 text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300'
- : 'bg-amber-100 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/60 dark:text-amber-300'
+ ? 'bg-rose-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300'
+ : 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/60 dark:text-amber-300'
  }`}
  >
  {isDisetujui && <CheckCircle2 className="w-3 h-3 text-emerald-600" />}
@@ -512,7 +512,7 @@ export default function ReviewLaporanBulananSection({ onDataMutate }) {
  >
  <div className="space-y-4 text-xs">
  {selectedLaporan && (
- <div className="p-3 bg-teal-50/70 dark:bg-slate-800/80 rounded-xl space-y-1 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80">
+ <div className="p-3 bg-[#F2FBF7] dark:bg-slate-800/80 rounded-xl space-y-1 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80">
  <span className="text-[10px] font-mono font-bold text-teal-700 dark:text-teal-300">
  {selectedLaporan.kode_laporan}
  </span>

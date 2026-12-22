@@ -12,7 +12,7 @@ const toneVariants = {
     iconBg: 'bg-emerald-600 text-white shadow-xs',
     titleColor: 'text-emerald-800 dark:text-emerald-300',
     valueColor: 'text-slate-900 dark:text-white',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60',
+    badgeBg: 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60',
     subColor: 'text-emerald-700 dark:text-emerald-400',
     ctaColor: 'text-emerald-700 dark:text-emerald-400',
     divider: 'border-emerald-100 dark:border-emerald-900/60',
@@ -22,7 +22,7 @@ const toneVariants = {
     iconBg: 'bg-emerald-700 text-white shadow-xs',
     titleColor: 'text-slate-800 dark:text-slate-300',
     valueColor: 'text-slate-900 dark:text-white',
-    badgeBg: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60',
+    badgeBg: 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60',
     subColor: 'text-slate-700 dark:text-slate-400',
     ctaColor: 'text-slate-700 dark:text-slate-400',
     divider: 'border-emerald-100/80 dark:border-emerald-800/60',
@@ -32,7 +32,7 @@ const toneVariants = {
     iconBg: 'bg-amber-500 text-white shadow-xs',
     titleColor: 'text-amber-800 dark:text-amber-300',
     valueColor: 'text-slate-900 dark:text-white',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60',
+    badgeBg: 'bg-amber-500 text-white dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60',
     subColor: 'text-amber-700 dark:text-amber-400',
     ctaColor: 'text-amber-700 dark:text-amber-400',
     divider: 'border-amber-100 dark:border-amber-900/60',
@@ -42,7 +42,7 @@ const toneVariants = {
     iconBg: 'bg-rose-500 text-white shadow-xs',
     titleColor: 'text-rose-800 dark:text-rose-300',
     valueColor: 'text-slate-900 dark:text-white',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60',
+    badgeBg: 'bg-rose-600 text-white dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60',
     subColor: 'text-rose-700 dark:text-rose-400',
     ctaColor: 'text-rose-700 dark:text-rose-400',
     divider: 'border-rose-100 dark:border-rose-900/60',
@@ -52,7 +52,7 @@ const toneVariants = {
     iconBg: 'bg-sky-600 text-white shadow-xs',
     titleColor: 'text-sky-800 dark:text-sky-300',
     valueColor: 'text-slate-900 dark:text-white',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60',
+    badgeBg: 'bg-sky-600 text-white dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60',
     subColor: 'text-sky-700 dark:text-sky-400',
     ctaColor: 'text-sky-700 dark:text-sky-400',
     divider: 'border-sky-100 dark:border-sky-900/60',
@@ -62,7 +62,7 @@ const toneVariants = {
     iconBg: 'bg-sky-600 text-white shadow-xs',
     titleColor: 'text-sky-800 dark:text-sky-300',
     valueColor: 'text-slate-900 dark:text-white',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60',
+    badgeBg: 'bg-sky-600 text-white dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60',
     subColor: 'text-sky-700 dark:text-sky-400',
     ctaColor: 'text-sky-700 dark:text-sky-400',
     divider: 'border-sky-100 dark:border-sky-900/60',
@@ -72,7 +72,7 @@ const toneVariants = {
     iconBg: 'bg-indigo-600 text-white shadow-xs',
     titleColor: 'text-indigo-800 dark:text-indigo-300',
     valueColor: 'text-slate-900 dark:text-white',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60',
+    badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60',
     subColor: 'text-indigo-700 dark:text-indigo-400',
     ctaColor: 'text-indigo-700 dark:text-indigo-400',
     divider: 'border-indigo-100 dark:border-indigo-900/60',
@@ -82,7 +82,7 @@ const toneVariants = {
     iconBg: 'bg-purple-600 text-white shadow-xs',
     titleColor: 'text-purple-800 dark:text-purple-300',
     valueColor: 'text-slate-900 dark:text-white',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60',
+    badgeBg: 'bg-purple-600 text-white dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60',
     subColor: 'text-purple-700 dark:text-purple-400',
     ctaColor: 'text-purple-700 dark:text-purple-400',
     divider: 'border-purple-100 dark:border-purple-900/60',
@@ -92,7 +92,7 @@ const toneVariants = {
     iconBg: 'bg-purple-600 text-white shadow-xs',
     titleColor: 'text-purple-800 dark:text-purple-300',
     valueColor: 'text-slate-900 dark:text-white',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60',
+    badgeBg: 'bg-purple-600 text-white dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60',
     subColor: 'text-purple-700 dark:text-purple-400',
     ctaColor: 'text-purple-700 dark:text-purple-400',
     divider: 'border-purple-100 dark:border-purple-900/60',
@@ -102,7 +102,7 @@ const toneVariants = {
     iconBg: 'bg-teal-600 text-white shadow-xs',
     titleColor: 'text-teal-800 dark:text-teal-300',
     valueColor: 'text-slate-900 dark:text-white',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60',
+    badgeBg: 'bg-teal-600 text-white dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60',
     subColor: 'text-teal-700 dark:text-teal-400',
     ctaColor: 'text-teal-700 dark:text-teal-400',
     divider: 'border-teal-100 dark:border-teal-900/60',
@@ -112,7 +112,7 @@ const toneVariants = {
     iconBg: 'bg-teal-600 text-white shadow-xs',
     titleColor: 'text-teal-800 dark:text-teal-300',
     valueColor: 'text-slate-900 dark:text-white',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60',
+    badgeBg: 'bg-teal-600 text-white dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60',
     subColor: 'text-teal-700 dark:text-teal-400',
     ctaColor: 'text-teal-700 dark:text-teal-400',
     divider: 'border-teal-100 dark:border-teal-900/60',
@@ -223,7 +223,7 @@ export function KpiStatCard({
               {effectiveTitle}
             </span>
             {effectiveBadge && (
-              <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs', currentTone.badgeBg)}>
+              <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs whitespace-nowrap', currentTone.badgeBg)}>
                 {effectiveBadge}
               </span>
             )}
@@ -328,7 +328,7 @@ export function KpiStatCard({
                   <div className="mt-2">{modalContent}</div>
                 ) : modalData && modalData.length > 0 ? (
                   <div className="rounded-2xl border border-emerald-200/80 dark:border-emerald-800/60 overflow-hidden">
-                    <div className="bg-emerald-50/70 dark:bg-emerald-950/50 px-4 py-2.5 border-b border-emerald-200/80 dark:border-emerald-800/60 text-[11px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">
+                    <div className="bg-[#F2FBF7] dark:bg-emerald-950/50 px-4 py-2.5 border-b border-emerald-200/80 dark:border-emerald-800/60 text-[11px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">
                       Breakdown Data
                     </div>
                     <div className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 max-h-48 overflow-y-auto">
@@ -342,7 +342,7 @@ export function KpiStatCard({
                   </div>
                 ) : (
                   <div className="space-y-2.5">
-                    <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/30 dark:bg-emerald-950/20 p-3.5">
+                    <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/20 p-3.5">
                       <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                         <span>Klasifikasi Metrik</span>
                         <span className="font-bold text-slate-900 dark:text-white">{effectiveBadge || 'Utama'}</span>

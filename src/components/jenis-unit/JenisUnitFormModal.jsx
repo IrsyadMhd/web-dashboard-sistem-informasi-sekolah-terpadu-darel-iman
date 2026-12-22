@@ -212,7 +212,7 @@ export default function JenisUnitFormModal({
  setFormData({ ...formData, kode_jenis: e.target.value.toUpperCase() })
  }
  placeholder="Contoh: SDIT"
- className={`pl-10 ${errors.kode_jenis ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/50' : ''}`}
+ className={`pl-10 ${errors.kode_jenis ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7]' : ''}`}
  />
  </div>
  {errors.kode_jenis && (
@@ -235,7 +235,7 @@ export default function JenisUnitFormModal({
  value={formData.nama_jenis}
  onChange={(e) => setFormData({ ...formData, nama_jenis: e.target.value })}
  placeholder="Contoh: Sekolah Dasar Islam Terpadu"
- className={`pl-10 ${errors.nama_jenis ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/50' : ''}`}
+ className={`pl-10 ${errors.nama_jenis ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7]' : ''}`}
  />
  </div>
  {errors.nama_jenis && (
@@ -301,7 +301,7 @@ export default function JenisUnitFormModal({
  value={formData.urutan}
  onChange={(e) => setFormData({ ...formData, urutan: e.target.value })}
  placeholder="Contoh: 1"
- className={`pl-10 ${errors.urutan ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/50' : ''}`}
+ className={`pl-10 ${errors.urutan ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7]' : ''}`}
  />
  </div>
  {errors.urutan && <p className="text-xs font-semibold text-rose-500">{errors.urutan}</p>}
@@ -323,7 +323,7 @@ export default function JenisUnitFormModal({
  className="w-full"
  />
  </div>
- <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-400 shadow-2xs">
+ <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-400 shadow-2xs">
  {renderJenisUnitIcon(formData.icon, 'w-5 h-5')}
  </div>
  </div>
@@ -371,7 +371,7 @@ export default function JenisUnitFormModal({
  onClick={() => setFormData((p) => ({ ...p, status: !p.status }))}
  className={`flex items-center justify-between p-4 rounded-xl border transition-all duration-200 cursor-pointer ${
  formData.status
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 hover:bg-emerald-50/80 dark:border-emerald-800/60 dark:bg-emerald-950/20'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] hover:bg-emerald-50/80 dark:border-emerald-800/60 dark:bg-emerald-950/20'
  : 'border-emerald-200/80 bg-slate-50/50 hover:bg-slate-100/60 dark:border-emerald-700/80 dark:bg-slate-900/30'
  }`}
  >
@@ -393,7 +393,7 @@ export default function JenisUnitFormModal({
  <span
  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-extrabold border ${
  formData.status
- ? 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60'
  : 'bg-slate-200 text-slate-700 border-emerald-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-emerald-700/80'
  }`}
  >

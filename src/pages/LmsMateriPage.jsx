@@ -103,8 +103,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -119,8 +119,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -135,8 +135,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -151,8 +151,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -167,8 +167,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -183,8 +183,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -199,8 +199,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -215,8 +215,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -231,8 +231,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -247,8 +247,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -263,8 +263,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -367,7 +367,7 @@ function HarmonizedBatchExportModal({
     <AppModal
       isOpen={isOpen}
       onClose={onClose}
-      title={`Export Data ${moduleTitle}`}
+      title={`Ekspor Data ${moduleTitle}`}
       badge="Unduh Data"
       description="Pilih format berkas untuk mengekspor data sesuai filter aktif."
       icon={Download}
@@ -406,7 +406,7 @@ function HarmonizedBatchExportModal({
             type="button"
             onClick={() => setExportFormat(value)}
             className={`rounded-xl border p-4 text-left transition-all duration-200 cursor-pointer ${exportFormat === value
-              ? 'border-emerald-500 bg-emerald-50/70 shadow-sm dark:border-emerald-700 dark:bg-emerald-950/40'
+              ? 'border-emerald-500 bg-[#F2FBF7] shadow-sm dark:border-emerald-700 dark:bg-emerald-950/40'
               : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:border-emerald-800/60 dark:bg-slate-900/40'
               }`}
           >
@@ -422,7 +422,7 @@ function HarmonizedBatchExportModal({
         ))}
       </div>
 
-      <div className="p-3.5 rounded-xl bg-amber-50/70 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/30 text-xs text-amber-900 dark:text-amber-300 leading-relaxed">
+      <div className="p-3.5 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/30 text-xs text-amber-900 dark:text-amber-300 leading-relaxed">
         <p className="font-bold flex items-center gap-1.5 mb-0.5">
           <Sparkles className="size-3.5 text-amber-600 dark:text-amber-400" />
           Filter Ekspor Aktif
@@ -560,7 +560,7 @@ function HarmonizedSupervisiModal({
                   setErrorMsg('')
                 }}
                 className={`rounded-xl border-2 p-3.5 text-left transition-all cursor-pointer ${statusSupervisi === 'disetujui'
-                  ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/40'
+                  ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/40'
                   : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:border-emerald-800/60 dark:bg-slate-900/30'
                   }`}
               >
@@ -584,7 +584,7 @@ function HarmonizedSupervisiModal({
                 type="button"
                 onClick={() => setStatusSupervisi('perlu_revisi')}
                 className={`rounded-xl border-2 p-3.5 text-left transition-all cursor-pointer ${statusSupervisi === 'perlu_revisi'
-                  ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/70 shadow-sm dark:border-emerald-800/60 dark:bg-rose-950/40'
+                  ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] shadow-sm dark:border-emerald-800/60 dark:bg-rose-950/40'
                   : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:border-emerald-800/60 dark:bg-slate-900/30'
                   }`}
               >
@@ -670,8 +670,8 @@ function HarmonizedSupervisiModal({
                     <div className="flex items-center gap-1.5">
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${log.status_supervisi === 'disetujui'
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300'
-                          : 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300'
+                          ? 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300'
+                          : 'bg-rose-600 text-white dark:bg-rose-950/80 dark:text-rose-300'
                           }`}
                       >
                         {log.status_supervisi === 'disetujui' ? 'Disetujui' : 'Perlu Revisi'}
@@ -749,7 +749,7 @@ function HarmonizedAjukanTelaahModal({
     >
       {item && (
         <form id="ajukanTelaahMateriForm" onSubmit={handleAjukan} className="space-y-4">
-          <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/60 p-4 space-y-1.5 dark:bg-sky-950/20">
+          <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 space-y-1.5 dark:bg-sky-950/20">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">
               Materi Yang Diajukan
             </span>
@@ -1269,9 +1269,9 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
         'Materi Pembelajaran'
       )
       setIsExportModalOpen(false)
-      pushToast('Export Berhasil', `Berkas Materi Pembelajaran .${format.toUpperCase()} berhasil diunduh.`, 'success')
+      pushToast('Ekspor Berhasil', `Berkas Materi Pembelajaran .${format.toUpperCase()} berhasil diunduh.`, 'success')
     } catch (err) {
-      pushToast('Gagal Export', err?.message || 'Terjadi kesalahan saat menyiapkan berkas ekspor.', 'error')
+      pushToast('Gagal Ekspor', err?.message || 'Terjadi kesalahan saat menyiapkan berkas ekspor.', 'error')
     } finally {
       setIsExporting(false)
     }
@@ -1409,9 +1409,9 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
         setIsImportModalOpen(false)
         setImportFile(null)
         setImportPreviewData([])
-        pushToast('Import Berhasil', `${success} materi pembelajaran berhasil diimpor.`, 'success')
+        pushToast('Impor Berhasil', `${success} materi pembelajaran berhasil diimpor.`, 'success')
       } catch (err) {
-        pushToast('Gagal Import', err?.response?.data?.message || 'Terjadi kesalahan impor materi.', 'error')
+        pushToast('Gagal Impor', err?.response?.data?.message || 'Terjadi kesalahan impor materi.', 'error')
       } finally {
         setImportLoading(false)
       }
@@ -1452,32 +1452,32 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
     switch (tipe) {
       case 'video':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-50 text-rose-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:text-rose-300 dark:border-emerald-800/60">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:text-rose-300 dark:border-emerald-800/60">
             <Video className="size-3" /> Video
           </span>
         )
       case 'dokumen':
       case 'pdf':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-blue-50 text-blue-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/80 dark:text-blue-300 dark:border-emerald-800/60">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-blue-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/80 dark:text-blue-300 dark:border-emerald-800/60">
             <FileText className="size-3" /> Dokumen
           </span>
         )
       case 'link':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-50 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/80 dark:text-amber-300 dark:border-emerald-800/60">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-500 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/80 dark:text-amber-300 dark:border-emerald-800/60">
             <LinkIcon className="size-3" /> Tautan
           </span>
         )
       case 'presentasi':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-purple-50 text-purple-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/80 dark:text-purple-300 dark:border-emerald-800/60">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-purple-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/80 dark:text-purple-300 dark:border-emerald-800/60">
             <Layers className="size-3" /> Presentasi
           </span>
         )
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60">
             <BookOpen className="size-3" /> Teks
           </span>
         )
@@ -1487,14 +1487,14 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
   const getStatusBadge = (status, deletedAt) => {
     if (deletedAt) {
       return (
-        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300 dark:bg-rose-950/80 dark:text-rose-300 dark:border-rose-800/60">
+        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-600 text-white border border-rose-300 dark:bg-rose-950/80 dark:text-rose-300 dark:border-rose-800/60">
           Terhapus
         </span>
       )
     }
     if (status === 'draft') {
       return (
-        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-800/60">
+        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-500 text-white border border-amber-300 dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-800/60">
           Draft
         </span>
       )
@@ -1507,7 +1507,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
       )
     }
     return (
-      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60">
+      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white border border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60">
         Aktif
       </span>
     )
@@ -1517,29 +1517,29 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
     switch (statusSupervisi) {
       case 'diajukan':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-800/60 shadow-2xs">
-            <Clock className="size-3 text-amber-600 dark:text-amber-400" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-500 text-white border border-amber-300 dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-800/60 shadow-2xs">
+            <Clock className="size-3 text-white dark:text-amber-400" />
             Menunggu Telaah
           </span>
         )
       case 'perlu_revisi':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300 dark:bg-rose-950/80 dark:text-rose-300 dark:border-rose-800/60 shadow-2xs">
-            <AlertTriangle className="size-3 text-rose-600 dark:text-rose-400" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-600 text-white border border-rose-300 dark:bg-rose-950/80 dark:text-rose-300 dark:border-rose-800/60 shadow-2xs">
+            <AlertTriangle className="size-3 text-white dark:text-rose-400" />
             Perlu Revisi
           </span>
         )
       case 'disetujui':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60 shadow-2xs">
-            <CheckCircle2 className="size-3 text-emerald-600 dark:text-emerald-400" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white border border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60 shadow-2xs">
+            <CheckCircle2 className="size-3 text-white dark:text-emerald-400" />
             Disetujui
           </span>
         )
       case 'draft':
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60">
             Draf Guru
           </span>
         )
@@ -1627,9 +1627,9 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
         <motion.div variants={itemVariants}>
           <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433]">
             {/* ── TOOLBAR BARIS 1: Header + 4 Vivid Gradient Squircle Buttons ── */}
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/20 px-5 py-4 sm:px-6 md:px-8">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/20 px-5 py-4 sm:px-6 md:px-8">
               <div className="flex items-center gap-3">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs shrink-0">
+                <div className="flex size-10 items-center justify-center rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs shrink-0">
                   <BookOpen className="size-5 text-emerald-600" strokeWidth={2.2} />
                 </div>
                 <div>
@@ -1637,7 +1637,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                     <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
                       Data Materi Pembelajaran
                     </h2>
-                    <span className="inline-flex items-center rounded-full bg-emerald-100 dark:bg-emerald-950/80 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800/60">
+                    <span className="inline-flex items-center rounded-full bg-emerald-600 dark:bg-emerald-950/80 px-2.5 py-0.5 text-xs font-extrabold text-white dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800/60">
                       {Number(totalItems).toLocaleString('id-ID')} Materi
                     </span>
                   </div>
@@ -1652,9 +1652,9 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                 onPrint={() => setIsPrintModalOpen(true)}
                 printLabel="Cetak & Export"
                 onImport={() => setIsImportModalOpen(true)}
-                importLabel="Import Data"
+                importLabel="Impor Data"
                 onExport={() => setIsExportModalOpen(true)}
-                exportLabel="Export Data"
+                exportLabel="Ekspor Data"
                 primaryAction={{
                   label: 'Tambah Materi',
                   icon: Plus,
@@ -1695,7 +1695,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
             </div>
 
             {/* ── TOOLBAR BARIS 3: Horizontal Filter Bar ── */}
-            <div className="px-4 py-3 sm:px-6 md:px-8 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/20 mt-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-2.5 w-full">
+            <div className="px-4 py-3 sm:px-6 md:px-8 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/20 mt-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-2.5 w-full">
               <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-300 shrink-0">
                 Filter Data:
               </span>
@@ -1720,9 +1720,9 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
               ) : (
                 <div
                   title="Terkunci: Menampilkan data khusus unit wewenang Anda"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50 text-xs font-bold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-200"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-600 text-xs font-bold text-white dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-200"
                 >
-                  <School className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <School className="size-3.5 text-white dark:text-emerald-400" />
                   <span>{userUnitName}</span>
                   <Lock className="size-3 text-emerald-500 ml-0.5 opacity-80" />
                 </div>
@@ -1851,7 +1851,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                   type="button"
                   onClick={handleResetFilters}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 h-9 w-full sm:w-auto sm:ml-auto justify-center rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-slate-200 hover:bg-slate-300 dark:bg-[#1B2433] text-emerald-700 dark:text-emerald-300 text-xs font-bold dark:hover:bg-emerald-950/40 transition cursor-pointer"
-                  title="Reset Filter"
+                  title="Atur Ulang Filter"
                 >
                   <RotateCcw className="size-3.5" />
                   <span>Atur Ulang Filter</span>
@@ -1916,14 +1916,14 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                             className="cursor-pointer group/title"
                           >
                             <div className="flex items-center gap-2">
-                              <span className="inline-flex items-center justify-center size-6 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80 shrink-0">
+                              <span className="inline-flex items-center justify-center size-6 rounded-md bg-[#F2FBF7] dark:bg-emerald-950/60 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80 shrink-0">
                                 #{item.urutan}
                               </span>
                               <span className="font-bold text-xs sm:text-sm text-slate-900 dark:text-white group-hover/title:text-[#059669] dark:group-hover/title:text-[#10B981] transition-colors leading-snug">
                                 {item.judul}
                               </span>
                               {item.bobot > 0 && (
-                                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-[#059669] dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shrink-0">
+                                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-[#F2FBF7] text-[#059669] dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shrink-0">
                                   <Clock className="w-3 h-3" /> {item.bobot} mnt
                                 </span>
                               )}
@@ -2224,7 +2224,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
             </div>
 
             {/* Dokumen PDF Attachment Box */}
-            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/40 p-4 dark:border-emerald-800/60 dark:bg-sky-950/20 space-y-3">
+            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-sky-950/20 space-y-3">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-bold text-sky-900 dark:text-sky-300 uppercase tracking-wider flex items-center gap-1.5">
                   <FileText className="size-4 text-sky-600" />
@@ -2274,7 +2274,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
             </div>
 
             {/* Video Embed Box */}
-            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/40 p-4 dark:border-emerald-800/60 dark:bg-rose-950/20 space-y-2">
+            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-rose-950/20 space-y-2">
               <label className="text-xs font-bold text-rose-900 dark:text-rose-300 uppercase tracking-wider flex items-center gap-1.5">
                 <Video className="size-4 text-rose-600" />
                 Tautan Video Pembelajaran (YouTube / Vimeo Embed)
@@ -2386,7 +2386,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
         >
           {deleteTarget && (
             <>
-              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/50 p-3.5 space-y-1 dark:bg-rose-950/20">
+              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 space-y-1 dark:bg-rose-950/20">
                 <p className="text-xs font-bold text-slate-800 dark:text-slate-100">{deleteTarget.judul}</p>
                 <p className="text-xs text-slate-500">
                   Modul: {deleteTarget.modul_ajar?.judul_modul || '-'} • Tipe: {deleteTarget.tipe}
@@ -2452,7 +2452,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                   <button
                     type="button"
                     onClick={() => handlePrintSingleMateri(previewItem)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-emerald-200/80 dark:border-emerald-800/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F2FBF7] dark:bg-indigo-950/60 border border-emerald-200/80 dark:border-emerald-800/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition cursor-pointer"
                   >
                     <Printer className="size-3.5" /> Cetak Detail
                   </button>
@@ -2462,7 +2462,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                       setPreviewModalOpen(false)
                       handleOpenEditModal(previewItem)
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-emerald-200/80 dark:border-emerald-800/60 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F2FBF7] dark:bg-amber-950/60 border border-emerald-200/80 dark:border-emerald-800/60 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition cursor-pointer"
                   >
                     <Pencil className="size-3.5" /> Edit Materi
                   </button>
@@ -2471,7 +2471,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                     onClick={() => {
                       window.location.href = `/dashboard/lms/media-pembelajaran?materi_id=${previewItem.id}`
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-emerald-200/80 dark:border-emerald-800/60 text-blue-700 dark:text-blue-300 text-xs font-bold hover:bg-blue-100 dark:hover:bg-blue-900/60 transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F2FBF7] dark:bg-blue-950/60 border border-emerald-200/80 dark:border-emerald-800/60 text-blue-700 dark:text-blue-300 text-xs font-bold hover:bg-blue-100 dark:hover:bg-blue-900/60 transition cursor-pointer"
                   >
                     <Paperclip className="size-3.5" /> Kelola Media
                   </button>
@@ -2481,7 +2481,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                       setPreviewModalOpen(false)
                       setDeleteTarget(previewItem)
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-700 dark:text-rose-300 text-xs font-bold hover:bg-rose-100 dark:hover:bg-rose-900/60 transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F2FBF7] dark:bg-rose-950/60 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-700 dark:text-rose-300 text-xs font-bold hover:bg-rose-100 dark:hover:bg-rose-900/60 transition cursor-pointer"
                   >
                     <Trash2 className="size-3.5" /> Hapus
                   </button>
@@ -2537,7 +2537,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
 
               {/* Status Banner Supervisi: Disetujui */}
               {previewItem.status_supervisi === 'disetujui' && (
-                <div className="p-3.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 dark:border-emerald-800/60 flex items-center justify-between flex-wrap gap-2">
+                <div className="p-3.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] dark:bg-emerald-950/30 dark:border-emerald-800/60 flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2.5">
                     <div className="p-1.5 rounded-xl bg-emerald-600 text-white shrink-0 shadow-xs">
                       <CheckCircle2 className="size-4" />
@@ -2560,7 +2560,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
 
               {/* Status Banner Supervisi: Menunggu Telaah */}
               {previewItem.status_supervisi === 'diajukan' && (
-                <div className="p-3.5 rounded-xl border-2 border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/30 dark:border-emerald-800/60 flex items-center justify-between flex-wrap gap-2">
+                <div className="p-3.5 rounded-xl border-2 border-amber-300 dark:border-amber-800 bg-[#F2FBF7] dark:bg-amber-950/30 dark:border-emerald-800/60 flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2.5">
                     <div className="p-1.5 rounded-xl bg-amber-500 text-white shrink-0 shadow-xs">
                       <Clock className="size-4" />
@@ -2581,7 +2581,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
               )}
 
               {previewItem.ringkasan && (
-                <div className="p-3.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/20 dark:border-emerald-800/60">
+                <div className="p-3.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] dark:bg-emerald-950/20 dark:border-emerald-800/60">
                   <h4 className="font-bold text-xs uppercase tracking-wider text-[#059669] dark:text-emerald-400 mb-1 flex items-center gap-1.5">
                     <Sparkles className="size-3.5" /> Ringkasan Singkat
                   </h4>
@@ -2619,7 +2619,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
 
               {/* Catatan Guru */}
               {previewItem.catatan && (
-                <div className="p-3.5 rounded-xl border-2 border-amber-300 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/20 dark:border-emerald-800/60">
+                <div className="p-3.5 rounded-xl border-2 border-amber-300 dark:border-amber-800 bg-[#F2FBF7] dark:bg-amber-950/20 dark:border-emerald-800/60">
                   <h4 className="font-bold text-xs uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1 flex items-center gap-1.5">
                     <FileCode className="size-3.5" /> Catatan &amp; Instruksi Guru
                   </h4>
@@ -2629,7 +2629,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
 
               {/* Link Eksternal */}
               {previewItem.link && (
-                <div className="p-3.5 rounded-xl border-2 border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/40 flex items-center justify-between">
+                <div className="p-3.5 rounded-xl border-2 border-amber-300 dark:border-amber-800 bg-[#F2FBF7] dark:bg-amber-950/40 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <ExternalLink className="size-4 text-amber-700" />
                     <div>
@@ -2656,7 +2656,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
           isOpen={isImportModalOpen}
           onClose={() => setIsImportModalOpen(false)}
           title="Import Materi Pembelajaran"
-          badge="Batch Import"
+          badge="Impor Massal"
           description="Unggah berkas spreadsheet CSV untuk impor data materi secara massal."
           icon={Upload}
           maxWidth="max-w-xl"
@@ -2698,7 +2698,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
               <button
                 type="button"
                 onClick={handleDownloadTemplate}
-                className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 hover:bg-emerald-100 text-[#059669] px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] hover:bg-emerald-100 text-[#059669] px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer"
               >
                 <Download className="size-3.5" />
                 <span>Template CSV</span>
@@ -2719,9 +2719,9 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                 if (file) processImportFile(file)
               }}
               className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition-all cursor-pointer ${importDragging
-                ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/40 dark:bg-sky-950/30'
+                ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-sky-950/30'
                 : importFile
-                  ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/30 dark:border-emerald-800/60 dark:bg-emerald-950/20'
+                  ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/20'
                   : 'border-emerald-300 hover:border-emerald-300 dark:hover:border-emerald-200/80 bg-slate-50/50 dark:border-emerald-800/60 dark:bg-slate-900/50'
                 }`}
               onClick={() => document.getElementById('materi-import-file-input')?.click()}
@@ -2733,7 +2733,7 @@ export default function LmsMateriPage({ embedded = false, hideBreadcrumb = false
                 onChange={handleFileChange}
                 className="hidden"
               />
-              <div className="flex size-12 items-center justify-center rounded-full bg-sky-100 dark:bg-sky-950/60 text-sky-600 mb-2">
+              <div className="flex size-12 items-center justify-center rounded-full bg-sky-600 dark:bg-sky-950/60 text-white mb-2">
                 <FileSpreadsheet className="size-6" />
               </div>
               {importFile ? (

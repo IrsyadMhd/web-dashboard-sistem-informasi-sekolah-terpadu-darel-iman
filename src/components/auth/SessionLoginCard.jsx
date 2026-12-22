@@ -151,7 +151,7 @@ export default function SessionLoginCard() {
  <tr key={session.id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
  <td className="py-3.5 px-4">
  <div className="flex items-center gap-2.5">
- <div className="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 flex items-center justify-center shrink-0">
+ <div className="w-8 h-8 rounded-lg bg-emerald-600 dark:bg-emerald-950 text-white dark:text-emerald-300 flex items-center justify-center shrink-0">
  <IconComp className="w-4 h-4" />
  </div>
  <div>

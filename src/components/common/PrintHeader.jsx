@@ -52,7 +52,7 @@ export function PrintHeader({
  {missingIdentity.length > 0 && (
  <div
  data-missing-fields={missingIdentity.join(', ')}
- className="mb-2 rounded-lg border border-amber-400 bg-amber-50 px-3 py-1.5 text-left text-[8pt] text-amber-900"
+ className="mb-2 rounded-lg border border-amber-400 bg-amber-500 px-3 py-1.5 text-left text-[8pt] text-white"
  >
  <strong>Peringatan Konfigurasi Identitas:</strong> Data database belum lengkap ({missingIdentity.join(', ')}).
  </div>
@@ -73,7 +73,7 @@ export function PrintHeader({
  }}
  />
  ) : null}
- <div className={`${systemLogoUrl ? 'hidden' : 'flex'} w-[76px] h-[76px] items-center justify-center bg-emerald-50 rounded-xl border border-dashed border-emerald-300 text-emerald-800 font-extrabold text-[10px] text-center p-1`}>
+ <div className={`${systemLogoUrl ? 'hidden' : 'flex'} w-[76px] h-[76px] items-center justify-center bg-[#F2FBF7] rounded-xl border border-dashed border-emerald-300 text-emerald-800 font-extrabold text-[10px] text-center p-1`}>
  {pengaturan?.logo_text || 'LOGO DB'}
  </div>
  </div>
@@ -117,7 +117,7 @@ export function PrintHeader({
  if (fallback) fallback.style.display = 'flex'
  }}
  />
- <div className="hidden w-[74px] h-[74px] items-center justify-center bg-emerald-50 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 font-black text-xs">
+ <div className="hidden w-[74px] h-[74px] items-center justify-center bg-[#F2FBF7] rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 font-black text-xs">
  {resolvedUnit.unitType}
  </div>
  </div>
@@ -127,7 +127,7 @@ export function PrintHeader({
  </>
  ) : showUnitLogo ? (
  <>
- <div className="flex flex-col items-center justify-center w-[74px] h-[74px] bg-emerald-50/90 rounded-xl border-2 border-dashed border-[#047857] text-[#047857] text-center p-1 shadow-2xs">
+ <div className="flex flex-col items-center justify-center w-[74px] h-[74px] bg-[#F2FBF7] rounded-xl border-2 border-dashed border-[#047857] text-[#047857] text-center p-1 shadow-2xs">
  <span className="text-[11pt] font-black leading-tight tracking-tight uppercase text-emerald-900">{resolvedUnit.unitType || resolvedUnit.code || 'UNIT'}</span>
  </div>
  <div className="mt-1 text-[7.8pt] font-black text-[#047857] uppercase tracking-wider text-center leading-none">

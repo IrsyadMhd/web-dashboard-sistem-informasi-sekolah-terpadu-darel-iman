@@ -185,7 +185,7 @@ export default function GlobalSearchModal({ isOpen, onClose }) {
       footer={
         <div className="flex w-full items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
           <span>Tekan <kbd className="font-bold text-slate-700 dark:text-slate-200">Enter</kbd> untuk memilih</span>
-          <span>Dareliman Edu</span>
+          <span>Pencarian Cepat Terpadu</span>
         </div>
       }
     >
@@ -211,17 +211,17 @@ export default function GlobalSearchModal({ isOpen, onClose }) {
             <X className="h-4 w-4" />
           </button>
         )}
-        <span className="hidden sm:inline-block rounded-lg border border-emerald-200/80 bg-emerald-50 px-2.5 py-1 text-[10px] font-black text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+        <span className="hidden sm:inline-block rounded-lg border border-emerald-200/80 bg-emerald-600 px-2.5 py-1 text-[10px] font-black text-white dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
           ESC
         </span>
       </div>
 
       {/* Filter Categories */}
-      <div className="border-b border-emerald-100/80 px-4 py-2.5 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20">
+      <div className="border-b border-emerald-100/80 px-4 py-2.5 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/20">
         <div
           role="tablist"
           aria-label="Kategori pencarian global"
-          className="inline-flex max-w-full items-center gap-1 overflow-x-auto no-scrollbar rounded-xl border border-emerald-200/80 bg-emerald-50/80 p-1 text-xs dark:border-emerald-800/60 dark:bg-emerald-950/40 shadow-2xs"
+          className="inline-flex max-w-full items-center gap-1 overflow-x-auto no-scrollbar rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-1 text-xs dark:border-emerald-800/60 dark:bg-emerald-950/40 shadow-2xs"
         >
           {tabs.map((tab) => {
             const isActive = activeTab === tab
@@ -256,7 +256,7 @@ export default function GlobalSearchModal({ isOpen, onClose }) {
                 className="group flex items-center justify-between p-3 rounded-xl hover:bg-emerald-50/40 border border-transparent hover:border-emerald-200/80 cursor-pointer transition-all duration-150 dark:hover:bg-emerald-950/30 dark:hover:border-emerald-700"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-[#059669] border border-emerald-200/80 dark:border-emerald-800/60 group-hover:scale-105 transition-transform dark:bg-emerald-950/40 dark:text-[#10B981] dark:border-emerald-800/60">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2FBF7] text-[#059669] border border-emerald-200/80 dark:border-emerald-800/60 group-hover:scale-105 transition-transform dark:bg-emerald-950/40 dark:text-[#10B981] dark:border-emerald-800/60">
                     <IconComp className="h-4.5 w-4.5 stroke-[2]" />
                   </div>
                   <div>
@@ -264,7 +264,7 @@ export default function GlobalSearchModal({ isOpen, onClose }) {
                       <h4 className="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-[#059669] dark:group-hover:text-[#10B981]">
                         {item.title}
                       </h4>
-                      <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[9px] font-bold text-emerald-700 uppercase tracking-wider dark:bg-emerald-950/40 dark:text-emerald-300">
+                      <span className="rounded-md bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold text-white uppercase tracking-wider dark:bg-emerald-950/40 dark:text-emerald-300">
                         {item.type}
                       </span>
                     </div>

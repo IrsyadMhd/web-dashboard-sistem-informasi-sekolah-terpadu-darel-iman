@@ -244,18 +244,18 @@ export default function CbtExamsWorkspace({
                         <div>
                             <div className="flex flex-wrap items-center gap-2">
                                 <span
-                                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10.5px] bg-emerald-500/20 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-300"
+                                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10.5px] bg-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 text-white dark:text-emerald-300"
                                 >
-                                    <Sparkles className="h-3 w-3 text-emerald-600 mr-1 inline" />
+                                    <Sparkles className="h-3 w-3 text-white mr-1 inline" />
                                     CBT Ujian Online Terpadu
                                 </span>
 
                                 <span
                                     className={cn(
-                                        'font-black text-[10px]',
+                                        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-black text-[10px]',
                                         isBoarding
-                                            ? 'bg-indigo-100 text-indigo-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950 dark:text-indigo-300 dark:border-emerald-800/60'
-                                            : 'bg-emerald-100 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+                                            ? 'bg-indigo-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950 dark:text-indigo-300 dark:border-emerald-800/60'
+                                            : 'bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
                                     )}
                                 >
                                     {isBoarding ? 'Boarding / Pesantren' : 'Full Day'}
@@ -287,12 +287,12 @@ export default function CbtExamsWorkspace({
                     {/* Callout Info Mode Orang Tua */}
                     <div className="flex items-center gap-3 shrink-0">
                         {isParent ? (
-                            <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/90 px-4 py-2.5 text-xs font-bold text-amber-900 shadow-xs dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300">
+                            <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-4 py-2.5 text-xs font-bold text-amber-900 shadow-xs dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300">
                                 <ShieldCheck className="h-4 w-4 text-amber-600 shrink-0" />
                                 <span>Mode Pemantauan Orang Tua (Monitoring Only)</span>
                             </div>
                         ) : (
-                            <div className="flex items-center gap-2 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/90 px-4 py-2.5 text-xs font-bold text-emerald-900 shadow-xs dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+                            <div className="flex items-center gap-2 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] px-4 py-2.5 text-xs font-bold text-emerald-900 shadow-xs dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
                                 <UserCheck className="h-4 w-4 text-emerald-600 shrink-0" />
                                 <span>Sesi Ujian Siswa Aktif</span>
                             </div>
@@ -348,7 +348,7 @@ export default function CbtExamsWorkspace({
                 <div className="flex flex-col gap-4 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-5 dark:border-emerald-800/60">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-2.5">
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300">
                                 <Layers className="h-5 w-5" />
                             </div>
                             <div>
@@ -374,7 +374,7 @@ export default function CbtExamsWorkspace({
                     </div>
 
                     {/* FILTER TOOLBAR TERPADU (STATUS & SEARCH) */}
-                    <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/30 p-3.5 sm:p-4 dark:border-emerald-800/60 dark:bg-slate-800/40 space-y-3.5">
+                    <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3.5 sm:p-4 dark:border-emerald-800/60 dark:bg-slate-800/40 space-y-3.5">
                         {/* Baris 1: Segmented Status Filter Tabs */}
                         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3 dark:border-emerald-800/60">
                             <div className="flex items-center gap-2">
@@ -396,7 +396,7 @@ export default function CbtExamsWorkspace({
                             </div>
 
                             {/* Status Filter Buttons */}
-                            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar">
+                            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar">
                                 {[
                                     { id: 'all', label: 'Semua Status', count: stats.total },
                                     { id: 'available', label: 'Siap Dikerjakan', count: stats.available },
@@ -479,7 +479,7 @@ export default function CbtExamsWorkspace({
                                     <button
                                         type="button"
                                         onClick={handleResetFilters}
-                                        className="inline-flex h-10 items-center gap-1.5 rounded-xl border-2 border-emerald-300 bg-emerald-100 hover:bg-emerald-200 px-3.5 text-xs font-extrabold text-emerald-900 transition-all dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-200 cursor-pointer shadow-xs"
+                                        className="inline-flex h-10 items-center gap-1.5 rounded-xl border-2 border-emerald-300 bg-emerald-600 hover:bg-emerald-200 px-3.5 text-xs font-extrabold text-white transition-all dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-200 cursor-pointer shadow-xs"
                                     >
                                         <RotateCcw className="h-3.5 w-3.5" />
                                         Atur Ulang Filter
@@ -538,7 +538,7 @@ export default function CbtExamsWorkspace({
                                 <div>
                                     {/* Top Bar: Subject Badge & Status Chip */}
                                     <div className="flex items-start justify-between gap-2">
-                                        <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-black uppercase tracking-wide text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 truncate max-w-[190px]">
+                                        <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-black uppercase tracking-wide text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 truncate max-w-[190px]">
                                             <BookOpen className="h-3 w-3 shrink-0" />
                                             <span className="truncate">{subjectName}</span>
                                         </span>
@@ -547,11 +547,11 @@ export default function CbtExamsWorkspace({
                                             className={cn(
                                                 'font-black text-[10px] border px-2 py-0.5',
                                                 isAvailable
-                                                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+                                                    ? 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
                                                     : isUpcoming
-                                                        ? 'bg-amber-100 text-amber-900 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
+                                                        ? 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
                                                         : isCompleted
-                                                            ? 'bg-indigo-100 text-indigo-900 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950 dark:text-indigo-300 dark:border-emerald-800/60'
+                                                            ? 'bg-indigo-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950 dark:text-indigo-300 dark:border-emerald-800/60'
                                                             : 'bg-slate-100 text-slate-700 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80'
                                             )}
                                         >
@@ -616,7 +616,7 @@ export default function CbtExamsWorkspace({
 
                                     {/* Hasil Nilai Jika Telah Selesai */}
                                     {exam.latest_result && exam.latest_result.nilai_final !== null && (
-                                        <div className="mt-3.5 flex items-center justify-between rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 p-3 dark:border-emerald-800/60 dark:bg-emerald-950/40">
+                                        <div className="mt-3.5 flex items-center justify-between rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-emerald-950/40">
                                             <div className="flex items-center gap-2">
                                                 <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                                                 <div>
@@ -653,7 +653,7 @@ export default function CbtExamsWorkspace({
                                         <button
                                             type="button"
                                             onClick={() => setInstructionModal(exam)}
-                                            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-700/80 px-4 py-2.5 text-xs font-black shadow-xs transition-all hover:scale-[1.01] active:scale-95 cursor-pointer"
+                                            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#F2FBF7] hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-700/80 px-4 py-2.5 text-xs font-black shadow-xs transition-all hover:scale-[1.01] active:scale-95 cursor-pointer"
                                         >
                                             <Info className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                                             <span className="font-extrabold">Detail Ujian</span>
@@ -707,7 +707,7 @@ export default function CbtExamsWorkspace({
                                 <button
                                     type="button"
                                     onClick={handleResetFilters}
-                                    className="mt-2 inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 cursor-pointer"
+                                    className="mt-2 inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] px-3.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 cursor-pointer"
                                 >
                                     <RotateCcw className="h-3.5 w-3.5" />
                                     Reset Filter Pencarian
@@ -751,7 +751,7 @@ export default function CbtExamsWorkspace({
                 {instructionModal && (
                     <div className="space-y-4 text-xs">
                         {/* Rangkuman Judul & Mapel */}
-                        <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20 space-y-2">
+                        <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20 space-y-2">
                             <div className="flex items-center justify-between">
                                 <span className="text-xs font-bold text-slate-400">Mata Pelajaran:</span>
                                 <span className="font-black text-emerald-800 dark:text-emerald-300">
@@ -820,7 +820,7 @@ export default function CbtExamsWorkspace({
                         ) : null}
 
                         {/* Callout Peringatan Tata Tertib */}
-                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 p-3.5 text-amber-950 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-200 leading-relaxed font-medium">
+                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 text-amber-950 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-200 leading-relaxed font-medium">
                             <div className="flex items-center gap-2 font-extrabold text-amber-900 dark:text-amber-300 mb-1">
                                 <AlertCircle className="h-4 w-4 shrink-0 text-amber-600" />
                                 Pemberitahuan Sistem CBT:

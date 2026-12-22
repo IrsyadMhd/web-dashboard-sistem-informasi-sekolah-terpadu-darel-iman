@@ -110,7 +110,7 @@ function SectionHeader({ icon: Icon, title, description, badge, standalone = fal
  </div>
  </div>
  {badge && (
- <span className="inline-flex items-center rounded-full bg-emerald-100/90 px-3 py-1 text-xs font-extrabold text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-3 py-1 text-xs font-extrabold text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80">
  {badge}
  </span>
  )}
@@ -180,7 +180,7 @@ function TimelineList({ items, emptyTitle }) {
  {item.level || item.jenjang || item.description || item.keterangan || item.subject || ''}
  </p>
  </div>
- <span className="rounded-full bg-emerald-100/80 px-2.5 py-1 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="rounded-full bg-emerald-600 px-2.5 py-1 text-[10px] font-extrabold text-white dark:bg-emerald-950 dark:text-emerald-300">
  {item.year || item.tahun || item.date || item.waktu || item.status || '-'}
  </span>
  </div>
@@ -508,8 +508,8 @@ export default function StudentProfileWorkspace({
  <span className="inline-block h-1.5 w-1.5 rounded-full bg-white mr-1.5 animate-pulse" />
  {status}
  </span>
- <span className="inline-flex items-center rounded-full px-3 py-1 font-extrabold text-xs bg-emerald-100/80 border border-emerald-300/80 dark:border-emerald-700/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">
- <Sparkles className="h-3 w-3 text-emerald-600 mr-1 inline" />
+ <span className="inline-flex items-center rounded-full px-3 py-1 font-extrabold text-xs bg-emerald-600 border border-emerald-300/80 dark:border-emerald-700/80 dark:bg-emerald-950/60 text-white dark:text-emerald-300">
+ <Sparkles className="h-3 w-3 text-white mr-1 inline" />
  Profil Ananda Terverifikasi
  </span>
  </div>
@@ -566,9 +566,9 @@ export default function StudentProfileWorkspace({
  <button
  type="button"
  onClick={() => setQrOpen(true)}
- className="flex min-h-12 items-center gap-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/90 hover:bg-emerald-100/90 dark:bg-emerald-950/50 px-4.5 py-2.5 text-left shadow-sm transition-all hover:scale-[1.02] hover:border-emerald-400 active:scale-95 cursor-pointer"
+ className="flex min-h-12 items-center gap-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] hover:bg-emerald-100/90 dark:bg-emerald-950/50 px-4.5 py-2.5 text-left shadow-sm transition-all hover:scale-[1.02] hover:border-emerald-400 active:scale-95 cursor-pointer"
  >
- <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
  <QrCode className="h-5 w-5" />
  </div>
  <div className="leading-tight">
@@ -587,7 +587,7 @@ export default function StudentProfileWorkspace({
  : 'Perubahan kontak darurat dan identitas resmi mengikuti proses verifikasi operator sekolah.'}
  </span>
  <span className="font-bold text-emerald-800 dark:text-emerald-300">
- Dareliman Edu
+ {student?.unit_name || student?.education_unit?.name || 'Portal Akademik'}
  </span>
  </div>
  </div>
@@ -671,7 +671,7 @@ export default function StudentProfileWorkspace({
  <User className="h-4 w-4 text-emerald-600" />
  <span>{title}</span>
  </h4>
- <span className="inline-flex items-center rounded-full bg-emerald-100/90 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80">
  {role}
  </span>
  </div>
@@ -734,13 +734,13 @@ export default function StudentProfileWorkspace({
  key={item.id || index}
  type="button"
  onClick={() => setDetailModal({ type: 'achievement', item })}
- className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/30 p-4 text-left transition-all hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-amber-50/70 hover:shadow-xs dark:border-emerald-800/60 dark:bg-amber-950/20 cursor-pointer"
+ className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 text-left transition-all hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-amber-50/70 hover:shadow-xs dark:border-emerald-800/60 dark:bg-amber-950/20 cursor-pointer"
  >
  <div className="flex items-center justify-between mb-2">
  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500 text-white shadow-xs">
  <Trophy className="h-4 w-4" />
  </span>
- <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9.5px] font-extrabold text-amber-800 dark:bg-amber-900 dark:text-amber-200">
+ <span className="rounded-full bg-amber-500 px-2 py-0.5 text-[9.5px] font-extrabold text-white dark:bg-amber-900 dark:text-amber-200">
  {item.category || item.kategori || item.tingkat || 'Prestasi'}
  </span>
  </div>
@@ -851,7 +851,7 @@ export default function StudentProfileWorkspace({
  {schedules.map((item, index) => (
  <div
  key={item.id || index}
- className="flex items-center justify-between rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/20"
+ className="flex items-center justify-between rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/20"
  >
  <div className="flex items-center gap-3">
  <div className="rounded-xl bg-emerald-600 px-2.5 py-1 text-center font-mono text-xs font-black text-white shadow-2xs">
@@ -866,7 +866,7 @@ export default function StudentProfileWorkspace({
  </p>
  </div>
  </div>
- <span className="inline-flex items-center rounded-full bg-emerald-100/90 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80">
  KBM Aktif
  </span>
  </div>
@@ -950,7 +950,7 @@ export default function StudentProfileWorkspace({
  }
  >
  <div className="space-y-3 p-2 text-xs">
- <div className="rounded-xl bg-emerald-50 p-3.5 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="rounded-xl bg-[#F2FBF7] p-3.5 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
  <p className="text-[10px] font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
  {detailModal.type === 'achievement' ? 'Nama Prestasi' : 'Nama Berkas'}
  </p>
@@ -1031,8 +1031,8 @@ function ChildPasswordSettingsSection({ student }) {
  {message.text && (
  <div
  className={`mb-4 rounded-xl p-3.5 text-xs font-bold ${message.type === 'success'
- ? 'bg-emerald-100 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300'
- : 'bg-rose-100 text-rose-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300'
+ ? 'bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300'
+ : 'bg-rose-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300'
  }`}
  >
  {message.text}

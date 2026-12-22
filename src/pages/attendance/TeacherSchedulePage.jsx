@@ -132,7 +132,7 @@ export default function TeacherSchedulePage() {
  >
  <div>
  <div className="flex items-center justify-between gap-2 mb-3">
- <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white dark:bg-emerald-950/60 dark:text-emerald-300">
  <Clock size={13} /> {item.time || item.jam_ke || 'Jam Mengajar'}
  </span>
  <AppBadge variant={item.is_active ? 'success' : 'gray'}>

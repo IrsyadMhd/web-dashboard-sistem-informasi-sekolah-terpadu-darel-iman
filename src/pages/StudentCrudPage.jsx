@@ -343,18 +343,18 @@ export default function StudentCrudPage() {
           tone="sky"
         />
         <KpiStatCard
-          title="Unit SDIT"
-          value={displayData.filter((s) => s.unit_pendidikan === 'SDIT').length}
-          description="Jenjang sekolah dasar"
-          badge="SDIT"
+          title="Unit Terdaftar"
+          value={new Set(displayData.map((s) => s.unit_pendidikan).filter(Boolean)).size}
+          description="Cakupan unit pendidikan aktif"
+          badge="Unit"
           icon={LuSchool}
           tone="amber"
         />
         <KpiStatCard
-          title="SMP / SMA"
-          value={displayData.filter((s) => ['SMPIT', 'SMAIT'].includes(s.unit_pendidikan)).length}
-          description="Jenjang menengah"
-          badge="Menengah"
+          title="Rombel / Kelas"
+          value={new Set(displayData.map((s) => s.kelas || s.class_name).filter(Boolean)).size}
+          description="Rombongan belajar terdata"
+          badge="Kelas"
           icon={LuGraduationCap}
           tone="purple"
         />

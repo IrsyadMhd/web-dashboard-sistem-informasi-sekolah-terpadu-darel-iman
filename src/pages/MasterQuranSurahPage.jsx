@@ -148,7 +148,7 @@ function HarmonizedDeleteModal({ isOpen, onClose, onConfirm, item, isSubmitting 
           <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
             Apakah Anda yakin ingin menghapus data surah ini dari database? Tindakan ini tidak dapat dibatalkan.
           </p>
-          <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-rose-50/50 p-3.5 dark:bg-rose-950/20">
+          <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-3.5 dark:bg-rose-950/20">
             <div className="flex items-center justify-between">
               <p className="text-xs font-black text-rose-950 dark:text-rose-100">
                 #{item?.nomor} • Surah {item?.nama_latin}
@@ -251,7 +251,7 @@ export default function MasterQuranSurahPage() {
  setSurahs(data || [])
  } catch (e) {
  console.error('Failed loading surah data', e)
- pushToast('error', 'Gagal Memuat Data', 'Gagal memuat data surah dari database')
+ pushToast('error', 'Gagal Memuat Data', 'Gagal memuat daftar surah')
  } finally {
  setLoading(false)
  }
@@ -267,7 +267,7 @@ export default function MasterQuranSurahPage() {
  try {
  const res = await equranService.syncSurah()
  await fetchSurahs()
- pushToast('success', 'Sync Berhasil', res?.message || '114 Surah berhasil disinkronkan ke database!')
+ pushToast('success', 'Sinkronisasi Berhasil', res?.message || '114 Surah berhasil diperbarui!')
  } catch (e) {
  console.error('EQuran Sync Error:', e)
  const errorMsg =
@@ -524,7 +524,7 @@ export default function MasterQuranSurahPage() {
         label: 'Ayat', sortable: true,
         className: 'hidden sm:table-cell px-4 py-3.5 text-center font-bold text-xs',
         render: (s) => (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300">
             {s.jumlah_ayat} Ayat
           </span>
         )
@@ -540,7 +540,7 @@ export default function MasterQuranSurahPage() {
         title={`${s.nomor}. ${s.nama_latin} (${s.nama})`}
         subtitle={s.arti ? `"${s.arti}"` : undefined}
         statusBadge={
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300">
             {s.jumlah_ayat} Ayat
           </span>
         }
@@ -595,7 +595,7 @@ export default function MasterQuranSurahPage() {
         <SquircleActionButton
           variant="export"
           icon={Download}
-          label="Export JSON"
+          label="Ekspor JSON"
           onClick={() => {
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(surahs, null, 2))
             const downloadAnchor = document.createElement('a')
@@ -604,7 +604,7 @@ export default function MasterQuranSurahPage() {
             document.body.appendChild(downloadAnchor)
             downloadAnchor.click()
             downloadAnchor.remove()
-            pushToast('success', 'Export Berhasil', "Data surah Al-Qur'an berhasil diexport")
+            pushToast('success', 'Ekspor Berhasil', "Data surah Al-Qur'an berhasil diexport")
           }}
         />
         {canManageMaster && (
@@ -724,7 +724,7 @@ export default function MasterQuranSurahPage() {
                 <button
                   type="button"
                   onClick={handleResetFilter}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 px-3 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 cursor-pointer transition-all self-start sm:self-auto"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 cursor-pointer transition-all self-start sm:self-auto"
                 >
                   <RotateCcw className="size-3.5" />
                   <span>Atur Ulang Filter</span>
@@ -761,7 +761,7 @@ export default function MasterQuranSurahPage() {
         maxWidth="max-w-4xl"
         zIndex={70}
         subHeader={
-          <div className="bg-emerald-50/90 dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 px-5 sm:px-6 py-2.5">
+          <div className="bg-[#F2FBF7] dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 px-5 sm:px-6 py-2.5">
             <div className="relative">
               <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
               <input
@@ -812,7 +812,7 @@ export default function MasterQuranSurahPage() {
  {/* Header Item Ayat: Nomor & Action */}
  <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-2.5">
  <div className="flex items-center gap-2">
- <span className="size-8 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 font-black text-xs flex items-center justify-center shadow-xs">
+ <span className="size-8 rounded-xl bg-[#F2FBF7] border border-emerald-200/70 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 font-black text-xs flex items-center justify-center shadow-xs">
  {ayat.nomor_ayat}
  </span>
  <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
@@ -841,7 +841,7 @@ export default function MasterQuranSurahPage() {
  </div>
 
  {/* Transliterasi Latin (Highlighted Text) */}
- <div className="bg-emerald-50/70 dark:bg-emerald-950/30 border-l-4 border-emerald-500 p-3 rounded-r-xl text-emerald-900 dark:text-emerald-200 text-sm font-semibold italic">
+ <div className="bg-[#F2FBF7] dark:bg-emerald-950/30 border-l-4 border-emerald-500 p-3 rounded-r-xl text-emerald-900 dark:text-emerald-200 text-sm font-semibold italic">
  "{ayat.teks_latin}"
  </div>
 

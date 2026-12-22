@@ -124,7 +124,7 @@ export default function CsvImportModal({
       isOpen={isOpen}
       onClose={() => !busy && onClose()}
       title={`Import ${title}`}
-      badge="Batch Import"
+      badge="Impor Massal"
       description="Unggah data berformat CSV atau Excel sesuai susunan kolom standar sistem."
       icon={Upload}
       maxWidth="max-w-lg"
@@ -156,7 +156,7 @@ export default function CsvImportModal({
     >
       <form id="csv-import-modal-form" onSubmit={submit} className="space-y-4 text-sm text-slate-700 dark:text-slate-200">
  {/* 1. Download Template Card */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
  <div className="space-y-0.5">
  <p className="text-xs font-bold text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5">
  <FileSpreadsheet className="size-4 text-emerald-600" />
@@ -169,7 +169,7 @@ export default function CsvImportModal({
  <button
  type="button"
  onClick={downloadTemplate}
- className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-4 py-2 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 cursor-pointer shadow-sm shrink-0"
+ className="inline-flex items-center gap-2 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-4 py-2 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 cursor-pointer shadow-sm shrink-0"
  >
  <div className="flex size-4.5 items-center justify-center rounded-lg bg-white/20">
  <Download className="size-3 text-emerald-600" strokeWidth={2.2} />
@@ -182,9 +182,9 @@ export default function CsvImportModal({
  <button
  type="button"
  onClick={() => inputRef.current?.click()}
- className="flex min-h-36 w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/40 p-6 text-slate-600 transition hover:border-emerald-500 hover:bg-emerald-50 dark:bg-emerald-950/20 dark:text-slate-200 cursor-pointer"
+ className="flex min-h-36 w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] p-6 text-slate-600 transition hover:border-emerald-500 hover:bg-emerald-50 dark:bg-emerald-950/20 dark:text-slate-200 cursor-pointer"
  >
- <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
+ <div className="flex size-12 items-center justify-center rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
  <FileSpreadsheet size={26} strokeWidth={2} />
  </div>
  <strong className="mt-3 text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100">
@@ -265,14 +265,14 @@ export default function CsvImportModal({
 
  {/* Error Banner */}
  {error && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 p-3.5 text-xs font-semibold text-rose-700 flex items-start gap-2">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 text-xs font-semibold text-rose-700 flex items-start gap-2">
  <AlertTriangle className="size-4 text-rose-600 shrink-0 mt-0.5" />
  <span>{error}</span>
  </div>
  )}
 
  {/* Guidance Banner */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-start gap-2.5">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-start gap-2.5">
  <ShieldCheck className="size-4.5 text-[#059669] dark:text-emerald-400 shrink-0 mt-0.5" />
  <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
  Sistem akan memvalidasi integritas data master secara otomatis. Baris yang valid akan segera disimpan ke sistem.

@@ -2,6 +2,7 @@ import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
 import HeroUiModalSelect from '@/components/ui/HeroUiModalSelect'
 import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from '../components/ui/HeroUiHeader'
+import PersonAvatar from '../components/ui/PersonAvatar'
 import { resolveBackendOrigin } from '../services/api'
 import React, { useState, useEffect, useMemo, useRef } from 'react'
 import {
@@ -154,8 +155,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -170,8 +171,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -186,8 +187,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -202,8 +203,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -218,8 +219,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white border border-indigo-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white border border-indigo-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -234,8 +235,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -250,8 +251,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -266,8 +267,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -282,8 +283,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -298,8 +299,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -314,8 +315,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -1492,7 +1493,7 @@ export default function TahfizhPage() {
     return hasAnySetoran && topStudentsRanked.length > 0 ? topStudentsRanked[0] : null
   }, [hasAnySetoran, topStudentsRanked])
 
-  // Export CSV Data Rekap Tahfizh
+  // Ekspor CSV Data Rekap Tahfizh
   const handleExportCsv = () => {
     const headers = [
       'No',
@@ -1706,7 +1707,7 @@ export default function TahfizhPage() {
               <div className="text-xs font-black text-slate-800 dark:text-slate-100 truncate">
                 {studentProgress?.target_name || 'Target Kurikulum Rombel'}
               </div>
-              <div className="w-full bg-emerald-50 h-2 rounded-full overflow-hidden p-0.5 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:border-emerald-800/60">
+              <div className="w-full bg-[#F2FBF7] h-2 rounded-full overflow-hidden p-0.5 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:border-emerald-800/60">
                 <div
                   className="bg-white dark:bg-[#1B2433] h-full rounded-full transition-all duration-500"
                   style={{ width: `${studentProgress?.progress_percentage || 0}%` }}
@@ -1729,7 +1730,7 @@ export default function TahfizhPage() {
               <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-5 sm:p-6 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
                   <div className="flex items-center gap-4">
-                    <div className="size-12 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 flex items-center justify-center shrink-0 shadow-md">
+                    <div className="size-12 rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 flex items-center justify-center shrink-0 shadow-md">
                       <Sparkles className="size-6 text-amber-300" />
                     </div>
                     <div>
@@ -1770,19 +1771,21 @@ export default function TahfizhPage() {
                         </p>
                       </div>
                     </div>
-                    <AppBadge variant="warning" size="sm">Top #1 Rombel</AppBadge>
+                    <AppBadge variant="warning" size="sm">Peringkat #1 Rombel</AppBadge>
                   </div>
 
                   <div className="p-5">
                     {bestStudent ? (
-                      <div className="flex flex-col gap-4 bg-emerald-50/40 dark:bg-slate-900/70 p-4 rounded-2xl border-2 border-emerald-200/80 dark:border-emerald-800/60">
+                      <div className="flex flex-col gap-4 bg-[#F2FBF7] dark:bg-slate-900/70 p-4 rounded-2xl border-2 border-emerald-200/80 dark:border-emerald-800/60">
                         <div className="flex items-center gap-3.5 min-w-0">
                           <div className="relative shrink-0">
-                            <Avatar size="xl" status="online">
-                              <AvatarFallback className="bg-amber-100 text-amber-900 font-black text-lg dark:bg-amber-950 dark:text-amber-200">
-                                {getStudentName(bestStudent).charAt(0).toUpperCase()}
-                              </AvatarFallback>
-                            </Avatar>
+                            <PersonAvatar
+                              src={bestStudent.photo_url || bestStudent.avatar_url || bestStudent.foto}
+                              name={getStudentName(bestStudent)}
+                              gender={bestStudent.jenis_kelamin || bestStudent.gender}
+                              category="student"
+                              size="card"
+                            />
                             <div className="absolute -top-2 -right-1 p-1 bg-amber-500 text-white rounded-full shadow-md">
                               <Award className="w-3.5 h-3.5" />
                             </div>
@@ -1851,7 +1854,7 @@ export default function TahfizhPage() {
                     </div>
 
                     <AppBadge variant="success" size="sm">
-                      Leaderboard Rombel
+                      Papan Peringkat Rombel
                     </AppBadge>
                   </div>
 
@@ -1867,18 +1870,18 @@ export default function TahfizhPage() {
 
                         const rankBg =
                           rIdx === 0
-                            ? 'bg-amber-100 text-amber-900 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-200'
+                            ? 'bg-amber-500 text-white border-amber-600'
                             : rIdx === 1
-                              ? 'bg-slate-200 text-slate-800 border-emerald-300 dark:bg-slate-800 dark:text-slate-200'
+                              ? 'bg-slate-600 text-white border-slate-700'
                               : rIdx === 2
-                                ? 'bg-orange-100 text-orange-900 border-emerald-200/80 dark:bg-orange-950 dark:text-orange-200'
-                                : 'bg-slate-100 text-slate-600 border-emerald-200/80 dark:bg-slate-800/60 dark:text-slate-400'
+                                ? 'bg-orange-500 text-white border-orange-600'
+                                : 'bg-slate-500 text-white border-slate-600'
 
                         return (
                           <div
                             key={sId}
                             onClick={() => handleOpenDetailProgressModal(st)}
-                            className={`p-2.5 rounded-xl border transition-all flex items-center justify-between gap-3 cursor-pointer hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 ${isSelected ? 'bg-sky-50/80 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/40' : 'bg-slate-50/50 border-emerald-200/60 dark:bg-slate-900/40 dark:border-emerald-800/60'
+                            className={`p-2.5 rounded-xl border transition-all flex items-center justify-between gap-3 cursor-pointer hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 ${isSelected ? 'bg-[#F2FBF7] border-emerald-400 dark:border-emerald-700/80 dark:bg-sky-950/40' : 'bg-white border-emerald-200/60 dark:bg-slate-900/40 dark:border-emerald-800/60'
                               }`}
                           >
                             <div className="flex items-center gap-3 min-w-0">
@@ -1886,11 +1889,13 @@ export default function TahfizhPage() {
                                 #{rIdx + 1}
                               </span>
 
-                              <Avatar size="xs" status={isSelected ? 'online' : 'offline'}>
-                                <AvatarFallback className="bg-emerald-100 text-emerald-900 font-extrabold text-[10px] dark:bg-emerald-950 dark:text-emerald-200">
-                                  {getStudentName(st).charAt(0).toUpperCase()}
-                                </AvatarFallback>
-                              </Avatar>
+                              <PersonAvatar
+                                src={st.photo_url || st.avatar_url || st.foto}
+                                name={getStudentName(st)}
+                                gender={st.jenis_kelamin || st.gender}
+                                category="student"
+                                size="xs"
+                              />
 
                               <div className="min-w-0">
                                 <div className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
@@ -1935,7 +1940,7 @@ export default function TahfizhPage() {
               {/* Header Baris 1: Title & Mode Switcher */}
               <div className="bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border-b border-emerald-200/80 dark:border-emerald-800/60 px-4 py-4 sm:px-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shrink-0 shadow-xs">
+                  <div className="flex size-10 items-center justify-center rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shrink-0 shadow-xs">
                     <GraduationCap className="size-5" />
                   </div>
                   <div>
@@ -1955,7 +1960,7 @@ export default function TahfizhPage() {
 
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5 shrink-0 self-start lg:self-auto">
                   {/* Mode Switcher */}
-                  <div className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs" role="tablist" aria-label="Mode tampilan">
+                  <div className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs" role="tablist" aria-label="Mode tampilan">
                     {(isGuru || isSuperAdminOrAdmin) && (
                       <button
                         type="button"
@@ -1964,7 +1969,7 @@ export default function TahfizhPage() {
                         onClick={() => setViewMode('guru')}
                         className={`rounded-xl px-3.5 py-2 text-xs font-black transition-all flex items-center justify-center text-center gap-1.5 active:scale-95 cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${viewMode === 'guru'
                           ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                          : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+                          : 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                           }`}
                       >
                         <UserCheck className="w-3.5 h-3.5" />
@@ -1979,7 +1984,7 @@ export default function TahfizhPage() {
                         onClick={() => setViewMode('musyrif')}
                         className={`rounded-xl px-3.5 py-2 text-xs font-black transition-all flex items-center justify-center text-center gap-1.5 active:scale-95 cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${viewMode === 'musyrif'
                           ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                          : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+                          : 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                           }`}
                       >
                         <UserCheck className="w-3.5 h-3.5" />
@@ -2006,7 +2011,7 @@ export default function TahfizhPage() {
               </div>
 
               {/* Header Baris 2: Integrated Context Controls (1. Pilih Rombel, 2. Pilih Siswa, 3. Periode Pekan) */}
-              <div className="px-4 py-3 sm:px-6 md:px-8 bg-emerald-50/50 dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-800/60">
+              <div className="px-4 py-3 sm:px-6 md:px-8 bg-[#F2FBF7] dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-800/60">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
                   {/* 1. Pilih Kelas / Rombel */}
                   <div className="space-y-1.5">
@@ -2033,11 +2038,13 @@ export default function TahfizhPage() {
                     </label>
                     <div className="flex items-center gap-2">
                       <div className="flex-1 h-10 px-3 bg-white border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl text-xs font-bold text-slate-800 flex items-center gap-2 truncate dark:bg-slate-900 dark:text-slate-200 shadow-xs">
-                        <Avatar size="xs" status={currentStudentObj ? 'online' : 'offline'}>
-                          <AvatarFallback className="bg-emerald-100 text-emerald-800 font-extrabold text-[10px] dark:bg-emerald-950 dark:text-emerald-300">
-                            {getStudentName(currentStudentObj).charAt(0).toUpperCase()}
-                          </AvatarFallback>
-                        </Avatar>
+                        <PersonAvatar
+                          src={currentStudentObj?.photo_url || currentStudentObj?.avatar_url || currentStudentObj?.foto}
+                          name={getStudentName(currentStudentObj)}
+                          gender={currentStudentObj?.jenis_kelamin || currentStudentObj?.gender}
+                          category="student"
+                          size="xs"
+                        />
                         <span className="truncate">
                           {currentStudentObj
                             ? `${getStudentName(currentStudentObj)} (NIS: ${getStudentNis(currentStudentObj)})`
@@ -2094,9 +2101,9 @@ export default function TahfizhPage() {
                     onPrint={() => setShowPrintModal(true)}
                     printLabel="Cetak Data / PDF"
                     onImport={() => setNotification({ type: 'warning', message: 'Fitur Import Log Tahfizh dapat diakses via menu Import Master Data.' })}
-                    importLabel="Import Data Tahfizh"
+                    importLabel="Impor Data Tahfizh"
                     onExport={handleExportCsv}
-                    exportLabel="Export Data (CSV)"
+                    exportLabel="Ekspor Data (CSV)"
                     onAdd={handleOpenAddSetoranModal}
                     addLabel="Tambah Setoran Tahfizh"
                     secondaryActions={[
@@ -2120,7 +2127,7 @@ export default function TahfizhPage() {
               </div>
 
               {/* Header Baris 4: Search Bar, Sort Order & Limit Dropdown Filters */}
-              <div className="px-4 py-3 sm:px-6 md:px-8 bg-emerald-50/50 dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-800/60 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+              <div className="px-4 py-3 sm:px-6 md:px-8 bg-[#F2FBF7] dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-800/60 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
                 {/* Input Search */}
                 <div className="relative flex-1 max-w-md flex items-center">
                   <div className="pointer-events-none absolute left-3.5 sm:left-4 flex items-center text-emerald-600/70 dark:text-emerald-400">
@@ -2244,7 +2251,7 @@ export default function TahfizhPage() {
                             <TableRow
                               key={sId}
                               onClick={() => handleSelectStudentAndScroll(sId)}
-                              className={`transition-colors hover:bg-emerald-50/40 cursor-pointer dark:hover:bg-emerald-950/20 ${isSelected ? 'bg-emerald-50/80 dark:bg-emerald-950/40 font-semibold' : ''
+                              className={`transition-colors hover:bg-emerald-50/40 cursor-pointer dark:hover:bg-emerald-950/20 ${isSelected ? 'bg-[#F2FBF7] dark:bg-emerald-950/40 font-semibold' : ''
                                 }`}
                             >
                               {/* No */}
@@ -2255,11 +2262,13 @@ export default function TahfizhPage() {
                               {/* Siswa / Santri dengan Floating Hover Card */}
                               <TableCell className="px-4 py-3.5 align-top sm:align-middle">
                                 <div className="flex items-center gap-3">
-                                  <Avatar size="sm" status={isSelected ? 'online' : 'offline'}>
-                                    <AvatarFallback className="bg-emerald-100 text-emerald-900 font-extrabold text-xs dark:bg-emerald-950 dark:text-emerald-200">
-                                      {(st.nama_lengkap || st.nama || st.full_name || st.name || 'S').charAt(0).toUpperCase()}
-                                    </AvatarFallback>
-                                  </Avatar>
+                                  <PersonAvatar
+                                    src={st.photo_url || st.avatar_url || st.foto}
+                                    name={st.nama_lengkap || st.nama || st.full_name || st.name || 'Siswa'}
+                                    gender={st.jenis_kelamin || st.gender}
+                                    category="student"
+                                    size="sm"
+                                  />
                                   <div className="min-w-0">
                                     <div className="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-2 line-clamp-2">
                                       <span className="hover:text-emerald-600 hover:underline transition-colors truncate">{st.nama_lengkap || st.nama || st.full_name || st.name || 'Siswa'}</span>
@@ -2272,10 +2281,10 @@ export default function TahfizhPage() {
                                 </div>
                                 {/* Mobile Compact Metadata Row (§7.5) */}
                                 <div className="sm:hidden mt-2 flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60">
-                                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 tabular-nums">
+                                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white tabular-nums">
                                     {totalAyat.toLocaleString('id-ID')} Ayat
                                   </span>
-                                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/10 text-emerald-600">
+                                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white">
                                     {progressPct}%
                                   </span>
                                 </div>
@@ -2284,11 +2293,13 @@ export default function TahfizhPage() {
                                 <div className="pointer-events-none absolute left-12 top-full mt-1 z-50 w-72 opacity-0 scale-95 transition-all duration-200 ease-out group-hover/student:opacity-100 group-hover/student:scale-100 group-hover/student:pointer-events-auto">
                                   <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 shadow-2xl dark:border-emerald-800/60 dark:bg-slate-900 space-y-3 ring-1 ring-slate-900/5">
                                     <div className="flex items-center gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3 dark:border-emerald-800/60">
-                                      <Avatar size="md" status={isSelected ? 'online' : 'offline'}>
-                                        <AvatarFallback className="bg-emerald-600 text-white font-extrabold text-sm">
-                                          {(st.nama_lengkap || st.nama || 'S').charAt(0).toUpperCase()}
-                                        </AvatarFallback>
-                                      </Avatar>
+                                      <PersonAvatar
+                                        src={st.photo_url || st.avatar_url || st.foto}
+                                        name={st.nama_lengkap || st.nama || st.full_name || st.name || 'Siswa'}
+                                        gender={st.jenis_kelamin || st.gender}
+                                        category="student"
+                                        size="md"
+                                      />
                                       <div className="min-w-0 flex-1">
                                         <div className="text-xs font-black text-slate-900 dark:text-white truncate">
                                           {st.nama_lengkap || st.nama || st.full_name || st.name}
@@ -2485,16 +2496,18 @@ export default function TahfizhPage() {
                       <div
                         key={sId}
                         className={`p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${isSelected
-                          ? 'bg-emerald-50 border-emerald-300 ring-2 ring-emerald-500/20 dark:bg-emerald-950/40 dark:border-emerald-800/60'
+                          ? 'bg-[#F2FBF7] border-emerald-300 ring-2 ring-emerald-500/20 dark:bg-emerald-950/40 dark:border-emerald-800/60'
                           : 'bg-white hover:bg-slate-50 border-emerald-200/80 dark:bg-slate-900 dark:border-emerald-800/60 dark:hover:bg-slate-800/60'
                           }`}
                       >
                         <div className="flex items-center gap-3 min-w-0 flex-1">
-                          <Avatar size="md" status={isSelected ? 'online' : 'offline'}>
-                            <AvatarFallback className="bg-emerald-600 text-white font-extrabold shadow-sm">
-                              {sName.charAt(0).toUpperCase()}
-                            </AvatarFallback>
-                          </Avatar>
+                          <PersonAvatar
+                            src={s.photo_url || s.avatar_url || s.foto}
+                            name={sName}
+                            gender={s.jenis_kelamin || s.gender}
+                            category="student"
+                            size="md"
+                          />
 
                           <div className="min-w-0 flex-1">
                             <div className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
@@ -2514,7 +2527,7 @@ export default function TahfizhPage() {
                             variant="view"
                             size="xs"
                             onClick={() => handleOpenDetailProgressModal(s)}
-                            className="font-extrabold text-sky-800 border-sky-300 bg-sky-100 hover:bg-sky-200 dark:bg-sky-950 dark:text-sky-300"
+                            className="font-extrabold text-sky-800 border-sky-300 bg-[#F2FBF7] hover:bg-sky-200 dark:bg-sky-950 dark:text-sky-300"
                             title="Lihat Kelanjutan Tahfizh Siswa Ini"
                           >
                             <Eye className="w-3.5 h-3.5 mr-1" />
@@ -2594,12 +2607,14 @@ export default function TahfizhPage() {
             </DialogHeader>
 
             <DialogBody className="p-6 space-y-4">
-              <div className="bg-emerald-50 p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 flex items-center gap-3.5 dark:bg-emerald-950/40 dark:border-emerald-800/60">
-                <Avatar size="lg" status="online">
-                  <AvatarFallback className="bg-emerald-700 text-emerald-600 font-black text-lg">
-                    {getStudentName(detailStudentObj).charAt(0).toUpperCase()}
-                  </AvatarFallback>
-                </Avatar>
+              <div className="bg-[#F2FBF7] p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 flex items-center gap-3.5 dark:bg-emerald-950/40 dark:border-emerald-800/60">
+                <PersonAvatar
+                  src={detailStudentObj?.photo_url || detailStudentObj?.avatar_url || detailStudentObj?.foto}
+                  name={getStudentName(detailStudentObj)}
+                  gender={detailStudentObj?.jenis_kelamin || detailStudentObj?.gender}
+                  category="student"
+                  size="lg"
+                />
                 <div>
                   <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">
                     {getStudentName(detailStudentObj)}
@@ -2726,7 +2741,7 @@ export default function TahfizhPage() {
             </DialogHeader>
 
             <DialogBody className="p-5">
-              <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/60 p-3.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300">
+              <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-3.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300">
                 Data setoran hafalan dan murajaah yang disimpan akan langsung diperbarui di database sistem.
               </div>
             </DialogBody>
@@ -2878,7 +2893,7 @@ export default function TahfizhPage() {
                                 setModalBarisCount(5)
                               }}
                               className={`w-full px-3.5 py-2.5 text-left text-xs flex items-center justify-between transition-colors ${isSelected
-                                ? 'bg-emerald-100/90 font-extrabold text-emerald-950 border-l-4 border-emerald-200/80 dark:bg-emerald-950 dark:text-emerald-200'
+                                ? 'bg-[#F2FBF7] font-extrabold text-emerald-950 border-l-4 border-emerald-200/80 dark:bg-emerald-950 dark:text-emerald-200'
                                 : 'hover:bg-emerald-50/60 text-slate-800 dark:text-slate-200 dark:hover:bg-slate-800/60'
                                 }`}
                             >
@@ -2922,13 +2937,13 @@ export default function TahfizhPage() {
 
                   {/* Setting Detail Hafalan Terpilih (Juz, Surah, Dropdown Ayat Awal, Dropdown Ayat Akhir, Baris, Tombol Tambah Ayat Cepat) */}
                   {modalSurah ? (
-                    <div className="bg-emerald-50/90 p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 space-y-4 dark:bg-emerald-950/40 dark:border-emerald-800/60">
+                    <div className="bg-[#F2FBF7] p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 space-y-4 dark:bg-emerald-950/40 dark:border-emerald-800/60">
                       <div className="text-xs font-bold text-emerald-900 flex items-center justify-between gap-2 dark:text-emerald-300">
                         <div className="flex items-center gap-2">
                           <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
                           <span>Detail Surah: Surah {modalSurah.nomor}. {modalSurah.nama_latin} ({modalSurah.jumlah_ayat} Ayat)</span>
                         </div>
-                        <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]">
+                        <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]">
                           Juz {getQuranJuz(modalSurah.nomor, modalAyahStart)}
                         </span>
                       </div>
@@ -3037,7 +3052,7 @@ export default function TahfizhPage() {
                       </div>
                     </div>
                   ) : (
-                    <div className="p-4 bg-amber-50 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-amber-900 text-xs font-semibold text-center dark:bg-amber-950/30 dark:border-emerald-800/60 dark:text-amber-300">
+                    <div className="p-4 bg-[#F2FBF7] rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-amber-900 text-xs font-semibold text-center dark:bg-amber-950/30 dark:border-emerald-800/60 dark:text-amber-300">
                       Silakan pilih Surah di atas terlebih dahulu untuk mengaktifkan pilihan Ayat Awal & Ayat Akhir.
                     </div>
                   )}
@@ -3066,7 +3081,7 @@ export default function TahfizhPage() {
                       </HeroButton>
 
                       {modalSurah && (
-                        <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]">
+                        <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]">
                           {modalSurah.nama_latin} ({modalSurah.nama})
                         </span>
                       )}
@@ -3108,13 +3123,13 @@ export default function TahfizhPage() {
                               }))
                             }}
                             className={`p-3.5 rounded-xl border transition-all cursor-pointer space-y-2.5 shadow-sm ${isPenilaianOpen
-                              ? 'bg-emerald-50/70 border-emerald-200/80 ring-2 ring-emerald-500/20 dark:bg-slate-900 dark:border-emerald-800/60'
+                              ? 'bg-[#F2FBF7] border-emerald-200/80 ring-2 ring-emerald-500/20 dark:bg-slate-900 dark:border-emerald-800/60'
                               : 'bg-white border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-slate-900 dark:border-emerald-800/60'
                               }`}
                           >
                             <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-1.5 dark:border-emerald-800/60">
                               <div className="flex items-center gap-2">
-                                <span className="w-6 h-6 rounded-md bg-emerald-100 text-emerald-900 font-extrabold text-[10px] flex items-center justify-center dark:bg-emerald-950 dark:text-emerald-200">
+                                <span className="w-6 h-6 rounded-md bg-emerald-600 text-white font-extrabold text-[10px] flex items-center justify-center dark:bg-emerald-950 dark:text-emerald-200">
                                   {aNum}
                                 </span>
                                 <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
@@ -3124,7 +3139,7 @@ export default function TahfizhPage() {
 
                               <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
                                 <span
-                                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]"
+                                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]"
                                 >
                                   {currentPredikat === 'mumtaz' ? 'Mumtaz (Lancar)' : currentPredikat === 'jayyid' ? 'Jayyid (Cukup)' : 'Perlu Murajaah'}
                                 </span>
@@ -3153,7 +3168,7 @@ export default function TahfizhPage() {
 
                             {/* Transliterasi Latin */}
                             {(a.teks_latin || a.teksLatin) && (
-                              <div className="text-xs text-emerald-900 italic bg-emerald-50/70 p-2.5 rounded-lg font-medium dark:bg-emerald-950/40 dark:text-emerald-300">
+                              <div className="text-xs text-emerald-900 italic bg-[#F2FBF7] p-2.5 rounded-lg font-medium dark:bg-emerald-950/40 dark:text-emerald-300">
                                 "{a.teks_latin || a.teksLatin}"
                               </div>
                             )}
@@ -3320,19 +3335,21 @@ export default function TahfizhPage() {
                   <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
                     {/* Left: Identity */}
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <Avatar size="md" status="online">
-                        <AvatarFallback className="bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 font-black text-sm shadow-sm">
-                          {studentName.charAt(0).toUpperCase()}
-                        </AvatarFallback>
-                      </Avatar>
+                      <PersonAvatar
+                        src={currentStudentObj?.photo_url || currentStudentObj?.avatar_url || currentStudentObj?.foto}
+                        name={studentName}
+                        gender={currentStudentObj?.jenis_kelamin || currentStudentObj?.gender}
+                        category="student"
+                        size="md"
+                      />
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-sm sm:text-base font-black text-slate-900 dark:text-white truncate">{studentName}</span>
-                          <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]">
+                          <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]">
                             Siswa Aktif
                           </span>
                           {currentStudentObj.last_surah_number ? (
-                            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]">
+                            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]">
                               Juz {getQuranJuz(currentStudentObj.last_surah_number, currentStudentObj.last_ayah_start || currentStudentObj.last_ayah_end || 1)}
                             </span>
                           ) : null}
@@ -3401,7 +3418,7 @@ export default function TahfizhPage() {
                           type="button"
                           onClick={() => setSelectedDayDate(row.record_date)}
                           className={`px-3 py-2.5 rounded-xl text-xs font-extrabold transition-all duration-200 flex flex-col items-center justify-center gap-1 border relative cursor-pointer ${isActiveDay
-                            ? 'bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60 shadow-sm scale-105 ring-2 ring-white/50'
+                            ? 'bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60 shadow-sm scale-105 ring-2 ring-white/50'
                             : isToday
                               ? 'bg-emerald-800/90 text-emerald-100 border-amber-400/90 hover:bg-emerald-700'
                               : 'bg-emerald-950/60 text-emerald-200/80 border-emerald-200/80 hover:bg-emerald-800/60 hover:text-white'
@@ -3520,9 +3537,9 @@ export default function TahfizhPage() {
                             <TableRow
                               key={row.record_date}
                               className={`transition-all duration-200 ${isActiveDay
-                                ? 'bg-emerald-100/70 font-semibold dark:bg-emerald-950/60 border-l-4 border-l-emerald-600'
+                                ? 'bg-[#F2FBF7] font-semibold dark:bg-emerald-950/60 border-l-4 border-l-emerald-600'
                                 : row.isSaved
-                                  ? 'bg-emerald-50/20 dark:bg-emerald-950/20'
+                                  ? 'bg-[#F2FBF7] dark:bg-emerald-950/20'
                                   : ''
                                 }`}
                             >
@@ -3531,7 +3548,7 @@ export default function TahfizhPage() {
                                 <div className="flex items-center gap-1.5">
                                   <span className="text-sm font-extrabold text-emerald-900 dark:text-emerald-400">{row.day_name}</span>
                                   {isToday && (
-                                    <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 text-[9px] px-1.5 py-0 font-black">
+                                    <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 text-[9px] px-1.5 py-0 font-black">
                                       Hari Ini
                                     </span>
                                   )}
@@ -3566,26 +3583,26 @@ export default function TahfizhPage() {
                                       onClick={() => handleOpenQuranModal(idx)}
                                       disabled={viewMode === 'ortu'}
                                       title="Klik untuk memilih atau mengubah Surah & Ayat Al-Qur'an"
-                                      className="inline-flex h-8 px-3 items-center justify-center gap-1.5 rounded-xl bg-emerald-100/90 text-emerald-900 font-black text-xs hover:bg-emerald-600 hover:text-white transition-all duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer shadow-xs disabled:opacity-50 dark:bg-emerald-950/80 dark:text-emerald-200"
+                                      className="inline-flex h-8 px-3 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 text-white font-black text-xs hover:bg-emerald-600 hover:text-white transition-all duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer shadow-xs disabled:opacity-50 dark:bg-emerald-950/80 dark:text-emerald-200"
                                     >
                                       <BookOpen className="size-3.5" />
                                       <span>{row.hafalan_surah_name ? row.hafalan_surah_name : '+ Pilih Surah & Ayat'}</span>
                                     </button>
                                     {row.hafalan_surah_number && (
-                                      <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-bold text-[10px]">
+                                      <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-bold text-[10px]">
                                         Ayat {row.hafalan_ayah_start}-{row.hafalan_ayah_end}
                                       </span>
                                     )}
                                     {row.hafalan_predikat && (
                                       <span
-                                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-black text-[9px]"
+                                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-black text-[9px]"
                                       >
                                         {row.hafalan_predikat}
                                       </span>
                                     )}
                                   </div>
                                   {row.hafalan_notes && (
-                                    <div className="text-[10px] text-emerald-900 font-semibold bg-emerald-50/90 p-1.5 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-emerald-300 dark:border-emerald-800/60">
+                                    <div className="text-[10px] text-emerald-900 font-semibold bg-[#F2FBF7] p-1.5 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-emerald-300 dark:border-emerald-800/60">
                                       📝 {row.hafalan_notes}
                                     </div>
                                   )}
@@ -3664,11 +3681,11 @@ export default function TahfizhPage() {
                               </TableCell>
                               <TableCell className="px-3 py-3 border-r text-center">
                                 {row.isSaved ? (
-                                  <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]">
+                                  <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]">
                                     Tersimpan
                                   </span>
                                 ) : (
-                                  <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-bold text-[10px]">
+                                  <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-bold text-[10px]">
                                     Draft
                                   </span>
                                 )}
@@ -3702,7 +3719,7 @@ export default function TahfizhPage() {
                         <BookOpenCheck className="w-4 h-4 text-emerald-600" />
                         <span>Catatan Evaluasi Guru / Musyrif:</span>
                       </label>
-                      <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 text-[9px] font-black">
+                      <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 text-[9px] font-black">
                         Ustadz/Musyrif
                       </span>
                     </div>
@@ -3721,7 +3738,7 @@ export default function TahfizhPage() {
                         <Heart className="w-4 h-4 text-rose-500" />
                         <span>Catatan Pendampingan Rumah (Orang Tua):</span>
                       </label>
-                      <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 text-[9px] font-black">
+                      <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 text-[9px] font-black">
                         Wali Santri
                       </span>
                     </div>

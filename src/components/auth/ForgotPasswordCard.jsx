@@ -27,7 +27,7 @@ export default function ForgotPasswordCard({ onNavigate }) {
  <div className="w-16 h-0.5 bg-slate-200 mx-3"></div>
 
  <div className="flex items-center text-xs font-medium text-slate-400">
- <div className="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-center">
+ <div className="w-8 h-8 rounded-full bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-center">
  2
  </div>
  <span className="ml-2">Verifikasi</span>
@@ -36,7 +36,7 @@ export default function ForgotPasswordCard({ onNavigate }) {
  <div className="w-16 h-0.5 bg-slate-200 mx-3"></div>
 
  <div className="flex items-center text-xs font-medium text-slate-400">
- <div className="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-center">
+ <div className="w-8 h-8 rounded-full bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-center">
  3
  </div>
  <span className="ml-2">Selesai</span>
@@ -55,7 +55,7 @@ export default function ForgotPasswordCard({ onNavigate }) {
  </div>
 
  {submitted ? (
- <div className="bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl p-4 text-emerald-800 text-sm flex items-center gap-3">
+ <div className="bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl p-4 text-emerald-800 text-sm flex items-center gap-3">
  <FiCheck className="w-5 h-5 text-emerald-600 shrink-0" />
  <span>
  Kode verifikasi telah dikirim ke email <strong>{email}</strong>. Pengalihan...
@@ -107,10 +107,10 @@ export default function ForgotPasswordCard({ onNavigate }) {
  <div className="lg:col-span-5 flex justify-center">
  <div className="w-60 h-60 bg-white dark:bg-[#1B2433] rounded-full border border-emerald-200/80 dark:border-emerald-800/60 p-6 flex flex-col items-center justify-center relative shadow-inner">
  <div className="w-24 h-20 bg-white rounded-xl shadow-xl border border-emerald-200/80 dark:border-emerald-800/60 flex flex-col items-center justify-center relative group">
- <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mb-1">
+ <div className="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center mb-1">
  <FiLock className="w-5 h-5" />
  </div>
- <div className="w-12 h-1.5 bg-emerald-200 rounded-full" />
+ <div className="w-12 h-1.5 bg-emerald-600 rounded-full" />
  </div>
  <div className="absolute top-8 right-8 w-8 h-8 rounded-full bg-emerald-700 text-amber-300 flex items-center justify-center text-xs font-bold shadow-md">
  <FiMail />

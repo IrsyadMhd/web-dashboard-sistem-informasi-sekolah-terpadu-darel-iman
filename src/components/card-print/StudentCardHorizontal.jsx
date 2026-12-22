@@ -201,7 +201,7 @@ export default function StudentCardHorizontal({
  className={`w-[126px] h-[144px] bg-white p-1 rounded-xl border-2 border-emerald-200/80 shadow-md overflow-hidden flex items-center justify-center`}
  >
  <div
- className={`w-full h-full overflow-hidden ${photoShapeClass} bg-emerald-50 flex items-center justify-center`}
+ className={`w-full h-full overflow-hidden ${photoShapeClass} bg-[#F2FBF7] flex items-center justify-center`}
  style={{ backgroundColor: data.foto ? undefined : primaryColor }}
  >
  <PersonAvatar
@@ -265,7 +265,7 @@ export default function StudentCardHorizontal({
  <div className="space-y-1.5 text-slate-800">
  {showNis && (
  <div className="grid grid-cols-[18px_70px_6px_1fr] items-center text-[9px]">
- <span className="w-4 h-4 rounded bg-emerald-50 flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
+ <span className="w-4 h-4 rounded bg-[#F2FBF7] flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
  <IdCard className="h-2.5 w-2.5" strokeWidth={2.2} />
  </span>
  <span className="font-extrabold text-slate-700 text-[9px]">NIS</span>
@@ -276,7 +276,7 @@ export default function StudentCardHorizontal({
 
  {showNisn && (
  <div className="grid grid-cols-[18px_70px_6px_1fr] items-center text-[9px]">
- <span className="w-4 h-4 rounded bg-emerald-50 flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
+ <span className="w-4 h-4 rounded bg-[#F2FBF7] flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
  <ShieldCheck className="h-2.5 w-2.5" strokeWidth={2.2} />
  </span>
  <span className="font-extrabold text-slate-700 text-[9px]">NISN</span>
@@ -287,7 +287,7 @@ export default function StudentCardHorizontal({
 
  {showClass && (
  <div className="grid grid-cols-[18px_70px_6px_1fr] items-center text-[9px]">
- <span className="w-4 h-4 rounded bg-emerald-50 flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
+ <span className="w-4 h-4 rounded bg-[#F2FBF7] flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
  <UserRound className="h-2.5 w-2.5" strokeWidth={2.2} />
  </span>
  <span className="font-extrabold text-slate-700 text-[9px]">Kelas</span>
@@ -309,7 +309,7 @@ export default function StudentCardHorizontal({
  )}
 
  <div className="grid grid-cols-[18px_70px_6px_1fr] items-center text-[9px]">
- <span className="w-4 h-4 rounded bg-emerald-50 flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
+ <span className="w-4 h-4 rounded bg-[#F2FBF7] flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
  <CalendarDays className="h-2.5 w-2.5" strokeWidth={2.2} />
  </span>
  <span className="font-extrabold text-slate-700 text-[9px]">Tanggal Lahir</span>
@@ -318,7 +318,7 @@ export default function StudentCardHorizontal({
  </div>
 
  <div className="grid grid-cols-[18px_70px_6px_1fr] items-center text-[9px]">
- <span className="w-4 h-4 rounded bg-emerald-50 flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
+ <span className="w-4 h-4 rounded bg-[#F2FBF7] flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
  <Droplets className="h-2.5 w-2.5" strokeWidth={2.2} />
  </span>
  <span className="font-extrabold text-slate-700 text-[9px]">Gol. Darah</span>

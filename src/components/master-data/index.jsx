@@ -150,7 +150,7 @@ const actionVariantClasses = {
   emerald:
     'bg-[#059669] hover:bg-[#047857] dark:bg-[#18A972] dark:hover:bg-[#059669] text-white font-semibold shadow-xs border-2 border-[#059669] dark:border-[#18A972]',
   view:
-    'border border-emerald-200/80 dark:border-emerald-800/60 bg-indigo-50 text-indigo-700 hover:bg-indigo-100/80 dark:border-emerald-800/60 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 shadow-xs font-semibold',
+    'border border-indigo-600 bg-indigo-600 text-white hover:bg-indigo-700 dark:border-indigo-500 dark:bg-indigo-600 dark:text-white dark:hover:bg-indigo-500 shadow-xs font-semibold',
   export:
     'bg-amber-500 hover:bg-amber-600 text-white font-semibold shadow-xs',
   import:
@@ -160,11 +160,11 @@ const actionVariantClasses = {
   delete:
     'bg-rose-600 hover:bg-rose-700 text-white font-semibold shadow-xs border border-emerald-200/80 dark:border-emerald-800/60',
   restore:
-    'border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 text-emerald-800 hover:bg-emerald-100/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60 shadow-xs font-semibold',
+    'border border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 dark:border-emerald-500 dark:bg-emerald-600 dark:text-white dark:hover:bg-emerald-500 shadow-xs font-semibold',
   success:
-    'border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 text-emerald-800 hover:bg-emerald-100/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60 shadow-xs font-semibold',
+    'border border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 dark:border-emerald-500 dark:bg-emerald-600 dark:text-white dark:hover:bg-emerald-500 shadow-xs font-semibold',
   print:
-    'border border-emerald-200/80 dark:border-emerald-800/60 bg-indigo-50 text-indigo-700 hover:bg-indigo-100/80 dark:border-emerald-800/60 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 shadow-xs font-semibold',
+    'border border-indigo-600 bg-indigo-600 text-white hover:bg-indigo-700 dark:border-indigo-500 dark:bg-indigo-600 dark:text-white dark:hover:bg-indigo-500 shadow-xs font-semibold',
   secondary:
     'border-2 border-emerald-300 dark:border-emerald-700/80 bg-white text-slate-700 shadow-xs hover:bg-emerald-50/40 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-emerald-950/30 font-semibold',
   neutral:
@@ -271,8 +271,9 @@ const squircleVariants = {
 	},
 	setActive: {
 		icon: Star,
+		iconColor: 'text-white',
 		classes:
-			'border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50 text-sky-700 hover:bg-sky-100/80 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 dark:hover:bg-sky-900/60',
+			'border border-sky-600 bg-sky-600 text-white hover:bg-sky-700 dark:border-sky-500 dark:bg-sky-600 dark:text-white dark:hover:bg-sky-500',
 	},
 	neutral: {
 		icon: Database,
@@ -298,8 +299,9 @@ const squircleVariants = {
 	},
 	teal: {
 		icon: LayoutGrid,
+		iconColor: 'text-white',
 		classes:
-			'border border-teal-300 dark:border-teal-700 bg-teal-50 text-teal-700 hover:bg-teal-100/80 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300',
+			'border border-teal-600 bg-teal-600 text-white hover:bg-teal-700 dark:border-teal-500 dark:bg-teal-600 dark:text-white',
 	},
 	cyan: {
 		icon: CalendarCheck,
@@ -308,34 +310,40 @@ const squircleVariants = {
 	},
 	violet: {
 		icon: LayoutGrid,
+		iconColor: 'text-white',
 		classes:
-			'border border-violet-300 dark:border-violet-700 bg-violet-50 text-violet-700 hover:bg-violet-100/80 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-300',
+			'border border-violet-600 bg-violet-600 text-white hover:bg-violet-700 dark:border-violet-500 dark:bg-violet-600 dark:text-white',
 	},
 	pink: {
 		icon: FileSpreadsheet,
+		iconColor: 'text-white',
 		classes:
-			'border border-pink-300 dark:border-pink-700 bg-pink-50 text-pink-700 hover:bg-pink-100/80 dark:border-pink-800 dark:bg-pink-950/60 dark:text-pink-300',
+			'border border-rose-600 bg-rose-600 text-white hover:bg-rose-700 dark:border-rose-500 dark:bg-rose-600 dark:text-white',
 	},
 	// Alias lawas — dipetakan ke varian kanonis (§H). Jangan dipakai di kode baru.
 	vividBlue: {
 		icon: Database,
+		iconColor: 'text-white',
 		classes:
-			'border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50 text-sky-700 hover:bg-sky-100/80 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 dark:hover:bg-sky-900/60',
+			'border border-sky-600 bg-sky-600 text-white hover:bg-sky-700 dark:border-sky-500 dark:bg-sky-600 dark:text-white',
 	},
 	vividPurple: {
 		icon: Printer,
+		iconColor: 'text-white',
 		classes:
-			'border border-emerald-200/80 dark:border-emerald-800/60 bg-indigo-50 text-indigo-700 hover:bg-indigo-100/80 dark:border-emerald-800/60 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60',
+			'border border-indigo-600 bg-indigo-600 text-white hover:bg-indigo-700 dark:border-indigo-500 dark:bg-indigo-600 dark:text-white',
 	},
 	vividSky: {
 		icon: Upload,
+		iconColor: 'text-white',
 		classes:
-			'border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50 text-sky-700 hover:bg-sky-100/80 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 dark:hover:bg-sky-900/60',
+			'border border-sky-600 bg-sky-600 text-white hover:bg-sky-700 dark:border-sky-500 dark:bg-sky-600 dark:text-white',
 	},
 	vividAmber: {
 		icon: Download,
+		iconColor: 'text-white',
 		classes:
-			'border border-amber-300 dark:border-amber-700 bg-amber-50 text-amber-800 hover:bg-amber-100/80 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
+			'border border-amber-500 bg-amber-500 text-white hover:bg-amber-600 dark:border-amber-400 dark:bg-amber-500 dark:text-white',
 	},
 	vividEmerald: {
 		icon: Plus,
@@ -346,7 +354,7 @@ const squircleVariants = {
 }
 
 const defaultSquircleLabels = {
-	import: 'Import Data',
+	import: 'Impor Data',
 	export: 'Export Data',
 	print: 'Cetak Data',
 	primary: 'Tambah Data',
@@ -365,7 +373,7 @@ const defaultSquircleLabels = {
 	pink: 'Spreadsheet',
 	vividBlue: 'Kelola Data',
 	vividPurple: 'Cetak Data',
-	vividSky: 'Import Data',
+	vividSky: 'Impor Data',
 	vividAmber: 'Export Data',
 	vividEmerald: 'Tambah Data',
 }
@@ -449,32 +457,32 @@ export function SquircleActionButton({
 // Ikon squircle beraksen tone + judul kontras tinggi + subjudul sekunder.
 const quickAccessTones = {
 	emerald: {
-		card: 'border-emerald-300 hover:border-emerald-500 !bg-white hover:!bg-emerald-50/40 dark:border-emerald-700/80 dark:!bg-[#1B2433] dark:hover:!bg-emerald-950/60',
+		card: 'border-emerald-300 hover:border-emerald-500 !bg-white hover:!bg-[#F2FBF7] dark:border-emerald-700/80 dark:!bg-[#1B2433] dark:hover:!bg-emerald-950/60',
 		badge: '!bg-emerald-600 !text-white !border-emerald-600 shadow-sm dark:!bg-emerald-600 dark:!text-white',
 		titleHover: 'group-hover:text-emerald-700 dark:group-hover:text-emerald-300',
 	},
 	sky: {
-		card: 'border-sky-300 hover:border-sky-500 !bg-white hover:!bg-sky-50/40 dark:border-sky-700/80 dark:!bg-[#1B2433] dark:hover:!bg-sky-950/60',
+		card: 'border-sky-300 hover:border-sky-500 !bg-white hover:!bg-[#F2FBF7] dark:border-sky-700/80 dark:!bg-[#1B2433] dark:hover:!bg-sky-950/60',
 		badge: '!bg-sky-600 !text-white !border-sky-600 shadow-sm dark:!bg-sky-600 dark:!text-white',
 		titleHover: 'group-hover:text-sky-700 dark:group-hover:text-sky-300',
 	},
 	purple: {
-		card: 'border-purple-300 hover:border-purple-500 !bg-white hover:!bg-purple-50/40 dark:border-purple-700/80 dark:!bg-[#1B2433] dark:hover:!bg-purple-950/60',
+		card: 'border-purple-300 hover:border-purple-500 !bg-white hover:!bg-[#F2FBF7] dark:border-purple-700/80 dark:!bg-[#1B2433] dark:hover:!bg-purple-950/60',
 		badge: '!bg-purple-600 !text-white !border-purple-600 shadow-sm dark:!bg-purple-600 dark:!text-white',
 		titleHover: 'group-hover:text-purple-700 dark:group-hover:text-purple-300',
 	},
 	amber: {
-		card: 'border-amber-300 hover:border-amber-500 !bg-white hover:!bg-amber-50/40 dark:border-amber-700/80 dark:!bg-[#1B2433] dark:hover:!bg-amber-950/60',
+		card: 'border-amber-300 hover:border-amber-500 !bg-white hover:!bg-[#F2FBF7] dark:border-amber-700/80 dark:!bg-[#1B2433] dark:hover:!bg-amber-950/60',
 		badge: '!bg-amber-600 !text-white !border-amber-600 shadow-sm dark:!bg-amber-600 dark:!text-white',
 		titleHover: 'group-hover:text-amber-700 dark:group-hover:text-amber-300',
 	},
 	rose: {
-		card: 'border-rose-300 hover:border-rose-500 !bg-white hover:!bg-rose-50/40 dark:border-rose-700/80 dark:!bg-[#1B2433] dark:hover:!bg-rose-950/60',
+		card: 'border-rose-300 hover:border-rose-500 !bg-white hover:!bg-[#F2FBF7] dark:border-rose-700/80 dark:!bg-[#1B2433] dark:hover:!bg-rose-950/60',
 		badge: '!bg-rose-600 !text-white !border-rose-600 shadow-sm dark:!bg-rose-600 dark:!text-white',
 		titleHover: 'group-hover:text-rose-700 dark:group-hover:text-rose-300',
 	},
 	teal: {
-		card: 'border-teal-300 hover:border-teal-500 !bg-white hover:!bg-teal-50/40 dark:border-teal-700/80 dark:!bg-[#1B2433] dark:hover:!bg-teal-950/60',
+		card: 'border-teal-300 hover:border-teal-500 !bg-white hover:!bg-[#F2FBF7] dark:border-teal-700/80 dark:!bg-[#1B2433] dark:hover:!bg-teal-950/60',
 		badge: '!bg-teal-600 !text-white !border-teal-600 shadow-sm dark:!bg-teal-600 dark:!text-white',
 		titleHover: 'group-hover:text-teal-700 dark:group-hover:text-teal-300',
 	},
@@ -861,7 +869,7 @@ const iconButtonDefaultLabels = {
 	delete: 'Hapus Data',
 	print: 'Cetak Data',
 	restore: 'Pulihkan Data',
-	import: 'Import Data',
+	import: 'Impor Data',
 	export: 'Export Data',
 }
 

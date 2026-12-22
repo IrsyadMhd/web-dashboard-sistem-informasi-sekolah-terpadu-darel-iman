@@ -49,25 +49,25 @@ const SERVICE_ICON_MAP = {
 const STATUS_BADGE = {
   healthy: {
     label: 'Normal',
-    cls: 'bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70',
+    cls: 'bg-emerald-600 text-white border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70',
     dot: 'bg-emerald-500',
   },
   warning: {
     label: 'Perlu Perhatian',
-    cls: 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70',
+    cls: 'bg-amber-500 text-white border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70',
     dot: 'bg-amber-500',
   },
   error: {
     label: 'Gangguan',
-    cls: 'bg-rose-100 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/70',
+    cls: 'bg-rose-600 text-white border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/70',
     dot: 'bg-rose-500',
   },
 }
 
 const LOG_LEVEL_STYLE = {
-  ERROR: 'bg-rose-100 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/70',
-  WARNING: 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70',
-  INFO: 'bg-sky-100 text-sky-800 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/70',
+  ERROR: 'bg-rose-600 text-white border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/70',
+  WARNING: 'bg-amber-500 text-white border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70',
+  INFO: 'bg-sky-600 text-white border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/70',
   DEBUG: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
 }
 
@@ -363,7 +363,7 @@ export default function SystemMonitorPage() {
                   </div>
 
                   {svc.details && (
-                    <div className="rounded-xl border border-emerald-100 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-slate-900/60 p-3 text-xs space-y-1.5">
+                    <div className="rounded-xl border border-emerald-100 dark:border-emerald-900/60 bg-[#F2FBF7] dark:bg-slate-900/60 p-3 text-xs space-y-1.5">
                       {Object.entries(svc.details)
                         .filter(([k]) => k !== 'recent_failed')
                         .map(([key, val]) => (
@@ -406,14 +406,14 @@ export default function SystemMonitorPage() {
             </div>
 
             {(queueInfo.recent_failed || []).length === 0 ? (
-              <div className="flex items-center gap-3 rounded-xl border border-emerald-200/70 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 text-xs font-bold text-emerald-800 dark:text-emerald-300">
+              <div className="flex items-center gap-3 rounded-xl border border-emerald-200/70 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/30 p-4 text-xs font-bold text-emerald-800 dark:text-emerald-300">
                 <CheckCircle2 className="size-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                 <span>Tidak ada antrean gagal saat ini. Semua proses background berjalan bersih.</span>
               </div>
             ) : (
               <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-emerald-50/80 dark:bg-emerald-950/40 text-slate-700 dark:text-slate-200 font-extrabold">
+                  <thead className="bg-[#F2FBF7] dark:bg-emerald-950/40 text-slate-700 dark:text-slate-200 font-extrabold">
                     <tr>
                       <th className="px-4 py-3">Waktu Gagal</th>
                       <th className="px-4 py-3">Queue</th>
@@ -457,7 +457,7 @@ export default function SystemMonitorPage() {
         <div className="rounded-[22px] border-2 border-emerald-200/80 dark:border-emerald-800/70 bg-white dark:bg-[#1B2433] p-5 shadow-xs space-y-4">
           {/* Filter Bar */}
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/80 dark:bg-emerald-950/40 p-1">
+            <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/40 p-1">
               {['ALL', 'ERROR', 'WARNING', 'INFO', 'DEBUG'].map((lvl) => {
                 const active = logLevel === lvl
                 return (
@@ -530,7 +530,7 @@ export default function SystemMonitorPage() {
           {logsQuery.isLoading ? (
             <div className="py-10 text-center text-xs font-bold text-slate-500">Memuat log aplikasi terbaru...</div>
           ) : logItems.length === 0 ? (
-            <div className="rounded-xl border border-emerald-200/70 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-slate-900/50 p-6 text-center text-xs font-bold text-slate-600 dark:text-slate-300">
+            <div className="rounded-xl border border-emerald-200/70 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-slate-900/50 p-6 text-center text-xs font-bold text-slate-600 dark:text-slate-300">
               Tidak ada entri log yang cocok dengan filter saat ini.
             </div>
           ) : (
@@ -610,7 +610,7 @@ export default function SystemMonitorPage() {
 
           <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
             <table className="w-full text-left text-xs">
-              <thead className="bg-emerald-50/80 dark:bg-emerald-950/40 text-slate-700 dark:text-slate-200 font-extrabold">
+              <thead className="bg-[#F2FBF7] dark:bg-emerald-950/40 text-slate-700 dark:text-slate-200 font-extrabold">
                 <tr>
                   <th className="px-4 py-3">Perintah Tugas</th>
                   <th className="px-4 py-3">Ekspresi Cron</th>
@@ -638,7 +638,7 @@ export default function SystemMonitorPage() {
                       {formatDateTimeId(task.next_run_at)}
                     </td>
                     <td className="px-4 py-3">
-                      <span className="inline-flex rounded-full bg-sky-100 dark:bg-sky-950/60 px-2.5 py-0.5 text-[11px] font-extrabold text-sky-800 dark:text-sky-300">
+                      <span className="inline-flex rounded-full bg-sky-600 dark:bg-sky-950/60 px-2.5 py-0.5 text-[11px] font-extrabold text-white dark:text-sky-300">
                         {task.next_run_human || '—'}
                       </span>
                     </td>
@@ -646,7 +646,7 @@ export default function SystemMonitorPage() {
                       <span
                         className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
                           task.without_overlapping
-                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                            ? 'bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300'
                             : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
                         }`}
                       >
@@ -666,13 +666,13 @@ export default function SystemMonitorPage() {
         <div className="rounded-[22px] border-2 border-emerald-200/80 dark:border-emerald-800/70 bg-white dark:bg-[#1B2433] p-5 shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
-              <span className="rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 px-3 py-1.5 text-emerald-800 dark:text-emerald-300">
+              <span className="rounded-xl bg-emerald-600 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 px-3 py-1.5 text-white dark:text-emerald-300">
                 24 Jam: {auditSummary.total_24h ?? 0} aktivitas
               </span>
-              <span className="rounded-xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800/60 px-3 py-1.5 text-sky-800 dark:text-sky-300">
+              <span className="rounded-xl bg-sky-600 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800/60 px-3 py-1.5 text-white dark:text-sky-300">
                 Pengguna Unik: {auditSummary.unique_users_24h ?? 0}
               </span>
-              <span className="rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-800/60 px-3 py-1.5 text-rose-800 dark:text-rose-300">
+              <span className="rounded-xl bg-rose-600 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-800/60 px-3 py-1.5 text-white dark:text-rose-300">
                 Gagal Login: {auditSummary.failed_24h ?? 0}
               </span>
             </div>
@@ -734,7 +734,7 @@ export default function SystemMonitorPage() {
 
           <div className="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
             <table className="w-full text-left text-xs">
-              <thead className="bg-emerald-50/80 dark:bg-emerald-950/40 text-slate-700 dark:text-slate-200 font-extrabold">
+              <thead className="bg-[#F2FBF7] dark:bg-emerald-950/40 text-slate-700 dark:text-slate-200 font-extrabold">
                 <tr>
                   <th className="px-4 py-3">Waktu</th>
                   <th className="px-4 py-3">Pengguna</th>
@@ -778,14 +778,14 @@ export default function SystemMonitorPage() {
                       </td>
                       <td className="px-4 py-3">
                         {item.status === 'success' ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800 dark:text-emerald-300">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 dark:bg-emerald-950/60 px-2.5 py-0.5 text-[11px] font-extrabold text-white dark:text-emerald-300">
                             <CheckCircle2 className="size-3.5" />
                             Berhasil
                           </span>
                         ) : (
                           <span
                             title={item.failure_reason || 'Gagal login'}
-                            className="inline-flex items-center gap-1 rounded-full bg-rose-100 dark:bg-rose-950/60 px-2.5 py-0.5 text-[11px] font-extrabold text-rose-800 dark:text-rose-300"
+                            className="inline-flex items-center gap-1 rounded-full bg-rose-600 dark:bg-rose-950/60 px-2.5 py-0.5 text-[11px] font-extrabold text-white dark:text-rose-300"
                           >
                             <XCircle className="size-3.5" />
                             Gagal
@@ -830,7 +830,7 @@ export default function SystemMonitorPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-emerald-100 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-slate-900/60 p-4 text-xs space-y-2.5">
+            <div className="rounded-xl border border-emerald-100 dark:border-emerald-900/60 bg-[#F2FBF7] dark:bg-slate-900/60 p-4 text-xs space-y-2.5">
               {[
                 ['Aplikasi', systemInfo.app_name],
                 ['Environment', (systemInfo.app_env || '').toUpperCase()],
@@ -867,8 +867,8 @@ export default function SystemMonitorPage() {
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-extrabold ${
                   (migrationInfo.pending_count ?? 0) > 0
-                    ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                    : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    ? 'bg-amber-500 text-white dark:bg-amber-950/60 dark:text-amber-300'
+                    : 'bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300'
                 }`}
               >
                 {(migrationInfo.pending_count ?? 0) > 0 ? (
@@ -886,7 +886,7 @@ export default function SystemMonitorPage() {
             </div>
 
             {(migrationInfo.pending || []).length > 0 && (
-              <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/30 p-3 text-xs space-y-1">
+              <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-[#F2FBF7] dark:bg-amber-950/30 p-3 text-xs space-y-1">
                 <div className="font-black text-amber-900 dark:text-amber-200">Migrasi Menunggu Eksekusi:</div>
                 {migrationInfo.pending.map((name) => (
                   <div key={name} className="font-mono text-[11px] text-amber-800 dark:text-amber-300">
@@ -904,7 +904,7 @@ export default function SystemMonitorPage() {
                     <span className="font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-200 truncate">
                       {m.migration}
                     </span>
-                    <span className="shrink-0 rounded-md bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 text-[10px] font-black text-emerald-800 dark:text-emerald-300">
+                    <span className="shrink-0 rounded-md bg-emerald-600 dark:bg-emerald-950/60 px-2 py-0.5 text-[10px] font-black text-white dark:text-emerald-300">
                       Batch #{m.batch}
                     </span>
                   </div>

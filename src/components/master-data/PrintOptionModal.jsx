@@ -136,7 +136,7 @@ export function PrintOptionModal({
                   onClose()
                   onExportExcel(orientation)
                 }}
-                className="h-9.5 px-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:bg-slate-800 dark:text-emerald-300 text-xs font-black inline-flex items-center gap-2 transition-all duration-200 active:scale-95 cursor-pointer shadow-xs"
+                className="h-9.5 px-4 rounded-xl border-2 border-emerald-600 bg-[#F2FBF7] text-emerald-800 hover:bg-emerald-100 dark:bg-slate-800 dark:text-emerald-300 text-xs font-black inline-flex items-center gap-2 transition-all duration-200 active:scale-95 cursor-pointer shadow-xs"
               >
                 <FileSpreadsheet className="size-4 text-emerald-700 dark:text-emerald-400" strokeWidth={2} />
                 <span>Ekspor Excel</span>
@@ -215,7 +215,7 @@ export function PrintOptionModal({
                           type="button"
                           onClick={() => onReportTypeChange && onReportTypeChange(rt.id)}
                           className={`flex items-start justify-between p-3 rounded-xl border text-xs font-bold transition-all cursor-pointer text-left ${isSelected
-                            ? 'border-[#047857] bg-emerald-50/80 text-[#047857] dark:bg-emerald-950/50 dark:border-emerald-800/60 shadow-xs ring-1 ring-[#047857]/30'
+                            ? 'border-[#047857] bg-[#F2FBF7] text-[#047857] dark:bg-emerald-950/50 dark:border-emerald-800/60 shadow-xs ring-1 ring-[#047857]/30'
                             : 'border-emerald-200/80 dark:border-emerald-800/60 text-slate-600 dark:text-slate-300 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30'
                             }`}
                         >
@@ -248,7 +248,7 @@ export function PrintOptionModal({
                     type="button"
                     onClick={() => setOrientation('portrait')}
                     className={`flex items-center justify-between p-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${orientation === 'portrait'
-                      ? 'border-[#047857] bg-emerald-50/80 text-[#047857] dark:bg-emerald-950/50 dark:border-emerald-800/60 shadow-xs'
+                      ? 'border-[#047857] bg-[#F2FBF7] text-[#047857] dark:bg-emerald-950/50 dark:border-emerald-800/60 shadow-xs'
                       : 'border-emerald-200/80 dark:border-emerald-800/60 text-slate-600 dark:text-slate-300 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30'
                       }`}
                   >
@@ -263,7 +263,7 @@ export function PrintOptionModal({
                     type="button"
                     onClick={() => setOrientation('landscape')}
                     className={`flex items-center justify-between p-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${orientation === 'landscape'
-                      ? 'border-[#047857] bg-emerald-50/80 text-[#047857] dark:bg-emerald-950/50 dark:border-emerald-800/60 shadow-xs'
+                      ? 'border-[#047857] bg-[#F2FBF7] text-[#047857] dark:bg-emerald-950/50 dark:border-emerald-800/60 shadow-xs'
                       : 'border-emerald-200/80 dark:border-emerald-800/60 text-slate-600 dark:text-slate-300 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30'
                       }`}
                   >
@@ -278,7 +278,7 @@ export function PrintOptionModal({
 
               {/* 3. Kolom Checklist (Jika Tersedia) */}
               {Array.isArray(columnsList) && columnsList.length > 0 && selectedColumns && (
-                <div className="p-3.5 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2">
+                <div className="p-3.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2">
                   <div className="flex items-center justify-between">
                     <label className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 dark:text-emerald-200">
                       <Layers className="size-3.5 text-emerald-600" />
@@ -334,7 +334,7 @@ export function PrintOptionModal({
 
               {/* 4. Filter Guru (Jika Tersedia) */}
               {Array.isArray(teachersList) && teachersList.length > 0 && (
-                <div className="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/80 space-y-1">
+                <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/80 space-y-1">
                   <label className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 dark:text-emerald-300">
                     <Users className="size-4 text-emerald-700 dark:text-emerald-400" />
                     <span>Filter Cetak Berdasarkan Guru Pengampu</span>
@@ -408,7 +408,7 @@ export function PrintOptionModal({
                           </tbody>
                         </table>
                         {previewRows.length > 5 && (
-                          <div className="px-2.5 py-1.5 bg-emerald-50/40 dark:bg-slate-900/80 text-[10px] text-emerald-700 dark:text-emerald-400 font-medium italic text-center border-t border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60">
+                          <div className="px-2.5 py-1.5 bg-emerald-600 dark:bg-slate-900/80 text-[10px] text-white dark:text-emerald-400 font-medium italic text-center border-t border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60">
                             * Menampilkan 5 sampel dari total {previewRows.length} baris data terfilter pada dokumen cetak
                           </div>
                         )}

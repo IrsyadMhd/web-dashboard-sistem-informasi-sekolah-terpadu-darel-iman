@@ -40,12 +40,12 @@ const mapHeroColor = (variant, colorProp) => {
 }
 
 const colorClassMap = {
-  success: 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800',
-  warning: 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-800',
-  danger: 'bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-950/80 dark:text-rose-300 dark:border-rose-800',
-  accent: 'bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-950/80 dark:text-sky-300 dark:border-sky-800',
-  secondary: 'bg-indigo-100 text-indigo-800 border-indigo-300 dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-indigo-800',
-  default: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+  success: 'bg-emerald-600 text-white border-emerald-700 dark:bg-emerald-600 dark:text-white dark:border-emerald-500',
+  warning: 'bg-amber-500 text-white border-amber-600 dark:bg-amber-500 dark:text-white dark:border-amber-400',
+  danger: 'bg-rose-600 text-white border-rose-700 dark:bg-rose-600 dark:text-white dark:border-rose-500',
+  accent: 'bg-sky-600 text-white border-sky-700 dark:bg-sky-600 dark:text-white dark:border-sky-500',
+  secondary: 'bg-indigo-600 text-white border-indigo-700 dark:bg-indigo-600 dark:text-white dark:border-indigo-500',
+  default: 'bg-[#F2FBF7] text-emerald-800 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-700',
 }
 
 const renderIcon = (icon) => {

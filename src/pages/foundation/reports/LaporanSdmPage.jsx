@@ -246,14 +246,14 @@ export const LaporanSdmPage = () => {
  const activeDetails = allDetails.length > 0 ? allDetails : (details || [])
 
  const kpiItems = [
- { key: 'total_sdm', title: 'Total SDM Pegawai', value: summary.total_sdm, unit: 'Pegawai', icon: Users, iconBg: 'bg-emerald-50 text-[#059669] dark:bg-emerald-950/40 dark:text-emerald-300' },
- { key: 'guru', title: 'Total Guru / Pendidik', value: summary.total_guru, unit: 'Guru', icon: GraduationCap, iconBg: 'bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-300' },
- { key: 'non_guru', title: 'Pegawai Non-Guru', value: summary.total_non_guru, unit: 'Tendik', icon: Briefcase, iconBg: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-300' },
- { key: 'aktif', title: 'SDM Aktif', value: summary.sdm_aktif, unit: 'Aktif', icon: UserCheck, iconBg: 'bg-teal-50 text-teal-600 dark:bg-teal-950/40 dark:text-teal-300' },
- { key: 'guru_tetap', title: 'Guru Tetap', value: summary.guru_tetap, unit: 'Tetap', icon: Award, iconBg: 'bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-300' },
- { key: 'laki_laki', title: 'Laki-Laki', value: summary.laki_laki, unit: 'SDM', icon: Heart, iconBg: 'bg-sky-50 text-sky-600 dark:bg-sky-950/40 dark:text-sky-300' },
- { key: 'perempuan', title: 'Perempuan', value: summary.perempuan, unit: 'SDM', icon: Heart, iconBg: 'bg-pink-50 text-pink-600 dark:bg-pink-950/40 dark:text-pink-300' },
- { key: 'sdm_baru', title: 'SDM Baru (Periode)', value: summary.sdm_baru, unit: 'Baru', icon: PlusCircle, iconBg: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-300' },
+ { key: 'total_sdm', title: 'Total SDM Pegawai', value: summary.total_sdm, unit: 'Pegawai', icon: Users, iconBg: 'bg-[#F2FBF7] text-[#059669] dark:bg-emerald-950/40 dark:text-emerald-300' },
+ { key: 'guru', title: 'Total Guru / Pendidik', value: summary.total_guru, unit: 'Guru', icon: GraduationCap, iconBg: 'bg-[#F2FBF7] text-blue-600 dark:bg-blue-950/40 dark:text-blue-300' },
+ { key: 'non_guru', title: 'Pegawai Non-Guru', value: summary.total_non_guru, unit: 'Tendik', icon: Briefcase, iconBg: 'bg-[#F2FBF7] text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-300' },
+ { key: 'aktif', title: 'SDM Aktif', value: summary.sdm_aktif, unit: 'Aktif', icon: UserCheck, iconBg: 'bg-[#F2FBF7] text-teal-600 dark:bg-teal-950/40 dark:text-teal-300' },
+ { key: 'guru_tetap', title: 'Guru Tetap', value: summary.guru_tetap, unit: 'Tetap', icon: Award, iconBg: 'bg-[#F2FBF7] text-amber-600 dark:bg-amber-950/40 dark:text-amber-300' },
+ { key: 'laki_laki', title: 'Laki-Laki', value: summary.laki_laki, unit: 'SDM', icon: Heart, iconBg: 'bg-[#F2FBF7] text-sky-600 dark:bg-sky-950/40 dark:text-sky-300' },
+ { key: 'perempuan', title: 'Perempuan', value: summary.perempuan, unit: 'SDM', icon: Heart, iconBg: 'bg-[#F2FBF7] text-pink-600 dark:bg-pink-950/40 dark:text-pink-300' },
+ { key: 'sdm_baru', title: 'SDM Baru (Periode)', value: summary.sdm_baru, unit: 'Baru', icon: PlusCircle, iconBg: 'bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-300' },
  ]
 
  const recapColumns = [

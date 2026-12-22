@@ -225,7 +225,7 @@ export const DatePicker = React.forwardRef(function DatePicker(
  'group flex h-10 w-full items-center justify-between rounded-xl border-2 bg-white px-3.5 text-left text-xs font-bold transition-all duration-200 outline-none shadow-xs',
  'dark:bg-[#111827] dark:text-slate-100',
  isError
- ? 'border-rose-400 bg-rose-50/50 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
+ ? 'border-rose-400 bg-[#F2FBF7] focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
  : 'border-[#b6f6d9] dark:border-emerald-700/80 hover:border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:hover:border-emerald-600 dark:focus:border-emerald-500',
  disabled && 'cursor-not-allowed opacity-50 bg-slate-50 dark:bg-slate-900',
  inputClassName
@@ -354,7 +354,7 @@ export const DatePicker = React.forwardRef(function DatePicker(
  className={cn(
  'flex h-8 w-8 items-center justify-center rounded-xl text-xs font-semibold transition-all',
  isSelected
- ? 'bg-emerald-50 border border-emerald-300 dark:border-emerald-700/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 font-bold shadow-sm ring-2 ring-emerald-400/50'
+ ? 'bg-[#F2FBF7] border border-emerald-300 dark:border-emerald-700/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 font-bold shadow-sm ring-2 ring-emerald-400/50'
  : isToday
  ? 'border border-emerald-300 dark:border-emerald-700/80 dark:border-emerald-800/60 text-emerald-600 font-bold dark:text-emerald-400'
  : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-200 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300',

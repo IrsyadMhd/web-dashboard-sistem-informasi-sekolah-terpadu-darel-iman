@@ -125,8 +125,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -141,8 +141,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -157,8 +157,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -173,8 +173,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -189,8 +189,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -205,8 +205,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -221,8 +221,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -237,8 +237,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -253,8 +253,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -269,8 +269,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -285,8 +285,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -591,9 +591,9 @@ export default function MasterJabatanPage() {
  exportFormat,
  'data_master_jabatan'
  )
- pushToast('Export Berhasil', 'Berkas data jabatan sedang diunduh.', 'success')
+ pushToast('Ekspor Berhasil', 'Berkas data jabatan sedang diunduh.', 'success')
  } catch {
- pushToast('Gagal Export', 'Terjadi kendala saat menyiapkan berkas ekspor.', 'error')
+ pushToast('Gagal Ekspor', 'Terjadi kendala saat menyiapkan berkas ekspor.', 'error')
  } finally {
  setIsExporting(false)
  }
@@ -710,7 +710,7 @@ export default function MasterJabatanPage() {
  : `${berhasilCount} berhasil, ${duplikatCount} data dilewati karena sudah ada.`
  pushToast(titleMsg, detailMsg, overwrite ? 'info' : 'warning')
  } else {
- pushToast('Import Data Berhasil', res?.message || `${berhasilCount} data jabatan berhasil diimpor.`, 'success')
+ pushToast('Impor Data Berhasil', res?.message || `${berhasilCount} data jabatan berhasil diimpor.`, 'success')
  }
 
  if (Array.isArray(resData.duplicates) && resData.duplicates.length > 0) {
@@ -863,7 +863,7 @@ export default function MasterJabatanPage() {
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="font-mono text-[10px] text-slate-400">{row.kode_jabatan || row.code}</span>
                 {isTrashed && (
-                  <span className="rounded bg-rose-100 px-1 py-0.2 text-[9px] font-bold text-rose-700">Terhapus</span>
+                  <span className="rounded bg-[#F2FBF7] px-1 py-0.2 text-[9px] font-bold text-rose-700">Terhapus</span>
                 )}
                 <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
                   • {row.jumlah_pegawai ?? 0} pegawai
@@ -917,7 +917,7 @@ export default function MasterJabatanPage() {
       render: (row) => (
         <div className="flex flex-col items-center gap-1.5">
           {row.terhapus ? (
-            <span className="inline-flex items-center rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:bg-rose-950/60 dark:text-rose-400">
+            <span className="inline-flex items-center rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-rose-950/60 dark:text-rose-400">
               Terhapus
             </span>
           ) : (
@@ -926,7 +926,7 @@ export default function MasterJabatanPage() {
           <span
             className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9px] font-bold border ${
               row.boleh_login
-                ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300'
+                ? 'border-emerald-200 bg-[#F2FBF7] text-emerald-700 dark:border-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300'
                 : 'border-emerald-200/80 bg-slate-100 text-slate-500 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300'
             }`}
           >
@@ -952,7 +952,7 @@ export default function MasterJabatanPage() {
  const isRestricted = isRowRestrictedForUser(row)
  const canSelect = isRowSelectableForBatchDelete(row)
  return (
- <div className={`rounded-xl border bg-white p-4 shadow-2xs dark:bg-card-dark ${selected ? 'ring-2 ring-emerald-500 bg-emerald-50/20' : ''} ${row.terhapus ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/20' : 'border-emerald-200/80 dark:border-emerald-800/60'}`}>
+ <div className={`rounded-xl border bg-white p-4 shadow-2xs dark:bg-card-dark ${selected ? 'ring-2 ring-emerald-500 bg-[#F2FBF7]' : ''} ${row.terhapus ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7]' : 'border-emerald-200/80 dark:border-emerald-800/60'}`}>
  <div className="flex items-start gap-3">
  {canSelect && onToggleSelect && (
  <div className="pt-2">
@@ -973,9 +973,9 @@ export default function MasterJabatanPage() {
  <p className="font-mono text-[10px] text-slate-400">{row.kode_jabatan || row.code}</p>
  </div>
  {row.terhapus ? (
- <span className="inline-flex items-center rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">Terhapus</span>
+ <span className="inline-flex items-center rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white">Terhapus</span>
  ) : isRestricted ? (
- <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">Dibatasi</span>
+ <span className="inline-flex items-center rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-amber-950/60 dark:text-amber-300">Dibatasi</span>
  ) : (
  <MasterStatusBadge active={row.status === 'Aktif' || row.is_active} inactiveLabel="Nonaktif" />
  )}
@@ -1193,12 +1193,12 @@ export default function MasterJabatanPage() {
  countLabel={`${Number(paginationInfo?.total || daftarJabatan.length).toLocaleString('id-ID')} Jabatan`}
  actions={
  <div className="flex items-center gap-1.5 sm:gap-2.5 max-w-full lg:shrink-0 self-start lg:self-auto flex-wrap">
-						<IconButton icon={Printer} tooltip="Cetak & Export Data Jabatan" variant="print" onClick={() => setPrintOptionModalOpen(true)} />
+						<IconButton icon={Printer} tooltip="Cetak & Ekspor Data Jabatan" variant="print" onClick={() => setPrintOptionModalOpen(true)} />
 						{canEditPosition && (
-							<IconButton icon={Upload1} tooltip="Import Data Jabatan (.csv, .xlsx)" variant="import" onClick={() => setIsImportModalOpen(true)} />
+							<IconButton icon={Upload1} tooltip="Impor Data Jabatan (.csv, .xlsx)" variant="import" onClick={() => setIsImportModalOpen(true)} />
 						)}
 						{canEditPosition && (
-							<IconButton icon={Download1} tooltip="Export Data Jabatan (.xlsx, .csv)" variant="export" onClick={() => setShowExportModal(true)} />
+							<IconButton icon={Download1} tooltip="Ekspor Data Jabatan (.xlsx, .csv)" variant="export" onClick={() => setShowExportModal(true)} />
 						)}
 
  {/* Tambah Jabatan Button (Vivid Emerald Squircle + Floating Tooltip) */}
@@ -1412,19 +1412,19 @@ export default function MasterJabatanPage() {
             <>
  {/* KPI Cards */}
  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
- <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-3 text-center dark:border-emerald-800/60 dark:bg-emerald-950/30">
+ <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3 text-center dark:border-emerald-800/60 dark:bg-emerald-950/30">
  <p className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">Baru</p>
  <p className="text-lg font-black text-emerald-700 dark:text-emerald-300 mt-0.5">{duplicateModalData.berhasil || 0}</p>
  </div>
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/50 p-3 text-center dark:border-emerald-800/60 dark:bg-amber-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 text-center dark:border-emerald-800/60 dark:bg-amber-950/30">
  <p className="text-[10px] font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider">Ditimpa</p>
  <p className="text-lg font-black text-amber-700 dark:text-amber-300 mt-0.5">{duplicateModalData.diperbarui || 0}</p>
  </div>
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/50 p-3 text-center dark:border-emerald-800/60 dark:bg-sky-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 text-center dark:border-emerald-800/60 dark:bg-sky-950/30">
  <p className="text-[10px] font-bold text-sky-800 dark:text-sky-300 uppercase tracking-wider">Dilewati</p>
  <p className="text-lg font-black text-sky-700 dark:text-sky-300 mt-0.5">{duplicateModalData.duplikat || 0}</p>
  </div>
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/50 p-3 text-center dark:border-emerald-800/60 dark:bg-rose-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 text-center dark:border-emerald-800/60 dark:bg-rose-950/30">
  <p className="text-[10px] font-bold text-rose-800 dark:text-rose-300 uppercase tracking-wider">Gagal</p>
  <p className="text-lg font-black text-rose-700 dark:text-rose-300 mt-0.5">{duplicateModalData.gagal || 0}</p>
  </div>
@@ -1460,8 +1460,8 @@ export default function MasterJabatanPage() {
  <span className={cn(
  "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold",
  dup.status === 'Ditimpa'
- ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
- : "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300"
+ ? "bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300"
+ : "bg-sky-600 text-white dark:bg-sky-950 dark:text-sky-300"
  )}>
  {dup.status}
  </span>
@@ -1622,8 +1622,8 @@ export default function MasterJabatanPage() {
           isOpen={showExportModal}
           onClose={() => setShowExportModal(false)}
           icon={Download}
-          title="Export Data Jabatan"
-          badge="Batch Export"
+          title="Ekspor Data Jabatan"
+          badge="Ekspor Massal"
           description="Pilih format berkas untuk mengekspor data master jabatan."
           maxWidth="max-w-md"
           footer={
@@ -1664,7 +1664,7 @@ export default function MasterJabatanPage() {
  onClick={() => setExportFormat(value)}
  className={`rounded-xl border p-4 text-left transition-all duration-200 cursor-pointer ${
  exportFormat === value
- ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/40'
+ ? 'border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/40'
  : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:border-emerald-800/60 dark:bg-slate-900/40'
  }`}
  >
@@ -1681,7 +1681,7 @@ export default function MasterJabatanPage() {
  ))}
  </div>
 
- <div className="p-3.5 rounded-xl bg-amber-50/70 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:border-emerald-800/60 text-xs text-amber-900 dark:text-amber-300 leading-relaxed">
+ <div className="p-3.5 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:border-emerald-800/60 text-xs text-amber-900 dark:text-amber-300 leading-relaxed">
  <p className="font-bold flex items-center gap-1.5 mb-0.5">
  <Sparkles className="size-3.5 text-amber-600 dark:text-amber-400" />
  Filter Ekspor Aktif
@@ -1740,7 +1740,7 @@ export default function MasterJabatanPage() {
           {pendingSaveData && (
             <>
  {/* Summary Card */}
- <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30">
+ <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30">
  <div className="flex items-center gap-3">
  <div className="flex size-10 items-center justify-center rounded-xl bg-white dark:bg-slate-900 shadow-xs border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-400">
  <FaBriefcase className="size-5" />
@@ -1814,7 +1814,7 @@ export default function MasterJabatanPage() {
           {deleteTarget && (
             <>
  {/* Summary Card */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/50 p-4 dark:border-emerald-800/60 dark:bg-rose-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-rose-950/30">
  <p className="text-xs font-black text-rose-900 dark:text-rose-200">
  {deleteTarget.nama_jabatan || deleteTarget.name}
  </p>
@@ -1829,7 +1829,7 @@ export default function MasterJabatanPage() {
  </div>
 
  {/* Danger Callout */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/80 p-3.5 text-xs text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-200 leading-relaxed">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 text-xs text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-200 leading-relaxed">
  <p className="font-bold flex items-center gap-1.5 mb-1">
  <AlertTriangle className="size-3.5 text-rose-600" />
  Perhatian
@@ -1884,7 +1884,7 @@ export default function MasterJabatanPage() {
           }
         >
  {/* Summary Card with List */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/50 p-4 dark:border-emerald-800/60 dark:bg-rose-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-rose-950/30">
  <p className="text-xs font-bold text-rose-950 dark:text-rose-200 mb-2">
  Daftar jabatan yang akan dihapus:
  </p>
@@ -1908,7 +1908,7 @@ export default function MasterJabatanPage() {
  </div>
 
  {/* Danger Callout */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/80 p-3.5 text-xs text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-200 leading-relaxed">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 text-xs text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-200 leading-relaxed">
  <p className="font-bold flex items-center gap-1.5 mb-1">
  <AlertTriangle className="size-3.5 text-rose-600" />
  Perhatian Hapus Massal
@@ -1962,7 +1962,7 @@ export default function MasterJabatanPage() {
           {restoreTarget && (
             <>
  {/* Summary Card */}
- <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30">
+ <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30">
  <p className="text-xs font-black text-emerald-900 dark:text-emerald-200">
  {restoreTarget.nama_jabatan || restoreTarget.name}
  </p>
@@ -1972,7 +1972,7 @@ export default function MasterJabatanPage() {
  </div>
 
  {/* Notice Callout */}
- <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/80 p-3.5 text-xs text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200 leading-relaxed">
+ <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3.5 text-xs text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200 leading-relaxed">
  <p className="font-bold flex items-center gap-1.5 mb-1">
  <Sparkles className="size-3.5 text-emerald-600" />
  Informasi Pemulihan

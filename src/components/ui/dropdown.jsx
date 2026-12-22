@@ -57,7 +57,7 @@ export function DropdownMenuItem({ className, onAction, onClick, onPress, ...pro
  onPress={handleSelect}
  onClick={handleSelect}
  className={cn(
- 'group flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 focus:bg-emerald-50 focus:text-emerald-700 outline-none transition-colors data-[disabled]:opacity-50 data-[disabled]:pointer-events-none dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white dark:focus:bg-slate-800 dark:focus:text-white',
+ 'group flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 focus:bg-[#F2FBF7] focus:text-emerald-700 outline-none transition-colors data-[disabled]:opacity-50 data-[disabled]:pointer-events-none dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white dark:focus:bg-slate-800 dark:focus:text-white',
  className
  )}
  />
@@ -80,7 +80,7 @@ export function DropdownMenuHeader({ className, ...props }) {
 export function DropdownMenuSeparator({ className, ...props }) {
  return (
  <HeroSeparator
- className={cn('h-px my-1 bg-emerald-50 dark:bg-emerald-950/40 border-none', className)}
+ className={cn('h-px my-1 bg-[#F2FBF7] dark:bg-emerald-950/40 border-none', className)}
  {...props}
  />
  )
@@ -88,28 +88,28 @@ export function DropdownMenuSeparator({ className, ...props }) {
 
 function getDropdownIconBadgeTone(label, isDanger) {
   if (isDanger) {
-    return 'bg-rose-50 text-rose-600 border-rose-200/80 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/60'
+    return 'bg-[#F2FBF7] text-rose-600 border-rose-200/80 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/60'
   }
   const l = typeof label === 'string' ? label.toLowerCase() : ''
   if (l.includes('lihat') || l.includes('detail') || l.includes('preview') || l.includes('view') || l.includes('mata')) {
-    return 'bg-sky-50 text-sky-600 border-sky-200/80 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/60'
+    return 'bg-[#F2FBF7] text-sky-600 border-sky-200/80 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/60'
   }
   if (l.includes('edit') || l.includes('ubah') || l.includes('perbarui') || l.includes('update')) {
-    return 'bg-amber-50 text-amber-600 border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/60'
+    return 'bg-[#F2FBF7] text-amber-600 border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/60'
   }
   if (l.includes('chat') || l.includes('pesan') || l.includes('wa') || l.includes('kontak') || l.includes('ortu') || l.includes('hubungi')) {
-    return 'bg-emerald-50 text-emerald-600 border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60'
+    return 'bg-[#F2FBF7] text-emerald-600 border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60'
   }
   if (l.includes('cetak') || l.includes('print') || l.includes('kartu') || l.includes('pdf') || l.includes('download') || l.includes('unduh')) {
-    return 'bg-indigo-50 text-indigo-600 border-indigo-200/80 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/60'
+    return 'bg-[#F2FBF7] text-indigo-600 border-indigo-200/80 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/60'
   }
   if (l.includes('pindah') || l.includes('mutasi') || l.includes('sync') || l.includes('riwayat') || l.includes('log') || l.includes('jadwal')) {
-    return 'bg-purple-50 text-purple-600 border-purple-200/80 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800/60'
+    return 'bg-[#F2FBF7] text-purple-600 border-purple-200/80 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800/60'
   }
   if (l.includes('hapus') || l.includes('delete') || l.includes('batal') || l.includes('keluar')) {
-    return 'bg-rose-50 text-rose-600 border-rose-200/80 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/60'
+    return 'bg-[#F2FBF7] text-rose-600 border-rose-200/80 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/60'
   }
-  return 'bg-teal-50 text-teal-600 border-teal-200/80 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800/60'
+  return 'bg-[#F2FBF7] text-teal-600 border-teal-200/80 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800/60'
 }
 
 /**
@@ -227,8 +227,8 @@ export function Dropdown({ trigger, items, align = 'right', className }) {
  className={cn(
  'group flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors text-left cursor-pointer focus:outline-none focus-visible:ring-2',
  item.danger
- ? 'text-rose-600 hover:bg-rose-50 hover:text-rose-700 focus-visible:ring-rose-600/30 focus-visible:bg-rose-50 focus-visible:text-rose-700 dark:text-rose-400 dark:hover:bg-rose-950/60 dark:hover:text-rose-300 dark:focus-visible:bg-rose-950/60 dark:focus-visible:text-rose-300'
- : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 focus-visible:ring-emerald-400/30 focus-visible:bg-emerald-50 focus-visible:text-emerald-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:bg-slate-800 dark:focus-visible:text-white',
+ ? 'text-rose-600 hover:bg-rose-50 hover:text-rose-700 focus-visible:ring-rose-600/30 focus-visible:bg-[#F2FBF7] focus-visible:text-rose-700 dark:text-rose-400 dark:hover:bg-rose-950/60 dark:hover:text-rose-300 dark:focus-visible:bg-rose-950/60 dark:focus-visible:text-rose-300'
+ : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 focus-visible:ring-emerald-400/30 focus-visible:bg-[#F2FBF7] focus-visible:text-emerald-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:bg-slate-800 dark:focus-visible:text-white',
  item.disabled && 'opacity-50 pointer-events-none'
  )}
  >

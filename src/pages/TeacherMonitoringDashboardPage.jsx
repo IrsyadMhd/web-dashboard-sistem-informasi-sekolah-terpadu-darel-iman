@@ -96,186 +96,6 @@ const itemVariants = {
  visible: { opacity: 1, y: 0, transition: { duration: 0.25 } },
 }
 
-// Modern HeroUI Card Color Schemes
-const MODERN_CARD_TONES = {
-  emerald: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-[#E6F8F3] via-[#E6F8F3]/30 to-white dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-emerald-400',
-    glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
-    iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-emerald-800 dark:text-emerald-300',
-    title: 'text-emerald-800 dark:text-emerald-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-emerald-700 dark:text-emerald-400 font-bold',
-    subtext: 'text-emerald-700 dark:text-emerald-400 font-bold',
-    cta: 'text-emerald-700 dark:text-emerald-400 font-bold',
-    divider: 'border-emerald-100 dark:border-emerald-900/60',
-  },
-  blue: {
-    card: 'rounded-[22px] border-2 border-sky-300 dark:border-sky-700/80 bg-gradient-to-b from-[#E0F2FE]/70 via-[#E0F2FE]/20 to-white dark:from-sky-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-sky-400',
-    glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
-    iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-sky-800 dark:text-sky-300',
-    title: 'text-sky-800 dark:text-sky-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-sky-700 dark:text-sky-400 font-bold',
-    subtext: 'text-sky-700 dark:text-sky-400 font-bold',
-    cta: 'text-sky-700 dark:text-sky-400 font-bold',
-    divider: 'border-sky-100 dark:border-sky-900/60',
-  },
-  sky: {
-    card: 'rounded-[22px] border-2 border-sky-300 dark:border-sky-700/80 bg-gradient-to-b from-[#E0F2FE]/70 via-[#E0F2FE]/20 to-white dark:from-sky-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-sky-400',
-    glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
-    iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-sky-800 dark:text-sky-300',
-    title: 'text-sky-800 dark:text-sky-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-sky-700 dark:text-sky-400 font-bold',
-    subtext: 'text-sky-700 dark:text-sky-400 font-bold',
-    cta: 'text-sky-700 dark:text-sky-400 font-bold',
-    divider: 'border-sky-100 dark:border-sky-900/60',
-  },
-  cyan: {
-    card: 'rounded-[22px] border-2 border-teal-300 dark:border-teal-700/80 bg-gradient-to-b from-[#CCFBF1]/70 via-[#CCFBF1]/20 to-white dark:from-teal-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-teal-400',
-    glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
-    iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-teal-800 dark:text-teal-300',
-    title: 'text-teal-800 dark:text-teal-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-teal-700 dark:text-teal-400 font-bold',
-    subtext: 'text-teal-700 dark:text-teal-400 font-bold',
-    cta: 'text-teal-700 dark:text-teal-400 font-bold',
-    divider: 'border-teal-100 dark:border-teal-900/60',
-  },
-  indigo: {
-    card: 'rounded-[22px] border-2 border-indigo-300 dark:border-indigo-700/80 bg-gradient-to-b from-[#E0E7FF]/70 via-[#E0E7FF]/20 to-white dark:from-indigo-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-indigo-400',
-    glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
-    iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-indigo-800 dark:text-indigo-300',
-    title: 'text-indigo-800 dark:text-indigo-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-indigo-700 dark:text-indigo-400 font-bold',
-    subtext: 'text-indigo-700 dark:text-indigo-400 font-bold',
-    cta: 'text-indigo-700 dark:text-indigo-400 font-bold',
-    divider: 'border-indigo-100 dark:border-indigo-900/60',
-  },
-  rose: {
-    card: 'rounded-[22px] border-2 border-rose-300 dark:border-rose-700/80 bg-gradient-to-b from-[#FFE4E6]/70 via-[#FFE4E6]/20 to-white dark:from-rose-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-rose-400',
-    glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
-    iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-rose-800 dark:text-rose-300',
-    title: 'text-rose-800 dark:text-rose-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-rose-700 dark:text-rose-400 font-bold',
-    subtext: 'text-rose-700 dark:text-rose-400 font-bold',
-    cta: 'text-rose-700 dark:text-rose-400 font-bold',
-    divider: 'border-rose-100 dark:border-rose-900/60',
-  },
-  amber: {
-    card: 'rounded-[22px] border-2 border-amber-300 dark:border-amber-700/80 bg-gradient-to-b from-[#FEF3C7]/70 via-[#FEF3C7]/20 to-white dark:from-amber-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-amber-400',
-    glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
-    iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-amber-800 dark:text-amber-300',
-    title: 'text-amber-800 dark:text-amber-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-amber-700 dark:text-amber-400 font-bold',
-    subtext: 'text-amber-700 dark:text-amber-400 font-bold',
-    cta: 'text-amber-700 dark:text-amber-400 font-bold',
-    divider: 'border-amber-100 dark:border-amber-900/60',
-  },
-  violet: {
-    card: 'rounded-[22px] border-2 border-purple-300 dark:border-purple-700/80 bg-gradient-to-b from-[#F3E8FF]/70 via-[#F3E8FF]/20 to-white dark:from-purple-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-purple-400',
-    glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
-    iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-purple-800 dark:text-purple-300',
-    title: 'text-purple-800 dark:text-purple-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-purple-700 dark:text-purple-400 font-bold',
-    subtext: 'text-purple-700 dark:text-purple-400 font-bold',
-    cta: 'text-purple-700 dark:text-purple-400 font-bold',
-    divider: 'border-purple-100 dark:border-purple-900/60',
-  },
-  purple: {
-    card: 'rounded-[22px] border-2 border-purple-300 dark:border-purple-700/80 bg-gradient-to-b from-[#F3E8FF]/70 via-[#F3E8FF]/20 to-white dark:from-purple-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-purple-400',
-    glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
-    iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-purple-800 dark:text-purple-300',
-    title: 'text-purple-800 dark:text-purple-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-purple-700 dark:text-purple-400 font-bold',
-    subtext: 'text-purple-700 dark:text-purple-400 font-bold',
-    cta: 'text-purple-700 dark:text-purple-400 font-bold',
-    divider: 'border-purple-100 dark:border-purple-900/60',
-  },
-  teal: {
-    card: 'rounded-[22px] border-2 border-teal-300 dark:border-teal-700/80 bg-gradient-to-b from-[#CCFBF1]/70 via-[#CCFBF1]/20 to-white dark:from-teal-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-teal-400',
-    glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
-    iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-teal-800 dark:text-teal-300',
-    title: 'text-teal-800 dark:text-teal-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-teal-700 dark:text-teal-400 font-bold',
-    subtext: 'text-teal-700 dark:text-teal-400 font-bold',
-    cta: 'text-teal-700 dark:text-teal-400 font-bold',
-    divider: 'border-teal-100 dark:border-teal-900/60',
-  },
-  slate: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
-    glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
-    iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-slate-800 dark:text-slate-300',
-    title: 'text-slate-800 dark:text-slate-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-slate-700 dark:text-slate-400 font-bold',
-    subtext: 'text-slate-700 dark:text-slate-400 font-bold',
-    cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-800/60',
-  },
-}
-
 function ModernTeacherKpiCard({
   icon: Icon,
   title,
@@ -519,16 +339,16 @@ export default function TeacherMonitoringDashboardPage() {
  return (
  <PageContainer maxW="7xl">
  <div className="space-y-6 animate-pulse pb-12">
- <div className="h-9 w-64 rounded-xl bg-emerald-50 dark:bg-emerald-950/40" />
- <div className="h-44 rounded-xl bg-emerald-50 dark:bg-emerald-950/40" />
+ <div className="h-9 w-64 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40" />
+ <div className="h-44 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40" />
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
  {[...Array(5)].map((_, i) => (
- <div key={i} className="h-36 rounded-xl bg-emerald-50 dark:bg-emerald-950/40" />
+ <div key={i} className="h-36 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40" />
  ))}
  </div>
  <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
- <div className="h-96 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 lg:col-span-2" />
- <div className="h-96 rounded-xl bg-emerald-50 dark:bg-emerald-950/40" />
+ <div className="h-96 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 lg:col-span-2" />
+ <div className="h-96 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40" />
  </div>
  </div>
  </PageContainer>
@@ -545,7 +365,7 @@ export default function TeacherMonitoringDashboardPage() {
 
  {error && (
  <motion.div variants={itemVariants}>
- <Alert status="error" className="rounded-xl border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 dark:border-emerald-800/60 dark:bg-rose-950/40">
+ <Alert status="error" className="rounded-xl border-2 border-rose-300 dark:border-rose-800/60 bg-white dark:bg-rose-950/40">
  <AlertCircle className="h-5 w-5 text-rose-600 dark:text-rose-400" />
  <div>
  <AlertTitle className="text-rose-800 dark:text-rose-200">Koneksi Terganggu</AlertTitle>
@@ -571,7 +391,7 @@ export default function TeacherMonitoringDashboardPage() {
    actions={
      <div className="flex flex-wrap items-center gap-3 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white/80 p-3 backdrop-blur-md dark:bg-slate-900/80 shadow-xs shrink-0">
        <div className="flex items-center gap-2.5">
-         <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">
+         <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
            <Clock className="h-4.5 w-4.5" />
          </div>
          <div>
@@ -621,7 +441,7 @@ export default function TeacherMonitoringDashboardPage() {
  type="button"
  title="Input Presensi Kelas Hari Ini"
  onClick={() => navigate('/portal-guru/workspace?tab=presensi')}
- className="flex size-10 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-700 hover:bg-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+ className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-xs"
  >
  <CheckCircle2 className="size-5" />
  </button>
@@ -636,7 +456,7 @@ export default function TeacherMonitoringDashboardPage() {
  type="button"
  title="Buka Modul & Materi Ajar"
  onClick={() => navigate('/portal-guru/workspace?tab=materi')}
- className="flex size-10 items-center justify-center rounded-xl bg-sky-100/90 text-sky-700 hover:bg-sky-200 dark:bg-sky-950/60 dark:text-sky-300 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+ className="flex size-10 items-center justify-center rounded-xl bg-sky-600 text-white hover:bg-sky-700 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-xs"
  >
  <BookOpen className="size-5" />
  </button>
@@ -651,7 +471,7 @@ export default function TeacherMonitoringDashboardPage() {
  type="button"
  title="Buka & Buat Tugas LMS"
  onClick={() => navigate('/portal-guru/workspace?tab=penugasan')}
- className="flex size-10 items-center justify-center rounded-xl bg-amber-100/90 text-amber-700 hover:bg-amber-200 dark:bg-amber-950/60 dark:text-amber-300 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+ className="flex size-10 items-center justify-center rounded-xl bg-amber-500 text-white hover:bg-amber-600 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-xs"
  >
  <FileText className="size-5" />
  </button>
@@ -666,7 +486,7 @@ export default function TeacherMonitoringDashboardPage() {
  type="button"
  title="Jurnal Setoran Tahfizh Santri"
  onClick={() => navigate('/portal-guru/workspace?tab=tahfizh')}
- className="flex size-10 items-center justify-center rounded-xl bg-indigo-100/90 text-indigo-700 hover:bg-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+ className="flex size-10 items-center justify-center rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-xs"
  >
  <BookmarkCheck className="size-5" />
  </button>
@@ -681,7 +501,7 @@ export default function TeacherMonitoringDashboardPage() {
  type="button"
  title="Segarkan Data Terkini"
  onClick={() => fetchDashboardData(true)}
- className="flex size-10 items-center justify-center rounded-xl bg-purple-100/90 text-purple-700 hover:bg-purple-200 dark:bg-purple-950/60 dark:text-purple-300 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+ className="flex size-10 items-center justify-center rounded-xl bg-purple-600 text-white hover:bg-purple-700 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-xs"
  >
  <RefreshCw className={`size-5 ${refreshing ? 'animate-spin' : ''}`} />
  </button>
@@ -690,13 +510,13 @@ export default function TeacherMonitoringDashboardPage() {
  </div>
  </div>
 
- {/* Tombol Workspace KBM Utama */}
+ {/* Tombol Ruang Kerja KBM Utama */}
  <Link
  to="/portal-guru/workspace"
  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-black shadow-sm transition cursor-pointer"
  >
  <Sparkles className="size-4" />
- <span>Workspace KBM</span>
+ <span>Ruang Kerja KBM</span>
  </Link>
  </div>
  </motion.div>
@@ -761,7 +581,7 @@ export default function TeacherMonitoringDashboardPage() {
  variants={itemVariants}
  className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-card-dark"
  >
- <div className="flex flex-wrap items-center justify-between gap-3 p-5 border-b border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-900/50">
+ <div className="flex flex-wrap items-center justify-between gap-3 p-5 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-slate-900/50">
  <div>
  <h2 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
  <CalendarDays className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
@@ -781,13 +601,13 @@ export default function TeacherMonitoringDashboardPage() {
 
  <div className="p-5 space-y-3">
  {schedulesToday.length === 0 ? (
- <div className="py-12 text-center rounded-xl border border-dashed border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/20">
- <Calendar className="mx-auto h-9 w-10 text-emerald-300 dark:text-emerald-600" />
+ <div className="py-12 text-center rounded-xl border border-dashed border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/20">
+ <Calendar className="mx-auto h-9 w-10 text-emerald-500 dark:text-emerald-400" />
  <p className="mt-2 text-xs font-bold text-slate-700 dark:text-slate-200">
  Tidak Ada Jadwal Mengajar Hari Ini
  </p>
  <p className="text-xs text-slate-400 mt-0.5">
- Anda dapat memeriksa jadwal pekanan atau merancang materi ajar di Workspace KBM.
+ Anda dapat memeriksa jadwal pekanan atau merancang materi ajar di Ruang Kerja KBM.
  </p>
  </div>
  ) : (
@@ -807,9 +627,9 @@ export default function TeacherMonitoringDashboardPage() {
  key={sch.id || idx}
  className={`group relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border p-4 transition-all duration-200 ${
  isNow
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-card-dark dark:border-emerald-800/60 dark:bg-emerald-950/40 shadow-xs'
+ ? 'border-emerald-300 dark:border-emerald-700 bg-white dark:bg-emerald-950/40 shadow-xs'
  : isPassed
- ? 'border-emerald-200/60 bg-slate-50/50 dark:border-emerald-800/60 dark:bg-slate-900/40 opacity-75'
+ ? 'border-emerald-200/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-slate-900/40 opacity-75'
  : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:border-emerald-700/80 dark:bg-slate-800/60'
  }`}
  >
@@ -817,10 +637,10 @@ export default function TeacherMonitoringDashboardPage() {
  <div
  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-black text-xs ${
  isNow
- ? 'bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm'
+ ? 'bg-emerald-600 text-white shadow-sm'
  : isPassed
- ? 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
- : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
+ ? 'bg-slate-600 text-white'
+ : 'bg-emerald-600 text-white'
  }`}
  >
  #{idx + 1}
@@ -830,7 +650,7 @@ export default function TeacherMonitoringDashboardPage() {
  <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
  {subjectName}
  </h3>
- <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 text-[10px] font-black text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-black text-white">
  {className}
  </span>
  {isNow && (
@@ -877,7 +697,7 @@ export default function TeacherMonitoringDashboardPage() {
  >
  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4">
  <div className="flex items-center gap-3">
- <div className="flex h-9 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 border-2 border-emerald-300 dark:bg-emerald-950/60 dark:border-emerald-700/80 dark:text-emerald-300 shadow-sm">
+ <div className="flex h-9 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
  <Heart className="h-5 w-5" />
  </div>
  <div>
@@ -885,7 +705,7 @@ export default function TeacherMonitoringDashboardPage() {
  <h2 className="text-base font-black text-slate-900 dark:text-white">
  Doa &amp; Dzikir Harian Pendidik
  </h2>
- <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+ <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white">
  Yaumiyah
  </span>
  </div>
@@ -938,7 +758,7 @@ export default function TeacherMonitoringDashboardPage() {
  return (
  <div className="mt-4 space-y-3">
  <div className="flex items-center justify-between">
- <span className="rounded-lg bg-teal-100 px-2 py-0.5 text-[10px] font-bold text-teal-800 dark:bg-teal-950/70 dark:text-teal-300">
+ <span className="rounded-lg bg-teal-600 px-2 py-0.5 text-[10px] font-bold text-white">
  {currentDoa.grup || 'Doa Harian'}
  </span>
  <button
@@ -962,14 +782,14 @@ export default function TeacherMonitoringDashboardPage() {
  </div>
 
  {/* Teks Arab */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-emerald-50/50 p-4 dark:border-emerald-200/80 dark:border-emerald-800/80 dark:bg-emerald-950/20">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-[#F2FBF7] p-4 dark:bg-emerald-950/20">
  <p className="text-right font-serif text-xl sm:text-2xl leading-loose font-normal text-slate-900 dark:text-white" dir="rtl">
  {currentDoa.ar}
  </p>
  </div>
 
  {/* Transliterasi & Terjemahan */}
- <div className="space-y-1.5 rounded-xl bg-white/80 p-3.5 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-slate-900/60 dark:border-emerald-800/60">
+ <div className="space-y-1.5 rounded-xl bg-white/80 p-3.5 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-slate-900/60">
  <p className="text-xs italic text-emerald-800 dark:text-emerald-300 font-medium">
  "{currentDoa.tr}"
  </p>
@@ -980,7 +800,7 @@ export default function TeacherMonitoringDashboardPage() {
 
  {/* Fadhilah / Keutamaan Hadits */}
  {currentDoa.tentang && (
- <div className="flex items-start gap-2 rounded-xl bg-amber-50/80 p-2.5 text-xs text-amber-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-200 dark:border-emerald-800/60">
+ <div className="flex items-start gap-2 rounded-xl bg-[#F2FBF7] p-2.5 text-xs text-amber-900 border border-amber-300 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200">
  <Sparkles className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
  <div>
  <span className="font-bold">Keutamaan &amp; Riwayat: </span>
@@ -1038,7 +858,7 @@ export default function TeacherMonitoringDashboardPage() {
  </ResponsiveContainer>
  ) : (
  <div className="flex flex-col items-center justify-center py-8 text-center text-xs text-slate-400">
- <Calendar className="mb-2 h-8 w-8 text-emerald-300 dark:text-emerald-600" />
+ <Calendar className="mb-2 h-8 w-8 text-emerald-500 dark:text-emerald-400" />
  <p className="font-semibold text-slate-500 dark:text-slate-400">Belum ada rekaman presensi mengajar</p>
  <p className="text-xs text-slate-400">Log kehadiran harian kelas akan ditampilkan di sini.</p>
  </div>
@@ -1143,7 +963,7 @@ export default function TeacherMonitoringDashboardPage() {
  <p className="text-xs text-slate-400 py-4 text-center">Belum ada pengumuman terbaru.</p>
  ) : (
  announcements.slice(0, 3).map((item, idx) => (
- <div key={item.id || idx} className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/30 p-3 dark:border-emerald-800/60 dark:bg-slate-900/50">
+ <div key={item.id || idx} className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 dark:bg-slate-900/50">
  <div className="flex items-center gap-1.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
  <Building2 className="h-3 w-3" /> {item.target_unit || foundationName}
  </div>

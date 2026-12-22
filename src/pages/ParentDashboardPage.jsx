@@ -1,3 +1,4 @@
+import PersonAvatar from '@/components/ui/PersonAvatar'
 import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import AppModal from '../components/app/AppModal'
@@ -313,16 +314,18 @@ export default function ParentDashboardPage() {
  onClick={() => setSelectedChildId(child.id)}
  className={`cursor-pointer rounded-xl border-2 p-3.5 transition-all ${
  isSelected
- ? 'border-slate-600 bg-emerald-50/70 shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/30'
+ ? 'border-slate-600 bg-[#F2FBF7] shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/30'
  : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:border-emerald-800/60 dark:bg-slate-900'
  }`}
  >
  <div className="flex items-center gap-3">
- <Avatar size="md">
- <AvatarFallback className={isSelected ? 'bg-[#059669] text-white font-bold' : 'bg-slate-100 text-slate-700'}>
- {child.name?.[0] || 'S'}
- </AvatarFallback>
- </Avatar>
+ <PersonAvatar
+ src={child.photo_url || child.avatar_url || child.foto}
+ name={child.name || 'Siswa'}
+ gender={child.jenis_kelamin || child.gender}
+ category="student"
+ size="md"
+ />
  <div className="flex-1 min-w-0">
  <div className="flex items-center justify-between">
  <h4 className=" text-xs font-bold text-slate-900 dark:text-white">
@@ -336,7 +339,7 @@ export default function ParentDashboardPage() {
  {child.class_name || '-'} • NIS: {child.nis || '-'}
  </p>
  <div className="mt-1 flex flex-wrap items-center justify-between gap-1">
- <span className="inline-block rounded-md bg-emerald-100/80 px-1.5 py-0.5 text-[9px] font-bold text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
+ <span className="inline-block rounded-md bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold text-white dark:bg-emerald-900/50 dark:text-emerald-300">
  {child.unit_name || 'Unit Pendidikan'}
  </span>
  <span className="font-mono text-[9px] font-bold text-emerald-900 dark:text-emerald-300 bg-white dark:bg-slate-800 border border-emerald-200/80 dark:border-emerald-800/60 px-1.5 py-0.5 rounded">
@@ -362,13 +365,13 @@ export default function ParentDashboardPage() {
  onClick={() => setActiveModal('attendance')}
  role="button"
  tabIndex={0}
- className="group flex flex-col justify-between h-full p-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500 !bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:border-emerald-800/60 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer"
+ className="group flex flex-col justify-between h-full p-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500 bg-white hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:border-emerald-800/60 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer"
  >
  <div className="flex items-center justify-between gap-2 mb-3">
  <div className="size-10 sm:size-11 rounded-xl flex items-center justify-center shrink-0 !bg-emerald-600 !text-white">
  <CalendarCheck className="size-5 sm:size-6" />
  </div>
- <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+ <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white dark:bg-emerald-900/60 dark:text-emerald-300">
  {dashboardData?.kpi?.attendance_rate != null ? `${dashboardData.kpi.attendance_rate}%` : '100%'}
  </span>
  </div>
@@ -400,13 +403,13 @@ export default function ParentDashboardPage() {
  onClick={() => setActiveModal('tahfizh')}
  role="button"
  tabIndex={0}
- className="group flex flex-col justify-between h-full p-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500 !bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:border-emerald-800/60 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer"
+ className="group flex flex-col justify-between h-full p-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500 bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:border-emerald-800/60 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer"
  >
  <div className="flex items-center justify-between gap-2 mb-3">
  <div className="size-10 sm:size-11 rounded-xl flex items-center justify-center shrink-0 !bg-emerald-600 !text-white">
  <BookOpen className="size-5 sm:size-6" />
  </div>
- <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300">
+ <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-sky-600 text-white dark:bg-sky-900/60 dark:text-sky-300">
  {dashboardData?.latest_tahfizh?.juz ? `Juz ${dashboardData.latest_tahfizh.juz}` : (tahfizhData?.target_juz ? `Juz ${tahfizhData.target_juz}` : (dashboardData?.kpi?.total_tahfizh_ayat > 0 ? `${dashboardData.kpi.total_tahfizh_ayat} Ayat` : 'Tahfizh'))}
  </span>
  </div>
@@ -438,13 +441,13 @@ export default function ParentDashboardPage() {
  onClick={() => setActiveModal('grades')}
  role="button"
  tabIndex={0}
- className="group flex flex-col justify-between h-full p-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500 !bg-teal-100/90 hover:!bg-teal-200/70 dark:!bg-teal-950/50 dark:border-emerald-800/60 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer"
+ className="group flex flex-col justify-between h-full p-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500 bg-white hover:!bg-teal-200/70 dark:!bg-teal-950/50 dark:border-emerald-800/60 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer"
  >
  <div className="flex items-center justify-between gap-2 mb-3">
  <div className="size-10 sm:size-11 rounded-xl flex items-center justify-center shrink-0 !bg-teal-600 !text-white">
  <Award className="size-5 sm:size-6" />
  </div>
- <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300">
+ <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-teal-600 text-white dark:bg-teal-900/60 dark:text-teal-300">
  {gradesSummary.passed > 0 ? `${gradesSummary.passed} Mapel Tuntas` : (gradesSummary.total > 0 ? `${gradesSummary.total} Mapel` : 'Penilaian')}
  </span>
  </div>
@@ -470,13 +473,13 @@ export default function ParentDashboardPage() {
  onClick={() => setActiveModal('notes')}
  role="button"
  tabIndex={0}
- className="group flex flex-col justify-between h-full p-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500 !bg-violet-100/90 hover:!bg-violet-200/70 dark:!bg-violet-950/50 dark:border-emerald-800/60 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer"
+ className="group flex flex-col justify-between h-full p-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500 bg-white hover:!bg-violet-200/70 dark:!bg-violet-950/50 dark:border-emerald-800/60 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer"
  >
  <div className="flex items-center justify-between gap-2 mb-3">
  <div className="size-10 sm:size-11 rounded-xl flex items-center justify-center shrink-0 !bg-violet-600 !text-white">
  <BookOpenCheck className="size-5 sm:size-6" />
  </div>
- <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-violet-100 text-violet-800 dark:bg-violet-900/60 dark:text-violet-300">
+ <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-violet-600 text-white dark:bg-violet-900/60 dark:text-violet-300">
  {studentNotes.length} Catatan
  </span>
  </div>
@@ -506,13 +509,13 @@ export default function ParentDashboardPage() {
  onClick={() => setActiveModal('bills')}
  role="button"
  tabIndex={0}
- className="group flex flex-col justify-between h-full p-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500 !bg-amber-100/90 hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:border-emerald-800/60 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer"
+ className="group flex flex-col justify-between h-full p-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500 bg-white hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:border-emerald-800/60 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer"
  >
  <div className="flex items-center justify-between gap-2 mb-3">
  <div className="size-10 sm:size-11 rounded-xl flex items-center justify-center shrink-0 !bg-amber-600 !text-white">
  <CreditCard className="size-5 sm:size-6" />
  </div>
- <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">
+ <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-white dark:bg-amber-900/60 dark:text-amber-300">
  {billSummary.totalUnpaid > 0 ? 'Tertunggak' : 'Lunas'}
  </span>
  </div>
@@ -551,7 +554,7 @@ export default function ParentDashboardPage() {
  <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:border-emerald-800/60 dark:bg-[#1B2433] overflow-hidden">
  <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/80 bg-slate-50/50 dark:bg-slate-900/50 p-4 sm:p-5">
  <div className="flex items-center gap-2.5">
- <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300">
+ <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2FBF7] text-teal-700 dark:bg-teal-950 dark:text-teal-300">
  <Award className="h-4 w-4" />
  </div>
  <div>
@@ -599,7 +602,7 @@ export default function ParentDashboardPage() {
  <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:border-emerald-800/60 dark:bg-[#1B2433] overflow-hidden">
  <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/80 bg-slate-50/50 dark:bg-slate-900/50 p-4 sm:p-5">
  <div className="flex items-center gap-2.5">
- <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300">
+ <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2FBF7] text-amber-700 dark:bg-amber-950 dark:text-amber-300">
  <ClipboardList className="h-4 w-4" />
  </div>
  <div>
@@ -652,7 +655,7 @@ export default function ParentDashboardPage() {
  <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:border-emerald-800/60 dark:bg-[#1B2433] overflow-hidden">
  <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/80 bg-slate-50/50 dark:bg-slate-900/50 p-4 sm:p-5">
  <div className="flex items-center gap-2.5">
- <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+ <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2FBF7] text-blue-700 dark:bg-blue-950 dark:text-blue-300">
  <BookOpen className="h-4 w-4" />
  </div>
  <div>
@@ -672,7 +675,7 @@ export default function ParentDashboardPage() {
  </div>
 
  <div className="p-4 sm:p-5 space-y-3">
- <div className="rounded-xl bg-blue-50/70 p-3.5 text-xs dark:bg-blue-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="rounded-xl bg-[#F2FBF7] p-3.5 text-xs dark:bg-blue-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
  <div className="flex items-center justify-between">
  <span className="font-bold text-blue-950 dark:text-blue-200">Target Kurikulum:</span>
  <span className="font-black text-blue-800 dark:text-blue-300">
@@ -714,7 +717,7 @@ export default function ParentDashboardPage() {
  <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:border-emerald-800/60 dark:bg-[#1B2433] overflow-hidden">
  <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/80 bg-slate-50/50 dark:bg-slate-900/50 p-4 sm:p-5">
  <div className="flex items-center gap-2.5">
- <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
  <CheckSquare className="h-4 w-4" />
  </div>
  <div>
@@ -770,7 +773,7 @@ export default function ParentDashboardPage() {
  <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:border-emerald-800/60 dark:bg-[#1B2433] overflow-hidden">
  <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/80 bg-slate-50/50 dark:bg-slate-900/50 p-4 sm:p-5">
  <div className="flex items-center gap-2.5">
- <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300">
+ <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2FBF7] text-teal-700 dark:bg-teal-950 dark:text-teal-300">
  <Clock className="h-4 w-4" />
  </div>
  <div>
@@ -787,7 +790,7 @@ export default function ParentDashboardPage() {
  {todayTimeline.length > 0 ? (
  todayTimeline.slice(0, 4).map((act, idx) => (
  <div key={act.id || idx} className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 p-2.5 text-xs dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-800/40">
- <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
  <CheckCircle2 className="h-3.5 w-3.5" />
  </div>
  <div className="flex-1 min-w-0">
@@ -797,8 +800,8 @@ export default function ParentDashboardPage() {
  </div>
  <p className="text-xs text-slate-500 truncate">{act.description || act.subtitle}</p>
  {(act.keterangan || act.notes) && (
- <div className="mt-1 flex items-start gap-1 rounded bg-amber-50 px-2 py-0.5 text-[10px] text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
- <AlertCircle className="mt-0.5 h-3 w-3 shrink-0 text-amber-500" />
+ <div className="mt-1 flex items-start gap-1 rounded bg-amber-500 px-2 py-0.5 text-[10px] text-white dark:bg-amber-950/40 dark:text-amber-300">
+ <AlertCircle className="mt-0.5 h-3 w-3 shrink-0 text-white" />
  <span className="truncate"><strong>{act.badge_label?.toLowerCase().includes('lambat') || act.status?.toLowerCase().includes('lambat') ? 'Alasan Terlambat: ' : 'Catatan: '}</strong>{act.keterangan || act.notes}</span>
  </div>
  )}
@@ -818,7 +821,7 @@ export default function ParentDashboardPage() {
  <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:border-emerald-800/60 dark:bg-[#1B2433] overflow-hidden">
  <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/80 bg-slate-50/50 dark:bg-slate-900/50 p-4 sm:p-5">
  <div className="flex items-center gap-2.5">
- <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-50 text-purple-700 dark:bg-purple-950 dark:text-purple-300">
+ <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2FBF7] text-purple-700 dark:bg-purple-950 dark:text-purple-300">
  <BookOpenCheck className="h-4 w-4" />
  </div>
  <div>
@@ -865,7 +868,7 @@ export default function ParentDashboardPage() {
  <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:border-emerald-800/60 dark:bg-[#1B2433] overflow-hidden">
  <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/80 bg-slate-50/50 dark:bg-slate-900/50 p-4 sm:p-5">
  <div className="flex items-center gap-2.5">
- <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300">
+ <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2FBF7] text-amber-700 dark:bg-amber-950 dark:text-amber-300">
  <CreditCard className="h-4 w-4" />
  </div>
  <div>
@@ -961,13 +964,13 @@ export default function ParentDashboardPage() {
  <div className="space-y-4">
  {/* KPI Presensi Bar */}
  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
- <div className="rounded-xl bg-emerald-50/70 p-3 dark:bg-emerald-950/30">
+ <div className="rounded-xl bg-[#F2FBF7] p-3 dark:bg-emerald-950/30">
  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Tingkat Kehadiran:</span>
  <p className="mt-1 text-base font-black text-emerald-800 dark:text-emerald-300">
  {dashboardData?.kpi?.attendance_rate != null ? `${dashboardData.kpi.attendance_rate}%` : 'Aktif 100%'}
  </p>
  </div>
- <div className="rounded-xl bg-teal-50/70 p-3 dark:bg-teal-950/30">
+ <div className="rounded-xl bg-[#F2FBF7] p-3 dark:bg-teal-950/30">
  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Aktivitas Hari Ini:</span>
  <p className="mt-1 text-base font-black text-teal-800 dark:text-teal-300">
  {todayTimeline.length} Sesi
@@ -988,7 +991,7 @@ export default function ParentDashboardPage() {
  {todayTimeline.length > 0 ? (
  todayTimeline.map((act, idx) => (
  <div key={act.id || idx} className="flex items-start gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 p-3 text-xs dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-800/40">
- <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
  <CheckCircle2 className="h-4 w-4" />
  </div>
  <div className="flex-1 min-w-0">
@@ -998,7 +1001,7 @@ export default function ParentDashboardPage() {
  </div>
  <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">{act.description || act.subtitle}</p>
  {(act.keterangan || act.notes) && (
- <div className="mt-1.5 flex items-start gap-1.5 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/80 p-2 text-xs text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+ <div className="mt-1.5 flex items-start gap-1.5 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-2 text-xs text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-200">
  <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
  <div>
  <span className="font-semibold text-amber-800 dark:text-amber-300">
@@ -1012,12 +1015,12 @@ export default function ParentDashboardPage() {
  {(act.status || act.badge_label) && (
  <span className={`mt-1.5 inline-block rounded px-2 py-0.5 text-[9px] font-bold uppercase ${
  (act.badge_type === 'amber' || act.status === 'terlambat' || act.badge_label?.toLowerCase().includes('lambat'))
- ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300'
+ ? 'bg-amber-500 text-white dark:bg-amber-900/60 dark:text-amber-300'
  : (act.badge_type === 'red' || act.status === 'alpa')
- ? 'bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300'
+ ? 'bg-rose-600 text-white dark:bg-rose-900/60 dark:text-rose-300'
  : (act.badge_type === 'blue' || act.status === 'sakit')
- ? 'bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300'
- : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300'
+ ? 'bg-sky-600 text-white dark:bg-sky-900/60 dark:text-sky-300'
+ : 'bg-emerald-600 text-white dark:bg-emerald-900/60 dark:text-emerald-300'
  }`}>
  {act.badge_label || act.status}
  </span>
@@ -1039,7 +1042,7 @@ export default function ParentDashboardPage() {
  {activeModal === 'tahfizh' && (
  <div className="space-y-4">
  {/* Ringkasan Target */}
- <div className="rounded-xl bg-blue-50/70 p-4 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/30 dark:border-emerald-800/60">
+ <div className="rounded-xl bg-[#F2FBF7] p-4 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/30 dark:border-emerald-800/60">
  <div className="flex flex-wrap items-center justify-between gap-2">
  <div>
  <span className="text-[10px] font-bold uppercase text-blue-800/70 dark:text-blue-300/70">Target Semester:</span>
@@ -1096,11 +1099,11 @@ export default function ParentDashboardPage() {
  <div className="space-y-4">
  {/* Summary Bar */}
  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
- <div className="rounded-xl bg-teal-50 p-3 dark:bg-teal-950/30 text-center">
+ <div className="rounded-xl bg-[#F2FBF7] p-3 dark:bg-teal-950/30 text-center">
  <span className="text-[10px] font-bold text-slate-500 uppercase">Rata-Rata:</span>
  <p className="text-lg font-black text-teal-700 dark:text-teal-300">{gradesSummary.average}</p>
  </div>
- <div className="rounded-xl bg-emerald-50 p-3 dark:bg-emerald-950/30 text-center">
+ <div className="rounded-xl bg-[#F2FBF7] p-3 dark:bg-emerald-950/30 text-center">
  <span className="text-[10px] font-bold text-slate-500 uppercase">Tertinggi:</span>
  <p className="text-lg font-black text-emerald-700 dark:text-emerald-300">{gradesSummary.highest}</p>
  </div>
@@ -1176,7 +1179,7 @@ export default function ParentDashboardPage() {
  <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-4 shadow-md shadow-emerald-500/10 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900 dark:border-emerald-700/80">
  <div className="flex items-start justify-between gap-2">
  <div>
- <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/60 px-2 py-0.5 rounded-full uppercase">
+ <span className="text-[10px] font-bold text-white dark:text-emerald-300 bg-emerald-600 dark:bg-emerald-900/60 px-2 py-0.5 rounded-full uppercase">
  Bank Syariah Indonesia (BSI)
  </span>
  <h4 className="text-xs font-bold text-slate-900 dark:text-white mt-1">
@@ -1224,8 +1227,8 @@ export default function ParentDashboardPage() {
  key={b.id}
  className={`rounded-xl border p-3.5 text-xs space-y-2 transition-all ${
  isPaid
- ? 'bg-emerald-50/70 border-emerald-200/90 border-l-4 border-l-emerald-600 dark:border-emerald-800/60 dark:bg-emerald-950/25'
- : 'bg-amber-50/70 border-emerald-200/80 border-l-4 border-l-amber-500 dark:border-emerald-800/60 dark:bg-amber-950/25'
+ ? 'bg-[#F2FBF7] border-emerald-200/90 border-l-4 border-l-emerald-600 dark:border-emerald-800/60 dark:bg-emerald-950/25'
+ : 'bg-[#F2FBF7] border-emerald-200/80 border-l-4 border-l-amber-500 dark:border-emerald-800/60 dark:bg-amber-950/25'
  }`}
  >
  <div className="flex items-start justify-between">

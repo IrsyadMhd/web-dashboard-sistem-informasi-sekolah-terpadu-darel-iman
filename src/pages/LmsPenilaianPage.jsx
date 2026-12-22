@@ -8,6 +8,7 @@ import {
 import {
   useToast
 } from '../components/app/ToastProvider'
+import PersonAvatar from '@/components/ui/PersonAvatar'
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import {
   Navigate
@@ -19,6 +20,7 @@ import {
 import {
   useAuthStore
 } from '../stores/authStore'
+import { usePengaturanStore } from '../stores/pengaturanStore'
 import {
   Award,
   BookOpen,
@@ -156,7 +158,7 @@ function HarmonizedBatchExportModal({
  <AppModal
  isOpen={isOpen}
  onClose={onClose}
- title={`Export Data ${moduleTitle}`}
+ title={`Ekspor Data ${moduleTitle}`}
  badge="Unduh Data"
  description="Pilih format berkas untuk mengekspor data sesuai filter aktif."
  icon={Download}
@@ -196,7 +198,7 @@ function HarmonizedBatchExportModal({
  onClick={() => setExportFormat(value)}
  className={`rounded-xl border p-4 text-left transition-all duration-200 cursor-pointer ${
  exportFormat === value
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/40'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/40'
  : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:border-emerald-800/60 dark:bg-slate-900/40'
  }`}
  >
@@ -213,7 +215,7 @@ function HarmonizedBatchExportModal({
  ))}
  </div>
 
- <div className="p-3.5 rounded-xl bg-amber-50/70 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:border-emerald-800/60 text-xs text-amber-900 dark:text-amber-300 leading-relaxed">
+ <div className="p-3.5 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:border-emerald-800/60 text-xs text-amber-900 dark:text-amber-300 leading-relaxed">
  <p className="font-bold flex items-center gap-1.5 mb-0.5">
  <Sparkles className="size-3.5 text-amber-600 dark:text-amber-400" />
  Filter Ekspor Aktif
@@ -265,7 +267,7 @@ function HarmonizedDeleteModal({ isOpen, onClose, onConfirm, item, isSubmitting 
  Apakah Anda yakin ingin menghapus data rekap penilaian siswa ini? Tindakan ini tidak dapat dibatalkan.
  </p>
 
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/50 p-3.5 dark:border-emerald-800/60 dark:bg-rose-950/20">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-rose-950/20">
  <p className="text-xs font-black text-rose-950 dark:text-rose-100">
  {item?.student?.full_name || 'Siswa'}
  </p>
@@ -304,8 +306,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -320,8 +322,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -336,8 +338,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -352,8 +354,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -368,8 +370,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -384,8 +386,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -400,8 +402,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -416,8 +418,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -432,8 +434,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -448,8 +450,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -464,8 +466,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -841,17 +843,19 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  }
 
  if (format === 'print') {
+ const appLabel = usePengaturanStore.getState()?.pengaturan?.application_name || usePengaturanStore.getState()?.pengaturan?.school_name || 'Sistem Akademik'
  printCleanTable({
  title: 'Laporan Rekap Buku Nilai Akademik',
- subtitle: `Dicetak ${targetList.length} Siswa | Dareliman Edu`,
+ subtitle: `Dicetak ${targetList.length} Siswa | ${appLabel}`,
  columns,
  data: targetList,
  })
  } else if (format === 'pdf') {
+ const appLabel = usePengaturanStore.getState()?.pengaturan?.application_name || usePengaturanStore.getState()?.pengaturan?.school_name || 'Sistem Akademik'
  downloadPdfTable({
  filename: 'rekap-buku-nilai-terpilih.pdf',
  title: 'Laporan Rekap Buku Nilai Akademik',
- subtitle: `Dicetak ${targetList.length} Siswa | Dareliman Edu`,
+ subtitle: `Dicetak ${targetList.length} Siswa | ${appLabel}`,
  columns,
  data: targetList,
  })
@@ -1159,11 +1163,11 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  data: rows,
  })
 
- pushToast('Export Berhasil', `Data nilai berhasil diekspor dalam format .${format}`, 'success')
+ pushToast('Ekspor Berhasil', `Data nilai berhasil diekspor dalam format .${format}`, 'success')
  setIsExportModalOpen(false)
  } catch (err) {
  console.error('Export error:', err)
- pushToast('Export Gagal', 'Terjadi kesalahan saat mengekspor data.', 'error')
+ pushToast('Ekspor Gagal', 'Terjadi kesalahan saat mengekspor data.', 'error')
  } finally {
  setIsExporting(false)
  }
@@ -1398,7 +1402,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <div className="relative overflow-hidden rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 dark:border-emerald-800/60 bg-white p-5 sm:p-6 shadow-sm dark:bg-[#1B2433] space-y-4">
  <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-3">
  <h3 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
- <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
+ <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
  <Settings className="w-4 h-4" />
  </div>
  Pengaturan Bobot Rumus Penilaian (Nilai Akhir)
@@ -1406,8 +1410,8 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <span
  className={`px-3 py-1 rounded-full text-xs font-bold ${
  totalWeightSum === 100
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
- : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
+ : 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300'
  }`}
  >
  Total Bobot: {totalWeightSum}% {totalWeightSum === 100 ? '✓ (Ideal 100%)' : '(Disarankan 100%)'}
@@ -1497,7 +1501,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <div>
  <div className="flex items-center justify-between gap-3 mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
  <div className="flex items-center gap-3 min-w-0">
- <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm shrink-0">
+ <div className="flex size-10 items-center justify-center rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm shrink-0">
  <BarChart2 className="size-5" />
  </div>
  <div className="min-w-0">
@@ -1554,7 +1558,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <div>
  <div className="flex items-center justify-between gap-3 mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
  <div className="flex items-center gap-3 min-w-0">
- <div className="flex size-10 items-center justify-center rounded-xl bg-sky-50 border-2 border-sky-300 text-sky-600 dark:bg-sky-950/60 dark:border-sky-800/60 dark:text-sky-300 shadow-sm shrink-0">
+ <div className="flex size-10 items-center justify-center rounded-xl bg-[#F2FBF7] border-2 border-sky-300 text-sky-600 dark:bg-sky-950/60 dark:border-sky-800/60 dark:text-sky-300 shadow-sm shrink-0">
  <Award className="size-5" />
  </div>
  <div className="min-w-0">
@@ -1629,11 +1633,11 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  aria-labelledby="penilaian-table-title"
  >
  {/* Datatable 3-Row Toolbar */}
- <div className="flex flex-col gap-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/20 px-5 py-4 sm:px-6 md:px-8 dark:border-emerald-800/60 print:hidden">
+ <div className="flex flex-col gap-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/20 px-5 py-4 sm:px-6 md:px-8 dark:border-emerald-800/60 print:hidden">
  {/* Row 1: Title di kiri, action buttons di kanan — responsive stack mobile */}
  <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3">
  <div className="flex items-center gap-3 min-w-0">
- <div className="flex size-10 sm:size-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs">
+ <div className="flex size-10 sm:size-11 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs">
  <Award className="size-5" strokeWidth={2.2} />
  </div>
  <div className="min-w-0">
@@ -1641,7 +1645,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <h3 id="penilaian-table-title" className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
  Daftar Rekap Buku Nilai Siswa
  </h3>
- <span className="inline-flex items-center rounded-full bg-emerald-100/90 px-2 py-0.5 text-xs font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-extrabold text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
  {pagination.total || dataList.length} Rekap
  </span>
  </div>
@@ -1657,9 +1661,9 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
               onPrint={openPrintFilterModal}
               printLabel="Cetak & Export"
               onImport={() => setIsImportModalOpen(true)}
-              importLabel="Import Data Nilai"
+              importLabel="Impor Data Nilai"
               onExport={() => setIsExportModalOpen(true)}
-              exportLabel="Export Data Nilai"
+              exportLabel="Ekspor Data Nilai"
               onAdd={() => handleOpenModal()}
               addLabel="Tambah / Override Nilai"
               extraActions={[
@@ -1721,9 +1725,9 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  ) : (
  <div
  title="Terkunci: Menampilkan data khusus unit wewenang Anda"
- className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50 text-xs font-bold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-200"
+ className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-600 text-xs font-bold text-white dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-200"
  >
- <School className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+ <School className="size-3.5 text-white dark:text-emerald-400" />
  <span>{userUnitName}</span>
  <Lock className="size-3 text-emerald-500 ml-0.5 opacity-80" />
  </div>
@@ -1779,7 +1783,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <button
  type="button"
  onClick={handleResetFilters}
- className="shrink-0 inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 hover:text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/60 transition cursor-pointer"
+ className="shrink-0 inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 hover:text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/60 transition cursor-pointer"
  >
  <RotateCcw className="size-3.5 text-emerald-700 dark:text-emerald-400" />
  <span>Atur Ulang Filter</span>
@@ -1796,7 +1800,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </div>
  ) : dataList.length === 0 ? (
  <div className="p-12 text-center space-y-3">
- <div className="size-14 rounded-2xl bg-emerald-50 border-2 border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-800/60 flex items-center justify-center mx-auto text-emerald-500">
+ <div className="size-14 rounded-2xl bg-[#F2FBF7] border-2 border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-800/60 flex items-center justify-center mx-auto text-emerald-500">
  <Award className="size-7" />
  </div>
  <h3 className="text-base font-extrabold text-slate-800 dark:text-slate-200">Belum Ada Data Penilaian</h3>
@@ -1824,11 +1828,13 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-4 shadow-xs dark:border-emerald-700/80 dark:bg-[#1B2433]"
  >
  <div className="flex items-start gap-3">
- <Avatar size="md">
- <AvatarFallback className="bg-emerald-100 text-emerald-800 font-bold">
- {(item.student?.full_name || 'S').charAt(0)}
- </AvatarFallback>
- </Avatar>
+ <PersonAvatar
+ src={item.student?.photo_url || item.student?.avatar_url}
+ name={item.student?.full_name || 'Siswa'}
+ gender={item.student?.jenis_kelamin || item.student?.gender}
+ category="student"
+ size="md"
+ />
  <div className="min-w-0 flex-1">
  <div className="flex items-start justify-between gap-2">
  <div>
@@ -1941,11 +1947,13 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <HoverCard>
  <HoverCardTrigger asChild>
  <div className="cursor-pointer group flex items-center gap-3">
- <Avatar size="sm">
- <AvatarFallback className="bg-emerald-100 text-emerald-800 text-xs font-bold">
- {(item.student?.full_name || 'S').charAt(0)}
- </AvatarFallback>
- </Avatar>
+ <PersonAvatar
+ src={item.student?.photo_url || item.student?.avatar_url}
+ name={item.student?.full_name || 'Siswa'}
+ gender={item.student?.jenis_kelamin || item.student?.gender}
+ category="student"
+ size="sm"
+ />
  <div>
  <div className="font-extrabold text-sm text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors border-b border-dashed border-transparent group-hover:border-emerald-300 dark:hover:border-emerald-200/80">
  {item.student?.full_name || 'Siswa'}
@@ -1956,15 +1964,17 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </HoverCardTrigger>
  <HoverCardContent className="w-64 p-3.5 bg-white dark:bg-[#1B2433] rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xl z-50">
  <div className="flex items-center gap-3">
- <Avatar size="md">
- <AvatarFallback className="bg-emerald-100 text-emerald-800 font-bold">
- {(item.student?.full_name || 'S').charAt(0)}
- </AvatarFallback>
- </Avatar>
+ <PersonAvatar
+ src={item.student?.photo_url || item.student?.avatar_url}
+ name={item.student?.full_name || 'Siswa'}
+ gender={item.student?.jenis_kelamin || item.student?.gender}
+ category="student"
+ size="md"
+ />
  <div>
  <h4 className="font-bold text-sm text-slate-900 dark:text-white">{item.student?.full_name}</h4>
  <p className="text-xs text-slate-500">NIS: {item.student?.nis || '-'}</p>
- <span className="inline-block mt-1 text-[10px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold dark:bg-emerald-950/50 dark:text-emerald-300">
+ <span className="inline-block mt-1 text-[10px] px-2 py-0.5 rounded bg-emerald-600 text-white font-semibold dark:bg-emerald-950/50 dark:text-emerald-300">
  {item.kelas?.nama_kelas || 'Kelas'}
  </span>
  </div>
@@ -2115,7 +2125,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <form id="lms-penilaian-form" onSubmit={handleFormSubmit} className="space-y-4">
  {/* Siswa Identifier info if editing, selector if adding new */}
  {editingItem ? (
- <div className="p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border-2 border-[#b6f6d9] dark:border-emerald-700/80 flex items-center justify-between gap-3 text-xs">
+ <div className="p-3.5 rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/30 border-2 border-[#b6f6d9] dark:border-emerald-700/80 flex items-center justify-between gap-3 text-xs">
  <div>
  <span className="font-extrabold text-slate-900 dark:text-white block">
  {editingItem.student?.full_name}
@@ -2238,7 +2248,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </div>
 
  {/* Live calculation preview */}
- <div className="p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border-2 border-[#b6f6d9] dark:border-emerald-700/80 flex items-center justify-between text-xs">
+ <div className="p-3.5 rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/30 border-2 border-[#b6f6d9] dark:border-emerald-700/80 flex items-center justify-between text-xs">
  <div className="flex items-center gap-2.5">
  <div className="flex size-8 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
  <Calculator className="size-4" />
@@ -2305,7 +2315,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  Apakah Anda yakin ingin {editingItem ? 'memperbarui' : 'menyimpan'} data rekap penilaian siswa ini ke dalam buku nilai akademik?
  </p>
 
- <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+ <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/20">
  <div className="flex items-center justify-between mb-1">
  <span className="text-xs font-black text-emerald-950 dark:text-emerald-100">
  {editingItem?.student?.full_name || 'Data Rekap Siswa'}
@@ -2359,7 +2369,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  >
  {viewingItem && (
  <div className="space-y-4">
- <div className="bg-emerald-50/70 dark:bg-emerald-950/40 p-4 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 flex items-center justify-between gap-4">
+ <div className="bg-[#F2FBF7] dark:bg-emerald-950/40 p-4 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 flex items-center justify-between gap-4">
  <div>
  <span className="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider block">Nilai Akhir Terkalkulasi</span>
  <span className="text-3xl sm:text-4xl font-black text-[#059669] dark:text-emerald-300 tabular-nums">{viewingItem.final_score}</span>
@@ -2400,7 +2410,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </div>
 
  {viewingItem.notes && (
- <div className="p-3.5 bg-amber-50/80 dark:bg-amber-950/30 rounded-2xl border-2 border-amber-200 dark:border-amber-800/60 text-xs">
+ <div className="p-3.5 bg-[#F2FBF7] dark:bg-amber-950/30 rounded-2xl border-2 border-amber-200 dark:border-amber-800/60 text-xs">
  <span className="font-extrabold text-amber-800 dark:text-amber-300 block mb-1">Catatan Guru</span>
  <p className="text-slate-700 dark:text-slate-200 leading-relaxed">{viewingItem.notes}</p>
  </div>
@@ -2431,21 +2441,21 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <div className="space-y-4">
  {/* Ringkasan Statistik Kategori */}
  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
- <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/70 dark:bg-emerald-950/30 p-3">
+ <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/30 p-3">
  <div className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Rata-rata Akhir</div>
  <div className="text-lg font-black text-emerald-900 dark:text-white mt-0.5">
  {modalRows.length > 0 ? (modalRows.reduce((s, r) => s + Number(r.final_score || 0), 0) / modalRows.length).toFixed(1) : (stats.rata_nilai_akhir || 0)}
  </div>
  </div>
- <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-sky-50/70 dark:bg-sky-950/30 p-3">
+ <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-sky-950/30 p-3">
  <div className="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">Rata-rata CBT</div>
  <div className="text-lg font-black text-sky-900 dark:text-white mt-0.5">{stats.rata_cbt || 0}</div>
  </div>
- <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-amber-50/70 dark:bg-amber-950/30 p-3">
+ <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-amber-950/30 p-3">
  <div className="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300">Rata-rata Tugas</div>
  <div className="text-lg font-black text-amber-900 dark:text-white mt-0.5">{stats.rata_assignment || 0}</div>
  </div>
- <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-purple-50/70 dark:bg-purple-950/30 p-3">
+ <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-purple-950/30 p-3">
  <div className="text-[10px] font-extrabold uppercase tracking-wider text-purple-700 dark:text-purple-300">Tuntas / Remedial</div>
  <div className="text-lg font-black text-purple-900 dark:text-white mt-0.5">
  {modalRows.filter((r) => isGradePassed(r)).length} / {modalRows.filter((r) => !isGradePassed(r)).length}
@@ -2693,7 +2703,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  <label
  key={rowId}
  className={`flex items-center justify-between p-2.5 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 cursor-pointer ${
- isChecked ? 'bg-emerald-50/40 dark:bg-emerald-950/20' : ''
+ isChecked ? 'bg-[#F2FBF7] dark:bg-emerald-950/20' : ''
  }`}
  >
  <div className="flex items-center gap-2.5">
@@ -2736,14 +2746,14 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  Batal
  </button>
  <div className="flex items-center gap-2">
- {/* Export CSV — Vivid Amber/Orange */}
+ {/* Ekspor CSV — Vivid Amber/Orange */}
  <button
  type="button"
  onClick={() => handleExecutePrint('csv')}
- className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-4 py-2.5 text-xs font-extrabold shadow-sm hover:shadow-lg hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer"
+ className="inline-flex items-center gap-2 rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-4 py-2.5 text-xs font-extrabold shadow-sm hover:shadow-lg hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer"
  >
  <Download1 className="w-4 h-4" />
- Export CSV
+ Ekspor CSV
  </button>
  {/* Unduh PDF */}
  <button
@@ -2768,7 +2778,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </AppModal>
  )}
 
- {/* ── Harmonized Batch Import Modal (Emerald Accent Theme) ── */}
+ {/* ── Harmonized Impor Massal Modal (Emerald Accent Theme) ── */}
  {isImportModalOpen && (
  <AppModal
  isOpen={isImportModalOpen}
@@ -2783,7 +2793,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </div>
  <div>
  <DialogTitle className="text-base font-black text-slate-900 dark:text-slate-600">
- Import Data Buku Nilai Siswa
+ Impor Data Buku Nilai Siswa
  </DialogTitle>
  <DialogDescription className="text-xs text-slate-400">
  Unggah berkas spreadsheet (.xlsx, .csv) berisi data nilai tugas, CBT UH, UTS, dan UAS.
@@ -2793,9 +2803,9 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </DialogHeader>
 
  <DialogBody className="py-4 space-y-4">
- <div className="flex items-center justify-between p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/80">
+ <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/80">
  <div>
- <span className="text-xs font-bold text-emerald-900 dark:text-emerald-200 block">Template Format Import</span>
+ <span className="text-xs font-bold text-emerald-900 dark:text-emerald-200 block">Template Format Impor</span>
  <span className="text-xs text-emerald-700 dark:text-emerald-400 block">Unduh contoh format CSV siap pakai.</span>
  </div>
  <button
@@ -2821,7 +2831,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  Pilih Berkas Spreadsheet:
  </label>
  <div
- className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-emerald-200/80 dark:border-emerald-800/60 rounded-xl bg-emerald-50/30 dark:bg-emerald-950/20 hover:bg-emerald-50/60 transition-colors cursor-pointer"
+ className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-emerald-200/80 dark:border-emerald-800/60 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 hover:bg-emerald-50/60 transition-colors cursor-pointer"
  onClick={() => importInputRef.current?.click()}
  >
  <Upload1 className="size-8 text-emerald-600 dark:text-emerald-400 mb-2" />
@@ -2845,7 +2855,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  </div>
 
  {importError && (
- <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-rose-700 dark:text-rose-300 font-medium">
+ <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-rose-700 dark:text-rose-300 font-medium">
  {importError}
  </div>
  )}
@@ -2878,7 +2888,7 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  const res = await lmsPenilaianService.import(formData)
  setIsImportModalOpen(false)
  setImportFile(null)
- pushToast('Import Berhasil', res?.message || 'Data buku nilai berhasil diimpor!', 'success')
+ pushToast('Impor Berhasil', res?.message || 'Data buku nilai berhasil diimpor!', 'success')
  await fetchData(1)
  } catch (err) {
  setImportError(err?.response?.data?.message || err?.message || 'Gagal memproses berkas import.')
@@ -2887,13 +2897,13 @@ export default function LmsPenilaianPage({ embedded = false, hideBreadcrumb = fa
  }
  }}
  >
- {isImporting ? 'Memproses...' : 'Import Data'}
+ {isImporting ? 'Memproses...' : 'Impor Data'}
  </Button>
  </DialogFooter>
  </AppModal>
  )}
 
- {/* ── Harmonized Batch Export Modal ── */}
+ {/* ── Harmonized Ekspor Massal Modal ── */}
  <HarmonizedBatchExportModal
  isOpen={isExportModalOpen}
  onClose={() => setIsExportModalOpen(false)}

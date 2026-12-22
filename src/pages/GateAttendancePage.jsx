@@ -103,8 +103,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -119,8 +119,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -135,8 +135,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -151,8 +151,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -167,8 +167,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -183,8 +183,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -199,8 +199,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -215,8 +215,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -231,8 +231,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -247,8 +247,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -263,8 +263,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -1077,7 +1077,7 @@ export default function GateAttendancePage() {
  <div className="space-y-6 lg:col-span-7">
  <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-5 sm:p-6 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
  {/* Scan Mode Switcher */}
- <div className="mb-6 grid grid-cols-2 gap-2 rounded-2xl bg-emerald-50/70 p-1.5 dark:bg-emerald-950/30 border-2 border-emerald-200/80 dark:border-emerald-800/60" role="tablist" aria-label="Mode presensi">
+ <div className="mb-6 grid grid-cols-2 gap-2 rounded-2xl bg-[#F2FBF7] p-1.5 dark:bg-emerald-950/30 border-2 border-emerald-200/80 dark:border-emerald-800/60" role="tablist" aria-label="Mode presensi">
  <button
  type="button"
  role="tab"
@@ -1133,7 +1133,7 @@ export default function GateAttendancePage() {
  onClick={() => setMethod('QRCODE')}
  className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 cursor-pointer ${
  method === 'QRCODE'
-								? 'border-2 border-emerald-500 bg-emerald-50 text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200 shadow-xs font-bold'
+								? 'border-2 border-emerald-500 bg-[#F2FBF7] text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200 shadow-xs font-bold'
 								: 'border-2 border-emerald-100 hover:border-emerald-300 bg-white text-slate-700 hover:bg-emerald-50/30 dark:border-emerald-900/40 dark:bg-card-dark dark:text-slate-200 dark:hover:border-emerald-700 font-semibold'
  }`}
  >
@@ -1146,7 +1146,7 @@ export default function GateAttendancePage() {
  onClick={() => setMethod('RFID')}
  className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 cursor-pointer ${
  method === 'RFID'
-								? 'border-2 border-emerald-500 bg-emerald-50 text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200 shadow-xs font-bold'
+								? 'border-2 border-emerald-500 bg-[#F2FBF7] text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200 shadow-xs font-bold'
 								: 'border-2 border-emerald-100 hover:border-emerald-300 bg-white text-slate-700 hover:bg-emerald-50/30 dark:border-emerald-900/40 dark:bg-card-dark dark:text-slate-200 dark:hover:border-emerald-700 font-semibold'
  }`}
  >
@@ -1159,7 +1159,7 @@ export default function GateAttendancePage() {
  onClick={() => setMethod('MANUAL')}
  className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 cursor-pointer ${
  method === 'MANUAL'
-								? 'border-2 border-emerald-500 bg-emerald-50 text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200 shadow-xs font-bold'
+								? 'border-2 border-emerald-500 bg-[#F2FBF7] text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200 shadow-xs font-bold'
 								: 'border-2 border-emerald-100 hover:border-emerald-300 bg-white text-slate-700 hover:bg-emerald-50/30 dark:border-emerald-900/40 dark:bg-card-dark dark:text-slate-200 dark:hover:border-emerald-700 font-semibold'
  }`}
  >
@@ -1171,7 +1171,7 @@ export default function GateAttendancePage() {
  {/* DYNAMIC ACTION VIEW 1: QR CODE METHOD */}
  {method === 'QRCODE' && (
  <div className="space-y-4">
- <div className="relative overflow-hidden rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20 flex flex-wrap items-center justify-between gap-3">
+ <div className="relative overflow-hidden rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20 flex flex-wrap items-center justify-between gap-3">
  {/* Animated Laser Line */}
  <motion.div
  className="absolute left-0 right-0 h-0.5 bg-white dark:bg-[#1B2433] shadow-[0_0_8px_rgba(16,185,129,0.8)] pointer-events-none"
@@ -1191,7 +1191,7 @@ export default function GateAttendancePage() {
  <button
  type="button"
  onClick={openCameraModal}
- className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-4 py-2.5 text-xs font-extrabold hover:scale-[1.03] transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap"
+ className="inline-flex items-center gap-2 rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-4 py-2.5 text-xs font-extrabold hover:scale-[1.03] transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap"
  >
  <div className="flex size-5 items-center justify-center rounded-lg bg-white/20">
  <Camera className="size-3.5 text-emerald-600" strokeWidth={2.2} />
@@ -1233,7 +1233,7 @@ export default function GateAttendancePage() {
  {/* DYNAMIC ACTION VIEW 2: RFID TAP METHOD */}
  {method === 'RFID' && (
  <div className="space-y-4">
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-blue-50/60 p-4 dark:border-emerald-800/60 dark:bg-blue-950/30 flex flex-wrap items-center justify-between gap-3">
+ <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-blue-950/30 flex flex-wrap items-center justify-between gap-3">
  {/* Animated Pulse Beam */}
  <motion.div
  className="absolute left-0 right-0 h-0.5 bg-white dark:bg-[#1B2433] shadow-[0_0_8px_rgba(59,130,246,0.8)] pointer-events-none"
@@ -1249,7 +1249,7 @@ export default function GateAttendancePage() {
  <p className="text-xs text-slate-600 dark:text-slate-400">Silakan tap kartu RFID siswa pada alat pembaca.</p>
  </div>
  </div>
- <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-extrabold text-emerald-800 border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60 shadow-2xs shrink-0">
+ <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-extrabold text-white border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60 shadow-2xs shrink-0">
  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
  Standby RFID
  </span>
@@ -1334,7 +1334,7 @@ export default function GateAttendancePage() {
  onClick={() => executeScan('', st.id)}
  className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold text-white border transition-all duration-200 hover:scale-[1.03] active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer ${
  scanMode === 'checkin'
- ? 'bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 border-emerald-300/40'
+ ? 'bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 border-emerald-300/40'
  : 'bg-white dark:bg-[#1B2433] border-emerald-200/80 dark:border-emerald-800/60'
  }`}
  >
@@ -1370,8 +1370,8 @@ export default function GateAttendancePage() {
  transition={{ type: 'spring', stiffness: 400, damping: 28 }}
  className={`rounded-xl border p-4 ${
  lastScanResult.success
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 dark:border-emerald-800/60 dark:bg-emerald-950/30'
- : 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/50 dark:border-emerald-800/60 dark:bg-rose-950/30'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/30'
+ : 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-rose-950/30'
  }`}
  >
  <div className="flex items-center gap-3">
@@ -1419,7 +1419,7 @@ export default function GateAttendancePage() {
  transition={{ duration: 0.2 }}
  className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433]"
  >
- <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-4 py-3.5 sm:px-6 md:px-8 bg-emerald-50/50 dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-4 py-3.5 sm:px-6 md:px-8 bg-[#F2FBF7] dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-800/60">
  <div className="flex items-center gap-3">
  <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white shrink-0 shadow-xs">
  <Clock className="size-5" />
@@ -1466,10 +1466,10 @@ export default function GateAttendancePage() {
  <p className="font-bold text-sm text-slate-900 dark:text-white line-clamp-2">{log.student?.nama_lengkap || 'Siswa'}</p>
  <p className="text-xs text-slate-400 font-mono line-clamp-1 mt-0.5">{log.student?.nisn || '-'}</p>
  <div className="sm:hidden mt-2 flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60">
- <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
+ <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white dark:bg-emerald-900/50 dark:text-emerald-300">
  {log.education_unit?.nama || '-'}
  </span>
- <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/10 text-emerald-600">
+ <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white">
  {log.status || '-'}
  </span>
  </div>
@@ -1542,7 +1542,7 @@ export default function GateAttendancePage() {
  </div>
 
  {/* Form Input for Selected Unit */}
- <form onSubmit={handleSaveScheduleConfig} className="space-y-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+ <form onSubmit={handleSaveScheduleConfig} className="space-y-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
  <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-2 dark:border-emerald-800/60">
  <h4 className="text-xs font-bold text-emerald-900 dark:text-emerald-200 uppercase tracking-wider flex items-center gap-1.5">
  <Clock className="h-4 w-4 text-emerald-600" /> Jam Absensi: {targetUnitForConfig ? units.find((u) => u.id === targetUnitForConfig)?.nama || 'Unit Tertentu' : 'Default Global'}
@@ -1615,7 +1615,7 @@ export default function GateAttendancePage() {
  <button
  type="submit"
  disabled={savingSchedule}
- className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-5 py-2.5 text-xs font-extrabold hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer shadow-sm"
+ className="inline-flex items-center gap-2 rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-5 py-2.5 text-xs font-extrabold hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer shadow-sm"
  >
  {savingSchedule ? (
  <span className="size-3.5 animate-spin rounded-full border-2 border-emerald-200/80 border-t-transparent" />
@@ -1658,7 +1658,7 @@ export default function GateAttendancePage() {
                       <TableCell className="px-4 py-3 font-bold text-slate-900 dark:text-emerald-400">
                         {u.unit_name}
                         {u.has_custom_schedule && (
-                          <span className="ml-2 inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
+                          <span className="ml-2 inline-flex items-center rounded-full bg-emerald-600 px-2 py-0.5 text-[9px] font-bold text-white dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
                             Kustom
                           </span>
                         )}
@@ -1790,7 +1790,7 @@ export default function GateAttendancePage() {
  </div>
 
  {cameraError && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/90 p-4 text-xs dark:border-emerald-800/60 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 space-y-2.5">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 text-xs dark:border-emerald-800/60 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 space-y-2.5">
  <div className="flex items-start gap-2.5">
  <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
  <div className="space-y-1">
@@ -1801,12 +1801,12 @@ export default function GateAttendancePage() {
 
  <div className="pt-2 border-t border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 flex flex-wrap items-center justify-between gap-2">
  <div className="text-xs text-rose-700 dark:text-rose-300">
- <span className="font-bold">Panduan Mac/Chrome:</span> Klik ikon 🔒 / <span className="font-mono bg-rose-100 dark:bg-rose-900/50 px-1 py-0.5 rounded">tune</span> di address bar &gt; set Camera ke <span className="font-bold">Allow</span> &gt; Refresh.
+ <span className="font-bold">Panduan Mac/Chrome:</span> Klik ikon 🔒 / <span className="font-mono bg-[#F2FBF7] dark:bg-rose-900/50 px-1 py-0.5 rounded">tune</span> di address bar &gt; set Camera ke <span className="font-bold">Allow</span> &gt; Refresh.
  </div>
  <button
  type="button"
  onClick={startCamera}
- className="inline-flex items-center gap-2 rounded-xl bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 px-4 py-2.5 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 cursor-pointer shrink-0"
+ className="inline-flex items-center gap-2 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 px-4 py-2.5 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 cursor-pointer shrink-0"
  >
  <div className="flex size-5 items-center justify-center rounded-lg bg-white/20">
  <RefreshCw className="size-3.5 text-slate-600" strokeWidth={2.2} />
@@ -1840,7 +1840,7 @@ export default function GateAttendancePage() {
  <button
  type="submit"
  disabled={processingScan}
- className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-5 py-2.5 text-xs sm:text-sm font-extrabold hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer whitespace-nowrap shadow-sm"
+ className="inline-flex items-center gap-2 rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-5 py-2.5 text-xs sm:text-sm font-extrabold hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer whitespace-nowrap shadow-sm"
  >
  {processingScan ? (
  <span className="size-3.5 animate-spin rounded-full border-2 border-emerald-200/80 border-t-transparent" />

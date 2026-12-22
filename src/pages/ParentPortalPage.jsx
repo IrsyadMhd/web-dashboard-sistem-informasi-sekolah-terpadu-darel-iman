@@ -12,6 +12,7 @@ import {
 } from 'react-router-dom'
 import AppBreadcrumb from '../components/app/AppBreadcrumb'
 import AppTabs from '../components/app/AppTabs'
+import PersonAvatar from '../components/ui/PersonAvatar'
 import PortalGateLockBanner from '../components/portal/PortalGateLockBanner'
 import { isGateLocked, isPortalTabAllowed } from '../utils/portalGate'
 import { useAuthStore } from '../stores/authStore'
@@ -100,27 +101,27 @@ import PageContainer from '../components/app/PageContainer'
 
 
 const menu = [
-  ['ringkasan', 'Dashboard', Sparkles, 'bg-sky-100/90 text-sky-600 border-emerald-200/80 hover:bg-sky-200'],
-  ['profile', 'Profil & Biodata', UserRound, 'bg-blue-100/90 text-blue-600 border-emerald-200/80 hover:bg-blue-200'],
-  ['calendar', 'Kalender Akademik', CalendarDays, 'bg-cyan-100/90 text-cyan-600 border-emerald-200/80 hover:bg-cyan-200'],
-  ['announcements', 'Informasi Sekolah', Megaphone, 'bg-indigo-100/90 text-indigo-600 border-emerald-200/80 hover:bg-indigo-200'],
-  ['schedules', 'Jadwal', CalendarDays, 'bg-violet-100/90 text-violet-600 border-emerald-200/80 hover:bg-violet-200'],
-  ['materials', 'Materi', BookOpen, 'bg-purple-100/90 text-purple-600 border-emerald-200/80 hover:bg-purple-200'],
+  ['ringkasan', 'Dashboard', Sparkles, 'bg-sky-600 text-white border-emerald-200/80 hover:bg-sky-200'],
+  ['profile', 'Profil & Biodata', UserRound, 'bg-sky-600 text-white border-emerald-200/80 hover:bg-blue-200'],
+  ['calendar', 'Kalender Akademik', CalendarDays, 'bg-cyan-600 text-white border-emerald-200/80 hover:bg-cyan-200'],
+  ['announcements', 'Informasi Sekolah', Megaphone, 'bg-indigo-600 text-white border-emerald-200/80 hover:bg-indigo-200'],
+  ['schedules', 'Jadwal', CalendarDays, 'bg-violet-600 text-white border-emerald-200/80 hover:bg-violet-200'],
+  ['materials', 'Materi', BookOpen, 'bg-violet-600 text-white border-emerald-200/80 hover:bg-purple-200'],
   ['assignments', 'Tugas', ClipboardList, 'bg-fuchsia-100/90 text-fuchsia-600 border-emerald-200/80 hover:bg-fuchsia-200'],
-  ['tahfizh', 'Tahfizh', BookOpenCheck, 'bg-emerald-100/90 text-emerald-600 border-emerald-200/90 hover:bg-emerald-200'],
-  ['bahasa', 'Pembiasaan Bahasa', Languages, 'bg-teal-100/90 text-teal-700 border-emerald-200/80 hover:bg-teal-200'],
-  ['grades', 'Nilai', Award, 'bg-teal-100/90 text-teal-600 border-emerald-200/80 hover:bg-teal-200'],
-  ['student-notes', 'Buku Penghubung', BookOpenCheck, 'bg-cyan-100/90 text-cyan-600 border-emerald-200/80 hover:bg-cyan-200'],
-  ['discipline', 'Tata Tertib & Poin', ShieldAlert, 'bg-rose-100/90 text-rose-600 border-emerald-200/80 hover:bg-rose-200'],
-  ['bills', 'Tagihan & SPP', Receipt, 'bg-emerald-100/90 text-emerald-600 border-emerald-200/90 hover:bg-emerald-200'],
-  ['wallet', 'Dompet & Saldo', Wallet, 'bg-teal-100/90 text-teal-700 border-emerald-200/90 hover:bg-teal-200'],
-  ['mutabaah', 'Mutabaah', HeartHandshake, 'bg-amber-100/90 text-amber-600 border-emerald-200/80 hover:bg-amber-200'],
-  ['boarding-services', 'Layanan Asrama', HeartHandshake, 'bg-cyan-100/90 text-cyan-700 border-emerald-200/90 hover:bg-cyan-200'],
-  ['attendance', 'Absensi', CalendarCheck, 'bg-orange-100/90 text-orange-600 border-emerald-200/90 hover:bg-orange-200'],
-  ['kisi', 'Kisi-kisi', FileText, 'bg-yellow-100/90 text-yellow-700 border-emerald-200/80 hover:bg-yellow-200'],
+  ['tahfizh', 'Tahfizh', BookOpenCheck, 'bg-emerald-600 text-white border-emerald-200/90 hover:bg-emerald-200'],
+  ['bahasa', 'Pembiasaan Bahasa', Languages, 'bg-teal-600 text-white border-emerald-200/80 hover:bg-teal-200'],
+  ['grades', 'Nilai', Award, 'bg-teal-600 text-white border-emerald-200/80 hover:bg-teal-200'],
+  ['student-notes', 'Buku Penghubung', BookOpenCheck, 'bg-cyan-600 text-white border-emerald-200/80 hover:bg-cyan-200'],
+  ['discipline', 'Tata Tertib & Poin', ShieldAlert, 'bg-rose-600 text-white border-emerald-200/80 hover:bg-rose-200'],
+  ['bills', 'Tagihan & SPP', Receipt, 'bg-emerald-600 text-white border-emerald-200/90 hover:bg-emerald-200'],
+  ['wallet', 'Dompet & Saldo', Wallet, 'bg-teal-600 text-white border-emerald-200/90 hover:bg-teal-200'],
+  ['mutabaah', 'Mutabaah', HeartHandshake, 'bg-amber-500 text-white border-emerald-200/80 hover:bg-amber-200'],
+  ['boarding-services', 'Layanan Asrama', HeartHandshake, 'bg-cyan-600 text-white border-emerald-200/90 hover:bg-cyan-200'],
+  ['attendance', 'Absensi', CalendarCheck, 'bg-orange-500 text-white border-emerald-200/90 hover:bg-orange-200'],
+  ['kisi', 'Kisi-kisi', FileText, 'bg-amber-500 text-white border-emerald-200/80 hover:bg-yellow-200'],
   ['ujian', 'Ujian CBT', FileCheck2, 'bg-lime-100/90 text-lime-700 border-emerald-200/80 hover:bg-lime-200'],
-  ['hasil', 'Hasil & Rapor', Award, 'bg-rose-100/90 text-rose-600 border-emerald-200/80 hover:bg-rose-200'],
-  ['chat', 'Chat Guru / Musyrif', MessageCircle, 'bg-pink-100/90 text-pink-600 border-emerald-200/80 hover:bg-pink-200'],
+  ['hasil', 'Hasil & Rapor', Award, 'bg-rose-600 text-white border-emerald-200/80 hover:bg-rose-200'],
+  ['chat', 'Chat Guru / Musyrif', MessageCircle, 'bg-rose-600 text-white border-emerald-200/80 hover:bg-pink-200'],
 ]
 
 const unwrap = (response) => {
@@ -177,7 +178,8 @@ export default function ParentPortalPage() {
         if (apiChildren.length > 0) {
           setChildren(apiChildren)
           const persisted = apiChildren.find((c) => String(c.id) === String(requestedChild))
-          setChildId(persisted?.id || apiChildren[0]?.id || '')
+          const firstUnlocked = apiChildren.find((c) => c?.portal_gate?.allowed !== false && !c?.portal_gate?.gate_blocked)
+          setChildId(persisted?.id || firstUnlocked?.id || apiChildren[0]?.id || '')
         } else {
           setChildren([])
           setChildId('')
@@ -401,7 +403,7 @@ export default function ParentPortalPage() {
     }
     let mounted = true
     setChildGate(null)
-    api.get('/portal/access-status', { headers: { 'X-Child-Id': childId } })
+    api.get('/portal/access-status', { headers: { 'X-Child-Id': childId }, params: { child_id: childId } })
       .then((res) => {
         if (mounted && res.data?.data) setChildGate(res.data.data)
       })
@@ -526,9 +528,15 @@ export default function ParentPortalPage() {
     ? !['parent', 'student', 'alumni'].includes(authPortalGroup)
     : (getUserRoleLevel(authRoles) <= ROLE_LEVELS.MUSYRIF && !isParentRole(authRoles))
 
-  const effectiveGate = isPrivilegedBypass
-    ? null
-    : (childGate || activeChild?.portal_gate || dashboard?.portal_gate || null)
+  const gateMatchesActiveChild = (gateObj) => {
+    if (!gateObj) return false
+    const gateStudentId = gateObj?.student?.id
+    if (!gateStudentId || !childId) return true
+    return String(gateStudentId) === String(childId)
+  }
+
+  const candidateGate = [childGate, activeChild?.portal_gate, dashboard?.portal_gate].find(gateMatchesActiveChild) || null
+  const effectiveGate = isPrivilegedBypass ? null : candidateGate
   const isActiveTabLocked = Boolean(
     effectiveGate && isGateLocked(effectiveGate) && !isPortalTabAllowed(active, effectiveGate)
   )
@@ -560,7 +568,7 @@ export default function ParentPortalPage() {
                       Portal Wali Murid Terpadu
                     </span>
                     {activeChild && (
-                      <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
+                      <span className="inline-flex items-center rounded-full bg-emerald-600 px-3 py-0.5 text-xs font-bold text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
                         Anak Aktif: {activeChild.full_name}{activeChild.unit_name ? ` (${activeChild.unit_name})` : ''}
                       </span>
                     )}
@@ -580,7 +588,7 @@ export default function ParentPortalPage() {
                   <CalendarDays className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
                   <span>Kalender Akademik</span>
                   {activeChild?.unit_name ? (
-                    <span className="rounded-md bg-cyan-100 px-1.5 py-0.5 text-[10px] text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300 font-extrabold">
+                    <span className="rounded-md bg-cyan-600 px-1.5 py-0.5 text-[10px] text-white dark:bg-cyan-950 dark:text-cyan-300 font-extrabold">
                       {activeChild.unit_name}
                     </span>
                   ) : null}
@@ -611,7 +619,7 @@ export default function ParentPortalPage() {
           </div>
 
           {/* Toggle Pilih Anak vs Ringkasan Semua */}
-          <div className="flex items-center gap-1.5 rounded-xl bg-emerald-50 p-1 dark:bg-emerald-950/40">
+          <div className="flex items-center gap-1.5 rounded-xl bg-[#F2FBF7] p-1 dark:bg-emerald-950/40">
             <button
               type="button"
               onClick={() => setViewAllChildren(false)}
@@ -645,50 +653,50 @@ export default function ParentPortalPage() {
             const uName = String(c.unit_name || c.unit_code || '').toLowerCase()
             const unitTheme = isPonpes || uName.includes('ponpes') || uName.includes('pesantren')
               ? {
-                  card: 'bg-purple-50/75 border-purple-200/90 hover:bg-purple-100/70 hover:border-purple-300 dark:bg-purple-950/30 dark:border-purple-800/70',
-                  selected: 'bg-purple-100/90 border-purple-500 ring-2 ring-purple-500/30 shadow-md dark:bg-purple-950/50 dark:border-purple-500',
-                  avatar: isSelected ? 'bg-purple-700 text-white border-purple-600' : 'bg-purple-100 text-purple-800 border-purple-300 dark:bg-purple-900 dark:text-purple-200',
+                  card: 'bg-[#F2FBF7] border-purple-200/90 hover:bg-purple-100/70 hover:border-purple-300 dark:bg-purple-950/30 dark:border-purple-800/70',
+                  selected: 'bg-[#F2FBF7] border-purple-500 ring-2 ring-purple-500/30 shadow-md dark:bg-purple-950/50 dark:border-purple-500',
+                  avatar: isSelected ? 'bg-purple-700 text-white border-purple-600' : 'bg-violet-600 text-white border-purple-300 dark:bg-purple-900 dark:text-purple-200',
                   title: 'text-purple-950 dark:text-purple-100',
-                  unitPill: 'bg-purple-100 text-purple-800 dark:bg-purple-900/70 dark:text-purple-200',
+                  unitPill: 'bg-violet-600 text-white dark:bg-purple-900/70 dark:text-purple-200',
                 }
               : uName.includes('sma')
                 ? {
-                    card: 'bg-violet-50/75 border-violet-200/90 hover:bg-violet-100/70 hover:border-violet-300 dark:bg-violet-950/30 dark:border-violet-800/70',
-                    selected: 'bg-violet-100/90 border-violet-500 ring-2 ring-violet-500/30 shadow-md dark:bg-violet-950/50 dark:border-violet-500',
-                    avatar: isSelected ? 'bg-violet-700 text-white border-violet-600' : 'bg-violet-100 text-violet-800 border-violet-300 dark:bg-violet-900 dark:text-violet-200',
+                    card: 'bg-[#F2FBF7] border-violet-200/90 hover:bg-violet-100/70 hover:border-violet-300 dark:bg-violet-950/30 dark:border-violet-800/70',
+                    selected: 'bg-[#F2FBF7] border-violet-500 ring-2 ring-violet-500/30 shadow-md dark:bg-violet-950/50 dark:border-violet-500',
+                    avatar: isSelected ? 'bg-violet-700 text-white border-violet-600' : 'bg-violet-600 text-white border-violet-300 dark:bg-violet-900 dark:text-violet-200',
                     title: 'text-violet-950 dark:text-violet-100',
-                    unitPill: 'bg-violet-100 text-violet-800 dark:bg-violet-900/70 dark:text-violet-200',
+                    unitPill: 'bg-violet-600 text-white dark:bg-violet-900/70 dark:text-violet-200',
                   }
                 : uName.includes('smp')
                   ? {
-                      card: 'bg-sky-50/75 border-sky-200/90 hover:bg-sky-100/70 hover:border-sky-300 dark:bg-sky-950/30 dark:border-sky-800/70',
-                      selected: 'bg-sky-100/90 border-sky-500 ring-2 ring-sky-500/30 shadow-md dark:bg-sky-950/50 dark:border-sky-500',
-                      avatar: isSelected ? 'bg-sky-700 text-white border-sky-600' : 'bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-900 dark:text-sky-200',
+                      card: 'bg-[#F2FBF7] border-sky-200/90 hover:bg-sky-100/70 hover:border-sky-300 dark:bg-sky-950/30 dark:border-sky-800/70',
+                      selected: 'bg-[#F2FBF7] border-sky-500 ring-2 ring-sky-500/30 shadow-md dark:bg-sky-950/50 dark:border-sky-500',
+                      avatar: isSelected ? 'bg-sky-700 text-white border-sky-600' : 'bg-sky-600 text-white border-sky-300 dark:bg-sky-900 dark:text-sky-200',
                       title: 'text-sky-950 dark:text-sky-100',
-                      unitPill: 'bg-sky-100 text-sky-800 dark:bg-sky-900/70 dark:text-sky-200',
+                      unitPill: 'bg-sky-600 text-white dark:bg-sky-900/70 dark:text-sky-200',
                     }
                   : uName.includes('taud') || uName.includes('tk') || uName.includes('paud')
                     ? {
-                        card: 'bg-amber-50/75 border-amber-200/90 hover:bg-amber-100/70 hover:border-amber-300 dark:bg-amber-950/30 dark:border-amber-800/70',
-                        selected: 'bg-amber-100/90 border-amber-500 ring-2 ring-amber-500/30 shadow-md dark:bg-amber-950/50 dark:border-amber-500',
-                        avatar: isSelected ? 'bg-amber-700 text-white border-amber-600' : 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-900 dark:text-amber-200',
+                        card: 'bg-[#F2FBF7] border-amber-200/90 hover:bg-amber-100/70 hover:border-amber-300 dark:bg-amber-950/30 dark:border-amber-800/70',
+                        selected: 'bg-[#F2FBF7] border-amber-500 ring-2 ring-amber-500/30 shadow-md dark:bg-amber-950/50 dark:border-amber-500',
+                        avatar: isSelected ? 'bg-amber-700 text-white border-amber-600' : 'bg-amber-500 text-white border-amber-300 dark:bg-amber-900 dark:text-amber-200',
                         title: 'text-amber-950 dark:text-amber-100',
-                        unitPill: 'bg-amber-100 text-amber-800 dark:bg-amber-900/70 dark:text-amber-200',
+                        unitPill: 'bg-amber-500 text-white dark:bg-amber-900/70 dark:text-amber-200',
                       }
                     : uName.includes('mit') || uName.includes('kuttab') || uName.includes('madrasah')
                       ? {
-                          card: 'bg-teal-50/75 border-teal-200/90 hover:bg-teal-100/70 hover:border-teal-300 dark:bg-teal-950/30 dark:border-teal-800/70',
-                          selected: 'bg-teal-100/90 border-teal-500 ring-2 ring-teal-500/30 shadow-md dark:bg-teal-950/50 dark:border-teal-500',
-                          avatar: isSelected ? 'bg-teal-700 text-white border-teal-600' : 'bg-teal-100 text-teal-800 border-teal-300 dark:bg-teal-900 dark:text-teal-200',
+                          card: 'bg-[#F2FBF7] border-teal-200/90 hover:bg-teal-100/70 hover:border-teal-300 dark:bg-teal-950/30 dark:border-teal-800/70',
+                          selected: 'bg-[#F2FBF7] border-teal-500 ring-2 ring-teal-500/30 shadow-md dark:bg-teal-950/50 dark:border-teal-500',
+                          avatar: isSelected ? 'bg-teal-700 text-white border-teal-600' : 'bg-teal-600 text-white border-teal-300 dark:bg-teal-900 dark:text-teal-200',
                           title: 'text-teal-950 dark:text-teal-100',
-                          unitPill: 'bg-teal-100 text-teal-800 dark:bg-teal-900/70 dark:text-teal-200',
+                          unitPill: 'bg-teal-600 text-white dark:bg-teal-900/70 dark:text-teal-200',
                         }
                       : {
-                          card: 'bg-emerald-50/75 border-emerald-200/90 hover:bg-emerald-100/70 hover:border-emerald-300 dark:bg-emerald-950/30 dark:border-emerald-800/70',
-                          selected: 'bg-emerald-100/90 border-emerald-500 ring-2 ring-emerald-500/30 shadow-md dark:bg-emerald-950/50 dark:border-emerald-500',
-                          avatar: isSelected ? 'bg-emerald-700 text-white border-emerald-600' : 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-900 dark:text-emerald-200',
+                          card: 'bg-[#F2FBF7] border-emerald-200/90 hover:bg-emerald-100/70 hover:border-emerald-300 dark:bg-emerald-950/30 dark:border-emerald-800/70',
+                          selected: 'bg-[#F2FBF7] border-emerald-500 ring-2 ring-emerald-500/30 shadow-md dark:bg-emerald-950/50 dark:border-emerald-500',
+                          avatar: isSelected ? 'bg-emerald-700 text-white border-emerald-600' : 'bg-emerald-600 text-white border-emerald-300 dark:bg-emerald-900 dark:text-emerald-200',
                           title: 'text-emerald-950 dark:text-emerald-100',
-                          unitPill: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-200',
+                          unitPill: 'bg-emerald-600 text-white dark:bg-emerald-900/70 dark:text-emerald-200',
                         }
             const formattedSaldo = new Intl.NumberFormat('id-ID', {
               style: 'currency',
@@ -704,11 +712,14 @@ export default function ParentPortalPage() {
                 className={`group relative cursor-pointer overflow-hidden rounded-xl p-2.5 transition-all duration-200 border ${isSelected ? unitTheme.selected : unitTheme.card}`}
               >
                 <div className="flex items-center gap-2">
-                  <Avatar className={`h-8 w-8 shrink-0 border ${unitTheme.avatar}`}>
-                    <AvatarFallback className={`${unitTheme.avatar} font-black text-xs`}>
-                      {c.full_name?.charAt(0) || c.name?.charAt(0) || '-'}
-                    </AvatarFallback>
-                  </Avatar>
+                  <PersonAvatar
+                    src={c.photo_url || c.avatar_url || c.foto}
+                    name={c.full_name || c.name || 'Siswa'}
+                    gender={c.jenis_kelamin || c.gender}
+                    category="student"
+                    size="sm"
+                    className="shrink-0"
+                  />
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1">
@@ -751,12 +762,12 @@ export default function ParentPortalPage() {
         <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433] p-5 transition-all">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
                 <Sparkles className="h-5 w-5" />
               </div>
               <div>
                 <h2 className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200">
-                  Aksi Cepat & Navigasi Modul Orang Tua ({menu.length} Modul)
+                  Aksi Cepat & Navigasi Modul Orang Tua ({menu.filter(([id]) => id !== 'ujian' || Boolean(activeChild?.cbt_enabled ?? dashboard?.cbt_enabled ?? dashboard?.student?.cbt_enabled)).length} Modul)
                 </h2>
                 <p className="text-xs text-slate-400">
                   Anak Aktif: <b className="text-emerald-700 dark:text-emerald-400">{activeChild?.full_name}</b>{activeChild?.unit_name ? ` (${activeChild.unit_name})` : ''}
@@ -765,34 +776,45 @@ export default function ParentPortalPage() {
             </div>
           </div>
 
-          {/* 16 SOFT PASTEL SQUIRCLE ICON BUTTONS GRID */}
-          <div className="mt-4 flex flex-wrap items-center gap-3">
+          {/* TOMBOL NAVIGASI MODUL ORANG TUA WARNA-WARNI CERAH NON-PASTEL + LABEL JELAS */}
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
             {menu
               .filter(([id]) => id !== 'ujian' || Boolean(activeChild?.cbt_enabled ?? dashboard?.cbt_enabled ?? dashboard?.student?.cbt_enabled))
-              .map(([id, label, Icon, colorClass]) => {
+              .map(([id, label, Icon], idx) => {
               const isActive = active === id
               const isLocked = Boolean(effectiveGate && isGateLocked(effectiveGate) && !isPortalTabAllowed(id, effectiveGate))
+              const vividPalette = [
+                { active: 'bg-emerald-600 text-white border-emerald-700', iconBg: 'bg-emerald-600 text-white', border: 'border-emerald-300/90 hover:border-emerald-500' },
+                { active: 'bg-sky-600 text-white border-sky-700', iconBg: 'bg-sky-600 text-white', border: 'border-sky-300/90 hover:border-sky-500' },
+                { active: 'bg-indigo-600 text-white border-indigo-700', iconBg: 'bg-indigo-600 text-white', border: 'border-indigo-300/90 hover:border-indigo-500' },
+                { active: 'bg-violet-600 text-white border-violet-700', iconBg: 'bg-violet-600 text-white', border: 'border-violet-300/90 hover:border-violet-500' },
+                { active: 'bg-amber-500 text-white border-amber-600', iconBg: 'bg-amber-500 text-white', border: 'border-amber-300/90 hover:border-amber-500' },
+                { active: 'bg-rose-600 text-white border-rose-700', iconBg: 'bg-rose-600 text-white', border: 'border-rose-300/90 hover:border-rose-500' },
+                { active: 'bg-teal-600 text-white border-teal-700', iconBg: 'bg-teal-600 text-white', border: 'border-teal-300/90 hover:border-teal-500' },
+                { active: 'bg-cyan-600 text-white border-cyan-700', iconBg: 'bg-cyan-600 text-white', border: 'border-cyan-300/90 hover:border-cyan-500' },
+                { active: 'bg-orange-500 text-white border-orange-600', iconBg: 'bg-orange-500 text-white', border: 'border-orange-300/90 hover:border-orange-500' },
+              ]
+              const tone = vividPalette[idx % vividPalette.length]
               return (
                 <button
                   key={id}
                   type="button"
                   onClick={() => selectTab(id)}
-                  className={`group relative flex h-11 w-11 items-center justify-center rounded-xl border shadow-xs transition-all duration-200 cursor-pointer ${isActive
-                      ? 'ring-2 ring-emerald-500 scale-105 shadow-md ' + colorClass
-                      : colorClass + ' hover:scale-105 hover:shadow-md'
-                    } ${isLocked ? 'opacity-65' : ''}`}
+                  className={`group relative inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border-2 text-xs font-bold shadow-2xs transition-all duration-200 cursor-pointer active:scale-95 ${isActive
+                      ? `${tone.active} shadow-sm`
+                      : `bg-white text-slate-700 ${tone.border} hover:bg-[#F2FBF7] dark:bg-slate-900 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-950/40`
+                    } ${isLocked ? 'opacity-70' : ''}`}
                   title={isLocked ? `${label} (Terkunci)` : label}
                 >
-                  <Icon className="h-5 w-5 transition-transform duration-200 group-hover:rotate-6" />
+                  <span className={`inline-flex size-6 items-center justify-center rounded-lg shrink-0 ${isActive ? 'bg-white/20 text-white' : tone.iconBg}`}>
+                    <Icon className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="whitespace-nowrap">{label}</span>
                   {isLocked && (
-                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-white shadow-xs">
+                    <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-white shadow-xs shrink-0">
                       <Lock className="h-2.5 w-2.5" />
                     </span>
                   )}
-                  {/* Floating Hover Tooltip */}
-                  <span className="absolute bottom-full mb-2 hidden group-hover:flex items-center rounded-lg bg-slate-900 px-2.5 py-1 text-[10px] font-bold text-white shadow-lg whitespace-nowrap z-30 pointer-events-none">
-                    {isLocked ? `${label} (Terkunci)` : label}
-                  </span>
                 </button>
               )
             })}
@@ -801,7 +823,7 @@ export default function ParentPortalPage() {
       )}
 
       {error && (
-        <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 p-4 text-xs font-bold text-rose-700 dark:border-emerald-800/60 dark:bg-rose-950/30">
+        <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 text-xs font-bold text-rose-700 dark:border-emerald-800/60 dark:bg-rose-950/30">
           <AlertCircle className="h-5 w-5 shrink-0 text-rose-600" />
           <span className="flex-1">{error}</span>
           <Button
@@ -823,7 +845,7 @@ export default function ParentPortalPage() {
       {/* ───────────────────────────────────────────────────────────────────────────── */}
       {viewAllChildren ? (
         <section className="space-y-6">
-          <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 p-5 dark:border-emerald-800/60 dark:bg-emerald-950/30">
+          <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-5 dark:border-emerald-800/60 dark:bg-emerald-950/30">
             <div className="flex items-center gap-3">
               <Users className="h-6 w-6 text-emerald-700 dark:text-emerald-400" />
               <div>
@@ -867,7 +889,7 @@ export default function ParentPortalPage() {
                     </div>
 
                     {/* Hafalan Tahfizh */}
-                    <div className="flex items-center justify-between rounded-xl bg-emerald-50 p-3 dark:bg-emerald-950/40">
+                    <div className="flex items-center justify-between rounded-xl bg-[#F2FBF7] p-3 dark:bg-emerald-950/40">
                       <span className="font-bold text-emerald-800 dark:text-emerald-300">Capaian Tahfizh</span>
                       <b className="text-xs font-black text-emerald-700 dark:text-emerald-400">
                         {c.tahfizh_summary || (c.tahfizh_target_pct != null ? `${c.tahfizh_target_pct}% Target` : '-')}
@@ -875,14 +897,14 @@ export default function ParentPortalPage() {
                     </div>
 
                     {/* Mutabaah Yaumiyah */}
-                    <div className="flex items-center justify-between rounded-xl bg-purple-50 p-3 dark:bg-purple-950/40">
+                    <div className="flex items-center justify-between rounded-xl bg-[#F2FBF7] p-3 dark:bg-purple-950/40">
                       <span className="font-bold text-purple-800 dark:text-purple-300">Skor Mutabaah Yaumiyah</span>
                       <b className="text-xs font-black text-purple-700 dark:text-purple-400">{c.mutabaah_score != null ? `${c.mutabaah_score}/100` : '-'}</b>
                     </div>
 
                     {/* Rincian Asrama jika Pesantren */}
                     {isPonpes && (
-                      <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/60 p-3.5 space-y-2 dark:border-emerald-800/60 dark:bg-amber-950/30">
+                      <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 space-y-2 dark:border-emerald-800/60 dark:bg-amber-950/30">
                         <div className="flex items-center gap-2 text-amber-900 dark:text-amber-300 font-extrabold text-xs">
                           <Building2 className="h-4 w-4 text-amber-600" />
                           <span>Data Pesantren / Asrama</span>
@@ -1012,7 +1034,7 @@ export default function ParentPortalPage() {
 
                   {/* Filter Periode Evaluasi Terpadu: Harian, Mingguan, Bulanan, Semester */}
                   <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1.5">
-                    <div className="flex items-center gap-1 p-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-700/80">
+                    <div className="flex items-center gap-1 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-700/80">
                       {[
                         { id: 'harian', label: 'Harian', icon: Calendar, desc: 'Catatan Terakhir' },
                         { id: 'mingguan', label: 'Mingguan', icon: CalendarDays, desc: '7 Hari Terakhir' },
@@ -1080,11 +1102,11 @@ export default function ParentPortalPage() {
                                       : 'Indeks Kepatuhan Kumulatif Semester'}
                               </span>
                               {scoreVal != null ? (
-                                <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-900/80 dark:text-emerald-200">
+                                <span className="rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-emerald-900/80 dark:text-emerald-200">
                                   {scoreVal >= 90 ? 'Sangat Tertib & Istiqamah' : scoreVal >= 75 ? 'Tertib Terlaksana' : 'Perlu Peningkatan'}
                                 </span>
                               ) : (
-                                <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                                <span className="rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-emerald-950/40 dark:text-emerald-300">
                                   Belum Ada Evaluasi
                                 </span>
                               )}
@@ -1145,7 +1167,7 @@ export default function ParentPortalPage() {
                           <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
                             <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                               <div className="flex items-center gap-2">
-                                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-bold text-xs">
+                                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 font-bold text-xs">
                                   1
                                 </span>
                                 <h4 className="text-xs font-black uppercase tracking-wider text-emerald-950 dark:text-emerald-200">
@@ -1169,7 +1191,7 @@ export default function ParentPortalPage() {
                                         {it.name}
                                       </span>
                                     </div>
-                                    <span className="shrink-0 rounded-md bg-emerald-100 px-1.5 py-0.5 text-[9.5px] font-extrabold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                                    <span className="shrink-0 rounded-md bg-emerald-600 px-1.5 py-0.5 text-[9.5px] font-extrabold text-white dark:bg-emerald-950 dark:text-emerald-300">
                                       {it.status_value === 'good' ? 'Terlaksana' : (it.status_value === 'less' ? 'Kurang' : (it.status_value || 'Belum'))}
                                     </span>
                                   </div>
@@ -1186,7 +1208,7 @@ export default function ParentPortalPage() {
                           <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
                             <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                               <div className="flex items-center gap-2">
-                                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300 font-bold text-xs">
+                                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-violet-600 text-white dark:bg-purple-950 dark:text-purple-300 font-bold text-xs">
                                   2
                                 </span>
                                 <h4 className="text-xs font-black uppercase tracking-wider text-purple-950 dark:text-purple-200">
@@ -1210,7 +1232,7 @@ export default function ParentPortalPage() {
                                         {it.name}
                                       </span>
                                     </div>
-                                    <span className="shrink-0 rounded-md bg-purple-100 px-1.5 py-0.5 text-[9.5px] font-extrabold text-purple-800 dark:bg-purple-950 dark:text-purple-300">
+                                    <span className="shrink-0 rounded-md bg-purple-600 px-1.5 py-0.5 text-[9.5px] font-extrabold text-white dark:bg-purple-950 dark:text-purple-300">
                                       {it.status_value === 'good' ? 'Rutin' : (it.status_value === 'less' ? 'Kurang' : (it.status_value || 'Belum'))}
                                     </span>
                                   </div>
@@ -1227,7 +1249,7 @@ export default function ParentPortalPage() {
                           <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
                             <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                               <div className="flex items-center gap-2">
-                                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 font-bold text-xs">
+                                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-sky-600 text-white dark:bg-blue-950 dark:text-blue-300 font-bold text-xs">
                                   3
                                 </span>
                                 <h4 className="text-xs font-black uppercase tracking-wider text-blue-950 dark:text-blue-200">
@@ -1251,7 +1273,7 @@ export default function ParentPortalPage() {
                                         {it.name}
                                       </span>
                                     </div>
-                                    <span className="shrink-0 rounded-md bg-blue-100 px-1.5 py-0.5 text-[9.5px] font-extrabold text-blue-800 dark:bg-blue-950 dark:text-blue-300">
+                                    <span className="shrink-0 rounded-md bg-blue-600 px-1.5 py-0.5 text-[9.5px] font-extrabold text-white dark:bg-blue-950 dark:text-blue-300">
                                       {it.status_value === 'good' ? 'Aktif' : (it.status_value === 'less' ? 'Kurang' : (it.status_value || 'Belum'))}
                                     </span>
                                   </div>
@@ -1268,7 +1290,7 @@ export default function ParentPortalPage() {
                           <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
                             <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                               <div className="flex items-center gap-2">
-                                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 font-bold text-xs">
+                                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300 font-bold text-xs">
                                   4
                                 </span>
                                 <h4 className="text-xs font-black uppercase tracking-wider text-amber-950 dark:text-amber-200">
@@ -1293,7 +1315,7 @@ export default function ParentPortalPage() {
                                       </span>
                                     </div>
                                     <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-[9.5px] font-extrabold ${it.status_value === 'good'
-                                        ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                                        ? 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300'
                                         : 'bg-slate-200 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300'
                                       }`}>
                                       {it.status_value === 'good' ? 'Baik' : (it.status_value === 'less' ? 'Kurang' : (it.status_value || 'Belum'))}
@@ -1313,12 +1335,12 @@ export default function ParentPortalPage() {
                         <div className="space-y-4">
                           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                             {/* Kartu 1: Shalat Fardhu */}
-                            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-emerald-100/90 hover:!bg-emerald-200/70 p-4 dark:border-emerald-800/60 dark:!bg-emerald-950/50 shadow-sm space-y-2.5 transition-all duration-300">
+                            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white hover:!bg-emerald-200/70 p-4 dark:border-emerald-800/60 dark:!bg-emerald-950/50 shadow-sm space-y-2.5 transition-all duration-300">
                               <div className="flex items-center justify-between">
                                 <span className="text-xs font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
                                   1. Shalat Fardhu
                                 </span>
-                                <span className="inline-flex items-center rounded-lg bg-emerald-200/80 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">
+                                <span className="inline-flex items-center rounded-lg bg-emerald-600 px-2 py-0.5 text-[11px] font-bold text-white dark:bg-emerald-900/60 dark:text-emerald-200">
                                   {activePeriod?.category_stats?.fardhu?.label || '-'}
                                 </span>
                               </div>
@@ -1332,7 +1354,7 @@ export default function ParentPortalPage() {
                                   </span>
                                 ) : null}
                               </div>
-                              <div className="h-2 w-full overflow-hidden rounded-full bg-emerald-200/80 dark:bg-emerald-900/60">
+                              <div className="h-2 w-full overflow-hidden rounded-full bg-emerald-600 dark:bg-emerald-900/60">
                                 <div
                                   className="h-full bg-emerald-600 rounded-full transition-all duration-500"
                                   style={{ width: `${activePeriod?.category_stats?.fardhu?.rate ?? 0}%` }}
@@ -1341,12 +1363,12 @@ export default function ParentPortalPage() {
                             </div>
 
                             {/* Kartu 2: Shalat Sunnah */}
-                            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-purple-100/90 hover:!bg-purple-200/70 p-4 dark:border-emerald-800/60 dark:!bg-purple-950/50 shadow-sm space-y-2.5 transition-all duration-300">
+                            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white hover:!bg-purple-200/70 p-4 dark:border-emerald-800/60 dark:!bg-purple-950/50 shadow-sm space-y-2.5 transition-all duration-300">
                               <div className="flex items-center justify-between">
                                 <span className="text-xs font-black uppercase tracking-wider text-purple-800 dark:text-purple-300">
                                   2. Shalat Sunnah
                                 </span>
-                                <span className="inline-flex items-center rounded-lg bg-purple-200/80 px-2 py-0.5 text-[11px] font-bold text-purple-800 dark:bg-purple-900/60 dark:text-purple-200">
+                                <span className="inline-flex items-center rounded-lg bg-purple-600 px-2 py-0.5 text-[11px] font-bold text-white dark:bg-purple-900/60 dark:text-purple-200">
                                   {activePeriod?.category_stats?.sunnah?.label || '-'}
                                 </span>
                               </div>
@@ -1360,7 +1382,7 @@ export default function ParentPortalPage() {
                                   </span>
                                 ) : null}
                               </div>
-                              <div className="h-2 w-full overflow-hidden rounded-full bg-purple-200/80 dark:bg-purple-900/60">
+                              <div className="h-2 w-full overflow-hidden rounded-full bg-purple-600 dark:bg-purple-900/60">
                                 <div
                                   className="h-full bg-purple-600 rounded-full transition-all duration-500"
                                   style={{ width: `${activePeriod?.category_stats?.sunnah?.rate ?? 0}%` }}
@@ -1369,12 +1391,12 @@ export default function ParentPortalPage() {
                             </div>
 
                             {/* Kartu 3: Tilawah & Zikir */}
-                            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-blue-100/90 hover:!bg-blue-200/70 p-4 dark:border-emerald-800/60 dark:!bg-blue-950/50 shadow-sm space-y-2.5 transition-all duration-300">
+                            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white hover:!bg-blue-200/70 p-4 dark:border-emerald-800/60 dark:!bg-blue-950/50 shadow-sm space-y-2.5 transition-all duration-300">
                               <div className="flex items-center justify-between">
                                 <span className="text-xs font-black uppercase tracking-wider text-blue-800 dark:text-blue-300">
                                   3. Tilawah & Zikir
                                 </span>
-                                <span className="inline-flex items-center rounded-lg bg-blue-200/80 px-2 py-0.5 text-[11px] font-bold text-blue-800 dark:bg-blue-900/60 dark:text-blue-200">
+                                <span className="inline-flex items-center rounded-lg bg-blue-600 px-2 py-0.5 text-[11px] font-bold text-white dark:bg-blue-900/60 dark:text-blue-200">
                                   {activePeriod?.category_stats?.tilawah?.label || '-'}
                                 </span>
                               </div>
@@ -1388,7 +1410,7 @@ export default function ParentPortalPage() {
                                   </span>
                                 ) : null}
                               </div>
-                              <div className="h-2 w-full overflow-hidden rounded-full bg-blue-200/80 dark:bg-blue-900/60">
+                              <div className="h-2 w-full overflow-hidden rounded-full bg-blue-600 dark:bg-blue-900/60">
                                 <div
                                   className="h-full bg-blue-600 rounded-full transition-all duration-500"
                                   style={{ width: `${activePeriod?.category_stats?.tilawah?.rate ?? 0}%` }}
@@ -1397,12 +1419,12 @@ export default function ParentPortalPage() {
                             </div>
 
                             {/* Kartu 4: Adab & Karakter */}
-                            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-amber-100/90 hover:!bg-amber-200/70 p-4 dark:border-emerald-800/60 dark:!bg-amber-950/50 shadow-sm space-y-2.5 transition-all duration-300">
+                            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white hover:!bg-amber-200/70 p-4 dark:border-emerald-800/60 dark:!bg-amber-950/50 shadow-sm space-y-2.5 transition-all duration-300">
                               <div className="flex items-center justify-between">
                                 <span className="text-xs font-black uppercase tracking-wider text-amber-800 dark:text-amber-300">
                                   4. Adab & Karakter
                                 </span>
-                                <span className="inline-flex items-center rounded-lg bg-amber-200/80 px-2 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-900/60 dark:text-amber-200">
+                                <span className="inline-flex items-center rounded-lg bg-amber-500 px-2 py-0.5 text-[11px] font-bold text-white dark:bg-amber-900/60 dark:text-amber-200">
                                   {activePeriod?.category_stats?.adab?.label || '-'}
                                 </span>
                               </div>
@@ -1416,7 +1438,7 @@ export default function ParentPortalPage() {
                                   </span>
                                 ) : null}
                               </div>
-                              <div className="h-2 w-full overflow-hidden rounded-full bg-amber-200/80 dark:bg-amber-900/60">
+                              <div className="h-2 w-full overflow-hidden rounded-full bg-amber-500 dark:bg-amber-900/60">
                                 <div
                                   className="h-full bg-amber-600 rounded-full transition-all duration-500"
                                   style={{ width: `${activePeriod?.category_stats?.adab?.rate ?? 0}%` }}
@@ -1444,7 +1466,7 @@ export default function ParentPortalPage() {
                               <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
                                 <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                                   <div className="flex items-center gap-2">
-                                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-bold text-xs">
+                                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 font-bold text-xs">
                                       1
                                     </span>
                                     <h4 className="text-xs font-black uppercase tracking-wider text-emerald-950 dark:text-emerald-200">
@@ -1473,7 +1495,7 @@ export default function ParentPortalPage() {
                                             {it.good_count}/{it.total_days} Hari ({it.rate}%)
                                           </span>
                                         </div>
-                                        <span className="shrink-0 rounded-md bg-emerald-100 px-1.5 py-0.5 text-[9.5px] font-extrabold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                                        <span className="shrink-0 rounded-md bg-emerald-600 px-1.5 py-0.5 text-[9.5px] font-extrabold text-white dark:bg-emerald-950 dark:text-emerald-300">
                                           {it.status_label || '-'}
                                         </span>
                                       </div>
@@ -1490,7 +1512,7 @@ export default function ParentPortalPage() {
                               <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
                                 <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                                   <div className="flex items-center gap-2">
-                                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300 font-bold text-xs">
+                                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-violet-600 text-white dark:bg-purple-950 dark:text-purple-300 font-bold text-xs">
                                       2
                                     </span>
                                     <h4 className="text-xs font-black uppercase tracking-wider text-purple-950 dark:text-purple-200">
@@ -1519,7 +1541,7 @@ export default function ParentPortalPage() {
                                             {it.good_count}/{it.total_days} Hari ({it.rate}%)
                                           </span>
                                         </div>
-                                        <span className="shrink-0 rounded-md bg-purple-100 px-1.5 py-0.5 text-[9.5px] font-extrabold text-purple-800 dark:bg-purple-950 dark:text-purple-300">
+                                        <span className="shrink-0 rounded-md bg-purple-600 px-1.5 py-0.5 text-[9.5px] font-extrabold text-white dark:bg-purple-950 dark:text-purple-300">
                                           {it.status_label || '-'}
                                         </span>
                                       </div>
@@ -1536,7 +1558,7 @@ export default function ParentPortalPage() {
                               <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
                                 <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                                   <div className="flex items-center gap-2">
-                                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 font-bold text-xs">
+                                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-sky-600 text-white dark:bg-blue-950 dark:text-blue-300 font-bold text-xs">
                                       3
                                     </span>
                                     <h4 className="text-xs font-black uppercase tracking-wider text-blue-950 dark:text-blue-200">
@@ -1565,7 +1587,7 @@ export default function ParentPortalPage() {
                                             {it.good_count}/{it.total_days} Hari ({it.rate}%)
                                           </span>
                                         </div>
-                                        <span className="shrink-0 rounded-md bg-blue-100 px-1.5 py-0.5 text-[9.5px] font-extrabold text-blue-800 dark:bg-blue-950 dark:text-blue-300">
+                                        <span className="shrink-0 rounded-md bg-blue-600 px-1.5 py-0.5 text-[9.5px] font-extrabold text-white dark:bg-blue-950 dark:text-blue-300">
                                           {it.status_label || '-'}
                                         </span>
                                       </div>
@@ -1582,7 +1604,7 @@ export default function ParentPortalPage() {
                               <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
                                 <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                                   <div className="flex items-center gap-2">
-                                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 font-bold text-xs">
+                                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300 font-bold text-xs">
                                       4
                                     </span>
                                     <h4 className="text-xs font-black uppercase tracking-wider text-amber-950 dark:text-amber-200">
@@ -1611,7 +1633,7 @@ export default function ParentPortalPage() {
                                             {it.good_count}/{it.total_days} Hari ({it.rate}%)
                                           </span>
                                         </div>
-                                        <span className="shrink-0 rounded-md bg-amber-100 px-1.5 py-0.5 text-[9.5px] font-extrabold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                                        <span className="shrink-0 rounded-md bg-amber-500 px-1.5 py-0.5 text-[9.5px] font-extrabold text-white dark:bg-amber-950 dark:text-amber-300">
                                           {it.status_label || '-'}
                                         </span>
                                       </div>
@@ -1661,7 +1683,7 @@ export default function ParentPortalPage() {
                               <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs space-y-3">
                                 <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 pb-2.5">
                                   <div className="flex items-center gap-2">
-                                    <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300 font-bold text-xs">
+                                    <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-600 text-white dark:bg-teal-950 dark:text-teal-300 font-bold text-xs">
                                       <BookOpenCheck className="h-3.5 w-3.5" />
                                     </div>
                                     <h4 className="text-xs font-black uppercase tracking-wider text-teal-950 dark:text-teal-200">
@@ -1676,14 +1698,14 @@ export default function ParentPortalPage() {
                                   {activePeriod.tahfizh_logs.map((log) => (
                                     <div
                                       key={log.id}
-                                      className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-50/25 p-3 dark:border-emerald-800/60 dark:bg-teal-950/20 flex items-start justify-between gap-3"
+                                      className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-teal-950/20 flex items-start justify-between gap-3"
                                     >
                                       <div className="min-w-0 space-y-1">
                                         <div className="flex items-center gap-2 flex-wrap">
                                           <span className="text-xs font-black text-slate-800 dark:text-slate-100">
                                             {log.surah}
                                           </span>
-                                          <span className="rounded-md bg-teal-100 px-1.5 py-0.5 text-[9.5px] font-extrabold text-teal-800 dark:bg-teal-900/80 dark:text-teal-200">
+                                          <span className="rounded-md bg-teal-600 px-1.5 py-0.5 text-[9.5px] font-extrabold text-white dark:bg-teal-900/80 dark:text-teal-200">
                                             {log.ayah_range}
                                           </span>
                                         </div>
@@ -1718,7 +1740,7 @@ export default function ParentPortalPage() {
                 {ringkasanSubTab === 'setoran' && (
                   <div className="space-y-4 animate-[fadeIn_0.2s_ease-out]">
                     {dashboard?.latest_tahfizh ? (
-                      <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex flex-wrap items-center justify-between gap-3">
+                      <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex flex-wrap items-center justify-between gap-3">
                         <div>
                           <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">Setoran Terakhir Aktif</span>
                           <h4 className="text-sm font-black text-emerald-950 dark:text-emerald-100 mt-0.5">
@@ -1767,7 +1789,7 @@ export default function ParentPortalPage() {
                       </div>
 
                       {/* Progress Bar Dinamis */}
-                      <div className="h-3 w-full overflow-hidden rounded-full bg-blue-100 dark:bg-blue-950/80 p-0.5">
+                      <div className="h-3 w-full overflow-hidden rounded-full bg-[#F2FBF7] dark:bg-blue-950/80 p-0.5">
                         <div
                           className="h-full bg-white dark:bg-[#1B2433] rounded-full transition-all duration-500"
                           style={{ width: `${Math.min(100, Math.max(0, dashboard?.tahfizh_evaluation_details?.persentase || 0))}%` }}
@@ -1784,9 +1806,9 @@ export default function ParentPortalPage() {
                             {dashboard.tahfizh_evaluation_details.surah_tuntas.map((s, idx) => (
                               <span
                                 key={s.number || idx}
-                                className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-1 text-xs font-extrabold"
+                                className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-1 text-xs font-extrabold"
                               >
-                                <CheckCircle2 className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                                <CheckCircle2 className="h-3 w-3 text-white dark:text-emerald-400" />
                                 <span>QS. {s.name} ({s.number})</span>
                               </span>
                             ))}
@@ -1795,7 +1817,7 @@ export default function ParentPortalPage() {
                       )}
 
                       {/* Catatan Riil Pembimbing Tahfizh */}
-                      <div className="rounded-xl bg-blue-50/80 p-3.5 dark:bg-blue-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+                      <div className="rounded-xl bg-[#F2FBF7] p-3.5 dark:bg-blue-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
                         <div className="flex items-center justify-between mb-1">
                           <span className="text-xs font-bold text-blue-900 dark:text-blue-200">
                             Catatan & Rekomendasi Asatidz Pembimbing:
@@ -1826,7 +1848,7 @@ export default function ParentPortalPage() {
                                 <span className="font-extrabold text-xs text-slate-800 dark:text-slate-100">
                                   {log.surah} ({log.ayah_range})
                                 </span>
-                                <span className="rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-2 py-0.5 text-[10px] font-black">
+                                <span className="rounded-md bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 px-2 py-0.5 text-[10px] font-black">
                                   Tajwid {log.quality}
                                 </span>
                               </div>
@@ -1848,7 +1870,7 @@ export default function ParentPortalPage() {
                 {/* CONTENT MODUL 4: MONITORING ORANG TUA */}
                 {ringkasanSubTab === 'ortu' && (
                   <div className="space-y-4 animate-[fadeIn_0.2s_ease-out]">
-                    <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-purple-50/60 p-4 dark:border-emerald-800/60 dark:bg-purple-950/30 flex flex-wrap items-center justify-between gap-3">
+                    <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-purple-950/30 flex flex-wrap items-center justify-between gap-3">
                       <div>
                         <h4 className="text-xs font-black text-purple-950 dark:text-purple-200">Konfirmasi Pendampingan Wali Murid Harian</h4>
                         <p className="text-xs text-purple-800/80 dark:text-purple-300/80 mt-0.5">
@@ -1974,15 +1996,15 @@ export default function ParentPortalPage() {
                     {/* Ringkasan Jadwal */}
                     {!todaySchedulesData.loading && !todaySchedulesData.error && (
                       <div className="grid grid-cols-3 gap-2 text-center">
-                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 dark:bg-emerald-950/30 p-2">
+                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/30 p-2">
                           <span className="text-[10px] font-bold text-slate-500 uppercase block">Terjadwal</span>
                           <span className="text-sm font-black text-emerald-800 dark:text-emerald-300">{todaySchedulesData.items.length}</span>
                         </div>
-                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/60 dark:bg-sky-950/30 p-2">
+                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-sky-950/30 p-2">
                           <span className="text-[10px] font-bold text-slate-500 uppercase block">Selesai</span>
                           <span className="text-sm font-black text-sky-800 dark:text-sky-300">{todaySchedulesData.items.filter((s) => s.status === 'selesai' || s.is_past).length}</span>
                         </div>
-                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/60 dark:bg-amber-950/30 p-2">
+                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-amber-950/30 p-2">
                           <span className="text-[10px] font-bold text-slate-500 uppercase block">Akan Datang</span>
                           <span className="text-sm font-black text-amber-800 dark:text-amber-300">{todaySchedulesData.items.filter((s) => s.status !== 'selesai' && !s.is_past).length}</span>
                         </div>
@@ -2008,7 +2030,7 @@ export default function ParentPortalPage() {
                             <div key={sch.id || idx} className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/70 dark:bg-slate-800/40 p-3 text-xs">
                               <div className="min-w-0 flex-1">
                                 <div className="flex items-center gap-2">
-                                  <span className="font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded">{timeLabel}</span>
+                                  <span className="font-mono text-[10px] font-bold text-white dark:text-emerald-300 bg-emerald-600 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded">{timeLabel}</span>
                                   <span className="font-bold text-slate-900 dark:text-white truncate">{title}</span>
                                 </div>
                                 <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">
@@ -2016,9 +2038,9 @@ export default function ParentPortalPage() {
                                 </p>
                               </div>
                               <span className={`shrink-0 rounded-lg px-2 py-0.5 text-[10px] font-extrabold ${isOngoing
-                                  ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                                  ? 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300'
                                   : isDone
-                                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                                    ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
                                     : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
                                 }`}>
                                 {sch.status_label || (isOngoing ? 'Berlangsung' : (isDone ? 'Selesai' : 'Akan Datang'))}
@@ -2046,7 +2068,7 @@ export default function ParentPortalPage() {
                       </div>
                       <div className="min-w-0">
                         <h3 className="text-xs font-black text-teal-950 dark:text-teal-200 leading-tight">
-                          Aktivitas Hari Ini (Live)
+                          Aktivitas Hari Ini
                         </h3>
                         <p className="text-[10px] font-semibold text-teal-700/80 dark:text-teal-400/80 truncate">
                           Interaksi Guru, Wali Kelas, Musyrif & Siswa
@@ -2059,20 +2081,27 @@ export default function ParentPortalPage() {
                   <div className="flex-1 p-5 space-y-3">
                     {!todayTimeline.loading && !todayTimeline.error && (
                       <div className="grid grid-cols-3 gap-2 text-center">
-                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-50/60 dark:bg-teal-950/30 p-2">
+                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-teal-950/30 p-2">
                           <span className="text-[10px] font-bold text-slate-500 uppercase block">Tercatat</span>
                           <span className="text-sm font-black text-teal-800 dark:text-teal-300">{todayTimeline.activities.length}</span>
                         </div>
-                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 dark:bg-emerald-950/30 p-2">
+                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/30 p-2">
                           <span className="text-[10px] font-bold text-slate-500 uppercase block">Presensi</span>
                           <span className="text-xs font-black text-emerald-800 dark:text-emerald-300 truncate block mt-0.5">
-                            {dashboard?.attendance_today?.status_label || 'Belum Check-in'}
+                            {dashboard?.attendance_today?.status_label || 'Belum Presensi'}
                           </span>
                         </div>
-                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/60 dark:bg-amber-950/30 p-2">
+                        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-amber-950/30 p-2">
                           <span className="text-[10px] font-bold text-slate-500 uppercase block">Mutabaah</span>
                           <span className="text-xs font-black text-amber-800 dark:text-amber-300 truncate block mt-0.5">
-                            {dashboard?.kpi?.mutabaah_status || 'Belum diisi'}
+                            {(() => {
+                              const st = String(dashboard?.kpi?.mutabaah_status || '').trim().toLowerCase()
+                              if (!st) return 'Belum diisi'
+                              if (st === 'draft') return 'Draf'
+                              if (st === 'final' || st === 'finalized' || st === 'submitted') return 'Sudah Final'
+                              if (st === 'verified' || st === 'terverifikasi') return 'Terverifikasi'
+                              return dashboard.kpi.mutabaah_status
+                            })()}
                           </span>
                         </div>
                       </div>
@@ -2088,7 +2117,7 @@ export default function ParentPortalPage() {
                       <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
                         {todayTimeline.activities.map((act, idx) => (
                           <div key={act.id || idx} className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/70 dark:bg-slate-800/40 p-3 text-xs">
-                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
                               <CheckCircle2 className="h-3.5 w-3.5" />
                             </div>
                             <div className="flex-1 min-w-0">
@@ -2098,13 +2127,13 @@ export default function ParentPortalPage() {
                               </div>
                               <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{act.subtitle || act.description || '-'}</p>
                               {(act.notes || act.keterangan) && (
-                                <p className="mt-1 rounded bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-[10px] text-amber-800 dark:text-amber-300">
+                                <p className="mt-1 rounded bg-amber-500 dark:bg-amber-950/40 px-2 py-0.5 text-[10px] text-white dark:text-amber-300">
                                   Catatan: {act.notes || act.keterangan}
                                 </p>
                               )}
                             </div>
                             {act.badge_label && (
-                              <span className="shrink-0 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-2 py-0.5 text-[10px] font-extrabold">
+                              <span className="shrink-0 rounded-lg bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 px-2 py-0.5 text-[10px] font-extrabold">
                                 {act.badge_label}
                               </span>
                             )}
@@ -2163,7 +2192,7 @@ export default function ParentPortalPage() {
                               className="group flex items-center justify-between rounded-xl bg-slate-50/90 p-3 dark:bg-slate-800/60 border border-emerald-200/80 dark:border-emerald-700/80 hover:border-emerald-300 dark:hover:border-emerald-700/80 transition-all"
                             >
                               <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100/90 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 font-black text-xs border border-emerald-200/80 dark:border-emerald-800/60">
+                                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 font-black text-xs border border-emerald-200/80 dark:border-emerald-800/60">
                                   {idx + 1}
                                 </div>
                                 <div className="min-w-0">
@@ -2241,7 +2270,7 @@ export default function ParentPortalPage() {
 
                   <div className="flex-1 p-5 flex flex-col justify-between space-y-3.5 text-xs">
                     <div className="space-y-3">
-                      <div className="rounded-xl bg-cyan-50/80 p-3 text-xs text-cyan-900 dark:bg-cyan-950/40 dark:text-cyan-200 border border-emerald-200/80 dark:border-emerald-800/60 leading-relaxed">
+                      <div className="rounded-xl bg-[#F2FBF7] p-3 text-xs text-cyan-900 dark:bg-cyan-950/40 dark:text-cyan-200 border border-emerald-200/80 dark:border-emerald-800/60 leading-relaxed">
                         <div className="flex items-center gap-1.5 font-bold mb-1">
                           <Info className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-400 shrink-0" />
                           <span>Agenda Resmi {[dashboard?.academic_context?.semester, dashboard?.academic_context?.academic_year].filter(Boolean).join(' ') || (childUnitName || '-')}</span>
@@ -2258,16 +2287,16 @@ export default function ParentPortalPage() {
                             const colorKey = ev.color || (ev.category === 'ujian' ? 'purple' : ev.category === 'mulai_kbm' ? 'emerald' : ev.category === 'libur_sekolah' ? 'rose' : ev.category === 'libur_semester' ? 'amber' : ev.category === 'terima_rapor' ? 'indigo' : 'cyan')
                             const dotColor = colorKey === 'purple' ? 'bg-purple-500' : colorKey === 'emerald' ? 'bg-emerald-500' : colorKey === 'rose' ? 'bg-rose-500' : colorKey === 'amber' ? 'bg-amber-500' : colorKey === 'indigo' ? 'bg-indigo-500' : 'bg-cyan-500'
                             const badgeColor = colorKey === 'purple'
-                              ? 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300'
+                              ? 'bg-violet-600 text-white dark:bg-purple-950 dark:text-purple-300'
                               : colorKey === 'emerald'
-                                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                                ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
                                 : colorKey === 'rose'
-                                  ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
+                                  ? 'bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300'
                                   : colorKey === 'amber'
-                                    ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                                    ? 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300'
                                     : colorKey === 'indigo'
-                                      ? 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300'
-                                      : 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300'
+                                      ? 'bg-indigo-600 text-white dark:bg-indigo-950 dark:text-indigo-300'
+                                      : 'bg-cyan-600 text-white dark:bg-cyan-950 dark:text-cyan-300'
                             return (
                               <div
                                 key={ev.id || idx}
@@ -2351,14 +2380,14 @@ export default function ParentPortalPage() {
                           <div
                             key={a.id}
                             onClick={() => selectTab('announcements')}
-                            className="group cursor-pointer rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-50/40 p-3 dark:border-emerald-800/60 dark:bg-slate-800/60 hover:bg-teal-50 dark:hover:bg-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700/80 transition-all"
+                            className="group cursor-pointer rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-slate-800/60 hover:bg-teal-50 dark:hover:bg-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700/80 transition-all"
                           >
                             <div className="flex items-center justify-between gap-2 mb-1">
-                              <span className="shrink-0 rounded-md bg-teal-100 px-2 py-0.5 text-[9px] font-black text-teal-800 dark:bg-teal-950 dark:text-teal-300">
+                              <span className="shrink-0 rounded-md bg-teal-600 px-2 py-0.5 text-[9px] font-black text-white dark:bg-teal-950 dark:text-teal-300">
                                 {category}
                               </span>
                               {targetUnit ? (
-                                <span className="shrink-0 rounded-md bg-emerald-100/80 px-2 py-0.5 text-[9px] font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 truncate max-w-[170px]">
+                                <span className="shrink-0 rounded-md bg-emerald-600 px-2 py-0.5 text-[9px] font-bold text-white dark:bg-emerald-950/80 dark:text-emerald-300 truncate max-w-[170px]">
                                   {targetUnit}
                                 </span>
                               ) : null}
@@ -2525,12 +2554,12 @@ export default function ParentPortalPage() {
                 <div className="space-y-6">
                   {/* Log Kesehatan & Klinik Asrama */}
                   <div className="rounded-[22px] border-2 border-rose-200 dark:border-rose-800/70 bg-white dark:bg-[#1B2433] overflow-hidden shadow-md">
-                    <div className="flex items-center justify-between border-b border-rose-200/70 dark:border-rose-800/60 bg-rose-50/70 dark:bg-rose-950/30 px-5 py-4">
+                    <div className="flex items-center justify-between border-b border-rose-200/70 dark:border-rose-800/60 bg-[#F2FBF7] dark:bg-rose-950/30 px-5 py-4">
                       <div>
                         <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Log Kesehatan &amp; Klinik Asrama</h3>
                         <p className="text-xs text-slate-500 dark:text-slate-400">Riwayat pemeriksaan kesehatan &amp; pemberian obat oleh Musyrif/UKS.</p>
                       </div>
-                      <span className="rounded-full bg-rose-100 dark:bg-rose-900/60 px-3 py-1 text-xs font-extrabold text-rose-700 dark:text-rose-300">
+                      <span className="rounded-full bg-rose-600 dark:bg-rose-900/60 px-3 py-1 text-xs font-extrabold text-white dark:text-rose-300">
                         {boardingServicesData.clinicLogs.length} Catatan
                       </span>
                     </div>
@@ -2542,7 +2571,7 @@ export default function ParentPortalPage() {
                           <div key={cl.id} className="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 bg-slate-50/60 dark:bg-slate-800/40">
                             <div className="flex items-center justify-between gap-2">
                               <div className="text-sm font-bold text-slate-900 dark:text-white">{cl.symptoms || 'Pemeriksaan Rutin'}</div>
-                              <span className="rounded-full bg-amber-100 text-amber-800 px-2.5 py-0.5 text-[11px] font-bold">
+                              <span className="rounded-full bg-amber-500 text-white px-2.5 py-0.5 text-[11px] font-bold">
                                 {cl.status_label || cl.status || 'Tercatat'}
                               </span>
                             </div>
@@ -2562,12 +2591,12 @@ export default function ParentPortalPage() {
 
                   {/* Penitipan Barang Santri */}
                   <div className="rounded-[22px] border-2 border-sky-200 dark:border-sky-800/70 bg-white dark:bg-[#1B2433] overflow-hidden shadow-md">
-                    <div className="flex items-center justify-between border-b border-sky-200/70 dark:border-sky-800/60 bg-sky-50/70 dark:bg-sky-950/30 px-5 py-4">
+                    <div className="flex items-center justify-between border-b border-sky-200/70 dark:border-sky-800/60 bg-[#F2FBF7] dark:bg-sky-950/30 px-5 py-4">
                       <div>
                         <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Penitipan Barang Asrama</h3>
                         <p className="text-xs text-slate-500 dark:text-slate-400">Daftar barang elektronik atau berharga santri yang dititipkan ke Musyrif.</p>
                       </div>
-                      <span className="rounded-full bg-sky-100 dark:bg-sky-900/60 px-3 py-1 text-xs font-extrabold text-sky-700 dark:text-sky-300">
+                      <span className="rounded-full bg-sky-600 dark:bg-sky-900/60 px-3 py-1 text-xs font-extrabold text-white dark:text-sky-300">
                         {boardingServicesData.deposits.length} Barang
                       </span>
                     </div>
@@ -2582,7 +2611,7 @@ export default function ParentPortalPage() {
                                 {dp.item_name || dp.item_type || 'Barang Titipan'}
                                 {dp.serial_number ? ` · SN: ${dp.serial_number}` : ''}
                               </div>
-                              <span className="rounded-full bg-sky-100 text-sky-800 px-2.5 py-0.5 text-[11px] font-bold">
+                              <span className="rounded-full bg-sky-600 text-white px-2.5 py-0.5 text-[11px] font-bold">
                                 {dp.status_label || dp.status || 'Dititipkan'}
                               </span>
                             </div>

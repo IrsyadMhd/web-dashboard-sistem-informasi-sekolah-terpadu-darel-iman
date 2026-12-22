@@ -21,35 +21,35 @@ import PageContainer from '../components/app/PageContainer'
 
 const kpiToneStyles = {
   emerald: {
-    card: '!bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     icon: '!bg-emerald-600 !text-white shadow-sm dark:!bg-emerald-600 dark:!text-white',
     label: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-emerald-800 dark:text-emerald-200',
     hint: 'text-emerald-700/90 dark:text-emerald-300/80',
   },
   blue: {
-    card: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     icon: 'bg-emerald-600 text-white shadow-sm dark:!bg-sky-600 dark:!text-white',
     label: 'text-sky-800 dark:text-sky-300',
     val: 'text-sky-800 dark:text-sky-200',
     hint: 'text-sky-700/90 dark:text-sky-300/80',
   },
   amber: {
-    card: '!bg-amber-100/90 hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     icon: '!bg-amber-600 !text-white shadow-sm dark:!bg-amber-600 dark:!text-white',
     label: 'text-amber-800 dark:text-amber-300',
     val: 'text-amber-800 dark:text-amber-200',
     hint: 'text-amber-700/90 dark:text-amber-300/80',
   },
   violet: {
-    card: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     icon: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
     label: 'text-purple-800 dark:text-purple-300',
     val: 'text-purple-800 dark:text-purple-200',
     hint: 'text-purple-700/90 dark:text-purple-300/80',
   },
   rose: {
-    card: '!bg-rose-100/90 hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     icon: '!bg-rose-600 !text-white shadow-sm dark:!bg-rose-600 dark:!text-white',
     label: 'text-rose-800 dark:text-rose-300',
     val: 'text-rose-800 dark:text-rose-200',
@@ -65,12 +65,12 @@ const kpiToneStyles = {
 }
 
 const quickActionStyles = {
- emerald: 'bg-emerald-50/90 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-900/50',
- blue: 'bg-sky-50/90 text-sky-700 hover:bg-sky-100 dark:bg-sky-950/40 dark:text-sky-300 dark:hover:bg-sky-900/50',
- violet: 'bg-violet-50/90 text-violet-700 hover:bg-violet-100 dark:bg-violet-950/40 dark:text-violet-300 dark:hover:bg-violet-900/50',
- amber: 'bg-amber-50/90 text-amber-700 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300 dark:hover:bg-amber-900/50',
- teal: 'bg-teal-50/90 text-teal-700 hover:bg-teal-100 dark:bg-teal-950/40 dark:text-teal-300 dark:hover:bg-teal-900/50',
- rose: 'bg-rose-50/90 text-rose-700 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-900/50'
+ emerald: 'bg-[#F2FBF7] text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-900/50',
+ blue: 'bg-[#F2FBF7] text-sky-700 hover:bg-sky-100 dark:bg-sky-950/40 dark:text-sky-300 dark:hover:bg-sky-900/50',
+ violet: 'bg-[#F2FBF7] text-violet-700 hover:bg-violet-100 dark:bg-violet-950/40 dark:text-violet-300 dark:hover:bg-violet-900/50',
+ amber: 'bg-[#F2FBF7] text-amber-700 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300 dark:hover:bg-amber-900/50',
+ teal: 'bg-[#F2FBF7] text-teal-700 hover:bg-teal-100 dark:bg-teal-950/40 dark:text-teal-300 dark:hover:bg-teal-900/50',
+ rose: 'bg-[#F2FBF7] text-rose-700 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-900/50'
 }
 
 export default function TeacherPortalPage() {
@@ -103,13 +103,13 @@ export default function TeacherPortalPage() {
  if (loading) {
  return (
  <div className="p-6 space-y-6 animate-pulse">
- <div className="h-28 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl" />
+ <div className="h-28 bg-[#F2FBF7] dark:bg-emerald-950/40 rounded-xl" />
  <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
  {[...Array(6)].map((_, i) => (
- <div key={i} className="h-24 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl" />
+ <div key={i} className="h-24 bg-[#F2FBF7] dark:bg-emerald-950/40 rounded-xl" />
  ))}
  </div>
- <div className="h-64 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl" />
+ <div className="h-64 bg-[#F2FBF7] dark:bg-emerald-950/40 rounded-xl" />
  </div>
  )
  }
@@ -117,7 +117,7 @@ export default function TeacherPortalPage() {
  if (error) {
  return (
  <div className="p-6">
- <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 p-6 rounded-xl text-center">
+ <div className="bg-[#F2FBF7] dark:bg-red-950/40 border border-red-200 dark:border-red-800 p-6 rounded-xl text-center">
  <p className="text-red-600 dark:text-red-400 font-medium">{error}</p>
  <button
  onClick={fetchDashboard}
@@ -307,7 +307,7 @@ export default function TeacherPortalPage() {
  ) : (
  <div className="space-y-3">
  {announcements.map((anc) => (
- <div key={anc.id} className="rounded-[14px] border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/60 p-3 dark:border-emerald-800/60 dark:bg-amber-950/20">
+ <div key={anc.id} className="rounded-[14px] border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-amber-950/20">
  <h4 className="text-sm font-semibold text-amber-900 dark:text-amber-300">{anc.title || anc.judul}</h4>
  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{anc.content || anc.isi}</p>
  </div>

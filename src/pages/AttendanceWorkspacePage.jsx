@@ -128,8 +128,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -144,8 +144,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -160,8 +160,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -176,8 +176,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -192,8 +192,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -208,8 +208,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -224,8 +224,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -240,8 +240,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -256,8 +256,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -272,8 +272,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -288,8 +288,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -1004,8 +1004,8 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
 
  {/* Sesi Final Alert Banner */}
  {selected && sessionFinal && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/90 p-4 sm:p-5 text-sm font-semibold text-rose-800 shadow-sm dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 flex items-center gap-3.5">
- <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-900/50 dark:text-rose-300">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 sm:p-5 text-sm font-semibold text-rose-800 shadow-sm dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 flex items-center gap-3.5">
+ <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-rose-600 text-white dark:bg-rose-900/50 dark:text-rose-300">
  <Lock className="size-5" />
  </div>
  <div>
@@ -1028,7 +1028,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
  {/* Info Guru & Status Mengajar */}
  <div className="flex items-start sm:items-center gap-4 sm:gap-5">
- <div className="relative flex size-14 sm:size-16 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-300 shadow-lg shadow-xs">
+ <div className="relative flex size-14 sm:size-16 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border border-emerald-200/80 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-300 shadow-lg shadow-xs">
  <GraduationCap className="size-7 sm:size-8" />
  {isTeacherCheckedIn && !isSessionFinished && (
  <span className="absolute -top-1 -right-1 flex h-4 w-4">
@@ -1040,8 +1040,8 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
 
  <div className="min-w-0 space-y-1.5">
  <div className="flex flex-wrap items-center gap-2">
- <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950/90 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
- <Sparkles className="size-3 text-emerald-600 dark:text-emerald-400" />
+ <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-600 text-white dark:bg-emerald-950/90 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
+ <Sparkles className="size-3 text-white dark:text-emerald-400" />
  Langkah 1: Presensi Guru Pengampu
  </span>
  {isSessionFinished ? (
@@ -1095,7 +1095,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  {/* Live Stopwatch KBM */}
  {isTeacherCheckedIn && !isSessionFinished && (
  <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs backdrop-blur-sm">
- <div className="flex size-8 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+ <div className="flex size-8 items-center justify-center rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
  <Clock className="size-4 animate-spin-slow" />
  </div>
  <div>
@@ -1161,7 +1161,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  {/* Header Section */}
  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4">
  <div className="flex items-center gap-3.5 shrink-0 min-w-0">
- <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 shadow-xs">
+ <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border border-emerald-200 text-emerald-700 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 shadow-xs">
  <BookOpenCheck className="size-5" />
  </div>
  <div>
@@ -1211,7 +1211,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  </div>
 
  {selected && (
- <div className="col-span-12 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-emerald-50/80 border border-emerald-200/80 dark:border-emerald-800/60 p-4 text-xs sm:text-sm text-emerald-950 dark:bg-emerald-950/30 dark:border-emerald-800/60 dark:text-emerald-200">
+ <div className="col-span-12 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 p-4 text-xs sm:text-sm text-emerald-950 dark:bg-emerald-950/30 dark:border-emerald-800/60 dark:text-emerald-200">
  <div className="min-w-0 font-medium">
  <b className="font-black text-emerald-900 dark:text-emerald-100">{selected.subject?.name || selected.subject?.nama_mapel}</b>
  <span className="mx-2">•</span>
@@ -1257,7 +1257,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  required
  value={substituteReason}
  onChange={(event) => setSubstituteReason(event.target.value)}
- className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-amber-50/60 pl-10 pr-4 py-2.5 text-xs font-semibold text-slate-800 placeholder:text-slate-400/80 transition-all duration-200 hover:border-emerald-300 dark:hover:border-emerald-200/80 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-amber-500/15 dark:border-emerald-800/60 dark:bg-amber-950/20 dark:text-slate-100 resize-none"
+ className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-[#F2FBF7] pl-10 pr-4 py-2.5 text-xs font-semibold text-slate-800 placeholder:text-slate-400/80 transition-all duration-200 hover:border-emerald-300 dark:hover:border-emerald-200/80 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-amber-500/15 dark:border-emerald-800/60 dark:bg-amber-950/20 dark:text-slate-100 resize-none"
  rows="2"
  placeholder="Contoh: Guru mata pelajaran sedang menghadiri dinas luar / sakit."
  />
@@ -1342,7 +1342,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider border ${
  !isScheduleTimeActive
  ? 'bg-slate-100 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800/60'
- : 'bg-amber-100 text-amber-900 dark:bg-amber-950/90 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ : 'bg-amber-500 text-white dark:bg-amber-950/90 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60'
  }`}>
  {!isScheduleTimeActive ? 'Di Luar Jam KBM (Presensi Nonaktif)' : 'Langkah 2: Menunggu Presensi Guru'}
  </span>
@@ -1394,12 +1394,12 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  <>
  {/* Banner Informasi Mode Administrasi Override (TU / Kepsek / Admin) */}
  {isOverrideUser && !isTeacherCheckedIn && !sessionFinal && (
- <div className="flex items-center gap-3 rounded-xl bg-cyan-50/90 p-4 text-xs font-semibold text-cyan-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-cyan-950/40 dark:text-cyan-200 dark:border-emerald-800/60 shadow-xs">
- <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-cyan-100 text-cyan-700 dark:bg-cyan-900/60 dark:text-cyan-300">
+ <div className="flex items-center gap-3 rounded-xl bg-[#F2FBF7] p-4 text-xs font-semibold text-cyan-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-cyan-950/40 dark:text-cyan-200 dark:border-emerald-800/60 shadow-xs">
+ <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-cyan-600 text-white dark:bg-cyan-900/60 dark:text-cyan-300">
  <ShieldCheck className="size-5" />
  </div>
  <div className="space-y-0.5">
- <p className="font-black text-cyan-950 dark:text-cyan-100">Mode Administrasi Akademik & Pengawas (Override)</p>
+ <p className="font-black text-cyan-950 dark:text-cyan-100">Mode Pengawasan & Penyesuaian Kehadiran</p>
  <p className="text-xs text-cyan-800/90 dark:text-cyan-300/90 leading-relaxed">
  Anda memiliki akses manajerial untuk melihat daftar murid, mencatat kehadiran santri/siswa, atau mencetak lembar presensi KBM tanpa dibatasi jam pelajaran.
  </p>
@@ -1411,7 +1411,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-6 sm:p-7 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433] space-y-5">
  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4">
  <div className="flex items-center gap-3.5 shrink-0 min-w-0">
- <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 shadow-xs">
+ <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border border-emerald-200 text-emerald-700 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 shadow-xs">
  <Sliders className="size-5" />
  </div>
  <div>
@@ -1422,10 +1422,10 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap">
  <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black border shadow-2xs ${
  captureStarted
- ? 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
  : session?.session_closed_at
- ? 'bg-rose-100 text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60'
- : 'bg-amber-100 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
+ ? 'bg-rose-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60'
+ : 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
  }`}>
  <span className={`h-2 w-2 rounded-full ${
  captureStarted ? 'bg-emerald-500 animate-pulse' : session?.session_closed_at ? 'bg-rose-500' : 'bg-amber-500'
@@ -1476,15 +1476,15 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433]">
  
  {/* Baris 1: Toolbar Header */}
- <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-5 py-4 sm:px-6 md:px-8 bg-emerald-50/50 dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-5 py-4 sm:px-6 md:px-8 bg-[#F2FBF7] dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-800/60">
  <div className="flex items-center gap-3.5 shrink-0 min-w-0">
- <div className="flex size-11 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 shrink-0 shadow-xs">
+ <div className="flex size-11 items-center justify-center rounded-xl bg-[#F2FBF7] border border-emerald-200 text-emerald-700 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 shrink-0 shadow-xs">
  <Users className="size-5" />
  </div>
  <div>
  <div className="flex items-center gap-2 flex-wrap">
  <h3 className="font-black text-sm sm:text-base text-slate-900 dark:text-white">Daftar Kehadiran Siswa</h3>
- <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-black text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-black text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
  {students.length} Siswa
  </span>
  </div>
@@ -1554,7 +1554,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  </div>
 
  {/* Baris 3: Filter Horizontal Status */}
- <div className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2.5 bg-emerald-50/30 dark:bg-emerald-950/10 border-b border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2.5 bg-[#F2FBF7] dark:bg-emerald-950/10 border-b border-emerald-200/80 dark:border-emerald-800/60">
  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
  {[
  { id: 'all', label: `Semua (${students.length})` },
@@ -1607,17 +1607,17 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  </div>
  )}
  {reviewMode && (
- <div className="grid gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/70 p-5 sm:grid-cols-3 dark:border-emerald-800/60 dark:bg-amber-950/20">
+ <div className="grid gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-5 sm:grid-cols-3 dark:border-emerald-800/60 dark:bg-amber-950/20">
  <div>
  <p className="text-xs font-bold text-amber-800 dark:text-amber-300">Review Sebelum Finalisasi</p>
  <p className="mt-1 text-xs text-amber-700 dark:text-amber-400">Periksa seluruh status roster siswa. Rekomendasi izin/sakit tetap harus dikonfirmasi guru.</p>
  </div>
  <div className="flex flex-wrap items-center gap-2 text-xs font-bold sm:col-span-2 sm:justify-end">
- <span className="rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300">Hadir {statusCounts.hadir || 0}</span>
- <span className="rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-800 dark:border-emerald-800/60 dark:bg-amber-950/60 dark:text-amber-300">Terlambat {statusCounts.terlambat || 0}</span>
- <span className="rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-100 px-3 py-1 text-xs font-extrabold text-sky-800 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300">Izin/Sakit {(statusCounts.izin || 0) + (statusCounts.sakit || 0)}</span>
- <span className="rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-100 px-3 py-1 text-xs font-extrabold text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300">Alpha {statusCounts.alpa || 0}</span>
- <span className="rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50 border border-sky-200/80 px-3 py-1 text-xs font-extrabold text-sky-700 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300">Belum {unmarkedCount}</span>
+ <span className="rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-600 px-3 py-1 text-xs font-extrabold text-white dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300">Hadir {statusCounts.hadir || 0}</span>
+ <span className="rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-500 px-3 py-1 text-xs font-extrabold text-white dark:border-emerald-800/60 dark:bg-amber-950/60 dark:text-amber-300">Terlambat {statusCounts.terlambat || 0}</span>
+ <span className="rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-600 px-3 py-1 text-xs font-extrabold text-white dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300">Izin/Sakit {(statusCounts.izin || 0) + (statusCounts.sakit || 0)}</span>
+ <span className="rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-600 px-3 py-1 text-xs font-extrabold text-white dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300">Alpha {statusCounts.alpa || 0}</span>
+ <span className="rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-600 border border-sky-200/80 px-3 py-1 text-xs font-extrabold text-white dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300">Belum {unmarkedCount}</span>
  </div>
  </div>
  )}
@@ -1645,13 +1645,13 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  {student.recommended_status && (
  <div className="mt-2 p-2 rounded-xl bg-white dark:bg-[#1B2433] border border-emerald-200/80 dark:border-emerald-800/60 dark:from-amber-950/40 dark:via-orange-950/20 dark:to-amber-950/40 dark:border-emerald-800/60 text-xs space-y-1 shadow-2xs">
  <div className="flex items-center justify-between gap-1.5 flex-wrap">
- <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider bg-amber-200/80 text-amber-900 dark:bg-amber-900/80 dark:text-amber-200">
- <AlertCircle className="size-3 text-amber-700 shrink-0" />
+ <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider bg-amber-500 text-white dark:bg-amber-900/80 dark:text-amber-200">
+ <AlertCircle className="size-3 text-white shrink-0" />
  Pengajuan Ortu: {student.recommended_status}
  </span>
  <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9px] font-extrabold ${
  student.recommendation_verified
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
  : 'bg-slate-200 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300'
  }`}>
  {student.recommendation_verified ? <CheckCircle2 className="size-2.5 text-emerald-600" /> : null}
@@ -1690,8 +1690,8 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  {/* Catatan Keterlambatan Badge di Kolom Nama */}
  {student.status === 'terlambat' && (
  <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
- <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-amber-100 text-amber-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/80 dark:text-amber-300 dark:border-emerald-800/60">
- <Clock className="size-2.5 text-amber-600" />
+ <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-amber-500 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/80 dark:text-amber-300 dark:border-emerald-800/60">
+ <Clock className="size-2.5 text-white" />
  Alasan: {student.notes || 'Wajib diisi'}
  </span>
  {!isLockedForTeacher && !reviewMode && (
@@ -1708,7 +1708,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
 
  {/* Mobile Compact Metadata Row */}
  <div className="sm:hidden mt-2 flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60">
- <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
+ <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white dark:bg-emerald-900/50 dark:text-emerald-300">
  {formatStatusLabel(student.status)}
  </span>
  {student.arrival_time && (
@@ -1729,7 +1729,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  <button
  type="button"
  onClick={() => handleOpenViolationModal(student)}
- className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-black bg-rose-100 text-rose-800 hover:bg-rose-200 dark:bg-rose-950/80 dark:text-rose-300 dark:hover:bg-rose-900 border border-emerald-200/80 dark:border-emerald-800/60 cursor-pointer shadow-2xs"
+ className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-black bg-rose-600 text-white hover:bg-rose-200 dark:bg-rose-950/80 dark:text-rose-300 dark:hover:bg-rose-900 border border-emerald-200/80 dark:border-emerald-800/60 cursor-pointer shadow-2xs"
  >
  <ShieldAlert className="size-2.5 text-rose-600 dark:text-rose-400" />
  Catat Pelanggaran
@@ -1739,7 +1739,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  <TableCell className="py-4 px-4">
  <div className="flex flex-wrap gap-1.5 my-1">
  {['belum_diverifikasi', 'belum_diisi'].includes(student.status) && (
- <span className="rounded-xl bg-emerald-50 border border-emerald-200/80 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+ <span className="rounded-xl bg-emerald-600 border border-emerald-200/80 px-3 py-1.5 text-xs font-bold text-white dark:bg-emerald-950/60 dark:text-emerald-300">
  Belum Diisi
  </span>
  )}
@@ -1750,7 +1750,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  className={`px-3 py-1.5 text-xs font-extrabold rounded-xl transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:pointer-events-none ${
  student.status === 'hadir'
  ? 'bg-emerald-600 text-white shadow-sm scale-105'
- : 'bg-emerald-100/80 text-emerald-800 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/80 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white'
+ : 'bg-emerald-600 text-white hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/80 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white'
  }`}
  >
  Hadir
@@ -1762,7 +1762,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  className={`px-3 py-1.5 text-xs font-extrabold rounded-xl transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:pointer-events-none ${
  student.status === 'terlambat'
  ? 'bg-amber-500 text-white shadow-sm scale-105'
- : 'bg-amber-100/80 text-amber-800 hover:bg-amber-500 hover:text-white dark:bg-amber-950/80 dark:text-amber-300 dark:hover:bg-amber-500 dark:hover:text-white'
+ : 'bg-amber-500 text-white hover:bg-amber-500 hover:text-white dark:bg-amber-950/80 dark:text-amber-300 dark:hover:bg-amber-500 dark:hover:text-white'
  }`}
  title="Tandai terlambat dan isi alasan untuk orang tua"
  >
@@ -1775,7 +1775,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  className={`px-3 py-1.5 text-xs font-extrabold rounded-xl transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:pointer-events-none ${
  student.status === 'izin'
  ? 'bg-sky-500 text-white shadow-md shadow-sky-500/30 scale-105'
- : 'bg-sky-100/80 text-sky-800 hover:bg-sky-500 hover:text-white dark:bg-sky-950/80 dark:text-sky-300 dark:hover:bg-sky-500 dark:hover:text-white'
+ : 'bg-sky-600 text-white hover:bg-sky-500 hover:text-white dark:bg-sky-950/80 dark:text-sky-300 dark:hover:bg-sky-500 dark:hover:text-white'
  }`}
  >
  Izin
@@ -1787,7 +1787,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  className={`px-3 py-1.5 text-xs font-extrabold rounded-xl transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:pointer-events-none ${
  student.status === 'sakit'
  ? 'bg-violet-600 text-white shadow-md shadow-violet-600/30 scale-105'
- : 'bg-violet-100/80 text-violet-800 hover:bg-violet-600 hover:text-white dark:bg-violet-950/80 dark:text-violet-300 dark:hover:bg-violet-600 dark:hover:text-white'
+ : 'bg-violet-600 text-white hover:bg-violet-600 hover:text-white dark:bg-violet-950/80 dark:text-violet-300 dark:hover:bg-violet-600 dark:hover:text-white'
  }`}
  >
  Sakit
@@ -1799,7 +1799,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  className={`px-3 py-1.5 text-xs font-extrabold rounded-xl transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:pointer-events-none ${
  student.status === 'alpa'
  ? 'bg-rose-600 text-white shadow-sm scale-105'
- : 'bg-rose-100/80 text-rose-800 hover:bg-rose-600 hover:text-white dark:bg-rose-950/80 dark:text-rose-300 dark:hover:bg-rose-600 dark:hover:text-white'
+ : 'bg-rose-600 text-white hover:bg-rose-600 hover:text-white dark:bg-rose-950/80 dark:text-rose-300 dark:hover:bg-rose-600 dark:hover:text-white'
  }`}
  >
  Alpha
@@ -1811,7 +1811,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  className={`px-3 py-1.5 text-xs font-extrabold rounded-xl transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:pointer-events-none ${
  student.status === 'dispensasi'
 												? 'bg-teal-600 text-white shadow-sm shadow-teal-600/20 scale-105'
-												: 'bg-teal-50 text-teal-800 hover:bg-teal-600 hover:text-white dark:bg-teal-950/80 dark:text-teal-300 dark:hover:bg-teal-600 dark:hover:text-white'}`}
+												: 'bg-[#F2FBF7] text-teal-800 hover:bg-teal-600 hover:text-white dark:bg-teal-950/80 dark:text-teal-300 dark:hover:bg-teal-600 dark:hover:text-white'}`}
  >
  Dispensasi
  </button>
@@ -1843,7 +1843,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
                           aria-label={`Catatan ${student.full_name}`}
                           className={`w-full rounded-xl border p-1.5 text-xs text-slate-900 outline-none focus:ring-2 disabled:opacity-40 dark:bg-slate-900/60 dark:text-white ${
                             student.status === 'terlambat'
-                              ? 'border-amber-400 bg-amber-50/50 focus:border-amber-500 focus:ring-amber-500/20 dark:border-amber-700'
+                              ? 'border-amber-400 bg-[#F2FBF7] focus:border-amber-500 focus:ring-amber-500/20 dark:border-amber-700'
                               : 'border-emerald-200/80 bg-slate-50/50 focus:border-emerald-200/80 focus:bg-white focus:ring-emerald-500/20 dark:border-emerald-800/60'
                           }`}
                           placeholder={student.status === 'terlambat' ? 'Alasan terlambat (wajib)...' : 'Catatan...'}
@@ -1860,7 +1860,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  type="button"
  onClick={() => handleOpenViolationModal(student)}
  title={`Catat pelanggaran & poin disiplin untuk ${student.full_name}`}
- className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-rose-950/40 dark:text-rose-300 dark:border-emerald-800/60 dark:hover:bg-rose-600 dark:hover:text-white transition-all duration-200 shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer group"
+ className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black bg-[#F2FBF7] text-rose-700 hover:bg-rose-600 hover:text-white border border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-rose-950/40 dark:text-rose-300 dark:border-emerald-800/60 dark:hover:bg-rose-600 dark:hover:text-white transition-all duration-200 shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer group"
  >
  <ShieldAlert className="size-3.5 text-rose-600 group-hover:text-emerald-600 transition-colors" />
  <span className="hidden xl:inline">Pelanggaran</span>
@@ -1881,7 +1881,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  <AppEmptyState
  title="Data tidak ditemukan"
  description="Coba ubah kata kunci pencarian atau filter status yang digunakan."
- actionLabel="Reset Filter"
+ actionLabel="Atur Ulang Filter"
  onAction={() => { setStudentSearch(''); setStudentStatusFilter('all'); setStudentPage(1) }}
  />
  </div>
@@ -2027,7 +2027,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  </div>
 
  {/* Notice Info */}
- <div className="rounded-xl bg-amber-50 p-3 text-xs text-amber-800 border border-amber-300 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 dark:border-emerald-800/60 flex items-start gap-2">
+ <div className="rounded-xl bg-[#F2FBF7] p-3 text-xs text-amber-800 border border-amber-300 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 dark:border-emerald-800/60 flex items-start gap-2">
  <Info className="size-4 text-amber-600 shrink-0 mt-0.5" />
  <span>
  Catatan ini akan langsung tampil di <b>Portal Orang Tua (Web & Mobile App)</b> sehingga wali santri dapat mengetahui alasan keterlambatan ananda secara transparan.
@@ -2147,7 +2147,7 @@ function TeacherWorkspace({ activeScheduleId = '', activeDate = '', requestedSes
  </div>
 
  {/* Notice Info */}
- <div className="rounded-xl bg-rose-50 p-3 text-xs text-rose-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 dark:border-emerald-800/60 flex items-start gap-2">
+ <div className="rounded-xl bg-[#F2FBF7] p-3 text-xs text-rose-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 dark:border-emerald-800/60 flex items-start gap-2">
  <Info className="size-4 text-rose-600 shrink-0 mt-0.5" />
  <span>
  Catatan ini akan otomatis masuk ke <b>Buku Poin Santri</b> dan disinkronkan ke <b>Catatan Siswa Portal Orang Tua</b> sehingga wali santri dapat memantau kedisiplinan ananda secara transparan.
@@ -2279,7 +2279,7 @@ export default function AttendanceWorkspacePage() {
          {
            header: 'Status',
            align: 'center',
-           render: (r) => <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-100 text-sky-800 capitalize">{r.status || 'pending'}</span>,
+           render: (r) => <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-600 text-white capitalize">{r.status || 'pending'}</span>,
          },
        ],
      },
@@ -2314,7 +2314,7 @@ export default function AttendanceWorkspacePage() {
          {
            header: 'Status',
            align: 'center',
-           render: (r) => <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 capitalize">{r.status || 'submitted'}</span>,
+           render: (r) => <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500 text-white capitalize">{r.status || 'submitted'}</span>,
          },
        ],
      },
@@ -2345,7 +2345,7 @@ export default function AttendanceWorkspacePage() {
          {
            header: 'Status',
            align: 'center',
-           render: (r) => <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-800 capitalize">{r.status || 'new'}</span>,
+           render: (r) => <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-violet-600 text-white capitalize">{r.status || 'new'}</span>,
          },
        ],
      },
@@ -2377,7 +2377,7 @@ export default function AttendanceWorkspacePage() {
          {
            header: 'Status',
            align: 'center',
-           render: () => <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">Aktif</span>,
+           render: () => <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white">Aktif</span>,
          },
        ],
      },

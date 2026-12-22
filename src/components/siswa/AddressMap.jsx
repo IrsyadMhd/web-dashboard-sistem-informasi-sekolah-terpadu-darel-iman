@@ -153,12 +153,25 @@ export default function AddressMap({ latitude, longitude, onLocationChange, onAd
  mapInstanceRef.current = map
  markerRef.current = marker
 
- setTimeout(() => map.invalidateSize(), 300)
+ const invalidateTimer = setTimeout(() => {
+ if (mapInstanceRef.current === map && map._container && map._mapPane) {
+ try {
+ map.invalidateSize()
+ } catch {
+ // Abaikan jika modal sudah tertutup sebelum resize selesai
+ }
+ }
+ }, 300)
 
  return () => {
- map.remove()
+ clearTimeout(invalidateTimer)
  mapInstanceRef.current = null
  markerRef.current = null
+ try {
+ map.remove()
+ } catch {
+ // Abaikan cleanup jika container sudah dilepas React
+ }
  }
  }, [isLoaded, performReverseGeocode])
 
@@ -294,7 +307,7 @@ export default function AddressMap({ latitude, longitude, onLocationChange, onAd
  <button
  type="button"
  onClick={handleUseMyLocation}
- className="flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 shadow-sm transition hover:bg-emerald-100 cursor-pointer"
+ className="flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3 py-2 text-xs font-bold text-emerald-800 shadow-sm transition hover:bg-emerald-100 cursor-pointer"
  title="Gunakan lokasi saya saat ini"
  >
  <FaCrosshairs className="text-sm" />
@@ -302,7 +315,7 @@ export default function AddressMap({ latitude, longitude, onLocationChange, onAd
  </div>
 
  {/* Interactive Map Box */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 shadow-inner">
+ <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] shadow-inner">
  {!isLoaded && (
  <div className="flex h-56 items-center justify-center">
  <div className="flex items-center gap-2 text-sm text-slate-500 font-medium">
@@ -320,7 +333,7 @@ export default function AddressMap({ latitude, longitude, onLocationChange, onAd
 
  {/* Last Detected Address Card */}
  {lastDetectedAddress && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 p-3 text-xs space-y-1">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 text-xs space-y-1">
  <div className="flex items-center gap-1.5 text-emerald-900 font-bold">
  <FaCheckCircle className="text-emerald-600" />
  <span>Alamat Terdeteksi dari Peta:</span>

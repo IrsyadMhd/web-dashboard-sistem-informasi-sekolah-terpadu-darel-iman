@@ -57,12 +57,12 @@ export default function JenisUnitTable({
           return (
             <tr
               key={item.id || item.uuid}
-              className={`ui-row transition-colors hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 ${item.is_deleted ? 'bg-rose-50/40 dark:bg-rose-950/10' : ''}`}
+              className={`ui-row transition-colors hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 ${item.is_deleted ? 'bg-[#F2FBF7] dark:bg-rose-950/10' : ''}`}
               style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}
             >
               <td className="px-3 py-3.5">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-200 dark:border-emerald-800 bg-[#F2FBF7] text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
                     {renderJenisUnitIcon(item.icon, 'w-4 h-4')}
                   </span>
                   <span className="min-w-0">

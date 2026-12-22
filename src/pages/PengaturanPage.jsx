@@ -190,8 +190,8 @@ function HarmonizedActionModal({ isOpen, onClose, onConfirm, title, desc, confir
           {desc}
         </p>
         <div className={`rounded-xl border p-3 ${isDanger
-          ? 'border-rose-200/80 bg-rose-50/70 dark:border-rose-800/60 dark:bg-rose-950/20'
-          : 'border-emerald-200/80 bg-emerald-50/50 dark:border-emerald-800/60 dark:bg-emerald-950/20'
+          ? 'border-rose-200/80 bg-[#F2FBF7] dark:border-rose-800/60 dark:bg-rose-950/20'
+          : 'border-emerald-200/80 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/20'
           }`}>
           <div className="flex items-start gap-2">
             {isDanger ? (
@@ -200,7 +200,7 @@ function HarmonizedActionModal({ isOpen, onClose, onConfirm, title, desc, confir
               <Sparkles className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
             )}
             <p className={`text-xs ${isDanger ? 'text-rose-800 dark:text-rose-300' : 'text-emerald-800 dark:text-emerald-300'}`}>
-              {isDanger ? 'Data yang dihapus tidak dapat dipulihkan kembali dari daftar ini.' : 'Data konfigurasi akan dikembalikan sesuai pengaturan awal Dareliman Edu.'}
+              {isDanger ? 'Data yang dihapus tidak dapat dipulihkan kembali dari daftar ini.' : 'Data konfigurasi akan dikembalikan sesuai pengaturan awal sistem.'}
             </p>
           </div>
         </div>
@@ -273,7 +273,7 @@ function SaveConfirmModal({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2.5 border-b border-emerald-200/80 dark:border-emerald-800/70">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Nama Sekolah & Aplikasi</span>
             <span className="text-xs font-extrabold text-slate-900 dark:text-white sm:text-right truncate max-w-xs">
-              {form.school_name || form.application_name || 'Dareliman Edu'}
+              {form.school_name || form.application_name || 'Nama Sekolah / Aplikasi'}
             </span>
           </div>
 
@@ -314,7 +314,7 @@ function SaveConfirmModal({
               </div>
             </div>
             {hasNewLogo && (
-              <span className="shrink-0 rounded-full bg-teal-100 px-2 py-0.5 text-[9px] font-extrabold text-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
+              <span className="shrink-0 rounded-full bg-teal-600 px-2 py-0.5 text-[9px] font-extrabold text-white dark:bg-teal-950/60 dark:text-teal-300">
                 Upload Baru
               </span>
             )}
@@ -342,7 +342,7 @@ function SaveConfirmModal({
               </span>
             </div>
             {hasNewFavicon && (
-              <span className="shrink-0 rounded-full bg-teal-100 px-2 py-0.5 text-[9px] font-extrabold text-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
+              <span className="shrink-0 rounded-full bg-teal-600 px-2 py-0.5 text-[9px] font-extrabold text-white dark:bg-teal-950/60 dark:text-teal-300">
                 Upload Baru
               </span>
             )}
@@ -375,12 +375,12 @@ function SaveConfirmModal({
           </div>
         </div>
 
-        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 p-3.5 text-xs font-medium leading-relaxed flex items-start gap-3 text-emerald-950 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200">
+        <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 text-xs font-medium leading-relaxed flex items-start gap-3 text-emerald-950 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200">
           <div className="flex size-6 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] shadow-xs mt-0.5">
             <Sparkles className="size-3.5" />
           </div>
           <div className="flex-1 leading-relaxed text-xs">
-            Perubahan identitas sekolah, berkas foto/logo resmi, dan tata warna akan disimpan ke server storage dan diterapkan secara instan ke seluruh antarmuka Dareliman Edu.
+            Perubahan identitas sekolah, berkas foto/logo resmi, dan tata warna akan disimpan ke server storage dan diterapkan secara instan ke seluruh antarmuka aplikasi.
           </div>
         </div>
 
@@ -419,10 +419,10 @@ function HarmonizedStatusModal({ isOpen, onClose, type = 'success', title, messa
       <div className="space-y-4">
         <div
           className={`rounded-xl border p-3.5 text-xs font-medium leading-relaxed ${isSuccess
-            ? 'border-emerald-200/80 bg-emerald-50/60 text-emerald-950 dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:text-emerald-200'
+            ? 'border-emerald-200/80 bg-[#F2FBF7] text-emerald-950 dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:text-emerald-200'
             : isError
-              ? 'border-rose-200/80 bg-rose-50/60 text-rose-950 dark:border-rose-800/60 dark:bg-rose-950/20 dark:text-rose-200'
-              : 'border-emerald-200/80 bg-teal-50/60 text-teal-950 dark:border-emerald-800/60 dark:bg-teal-950/20 dark:text-teal-200'
+              ? 'border-rose-200/80 bg-[#F2FBF7] text-rose-950 dark:border-rose-800/60 dark:bg-rose-950/20 dark:text-rose-200'
+              : 'border-emerald-200/80 bg-[#F2FBF7] text-teal-950 dark:border-emerald-800/60 dark:bg-teal-950/20 dark:text-teal-200'
             }`}
         >
           <p className="leading-relaxed">{message}</p>
@@ -1004,7 +1004,7 @@ export default function PengaturanPage() {
       action: 'reset_faq',
       id: null,
       title: 'Reset Semua FAQ?',
-      desc: 'Seluruh daftar FAQ akan dikembalikan ke data standar bawaan Dareliman Edu.',
+      desc: 'Seluruh daftar FAQ akan dikembalikan ke data standar bawaan sistem.',
       confirmLabel: 'Ya, Reset FAQ',
       variant: 'emerald',
     })
@@ -1109,13 +1109,13 @@ export default function PengaturanPage() {
     return (
       <PageContainer maxW="7xl" className="space-y-6 pb-12">
         <div className="p-6 max-w-3xl mx-auto space-y-4 pt-12">
-          <div className="p-8 bg-rose-50/90 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl dark:bg-rose-950/40 dark:border-emerald-800/60 text-rose-900 dark:text-rose-200 space-y-4 shadow-xl">
+          <div className="p-8 bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl dark:bg-rose-950/40 dark:border-emerald-800/60 text-rose-900 dark:text-rose-200 space-y-4 shadow-xl">
             <div className="flex items-center gap-4">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-rose-600 text-white shadow-lg shadow-sm">
                 <Shield className="w-7 h-7" />
               </div>
               <div>
-                <h2 className="text-xl font-black">Akses Ditolak (403 Forbidden)</h2>
+                <h2 className="text-xl font-black">Akses Ditolak</h2>
                 <p className="text-xs sm:text-sm text-rose-700 dark:text-rose-300 mt-1 leading-relaxed">
                   Halaman Pengaturan Tampilan & Identitas Sistem <strong>HANYA</strong> dapat diakses oleh pengguna dengan kewenangan role <strong>Super Admin</strong> dan <strong>Admin Utama</strong>.
                 </p>
@@ -1149,7 +1149,7 @@ export default function PengaturanPage() {
         {/* 2. HeroUI Modern Hero Card Header */}
         <HeroUiHeader
           title="Pengaturan Tampilan & Identitas Sistem"
-          subtitle="Konfigurasi terpusat identitas sekolah, tampilan & tema web, konten Bantuan & FAQ, serta preferensi operasional Dareliman Edu."
+          subtitle="Konfigurasi terpusat identitas sekolah, tampilan & tema web, konten Bantuan & FAQ, serta preferensi operasional sistem."
           badge="Akses Khusus Super Admin & Admin"
           icon={AppWindow}
           actions={
@@ -1198,7 +1198,7 @@ export default function PengaturanPage() {
               {/* TAB 1: IDENTITAS SEKOLAH & APLIKASI */}
               {activeTab === 'identitas' && (
                 <div className="space-y-6">
-                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 p-4 text-xs dark:border-emerald-800/60 dark:bg-emerald-950/30">
+                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 text-xs dark:border-emerald-800/60 dark:bg-emerald-950/30">
                     <div className="flex items-center gap-2 font-bold text-emerald-900 dark:text-emerald-300">
                       <Building className="h-4 w-4 text-emerald-700" />
                       <span>Identitas Resmi Yayasan / Sekolah</span>
@@ -1374,7 +1374,7 @@ export default function PengaturanPage() {
                     <div className="md:col-span-2 pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60">
                       <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200 text-xs mb-1">
                         <MapPin className="h-4 w-4 text-emerald-600" />
-                        <span>Konfigurasi Integrasi Peta Digital (Mapbox Access Token)</span>
+                        <span>Pengaturan Peta Digital (Kunci Akses Mapbox)</span>
                       </div>
                       <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
                         Token Mapbox resmi digunakan untuk merender layer peta interaktif, reverse-geocoding koordinat GPS, dan pencarian alamat siswa, pegawai, & unit pendidikan.
@@ -1413,7 +1413,7 @@ export default function PengaturanPage() {
                         <div className="flex items-center justify-between text-xs text-slate-500 pt-0.5">
                           <span>Status: {form.mapbox_token ? '✓ Kunci Peta Terkonfigurasi' : 'Belum Dikonfigurasi (Menggunakan Peta Bawaan)'}</span>
                           {form.mapbox_token && !form.mapbox_token.startsWith('pk.') && (
-                            <span className="text-amber-600 font-semibold">Peringatan: Token Mapbox standar biasanya diawali dengan 'pk.'</span>
+                            <span className="text-amber-600 font-semibold">Catatan: Kunci akses Mapbox umumnya diawali dengan 'pk.'</span>
                           )}
                         </div>
                       </div>
@@ -1447,7 +1447,7 @@ export default function PengaturanPage() {
               {activeTab === 'tema' && (
                 <div className="space-y-6">
                   {/* Preset Warna Instan */}
-                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30">
+                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30">
                     <span className="block text-xs font-extrabold text-emerald-900 dark:text-emerald-300 mb-2">
                       Preset Tema Warna Instan (1-Klik)
                     </span>
@@ -1581,7 +1581,7 @@ export default function PengaturanPage() {
                         <SelectValue placeholder="Pilih kerapatan template..." />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem id="modern">Modern (Standar SIMSIT)</SelectItem>
+                        <SelectItem id="modern">Modern (Standar Aplikasi)</SelectItem>
                         <SelectItem id="compact">Ringkas (High Data Density)</SelectItem>
                         <SelectItem id="comfortable">Lapang (Spacious Padding)</SelectItem>
                       </SelectContent>
@@ -1666,7 +1666,7 @@ export default function PengaturanPage() {
                       </div>
 
                       {/* Live Preview Breadcrumbs */}
-                      <div className="rounded-xl border border-dashed border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/30 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+                      <div className="rounded-xl border border-dashed border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/20">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 block mb-2">
                           Pratinjau Langsung (Live Preview Breadcrumb):
                         </span>
@@ -1701,7 +1701,7 @@ export default function PengaturanPage() {
                             <span className="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white">
                               Kustomisasi Label &amp; Istilah Lembaga
                             </span>
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600/15 px-3 py-1 text-xs font-black text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shrink-0">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1 text-xs font-black text-white dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shrink-0">
                               <ShieldCheck className="h-3.5 w-3.5 text-white" />
                               Akses Khusus Super Admin & Admin
                             </span>
@@ -1729,7 +1729,7 @@ export default function PengaturanPage() {
                           variant="ghost"
                           size="xs"
                           onClick={handleDownloadJson}
-                          className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/80 px-3.5 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-2xs cursor-pointer transition-all shrink-0"
+                          className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3.5 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-2xs cursor-pointer transition-all shrink-0"
                           title="Unduh seluruh kamus istilah ke berkas"
                         >
                           <Download className="h-3.5 w-3.5 text-emerald-600" />
@@ -1753,7 +1753,7 @@ export default function PengaturanPage() {
                   <div
                     role="tablist"
                     aria-label="Navigasi Sub-Tab Kustomisasi Label"
-                    className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 overflow-x-auto no-scrollbar max-w-full shrink-0 shadow-2xs mb-2"
+                    className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 overflow-x-auto no-scrollbar max-w-full shrink-0 shadow-2xs mb-2"
                   >
                     <button
                       type="button"
@@ -1763,7 +1763,7 @@ export default function PengaturanPage() {
                       className={
                         labelsSubTab === 'terminology'
                           ? 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                          : 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+                          : 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                       }
                     >
                       <Sparkles className="h-4 w-4" />
@@ -1778,7 +1778,7 @@ export default function PengaturanPage() {
                       className={
                         labelsSubTab === 'categories'
                           ? 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                          : 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+                          : 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                       }
                     >
                       <Layers className="h-4 w-4" />
@@ -1796,7 +1796,7 @@ export default function PengaturanPage() {
                       className={
                         labelsSubTab === 'json'
                           ? 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                          : 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+                          : 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                       }
                     >
                       <Code2 className="h-4 w-4" />
@@ -1845,7 +1845,7 @@ export default function PengaturanPage() {
                               <span className="text-xs font-black text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400">
                                 Pondok Pesantren / Islamic Boarding
                               </span>
-                              <span className="rounded-full bg-teal-100 px-2 py-0.5 text-[10px] font-bold text-teal-700 dark:bg-teal-900/60 dark:text-teal-300 shrink-0">
+                              <span className="rounded-full bg-teal-600 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-teal-900/60 dark:text-teal-300 shrink-0">
                                 Populer
                               </span>
                             </div>
@@ -1863,7 +1863,7 @@ export default function PengaturanPage() {
                               <span className="text-xs font-black text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400">
                                 Madrasah (Kemenag)
                               </span>
-                              <span className="rounded-full bg-cyan-100 px-2 py-0.5 text-[10px] font-bold text-cyan-700 dark:bg-cyan-900/60 dark:text-cyan-300 shrink-0">
+                              <span className="rounded-full bg-cyan-600 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-cyan-900/60 dark:text-cyan-300 shrink-0">
                                 Kemenag
                               </span>
                             </div>
@@ -2069,7 +2069,7 @@ export default function PengaturanPage() {
                       </div>
 
                       {jsonError && (
-                        <div className="flex items-center gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 p-3.5 text-xs font-semibold text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-200 shadow-xs">
+                        <div className="flex items-center gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 text-xs font-semibold text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-200 shadow-xs">
                           <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
                           <span>{jsonError}</span>
                         </div>
@@ -2143,7 +2143,7 @@ export default function PengaturanPage() {
                         >
                           <div className="space-y-1 max-w-xl">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                              <span className="rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-emerald-950 dark:text-emerald-300">
                                 {item.category}
                               </span>
                               {item.actionLabel && (
@@ -2170,7 +2170,7 @@ export default function PengaturanPage() {
                             <button
                               type="button"
                               onClick={() => handleDeleteFaq(item.id)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300 transition cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-2.5 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300 transition cursor-pointer"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -2212,7 +2212,7 @@ export default function PengaturanPage() {
                         >
                           <div className="space-y-2">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="rounded-md bg-rose-100 px-2 py-0.5 text-[10px] font-extrabold text-rose-700 dark:bg-rose-950 dark:text-rose-300">
+                              <span className="rounded-md bg-rose-600 px-2 py-0.5 text-[10px] font-extrabold text-white dark:bg-rose-950 dark:text-rose-300">
                                 {item.format || 'PDF'} • {item.size || '3.5 MB'}
                               </span>
                               <span className="text-[10px] font-semibold text-slate-400">{item.version}</span>
@@ -2236,7 +2236,7 @@ export default function PengaturanPage() {
                             <button
                               type="button"
                               onClick={() => handleDeleteManual(item.id)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300 transition cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-2.5 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300 transition cursor-pointer"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -2261,17 +2261,17 @@ export default function PengaturanPage() {
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/20 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-emerald-800 dark:bg-emerald-500/30 dark:text-emerald-300">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white dark:bg-emerald-500/30 dark:text-emerald-300">
                               <Sparkles className="h-3 w-3" />
                               Integrasi Ekosistem Keuangan
                             </span>
                             {form.sipdei_api_key ? (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white dark:bg-emerald-900/60 dark:text-emerald-300">
                                 <CheckCircle2 className="h-3 w-3" />
                                 Token Aktif di Database
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-700 dark:bg-amber-900/60 dark:text-amber-300">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-0.5 text-[10px] font-extrabold text-white dark:bg-amber-900/60 dark:text-amber-300">
                                 <AlertCircle className="h-3 w-3" />
                                 Token Belum Diisi
                               </span>
@@ -2281,7 +2281,7 @@ export default function PengaturanPage() {
                             Konfigurasi API SIPDEI & Virtual Account (Nagari & BSI)
                           </h3>
                           <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed w-full">
-                            Kredensial disimpan langsung di database (<code className="font-mono text-emerald-700 dark:text-emerald-300 bg-emerald-100/70 dark:bg-emerald-950/60 px-1 rounded">site_settings</code>) dan digunakan oleh server untuk memanggil <b>API Riwayat Tagihan Siswa</b> serta <b>API Pembuatan Virtual Account</b>. Super Admin dan Admin dapat memperbarui token sewaktu-waktu di form bawah ini.
+                            Kredensial disimpan langsung di database (<code className="font-mono text-emerald-700 dark:text-emerald-300 bg-[#F2FBF7] dark:bg-emerald-950/60 px-1 rounded">site_settings</code>) dan digunakan oleh server untuk memanggil <b>API Riwayat Tagihan Siswa</b> serta <b>API Pembuatan Virtual Account</b>. Super Admin dan Admin dapat memperbarui token sewaktu-waktu di form bawah ini.
                           </p>
                         </div>
                       </div>
@@ -2442,7 +2442,7 @@ export default function PengaturanPage() {
                     </div>
 
                     {/* Informational Box */}
-                    <div className="rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 p-4 text-xs dark:border-emerald-800/60 dark:bg-emerald-950/30">
+                    <div className="rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 text-xs dark:border-emerald-800/60 dark:bg-emerald-950/30">
                       <div className="flex items-start gap-2.5">
                         <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                         <div className="space-y-1">
@@ -2462,7 +2462,7 @@ export default function PengaturanPage() {
                     <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900/70 p-4 sm:p-5 space-y-4">
                       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-emerald-100 dark:border-emerald-900/50 pb-3">
                         <div className="flex items-start gap-2.5">
-                          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300">
                             <Lock className="h-4 w-4" />
                           </div>
                           <div>
@@ -2482,7 +2482,7 @@ export default function PengaturanPage() {
                             lock_on_unpaid: true,
                             unlocked_menus_unpaid: DEFAULT_UNLOCKED_MENUS_UNPAID,
                           })}
-                          className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-[11px] font-bold text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 cursor-pointer"
+                          className="rounded-lg border border-emerald-200 bg-[#F2FBF7] px-2.5 py-1.5 text-[11px] font-bold text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 cursor-pointer"
                         >
                           Reset Default
                         </button>
@@ -2516,7 +2516,7 @@ export default function PengaturanPage() {
                           return (
                             <label
                               key={opt.key}
-                              className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20 p-3 cursor-pointer"
+                              className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/20 p-3 cursor-pointer"
                             >
                               <input
                                 type="checkbox"
@@ -2561,7 +2561,7 @@ export default function PengaturanPage() {
                               <label
                                 key={item.key}
                                 className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer ${isUnlocked
-                                  ? 'border-emerald-400 bg-emerald-50 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200'
+                                  ? 'border-emerald-400 bg-[#F2FBF7] text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200'
                                   : 'border-slate-200 bg-slate-50/70 text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-400'
                                   }`}
                               >
@@ -2593,7 +2593,7 @@ export default function PengaturanPage() {
               {/* TAB 4: OPERASIONAL & KEBIJAKAN SISTEM */}
               {activeTab === 'operasional' && (
                 <div className="space-y-6">
-                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-blue-50/60 p-4 text-xs dark:border-emerald-800/60 dark:bg-blue-950/30">
+                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 text-xs dark:border-emerald-800/60 dark:bg-blue-950/30">
                     <div className="flex items-center gap-2 font-bold text-blue-900 dark:text-blue-300">
                       <Sliders className="h-4 w-4 text-blue-700" />
                       <span>Konfigurasi Operasional & Kebijakan Absensi / Tahfizh</span>
@@ -2608,7 +2608,7 @@ export default function PengaturanPage() {
                       value={form.tahun_ajaran_aktif || academicYearOptions[0]?.id || ''}
                       onChange={(v) => update('tahun_ajaran_aktif', String(v))}
                     >
-                      <SelectLabel>Tahun Ajaran Aktif (Default)</SelectLabel>
+                      <SelectLabel>Tahun Ajaran Aktif (Utama)</SelectLabel>
                       <SelectTrigger className="w-full bg-slate-50 dark:bg-slate-900 border-emerald-200/80 dark:border-emerald-800/60">
                         <SelectValue placeholder="Pilih tahun ajaran..." />
                       </SelectTrigger>
@@ -2713,10 +2713,10 @@ export default function PengaturanPage() {
                         <img src={previewLogo} className="h-6 w-6 rounded object-contain" alt="" />
                       ) : (
                         <span className="flex h-6 w-6 items-center justify-center rounded bg-[var(--preview-accent)] text-[8px] font-black text-white">
-                          {form.logo_text || 'YDE'}
+                          {form.logo_text || 'SIT'}
                         </span>
                       )}
-                      <span className="truncate text-[7px] font-bold">{form.school_name || 'Dareliman Edu'}</span>
+                      <span className="truncate text-[7px] font-bold">{form.school_name || form.application_name || 'Nama Sekolah'}</span>
                     </div>
                     {[1, 2, 3, 4, 5].map((item) => (
                       <div
@@ -3071,7 +3071,7 @@ function AssetUpload({
           {label}
         </label>
         {isNewFile && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-teal-100 px-2 py-0.5 text-[10px] font-extrabold text-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
+          <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2 py-0.5 text-[10px] font-extrabold text-white dark:bg-teal-950/60 dark:text-teal-300">
             <Sparkles className="size-2.5" />
             Berkas Baru Siap Disimpan
           </span>
@@ -3079,7 +3079,7 @@ function AssetUpload({
       </div>
 
       {preview ? (
-        <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-4 shadow-xs dark:border-emerald-800/60 dark:bg-emerald-950/20">
+        <div className="rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-4 shadow-xs dark:border-emerald-800/60 dark:bg-emerald-950/20">
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
             <button
               type="button"
@@ -3096,7 +3096,7 @@ function AssetUpload({
             <div className="min-w-0 flex-1 space-y-1 text-center sm:text-left">
               <div className="flex flex-wrap items-center justify-center gap-1.5 sm:justify-start">
                 <span className="break-words text-xs font-extrabold text-slate-900 dark:text-white">{label}</span>
-                <span className="inline-flex shrink-0 items-center rounded-md bg-emerald-100 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+                <span className="inline-flex shrink-0 items-center rounded-md bg-emerald-600 px-1.5 py-0.5 text-[9px] font-extrabold text-white dark:bg-emerald-950/80 dark:text-emerald-300">
                   {isNewFile ? 'Siap Disimpan' : 'Terpasang'}
                 </span>
               </div>
@@ -3135,8 +3135,8 @@ function AssetUpload({
           </div>
         </div>
       ) : (
-        <label className="group flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-200/80 bg-emerald-50/40 p-5 text-center transition-all hover:border-emerald-300 hover:bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/20">
-          <div className="mb-2 flex size-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 shadow-xs transition-transform group-hover:scale-105 dark:bg-emerald-900/60 dark:text-emerald-300">
+        <label className="group flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-200/80 bg-[#F2FBF7] p-5 text-center transition-all hover:border-emerald-300 hover:bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+          <div className="mb-2 flex size-11 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs transition-transform group-hover:scale-105 dark:bg-emerald-900/60 dark:text-emerald-300">
             <Upload className="size-5" />
           </div>
           <span className="text-xs font-bold text-slate-800 dark:text-slate-100">Klik untuk Unggah {label}</span>

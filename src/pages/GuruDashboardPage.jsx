@@ -512,7 +512,7 @@ export default function GuruDashboardPage() {
  <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
         <div className="flex items-center justify-between px-5 py-4 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
           <div className="flex items-center gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-2xs">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-2xs">
               <Sparkles className="size-5 text-emerald-600 dark:text-emerald-400" />
             </div>
             <div>
@@ -616,7 +616,7 @@ export default function GuruDashboardPage() {
  if (schId) setPresensiJadwalId(schId)
  setQuickModal('presensi')
  }}
- className="flex size-10 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-700 hover:bg-emerald-600 hover:dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+ className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white hover:bg-emerald-600 hover:dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
  >
  <CheckCircle2 className="size-5 transition-colors" />
  </button>
@@ -724,7 +724,7 @@ export default function GuruDashboardPage() {
  type="button"
  aria-label="Set Semua Hadir"
  onClick={handleSetAllPresent}
- className="flex size-9 items-center justify-center rounded-xl bg-teal-100/90 text-teal-700 hover:text-white dark:bg-teal-950/60 dark:text-teal-300 dark: dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
+ className="flex size-9 items-center justify-center rounded-xl bg-teal-600 text-white hover:text-white dark:bg-teal-950/60 dark:text-teal-300 dark: dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs border border-emerald-200/80 dark:border-emerald-800/60 h-9 px-4 text-sm font-medium"
  >
  <Check className="size-4.5 transition-colors" />
  </button>
@@ -745,7 +745,7 @@ export default function GuruDashboardPage() {
  presensiSiswaList.map((siswa) => (
  <div key={siswa.id} className="flex items-center justify-between p-2.5 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
  <div className="flex items-center gap-3">
- <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+ <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white dark:bg-emerald-950/60 dark:text-emerald-300">
  {siswa.nama.charAt(0)}
  </div>
  <div>
@@ -800,7 +800,7 @@ export default function GuruDashboardPage() {
  type="button"
  aria-label="Batal"
  onClick={() => setQuickModal(null)}
- className="flex size-10 items-center justify-center rounded-xl bg-rose-100/90 text-rose-700 hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+ className="flex size-10 items-center justify-center rounded-xl bg-rose-600 text-white hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
  >
  <X className="size-5 transition-colors" />
  </button>
@@ -815,7 +815,7 @@ export default function GuruDashboardPage() {
  <button
  type="submit"
  aria-label="Simpan Presensi"
- className="flex size-10 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-700 hover:bg-emerald-600 hover:dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+ className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white hover:bg-emerald-600 hover:dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
  >
  <CheckCircle2 className="size-5 transition-colors" />
  </button>
@@ -942,7 +942,7 @@ export default function GuruDashboardPage() {
  type="button"
  aria-label="Batal"
  onClick={() => setQuickModal(null)}
- className="flex size-10 items-center justify-center rounded-xl bg-rose-100/90 text-rose-700 hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+ className="flex size-10 items-center justify-center rounded-xl bg-rose-600 text-white hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
  >
  <X className="size-5 transition-colors" />
  </button>
@@ -957,7 +957,7 @@ export default function GuruDashboardPage() {
  <button
  type="submit"
  aria-label="Simpan & Bagikan Materi"
- className="flex size-10 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-700 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+ className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
  >
  <FilePlus className="size-5 transition-colors" />
  </button>
@@ -1088,7 +1088,7 @@ export default function GuruDashboardPage() {
  type="button"
  aria-label="Batal"
  onClick={() => setQuickModal(null)}
- className="flex size-10 items-center justify-center rounded-xl bg-rose-100/90 text-rose-700 hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+ className="flex size-10 items-center justify-center rounded-xl bg-rose-600 text-white hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
  >
  <X className="size-5 transition-colors" />
  </button>
@@ -1103,7 +1103,7 @@ export default function GuruDashboardPage() {
  <button
  type="submit"
  aria-label="Terbitkan Tugas"
- className="flex size-10 items-center justify-center rounded-xl bg-purple-100/90 text-purple-700 hover:bg-purple-600 hover:text-white dark:bg-purple-950/60 dark:text-purple-300 dark:hover:bg-purple-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+ className="flex size-10 items-center justify-center rounded-xl bg-violet-600 text-white hover:bg-purple-600 hover:text-white dark:bg-purple-950/60 dark:text-purple-300 dark:hover:bg-purple-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
  >
  <BookMarked className="size-5 transition-colors" />
  </button>
@@ -1157,7 +1157,7 @@ export default function GuruDashboardPage() {
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
  <tr>
  <th className="px-3 py-2.5">Siswa</th>
- <th className="px-3 py-2.5">Status Submit</th>
+ <th className="px-3 py-2.5">Status Pengumpulan</th>
  <th className="px-3 py-2.5 w-24">Skor (0-100)</th>
  <th className="px-3 py-2.5">Catatan Evaluasi Guru</th>
  </tr>
@@ -1178,7 +1178,7 @@ export default function GuruDashboardPage() {
  </td>
  <td className="px-3 py-2">
  {item.status === 'Sudah Mengumpulkan' ? (
- <Badge color="success" size="sm">Sudah Submit</Badge>
+ <Badge color="success" size="sm">Sudah Dikumpulkan</Badge>
  ) : (
  <Badge color="error" size="sm">Belum Submit</Badge>
  )}
@@ -1228,7 +1228,7 @@ export default function GuruDashboardPage() {
  type="button"
  aria-label="Batal"
  onClick={() => setQuickModal(null)}
- className="flex size-10 items-center justify-center rounded-xl bg-rose-100/90 text-rose-700 hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+ className="flex size-10 items-center justify-center rounded-xl bg-rose-600 text-white hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
  >
  <X className="size-5 transition-colors" />
  </button>
@@ -1243,7 +1243,7 @@ export default function GuruDashboardPage() {
  <button
  type="submit"
  aria-label="Simpan Penilaian"
- className="flex size-10 items-center justify-center rounded-xl bg-amber-100/90 text-amber-700 hover:bg-amber-600 hover:text-white dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+ className="flex size-10 items-center justify-center rounded-xl bg-amber-500 text-white hover:bg-amber-600 hover:text-white dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
  >
  <FileCheck className="size-5 transition-colors" />
  </button>
@@ -1331,7 +1331,7 @@ export default function GuruDashboardPage() {
  setPresensiJadwalId(String(sch.id))
  setQuickModal('presensi')
  }}
- className="flex size-9 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-700 hover:bg-emerald-600 hover:dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+ className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white hover:bg-emerald-600 hover:dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
  >
  <CheckCircle2 className="size-4.5 transition-colors" />
  </button>
@@ -1354,7 +1354,7 @@ export default function GuruDashboardPage() {
  type="button"
  aria-label="Tutup"
  onClick={() => setQuickModal(null)}
- className="flex size-10 items-center justify-center rounded-xl bg-rose-100/90 text-rose-700 hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+ className="flex size-10 items-center justify-center rounded-xl bg-rose-600 text-white hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-500 dark:hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
  >
  <X className="size-5 transition-colors" />
  </button>
@@ -1508,7 +1508,7 @@ export default function GuruDashboardPage() {
  </label>
  </div>
 
- <div className="rounded-xl bg-rose-50 p-3 text-xs text-rose-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 dark:border-emerald-800/60 flex items-start gap-2">
+ <div className="rounded-xl bg-[#F2FBF7] p-3 text-xs text-rose-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 dark:border-emerald-800/60 flex items-start gap-2">
  <AlertCircle className="size-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
  <div>
  <p className="font-bold">Transparan ke Orang Tua</p>

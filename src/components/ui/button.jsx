@@ -10,20 +10,20 @@ const mapVariant = (variant) => {
 		case 'primary':
 			return { variant: 'solid', extraClass: 'bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-bold rounded-xl shadow-xs inline-flex items-center justify-center gap-2' }
 		case 'secondary':
-			return { variant: 'flat', extraClass: 'bg-emerald-50 border-2 border-emerald-300 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 font-bold rounded-xl shadow-xs inline-flex items-center justify-center gap-2' }
+			return { variant: 'flat', extraClass: 'bg-[#F2FBF7] border-2 border-emerald-300 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 font-bold rounded-xl shadow-xs inline-flex items-center justify-center gap-2' }
 		case 'accent':
 			return { variant: 'solid', extraClass: 'bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-bold rounded-xl shadow-xs inline-flex items-center justify-center gap-2' }
 		case 'destructive':
 		case 'danger':
 		case 'error':
 		case 'delete':
-			return { variant: 'flat', extraClass: 'border-2 border-rose-300 dark:border-rose-700 bg-rose-50 text-rose-700 hover:bg-rose-100/90 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300 font-bold rounded-xl shadow-2xs inline-flex items-center justify-center gap-2' }
+			return { variant: 'flat', extraClass: 'border-2 border-rose-300 dark:border-rose-700 bg-[#F2FBF7] text-rose-700 hover:bg-rose-100/90 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300 font-bold rounded-xl shadow-2xs inline-flex items-center justify-center gap-2' }
 		case 'view':
-			return { variant: 'flat', extraClass: 'border-2 border-sky-200 dark:border-sky-800 bg-sky-50 text-sky-700 hover:bg-sky-100/90 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300 dark:hover:bg-sky-900/60 font-semibold rounded-xl shadow-2xs inline-flex items-center justify-center gap-2' }
+			return { variant: 'flat', extraClass: 'border-2 border-sky-200 dark:border-sky-800 bg-[#F2FBF7] text-sky-700 hover:bg-sky-100/90 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300 dark:hover:bg-sky-900/60 font-semibold rounded-xl shadow-2xs inline-flex items-center justify-center gap-2' }
 		case 'edit':
-			return { variant: 'flat', extraClass: 'border-2 border-amber-300 dark:border-amber-700 bg-amber-50 text-amber-800 hover:bg-amber-100/90 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-900/60 font-semibold rounded-xl shadow-2xs inline-flex items-center justify-center gap-2' }
+			return { variant: 'flat', extraClass: 'border-2 border-amber-300 dark:border-amber-700 bg-[#F2FBF7] text-amber-800 hover:bg-amber-100/90 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-900/60 font-semibold rounded-xl shadow-2xs inline-flex items-center justify-center gap-2' }
 		case 'restore':
-			return { variant: 'flat', extraClass: 'border-2 border-emerald-300 dark:border-emerald-700 bg-emerald-50 text-emerald-800 hover:bg-emerald-100/90 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60 font-semibold rounded-xl shadow-2xs inline-flex items-center justify-center gap-2' }
+			return { variant: 'flat', extraClass: 'border-2 border-emerald-300 dark:border-emerald-700 bg-[#F2FBF7] text-emerald-800 hover:bg-emerald-100/90 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60 font-semibold rounded-xl shadow-2xs inline-flex items-center justify-center gap-2' }
 		case 'print':
 			return { variant: 'flat', extraClass: 'bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-xs inline-flex items-center justify-center gap-2' }
 		case 'import':
@@ -31,11 +31,11 @@ const mapVariant = (variant) => {
 		case 'export':
 			return { variant: 'flat', extraClass: 'bg-amber-500 hover:bg-amber-600 dark:bg-amber-500 dark:hover:bg-amber-600 text-white font-semibold rounded-xl shadow-xs inline-flex items-center justify-center gap-2' }
 		case 'warning':
-			return { variant: 'flat', extraClass: 'border-2 border-amber-300 dark:border-amber-700 bg-amber-50 text-amber-800 hover:bg-amber-100/90 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-900/60 font-semibold rounded-xl shadow-2xs inline-flex items-center justify-center gap-2' }
+			return { variant: 'flat', extraClass: 'border-2 border-amber-300 dark:border-amber-700 bg-[#F2FBF7] text-amber-800 hover:bg-amber-100/90 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-900/60 font-semibold rounded-xl shadow-2xs inline-flex items-center justify-center gap-2' }
 		case 'success':
 			return { variant: 'solid', extraClass: 'bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-bold rounded-xl shadow-xs inline-flex items-center justify-center gap-2' }
 		case 'info':
-			return { variant: 'flat', extraClass: 'border-2 border-emerald-300 dark:border-emerald-700 bg-emerald-50 text-emerald-800 hover:bg-emerald-100/90 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-semibold rounded-xl shadow-2xs inline-flex items-center justify-center gap-2' }
+			return { variant: 'flat', extraClass: 'border-2 border-emerald-300 dark:border-emerald-700 bg-[#F2FBF7] text-emerald-800 hover:bg-emerald-100/90 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-semibold rounded-xl shadow-2xs inline-flex items-center justify-center gap-2' }
 		case 'ghost':
 		case 'link':
 			return { variant: 'ghost', extraClass: 'hover:bg-emerald-50 text-slate-600 hover:text-emerald-800 dark:text-slate-300 dark:hover:bg-slate-800 rounded-xl' }

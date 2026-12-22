@@ -31,7 +31,7 @@ export default function QuickActionCard({
  className="h-auto min-h-[76px] flex-col rounded-xl border-2 border-emerald-200/80 bg-white dark:bg-card-dark p-2.5 text-center hover:border-emerald-400 hover:bg-emerald-50/50 dark:border-emerald-800/60 dark:hover:bg-emerald-950/40"
  >
  {ActionIcon && (
- <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-[#059669] border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs dark:bg-emerald-950/60 dark:text-emerald-400">
+ <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2FBF7] text-[#059669] border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs dark:bg-emerald-950/60 dark:text-emerald-400">
  <ActionIcon className="h-4 w-4" />
  </span>
  )}

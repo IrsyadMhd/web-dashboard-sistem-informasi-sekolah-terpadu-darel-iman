@@ -320,7 +320,7 @@ export default function MutabaahDailySpreadsheet() {
  <h3>Catatan Pembimbing</h3><IconTextarea placeholder="Catatan evaluasi siswa..." defaultValue={drawer.notes || ''} disabled={!editable(drawer)} />
  <h3>Riwayat 7 Hari</h3><div className="history-list">{history.map((row) => <div key={row.activity_date}><span>{new Date(row.activity_date).toLocaleDateString('id-ID')}</span><b>{row.score ?? 0}</b><em>{row.status}</em></div>)}{!history.length && <p>Belum ada riwayat.</p>}</div>
  </div>
- <footer><button className="outline" onClick={() => setDrawer(null)}><Save size={17} /> Simpan Draft</button><button className="primary" disabled={!editable(drawer)} onClick={() => finalize([drawer.id])}><Check size={17} /> Finalisasi</button></footer>
+ <footer><button className="outline" onClick={() => setDrawer(null)}><Save size={17} /> Simpan Draf</button><button className="primary" disabled={!editable(drawer)} onClick={() => finalize([drawer.id])}><Check size={17} /> Finalisasi</button></footer>
  </aside></div>}
  </div>
 }

@@ -327,8 +327,7 @@ export default function LoginCard({ onNavigate, onLoginSuccess }) {
 
  const logoUrl = pengaturan?.logo_url || pengaturan?.logoUrl || '/logo.png'
  const namaSekolah = pengaturan?.school_name || pengaturan?.namaSekolah || 'Yayasan Pendidikan Islam'
- const rawApp = pengaturan?.application_name
- const namaAplikasi = (!rawApp || rawApp === 'Sistem Manajemen Sekolah Terpadu' || rawApp === 'Dareliman Edu') ? 'Dareliman Edu' : rawApp
+ const namaAplikasi = pengaturan?.application_name || namaSekolah
 
  return (
  <div className="w-full max-w-md mx-auto bg-white dark:bg-slate-900 rounded-3xl shadow-xl overflow-hidden border border-emerald-200/80 dark:border-emerald-800/60 transition-all duration-300">
@@ -356,7 +355,7 @@ export default function LoginCard({ onNavigate, onLoginSuccess }) {
 							</div>
 						)}
 						<div>
-							<span className="inline-block px-3 py-0.5 rounded-full text-[10px] font-black text-amber-300 bg-amber-400/20 border border-amber-300/30 uppercase tracking-widest mb-1.5">
+							<span className="inline-block px-3 py-0.5 rounded-full text-[10px] font-black text-amber-300 bg-amber-500 border border-amber-300/30 uppercase tracking-widest mb-1.5">
 								Pusat Pendidikan Islam Terpadu
 							</span>
 							<h2 className="text-lg font-black tracking-tight text-white drop-shadow-xs">
@@ -426,7 +425,7 @@ export default function LoginCard({ onNavigate, onLoginSuccess }) {
  )}
 
  {workspaceOptions.length > 0 && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 p-3 text-xs text-amber-950">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 text-xs text-amber-950">
  <p className="font-bold">Identitas cocok dengan lebih dari satu workspace.</p>
  <p className="mt-1">Pilih workspace setelah password berhasil diverifikasi.</p>
  <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -607,7 +606,7 @@ export default function LoginCard({ onNavigate, onLoginSuccess }) {
  >
  <form id="login-qr-form" onSubmit={handleQrSubmit} className="space-y-4">
  {qrError && (
- <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs font-medium flex items-center gap-2">
+ <div className="p-3 bg-[#F2FBF7] border border-red-200 text-red-700 rounded-xl text-xs font-medium flex items-center gap-2">
  <FiAlertCircle className="w-4 h-4 shrink-0 text-red-500" />
  <span>{qrError}</span>
  </div>

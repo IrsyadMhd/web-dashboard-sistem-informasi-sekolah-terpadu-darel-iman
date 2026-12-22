@@ -212,28 +212,28 @@ const resolveParentFollowUpStatus = (row) => {
     return {
       label: 'Diverifikasi Ortu · Menunggu Persetujuan Guru',
       shortLabel: 'Diverifikasi Ortu',
-      badgeClass: 'bg-sky-100 text-sky-800 border-sky-200 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-800/60',
+      badgeClass: 'bg-sky-600 text-white border-sky-200 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-800/60',
     }
   }
   if (hasParentSign && isVerifiedByTeacher) {
     return {
       label: 'Sudah Dievaluasi & TTD Ortu',
       shortLabel: 'Sudah Dievaluasi',
-      badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60',
+      badgeClass: 'bg-emerald-600 text-white border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60',
     }
   }
   if (hasParentSign) {
     return {
       label: `TTD Ortu (${row.signature_parent})`,
       shortLabel: 'TTD Ortu ✓',
-      badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60',
+      badgeClass: 'bg-emerald-600 text-white border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60',
     }
   }
   if (type === 'murajaah' || mSt === 'pending_home' || Boolean(row.murajaah_required)) {
     return {
       label: 'Perlu Murajaah di Rumah',
       shortLabel: 'Perlu Murajaah Ortu',
-      badgeClass: 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800/60',
+      badgeClass: 'bg-amber-500 text-white border-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800/60',
     }
   }
   return {
@@ -254,7 +254,7 @@ const itemVariants = {
 
 const toneStyles = {
   emerald: {
-    card: '!bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-sm dark:!bg-emerald-600 dark:!text-white',
     iconBg: '!bg-emerald-600 !text-white shadow-sm dark:!bg-emerald-600 dark:!text-white',
@@ -266,7 +266,7 @@ const toneStyles = {
     cta: 'text-emerald-700 dark:text-emerald-400',
   },
   violet: {
-    card: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
     iconBg: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
@@ -278,7 +278,7 @@ const toneStyles = {
     cta: 'text-purple-700 dark:text-purple-400',
   },
   purple: {
-    card: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
     iconBg: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
@@ -290,7 +290,7 @@ const toneStyles = {
     cta: 'text-purple-700 dark:text-purple-400',
   },
   sky: {
-    card: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconBg: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
@@ -302,7 +302,7 @@ const toneStyles = {
     cta: 'text-sky-700 dark:text-sky-400',
   },
   blue: {
-    card: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconBg: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
@@ -314,7 +314,7 @@ const toneStyles = {
     cta: 'text-sky-700 dark:text-sky-400',
   },
   rose: {
-    card: '!bg-rose-100/90 hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-600 !text-white shadow-sm dark:!bg-rose-600 dark:!text-white',
     iconBg: '!bg-rose-600 !text-white shadow-sm dark:!bg-rose-600 dark:!text-white',
@@ -326,7 +326,7 @@ const toneStyles = {
     cta: 'text-rose-700 dark:text-rose-400',
   },
   amber: {
-    card: '!bg-amber-100/90 hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-600 !text-white shadow-sm dark:!bg-amber-600 dark:!text-white',
     iconBg: '!bg-amber-600 !text-white shadow-sm dark:!bg-amber-600 dark:!text-white',
@@ -1545,34 +1545,34 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  if (isGlobalScope) {
  return {
  label: 'Scope Yayasan & Super Admin: Seluruh Unit Pendidikan',
- color: 'border-emerald-200/80 dark:border-emerald-800/60 bg-purple-50 text-purple-900 dark:border-emerald-800/60 dark:bg-purple-950/40 dark:text-purple-300',
+ color: 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-purple-900 dark:border-emerald-800/60 dark:bg-purple-950/40 dark:text-purple-300',
  icon: Sparkles,
  }
  }
  if (isMusyrifRole) {
  return {
  label: `Scope Musyrif Asrama: Unit Ponpes / Pesantren ${resolvedUnitName ? `(${resolvedUnitName})` : ''}`,
- color: 'border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300',
+ color: 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300',
  icon: UserCheck,
  }
  }
  if (isUnitLeader) {
  return {
  label: `Scope Pimpinan Unit: Seluruh Kelas di ${resolvedUnitName || 'Unit Pimpinan'}`,
- color: 'border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50 text-sky-900 dark:border-emerald-800/60 dark:bg-sky-950/40 dark:text-sky-300',
+ color: 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-sky-900 dark:border-emerald-800/60 dark:bg-sky-950/40 dark:text-sky-300',
  icon: UserCheck,
  }
  }
  if (isTahfizhOrCounselorRole) {
  return {
  label: `Scope Guru Tahfizh / BK / Walas: Seluruh Kelas Tahfizh di ${resolvedUnitName || 'Unit Binaan'}`,
- color: 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300',
+ color: 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300',
  icon: UserCheck,
  }
  }
  return {
  label: `Scope Guru Mapel: Rombel Binaan (${teacherClasses.map((c) => c.name || c.nama_kelas).join(', ') || 'Kelas Mengajar'})`,
- color: 'border-emerald-200/80 dark:border-emerald-800/60 bg-teal-50 text-teal-800 dark:border-emerald-800/60 dark:bg-teal-950/40 dark:text-teal-300',
+ color: 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-teal-800 dark:border-emerald-800/60 dark:bg-teal-950/40 dark:text-teal-300',
  icon: UserCheck,
  }
  }, [isGlobalScope, isMusyrifRole, isUnitLeader, isTahfizhOrCounselorRole, selectedUnit, userAssignedUnitName, teacherClasses, units])
@@ -1693,9 +1693,9 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  {/* 🟢 APP DATA TABLE (Data Rekapan Tahfizh Santri) */}
  <motion.div variants={itemVariants} initial="hidden" animate="visible" className="relative z-10 space-y-3">
  {importNotice && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/90 p-4 dark:bg-sky-950/40 flex items-start justify-between gap-3 animate-in fade-in duration-200">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:bg-sky-950/40 flex items-start justify-between gap-3 animate-in fade-in duration-200">
  <div className="flex items-start gap-3">
- <div className="p-2 rounded-lg bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 shrink-0">
+ <div className="p-2 rounded-lg bg-sky-600 text-white dark:bg-sky-900 dark:text-sky-200 shrink-0">
  <Upload className="h-5 w-5" />
  </div>
  <div>
@@ -1729,9 +1729,9 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  }}
  printLabel="Cetak Data"
  onImport={handleImportData}
- importLabel="Import Data (Excel/CSV)"
+ importLabel="Impor Data (Excel/CSV)"
  onExport={handleExportCSV}
- exportLabel="Export Data CSV"
+ exportLabel="Ekspor Data CSV"
  />
  }
  search={searchQuery}
@@ -2069,7 +2069,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  setTableSort({ key: null, dir: 'desc' })
  }}
  title="Reset Semua Filter"
- className="w-full inline-flex items-center justify-center gap-1.5 h-10 rounded-xl border-2 border-emerald-300 bg-emerald-100 hover:bg-emerald-200 px-3.5 text-xs font-extrabold text-emerald-900 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 dark:text-emerald-200 transition-all active:scale-95 cursor-pointer shadow-xs"
+ className="w-full inline-flex items-center justify-center gap-1.5 h-10 rounded-xl border-2 border-emerald-300 bg-[#F2FBF7] hover:bg-emerald-200 px-3.5 text-xs font-extrabold text-emerald-900 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 dark:text-emerald-200 transition-all active:scale-95 cursor-pointer shadow-xs"
  >
  <RotateCcw className="h-3.5 w-3.5 shrink-0" />
  <span>Atur Ulang Filter</span>
@@ -2152,7 +2152,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  title={studentName}
  >
  <div className="flex items-center gap-2.5">
- <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-emerald-100 text-[10px] font-black text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+ <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#F2FBF7] text-[10px] font-black text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
  {studentName.split(' ').map((part) => part[0]).slice(0, 2).join('')}
  </span>
  <div className="min-w-0">
@@ -2191,7 +2191,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  <button
  type="button"
  onClick={() => handleOpenDetailModal(row)}
- className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 bg-emerald-50 border border-emerald-200/80 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 text-xs font-extrabold rounded-xl transition-all duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer"
+ className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 bg-[#F2FBF7] border border-emerald-200/80 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 text-xs font-extrabold rounded-xl transition-all duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer"
  >
  Lihat Rincian Data
  </button>
@@ -2229,7 +2229,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  {row.isGroupedStudent && row.groupedCount > 1 && (
  <span
  title={typeSummary || ''}
- className="inline-flex items-center rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.5 text-[10px] font-extrabold"
+ className="inline-flex items-center rounded-full bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.5 text-[10px] font-extrabold"
  >
  {row.groupedCount} Setoran
  </span>
@@ -2276,10 +2276,10 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  row.kelancaran === '-'
  ? 'bg-slate-100 text-slate-500 dark:bg-sky-950/60 dark:text-sky-300'
  : /sangat|mumtaz/i.test(row.kelancaran)
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
  : /lancar|jayyid/i.test(row.kelancaran)
- ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'
- : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+ ? 'bg-sky-600 text-white dark:bg-sky-950 dark:text-sky-300'
+ : 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300'
  }`}
  >
  {row.kelancaran}
@@ -2295,7 +2295,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  </span>
  )}
  {row.makhraj && row.makhraj !== '-' && (
- <span className="inline-block px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300">
+ <span className="inline-block px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-teal-600 text-white dark:bg-teal-950/60 dark:text-teal-300">
  M: {row.makhraj}
  </span>
  )}
@@ -2518,7 +2518,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  <button
  type="button"
  onClick={closeCardModal}
- className="inline-flex items-center gap-1.5 rounded-xl bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 px-4 py-2 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 transition-all duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer"
+ className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 px-4 py-2 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 transition-all duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer"
  >
  <X className="size-4 text-rose-600" strokeWidth={2.2} />
  <span>Tutup</span>
@@ -2536,7 +2536,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  disableBackdropClose={isImporting}
  hideCloseButton={isImporting}
  icon={Upload}
- title="Import Data Tahfizh"
+ title="Impor Data Tahfizh"
  badge="Data Baru"
  description="Unggah file Excel (.xlsx) atau CSV untuk impor setoran tahfizh"
  maxWidth="max-w-xl"
@@ -2575,7 +2575,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  {/* Download Template Card */}
  <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-3.5">
  <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 shadow-xs dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300">
+ <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border border-emerald-200/80 text-emerald-700 shadow-xs dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300">
  <FileSpreadsheet className="size-4.5" />
  </div>
  <div className="min-w-0">
@@ -2606,7 +2606,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  onClick={() => importInputRef.current?.click()}
  className={`flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-8 transition-all cursor-pointer ${
  isDragging
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/40 scale-[1.01]'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/40 scale-[1.01]'
  : 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/60'
  }`}
  >
@@ -2635,7 +2635,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
 
  {/* Parse Error */}
  {parseError && (
- <div className="flex items-start gap-2.5 rounded-xl border border-rose-200/80 dark:border-rose-800/60 bg-rose-50 p-3.5 dark:bg-rose-950/30">
+ <div className="flex items-start gap-2.5 rounded-xl border border-rose-200/80 dark:border-rose-800/60 bg-[#F2FBF7] p-3.5 dark:bg-rose-950/30">
  <AlertTriangle className="size-4 text-rose-500 shrink-0 mt-0.5" />
  <p className="text-xs font-semibold text-rose-700 dark:text-rose-300">{parseError}</p>
  </div>
@@ -2671,8 +2671,8 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  <td className="px-3 py-2">
  <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${
  row.status === 'Valid'
- ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300'
- : 'bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-900/60 dark:text-emerald-300'
+ : 'bg-rose-600 text-white dark:bg-rose-900/60 dark:text-rose-300'
  }`}>{row.status}</span>
  </td>
  </tr>
@@ -2775,7 +2775,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  {selectedRecordModal && (
  <>
  {/* Filter Bar Modal: Per Minggu vs Range Tanggal */}
- <div className="mb-4 flex flex-col gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/30 p-3 sm:flex-row sm:items-center sm:justify-between">
+ <div className="mb-4 flex flex-col gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/30 p-3 sm:flex-row sm:items-center sm:justify-between">
  <div className="flex items-center gap-1.5 p-1 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-700/80 self-start">
  <button
  type="button"
@@ -2882,7 +2882,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  >
  <header
  className={`flex items-center justify-between px-4 py-3 ${
- isTargetDate ? 'bg-emerald-100/70 dark:bg-emerald-950/60' : 'bg-emerald-50 dark:bg-emerald-950/30'
+ isTargetDate ? 'bg-[#F2FBF7] dark:bg-emerald-950/60' : 'bg-[#F2FBF7] dark:bg-emerald-950/30'
  }`}
  >
  <div>
@@ -2898,7 +2898,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  {isTargetDate ? 'Terpilih' : 'Terisi'}
  </span>
  ) : (
- <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-slate-500 dark:bg-emerald-950/40 dark:text-emerald-300">
+ <span className="rounded-full bg-[#F2FBF7] px-2.5 py-1 text-[10px] font-bold text-slate-500 dark:bg-emerald-950/40 dark:text-emerald-300">
  Kosong
  </span>
  )}
@@ -2940,7 +2940,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  <col className="w-[12%]" />
  </colgroup>
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-[10px] font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
- <tr className="bg-emerald-100/80 text-slate-900 dark:bg-emerald-950/60 dark:text-emerald-100">
+ <tr className="bg-[#F2FBF7] text-slate-900 dark:bg-emerald-950/60 dark:text-emerald-100">
  <th className="border border-emerald-200/80 dark:border-emerald-800/60 p-2 text-center">No</th>
  <th className="border border-emerald-200/80 dark:border-emerald-800/60 p-2 text-left">Hari/Tanggal</th>
  <th className="border border-emerald-200/80 dark:border-emerald-800/60 p-2 text-center">Tilawah</th>
@@ -2967,7 +2967,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  key={`${dateKey}-${log?.id || index}`}
  className={`h-24 align-top transition-colors ${
  isTargetDate
- ? 'bg-emerald-50/70 dark:bg-emerald-950/30'
+ ? 'bg-[#F2FBF7] dark:bg-emerald-950/30'
  : 'hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30'
  }`}
  >
@@ -3035,7 +3035,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  return hasTeacherSign ? (
  <span
  title={`TTD Guru: ${log?.signature_teacher}${log?.signature_parent ? ` · TTD Ortu: ${log.signature_parent}` : ''}`}
- className="inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 px-2 py-0.5 text-[10px] font-extrabold"
+ className="inline-flex items-center gap-1 rounded-full bg-emerald-600 text-white dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 px-2 py-0.5 text-[10px] font-extrabold"
  >
  <CheckCircle2 className="h-3 w-3 shrink-0" />
  Guru
@@ -3050,7 +3050,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  {hasTeacherSign ? (
  <span
  title={`TTD Guru: ${log?.signature_teacher}`}
- className="inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 px-2 py-0.5 text-[9.5px] font-extrabold"
+ className="inline-flex items-center gap-1 rounded-full bg-emerald-600 text-white dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 px-2 py-0.5 text-[9.5px] font-extrabold"
  >
  <CheckCircle2 className="h-3 w-3 shrink-0" />
  Guru
@@ -3077,7 +3077,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  type="button"
  disabled={reviewingLogId === log.id}
  onClick={() => handleRejectMurajaah(log)}
- className="rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 px-1.5 py-1 text-[9px] font-bold cursor-pointer disabled:opacity-50"
+ className="rounded-lg bg-[#F2FBF7] hover:bg-amber-200 text-amber-900 border border-amber-300 px-1.5 py-1 text-[9px] font-bold cursor-pointer disabled:opacity-50"
  >
  Ulang
  </button>
@@ -3092,7 +3092,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  })}
  </tbody>
  <tfoot>
- <tr className="bg-emerald-50/40 align-top dark:bg-emerald-950/20">
+ <tr className="bg-[#F2FBF7] align-top dark:bg-emerald-950/20">
  <td colSpan="8" className="h-20 border border-emerald-200/80 dark:border-emerald-800/60 p-3">
  <strong className="text-slate-800 dark:text-slate-200">Catatan Guru:</strong>
  <p className="mt-1 font-normal text-slate-600 dark:text-slate-300">
@@ -3104,7 +3104,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  <p className="mt-2 font-normal text-slate-700 dark:text-slate-300">{selectedRecordModal.teacher_name || 'Guru Tahfizh'}</p>
  </td>
  </tr>
- <tr className="bg-emerald-50/40 align-top dark:bg-emerald-950/20">
+ <tr className="bg-[#F2FBF7] align-top dark:bg-emerald-950/20">
  <td colSpan="8" className="h-20 border border-emerald-200/80 dark:border-emerald-800/60 p-3">
  <strong className="text-slate-800 dark:text-slate-200">Catatan Orang Tua:</strong>
  <p className="mt-1 font-normal text-slate-600 dark:text-slate-300">
@@ -3172,7 +3172,7 @@ export default function TahfizhReportSummaryPage({ embedded = false, defaultClas
  >
  {murajaahReviewDialog?.log && (
  <>
- <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/40 dark:bg-emerald-950/20 p-3.5 space-y-1.5 text-xs">
+ <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/20 p-3.5 space-y-1.5 text-xs">
  <div className="flex items-center justify-between gap-2">
  <span className="font-black text-slate-800 dark:text-slate-100">
  {murajaahReviewDialog.log.murajaah_text || murajaahReviewDialog.log.surah_name || 'Murajaah Rumah'}

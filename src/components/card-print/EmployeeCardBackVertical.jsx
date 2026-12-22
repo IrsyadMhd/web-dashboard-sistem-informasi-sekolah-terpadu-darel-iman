@@ -83,7 +83,7 @@ export default function EmployeeCardBackVertical({
  }}
  />
  ) : null}
- <b style={{ display: logoUrl ? 'none' : 'inline-block' }}>{pengaturan.logo_text || 'YDE'}</b>
+ <b style={{ display: logoUrl ? 'none' : 'inline-block' }}>{pengaturan.logo_text || 'SIT'}</b>
  </span>
  <strong>{schoolName}</strong>
  <small>{appName}</small>

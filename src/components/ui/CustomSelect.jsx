@@ -270,7 +270,7 @@ export const CustomSelect = React.forwardRef(function CustomSelect({
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
                                     placeholder="Cari opsi..."
-                                    className="w-full rounded-xl border-2 border-emerald-300 dark:border-emerald-800/60 bg-emerald-50/30 pl-8 pr-2.5 py-1 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none dark:border-emerald-700/80 dark:bg-surface-dark-inner dark:text-slate-100"
+                                    className="w-full rounded-xl border-2 border-emerald-300 dark:border-emerald-800/60 bg-[#F2FBF7] pl-8 pr-2.5 py-1 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none dark:border-emerald-700/80 dark:bg-surface-dark-inner dark:text-slate-100"
                                     autoFocus
                                 />
                             </div>
@@ -294,7 +294,7 @@ export const CustomSelect = React.forwardRef(function CustomSelect({
                                         className={cn(
                                             'flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-colors text-left',
                                             isSelected
-                                                ? 'bg-emerald-50 text-emerald-900 font-semibold dark:bg-emerald-950/50 dark:text-emerald-200'
+                                                ? 'bg-[#F2FBF7] text-emerald-900 font-semibold dark:bg-emerald-950/50 dark:text-emerald-200'
                                                 : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-900 dark:text-slate-200 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-200',
                                             opt.disabled && 'opacity-40 cursor-not-allowed'
                                         )}

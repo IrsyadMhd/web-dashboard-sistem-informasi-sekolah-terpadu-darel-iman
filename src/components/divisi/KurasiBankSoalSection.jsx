@@ -398,9 +398,9 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  onChange={setFilterKlasifikasi}
  options={[
  { value: 'all', label: 'Semua Tipe Kognitif' },
- { value: 'HOTS', label: 'HOTS (Higher Order Thinking)', badge: 'HOTS', badgeColor: 'bg-rose-100 text-rose-700' },
- { value: 'MOTS', label: 'MOTS (Middle Order Thinking)', badge: 'MOTS', badgeColor: 'bg-amber-100 text-amber-700' },
- { value: 'LOTS', label: 'LOTS (Lower Order Thinking)', badge: 'LOTS', badgeColor: 'bg-sky-100 text-sky-700' },
+ { value: 'HOTS', label: 'HOTS (Higher Order Thinking)', badge: 'HOTS', badgeColor: 'bg-rose-600 text-white' },
+ { value: 'MOTS', label: 'MOTS (Middle Order Thinking)', badge: 'MOTS', badgeColor: 'bg-amber-500 text-white' },
+ { value: 'LOTS', label: 'LOTS (Lower Order Thinking)', badge: 'LOTS', badgeColor: 'bg-sky-600 text-white' },
  ]}
  icon={Filter}
  placeholder="Klasifikasi Kognitif"
@@ -413,9 +413,9 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  onChange={setFilterStatus}
  options={[
  { value: 'all', label: 'Semua Status Kurasi' },
- { value: 'disetujui', label: 'Disetujui Standar Yayasan', badge: 'Disetujui', badgeColor: 'bg-emerald-100 text-emerald-700' },
- { value: 'perlu_revisi', label: 'Perlu Revisi Guru', badge: 'Revisi', badgeColor: 'bg-amber-100 text-amber-700' },
- { value: 'menunggu_reviu', label: 'Menunggu Reviu', badge: 'Menunggu', badgeColor: 'bg-purple-100 text-purple-700' },
+ { value: 'disetujui', label: 'Disetujui Standar Yayasan', badge: 'Disetujui', badgeColor: 'bg-emerald-600 text-white' },
+ { value: 'perlu_revisi', label: 'Perlu Revisi Guru', badge: 'Revisi', badgeColor: 'bg-amber-500 text-white' },
+ { value: 'menunggu_reviu', label: 'Menunggu Reviu', badge: 'Menunggu', badgeColor: 'bg-purple-600 text-white' },
  ]}
  icon={CheckCircle2}
  placeholder="Status Kurasi"
@@ -435,7 +435,7 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  Daftar Naskah Bank Soal & Status Validasi Terpadu
  </span>
  </div>
- <span className="text-xs font-bold text-purple-700 dark:text-purple-300 bg-purple-100/70 dark:bg-purple-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="text-xs font-bold text-white dark:text-purple-300 bg-purple-600 dark:bg-purple-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200/80 dark:border-emerald-800/60">
  {filteredItems.length} Paket Soal
  </span>
  </div>
@@ -449,7 +449,7 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  <div className="py-16 text-center text-slate-400">
  {items.length === 0 ? (
  <div className="space-y-3 max-w-md mx-auto px-4">
- <div className="w-14 h-14 mx-auto rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shadow-inner">
+ <div className="w-14 h-14 mx-auto rounded-xl bg-emerald-600 dark:bg-emerald-950/60 text-white dark:text-emerald-300 flex items-center justify-center shadow-inner">
  <BookOpen className="w-7 h-7" />
  </div>
  <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
@@ -498,7 +498,7 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  <TableCell>
  <div className="py-1 space-y-0.5">
  <div className="flex items-center gap-1.5">
- <span className="text-[10px] font-black font-mono text-purple-700 dark:text-purple-300 bg-purple-100/80 dark:bg-purple-950 px-1.5 py-0.5 rounded border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="text-[10px] font-black font-mono text-white dark:text-purple-300 bg-purple-600 dark:bg-purple-950 px-1.5 py-0.5 rounded border border-emerald-200/80 dark:border-emerald-800/60">
  {item.kode_kurasi || 'KRS-2026'}
  </span>
  </div>
@@ -521,7 +521,7 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  </TableCell>
  <TableCell>
  <div className="flex items-center gap-2">
- <div className="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-black text-xs flex items-center justify-center border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="w-7 h-7 rounded-lg bg-indigo-600 dark:bg-indigo-950 text-white dark:text-indigo-300 font-black text-xs flex items-center justify-center border border-emerald-200/80 dark:border-emerald-800/60">
  {item.penyusun ? item.penyusun.charAt(0) : 'G'}
  </div>
  <div>
@@ -535,10 +535,10 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  <span
  className={`inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-black uppercase ${
  item.klasifikasi === 'HOTS'
- ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ ? 'bg-rose-600 text-white dark:bg-rose-950/60 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60'
  : item.klasifikasi === 'MOTS'
- ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60'
- : 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ ? 'bg-amber-500 text-white dark:bg-amber-950/60 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ : 'bg-sky-600 text-white dark:bg-sky-950/60 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60'
  }`}
  >
  {item.klasifikasi}
@@ -550,10 +550,10 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  <span
  className={`inline-flex items-center px-2.5 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider ${
  item.status === 'disetujui'
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
  : item.status === 'perlu_revisi'
- ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60'
- : 'bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ ? 'bg-amber-500 text-white dark:bg-amber-950/60 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ : 'bg-purple-600 text-white dark:bg-purple-950/60 dark:text-purple-300 border border-emerald-200/80 dark:border-emerald-800/60'
  }`}
  >
  {item.status === 'disetujui'
@@ -579,7 +579,7 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  type="button"
  onClick={() => handleOpenEdit(item)}
  title="Ubah Kurasi Soal"
- className="flex items-center justify-center h-8 w-8 rounded-xl bg-purple-100/80 hover:bg-purple-200/90 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300 cursor-pointer transition-colors"
+ className="flex items-center justify-center h-8 w-8 rounded-xl bg-[#F2FBF7] hover:bg-purple-200/90 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300 cursor-pointer transition-colors"
  >
  <Edit3 className="w-4 h-4" />
  </button>
@@ -587,7 +587,7 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  type="button"
  onClick={() => handleDelete(item.id)}
  title="Hapus Soal"
- className="flex items-center justify-center h-8 w-8 rounded-xl bg-rose-100/80 hover:bg-rose-200/90 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 cursor-pointer transition-colors"
+ className="flex items-center justify-center h-8 w-8 rounded-xl bg-[#F2FBF7] hover:bg-rose-200/90 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 cursor-pointer transition-colors"
  >
  <Trash2 className="w-4 h-4" />
  </button>
@@ -851,7 +851,7 @@ export default function KurasiBankSoalSection({ onDataMutate }) {
  }
  >
  <div className="space-y-3">
- <div className="p-3 rounded-xl bg-purple-50 dark:bg-purple-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-purple-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
  <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
  {selectedForApprove?.judul}
  </p>

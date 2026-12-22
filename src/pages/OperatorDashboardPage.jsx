@@ -19,7 +19,7 @@ import {
   BarChart3,
   FileText,
   Sparkles,
-  ArrowRight
+  RotateCcw
 } from 'lucide-react'
 import {
   ResponsiveContainer,
@@ -37,17 +37,16 @@ import {
   AppBadge,
   PageContainer,
   KpiStatCard,
-  HeroUiHeader
+  HeroUiHeader,
+  PersonIdentityCell
 } from '../components/app'
+import HeroUiFilterSelect from '../components/ui/HeroUiFilterSelect'
 import { Tooltip as UiTooltip } from '../components/ui/tooltip'
 
 import SkeletonDashboard from '../components/dashboard/SkeletonDashboard'
 import ErrorState from '../components/dashboard/ErrorState'
 import KpiQuickViewModal from '../components/KpiQuickViewModal'
 import ModalErrorBoundary from '../components/common/ModalErrorBoundary'
-import {
-  Button
-} from '@/components/ui/button'
 import {
   managementDashboardService
 } from '../services/managementDashboardService'
@@ -70,227 +69,6 @@ const itemVariants = {
   },
 }
 
-const MODERN_CARD_TONES = {
-  emerald: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-[#E6F8F3] via-[#E6F8F3]/30 to-white dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-emerald-400',
-    glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
-    iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-emerald-800 dark:text-emerald-300',
-    title: 'text-emerald-800 dark:text-emerald-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-emerald-700 dark:text-emerald-400 font-bold',
-    subtext: 'text-emerald-700 dark:text-emerald-400 font-bold',
-    cta: 'text-emerald-700 dark:text-emerald-400 font-bold',
-    divider: 'border-emerald-100 dark:border-emerald-900/60',
-  },
-  blue: {
-    card: 'rounded-[22px] border-2 border-sky-300 dark:border-sky-700/80 bg-gradient-to-b from-[#E0F2FE]/70 via-[#E0F2FE]/20 to-white dark:from-sky-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-sky-400',
-    glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
-    iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-sky-800 dark:text-sky-300',
-    title: 'text-sky-800 dark:text-sky-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-sky-700 dark:text-sky-400 font-bold',
-    subtext: 'text-sky-700 dark:text-sky-400 font-bold',
-    cta: 'text-sky-700 dark:text-sky-400 font-bold',
-    divider: 'border-sky-100 dark:border-sky-900/60',
-  },
-  sky: {
-    card: 'rounded-[22px] border-2 border-sky-300 dark:border-sky-700/80 bg-gradient-to-b from-[#E0F2FE]/70 via-[#E0F2FE]/20 to-white dark:from-sky-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-sky-400',
-    glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
-    iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-sky-800 dark:text-sky-300',
-    title: 'text-sky-800 dark:text-sky-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-sky-700 dark:text-sky-400 font-bold',
-    subtext: 'text-sky-700 dark:text-sky-400 font-bold',
-    cta: 'text-sky-700 dark:text-sky-400 font-bold',
-    divider: 'border-sky-100 dark:border-sky-900/60',
-  },
-  cyan: {
-    card: 'rounded-[22px] border-2 border-teal-300 dark:border-teal-700/80 bg-gradient-to-b from-[#CCFBF1]/70 via-[#CCFBF1]/20 to-white dark:from-teal-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-teal-400',
-    glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
-    iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-teal-800 dark:text-teal-300',
-    title: 'text-teal-800 dark:text-teal-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-teal-700 dark:text-teal-400 font-bold',
-    subtext: 'text-teal-700 dark:text-teal-400 font-bold',
-    cta: 'text-teal-700 dark:text-teal-400 font-bold',
-    divider: 'border-teal-100 dark:border-teal-900/60',
-  },
-  indigo: {
-    card: 'rounded-[22px] border-2 border-indigo-300 dark:border-indigo-700/80 bg-gradient-to-b from-[#E0E7FF]/70 via-[#E0E7FF]/20 to-white dark:from-indigo-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-indigo-400',
-    glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
-    iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-indigo-800 dark:text-indigo-300',
-    title: 'text-indigo-800 dark:text-indigo-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-indigo-700 dark:text-indigo-400 font-bold',
-    subtext: 'text-indigo-700 dark:text-indigo-400 font-bold',
-    cta: 'text-indigo-700 dark:text-indigo-400 font-bold',
-    divider: 'border-indigo-100 dark:border-indigo-900/60',
-  },
-  rose: {
-    card: 'rounded-[22px] border-2 border-rose-300 dark:border-rose-700/80 bg-gradient-to-b from-[#FFE4E6]/70 via-[#FFE4E6]/20 to-white dark:from-rose-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-rose-400',
-    glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
-    iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-rose-800 dark:text-rose-300',
-    title: 'text-rose-800 dark:text-rose-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-rose-700 dark:text-rose-400 font-bold',
-    subtext: 'text-rose-700 dark:text-rose-400 font-bold',
-    cta: 'text-rose-700 dark:text-rose-400 font-bold',
-    divider: 'border-rose-100 dark:border-rose-900/60',
-  },
-  amber: {
-    card: 'rounded-[22px] border-2 border-amber-300 dark:border-amber-700/80 bg-gradient-to-b from-[#FEF3C7]/70 via-[#FEF3C7]/20 to-white dark:from-amber-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-amber-400',
-    glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
-    iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-amber-800 dark:text-amber-300',
-    title: 'text-amber-800 dark:text-amber-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-amber-700 dark:text-amber-400 font-bold',
-    subtext: 'text-amber-700 dark:text-amber-400 font-bold',
-    cta: 'text-amber-700 dark:text-amber-400 font-bold',
-    divider: 'border-amber-100 dark:border-amber-900/60',
-  },
-  violet: {
-    card: 'rounded-[22px] border-2 border-purple-300 dark:border-purple-700/80 bg-gradient-to-b from-[#F3E8FF]/70 via-[#F3E8FF]/20 to-white dark:from-purple-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-purple-400',
-    glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
-    iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-purple-800 dark:text-purple-300',
-    title: 'text-purple-800 dark:text-purple-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-purple-700 dark:text-purple-400 font-bold',
-    subtext: 'text-purple-700 dark:text-purple-400 font-bold',
-    cta: 'text-purple-700 dark:text-purple-400 font-bold',
-    divider: 'border-purple-100 dark:border-purple-900/60',
-  },
-  purple: {
-    card: 'rounded-[22px] border-2 border-purple-300 dark:border-purple-700/80 bg-gradient-to-b from-[#F3E8FF]/70 via-[#F3E8FF]/20 to-white dark:from-purple-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-purple-400',
-    glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
-    iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-purple-800 dark:text-purple-300',
-    title: 'text-purple-800 dark:text-purple-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-purple-700 dark:text-purple-400 font-bold',
-    subtext: 'text-purple-700 dark:text-purple-400 font-bold',
-    cta: 'text-purple-700 dark:text-purple-400 font-bold',
-    divider: 'border-purple-100 dark:border-purple-900/60',
-  },
-  teal: {
-    card: 'rounded-[22px] border-2 border-teal-300 dark:border-teal-700/80 bg-gradient-to-b from-[#CCFBF1]/70 via-[#CCFBF1]/20 to-white dark:from-teal-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-teal-400',
-    glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
-    iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-teal-800 dark:text-teal-300',
-    title: 'text-teal-800 dark:text-teal-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-teal-700 dark:text-teal-400 font-bold',
-    subtext: 'text-teal-700 dark:text-teal-400 font-bold',
-    cta: 'text-teal-700 dark:text-teal-400 font-bold',
-    divider: 'border-teal-100 dark:border-teal-900/60',
-  },
-  slate: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
-    glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
-    iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-slate-800 dark:text-slate-300',
-    title: 'text-slate-800 dark:text-slate-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-slate-700 dark:text-slate-400 font-bold',
-    subtext: 'text-slate-700 dark:text-slate-400 font-bold',
-    cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-800/60',
-  },
-}
-
-function ModernKpiCard({
-  icon: Icon,
-  title,
-  label,
-  value,
-  subtitle,
-  subtext,
-  description,
-  tag,
-  badge,
-  tone = 'emerald',
-  variant,
-  ctaText,
-  onClick,
-  active = false,
-  isActive = false,
-  className = '',
-  trend,
-  trendText,
-  card,
-  ...props
-}) {
-  return (
-    <KpiStatCard
-      icon={Icon || card?.icon}
-      title={card?.title || title || label}
-      value={card?.formattedValue ?? card?.value ?? value}
-      description={card?.subtext || subtitle || subtext || description || (trendText ? `${trend ? trend + ' ' : ''}${trendText}` : undefined)}
-      badge={card?.badgeText || badge || tag}
-      tone={variant || tone || card?.tone || 'emerald'}
-      ctaText={ctaText || card?.ctaText || card?.footerLabel}
-      onClick={onClick || card?.onClick}
-      className={className}
-      active={active || isActive}
-      trend={trend}
-      trendText={trendText}
-      card={card}
-      {...props}
-    />
-  )
-}
-
 export default function OperatorDashboardPage() {
   const navigate = useNavigate()
   const user = useAuthStore((state) => state.user)
@@ -298,12 +76,20 @@ export default function OperatorDashboardPage() {
   const [error, setError] = useState(null)
   const [data, setData] = useState(null)
   const [activeModal, setActiveModal] = useState(null)
+  const [periodFilter, setPeriodFilter] = useState('all')
+  const [kelasFilter, setKelasFilter] = useState('all')
+  const [activityStatusFilter, setActivityStatusFilter] = useState('all')
 
-  const fetchDashboard = async () => {
+  const fetchDashboard = async (overrideFilters) => {
     setLoading(true)
     setError(null)
     try {
-      const res = await managementDashboardService.getOperator()
+      const f = overrideFilters || {
+        period: periodFilter !== 'all' ? periodFilter : undefined,
+        kelas_id: kelasFilter !== 'all' ? kelasFilter : undefined,
+        activity_status: activityStatusFilter !== 'all' ? activityStatusFilter : undefined,
+      }
+      const res = await managementDashboardService.getOperator(f)
       if (res && res.data) {
         setData(res.data)
       } else {
@@ -319,15 +105,24 @@ export default function OperatorDashboardPage() {
 
   useEffect(() => {
     fetchDashboard()
-  }, [])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [periodFilter, kelasFilter, activityStatusFilter])
+
+  const handleResetFilters = () => {
+    setPeriodFilter('all')
+    setKelasFilter('all')
+    setActivityStatusFilter('all')
+  }
 
   if (loading && !data) return <SkeletonDashboard />
-  if (error && !data) return <ErrorState message={error} onRetry={fetchDashboard} />
+  if (error && !data) return <ErrorState message={error} onRetry={() => fetchDashboard()} />
 
   const kpis = data?.kpis || {}
   const context = data?.context || {}
   const charts = data?.charts || {}
   const tables = data?.tables || {}
+  const filterOptions = data?.filter_options || {}
+  const kelasOptions = Array.isArray(filterOptions.kelas) ? filterOptions.kelas : []
   const unitObj = context?.unit || null
   const unitLabel = unitObj?.nama || unitObj?.name || ''
   const userRoles = Array.isArray(user?.roles) ? user.roles.map((r) => (typeof r === 'string' ? r : r?.name || '')) : []
@@ -341,27 +136,47 @@ export default function OperatorDashboardPage() {
     userPerms.some((p) => ['sistem.hak_akses', 'employee.role_access.manage', 'permission.manage', 'role.manage'].includes(p))
 
   const formatNumber = (num) => (num !== undefined && num !== null ? Number(num).toLocaleString('id-ID') : '0')
+  const hasActiveFilter = periodFilter !== 'all' || kelasFilter !== 'all' || activityStatusFilter !== 'all'
 
   const auditColumns = [
     {
-      key: 'action',
-      label: 'Aktivitas System Audit',
-      render: (row) => <span className="font-extrabold text-slate-900 dark:text-white text-xs">{row.action}</span>,
-    },
-    {
-      key: 'module',
-      label: 'Modul', sortable: true,
-      render: (row) => <AppBadge variant="info">{row.module || 'System'}</AppBadge>,
-    },
-    {
       key: 'user',
-      label: 'Pengguna', sortable: true,
-      render: (row) => <span className="font-semibold text-slate-700 dark:text-slate-300 text-xs">{row.user || 'Admin'}</span>,
+      label: 'Pengguna',
+      sortable: true,
+      render: (row) => (
+        <PersonIdentityCell
+          name={row.user || 'Pengguna Sistem'}
+          subtitle={row.module === 'Unified' ? 'Sistem Terpadu' : (row.module || 'Portal')}
+          src={row.avatar_url}
+          gender={row.gender}
+          size="sm"
+        />
+      ),
+    },
+    {
+      key: 'action',
+      label: 'Aktivitas Audit Sistem',
+      render: (row) => (
+        <span className="font-extrabold text-slate-900 dark:text-white text-xs">
+          {String(row.action || '').replace(/\bUnified\b/gi, 'Sistem Terpadu')}
+        </span>
+      ),
+    },
+    {
+      key: 'status',
+      label: 'Status',
+      sortable: true,
+      render: (row) => (
+        <AppBadge variant={row.status === 'Sukses' ? 'success' : 'danger'}>
+          {row.status || 'Sukses'}
+        </AppBadge>
+      ),
     },
     {
       key: 'timestamp',
-      label: 'Waktu', sortable: true,
-      render: (row) => <span className="text-xs text-slate-500 font-medium font-mono">{row.timestamp}</span>,
+      label: 'Waktu',
+      sortable: true,
+      render: (row) => <span className="text-xs text-slate-500 dark:text-slate-400 font-medium font-mono">{row.timestamp}</span>,
     },
   ]
 
@@ -409,10 +224,10 @@ export default function OperatorDashboardPage() {
                 <UiTooltip content="Segarkan Data Operasional">
                   <button
                     type="button"
-                    onClick={fetchDashboard}
+                    onClick={() => fetchDashboard()}
                     disabled={loading}
                     aria-label="Segarkan Data Operasional"
-                    className="size-9 flex items-center justify-center p-0 rounded-xl border-2 border-emerald-300 bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300 shadow-2xs hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+                    className="size-9 flex items-center justify-center p-0 rounded-xl border-2 border-emerald-300 bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300 shadow-2xs hover:bg-emerald-500/10 dark:hover:bg-emerald-950/40 transition-all active:scale-95 cursor-pointer disabled:opacity-50"
                   >
                     <RefreshCw className={loading ? 'size-4 animate-spin text-emerald-700' : 'size-4 text-emerald-700 dark:text-emerald-300'} />
                   </button>
@@ -422,42 +237,107 @@ export default function OperatorDashboardPage() {
           />
         </motion.div>
 
+        {/* ── Filter Bar Operasional Unit ── */}
+        <motion.div variants={itemVariants} className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-card-dark p-4 shadow-sm">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1 min-w-0">
+              <div>
+                <label className="block text-[11px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  Periode Log Aktivitas
+                </label>
+                <HeroUiFilterSelect
+                  size="sm"
+                  value={periodFilter}
+                  onChange={setPeriodFilter}
+                  options={[
+                    { value: 'all', label: 'Semua Periode' },
+                    { value: 'today', label: 'Hari Ini' },
+                    { value: 'week', label: 'Minggu Ini' },
+                  ]}
+                  aria-label="Filter Periode"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  Filter Rombel / Kelas Unit
+                </label>
+                <HeroUiFilterSelect
+                  size="sm"
+                  value={kelasFilter}
+                  onChange={setKelasFilter}
+                  options={[
+                    { value: 'all', label: 'Semua Kelas Unit' },
+                    ...kelasOptions.map((k) => ({ value: String(k.id), label: k.name })),
+                  ]}
+                  aria-label="Filter Kelas Unit"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  Status Aktivitas
+                </label>
+                <HeroUiFilterSelect
+                  size="sm"
+                  value={activityStatusFilter}
+                  onChange={setActivityStatusFilter}
+                  options={[
+                    { value: 'all', label: 'Semua Status' },
+                    { value: 'success', label: 'Sukses' },
+                    { value: 'failed', label: 'Gagal' },
+                  ]}
+                  aria-label="Filter Status Aktivitas"
+                />
+              </div>
+            </div>
+            {hasActiveFilter && (
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="h-10 px-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 text-xs font-black inline-flex items-center gap-1.5 hover:bg-emerald-500/10 transition-all cursor-pointer shrink-0"
+              >
+                <RotateCcw className="size-3.5" />
+                <span>Atur Ulang</span>
+              </button>
+            )}
+          </div>
+        </motion.div>
+
         {/* ── Section 1: KPI Summary Cards ── */}
         <motion.div variants={itemVariants}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <ModernKpiCard
+            <KpiStatCard
               icon={Users}
-              label="Total Pengguna Terdaftar"
-              subtext="Akun pengguna dalam sistem"
+              title="Total Pengguna Terdaftar"
+              description="Akun pengguna dalam sistem"
               value={formatNumber(kpis.total_users?.total)}
-              tag="Akun Sistem"
+              badge="Akun Sistem"
               tone="emerald"
               onClick={() => setActiveModal('total_users')}
             />
-            <ModernKpiCard
+            <KpiStatCard
               icon={BookOpen}
-              label="Data Siswa Aktif"
-              subtext="Santri & murid terdaftar"
+              title="Data Siswa Aktif"
+              description="Santri & murid terdaftar"
               value={formatNumber(kpis.total_students?.total)}
-              tag="Siswa"
-              tone="blue"
+              badge="Siswa"
+              tone="sky"
               onClick={() => setActiveModal('total_students')}
             />
-            <ModernKpiCard
+            <KpiStatCard
               icon={Building2}
-              label="Data Pegawai & Guru"
-              subtext="Pendidik & staf kependidikan"
+              title="Data Pegawai & Guru"
+              description="Pendidik & staf kependidikan"
               value={formatNumber(kpis.total_employees?.total)}
-              tag="SDM"
+              badge="SDM"
               tone="teal"
               onClick={() => setActiveModal('total_employees')}
             />
-            <ModernKpiCard
+            <KpiStatCard
               icon={CheckCircle2}
-              label="Kelas Aktif Terkelola"
-              subtext="Rombel aktif beroperasi"
+              title="Kelas Aktif Terkelola"
+              description="Rombel aktif beroperasi"
               value={formatNumber(kpis.active_classes?.total)}
-              tag="Kelas"
+              badge="Kelas"
               tone="amber"
               onClick={() => navigate('/dashboard/master/kelas')}
             />
@@ -467,7 +347,7 @@ export default function OperatorDashboardPage() {
         {/* ── Section 2: Quick Action Bar ── */}
         <motion.div
           variants={itemVariants}
-          className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-5 sm:p-6 shadow-sm dark:bg-[#1B2433]"
+          className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 sm:p-6 shadow-sm dark:bg-card-dark"
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
@@ -535,11 +415,11 @@ export default function OperatorDashboardPage() {
 
         {/* ── Section 3: Data Density Chart & Audit Log Table ── */}
         <motion.div variants={itemVariants} className="space-y-4">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
             {/* Visual Analytics Chart */}
-            <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] flex flex-col justify-between">
+            <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-card-dark flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between p-4 sm:p-5 -mx-5 -mt-5 mb-4 sm:-mx-6 sm:-mt-6 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
+                <div className="p-4 sm:p-5 flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
                   <div className="flex items-center gap-2.5">
                     <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
                       <BarChart3 className="size-4 text-white" />
@@ -555,7 +435,7 @@ export default function OperatorDashboardPage() {
                   </div>
                 </div>
 
-                <div className="h-64 w-full pt-2">
+                <div className="h-64 w-full p-4 sm:p-5">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={charts.data_density || []}>
                       <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
@@ -603,8 +483,12 @@ export default function OperatorDashboardPage() {
                 <AppDataTable
                   data={tables.recent_activities || []}
                   columns={auditColumns}
-                  keyField="timestamp"
+                  keyField="id"
                   searchPlaceholder="Cari riwayat aktivitas operator..."
+                  emptyTitle="Belum Ada Aktivitas Tercatat"
+                  emptyDescription="Belum ada log aktivitas pengguna unit pada periode yang dipilih."
+                  hasActiveFilters={hasActiveFilter}
+                  onResetFilters={handleResetFilters}
                 />
               </div>
             </div>

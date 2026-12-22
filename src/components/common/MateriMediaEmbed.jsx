@@ -86,7 +86,7 @@ export function VideoEmbedPlayer({ url, title = 'Video Pembelajaran', className 
  <span className="truncate font-bold tracking-wide text-slate-100">{title}</span>
  </div>
  <div className="flex items-center gap-2">
- <span className="rounded-full bg-rose-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-rose-300">
+ <span className="rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-rose-300">
  {videoInfo.label}
  </span>
  <a
@@ -290,7 +290,7 @@ export default function MateriMediaEmbed({
 	<div
 	role="tablist"
 	aria-label="Format media materi pembelajaran"
-	className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 overflow-x-auto no-scrollbar max-w-full shadow-2xs"
+	className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 overflow-x-auto no-scrollbar max-w-full shadow-2xs"
 	>
 	{availableTabs.map((tab) => {
 	const Icon = tab.icon
@@ -305,7 +305,7 @@ export default function MateriMediaEmbed({
 	className={`flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap transition-all duration-200 cursor-pointer select-none active:scale-95 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
 	isActive
 	? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700 shadow-sm'
-	: 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40 font-bold'
+	: 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40 font-bold'
 	}`}
 	>
  <Icon className="size-4" />
@@ -330,7 +330,7 @@ export default function MateriMediaEmbed({
  {activeTab === 'konten' && (
  <div className="space-y-4">
  {materi?.ringkasan && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
  <h5 className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1.5">
  <Sparkles className="size-4" />
  Ringkasan Materi

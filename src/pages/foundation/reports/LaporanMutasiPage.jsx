@@ -268,14 +268,14 @@ export function LaporanMutasiPage() {
  : (Array.isArray(reportData.details) ? reportData.details : [])
 
  const kpiItems = [
- { title: 'Total Permohonan Mutasi', value: summary.total_mutasi ?? summary.total ?? 0, unit: 'Mutasi', icon: ArrowRightLeft, iconBg: 'bg-emerald-50 text-[#059669] dark:bg-emerald-950/40 dark:text-emerald-300' },
- { title: 'Pindah Masuk (Eksternal)', value: summary.pindah_masuk ?? summary.incoming ?? 0, unit: 'Siswa', icon: ArrowDownLeft, iconBg: 'bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-300' },
- { title: 'Pindah Keluar (Eksternal)', value: summary.pindah_keluar ?? summary.outgoing ?? 0, unit: 'Siswa', icon: ArrowUpRight, iconBg: 'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-300' },
- { title: 'Berhenti', value: summary.berhenti ?? summary.stopped ?? 0, unit: 'Siswa', icon: UserMinus, iconBg: 'bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-300' },
- { title: 'Pindah Antarunit', value: summary.pindah_antarunit ?? summary.inter_unit ?? 0, unit: 'Antarunit', icon: Scale, iconBg: 'bg-sky-50 text-sky-600 dark:bg-sky-950/40 dark:text-sky-300' },
- { title: 'Selisih Masuk - Keluar', value: summary.selisih ?? 0, unit: (summary.selisih ?? 0) >= 0 ? 'Surplus' : 'Defisit', icon: (summary.selisih ?? 0) >= 0 ? TrendingUp : TrendingDown, iconBg: (summary.selisih ?? 0) >= 0 ? 'bg-teal-50 text-teal-600 dark:bg-teal-950/40 dark:text-teal-300' : 'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-300' },
+ { title: 'Total Permohonan Mutasi', value: summary.total_mutasi ?? summary.total ?? 0, unit: 'Mutasi', icon: ArrowRightLeft, iconBg: 'bg-[#F2FBF7] text-[#059669] dark:bg-emerald-950/40 dark:text-emerald-300' },
+ { title: 'Pindah Masuk (Eksternal)', value: summary.pindah_masuk ?? summary.incoming ?? 0, unit: 'Siswa', icon: ArrowDownLeft, iconBg: 'bg-[#F2FBF7] text-blue-600 dark:bg-blue-950/40 dark:text-blue-300' },
+ { title: 'Pindah Keluar (Eksternal)', value: summary.pindah_keluar ?? summary.outgoing ?? 0, unit: 'Siswa', icon: ArrowUpRight, iconBg: 'bg-[#F2FBF7] text-rose-600 dark:bg-rose-950/40 dark:text-rose-300' },
+ { title: 'Berhenti', value: summary.berhenti ?? summary.stopped ?? 0, unit: 'Siswa', icon: UserMinus, iconBg: 'bg-[#F2FBF7] text-amber-600 dark:bg-amber-950/40 dark:text-amber-300' },
+ { title: 'Pindah Antarunit', value: summary.pindah_antarunit ?? summary.inter_unit ?? 0, unit: 'Antarunit', icon: Scale, iconBg: 'bg-[#F2FBF7] text-sky-600 dark:bg-sky-950/40 dark:text-sky-300' },
+ { title: 'Selisih Masuk - Keluar', value: summary.selisih ?? 0, unit: (summary.selisih ?? 0) >= 0 ? 'Surplus' : 'Defisit', icon: (summary.selisih ?? 0) >= 0 ? TrendingUp : TrendingDown, iconBg: (summary.selisih ?? 0) >= 0 ? 'bg-[#F2FBF7] text-teal-600 dark:bg-teal-950/40 dark:text-teal-300' : 'bg-[#F2FBF7] text-rose-600 dark:bg-rose-950/40 dark:text-rose-300' },
  { title: 'Mutasi Selesai', value: summary.mutasi_selesai ?? 0, unit: 'Selesai', icon: CheckCircle2, iconBg: 'bg-[#059669]/10 text-[#059669] dark:bg-emerald-950/40 dark:text-emerald-300' },
- { title: 'Dalam Proses / Diajukan', value: summary.mutasi_dalam_proses ?? summary.pending ?? 0, unit: 'Proses', icon: Clock, iconBg: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-300' },
+ { title: 'Dalam Proses / Diajukan', value: summary.mutasi_dalam_proses ?? summary.pending ?? 0, unit: 'Proses', icon: Clock, iconBg: 'bg-[#F2FBF7] text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-300' },
  { title: 'Mutasi Ditolak', value: summary.mutasi_ditolak ?? 0, unit: 'Ditolak', icon: XCircle, iconBg: 'bg-slate-100 text-slate-600 dark:bg-emerald-950/60 dark:text-emerald-300' },
  ]
 
@@ -339,7 +339,7 @@ export function LaporanMutasiPage() {
  </div>
 
  <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
- <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-100 px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
+ <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
  <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
  <span>{report.period?.label ?? 'Tahun Ajaran'}</span>
  </div>

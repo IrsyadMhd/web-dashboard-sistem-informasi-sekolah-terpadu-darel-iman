@@ -214,8 +214,8 @@ export default function JabatanImportModal({ isOpen, onClose, onImport, isSubmit
     <AppModal
       isOpen={isOpen}
       onClose={() => !isSubmitting && handleClose()}
-      title="Import Data Jabatan"
-      badge="Batch Import"
+      title="Impor Data Jabatan"
+      badge="Impor Massal"
       description="Unggah berkas spreadsheet (Excel/CSV) untuk memperbarui data jabatan massal."
       icon={FileInput}
       maxWidth="max-w-xl"
@@ -246,7 +246,7 @@ export default function JabatanImportModal({ isOpen, onClose, onImport, isSubmit
       <form id="jabatan-import-form" onSubmit={handleSubmit} className="space-y-4 text-sm text-slate-700 dark:text-slate-200">
 
  {/* Template Download Card */}
- <div className="flex items-center justify-between rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30">
+ <div className="flex items-center justify-between rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30">
  <div>
  <h4 className="text-xs font-black text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5">
  <FileSpreadsheet className="size-3.5" />
@@ -260,7 +260,7 @@ export default function JabatanImportModal({ isOpen, onClose, onImport, isSubmit
  <button
  type="button"
  onClick={() => handleDownloadTemplate('xlsx')}
- className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-3 py-2 text-xs font-extrabold shadow-sm hover:scale-[1.02] active:scale-95 transition-all duration-200 border border-emerald-200/80 dark:border-emerald-800/60 cursor-pointer shrink-0"
+ className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-3 py-2 text-xs font-extrabold shadow-sm hover:scale-[1.02] active:scale-95 transition-all duration-200 border border-emerald-200/80 dark:border-emerald-800/60 cursor-pointer shrink-0"
  >
  <Download className="size-3.5" />
  Excel (.xlsx)
@@ -276,7 +276,7 @@ export default function JabatanImportModal({ isOpen, onClose, onImport, isSubmit
  <button
  type="button"
  onClick={() => handleDownloadTemplate('json')}
- className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 px-2.5 py-2 text-xs font-extrabold text-emerald-700 dark:text-emerald-300 shadow-2xs hover:bg-slate-200 transition-colors cursor-pointer shrink-0"
+ className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 px-2.5 py-2 text-xs font-extrabold text-emerald-700 dark:text-emerald-300 shadow-2xs hover:bg-slate-200 transition-colors cursor-pointer shrink-0"
  >
  <Download className="size-3.5" />
  JSON
@@ -296,10 +296,10 @@ export default function JabatanImportModal({ isOpen, onClose, onImport, isSubmit
  onClick={() => inputRef.current?.click()}
  className={`min-h-36 cursor-pointer rounded-xl border-2 border-dashed p-6 text-center transition-all duration-200 ${
  isDragging
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/60 dark:border-emerald-800/60 dark:bg-sky-950/30'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-sky-950/30'
  : file
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:border-emerald-800/60 dark:bg-emerald-950/20'
- : 'border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/20 hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-sky-50/40 dark:border-emerald-800/60 dark:bg-slate-800/40 dark:hover:border-emerald-700'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/20'
+ : 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-sky-50/40 dark:border-emerald-800/60 dark:bg-slate-800/40 dark:hover:border-emerald-700'
  }`}
  >
  <input
@@ -332,7 +332,7 @@ export default function JabatanImportModal({ isOpen, onClose, onImport, isSubmit
 
  {/* Parse Error Feedback */}
  {parseError && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/80 p-3.5 text-xs text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-200 flex items-start gap-2.5">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 text-xs text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-200 flex items-start gap-2.5">
  <AlertTriangle className="size-4 shrink-0 text-rose-600 mt-0.5" strokeWidth={2.2} />
  <span className="leading-snug">{parseError}</span>
  </div>
@@ -340,7 +340,7 @@ export default function JabatanImportModal({ isOpen, onClose, onImport, isSubmit
 
  {/* Parse Success Feedback */}
  {parsedData.length > 0 && !parseError && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30">
  <div className="flex items-center gap-2.5">
  <CheckCircle2 className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" strokeWidth={2.2} />
  <div>
@@ -422,12 +422,12 @@ export default function JabatanImportModal({ isOpen, onClose, onImport, isSubmit
  Timpa Data Jika Kode / Nama Jabatan Sudah Ada
  </span>
  {overwriteExisting ? (
- <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300">
+ <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300">
  <RefreshCcw className="size-2.5" />
  Opsi Timpa Aktif
  </span>
  ) : (
- <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-emerald-950/40 dark:text-emerald-300">
  Lewati Duplikat (Default)
  </span>
  )}

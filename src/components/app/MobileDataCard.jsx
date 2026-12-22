@@ -50,7 +50,7 @@ export default function MobileDataCard({
  onClick={onClick}
  className={cn(
  'relative flex flex-col gap-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-4 shadow-sm transition-all duration-200 dark:border-emerald-800/60 dark:bg-[#1B2433]',
- selected && 'border-[#059669] bg-emerald-50/20 dark:border-[#10B981] dark:bg-emerald-950/20',
+ selected && 'border-[#059669] bg-[#F2FBF7] dark:border-[#10B981] dark:bg-emerald-950/20',
  isClickable && 'cursor-pointer hover:border-[#10B981]/40 hover:shadow-md',
  className
  )}

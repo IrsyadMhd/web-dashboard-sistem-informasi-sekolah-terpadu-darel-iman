@@ -74,7 +74,7 @@ import {
 } from '../components/ui/select'
 import { IconInput } from '@/components/ui/IconField'
 
-const KELOMPOK_LIST = ['Pelajaran Wajib', 'Pelajaran Pendukung', 'Kekhasan SIT', 'Muatan Lokal', "Al-Qur'an/Tahfizh", 'Lainnya']
+const KELOMPOK_LIST = ['Pelajaran Wajib', 'Pelajaran Pendukung', 'Kekhasan Sekolah', 'Muatan Lokal', "Al-Qur'an/Tahfizh", 'Lainnya']
 const KATEGORI_LIST = ['Wajib', 'Pilihan', 'Tahfizh/Diniyah', 'Ekstrakurikuler', 'Vokasi']
 
 // ── 1. DEFINISI TONE WARNA KARTU KPI MODERN ──────────────────────────────────
@@ -83,7 +83,7 @@ const MODERN_CARD_TONES = {
  card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-emerald-400 dark:border-emerald-700/50 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900',
  glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
  iconBox: 'bg-slate-100 border border-emerald-200/70 text-slate-700 shadow-xs dark:bg-slate-800 dark:border-emerald-800/60 dark:text-slate-300',
- tag: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300',
+ tag: 'bg-emerald-600 text-white dark:bg-emerald-900/60 dark:text-emerald-300',
  title: 'text-emerald-700 dark:text-emerald-400',
  val: 'text-emerald-700 dark:text-emerald-300',
  sub: 'text-emerald-600/80 dark:text-emerald-400/80',
@@ -103,7 +103,7 @@ const MODERN_CARD_TONES = {
  card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-amber-400 dark:border-amber-700/50 dark:from-amber-950/40 dark:via-orange-950/20 dark:to-slate-900',
  glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
  iconBox: 'bg-white dark:bg-[#1B2433] shadow-sm',
- tag: 'bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300',
+ tag: 'bg-amber-500 text-white dark:bg-amber-900/60 dark:text-amber-300',
  title: 'text-amber-700 dark:text-amber-400',
  val: 'text-amber-700 dark:text-amber-300',
  sub: 'text-amber-600/80 dark:text-amber-400/80',
@@ -659,7 +659,7 @@ export default function MasterSubjectPage({
  ]),
  filename: `laporan_master_mata_pelajaran_${new Date().toISOString().slice(0, 10)}.pdf`,
  })
- notify('Export Berhasil', 'Dokumen PDF mata pelajaran siap diunduh.', 'success')
+ notify('Ekspor Berhasil', 'Dokumen PDF mata pelajaran siap diunduh.', 'success')
  return
  }
 
@@ -829,12 +829,12 @@ export default function MasterSubjectPage({
             <span className="inline-block rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-700 dark:text-slate-300 border border-emerald-200/80 dark:border-emerald-800/60">
               {row.kelompok_mapel || 'Wajib'}
             </span>
-            <span className="inline-block rounded-md bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 text-[10px] font-extrabold text-[#059669] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+            <span className="inline-block rounded-md bg-[#F2FBF7] dark:bg-emerald-950/60 px-2 py-0.5 text-[10px] font-extrabold text-[#059669] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
               {row.kategori || 'Wajib'}
             </span>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100/70 dark:bg-emerald-950/80 px-1.5 py-0.5 text-[9px] font-black text-emerald-900 dark:text-emerald-200">
-            <Clock3 className="size-2.5 text-emerald-700 dark:text-emerald-400" />
+          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-600 dark:bg-emerald-950/80 px-1.5 py-0.5 text-[9px] font-black text-white dark:text-emerald-200">
+            <Clock3 className="size-2.5 text-white dark:text-emerald-400" />
             {row.jam_pelajaran || 2} JP · KKM {row.kkm || 75}
           </span>
         </div>
@@ -849,8 +849,8 @@ export default function MasterSubjectPage({
         <span
           className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-black border ${
             row.status
-              ? 'bg-emerald-50 text-[#0E5C44] border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/80'
-              : 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/80'
+              ? 'bg-[#F2FBF7] text-[#0E5C44] border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/80'
+              : 'bg-[#F2FBF7] text-rose-700 border-rose-200/80 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/80'
           }`}
         >
           <span className={`size-1.5 rounded-full shrink-0 ${row.status ? 'bg-emerald-500' : 'bg-rose-500'}`} />
@@ -912,7 +912,7 @@ export default function MasterSubjectPage({
       )}
 
  {/* ── Unit Performance & KPI Scope Bar (Hero UI Component) ── */}
- <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/20 dark:bg-emerald-950/20 p-4 sm:p-5 mb-6 shadow-sm">
+ <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/20 p-4 sm:p-5 mb-6 shadow-sm">
  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
  <div className="flex items-center gap-3">
  <div className="flex size-10 items-center justify-center rounded-xl bg-slate-100 border border-emerald-200/70 text-slate-700 dark:bg-slate-800 dark:border-emerald-800/60 dark:text-slate-300 shadow-md shadow-sm shrink-0 border-2 border-emerald-300/40">
@@ -921,7 +921,7 @@ export default function MasterSubjectPage({
  <div>
  <p className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
  Cakupan Data & KPI Mata Pelajaran
- <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-black text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/60">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-black text-white dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/60">
  {canViewAllUnits ? (selectedUnitName ? `Unit: ${selectedUnitName}` : 'Semua Unit') : 'Unit Terkunci'}
  </span>
  </p>
@@ -967,7 +967,7 @@ export default function MasterSubjectPage({
  </HeroSelect>
  </div>
  ) : (
- <div className="inline-flex items-center gap-2 rounded-xl border-2 border-emerald-300/80 bg-emerald-50/80 px-3.5 py-2 text-xs font-bold text-emerald-900 shadow-2xs dark:border-emerald-800/80 dark:bg-emerald-950/40 dark:text-emerald-200">
+ <div className="inline-flex items-center gap-2 rounded-xl border-2 border-emerald-300/80 bg-[#F2FBF7] px-3.5 py-2 text-xs font-bold text-emerald-900 shadow-2xs dark:border-emerald-800/80 dark:bg-emerald-950/40 dark:text-emerald-200">
  <Lock className="size-4 text-emerald-600 dark:text-emerald-400" />
  <span>Unit: {selectedUnitName || userUnitName || user?.unit?.name || user?.unit_name || user?.employee?.unit?.name || user?.metadata?.unit_name || 'Unit Terkunci'}</span>
  </div>
@@ -980,8 +980,8 @@ export default function MasterSubjectPage({
  setSelectedUnitFilter('')
  setPage(1)
  }}
- title="Reset Filter Unit ke Semua Unit"
- className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-emerald-200/80 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300"
+ title="Atur Ulang Filter Unit ke Semua Unit"
+ className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-emerald-200/80 bg-[#F2FBF7] text-emerald-700 hover:bg-emerald-100 transition-colors dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300"
  >
  <X className="size-4" />
  </button>
@@ -1269,7 +1269,7 @@ export default function MasterSubjectPage({
  </div>
 
  {/* Rincian Mata Pelajaran Terdaftar pada Unit & Kurikulum Terpilih */}
- <div className="sm:col-span-2 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/30 dark:bg-slate-900/50 p-3.5 space-y-2.5">
+ <div className="sm:col-span-2 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-slate-900/50 p-3.5 space-y-2.5">
  <div className="flex flex-wrap items-center justify-between gap-2">
  <div className="flex items-center gap-2">
  <span className="flex size-6 items-center justify-center rounded-lg bg-emerald-600 text-white">
@@ -1319,7 +1319,7 @@ export default function MasterSubjectPage({
  </p>
  </div>
  {subj.kategori && (
- <span className="shrink-0 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 text-[10px] font-extrabold">
+ <span className="shrink-0 px-2 py-0.5 rounded-md bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300 text-[10px] font-extrabold">
  {subj.kategori}
  </span>
  )}
@@ -1535,7 +1535,7 @@ export default function MasterSubjectPage({
  </div>
 
  {/* ── TIM GURU PENGAMPU (MULTI-GURU / SUBJECT_TEACHERS) ────────── */}
- <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/30 dark:bg-slate-900/50 p-3.5 space-y-2.5">
+ <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-slate-900/50 p-3.5 space-y-2.5">
  <div className="flex items-center justify-between gap-2">
  <div className="flex items-center gap-2">
  <span className="flex size-6 items-center justify-center rounded-lg bg-emerald-600 text-white">
@@ -1632,7 +1632,7 @@ export default function MasterSubjectPage({
  className={cn(
  'flex items-center justify-between p-4 rounded-xl border-2 transition-all cursor-pointer select-none',
  formData.status
- ? 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/30 shadow-xs dark:border-emerald-700/80'
+ ? 'border-emerald-500 bg-[#F2FBF7] dark:bg-emerald-950/30 shadow-xs dark:border-emerald-700/80'
  : 'border-[#b6f6d9] bg-slate-50/80 dark:border-emerald-700/80 dark:bg-slate-900/60'
  )}
  >
@@ -1660,7 +1660,7 @@ export default function MasterSubjectPage({
  className={cn(
  'inline-flex items-center gap-1 rounded-full px-2 py-0.2 text-[10px] font-bold border',
  formData.status
- ? 'bg-emerald-100 text-emerald-800 border-emerald-300/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800'
+ ? 'bg-emerald-600 text-white border-emerald-300/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800'
  : 'bg-slate-200 text-slate-700 border-emerald-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-emerald-800/60'
  )}
  >
@@ -1750,7 +1750,7 @@ export default function MasterSubjectPage({
 
  {/* JP & KKM Metrics */}
  <div className="grid grid-cols-2 gap-3">
- <div className="flex items-center gap-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/70 p-3.5 dark:bg-emerald-950/40">
+ <div className="flex items-center gap-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-3.5 dark:bg-emerald-950/40">
  <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs shrink-0">
  <Clock3 className="size-5" />
  </div>
@@ -1759,7 +1759,7 @@ export default function MasterSubjectPage({
  <p className="text-sm font-black text-emerald-900 dark:text-emerald-200">{selectedForDetail.jam_pelajaran || 2} JP / Minggu</p>
  </div>
  </div>
- <div className="flex items-center gap-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/70 p-3.5 dark:bg-emerald-950/40">
+ <div className="flex items-center gap-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-3.5 dark:bg-emerald-950/40">
  <div className="flex size-10 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs shrink-0">
  <Target className="size-5" />
  </div>
@@ -1799,7 +1799,7 @@ export default function MasterSubjectPage({
       <AppModal
         isOpen={isExportModalOpen}
         onClose={() => setIsExportModalOpen(false)}
-        title="Export Mata Pelajaran"
+        title="Ekspor Mata Pelajaran"
         badge="Unduh"
         description="Pilih format berkas untuk mengekspor data mata pelajaran"
         icon={Download}
@@ -1837,7 +1837,7 @@ export default function MasterSubjectPage({
  className={cn(
  'flex cursor-pointer items-center gap-3 rounded-xl border-2 p-3.5 transition-all',
  exportFormat === opt.value
- ? 'border-emerald-500 bg-emerald-50/70 shadow-xs ring-2 ring-emerald-500/20 dark:border-emerald-600 dark:bg-emerald-950/40'
+ ? 'border-emerald-500 bg-[#F2FBF7] shadow-xs ring-2 ring-emerald-500/20 dark:border-emerald-600 dark:bg-emerald-950/40'
  : 'border-[#b6f6d9] dark:border-emerald-700/80 hover:border-emerald-400 hover:bg-slate-50/50 dark:hover:bg-slate-800/40'
  )}
  >
@@ -1864,7 +1864,7 @@ export default function MasterSubjectPage({
           setIsImportModalOpen(false)
           setOverwriteExisting(false)
         }}
-        title="Import Mata Pelajaran"
+        title="Impor Mata Pelajaran"
         badge="Batch"
         description="Unggah file Excel atau CSV sesuai template standar"
         icon={Upload}
@@ -1896,7 +1896,7 @@ export default function MasterSubjectPage({
       >
         <form id="subject-import-form" onSubmit={handleImportSubmit} className="space-y-4">
  {/* Download Template Banner */}
- <div className="flex items-center justify-between p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-[#b6f6d9] dark:border-emerald-700/80">
+ <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-[#b6f6d9] dark:border-emerald-700/80">
  <div className="flex items-center gap-2.5">
  <FileSpreadsheet className="size-5 text-emerald-700 dark:text-emerald-400" />
  <div>
@@ -1914,7 +1914,7 @@ export default function MasterSubjectPage({
  </div>
 
  {/* Dropzone */}
- <div className="rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/40 p-6 text-center dark:border-emerald-700 dark:bg-emerald-950/20">
+ <div className="rounded-xl border-2 border-dashed border-emerald-300 bg-[#F2FBF7] p-6 text-center dark:border-emerald-700 dark:bg-emerald-950/20">
  <FileSpreadsheet className="mx-auto mb-2 size-10 text-emerald-600 dark:text-emerald-400" />
  <p className="text-xs font-bold text-slate-800 dark:text-slate-100">Pilih berkas Excel (.xlsx, .xls) atau CSV</p>
  <p className="text-xs text-slate-400 mt-0.5">Ukuran maksimal file 10 MB</p>
@@ -1930,7 +1930,7 @@ export default function MasterSubjectPage({
  <div className={cn(
  "rounded-xl border-2 p-4 transition-all duration-200",
  overwriteExisting
- ? "border-amber-400 bg-amber-50/40 dark:bg-amber-950/30 dark:border-amber-700/60"
+ ? "border-amber-400 bg-[#F2FBF7] dark:bg-amber-950/30 dark:border-amber-700/60"
  : "border-[#b6f6d9] bg-slate-50/60 dark:border-emerald-700/80 dark:bg-slate-900/40"
  )}>
  <label className="flex items-start gap-3 cursor-pointer select-none">
@@ -1949,7 +1949,7 @@ export default function MasterSubjectPage({
  Timpa Data Jika Kode Mapel Sudah Ada
  </span>
  {overwriteExisting ? (
- <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-800 border border-amber-300/80 dark:bg-amber-950 dark:text-amber-300">
+ <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold text-white border border-amber-300/80 dark:bg-amber-950 dark:text-amber-300">
  <RefreshCcw className="size-2.5" />
  Opsi Timpa Aktif
  </span>
@@ -1998,19 +1998,19 @@ export default function MasterSubjectPage({
           <>
  {/* KPI Cards */}
  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
- <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-3 text-center dark:border-emerald-800/60 dark:bg-emerald-950/30">
+ <div className="rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-3 text-center dark:border-emerald-800/60 dark:bg-emerald-950/30">
  <p className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">Baru</p>
  <p className="text-lg font-black text-emerald-700 dark:text-emerald-300 mt-0.5">{duplicateModalData.berhasil || 0}</p>
  </div>
- <div className="rounded-xl border border-amber-200/80 bg-amber-50/50 p-3 text-center dark:border-amber-800/60 dark:bg-amber-950/30">
+ <div className="rounded-xl border border-amber-200/80 bg-[#F2FBF7] p-3 text-center dark:border-amber-800/60 dark:bg-amber-950/30">
  <p className="text-[10px] font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider">Ditimpa</p>
  <p className="text-lg font-black text-amber-700 dark:text-amber-300 mt-0.5">{duplicateModalData.diperbarui || 0}</p>
  </div>
- <div className="rounded-xl border border-sky-200/80 bg-sky-50/50 p-3 text-center dark:border-sky-800/60 dark:bg-sky-950/30">
+ <div className="rounded-xl border border-sky-200/80 bg-[#F2FBF7] p-3 text-center dark:border-sky-800/60 dark:bg-sky-950/30">
  <p className="text-[10px] font-bold text-sky-800 dark:text-sky-300 uppercase tracking-wider">Dilewati</p>
  <p className="text-lg font-black text-sky-700 dark:text-sky-300 mt-0.5">{duplicateModalData.duplikat || 0}</p>
  </div>
- <div className="rounded-xl border border-rose-200/80 bg-rose-50/50 p-3 text-center dark:border-rose-800/60 dark:bg-rose-950/30">
+ <div className="rounded-xl border border-rose-200/80 bg-[#F2FBF7] p-3 text-center dark:border-rose-800/60 dark:bg-rose-950/30">
  <p className="text-[10px] font-bold text-rose-800 dark:text-rose-300 uppercase tracking-wider">Gagal</p>
  <p className="text-lg font-black text-rose-700 dark:text-rose-300 mt-0.5">{duplicateModalData.gagal || 0}</p>
  </div>
@@ -2046,8 +2046,8 @@ export default function MasterSubjectPage({
  <span className={cn(
  "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold",
  dup.status === 'Ditimpa'
- ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
- : "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300"
+ ? "bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300"
+ : "bg-sky-600 text-white dark:bg-sky-950 dark:text-sky-300"
  )}>
  {dup.status}
  </span>
@@ -2116,7 +2116,7 @@ export default function MasterSubjectPage({
                 Kode: {deleteTarget.kode_mapel || deleteTarget.code} · {deleteTarget.unit_pendidikan?.name || 'Unit'}
               </p>
             </div>
-            <div className="rounded-xl border border-rose-200/80 bg-rose-50/70 p-3.5 text-xs font-semibold text-rose-900 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-300 leading-relaxed flex items-start gap-2.5">
+            <div className="rounded-xl border border-rose-200/80 bg-[#F2FBF7] p-3.5 text-xs font-semibold text-rose-900 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-300 leading-relaxed flex items-start gap-2.5">
               <div className="size-6 shrink-0 rounded-lg bg-rose-600 flex items-center justify-center text-white mt-0.5">
                 <AlertTriangle className="size-3.5" />
               </div>
@@ -2168,7 +2168,7 @@ export default function MasterSubjectPage({
           </>
         }
       >
-        <div className="p-4 rounded-xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900/50">
+        <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900/50">
           <span className="text-[10px] uppercase font-bold text-rose-500">Jumlah Data Terpilih</span>
           <h4 className="text-lg font-black text-rose-950 dark:text-rose-200 mt-0.5">
             {selectedIds.length} Mata Pelajaran
@@ -2244,7 +2244,7 @@ export default function MasterSubjectPage({
                             <td className="p-3 font-mono font-bold text-emerald-700 dark:text-emerald-400">{s.code || s.kode || '-'}</td>
                             <td className="p-3 font-extrabold text-slate-900 dark:text-white">{s.name || s.nama || '-'}</td>
                             <td className="p-3 text-center">
-                              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${isAktif ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'}`}>
+                              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${isAktif ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300'}`}>
                                 {isAktif ? 'Aktif' : 'Nonaktif'}
                               </span>
                             </td>

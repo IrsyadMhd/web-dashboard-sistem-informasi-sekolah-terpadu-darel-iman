@@ -32,7 +32,7 @@ export class ModalErrorBoundary extends Component {
           <div className="w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl border-2 border-rose-300 dark:border-rose-800/80 dark:bg-[#1B2433] text-center">
             <div className="h-1.5 w-full bg-gradient-to-r from-rose-500 via-rose-600 to-red-700" />
             <div className="p-6 space-y-4">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400 border border-rose-200/80 dark:border-rose-800/60">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F2FBF7] text-rose-600 dark:bg-rose-950/60 dark:text-rose-400 border border-rose-200/80 dark:border-rose-800/60">
                 <AlertTriangle className="h-6 w-6 stroke-[2]" />
               </div>
               <div>

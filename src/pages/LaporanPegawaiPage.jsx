@@ -434,7 +434,7 @@ export default function LaporanPegawaiPage() {
         {selectedRowModal && (
           <div className="space-y-4 text-xs">
                   <div className="flex items-center gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-emerald-100/80 dark:border-emerald-800/60">
-                    <div className="size-14 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-extrabold flex items-center justify-center text-sm shrink-0 overflow-hidden shadow-2xs">
+                    <div className="size-14 rounded-full bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 font-extrabold flex items-center justify-center text-sm shrink-0 overflow-hidden shadow-2xs">
                       {(selectedRowModal.full_name || selectedRowModal.nama || 'P').slice(0, 2).toUpperCase()}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -553,13 +553,13 @@ export default function LaporanPegawaiPage() {
  </div>
  {(status !== 'semua' || search) && (
  <div className="flex items-center gap-2 shrink-0">
- <span className="rounded-lg bg-amber-100 dark:bg-amber-950/80 px-2.5 py-1 text-xs font-bold text-amber-800 dark:text-amber-300 border border-amber-300/80">
+ <span className="rounded-lg bg-amber-500 dark:bg-amber-950/80 px-2.5 py-1 text-xs font-bold text-white dark:text-amber-300 border border-amber-300/80">
  Filter: {status !== 'semua' ? `Status ${status}` : `Pencarian "${search}"`}
  </span>
  <button
  type="button"
  onClick={() => { setStatus('semua'); setSearch(''); setJabatan('semua'); }}
- className="rounded-lg bg-emerald-50 border border-emerald-200/80 dark:bg-emerald-950/60 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer"
+ className="rounded-lg bg-[#F2FBF7] border border-emerald-200/80 dark:bg-emerald-950/60 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer"
  >Atur Ulang Filter</button>
  </div>
  )}
@@ -843,7 +843,7 @@ export default function LaporanPegawaiPage() {
 
                       {/* Kolom 2: Unit Kerja */}
                       <TableCell className="py-3 px-4 text-center font-medium text-slate-700 dark:text-slate-300 text-xs">
-                        <span className="inline-flex items-center rounded-lg bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                        <span className="inline-flex items-center rounded-lg bg-emerald-600 dark:bg-emerald-950/50 px-2.5 py-1 text-xs font-semibold text-white dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
                           {unitStr}
                         </span>
                       </TableCell>

@@ -41,7 +41,7 @@ export default function AuthenticationShowcase() {
  const ActiveComponent = screens.find((s) => s.id === activeTab)?.component || LoginCard
 
  return (
- <div className="min-h-screen bg-emerald-50 text-slate-900 pb-16 font-sans">
+ <div className="min-h-screen bg-[#F2FBF7] text-slate-900 pb-16 font-sans">
  {/* Top Banner Header matching user's image */}
  <header className="bg-white border-b border-emerald-200/80 dark:border-emerald-800/80 shadow-sm sticky top-0 z-50">
  <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -73,7 +73,7 @@ export default function AuthenticationShowcase() {
  <div className="flex items-center gap-3">
  <button
  onClick={() => setViewMode(viewMode === 'single' ? 'grid' : 'single')}
- className="px-3 py-1.5 bg-emerald-50 hover:bg-slate-200 text-emerald-700 font-semibold text-xs rounded-xl flex items-center gap-1.5 border border-emerald-200/80 dark:border-emerald-800/60 transition-all"
+ className="px-3 py-1.5 bg-[#F2FBF7] hover:bg-slate-200 text-emerald-700 font-semibold text-xs rounded-xl flex items-center gap-1.5 border border-emerald-200/80 dark:border-emerald-800/60 transition-all"
  >
  {viewMode === 'single' ? (
  <>
@@ -88,7 +88,7 @@ export default function AuthenticationShowcase() {
  )}
  </button>
 
- <div className="hidden sm:flex items-center gap-2 bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 px-3 py-1.5 rounded-xl">
+ <div className="hidden sm:flex items-center gap-2 bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 px-3 py-1.5 rounded-xl">
  <FiLock className="w-4 h-4 text-emerald-700" />
  <div className="text-right">
  <span className="text-xs font-bold text-emerald-900 block leading-tight">
@@ -159,7 +159,7 @@ export default function AuthenticationShowcase() {
  ) : (
  /* Grid View Mode displaying all 10 screens like the user's reference image! */
  <div className="space-y-8">
- <div className="text-center max-w-2xl mx-auto bg-amber-50 border border-emerald-200/80 dark:border-emerald-800/60 p-3.5 rounded-xl text-xs text-amber-900 font-medium">
+ <div className="text-center max-w-2xl mx-auto bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 p-3.5 rounded-xl text-xs text-amber-900 font-medium">
  Mode Grid 10 Halaman Authentication. Klik pada halaman manapun untuk membukanya secara penuh.
  </div>
 

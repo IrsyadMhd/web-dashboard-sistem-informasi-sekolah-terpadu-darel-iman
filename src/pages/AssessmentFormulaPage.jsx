@@ -76,21 +76,21 @@ const TYPE_CONFIG = {
  academic: {
  label: 'Akademik',
  desc: 'Mata Pelajaran & Kurikulum Terpadu',
- badge: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60',
+ badge: 'bg-sky-600 text-white dark:bg-sky-950 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60',
  icon: Calculator,
  dotColor: 'bg-sky-500',
  },
  tahfizh: {
  label: 'Tahfizh',
  desc: 'Hafalan, Tajwid & Mutabaah Al-Qur\'an',
- badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60',
+ badge: 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60',
  icon: BookOpenCheck,
  dotColor: 'bg-emerald-500',
  },
  mutabaah: {
  label: 'Mutaba\'ah',
  desc: 'Ibadah Harian & Karakter Islami',
- badge: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60',
+ badge: 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60',
  icon: Target,
  dotColor: 'bg-amber-500',
  },
@@ -98,10 +98,10 @@ const TYPE_CONFIG = {
 
 const STATUS_CONFIG = {
  draft: { label: 'Draft', variant: 'neutral', tone: 'bg-slate-100 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300' },
- submitted: { label: 'Diajukan', variant: 'warning', tone: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' },
- approved: { label: 'Disetujui', variant: 'info', tone: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300' },
- active: { label: 'Aktif', variant: 'success', tone: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' },
- archived: { label: 'Arsip', variant: 'danger', tone: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300' },
+ submitted: { label: 'Diajukan', variant: 'warning', tone: 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300' },
+ approved: { label: 'Disetujui', variant: 'info', tone: 'bg-sky-600 text-white dark:bg-blue-950 dark:text-blue-300' },
+ active: { label: 'Aktif', variant: 'success', tone: 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300' },
+ archived: { label: 'Arsip', variant: 'danger', tone: 'bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300' },
 }
 
 export default function AssessmentFormulaPage({
@@ -687,10 +687,10 @@ export default function AssessmentFormulaPage({
                         <div
                           className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
                             item.type === 'academic'
-                              ? 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300'
+                              ? 'bg-sky-600 text-white dark:bg-sky-950 dark:text-sky-300'
                               : item.type === 'tahfizh'
-                              ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-                              : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
+                              ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
+                              : 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300'
                           }`}
                         >
                           <TypeIcon className="h-4 w-4" />
@@ -763,7 +763,7 @@ export default function AssessmentFormulaPage({
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-[10px] text-slate-400 font-semibold">KKM:</span>
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-mono text-[10px] font-bold dark:bg-emerald-950/60 dark:text-emerald-300">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-600 text-white font-mono text-[10px] font-bold dark:bg-emerald-950/60 dark:text-emerald-300">
                             {Number(item.minimum_score ?? 75).toFixed(1)}
                           </span>
                           <span className="text-[10px] text-slate-400">
@@ -1010,7 +1010,7 @@ export default function AssessmentFormulaPage({
  </div>
 
  {/* Interaktive Weight Component Editor */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/20 p-4 dark:border-emerald-800/60 dark:bg-slate-800/40">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-slate-800/40">
  <div className="mb-3 flex items-center justify-between flex-wrap gap-2">
  <div>
  <h4 className="text-xs font-black text-slate-900 dark:text-white">
@@ -1034,8 +1034,8 @@ export default function AssessmentFormulaPage({
  <span
  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-black transition ${
  totalWeight === 100
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
- : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ : 'bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60'
  }`}
  >
  {totalWeight === 100 ? (
@@ -1141,7 +1141,7 @@ export default function AssessmentFormulaPage({
  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 space-y-3 text-xs">
  <div className="flex items-center justify-between border-b pb-2">
  <h4 className="font-black text-slate-900 dark:text-white">Komposisi Bobot Nilai</h4>
- <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-black text-emerald-800">
+ <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white">
  100%
  </span>
  </div>

@@ -46,29 +46,29 @@ import PageContainer from '../components/app/PageContainer'
 
 // Label dan kamus Bahasa Indonesia
 const PROGRAM_LABELS = {
-  fullday: { label: 'Full Day School (Senin - Jumat)', short: 'Full Day', color: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60' },
-  boarding: { label: 'Pesantren / Asrama (Boarding)', short: 'Pesantren', color: 'bg-indigo-50 text-indigo-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-emerald-800/60' },
+  fullday: { label: 'Full Day School (Senin - Jumat)', short: 'Full Day', color: 'bg-[#F2FBF7] text-emerald-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60' },
+  boarding: { label: 'Pesantren / Asrama (Boarding)', short: 'Pesantren', color: 'bg-[#F2FBF7] text-indigo-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-emerald-800/60' },
   regular: { label: 'Reguler', short: 'Reguler', color: 'bg-slate-50 text-slate-700 border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60' },
-  tahfizh: { label: 'Program Khusus Tahfizh', short: 'Tahfizh', color: 'bg-amber-50 text-amber-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 dark:border-emerald-800/60' },
+  tahfizh: { label: 'Program Khusus Tahfizh', short: 'Tahfizh', color: 'bg-[#F2FBF7] text-amber-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 dark:border-emerald-800/60' },
 }
 
 const SOURCE_LABELS = {
-  school: { label: 'Sekolah / Guru (Di Kelas)', short: 'Guru / Sekolah', icon: School, color: 'bg-blue-50 text-blue-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/40 dark:text-blue-300' },
-  parent: { label: 'Orang Tua / Wali (Di Rumah)', short: 'Orang Tua / Wali', icon: Home, color: 'bg-purple-50 text-purple-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/40 dark:text-purple-300' },
-  supervisor: { label: 'Musyrif / Pembina Asrama', short: 'Musyrif Asrama', icon: UserCheck, color: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300' },
-  student: { label: 'Siswa Mandiri', short: 'Siswa Mandiri', icon: Users, color: 'bg-sky-50 text-sky-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/40 dark:text-sky-300' },
-  either: { label: 'Orang Tua atau Siswa', short: 'Ortu / Siswa', icon: Users, color: 'bg-teal-50 text-teal-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/40 dark:text-teal-300' },
+  school: { label: 'Sekolah / Guru (Di Kelas)', short: 'Guru / Sekolah', icon: School, color: 'bg-[#F2FBF7] text-blue-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/40 dark:text-blue-300' },
+  parent: { label: 'Orang Tua / Wali (Di Rumah)', short: 'Orang Tua / Wali', icon: Home, color: 'bg-[#F2FBF7] text-purple-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/40 dark:text-purple-300' },
+  supervisor: { label: 'Musyrif / Pembina Asrama', short: 'Musyrif Asrama', icon: UserCheck, color: 'bg-[#F2FBF7] text-emerald-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300' },
+  student: { label: 'Siswa Mandiri', short: 'Siswa Mandiri', icon: Users, color: 'bg-[#F2FBF7] text-sky-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/40 dark:text-sky-300' },
+  either: { label: 'Orang Tua atau Siswa', short: 'Ortu / Siswa', icon: Users, color: 'bg-[#F2FBF7] text-teal-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/40 dark:text-teal-300' },
 }
 
 const LOCATION_LABELS = {
-  school: { label: 'Di Sekolah / Pondok', short: 'Sekolah', icon: School, color: 'bg-blue-50 text-blue-700 border-emerald-200/80' },
-  home: { label: 'Di Rumah Bersama Keluarga', short: 'Rumah', icon: Home, color: 'bg-violet-50 text-violet-700 border-emerald-200/80' },
+  school: { label: 'Di Sekolah / Pondok', short: 'Sekolah', icon: School, color: 'bg-[#F2FBF7] text-blue-700 border-emerald-200/80' },
+  home: { label: 'Di Rumah Bersama Keluarga', short: 'Rumah', icon: Home, color: 'bg-[#F2FBF7] text-violet-700 border-emerald-200/80' },
   any: { label: 'Di Mana Saja (Bebas)', short: 'Fleksibel', icon: Sparkles, color: 'bg-slate-50 text-slate-700 border-emerald-200/80' },
 }
 
 const PERIOD_LABELS = {
   regular: { label: 'Semester Reguler', icon: Calendar, color: 'bg-slate-100 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300' },
-  ramadan: { label: 'Bulan Suci Ramadan', icon: Moon, color: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' },
+  ramadan: { label: 'Bulan Suci Ramadan', icon: Moon, color: 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300' },
 }
 
 const WEEKDAY_NAMES = [
@@ -384,7 +384,7 @@ export default function WorshipAssessmentSettingPage() {
 
       {/* KPI STATS CARDS */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-        <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-emerald-100/90 hover:!bg-emerald-200/70 p-4 shadow-sm transition-all duration-300 dark:border-emerald-800/60 dark:!bg-emerald-950/50">
+        <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white hover:!bg-emerald-200/70 p-4 shadow-sm transition-all duration-300 dark:border-emerald-800/60 dark:!bg-emerald-950/50">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">Aturan Tanggung Jawab</span>
             <span className="flex h-8 w-8 items-center justify-center rounded-xl !bg-emerald-600 !text-white shadow-sm dark:!bg-emerald-600 dark:!text-white">
@@ -397,7 +397,7 @@ export default function WorshipAssessmentSettingPage() {
           <p className="mt-1 text-xs font-medium text-emerald-700/80 dark:text-emerald-400/80">Matriks input sekolah & rumah</p>
         </div>
 
-        <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-blue-100/90 hover:!bg-blue-200/70 p-4 shadow-sm transition-all duration-300 dark:border-emerald-800/60 dark:!bg-blue-950/50">
+        <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white hover:!bg-blue-200/70 p-4 shadow-sm transition-all duration-300 dark:border-emerald-800/60 dark:!bg-blue-950/50">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-blue-800 dark:text-blue-300">Input Sekolah & Musyrif</span>
             <span className="flex h-8 w-8 items-center justify-center rounded-xl !bg-blue-600 !text-white shadow-sm dark:!bg-blue-600 dark:!text-white">
@@ -410,7 +410,7 @@ export default function WorshipAssessmentSettingPage() {
           <p className="mt-1 text-xs font-medium text-blue-700/80 dark:text-blue-400/80">Dzuhur, Ashar, Dhuha, Pondok</p>
         </div>
 
-        <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-purple-100/90 hover:!bg-purple-200/70 p-4 shadow-sm transition-all duration-300 dark:border-emerald-800/60 dark:!bg-purple-950/50">
+        <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white hover:!bg-purple-200/70 p-4 shadow-sm transition-all duration-300 dark:border-emerald-800/60 dark:!bg-purple-950/50">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-purple-800 dark:text-purple-300">Input Orang Tua / Wali</span>
             <span className="flex h-8 w-8 items-center justify-center rounded-xl !bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white">
@@ -423,7 +423,7 @@ export default function WorshipAssessmentSettingPage() {
           <p className="mt-1 text-xs font-medium text-purple-700/80 dark:text-purple-400/80">Subuh, Maghrib, Isya, Adab</p>
         </div>
 
-        <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-amber-100/90 hover:!bg-amber-200/70 p-4 shadow-sm transition-all duration-300 dark:border-emerald-800/60 dark:!bg-amber-950/50">
+        <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white hover:!bg-amber-200/70 p-4 shadow-sm transition-all duration-300 dark:border-emerald-800/60 dark:!bg-amber-950/50">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">Program & Periode</span>
             <span className="flex h-8 w-8 items-center justify-center rounded-xl !bg-amber-600 !text-white shadow-sm dark:!bg-amber-600 dark:!text-white">
@@ -567,7 +567,7 @@ export default function WorshipAssessmentSettingPage() {
                         <tr key={rule.id} className="hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30 transition">
                           <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">
                             <div className="flex items-center gap-2">
-                              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
                                 <CheckCircle2 className="h-4 w-4" />
                               </span>
                               <div>
@@ -599,7 +599,7 @@ export default function WorshipAssessmentSettingPage() {
 
                           <td className="px-4 py-3">
                             {rule.period ? (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-black text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white dark:bg-emerald-950 dark:text-emerald-300">
                                 <Moon className="h-3 w-3" />
                                 <span>{rule.period.name}</span>
                               </span>
@@ -706,7 +706,7 @@ export default function WorshipAssessmentSettingPage() {
 
                           <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
                             {prog.kelas?.nama_kelas ? (
-                              <span className="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-xs font-bold dark:bg-emerald-950/40">
+                              <span className="rounded-md bg-[#F2FBF7] px-2 py-0.5 font-mono text-xs font-bold dark:bg-emerald-950/40">
                                 {prog.kelas.nama_kelas}
                               </span>
                             ) : (
@@ -744,7 +744,7 @@ export default function WorshipAssessmentSettingPage() {
                           </td>
 
                           <td className="px-4 py-3">
-                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60">
                               <Check className="h-3 w-3" /> Aktif
                             </span>
                           </td>
@@ -816,7 +816,7 @@ export default function WorshipAssessmentSettingPage() {
                         <tr key={period.id} className="hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30 transition">
                           <td className="px-4 py-3 font-black text-slate-900 dark:text-white">
                             <div className="flex items-center gap-2">
-                              <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${isRamadan ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'}`}>
+                              <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${isRamadan ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300' : 'bg-[#F2FBF7] text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'}`}>
                                 {isRamadan ? <Moon className="h-4 w-4" /> : <Calendar className="h-4 w-4" />}
                               </span>
                               <div>
@@ -829,7 +829,7 @@ export default function WorshipAssessmentSettingPage() {
                           </td>
 
                           <td className="px-4 py-3">
-                            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold ${isRamadan ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'}`}>
+                            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold ${isRamadan ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300' : 'bg-emerald-600 text-white dark:bg-emerald-950/40 dark:text-emerald-300'}`}>
                               {isRamadan ? <Moon className="h-3 w-3" /> : <Sun className="h-3 w-3" />}
                               <span>{isRamadan ? 'Bulan Ramadan' : 'Reguler'}</span>
                             </span>

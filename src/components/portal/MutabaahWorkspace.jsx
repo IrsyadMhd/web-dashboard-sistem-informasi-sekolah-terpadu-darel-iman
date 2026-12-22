@@ -548,18 +548,18 @@ export default function MutabaahWorkspace({
  <div>
  <div className="flex flex-wrap items-center gap-2">
  <span
- className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10.5px] bg-violet-500/20 border border-emerald-200/80 dark:border-emerald-800/60 text-violet-800 dark:text-violet-300"
+ className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10.5px] bg-violet-600 border border-emerald-200/80 dark:border-emerald-800/60 text-white dark:text-violet-300"
  >
- <Sparkles className="h-3 w-3 text-violet-600 mr-1 inline" />
+ <Sparkles className="h-3 w-3 text-white mr-1 inline" />
  Mutaba'ah Yaumiyyah
  </span>
 
  <span
  className={cn(
- 'font-black text-[10px]',
+ 'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-black text-[10px]',
  isBoarding
- ? 'bg-sky-100 text-sky-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 dark:border-emerald-800/60'
- : 'bg-purple-100 text-purple-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950 dark:text-purple-300 dark:border-emerald-800/60'
+ ? 'bg-sky-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 dark:border-emerald-800/60'
+ : 'bg-purple-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950 dark:text-purple-300 dark:border-emerald-800/60'
  )}
  >
  {isBoarding ? 'Boarding / Pesantren' : 'Full Day'}
@@ -568,10 +568,10 @@ export default function MutabaahWorkspace({
  {statusLabel && recapPeriod === 'daily' && (
  <span
  className={cn(
- 'font-black text-[10px]',
+ 'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-black text-[10px]',
  data?.status === 'verified' || data?.status === 'finalized'
- ? 'bg-emerald-100 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
- : 'bg-amber-100 text-amber-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+ : 'bg-amber-500 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
  )}
  >
  {statusLabel}
@@ -579,7 +579,7 @@ export default function MutabaahWorkspace({
  )}
 
  <span
- className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10px] bg-white/80 text-violet-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-slate-800 dark:text-violet-300 dark:border-emerald-700/80"
+ className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10px] bg-emerald-700 text-white border border-emerald-600 dark:bg-emerald-900 dark:text-emerald-100 dark:border-emerald-700"
  >
  Rekap {RECAP_PERIOD_OPTIONS.find((p) => p.id === recapPeriod)?.label}
  </span>
@@ -677,7 +677,7 @@ export default function MutabaahWorkspace({
  {/* 2. FILTER RENTANG REKAPITULASI (HARIAN, MINGGUAN, BULANAN, SEMESTER) */}
  <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-3.5 sm:p-4 shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
  <div className="flex items-center gap-2.5">
- <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-950/80 dark:text-violet-300">
+ <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-600 text-white dark:bg-violet-950/80 dark:text-violet-300">
  <BarChart3 className="h-4 w-4" />
  </div>
  <div>
@@ -691,7 +691,7 @@ export default function MutabaahWorkspace({
  </div>
 
  {/* Segmented Filter Period */}
- <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-700/80">
+ <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-700/80">
  {RECAP_PERIOD_OPTIONS.map(({ id, label, icon: Icon }) => {
  const isActive = recapPeriod === id
  return (
@@ -727,8 +727,8 @@ export default function MutabaahWorkspace({
  className={cn(
  'flex items-start gap-2.5 rounded-xl p-3.5 text-xs font-semibold',
  submitFeedback.type === 'success'
- ? 'bg-emerald-50 text-emerald-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-200 dark:border-emerald-800/60'
- : 'bg-rose-50 text-rose-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:text-rose-200 dark:border-emerald-800/60'
+ ? 'bg-[#F2FBF7] text-emerald-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-200 dark:border-emerald-800/60'
+ : 'bg-[#F2FBF7] text-rose-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:text-rose-200 dark:border-emerald-800/60'
  )}
  >
  {submitFeedback.type === 'success' ? (
@@ -755,7 +755,7 @@ export default function MutabaahWorkspace({
  exit={{ opacity: 0, y: -8 }}
  transition={{ duration: 0.2 }}
  >
- <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/90 p-3.5 text-xs font-semibold text-sky-900 dark:border-emerald-800/60 dark:bg-sky-950/80 dark:text-sky-200">
+ <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 text-xs font-semibold text-sky-900 dark:border-emerald-800/60 dark:bg-sky-950/80 dark:text-sky-200">
  <Lock className="h-4 w-4 text-sky-600 shrink-0 mt-0.5" />
  <span className="flex-1">{schoolNotice}</span>
  <button
@@ -813,7 +813,7 @@ export default function MutabaahWorkspace({
  /* ================= TAMPILAN CHECKLIST HARIAN ================= */
  <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 sm:p-6 shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
  {/* Info Box: Penjelasan Tanggung Jawab */}
- <div className="mb-5 flex items-start gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-violet-50/60 p-3.5 text-xs text-violet-950 dark:border-emerald-800/60 dark:bg-violet-950/30 dark:text-violet-200">
+ <div className="mb-5 flex items-start gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 text-xs text-violet-950 dark:border-emerald-800/60 dark:bg-violet-950/30 dark:text-violet-200">
  <Info className="h-4.5 w-4.5 text-violet-600 dark:text-violet-400 shrink-0 mt-0.5" />
  <div className="space-y-0.5 leading-relaxed">
  <p className="font-extrabold text-xs">
@@ -857,7 +857,7 @@ export default function MutabaahWorkspace({
               <div
                 role="tablist"
                 aria-label="Filter Lingkup Aktivitas"
-                className="inline-flex items-center gap-1.5 p-1 rounded-2xl overflow-x-auto no-scrollbar max-w-full whitespace-nowrap bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs"
+                className="inline-flex items-center gap-1.5 p-1 rounded-2xl overflow-x-auto no-scrollbar max-w-full whitespace-nowrap bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs"
               >
                 <button
                   type="button"
@@ -868,7 +868,7 @@ export default function MutabaahWorkspace({
                     'inline-flex items-center justify-center text-center rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer select-none active:scale-95 border',
                     activeTab === 'all'
                       ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm font-bold'
-                      : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+                      : 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                   )}
                 >
                   Semua ({detailsList.length})
@@ -884,7 +884,7 @@ export default function MutabaahWorkspace({
                       'inline-flex items-center justify-center text-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer select-none active:scale-95 border',
                       activeTab === 'home'
                         ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm font-bold'
-                        : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+                        : 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                     )}
                   >
                     <Home className="h-3.5 w-3.5" />
@@ -902,7 +902,7 @@ export default function MutabaahWorkspace({
                       'inline-flex items-center justify-center text-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer select-none active:scale-95 border',
                       activeTab === 'school'
                         ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm font-bold'
-                        : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+                        : 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                     )}
                   >
                     {isBoarding ? <Building2 className="h-3.5 w-3.5" /> : <School className="h-3.5 w-3.5" />}
@@ -917,7 +917,7 @@ export default function MutabaahWorkspace({
             </div>
 
             {isFullHomeCalendar && (
-              <div className="mt-3 rounded-xl border border-emerald-300 bg-emerald-50/80 px-4 py-2.5 text-xs dark:border-emerald-700/70 dark:bg-emerald-950/40">
+              <div className="mt-3 rounded-xl border border-emerald-300 bg-[#F2FBF7] px-4 py-2.5 text-xs dark:border-emerald-700/70 dark:bg-emerald-950/40">
                 <p className="font-black text-emerald-900 dark:text-emerald-200">
                   Mode Mutabaah Di Rumah (Otomatis Sesuai Kalender Akademik)
                 </p>
@@ -928,7 +928,7 @@ export default function MutabaahWorkspace({
             )}
 
             {!isFullHomeCalendar && ['unit_event', 'foundation_event'].includes(data?.calendar_context?.source_type) && calendarReason && (
-              <div className="mt-3 rounded-xl border border-sky-300 bg-sky-50/80 px-4 py-2.5 text-xs dark:border-sky-700/70 dark:bg-sky-950/40">
+              <div className="mt-3 rounded-xl border border-sky-300 bg-[#F2FBF7] px-4 py-2.5 text-xs dark:border-sky-700/70 dark:bg-sky-950/40">
                 <p className="font-black text-sky-900 dark:text-sky-200">
                   Kegiatan Terbimbing Hari Ini
                 </p>
@@ -1018,12 +1018,12 @@ export default function MutabaahWorkspace({
  {isGood ? (
  <span
  className={cn(
- 'shrink-0 font-extrabold text-[9px] border',
+ 'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 shrink-0 font-extrabold text-[9px] border',
  isHome
- ? 'bg-violet-100 text-violet-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950 dark:text-violet-300 dark:border-emerald-800/60'
+ ? 'bg-violet-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950 dark:text-violet-300 dark:border-emerald-800/60'
  : isBoardingItem
- ? 'bg-sky-100 text-sky-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 dark:border-emerald-800/60'
- : 'bg-emerald-100 text-emerald-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+ ? 'bg-sky-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 dark:border-emerald-800/60'
+ : 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
  )}
  >
  <ShieldCheck className="h-2.5 w-2.5 mr-0.5 inline" />
@@ -1042,17 +1042,17 @@ export default function MutabaahWorkspace({
  {/* Metadata & Location Tag */}
  <div className="mt-1 flex flex-wrap items-center gap-1.5">
  {isHome ? (
- <span className="inline-flex items-center gap-1 text-[10px] font-bold text-violet-700 dark:text-violet-300 bg-violet-100/70 dark:bg-violet-950/60 px-2 py-0.5 rounded-md">
+ <span className="inline-flex items-center gap-1 text-[10px] font-bold text-white dark:text-violet-300 bg-violet-600 dark:bg-violet-950/60 px-2 py-0.5 rounded-md">
  <Home className="h-2.5 w-2.5" />
  Rumah · Ortu
  </span>
  ) : isBoardingItem ? (
- <span className="inline-flex items-center gap-1 text-[10px] font-bold text-sky-700 dark:text-sky-300 bg-sky-100/70 dark:bg-sky-950/60 px-2 py-0.5 rounded-md">
+ <span className="inline-flex items-center gap-1 text-[10px] font-bold text-white dark:text-sky-300 bg-sky-600 dark:bg-sky-950/60 px-2 py-0.5 rounded-md">
  <Building2 className="h-2.5 w-2.5" />
  Asrama · Musyrif
  </span>
  ) : (
- <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100/70 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md">
+ <span className="inline-flex items-center gap-1 text-[10px] font-bold text-white dark:text-emerald-300 bg-emerald-600 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md">
  <School className="h-2.5 w-2.5" />
  Sekolah · Guru
  </span>
@@ -1080,7 +1080,7 @@ export default function MutabaahWorkspace({
  'rounded-xl px-2.5 py-1 text-[10.5px] font-bold transition-all cursor-pointer',
  isActive
  ? activeClass
- : 'border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 text-slate-700 hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-emerald-100/80 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-slate-700 hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-emerald-100/80 dark:bg-emerald-950/60 dark:text-emerald-300'
  )}
  >
  {label}
@@ -1170,7 +1170,7 @@ export default function MutabaahWorkspace({
  </div>
 
  <span
- className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-xs bg-violet-100 text-violet-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950 dark:text-violet-300 dark:border-emerald-800/60"
+ className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-xs bg-violet-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950 dark:text-violet-300 dark:border-emerald-800/60"
  >
  {historyRows.length} Hari Terekam
  </span>
@@ -1212,7 +1212,7 @@ export default function MutabaahWorkspace({
  className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border-2 border-emerald-200/80 bg-white p-4 transition-all hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-xs dark:border-emerald-800/60 dark:bg-slate-800/40 dark:hover:border-emerald-700"
  >
  <div className="flex items-center gap-3.5">
- <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl bg-violet-50 text-violet-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950/60 dark:text-violet-300 dark:border-emerald-800/60">
+ <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl bg-[#F2FBF7] text-violet-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950/60 dark:text-violet-300 dark:border-emerald-800/60">
  <span className="text-[9px] font-black uppercase">
  {formatDayName(row.activity_date).slice(0, 3)}
  </span>
@@ -1227,10 +1227,10 @@ export default function MutabaahWorkspace({
  </p>
  <span
  className={cn(
- 'font-black text-[9.5px]',
+ 'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-black text-[9.5px]',
  row.status === 'verified' || row.status === 'finalized' || row.status === 'parent_signed'
- ? 'bg-emerald-100 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
- : 'bg-amber-100 text-amber-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+ : 'bg-amber-500 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
  )}
  >
  {row.status === 'verified' || row.status === 'finalized'
@@ -1280,7 +1280,7 @@ export default function MutabaahWorkspace({
  <button
  type="button"
  onClick={() => openDailyForDate(row.activity_date)}
- className="inline-flex items-center gap-1 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-800 px-3 py-2 text-xs font-bold transition-all border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950/60 dark:hover:bg-violet-900/60 dark:text-violet-300 dark:border-emerald-800/60 cursor-pointer"
+ className="inline-flex items-center gap-1 rounded-xl bg-[#F2FBF7] hover:bg-violet-100 text-violet-800 px-3 py-2 text-xs font-bold transition-all border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950/60 dark:hover:bg-violet-900/60 dark:text-violet-300 dark:border-emerald-800/60 cursor-pointer"
  >
  Buka Harian
  <ArrowRight className="h-3.5 w-3.5" />

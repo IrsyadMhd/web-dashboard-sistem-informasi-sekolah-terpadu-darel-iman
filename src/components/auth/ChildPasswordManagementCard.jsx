@@ -105,7 +105,7 @@ export default function ChildPasswordManagementCard() {
  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-emerald-100/80 pb-5 dark:border-emerald-800/60">
  <div>
  <div className="flex items-center gap-2">
- <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
  <KeyRound className="h-5 w-5" />
  </span>
  <h2 className="text-base font-extrabold text-slate-900 dark:text-white">Pengaturan Password Login Anak</h2>
@@ -162,9 +162,9 @@ export default function ChildPasswordManagementCard() {
  </div>
 
  {selectedChild && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 p-4 dark:border-emerald-800/60 dark:bg-slate-800/60">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-slate-800/60">
  <div className="flex items-center gap-3">
- <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-200 font-black text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200">
+ <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-600 font-black text-white dark:bg-emerald-900 dark:text-emerald-200">
  {(selectedChild.full_name || 'A')[0]}
  </span>
  <div>

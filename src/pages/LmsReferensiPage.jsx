@@ -81,35 +81,35 @@ const itemVariants = {
 function KpiTintedCard({ icon: Icon, label, subtext, value, tone = 'emerald', onClick }) {
  const tones = {
  emerald: {
- card: 'border-emerald-100 bg-emerald-50/50 hover:border-emerald-200 dark:border-emerald-950/50 dark:bg-emerald-950/20',
+ card: 'border-emerald-100 bg-[#F2FBF7] hover:border-emerald-200 dark:border-emerald-950/50 dark:bg-emerald-950/20',
  title: 'text-emerald-700 dark:text-emerald-400',
  icon: 'text-emerald-500',
  val: 'text-emerald-600 dark:text-emerald-300',
  sub: 'text-emerald-600/70 dark:text-emerald-400/70',
  },
  teal: {
- card: 'border-teal-100 bg-teal-50/50 hover:border-teal-200 dark:border-teal-950/50 dark:bg-teal-950/20',
+ card: 'border-teal-100 bg-[#F2FBF7] hover:border-teal-200 dark:border-teal-950/50 dark:bg-teal-950/20',
  title: 'text-teal-700 dark:text-teal-400',
  icon: 'text-teal-500',
  val: 'text-teal-600 dark:text-teal-300',
  sub: 'text-teal-600/70 dark:text-teal-400/70',
  },
  blue: {
- card: 'border-blue-100 bg-blue-50/50 hover:border-blue-200 dark:border-blue-950/50 dark:bg-blue-950/20',
+ card: 'border-blue-100 bg-[#F2FBF7] hover:border-blue-200 dark:border-blue-950/50 dark:bg-blue-950/20',
  title: 'text-blue-700 dark:text-blue-400',
  icon: 'text-blue-500',
  val: 'text-blue-600 dark:text-blue-300',
  sub: 'text-blue-600/70 dark:text-blue-400/70',
  },
  purple: {
- card: 'border-purple-100 bg-purple-50/50 hover:border-purple-200 dark:border-purple-950/50 dark:bg-purple-950/20',
+ card: 'border-purple-100 bg-[#F2FBF7] hover:border-purple-200 dark:border-purple-950/50 dark:bg-purple-950/20',
  title: 'text-purple-700 dark:text-purple-400',
  icon: 'text-purple-500',
  val: 'text-purple-600 dark:text-purple-300',
  sub: 'text-purple-600/70 dark:text-purple-400/70',
  },
  amber: {
- card: 'border-amber-100 bg-amber-50/50 hover:border-amber-200 dark:border-amber-950/50 dark:bg-amber-950/20',
+ card: 'border-amber-100 bg-[#F2FBF7] hover:border-amber-200 dark:border-amber-950/50 dark:bg-amber-950/20',
  title: 'text-amber-700 dark:text-amber-400',
  icon: 'text-amber-500',
  val: 'text-amber-600 dark:text-amber-300',
@@ -218,7 +218,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
 
  const pageActions = (
  <div className="flex items-center gap-2.5 flex-nowrap shrink-0 overflow-x-auto py-1">
- <SquircleActionButton variant="import" label="Import Data" onClick={() => setImportOpen(true)} />
+ <SquircleActionButton variant="import" label="Impor Data" onClick={() => setImportOpen(true)} />
  <SquircleActionButton variant="export" label="Export Data" onClick={handleExportCSV} />
  <SquircleActionButton variant="print" icon={Printer} label="Cetak Data" onClick={() => setIsPrintModalOpen(true)} />
  <SquircleActionButton variant="primary" label="Tambah Referensi" onClick={() => handleOpenAddModal()} />
@@ -469,7 +469,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  <span
  className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border ${
  isActive
- ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800'
+ ? 'bg-[#F2FBF7] dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800'
  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-emerald-200/80 dark:border-emerald-700/80'
  }`}
  >
@@ -554,7 +554,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
 
  {/* Alert Messages */}
  {successMsg && (
- <div className="flex items-center justify-between p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm shadow-sm animate-fade-in">
+ <div className="flex items-center justify-between p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm shadow-sm animate-fade-in">
  <div className="flex items-center gap-3">
  <CheckCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
  <span>{successMsg}</span>
@@ -566,7 +566,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  )}
 
  {errorMsg && (
- <div className="flex items-center justify-between p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300 text-sm shadow-sm animate-fade-in">
+ <div className="flex items-center justify-between p-4 rounded-xl bg-[#F2FBF7] dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300 text-sm shadow-sm animate-fade-in">
  <div className="flex items-center gap-3">
  <AlertCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
  <span>{errorMsg}</span>
@@ -638,7 +638,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  <h2 id="referensi-table-title" className="text-base font-extrabold text-slate-900 dark:text-white">Data Referensi Pembelajaran</h2>
  <p className="mt-0.5 text-xs font-medium text-slate-600 dark:text-slate-300">Daftar buku acuan, jurnal, dan kepustakaan digital terpadu.</p>
  </div>
- <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+ <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
  {pagination.total || 0} Data
  </span>
  </div>
@@ -708,7 +708,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  setPage(1)
  }}
  className="inline-flex items-center gap-1.5 px-3 h-9 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-slate-600 dark:text-slate-300 text-xs font-semibold hover:bg-emerald-100/50 dark:hover:bg-emerald-950/50 transition cursor-pointer"
- title="Reset Filter"
+ title="Atur Ulang Filter"
  >
  <RotateCcw className="size-3.5" />
  <span>Atur Ulang</span>
@@ -743,7 +743,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
                                     setKpiModalOpen(false)
                                     handleOpenPreviewModal(item)
                                   }}
-                                  className="px-3 py-1.5 rounded-xl border border-sky-200 bg-sky-50 text-sky-600 hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300 font-semibold text-xs transition-colors cursor-pointer"
+                                  className="px-3 py-1.5 rounded-xl border border-sky-200 bg-[#F2FBF7] text-sky-600 hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300 font-semibold text-xs transition-colors cursor-pointer"
                                 >
                                   Detail
                                 </button>
@@ -830,7 +830,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  setKpiModalOpen(false)
  handleOpenPreviewModal(item)
  }}
- className="px-3 py-1.5 rounded-lg bg-emerald-50 text-[#0E5C44] dark:bg-emerald-950/40 dark:text-emerald-300 font-semibold text-xs hover:bg-emerald-100 transition-colors"
+ className="px-3 py-1.5 rounded-lg bg-[#F2FBF7] text-[#0E5C44] dark:bg-emerald-950/40 dark:text-emerald-300 font-semibold text-xs hover:bg-emerald-100 transition-colors"
  >
  Detail
  </button>
@@ -876,7 +876,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  <form id="lms-referensi-form" onSubmit={handleSubmit} className="space-y-4">
  {/* Pilih dari Data Referensi Umum (Pre-fill Opsional) */}
  {!editingItem && optionsReferensiUmum.length > 0 && (
- <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-1.5">
+ <div className="p-3.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-1.5">
  <label className="block text-xs font-semibold uppercase tracking-wider text-[#0E5C44] dark:text-emerald-400">
  Salin dari Data Referensi Umum (Opsional)
  </label>
@@ -1110,7 +1110,7 @@ export default function LmsReferensiPage({ embedded = false, hideBreadcrumb = fa
  </div>
 
  {previewItem.modul_ajar && (
- <div className="p-4 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40">
+ <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40">
  <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider block">
  Modul Ajar Terkait
  </span>

@@ -354,10 +354,10 @@ export default function ParentBillsWorkspace({
             : 'NIS anak sudah terhubung di SIPDEI, namun belum ada tagihan SPP yang diterbitkan untuk periode ini. Kondisi ini bukan berarti tagihan bulan berikutnya sudah lunas.'
 
     const toneBorder = isNotFound || isAmbiguous
-      ? 'border-rose-300 dark:border-rose-800/80 bg-rose-50/40 dark:bg-rose-950/20'
+      ? 'border-rose-300 dark:border-rose-800/80 bg-[#F2FBF7] dark:bg-rose-950/20'
       : isUnavailable || isAuthOrConfig
-        ? 'border-amber-300 dark:border-amber-800/80 bg-amber-50/40 dark:bg-amber-950/20'
-        : 'border-sky-300 dark:border-sky-800/80 bg-sky-50/40 dark:bg-sky-950/20'
+        ? 'border-amber-300 dark:border-amber-800/80 bg-[#F2FBF7] dark:bg-amber-950/20'
+        : 'border-sky-300 dark:border-sky-800/80 bg-[#F2FBF7] dark:bg-sky-950/20'
 
     return (
       <div className="space-y-6 pb-20">
@@ -466,7 +466,7 @@ export default function ParentBillsWorkspace({
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-900/60 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-white dark:text-emerald-300 bg-emerald-600 dark:bg-emerald-900/60 px-2 py-0.5 rounded-full">
                     Layanan Virtual Account SIPDEI
                   </span>
                   <span className="inline-flex items-center gap-1 text-[10px] font-bold text-teal-700 dark:text-teal-300">
@@ -543,7 +543,7 @@ export default function ParentBillsWorkspace({
             <button
               type="button"
               onClick={handleSelectAllUnpaid}
-              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 hover:bg-emerald-100/80 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 px-3 py-1.5 text-xs font-bold transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] hover:bg-emerald-100/80 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 px-3 py-1.5 text-xs font-bold transition cursor-pointer"
             >
               {selectedBillIds.length === unpaidBills.length ? (
                 <>
@@ -586,12 +586,12 @@ export default function ParentBillsWorkspace({
             <motion.div key={b.id} whileHover={{ y: -1 }}>
               <div
                 className={`rounded-xl border p-5 shadow-xs transition-all ${isSelected
-                  ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-100/60 shadow-sm border-l-4 border-l-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40'
+                  ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] shadow-sm border-l-4 border-l-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40'
                   : isPaid
-                    ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 border-l-4 border-l-emerald-600 shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/25'
+                    ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] border-l-4 border-l-emerald-600 shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/25'
                     : isOverdue
-                      ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/70 border-l-4 border-l-rose-600 shadow-sm dark:border-emerald-800/60 dark:bg-rose-950/25'
-                      : 'border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/70 border-l-4 border-l-amber-500 shadow-sm dark:border-emerald-800/60 dark:bg-amber-950/25'
+                      ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] border-l-4 border-l-rose-600 shadow-sm dark:border-emerald-800/60 dark:bg-rose-950/25'
+                      : 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] border-l-4 border-l-amber-500 shadow-sm dark:border-emerald-800/60 dark:bg-amber-950/25'
                   }`}
               >
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-emerald-200/80 dark:border-emerald-800/80 pb-4 dark:border-emerald-800/80">
@@ -617,8 +617,8 @@ export default function ParentBillsWorkspace({
                           {categoryName}
                         </Badge>
                         {b.source === 'sipdei' && (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                            <CheckCircle2 className="h-3 w-3 text-emerald-600" />
+                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-1.5 py-0.5 text-[10px] font-extrabold text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                            <CheckCircle2 className="h-3 w-3 text-white" />
                             SIPDEI
                           </span>
                         )}
@@ -719,7 +719,7 @@ export default function ParentBillsWorkspace({
         })}
 
         {!filteredBills.length && (
-          <div className="rounded-[22px] border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/30 p-16 text-center text-xs text-slate-500 dark:bg-slate-900/40">
+          <div className="rounded-[22px] border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] p-16 text-center text-xs text-slate-500 dark:bg-slate-900/40">
             <CreditCard className="mx-auto mb-3 h-10 w-10 text-slate-300" />
             Tidak ada data tagihan yang sesuai kriteria pencarian.
           </div>
@@ -785,7 +785,7 @@ export default function ParentBillsWorkspace({
       >
         <div>
           {payError && (
-            <div className="mb-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/70 p-3 text-xs text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300 flex items-start gap-2">
+            <div className="mb-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 text-xs text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300 flex items-start gap-2">
               <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
               <p>{payError}</p>
             </div>
@@ -803,7 +803,7 @@ export default function ParentBillsWorkspace({
                     type="button"
                     onClick={() => setSelectedBank('BSI')}
                     className={`rounded-xl border-2 p-3.5 text-left transition cursor-pointer ${selectedBank === 'BSI'
-                      ? 'border-slate-600 bg-emerald-50/70 shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/40'
+                      ? 'border-slate-600 bg-[#F2FBF7] shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/40'
                       : 'border-emerald-200/80 bg-slate-50/40 hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-slate-900'
                       }`}
                   >
@@ -824,7 +824,7 @@ export default function ParentBillsWorkspace({
                     type="button"
                     onClick={() => setSelectedBank('NAGARI')}
                     className={`rounded-xl border-2 p-3.5 text-left transition cursor-pointer ${selectedBank === 'NAGARI'
-                      ? 'border-slate-600 bg-emerald-50/70 shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/40'
+                      ? 'border-slate-600 bg-[#F2FBF7] shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/40'
                       : 'border-emerald-200/80 bg-slate-50/40 hover:border-emerald-300 dark:border-emerald-700/80 dark:bg-slate-900'
                       }`}
                   >
@@ -862,7 +862,7 @@ export default function ParentBillsWorkspace({
                 </div>
               </div>
 
-              <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-center justify-between">
+              <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-center justify-between">
                 <span className="text-xs font-bold text-emerald-900 dark:text-emerald-200">
                   Total yang Harus Ditransfer:
                 </span>
@@ -983,7 +983,7 @@ export default function ParentBillsWorkspace({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/70 p-3 text-xs text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-300 flex items-start gap-2">
+              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 text-xs text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-300 flex items-start gap-2">
                 <Info className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
                 <p>
                   <b>Penting:</b> Nominal transfer di m-banking/ATM harus persis sama sebesar{' '}
@@ -1029,7 +1029,7 @@ export default function ParentBillsWorkspace({
           <div className="max-w-xl mx-auto border-2 border-slate-800 p-6 rounded-lg text-slate-900">
             <div className="text-center border-b-2 border-slate-800 pb-4">
               <h2 className="text-lg font-black uppercase tracking-wider">{foundationName}</h2>
-              <p className="text-xs">Dareliman Edu — Bukti Pelunasan Resmi (Kuitansi)</p>
+              <p className="text-xs">Bukti Pelunasan Resmi (Kuitansi)</p>
             </div>
             <div className="mt-4 text-xs space-y-1">
               <div className="flex justify-between">

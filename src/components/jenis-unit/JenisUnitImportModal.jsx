@@ -161,7 +161,7 @@ export default function JenisUnitImportModal({
       isOpen={isOpen}
       onClose={() => !isSubmitting && handleClose()}
       title="Import Jenis Unit Pendidikan"
-      badge="Batch Import"
+      badge="Impor Massal"
       description="Unggah berkas spreadsheet (Excel/CSV) untuk memperbarui data jenjang sekolah massal."
       icon={Upload}
       maxWidth="max-w-2xl"
@@ -196,7 +196,7 @@ export default function JenisUnitImportModal({
     >
       <form id="jenis-unit-import-form" onSubmit={handleSubmit} className="space-y-4 text-sm text-slate-700 dark:text-slate-200">
  {/* Template Download Card */}
- <div className="flex items-center justify-between rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30">
+ <div className="flex items-center justify-between rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30">
  <div>
  <h4 className="text-xs font-black text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5">
  <FileSpreadsheet className="size-3.5" />
@@ -210,7 +210,7 @@ export default function JenisUnitImportModal({
  <button
  type="button"
  onClick={() => handleDownloadTemplate('xlsx')}
- className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-3.5 py-2 text-xs font-extrabold shadow-sm hover:scale-[1.02] active:scale-95 transition-all duration-200 border border-emerald-200/80 dark:border-emerald-800/60 cursor-pointer shrink-0"
+ className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-3.5 py-2 text-xs font-extrabold shadow-sm hover:scale-[1.02] active:scale-95 transition-all duration-200 border border-emerald-200/80 dark:border-emerald-800/60 cursor-pointer shrink-0"
  >
  <Download className="size-3.5" />
  Excel (.xlsx)
@@ -238,10 +238,10 @@ export default function JenisUnitImportModal({
  onClick={() => inputRef.current?.click()}
  className={`min-h-36 cursor-pointer rounded-xl border-2 border-dashed p-6 text-center transition-all duration-200 ${
  isDragging
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/60 dark:border-emerald-800/60 dark:bg-sky-950/30'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-sky-950/30'
  : file
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:border-emerald-800/60 dark:bg-emerald-950/20'
- : 'border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/20 hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-sky-50/40 dark:border-emerald-800/60 dark:bg-slate-800/40 dark:hover:border-emerald-700'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/20'
+ : 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-sky-50/40 dark:border-emerald-800/60 dark:bg-slate-800/40 dark:hover:border-emerald-700'
  }`}
  >
  <input
@@ -274,7 +274,7 @@ export default function JenisUnitImportModal({
 
  {/* Error Notification */}
  {parseError && (
- <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/70 p-3.5 text-xs font-semibold text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300">
+ <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 text-xs font-semibold text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300">
  <AlertTriangle className="size-4 text-rose-600 shrink-0 mt-0.5" />
  <span>{parseError}</span>
  </div>
@@ -314,7 +314,7 @@ export default function JenisUnitImportModal({
  {row.jenjang || '-'}
  </td>
  <td className="px-3 py-2">
- <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60">
  {String(row.status) === 'true' || row.status === 'Aktif' ? 'Aktif' : 'Nonaktif'}
  </span>
  </td>
@@ -338,7 +338,7 @@ export default function JenisUnitImportModal({
  <div className="space-y-2">
  <div className="flex items-center justify-between">
  <h4 className="text-xs font-bold text-emerald-800 dark:text-emerald-300">Data Berhasil Diimpor</h4>
- <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-[10px] font-bold text-emerald-800">
+ <span className="rounded-full bg-emerald-600 px-2.5 py-1 text-[10px] font-bold text-white">
  {result.rows.length} data
  </span>
  </div>
@@ -359,7 +359,7 @@ export default function JenisUnitImportModal({
  <td className="px-3 py-2 font-semibold text-slate-800 dark:text-slate-100">{row.nama_jenis || '-'}</td>
  <td className="px-3 py-2 text-slate-500">{row.jenjang || '-'}</td>
  <td className="px-3 py-2">
- <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white">
  Berhasil
  </span>
  </td>
@@ -393,12 +393,12 @@ export default function JenisUnitImportModal({
  Timpa Data Jika Kode / Nama Jenis Sudah Ada
  </span>
  {overwriteExisting ? (
- <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300">
+ <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300">
  <RefreshCcw className="size-2.5" />
  Opsi Timpa Aktif
  </span>
  ) : (
- <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800 border border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white border border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60">
  Lewati Duplikat (Default)
  </span>
  )}

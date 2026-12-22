@@ -125,8 +125,8 @@ const warnaStatus = {
 
 const toneStyles = {
   emerald: {
-    cardBg: '!bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
-    card: '!bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    cardBg: 'bg-white hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     iconBg: '!bg-emerald-600 !text-white shadow-sm dark:!bg-emerald-600 dark:!text-white',
     iconColor: '!text-white',
     badge: 'bg-white/90 text-emerald-800 border-2 border-emerald-300 dark:border-emerald-800 shadow-2xs dark:bg-emerald-900/80 dark:text-emerald-200',
@@ -137,8 +137,8 @@ const toneStyles = {
     cta: 'text-emerald-700 dark:text-emerald-400',
   },
   violet: {
-    cardBg: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-purple-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
-    card: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-purple-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    cardBg: 'bg-white hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-purple-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-purple-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     iconBg: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
     iconColor: '!text-white',
     badge: 'bg-white/90 text-purple-800 border border-purple-300 dark:border-purple-800 shadow-2xs dark:bg-purple-900/80 dark:text-purple-200',
@@ -149,8 +149,8 @@ const toneStyles = {
     cta: 'text-purple-700 dark:text-purple-400',
   },
   purple: {
-    cardBg: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-purple-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
-    card: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-purple-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    cardBg: 'bg-white hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-purple-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-purple-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     iconBg: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
     iconColor: '!text-white',
     badge: 'bg-white/90 text-purple-800 border border-purple-300 dark:border-purple-800 shadow-2xs dark:bg-purple-900/80 dark:text-purple-200',
@@ -161,8 +161,8 @@ const toneStyles = {
     cta: 'text-purple-700 dark:text-purple-400',
   },
   sky: {
-    cardBg: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-sky-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
-    card: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-sky-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    cardBg: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-sky-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-sky-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     iconBg: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconColor: '!text-white',
     badge: 'bg-white/90 text-sky-800 border border-sky-300 dark:border-sky-800 shadow-2xs dark:bg-sky-900/80 dark:text-sky-200',
@@ -173,8 +173,8 @@ const toneStyles = {
     cta: 'text-sky-700 dark:text-sky-400',
   },
   blue: {
-    cardBg: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-sky-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
-    card: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-sky-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    cardBg: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-sky-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-sky-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     iconBg: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconColor: '!text-white',
     badge: 'bg-white/90 text-sky-800 border border-sky-300 dark:border-sky-800 shadow-2xs dark:bg-sky-900/80 dark:text-sky-200',
@@ -185,8 +185,8 @@ const toneStyles = {
     cta: 'text-sky-700 dark:text-sky-400',
   },
   amber: {
-    cardBg: '!bg-amber-100/90 hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-amber-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
-    card: '!bg-amber-100/90 hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-amber-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    cardBg: 'bg-white hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-amber-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-amber-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     iconBg: '!bg-amber-600 !text-white shadow-sm dark:!bg-amber-600 dark:!text-white',
     iconColor: '!text-white',
     badge: 'bg-white/90 text-amber-800 border border-amber-300 dark:border-amber-800 shadow-2xs dark:bg-amber-900/80 dark:text-amber-200',
@@ -197,8 +197,8 @@ const toneStyles = {
     cta: 'text-amber-700 dark:text-amber-400',
   },
   rose: {
-    cardBg: '!bg-rose-100/90 hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-rose-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
-    card: '!bg-rose-100/90 hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-rose-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    cardBg: 'bg-white hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-rose-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-rose-300 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     iconBg: '!bg-rose-600 !text-white shadow-sm dark:!bg-rose-600 dark:!text-white',
     iconColor: '!text-white',
     badge: 'bg-white/90 text-rose-800 border border-rose-300 dark:border-rose-800 shadow-2xs dark:bg-rose-900/80 dark:text-rose-200',
@@ -1023,7 +1023,7 @@ export default function AttendanceReportPage() {
                 <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                   Rekap Absensi Rombongan Belajar
                 </h2>
-                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-black text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+                <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-black text-white dark:bg-emerald-950/80 dark:text-emerald-300">
                   Total {sortedReports.length} Rombel
                 </span>
               </div>
@@ -1034,7 +1034,7 @@ export default function AttendanceReportPage() {
 
             <div className="flex flex-wrap items-center gap-2.5">
               {/* Group By Selector Pill */}
-              <div className="flex items-center gap-1 p-1 bg-emerald-50/70 dark:bg-slate-900/60 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+              <div className="flex items-center gap-1 p-1 bg-[#F2FBF7] dark:bg-slate-900/60 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
                 <button
                   type="button"
                   onClick={() => { setViewMode('rombel'); setCurrentPage(1); }}
@@ -1067,7 +1067,7 @@ export default function AttendanceReportPage() {
               <div className="flex items-center gap-2 flex-nowrap shrink-0">
                 <SquircleActionButton
                   variant="export"
-                  label="Export CSV"
+                  label="Ekspor CSV"
                   onClick={handleExportCSV}
                 />
                 <SquircleActionButton
@@ -1081,7 +1081,7 @@ export default function AttendanceReportPage() {
         </div>
 
         {/* Toolbar Baris 2: Search Input & Per-Page Controls */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between p-4 bg-emerald-50/20 dark:bg-slate-900/40 border-b border-emerald-200/80 dark:border-emerald-800/60">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between p-4 bg-[#F2FBF7] dark:bg-slate-900/40 border-b border-emerald-200/80 dark:border-emerald-800/60">
           <div className="relative flex-1 max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-emerald-600 dark:text-emerald-400" />
             <Input
@@ -1092,7 +1092,7 @@ export default function AttendanceReportPage() {
                 setSearch(e.target.value)
                 setCurrentPage(1)
               }}
-              className="pl-9 text-xs font-semibold rounded-xl border border-emerald-200/90 bg-emerald-50/20 text-slate-800 placeholder:text-emerald-700/50 dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:text-emerald-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+              className="pl-9 text-xs font-semibold rounded-xl border border-emerald-200/90 bg-[#F2FBF7] text-slate-800 placeholder:text-emerald-700/50 dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:text-emerald-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
             />
           </div>
 
@@ -1105,7 +1105,7 @@ export default function AttendanceReportPage() {
                   setPerPage(Number(e.target.value))
                   setCurrentPage(1)
                 }}
-                className="h-10 cursor-pointer appearance-none rounded-xl border-2 border-[#b6f6d9] bg-emerald-50/20 pl-3 pr-8 text-xs font-semibold text-slate-800 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:text-slate-200"
+                className="h-10 cursor-pointer appearance-none rounded-xl border-2 border-[#b6f6d9] bg-[#F2FBF7] pl-3 pr-8 text-xs font-semibold text-slate-800 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:text-slate-200"
               >
                 <option value={10}>10</option>
                 <option value={20}>20</option>
@@ -1208,16 +1208,16 @@ export default function AttendanceReportPage() {
                       {/* Kolom 3: Rekap Presensi */}
                       <TableCell className="py-3 px-4 text-center">
                         <div className="inline-flex items-center gap-1.5 text-xs font-bold">
-                          <span className="rounded-md bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60" title="Hadir">
+                          <span className="rounded-md bg-emerald-600 dark:bg-emerald-950/60 px-1.5 py-0.5 text-white dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60" title="Hadir">
                             H: {item.hadir + item.terlambat}
                           </span>
-                          <span className="rounded-md bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/60" title="Sakit">
+                          <span className="rounded-md bg-blue-600 dark:bg-blue-950/60 px-1.5 py-0.5 text-white dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/60" title="Sakit">
                             S: {item.sakit}
                           </span>
-                          <span className="rounded-md bg-amber-50 dark:bg-amber-950/60 px-1.5 py-0.5 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60" title="Izin">
+                          <span className="rounded-md bg-amber-500 dark:bg-amber-950/60 px-1.5 py-0.5 text-white dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60" title="Izin">
                             I: {item.izin}
                           </span>
-                          <span className="rounded-md bg-rose-50 dark:bg-rose-950/60 px-1.5 py-0.5 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60" title="Alpa">
+                          <span className="rounded-md bg-rose-600 dark:bg-rose-950/60 px-1.5 py-0.5 text-white dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60" title="Alpa">
                             A: {item.alpa}
                           </span>
                         </div>
@@ -1245,7 +1245,7 @@ export default function AttendanceReportPage() {
                           <button
                             type="button"
                             onClick={() => setSelectedDetailRombel(item)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-sky-300 bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-700 hover:bg-sky-100 dark:border-sky-700 dark:bg-sky-950/60 dark:text-sky-300 transition-all cursor-pointer shadow-2xs"
+                            className="inline-flex items-center gap-1 rounded-lg border border-sky-300 bg-[#F2FBF7] px-2.5 py-1 text-xs font-bold text-sky-700 hover:bg-sky-100 dark:border-sky-700 dark:bg-sky-950/60 dark:text-sky-300 transition-all cursor-pointer shadow-2xs"
                             title="Lihat Detail Rombel"
                           >
                             <Eye className="size-3.5 text-sky-600 dark:text-sky-400" />
@@ -1262,7 +1262,7 @@ export default function AttendanceReportPage() {
         </div>
 
         {/* Footer Pagination */}
-        <div className="w-full border-t border-emerald-200/80 bg-emerald-50/30 px-4 py-3 sm:px-6 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+        <div className="w-full border-t border-emerald-200/80 bg-[#F2FBF7] px-4 py-3 sm:px-6 dark:border-emerald-800/60 dark:bg-emerald-950/20">
           <AppPagination
           currentPage={currentPage}
           totalItems={sortedReports.length}
@@ -1458,7 +1458,7 @@ export default function AttendanceReportPage() {
                   {selectedDetailRombel.attendance_rate}% ({selectedDetailRombel.evaluation_status})
                 </span>
               </div>
-              <div className="h-3.5 w-full rounded-full bg-emerald-50 dark:bg-emerald-950/40 overflow-hidden">
+              <div className="h-3.5 w-full rounded-full bg-[#F2FBF7] dark:bg-emerald-950/40 overflow-hidden">
                 <div
                   className={`h-full transition-all duration-500 rounded-full ${
                     selectedDetailRombel.attendance_rate >= 90
@@ -1474,7 +1474,7 @@ export default function AttendanceReportPage() {
 
             {/* Grid Metric Cards Detail */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+              <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
                 <span className="block text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
                   Total Hadir (H)
                 </span>
@@ -1483,7 +1483,7 @@ export default function AttendanceReportPage() {
                 </span>
               </div>
 
-              <div className="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+              <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-blue-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
                 <span className="block text-[10px] font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wider">
                   Sakit (S)
                 </span>
@@ -1492,7 +1492,7 @@ export default function AttendanceReportPage() {
                 </span>
               </div>
 
-              <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+              <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-amber-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
                 <span className="block text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider">
                   Izin (I)
                 </span>
@@ -1501,7 +1501,7 @@ export default function AttendanceReportPage() {
                 </span>
               </div>
 
-              <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+              <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
                 <span className="block text-[10px] font-bold text-rose-700 dark:text-rose-400 uppercase tracking-wider">
                   Alpa (A)
                 </span>

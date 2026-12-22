@@ -36,7 +36,7 @@ const getSubjectColor = (subjectName = '', subjectCode = '') => {
  ) {
  return {
  text: 'text-emerald-700 dark:text-emerald-300',
- pill: 'bg-emerald-50 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60',
+ pill: 'bg-[#F2FBF7] text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60',
  dot: 'bg-emerald-500',
  accent: 'border-l-emerald-500',
  bar: 'bg-emerald-500',
@@ -52,7 +52,7 @@ const getSubjectColor = (subjectName = '', subjectCode = '') => {
  ) {
  return {
  text: 'text-cyan-700 dark:text-cyan-300',
- pill: 'bg-cyan-50 text-cyan-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-cyan-950/70 dark:text-cyan-300 dark:border-emerald-800/60',
+ pill: 'bg-[#F2FBF7] text-cyan-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-cyan-950/70 dark:text-cyan-300 dark:border-emerald-800/60',
  dot: 'bg-cyan-500',
  accent: 'border-l-cyan-500',
  bar: 'bg-cyan-500',
@@ -66,7 +66,7 @@ const getSubjectColor = (subjectName = '', subjectCode = '') => {
  ) {
  return {
  text: 'text-purple-700 dark:text-purple-300',
- pill: 'bg-purple-50 text-purple-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/70 dark:text-purple-300 dark:border-emerald-800/60',
+ pill: 'bg-[#F2FBF7] text-purple-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/70 dark:text-purple-300 dark:border-emerald-800/60',
  dot: 'bg-purple-500',
  accent: 'border-l-purple-500',
  bar: 'bg-purple-500',
@@ -83,7 +83,7 @@ const getSubjectColor = (subjectName = '', subjectCode = '') => {
  ) {
  return {
  text: 'text-amber-700 dark:text-amber-300',
- pill: 'bg-amber-50 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/70 dark:text-amber-300 dark:border-emerald-800/60',
+ pill: 'bg-[#F2FBF7] text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/70 dark:text-amber-300 dark:border-emerald-800/60',
  dot: 'bg-amber-500',
  accent: 'border-l-amber-500',
  bar: 'bg-amber-500',
@@ -91,7 +91,7 @@ const getSubjectColor = (subjectName = '', subjectCode = '') => {
  }
  return {
  text: 'text-teal-700 dark:text-teal-300',
- pill: 'bg-teal-50 text-teal-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/70 dark:text-teal-300 dark:border-emerald-800/60',
+ pill: 'bg-[#F2FBF7] text-teal-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/70 dark:text-teal-300 dark:border-emerald-800/60',
  dot: 'bg-teal-500',
  accent: 'border-l-teal-500',
  bar: 'bg-teal-500',
@@ -115,33 +115,33 @@ const getPredicateTheme = (letter = '') => {
  if (l.startsWith('A')) {
  return {
  label: `Predikat ${l}`,
- badge: 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60',
+ badge: 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60',
  text: 'text-emerald-600 dark:text-emerald-400',
- bgLight: 'bg-emerald-50 dark:bg-emerald-950/40',
+ bgLight: 'bg-[#F2FBF7] dark:bg-emerald-950/40',
  }
  }
  if (l.startsWith('B')) {
  return {
  label: `Predikat ${l}`,
- badge: 'bg-blue-100 text-blue-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950 dark:text-blue-300 dark:border-emerald-800/60',
+ badge: 'bg-blue-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950 dark:text-blue-300 dark:border-emerald-800/60',
  text: 'text-blue-600 dark:text-blue-400',
- bgLight: 'bg-blue-50 dark:bg-blue-950/40',
+ bgLight: 'bg-[#F2FBF7] dark:bg-blue-950/40',
  }
  }
  if (l.startsWith('C')) {
  return {
  label: `Predikat ${l}`,
- badge: 'bg-amber-100 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60',
+ badge: 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60',
  text: 'text-amber-600 dark:text-amber-400',
- bgLight: 'bg-amber-50 dark:bg-amber-950/40',
+ bgLight: 'bg-[#F2FBF7] dark:bg-amber-950/40',
  }
  }
  if (l.startsWith('D')) {
  return {
  label: `Predikat ${l}`,
- badge: 'bg-rose-100 text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60',
+ badge: 'bg-rose-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60',
  text: 'text-rose-600 dark:text-rose-400',
- bgLight: 'bg-rose-50 dark:bg-rose-950/40',
+ bgLight: 'bg-[#F2FBF7] dark:bg-rose-950/40',
  }
  }
  return {
@@ -305,7 +305,7 @@ export default function GradesWorkspace({
  if (loading) {
  return (
  <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-12 text-center shadow-sm dark:border-emerald-800/60 dark:bg-slate-900">
- <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300">
+ <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300">
  <Loader2 className="h-7 w-7 animate-spin" />
  </div>
  <h3 className="mt-4 text-base font-black text-slate-800 dark:text-white">Memuat Data Nilai Siswa...</h3>
@@ -331,26 +331,26 @@ export default function GradesWorkspace({
  Nilai & Capaian Belajar Siswa
  </h2>
  {(student?.unit_name || period?.unit_name) && (
- <span className="inline-flex items-center gap-1 rounded-full border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-black text-emerald-800 dark:text-emerald-300">
- <School className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+ <span className="inline-flex items-center gap-1 rounded-full border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-600 px-2.5 py-0.5 text-xs font-black text-white dark:text-emerald-300">
+ <School className="h-3 w-3 text-white dark:text-emerald-400" />
  {student?.unit_name || period?.unit_name}
  </span>
  )}
  {(student?.kelas?.nama_kelas || student?.kelas?.name || period?.class_name) && (
- <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-500/15 px-2.5 py-0.5 text-xs font-black text-teal-800 dark:text-teal-300">
- <Layers className="h-3 w-3 text-teal-600" />
+ <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-600 px-2.5 py-0.5 text-xs font-black text-white dark:text-teal-300">
+ <Layers className="h-3 w-3 text-white" />
  {student?.kelas?.nama_kelas || student?.kelas?.name || period?.class_name}
  </span>
  )}
  {(period?.semester || period?.academic_year) && (
- <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-blue-500/15 px-2.5 py-0.5 text-[10px] font-black text-blue-800 dark:text-blue-300">
- <CalendarDays className="h-3 w-3 text-blue-600" />
+ <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-blue-600 px-2.5 py-0.5 text-[10px] font-black text-white dark:text-blue-300">
+ <CalendarDays className="h-3 w-3 text-white" />
  {[period?.semester, period?.academic_year].filter(Boolean).join(' · ')}
  </span>
  )}
  {publication?.title && (
- <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-black text-amber-800 dark:text-amber-300">
- <Sparkles className="h-3 w-3 text-amber-600" />
+ <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-500 px-2.5 py-0.5 text-[10px] font-black text-white dark:text-amber-300">
+ <Sparkles className="h-3 w-3 text-white" />
  {publication.title}
  </span>
  )}
@@ -364,7 +364,7 @@ export default function GradesWorkspace({
  {/* Quick Metrics KPI Counters */}
  <div className="flex flex-wrap items-center gap-2 pt-2 sm:pt-0">
  <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white/85 px-3.5 py-1.5 shadow-xs backdrop-blur-xs dark:border-emerald-800/60 dark:bg-slate-800/85">
- <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 font-black text-xs dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-600 text-white font-black text-xs dark:bg-emerald-950 dark:text-emerald-300">
  {stats.total}
  </span>
  <span className="text-xs font-black text-slate-700 dark:text-slate-200">Total Mapel</span>
@@ -500,7 +500,7 @@ export default function GradesWorkspace({
  const finalScore = item.final_score ?? item.score
  const kkm = item.kkm != null ? parseFloat(item.kkm) : (item.subject?.kkm != null ? parseFloat(item.subject.kkm) : null)
  const isTuntas = item.is_passed != null ? item.is_passed : (finalScore != null && kkm != null ? finalScore >= kkm : true)
- const predLetter = item.grade_letter || item.predicate || getLetterFromScore(finalScore)
+ const predLetter = finalScore != null ? getLetterFromScore(Number(finalScore)) : (item.grade_letter || item.predicate || '-')
  const predTheme = getPredicateTheme(predLetter)
  const subjectColor = getSubjectColor(item.subject?.name, item.subject?.code)
 
@@ -534,8 +534,8 @@ export default function GradesWorkspace({
  <span
  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black border ${
  isTuntas
- ? 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
- : 'bg-rose-100 text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+ : 'bg-rose-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60'
  }`}
  >
  {isTuntas ? (
@@ -585,7 +585,7 @@ export default function GradesWorkspace({
  <span>Skala 0 - 100</span>
  <span>{finalScore} / 100</span>
  </div>
- <div className="h-2 w-full overflow-hidden rounded-full bg-emerald-50 dark:bg-emerald-950/40">
+ <div className="h-2 w-full overflow-hidden rounded-full bg-[#F2FBF7] dark:bg-emerald-950/40">
  <div
  className={`h-full rounded-full transition-all duration-500 ${
  isTuntas ? 'bg-white dark:bg-[#1B2433]' : 'bg-white dark:bg-[#1B2433]'
@@ -634,7 +634,7 @@ export default function GradesWorkspace({
  <button
  type="button"
  onClick={() => setSelectedDetail(item)}
- className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50 px-4 py-2.5 text-xs font-black text-emerald-800 hover:bg-emerald-100 transition-all shadow-xs dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] px-4 py-2.5 text-xs font-black text-emerald-800 hover:bg-emerald-100 transition-all shadow-xs dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300"
  >
  <BarChart2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
  <span>Lihat Rincian & Evaluasi Nilai</span>
@@ -646,8 +646,8 @@ export default function GradesWorkspace({
 
  {/* Empty State when no grades found */}
  {!filteredGrades.length && (
- <div className="col-span-full py-16 text-center rounded-[22px] border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/30 p-8 dark:bg-slate-900/40">
- <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ <div className="col-span-full py-16 text-center rounded-[22px] border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] p-8 dark:bg-slate-900/40">
+ <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
  <Award className="h-7 w-7" />
  </div>
  <h4 className="mt-3 text-sm font-black text-slate-800 dark:text-white">Tidak Ada Data Nilai</h4>
@@ -687,7 +687,7 @@ export default function GradesWorkspace({
  footer={
  <div className="flex w-full items-center justify-between gap-3">
  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
- Dareliman Edu{student?.unit_name || period?.unit_name ? ` · ${student?.unit_name || period?.unit_name}` : ''}
+ {student?.unit_name || period?.unit_name || 'Portal Akademik'}
  </span>
  <button
  type="button"
@@ -749,7 +749,7 @@ export default function GradesWorkspace({
  </h4>
  <div className="grid grid-cols-3 gap-3">
  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/80 p-3.5 text-center dark:border-emerald-800/60 dark:bg-slate-800/60">
- <span className="flex h-8 w-8 mx-auto items-center justify-center rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 mb-1.5">
+ <span className="flex h-8 w-8 mx-auto items-center justify-center rounded-xl bg-blue-600 text-white dark:bg-blue-950 dark:text-blue-300 mb-1.5">
  <FileText className="h-4 w-4" />
  </span>
  <p className="text-[10px] font-bold text-slate-400 uppercase">Tugas Harian</p>
@@ -759,7 +759,7 @@ export default function GradesWorkspace({
  </div>
 
  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/80 p-3.5 text-center dark:border-emerald-800/60 dark:bg-slate-800/60">
- <span className="flex h-8 w-8 mx-auto items-center justify-center rounded-xl bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300 mb-1.5">
+ <span className="flex h-8 w-8 mx-auto items-center justify-center rounded-xl bg-purple-600 text-white dark:bg-purple-950 dark:text-purple-300 mb-1.5">
  <BarChart2 className="h-4 w-4" />
  </span>
  <p className="text-[10px] font-bold text-slate-400 uppercase">Ujian Tengah (PTS)</p>
@@ -769,7 +769,7 @@ export default function GradesWorkspace({
  </div>
 
  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/80 p-3.5 text-center dark:border-emerald-800/60 dark:bg-slate-800/60">
- <span className="flex h-8 w-8 mx-auto items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 mb-1.5">
+ <span className="flex h-8 w-8 mx-auto items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 mb-1.5">
  <Award className="h-4 w-4" />
  </span>
  <p className="text-[10px] font-bold text-slate-400 uppercase">Ujian Akhir (PAS)</p>

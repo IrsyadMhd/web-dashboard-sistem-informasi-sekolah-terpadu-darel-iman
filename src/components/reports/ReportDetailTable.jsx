@@ -21,24 +21,24 @@ function getStatusKepegawaianBadgeProps(status) {
  if (!status) return { color: 'gray', className: 'bg-slate-100 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80' }
  const s = String(status).toLowerCase()
  if (s.includes('tetap')) {
- return { color: 'success', className: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60' }
+ return { color: 'success', className: 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60' }
  }
  if (s.includes('kontrak')) {
- return { color: 'blue', className: 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60' }
+ return { color: 'blue', className: 'bg-blue-600 text-white dark:bg-blue-950/80 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60' }
  }
  if (s.includes('honorer')) {
- return { color: 'orange', className: 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60' }
+ return { color: 'orange', className: 'bg-amber-500 text-white dark:bg-amber-950/80 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60' }
  }
  return { color: 'gray', className: 'bg-slate-100 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80' }
 }
 
 function getStatusAktifBadgeProps(status) {
- if (!status) return { color: 'success', className: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60' }
+ if (!status) return { color: 'success', className: 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60' }
  const s = String(status).toLowerCase()
  if (s.includes('aktif') && !s.includes('non') && !s.includes('tidak')) {
- return { color: 'success', className: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60' }
+ return { color: 'success', className: 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60' }
  }
- return { color: 'error', className: 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60' }
+ return { color: 'error', className: 'bg-rose-600 text-white dark:bg-rose-950/80 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60' }
 }
 
 const COLUMN_WIDTHS = {

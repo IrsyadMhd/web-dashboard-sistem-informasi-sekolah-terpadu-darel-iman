@@ -400,7 +400,7 @@ export default function AttendancePage() {
       <AppModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
         <DialogHeader>
           <div className="flex items-center gap-3">
-            <div className="size-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+            <div className="size-9 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
               <LuClipboardCheck className="size-5" />
             </div>
             <div>

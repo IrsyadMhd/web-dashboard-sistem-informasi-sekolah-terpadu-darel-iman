@@ -211,8 +211,8 @@ class PageErrorBoundary extends Component {
               <p className="text-xs text-slate-500 dark:text-slate-400">Terjadi kesalahan pada komponen halaman yang sedang dimuat.</p>
             </div>
           </div>
-          <div className="bg-slate-50 dark:bg-slate-900/80 p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-700 dark:text-slate-300 mb-5 overflow-x-auto max-h-32">
-            {this.state.error?.message || 'Terjadi kesalahan sistem saat memproses tampilan halaman.'}
+          <div className="bg-[#F2FBF7] dark:bg-slate-900/80 p-3.5 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-slate-700 dark:text-slate-300 mb-5">
+            Terjadi kendala saat menampilkan halaman ini. Silakan muat ulang halaman atau kembali ke beranda.
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -771,10 +771,13 @@ const router = createBrowserRouter([
             ),
           },
           {
+            path: 'laporan/prestasi',
+            element: <Navigate to="/dashboard/yayasan/laporan/prestasi" replace />,
+          },
+          {
             path: 'yayasan/laporan/prestasi',
             element: (
               <PermissionElement
-                roles={[...ROLES.KEPALA_SEKOLAH, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.WAKA_KESISWAAN, ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN]}
                 roles={[...ROLES.KEPALA_SEKOLAH, ...ROLES.ADMIN_UNIT, ...ROLES.YAYASAN, ...ROLES.DIVISI, ...ROLES.WAKA_KESISWAAN, ...ROLES.SUPER_ADMIN, ...ROLES.ADMIN]}
                 any={['kesiswaan.rekap_prestasi', 'kesiswaan.prestasi_rekapitulasi', 'report.prestasi.view', 'report.view', 'foundation.report.view', 'dashboard.pemantauan.lihat']}
               >

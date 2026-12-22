@@ -1,3 +1,4 @@
+import PersonAvatar from '@/components/ui/PersonAvatar'
 import {
   useCallback,
   useEffect,
@@ -113,23 +114,23 @@ import { IconInput, IconTextarea } from '@/components/ui/IconField'
 import PageContainer from '../components/app/PageContainer'
 
 const baseMenuItems = [
-  ['ringkasan', 'Dashboard', Sparkles, 'bg-sky-100/90 text-sky-600 border-emerald-200/80 hover:bg-sky-200'],
-  ['profile', 'Profil & Biodata', UserRound, 'bg-blue-100/90 text-blue-600 border-emerald-200/80 hover:bg-blue-200'],
-  ['calendar', 'Kalender Akademik', CalendarDays, 'bg-cyan-100/90 text-cyan-600 border-emerald-200/80 hover:bg-cyan-200'],
-  ['announcements', 'Informasi Sekolah', Megaphone, 'bg-indigo-100/90 text-indigo-600 border-emerald-200/80 hover:bg-indigo-200'],
-  ['schedules', 'Jadwal', CalendarDays, 'bg-violet-100/90 text-violet-600 border-emerald-200/80 hover:bg-violet-200'],
-  ['materials', 'Materi', BookOpen, 'bg-purple-100/90 text-purple-600 border-emerald-200/80 hover:bg-purple-200'],
+  ['ringkasan', 'Dashboard', Sparkles, 'bg-sky-600 text-white border-emerald-200/80 hover:bg-sky-200'],
+  ['profile', 'Profil & Biodata', UserRound, 'bg-sky-600 text-white border-emerald-200/80 hover:bg-blue-200'],
+  ['calendar', 'Kalender Akademik', CalendarDays, 'bg-cyan-600 text-white border-emerald-200/80 hover:bg-cyan-200'],
+  ['announcements', 'Informasi Sekolah', Megaphone, 'bg-indigo-600 text-white border-emerald-200/80 hover:bg-indigo-200'],
+  ['schedules', 'Jadwal', CalendarDays, 'bg-violet-600 text-white border-emerald-200/80 hover:bg-violet-200'],
+  ['materials', 'Materi', BookOpen, 'bg-violet-600 text-white border-emerald-200/80 hover:bg-purple-200'],
   ['assignments', 'Tugas', ClipboardList, 'bg-fuchsia-100/90 text-fuchsia-600 border-emerald-200/80 hover:bg-fuchsia-200'],
-  ['tahfizh', 'Tahfizh', BookOpenCheck, 'bg-emerald-100/90 text-emerald-600 border-emerald-200/90 hover:bg-emerald-200'],
-  ['grades', 'Nilai', Award, 'bg-teal-100/90 text-teal-600 border-emerald-200/80 hover:bg-teal-200'],
-  ['student-notes', 'Buku Penghubung', BookOpenCheck, 'bg-cyan-100/90 text-cyan-600 border-emerald-200/80 hover:bg-cyan-200'],
-  ['bills', 'Tagihan & SPP', Receipt, 'bg-emerald-100/90 text-emerald-600 border-emerald-200/90 hover:bg-emerald-200'],
-  ['mutabaah', 'Mutabaah', HeartHandshake, 'bg-amber-100/90 text-amber-600 border-emerald-200/80 hover:bg-amber-200'],
-  ['attendance', 'Absensi', CalendarCheck, 'bg-orange-100/90 text-orange-600 border-emerald-200/90 hover:bg-orange-200'],
-  ['kisi', 'Kisi-kisi', FileText, 'bg-yellow-100/90 text-yellow-700 border-emerald-200/80 hover:bg-yellow-200'],
+  ['tahfizh', 'Tahfizh', BookOpenCheck, 'bg-emerald-600 text-white border-emerald-200/90 hover:bg-emerald-200'],
+  ['grades', 'Nilai', Award, 'bg-teal-600 text-white border-emerald-200/80 hover:bg-teal-200'],
+  ['student-notes', 'Buku Penghubung', BookOpenCheck, 'bg-cyan-600 text-white border-emerald-200/80 hover:bg-cyan-200'],
+  ['bills', 'Tagihan & SPP', Receipt, 'bg-emerald-600 text-white border-emerald-200/90 hover:bg-emerald-200'],
+  ['mutabaah', 'Mutabaah', HeartHandshake, 'bg-amber-500 text-white border-emerald-200/80 hover:bg-amber-200'],
+  ['attendance', 'Absensi', CalendarCheck, 'bg-orange-500 text-white border-emerald-200/90 hover:bg-orange-200'],
+  ['kisi', 'Kisi-kisi', FileText, 'bg-amber-500 text-white border-emerald-200/80 hover:bg-yellow-200'],
   ['ujian', 'Ujian CBT', FileCheck2, 'bg-lime-100/90 text-lime-700 border-emerald-200/80 hover:bg-lime-200'],
-  ['hasil', 'Hasil & Rapor', Award, 'bg-rose-100/90 text-rose-600 border-emerald-200/80 hover:bg-rose-200'],
-  ['chat', 'Chat Guru / Musyrif', MessageCircle, 'bg-pink-100/90 text-pink-600 border-emerald-200/80 hover:bg-pink-200'],
+  ['hasil', 'Hasil & Rapor', Award, 'bg-rose-600 text-white border-emerald-200/80 hover:bg-rose-200'],
+  ['chat', 'Chat Guru / Musyrif', MessageCircle, 'bg-rose-600 text-white border-emerald-200/80 hover:bg-pink-200'],
 ]
 
 const rupiah = (value) =>
@@ -162,7 +163,7 @@ const answerPayload = (answers) => Object.entries(answers).map(([soalId, answer]
 function Notice({ type = 'error', children, action }) {
   const Icon = type === 'success' ? CheckCircle2 : AlertCircle
   return (
-    <div className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${type === 'success' ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200' : 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-200'}`}>
+    <div className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${type === 'success' ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200' : 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-200'}`}>
       <Icon className="mt-0.5 h-5 w-5 shrink-0" />
       <div className="flex-1">{children}</div>{action}
     </div>
@@ -290,7 +291,7 @@ function ExamWorkspace({ session, onClose, onFinished }) {
         <div className={`flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 font-mono text-sm font-black ${remaining < 300 ? 'bg-rose-500' : 'bg-white/15'}`}><Clock3 className="h-4 w-4" />{formatTimer(remaining)}</div>
       </header>
       {error && <div className="px-4 pt-3 sm:px-6"><Notice>{error}</Notice></div>}
-      <main className="grid min-h-0 flex-1 gap-4 overflow-hidden p-4 lg:grid-cols-[250px_1fr] lg:p-6">
+      <div className="grid min-h-0 flex-1 gap-4 overflow-hidden p-4 lg:grid-cols-[250px_1fr] lg:p-6">
         <aside className="hidden overflow-y-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-4 dark:border-emerald-800/60 dark:bg-slate-900 lg:block">
           <div className="mb-3 flex items-center justify-between text-xs"><b>Navigasi soal</b><span>{answered}/{session.soal.length}</span></div>
           <div className="grid grid-cols-5 gap-2">
@@ -305,9 +306,9 @@ function ExamWorkspace({ session, onClose, onFinished }) {
                   ? 'bg-amber-500 text-white ring-2 ring-amber-300'
                   : 'bg-[#059669] text-white ring-2 ring-emerald-200'
               } else if (isDoubt) {
-                colorClasses = 'bg-amber-100 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/80 dark:text-amber-200 dark:border-emerald-800/60 font-black'
+                colorClasses = 'bg-amber-500 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/80 dark:text-amber-200 dark:border-emerald-800/60 font-black'
               } else if (isDone) {
-                colorClasses = 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+                colorClasses = 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
               }
 
               return (
@@ -353,14 +354,14 @@ function ExamWorkspace({ session, onClose, onFinished }) {
           </div>
           {question ? <div className="mx-auto max-w-3xl py-6">
             <p className="whitespace-pre-wrap text-sm font-semibold leading-7 sm:text-base">{question.pertanyaan}</p>
-            {question.tipe_soal === 'pg' && <div className="mt-6 space-y-3">{question.opsi.filter((option) => option.text).map((option) => <button key={option.key} onClick={() => selectAnswer(option.key)} className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left text-sm transition ${answers[question.id]?.value === option.key ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 ring-2 ring-emerald-100 dark:bg-emerald-950/40' : 'border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:border-emerald-700/80'}`}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 font-bold dark:bg-emerald-950/40">{option.key}</span><span className="pt-1">{option.text}</span></button>)}</div>}
-            {question.tipe_soal === 'benar_salah' && <div className="mt-6 grid gap-3 sm:grid-cols-2">{['Benar', 'Salah'].map((value) => <button key={value} onClick={() => selectAnswer(value.toLowerCase())} className={`h-14 rounded-xl border font-bold ${answers[question.id]?.value === value.toLowerCase() ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 text-emerald-700 dark:bg-emerald-950' : 'border-emerald-200/80 dark:border-emerald-700/80'}`}>{value}</button>)}</div>}
+            {question.tipe_soal === 'pg' && <div className="mt-6 space-y-3">{question.opsi.filter((option) => option.text).map((option) => <button key={option.key} onClick={() => selectAnswer(option.key)} className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left text-sm transition ${answers[question.id]?.value === option.key ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] ring-2 ring-emerald-100 dark:bg-emerald-950/40' : 'border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:border-emerald-700/80'}`}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F2FBF7] font-bold dark:bg-emerald-950/40">{option.key}</span><span className="pt-1">{option.text}</span></button>)}</div>}
+            {question.tipe_soal === 'benar_salah' && <div className="mt-6 grid gap-3 sm:grid-cols-2">{['Benar', 'Salah'].map((value) => <button key={value} onClick={() => selectAnswer(value.toLowerCase())} className={`h-14 rounded-xl border font-bold ${answers[question.id]?.value === value.toLowerCase() ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-emerald-700 dark:bg-emerald-950' : 'border-emerald-200/80 dark:border-emerald-700/80'}`}>{value}</button>)}</div>}
             {question.tipe_soal === 'esai' && <IconTextarea rows={8} value={answers[question.id]?.value || ''} onChange={(event) => selectAnswer(event.target.value)} placeholder="Tuliskan jawaban Anda dengan jelas..." className="mt-6 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50 p-4 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-emerald-700/80 dark:bg-slate-800" />}
             {question.tipe_soal === 'isian' && <IconInput value={answers[question.id]?.value || ''} onChange={(event) => selectAnswer(event.target.value)} placeholder="Tuliskan jawaban singkat..." className="mt-6 h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50 px-4 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-emerald-700/80 dark:bg-slate-800" />}
             {question.tipe_soal === 'menjodohkan' && <MatchingAnswer items={question.pasangan_menjodohkan} value={answers[question.id]?.value || ''} onChange={selectAnswer} />}
           </div> : <Notice>Soal tidak tersedia. Hubungi pengawas ujian.</Notice>}
         </section>
-      </main>
+      </div>
       <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-emerald-200/80 bg-white px-4 py-3 dark:border-emerald-800/60 dark:bg-slate-900 sm:px-6">
         <div className="flex items-center gap-2 text-xs text-slate-500">{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4 text-emerald-600" />}{saving ? 'Menyimpan...' : savedAt ? `Tersimpan ${new Date(savedAt).toLocaleTimeString('id-ID')}` : 'Penyimpanan otomatis aktif'}</div>
         <div className="flex gap-2">
@@ -674,7 +675,7 @@ export default function UnifiedPortalPage() {
                       {isParent ? 'Portal Wali Murid & Siswa' : 'Ruang Belajar Siswa'}
                     </span>
                     {activeChild && (
-                      <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
+                      <span className="inline-flex items-center rounded-full bg-emerald-600 px-3 py-0.5 text-xs font-bold text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
                         {isParent ? `Anak Aktif: ${activeChild.full_name}` : `Siswa: ${activeChild.full_name}`} ({activeChild.unit_name || 'SIT'})
                       </span>
                     )}
@@ -694,7 +695,7 @@ export default function UnifiedPortalPage() {
                   <CalendarDays className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
                   <span>Kalender Akademik</span>
                   {activeChild?.unit_name ? (
-                    <span className="rounded-md bg-cyan-100 px-1.5 py-0.5 text-[10px] text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300 font-extrabold">
+                    <span className="rounded-md bg-cyan-600 px-1.5 py-0.5 text-[10px] text-white dark:bg-cyan-950 dark:text-cyan-300 font-extrabold">
                       {activeChild.unit_name}
                     </span>
                   ) : null}
@@ -725,7 +726,7 @@ export default function UnifiedPortalPage() {
               </h2>
             </div>
 
-            <div className="flex items-center gap-1.5 rounded-xl bg-emerald-50 p-1 dark:bg-emerald-950/40">
+            <div className="flex items-center gap-1.5 rounded-xl bg-[#F2FBF7] p-1 dark:bg-emerald-950/40">
               <button
                 type="button"
                 onClick={() => setViewAllChildren(false)}
@@ -749,15 +750,17 @@ export default function UnifiedPortalPage() {
                   type="button"
                   onClick={() => selectChild(child.id)}
                   className={`group flex items-center gap-3 rounded-xl border p-2.5 text-left transition-all cursor-pointer ${isSelected
-                    ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 shadow-sm ring-2 ring-emerald-500/20 dark:border-emerald-800/60 dark:bg-emerald-950/30'
+                    ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] shadow-sm ring-2 ring-emerald-500/20 dark:border-emerald-800/60 dark:bg-emerald-950/30'
                     : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/40 dark:border-emerald-800/60 dark:bg-slate-800/60 dark:hover:bg-emerald-950/30'
                     }`}
                 >
-                  <Avatar size="sm" className="ring-2 ring-white dark:ring-slate-800">
-                    <AvatarFallback className="bg-emerald-600 text-white font-black text-xs">
-                      {(child.full_name || 'S').slice(0, 2).toUpperCase()}
-                    </AvatarFallback>
-                  </Avatar>
+                  <PersonAvatar
+                    src={child.photo_url || child.avatar_url || child.foto}
+                    name={child.full_name || 'Siswa'}
+                    gender={child.jenis_kelamin || child.gender}
+                    category="student"
+                    size="sm"
+                  />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-xs font-black text-slate-800 dark:text-slate-100">
                       {child.full_name}
@@ -861,7 +864,7 @@ export default function UnifiedPortalPage() {
                     <span>Tugas LMS</span>
                   </div>
                   <p className="mt-2 text-2xl font-black text-slate-900 dark:text-white">
-                    {dashboard?.kpi?.active_assignments_count ?? dashboard?.assignment_summary?.pending ?? 0} <span className="text-xs font-semibold">Pending</span>
+                    {dashboard?.kpi?.active_assignments_count ?? dashboard?.assignment_summary?.pending ?? 0} <span className="text-xs font-semibold">Menunggu</span>
                   </p>
                   <p className="text-[10px] font-bold text-rose-600">Perlu Dikerjakan</p>
                 </div>
@@ -880,7 +883,7 @@ export default function UnifiedPortalPage() {
 
               {/* Announcements Banner */}
               {activeChildAnnouncements.length > 0 && (
-                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-indigo-50/50 p-4 dark:border-emerald-800/60 dark:bg-indigo-950/20">
+                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-indigo-950/20">
                   <div className="flex items-center gap-2 text-xs font-black uppercase text-indigo-700 dark:text-indigo-300">
                     <Megaphone className="h-4 w-4" />
                     <span>Pengumuman Terkini</span>

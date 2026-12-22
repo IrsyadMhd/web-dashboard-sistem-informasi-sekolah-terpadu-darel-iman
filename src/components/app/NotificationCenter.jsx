@@ -177,10 +177,10 @@ export default function NotificationCenter({
       filteredItems.map((item, idx) => {
         const time = item.created_at ? new Date(item.created_at).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : 'Baru saja'
         const themes = [
-          { bg: 'bg-amber-100 text-amber-500 dark:bg-amber-950/60 dark:text-amber-400', Icon: UserRound },
-          { bg: 'bg-rose-100 text-rose-500 dark:bg-rose-950/60 dark:text-rose-400', Icon: FileText },
-          { bg: 'bg-emerald-100 text-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-400', Icon: TrendingUp },
-          { bg: 'bg-blue-100 text-blue-500 dark:bg-blue-950/60 dark:text-blue-400', Icon: Info },
+          { bg: 'bg-[#F2FBF7] text-amber-500 dark:bg-amber-950/60 dark:text-amber-400', Icon: UserRound },
+          { bg: 'bg-[#F2FBF7] text-rose-500 dark:bg-rose-950/60 dark:text-rose-400', Icon: FileText },
+          { bg: 'bg-[#F2FBF7] text-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-400', Icon: TrendingUp },
+          { bg: 'bg-[#F2FBF7] text-blue-500 dark:bg-blue-950/60 dark:text-blue-400', Icon: Info },
         ]
         const theme = themes[idx % themes.length]
         return {
@@ -324,7 +324,7 @@ export default function NotificationCenter({
           </div>
 
           {/* Category filter */}
-          <div className="flex flex-wrap gap-1.5 rounded-xl border border-emerald-200/80 bg-emerald-50/80 p-1.5 dark:border-emerald-800/60 dark:bg-emerald-950/40 shadow-2xs">
+          <div className="flex flex-wrap gap-1.5 rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-1.5 dark:border-emerald-800/60 dark:bg-emerald-950/40 shadow-2xs">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
@@ -345,7 +345,7 @@ export default function NotificationCenter({
           {loading && (
             <div className="space-y-2 py-4">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="h-16 animate-pulse rounded-xl bg-emerald-50 dark:bg-emerald-950/40" />
+                <div key={i} className="h-16 animate-pulse rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40" />
               ))}
             </div>
           )}
@@ -358,7 +358,7 @@ export default function NotificationCenter({
 
           {!loading && !error && normalized.length === 0 && (
             <div className="flex flex-col items-center justify-center py-10 text-center">
-              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-50 text-slate-400 dark:bg-emerald-950/40">
+              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-xl bg-[#F2FBF7] text-slate-400 dark:bg-emerald-950/40">
                 <Inbox className="h-7 w-7" />
               </div>
               <p className="text-sm font-bold text-slate-700 dark:text-slate-200">Tidak Ada Notifikasi</p>
@@ -376,7 +376,7 @@ export default function NotificationCenter({
               className={cn(
                 'w-full rounded-xl border p-4 text-left transition',
                 item.unread
-                  ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 dark:border-emerald-800/60 dark:bg-emerald-950/30'
+                  ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/30'
                   : 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-slate-900'
               )}
             >

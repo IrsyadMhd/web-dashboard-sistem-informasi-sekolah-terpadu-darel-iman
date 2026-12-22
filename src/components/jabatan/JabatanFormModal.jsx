@@ -269,13 +269,13 @@ export default function JabatanFormModal({
     >
       <form id="jabatan-form" onSubmit={handleSubmit(submitHandler, handleInvalidSubmit)} className="flex flex-col">
         {validationErrorBanner && (
-          <div className="mx-5 mt-3 rounded-xl border-2 border-rose-300 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-700">
+          <div className="mx-5 mt-3 rounded-xl border-2 border-rose-300 bg-[#F2FBF7] px-3.5 py-2 text-xs font-bold text-rose-700">
             {validationErrorBanner}
           </div>
         )}
         <div className="modal-body flex min-h-0 flex-1 flex-col overflow-y-auto p-0">
           {/* Horizontal Wizard Stepper */}
-          <div className="flex shrink-0 items-center justify-between gap-1.5 overflow-x-auto border-b border-emerald-200/80 bg-emerald-50/90 px-4 py-2.5 dark:border-emerald-800/60 dark:bg-emerald-950/40">
+          <div className="flex shrink-0 items-center justify-between gap-1.5 overflow-x-auto border-b border-emerald-200/80 bg-[#F2FBF7] px-4 py-2.5 dark:border-emerald-800/60 dark:bg-emerald-950/40">
             {stepList.map((s) => {
               const isActive = currentStep === s.step
               const isDone = currentStep > s.step
@@ -287,7 +287,7 @@ export default function JabatanFormModal({
                   className={`flex flex-1 min-w-max items-center justify-center gap-2 rounded-xl px-3 py-1.5 text-xs font-black transition-all duration-200 cursor-pointer active:scale-95 ${isActive
                     ? 'bg-emerald-600 text-white shadow-xs'
                     : isDone
-                      ? 'bg-emerald-100/80 text-emerald-800 hover:bg-emerald-200/70 dark:bg-emerald-900/50 dark:text-emerald-200'
+                      ? 'bg-[#F2FBF7] text-emerald-800 hover:bg-emerald-200/70 dark:bg-emerald-900/50 dark:text-emerald-200'
                       : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
                     }`}
                 >
@@ -372,7 +372,7 @@ export default function JabatanFormModal({
                       <AppInput type="text" size="sm" placeholder="Contoh: Kepala Sekolah / Guru Kelas"
                         value={watch('nama_jabatan') || ''}
                         onChange={(e) => setValue('nama_jabatan', e.target.value, { shouldValidate: true })}
-                        className={`pl-10 ${errors.nama_jabatan ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/50' : ''}`}
+                        className={`pl-10 ${errors.nama_jabatan ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7]' : ''}`}
                       />
                     </div>
                     {errors.nama_jabatan && (

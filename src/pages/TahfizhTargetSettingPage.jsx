@@ -476,7 +476,7 @@ export default function TahfizhTargetSettingPage() {
                   }}
                   className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl border-2 border-emerald-200 bg-white hover:bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-slate-900 dark:text-emerald-300 text-xs font-bold transition-all cursor-pointer w-full sm:w-auto"
                 >
-                  Reset Filter
+                  Atur Ulang Filter
                 </button>
               </div>
             )}
@@ -522,7 +522,7 @@ export default function TahfizhTargetSettingPage() {
  <tr key={tgt.id} onClick={() => handleOpenForm(tgt)} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition cursor-pointer">
  <td className="py-3.5 px-4 font-medium">
  <div className="flex items-start gap-2.5">
- <div className="size-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 font-black text-xs dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="size-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 font-black text-xs dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
  <Target className="size-4" />
  </div>
  <div>
@@ -548,13 +548,13 @@ export default function TahfizhTargetSettingPage() {
 
  <td className="py-3.5 px-4">
  <div className="flex items-center gap-1.5 flex-wrap">
- <span className="px-2 py-0.5 rounded-md font-bold text-[10px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="px-2 py-0.5 rounded-md font-bold text-[10px] bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
  {tgt.unit_level || 'Semua Jenjang'}
  </span>
- <span className="px-2 py-0.5 rounded-md font-bold text-[10px] bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+ <span className="px-2 py-0.5 rounded-md font-bold text-[10px] bg-emerald-600 text-white dark:bg-emerald-950/40 dark:text-emerald-300">
  {tgt.grade_level === 'ALL' || !tgt.grade_level ? 'Semua Kelas' : `Kelas ${tgt.grade_level}`}
  </span>
- <span className="px-2 py-0.5 rounded-md font-bold text-[10px] bg-blue-50 text-blue-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/40 dark:text-blue-300">
+ <span className="px-2 py-0.5 rounded-md font-bold text-[10px] bg-blue-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/40 dark:text-blue-300">
  {PROGRAM_LABELS[tgt.program_type]?.label || tgt.program_type}
  </span>
  </div>
@@ -577,7 +577,7 @@ export default function TahfizhTargetSettingPage() {
 
  <td className="py-3.5 px-4 text-center">
  {tgt.is_active ? (
- <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
  <CheckCircle2 className="size-3" />
  Aktif
  </span>
@@ -832,7 +832,7 @@ export default function TahfizhTargetSettingPage() {
  >
  {targetToDelete && (
  <div className="space-y-4">
- <div className="rounded-xl bg-rose-50/60 p-4 border border-rose-200/80 text-xs text-rose-950 dark:bg-rose-950/20 dark:border-rose-800/60 dark:text-rose-200">
+ <div className="rounded-xl bg-[#F2FBF7] p-4 border border-rose-200/80 text-xs text-rose-950 dark:bg-rose-950/20 dark:border-rose-800/60 dark:text-rose-200">
  <p className="font-bold">{targetToDelete.target_name}</p>
  <p className="mt-1 text-xs text-rose-700 dark:text-rose-300">
  Target: {targetToDelete.target_ayats} Ayat ({targetToDelete.target_juz})

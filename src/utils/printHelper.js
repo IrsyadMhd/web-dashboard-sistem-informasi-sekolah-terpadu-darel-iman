@@ -737,7 +737,7 @@ export function generateOfficialPrintHeaderHtml({
         ${(period || subtitle) ? `<div class="print-doc-period">${period || subtitle}</div>` : ''}
         <div class="print-doc-meta-row">
           <span>Dicetak pada: ${printDateStr} WIB</span>
-          ${recordCount != null ? `<span>Total Record: ${recordCount} Data</span>` : ''}
+          ${recordCount != null ? `<span>Total Data: ${recordCount}</span>` : ''}
           <span>Dokumen Resmi</span>
         </div>
       </div>
@@ -781,6 +781,7 @@ export function printCleanTable({
   orientation = 'portrait', // 'portrait' | 'landscape'
   period = '',
   customFooter = null,
+  signatures = null,
 }) {
   const effectiveUnit = unit || unitParam
 
@@ -1024,6 +1025,28 @@ export function printCleanTable({
         tr {
           page-break-inside: avoid;
         }
+        .print-signatures {
+          margin-top: 28px;
+          display: flex;
+          justify-content: space-between;
+          gap: 24px;
+          page-break-inside: avoid;
+        }
+        .print-signature-box {
+          text-align: center;
+          width: 220px;
+          font-size: 9.5pt;
+          color: #0f172a;
+        }
+        .print-signature-space {
+          height: 54px;
+        }
+        .print-signature-name {
+          font-weight: 700;
+          border-bottom: 1px solid #0f172a;
+          display: inline-block;
+          padding: 0 12px 2px;
+        }
         .print-footer {
           margin-top: 20px;
           padding-top: 8px;
@@ -1048,6 +1071,19 @@ export function printCleanTable({
         </tbody>
       </table>
 
+      ${Array.isArray(signatures) && signatures.length > 0 ? `
+      <div class="print-signatures">
+        ${signatures.map((sig) => `
+          <div class="print-signature-box">
+            <div>${sig.topLabel || '&nbsp;'}</div>
+            <div style="font-weight: 700; margin-top: 2px;">${sig.role || ''}</div>
+            <div class="print-signature-space"></div>
+            <div class="print-signature-name">${sig.name || '( ______________________ )'}</div>
+          </div>
+        `).join('')}
+      </div>
+      ` : ''}
+
       <div class="print-footer">
         <span>${customFooter?.left || (resolvedUnit?.isUnitScope ? `Dokumen Resmi ${resolvedUnit.name || 'Unit'}` : (foundation ? `Dokumen Resmi ${foundation}` : 'Dokumen Resmi Lembaga'))}</span>
         <span>${customFooter?.right || 'Halaman 1 (Laporan Cetak Sah)'}</span>
@@ -1066,7 +1102,6 @@ export function printCleanTable({
         iframe.contentWindow.focus()
         if (typeof window !== 'undefined' && window.__DARELIMAN_PREVENT_MODAL_BLOCK__) {
           window.__LAST_PRINT_IFRAME_DOC__ = doc.documentElement.outerHTML
-          console.log('Dareliman Edu Print ready in iframe (automated test mode)')
           return
         }
         iframe.contentWindow.print()
@@ -2130,7 +2165,6 @@ export function printWeeklyStudentEvaluation({
         iframe.contentWindow.focus()
         if (typeof window !== 'undefined' && window.__DARELIMAN_PREVENT_MODAL_BLOCK__) {
           window.__LAST_PRINT_IFRAME_DOC__ = doc.documentElement.outerHTML
-          console.log('Dareliman Edu Print ready in iframe (automated test mode)')
           return
         }
         iframe.contentWindow.print()

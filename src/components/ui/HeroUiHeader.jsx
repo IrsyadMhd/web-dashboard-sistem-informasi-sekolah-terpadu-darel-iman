@@ -18,12 +18,12 @@ const THEME_STYLES = {
     roleTag:
       'bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50',
     actionBadge:
-      'border border-emerald-300 dark:border-emerald-800 bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
+      'border border-emerald-300 dark:border-emerald-700 bg-white text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200 shadow-2xs',
     actionBadgeIcon: 'text-emerald-700 dark:text-emerald-400',
   },
   blue: {
     container:
-      '!border-2 !border-sky-500/30 !bg-[#E0F2FE] shadow-md shadow-sky-500/10 dark:!border-sky-600/40 dark:!bg-[#0c2438]',
+      '!border-2 !border-sky-500/30 !bg-[#F2FBF7] shadow-md shadow-sky-500/10 dark:!border-sky-600/40 dark:!bg-[#0c2438]',
     blobTop: 'hidden',
     blobBottom: 'hidden',
     iconBadge:
@@ -31,12 +31,12 @@ const THEME_STYLES = {
     roleTag:
       'bg-sky-600 text-white shadow-xs border border-sky-500/40 dark:border-sky-600/50',
     actionBadge:
-      'border border-sky-300/80 dark:border-sky-800 bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-200',
+      'border border-sky-300/80 dark:border-sky-700 bg-white text-sky-900 dark:bg-sky-950 dark:text-sky-200 shadow-2xs',
     actionBadgeIcon: 'text-sky-700 dark:text-sky-300',
   },
   rose: {
     container:
-      '!border-2 !border-rose-500/30 !bg-[#FFE4E6] shadow-md shadow-rose-500/10 dark:!border-rose-600/40 dark:!bg-[#36111a]',
+      '!border-2 !border-rose-500/30 !bg-[#F2FBF7] shadow-md shadow-rose-500/10 dark:!border-rose-600/40 dark:!bg-[#36111a]',
     blobTop: 'hidden',
     blobBottom: 'hidden',
     iconBadge:
@@ -44,12 +44,12 @@ const THEME_STYLES = {
     roleTag:
       'bg-rose-600 text-white shadow-xs border border-rose-500/40 dark:border-rose-600/50',
     actionBadge:
-      'border border-rose-300/80 dark:border-rose-800 bg-rose-100 text-rose-900 dark:bg-rose-950 dark:text-rose-200',
+      'border border-rose-300/80 dark:border-rose-700 bg-white text-rose-900 dark:bg-rose-950 dark:text-rose-200 shadow-2xs',
     actionBadgeIcon: 'text-rose-700 dark:text-rose-300',
   },
   amber: {
     container:
-      '!border-2 !border-amber-500/30 !bg-[#FEF3C7] shadow-md shadow-amber-500/10 dark:!border-amber-600/40 dark:!bg-[#36240d]',
+      '!border-2 !border-amber-500/30 !bg-[#F2FBF7] shadow-md shadow-amber-500/10 dark:!border-amber-600/40 dark:!bg-[#36240d]',
     blobTop: 'hidden',
     blobBottom: 'hidden',
     iconBadge:
@@ -57,18 +57,18 @@ const THEME_STYLES = {
     roleTag:
       'bg-amber-600 text-white shadow-xs border border-amber-500/40 dark:border-amber-600/50',
     actionBadge:
-      'border border-amber-300/80 dark:border-amber-800 bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200',
+      'border border-amber-300/80 dark:border-amber-700 bg-white text-amber-900 dark:bg-amber-950 dark:text-amber-200 shadow-2xs',
     actionBadgeIcon: 'text-amber-700 dark:text-amber-300',
   },
 }
 
 const CHIP_COLOR_STYLES = {
-  success: 'bg-emerald-100 text-emerald-900 border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-200 dark:border-emerald-700/80',
-  primary: 'bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/80 dark:text-sky-200 dark:border-sky-700/80',
-  info: 'bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/80 dark:text-sky-200 dark:border-sky-700/80',
-  warning: 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950/80 dark:text-amber-200 dark:border-amber-700/80',
-  danger: 'bg-rose-100 text-rose-900 border-rose-300 dark:bg-rose-950/80 dark:text-rose-200 dark:border-rose-700/80',
-  violet: 'bg-violet-100 text-violet-900 border-violet-300 dark:bg-violet-950/80 dark:text-violet-200 dark:border-violet-700/80',
+  success: 'bg-emerald-600 text-white border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-200 dark:border-emerald-700/80',
+  primary: 'bg-sky-600 text-white border-sky-300 dark:bg-sky-950/80 dark:text-sky-200 dark:border-sky-700/80',
+  info: 'bg-sky-600 text-white border-sky-300 dark:bg-sky-950/80 dark:text-sky-200 dark:border-sky-700/80',
+  warning: 'bg-amber-500 text-white border-amber-300 dark:bg-amber-950/80 dark:text-amber-200 dark:border-amber-700/80',
+  danger: 'bg-rose-600 text-white border-rose-300 dark:bg-rose-950/80 dark:text-rose-200 dark:border-rose-700/80',
+  violet: 'bg-violet-600 text-white border-violet-300 dark:bg-violet-950/80 dark:text-violet-200 dark:border-violet-700/80',
   default: 'bg-white/90 text-emerald-900 border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-200 dark:border-emerald-700/80',
 }
 

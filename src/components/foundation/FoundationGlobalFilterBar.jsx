@@ -84,7 +84,7 @@ export function FoundationGlobalFilterBar({ onFilterChange }) {
  <button
  type="button"
  onClick={handleReset}
- className="flex items-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 px-3 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100 dark:bg-emerald-950/30 dark:text-emerald-300"
+ className="flex items-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100 dark:bg-emerald-950/30 dark:text-emerald-300"
  >
  <RotateCcw className="h-3.5 w-3.5" />
  Atur Ulang
@@ -180,16 +180,16 @@ export function FoundationGlobalFilterBar({ onFilterChange }) {
  </div>
 
  <div className="mt-3 flex flex-wrap gap-2 pt-2 border-t border-emerald-500/20 dark:border-emerald-800/40 text-xs">
- <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 font-semibold text-white dark:bg-emerald-950/40 dark:text-emerald-300">
  <Calendar className="h-3 w-3" /> TA {academicYear} ({semester})
  </span>
- <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 font-medium text-white dark:bg-emerald-950/40 dark:text-emerald-300">
  <Building2 className="h-3 w-3" /> {unit === 'all' ? 'Semua Unit' : unit}
  </span>
- <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 font-medium text-white dark:bg-emerald-950/40 dark:text-emerald-300">
  <Tag className="h-3 w-3" /> {jenisUnit === 'all' ? 'Semua Jenjang' : jenisUnit}
  </span>
- <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 font-medium text-white dark:bg-emerald-950/40 dark:text-emerald-300">
  <MapPin className="h-3 w-3" /> {lokasi === 'all' ? 'Semua Lokasi' : lokasi}
  </span>
  </div>

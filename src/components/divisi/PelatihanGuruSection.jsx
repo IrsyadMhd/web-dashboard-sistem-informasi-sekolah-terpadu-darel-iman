@@ -313,10 +313,10 @@ export default function PelatihanGuruSection({ onDataMutate }) {
  onChange={setFilterStatus}
  options={[
  { value: 'all', label: 'Semua Status Pelatihan' },
- { value: 'akan_datang', label: 'Akan Datang / Terjadwal', badge: 'Jadwal', badgeColor: 'bg-sky-100 text-sky-700' },
- { value: 'berjalan', label: 'Sedang Berjalan', badge: 'Berjalan', badgeColor: 'bg-emerald-100 text-emerald-700' },
+ { value: 'akan_datang', label: 'Akan Datang / Terjadwal', badge: 'Jadwal', badgeColor: 'bg-sky-600 text-white' },
+ { value: 'berjalan', label: 'Sedang Berjalan', badge: 'Berjalan', badgeColor: 'bg-emerald-600 text-white' },
  { value: 'selesai', label: 'Selesai Dilaksanakan', badge: 'Selesai', badgeColor: 'bg-slate-100 text-slate-700' },
- { value: 'dibatalkan', label: 'Dibatalkan', badge: 'Batal', badgeColor: 'bg-rose-100 text-rose-700' },
+ { value: 'dibatalkan', label: 'Dibatalkan', badge: 'Batal', badgeColor: 'bg-rose-600 text-white' },
  ]}
  icon={CheckCircle2}
  placeholder="Status Pelatihan"
@@ -336,7 +336,7 @@ export default function PelatihanGuruSection({ onDataMutate }) {
  Kalender Program Workshop & Rekapitulasi Pelatihan Guru
  </span>
  </div>
- <span className="text-xs font-bold text-teal-700 dark:text-teal-300 bg-teal-100/70 dark:bg-teal-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="text-xs font-bold text-white dark:text-teal-300 bg-teal-600 dark:bg-teal-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200/80 dark:border-emerald-800/60">
  {filteredItems.length} Program Database
  </span>
  </div>
@@ -350,7 +350,7 @@ export default function PelatihanGuruSection({ onDataMutate }) {
  <div className="py-16 text-center text-slate-400">
  {items.length === 0 ? (
  <div className="space-y-3 max-w-md mx-auto px-4">
- <div className="w-14 h-14 mx-auto rounded-xl bg-teal-100 dark:bg-teal-950/60 text-teal-600 dark:text-teal-300 flex items-center justify-center shadow-inner">
+ <div className="w-14 h-14 mx-auto rounded-xl bg-teal-600 dark:bg-teal-950/60 text-white dark:text-teal-300 flex items-center justify-center shadow-inner">
  <Sparkles className="w-7 h-7" />
  </div>
  <h4 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
@@ -402,7 +402,7 @@ export default function PelatihanGuruSection({ onDataMutate }) {
  <TableCell>
  <div className="py-1 space-y-0.5">
  <div className="flex items-center gap-1.5">
- <span className="text-[10px] font-black font-mono text-teal-700 dark:text-teal-300 bg-teal-100/80 dark:bg-teal-950 px-1.5 py-0.5 rounded border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="text-[10px] font-black font-mono text-white dark:text-teal-300 bg-teal-600 dark:bg-teal-950 px-1.5 py-0.5 rounded border border-emerald-200/80 dark:border-emerald-800/60">
  {item.kode_pelatihan || 'TRN-2026'}
  </span>
  <span className="text-[10px] text-slate-500 font-medium flex items-center gap-1">
@@ -422,7 +422,7 @@ export default function PelatihanGuruSection({ onDataMutate }) {
  </div>
  </TableCell>
  <TableCell>
- <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-bold bg-teal-100/80 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-bold bg-teal-600 text-white dark:bg-teal-950/60 dark:text-teal-300 border border-emerald-200/80 dark:border-emerald-800/60">
  {item.kategori}
  </span>
  </TableCell>
@@ -442,7 +442,7 @@ export default function PelatihanGuruSection({ onDataMutate }) {
  <span>{item.terdaftar} / {item.kuota}</span>
  <span className="text-[10px] text-slate-400">({percent}%)</span>
  </div>
- <div className="w-24 bg-emerald-50 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
+ <div className="w-24 bg-[#F2FBF7] dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
  <div
  className={`h-full rounded-full ${percent >= 100 ? 'bg-rose-500' : percent >= 70 ? 'bg-amber-500' : 'bg-teal-500'
  }`}
@@ -456,8 +456,8 @@ export default function PelatihanGuruSection({ onDataMutate }) {
  className={`inline-flex items-center px-2.5 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider ${item.status === 'selesai'
  ? 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60'
  : item.status === 'berjalan'
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
- : 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ : 'bg-sky-600 text-white dark:bg-sky-950/60 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60'
  }`}
  >
  {item.status === 'selesai' ? 'SELESAI' : item.status === 'berjalan' ? 'SEDANG BERJALAN' : 'AKAN DATANG'}
@@ -469,7 +469,7 @@ export default function PelatihanGuruSection({ onDataMutate }) {
  type="button"
  onClick={() => handleOpenEdit(item)}
  title="Ubah Program"
- className="flex items-center justify-center h-8 w-8 rounded-xl bg-teal-100/80 hover:bg-teal-200/90 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300 cursor-pointer transition-colors"
+ className="flex items-center justify-center h-8 w-8 rounded-xl bg-[#F2FBF7] hover:bg-teal-200/90 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300 cursor-pointer transition-colors"
  >
  <Edit3 className="w-4 h-4" />
  </button>
@@ -477,7 +477,7 @@ export default function PelatihanGuruSection({ onDataMutate }) {
  type="button"
  onClick={() => handleDelete(item.id)}
  title="Hapus Program"
- className="flex items-center justify-center h-8 w-8 rounded-xl bg-rose-100/80 hover:bg-rose-200/90 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 cursor-pointer transition-colors"
+ className="flex items-center justify-center h-8 w-8 rounded-xl bg-[#F2FBF7] hover:bg-rose-200/90 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 cursor-pointer transition-colors"
  >
  <Trash2 className="w-4 h-4" />
  </button>
@@ -534,7 +534,7 @@ export default function PelatihanGuruSection({ onDataMutate }) {
  <Input
  value={formData.nama}
  onChange={(e) => setFormData((p) => ({ ...p, nama: e.target.value }))}
- placeholder="Contoh: Workshop Implementasi Deep Learning & HOTS dalam Kurikulum SIT"
+ placeholder="Contoh: Pelatihan Pembelajaran Mendalam & HOTS di Kelas"
  className="text-xs"
  />
  </div>

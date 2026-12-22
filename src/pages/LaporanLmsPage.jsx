@@ -284,7 +284,7 @@ export default function LaporanLmsPage() {
  </div>
  {statusFilter !== 'all' && (
  <div className="flex items-center gap-2 shrink-0">
- <span className="rounded-lg bg-amber-100 dark:bg-amber-950/80 px-2.5 py-1 text-xs font-bold text-amber-800 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="rounded-lg bg-amber-500 dark:bg-amber-950/80 px-2.5 py-1 text-xs font-bold text-white dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60">
  Filter Aktif: {statusFilter === 'pending' ? 'Belum Dinilai' : 'Semua Terkumpul'}
  </span>
  <button
@@ -293,7 +293,7 @@ export default function LaporanLmsPage() {
  setStatusFilter('all')
  setCurrentPage(1)
  }}
- className="rounded-lg bg-emerald-50 border border-emerald-200/80 dark:bg-emerald-950/60 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer"
+ className="rounded-lg bg-[#F2FBF7] border border-emerald-200/80 dark:bg-emerald-950/60 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer"
  >Atur Ulang Filter</button>
  </div>
  )}
@@ -346,7 +346,7 @@ export default function LaporanLmsPage() {
                     <TableRow key={r.id || i} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20">
                       <TableCell>
                         <div className="flex items-center gap-2.5">
-                          <div className="h-8 w-8 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">
+                          <div className="h-8 w-8 rounded-xl border border-emerald-200 bg-[#F2FBF7] text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">
                             {(r.siswa?.full_name || r.student?.full_name || 'S').slice(0, 2).toUpperCase()}
                           </div>
                           <div>
@@ -375,7 +375,7 @@ export default function LaporanLmsPage() {
                       </TableCell>
                       <TableCell className="text-center text-xs">
                         <div className="inline-flex items-center gap-2">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-600 text-white border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800">
                             {r.status || 'Terkirim'}
                           </span>
                           <span className="font-black text-xs text-slate-900 dark:text-slate-100 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">
@@ -384,7 +384,7 @@ export default function LaporanLmsPage() {
                         </div>
                       </TableCell>
                       <TableCell className="text-right">
-                        <span className="inline-flex items-center justify-center p-1.5 rounded-xl border border-sky-200 bg-sky-50 text-sky-600 hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300 transition-colors cursor-pointer" title="Detail Pengumpulan">
+                        <span className="inline-flex items-center justify-center p-1.5 rounded-xl border border-sky-200 bg-[#F2FBF7] text-sky-600 hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300 transition-colors cursor-pointer" title="Detail Pengumpulan">
                           <FileText className="w-4 h-4" />
                         </span>
                       </TableCell>

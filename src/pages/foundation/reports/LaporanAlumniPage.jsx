@@ -218,14 +218,14 @@ export function LaporanAlumniPage() {
  const { summary, charts, unit_recaps, batch_recaps, unit_recaps_total, details, insights, meta, report } = reportData
 
  const kpiItems = [
- { title: 'Total Data Alumni', value: summary.total_alumni, unit: 'Alumni', icon: GraduationCap, iconBg: 'bg-emerald-50 text-[#059669] dark:bg-emerald-950/40 dark:text-emerald-300' },
- { title: 'Melanjutkan Kuliah', value: summary.alumni_kuliah, unit: 'Mahasiswa', icon: BookOpen, iconBg: 'bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-300' },
- { title: 'Sudah Bekerja', value: summary.alumni_bekerja, unit: 'Pekerja', icon: Briefcase, iconBg: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-300' },
- { title: 'Berwirausaha', value: summary.alumni_wirausaha, unit: 'Pengusaha', icon: Building, iconBg: 'bg-teal-50 text-teal-600 dark:bg-teal-950/40 dark:text-teal-300' },
- { title: 'Laki-Laki Alumni', value: summary.alumni_laki_laki, unit: 'Alumni', icon: Heart, iconBg: 'bg-sky-50 text-sky-600 dark:bg-sky-950/40 dark:text-sky-300' },
- { title: 'Perempuan Alumni', value: summary.alumni_perempuan, unit: 'Alumni', icon: Heart, iconBg: 'bg-pink-50 text-pink-600 dark:bg-pink-950/40 dark:text-pink-300' },
- { title: 'Belum Terdata', value: summary.alumni_belum_terdata, unit: 'Alumni', icon: HelpCircle, iconBg: 'bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-300' },
- { title: 'Dapat Dihubungi', value: summary.alumni_dapat_dihubungi, unit: 'Kontak', icon: PhoneCall, iconBg: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-300' },
+ { title: 'Total Data Alumni', value: summary.total_alumni, unit: 'Alumni', icon: GraduationCap, iconBg: 'bg-[#F2FBF7] text-[#059669] dark:bg-emerald-950/40 dark:text-emerald-300' },
+ { title: 'Melanjutkan Kuliah', value: summary.alumni_kuliah, unit: 'Mahasiswa', icon: BookOpen, iconBg: 'bg-[#F2FBF7] text-blue-600 dark:bg-blue-950/40 dark:text-blue-300' },
+ { title: 'Sudah Bekerja', value: summary.alumni_bekerja, unit: 'Pekerja', icon: Briefcase, iconBg: 'bg-[#F2FBF7] text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-300' },
+ { title: 'Berwirausaha', value: summary.alumni_wirausaha, unit: 'Pengusaha', icon: Building, iconBg: 'bg-[#F2FBF7] text-teal-600 dark:bg-teal-950/40 dark:text-teal-300' },
+ { title: 'Laki-Laki Alumni', value: summary.alumni_laki_laki, unit: 'Alumni', icon: Heart, iconBg: 'bg-[#F2FBF7] text-sky-600 dark:bg-sky-950/40 dark:text-sky-300' },
+ { title: 'Perempuan Alumni', value: summary.alumni_perempuan, unit: 'Alumni', icon: Heart, iconBg: 'bg-[#F2FBF7] text-pink-600 dark:bg-pink-950/40 dark:text-pink-300' },
+ { title: 'Belum Terdata', value: summary.alumni_belum_terdata, unit: 'Alumni', icon: HelpCircle, iconBg: 'bg-[#F2FBF7] text-amber-600 dark:bg-amber-950/40 dark:text-amber-300' },
+ { title: 'Dapat Dihubungi', value: summary.alumni_dapat_dihubungi, unit: 'Kontak', icon: PhoneCall, iconBg: 'bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-300' },
  ]
 
  const recapColumns = [
@@ -294,7 +294,7 @@ export function LaporanAlumniPage() {
  </div>
 
  <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
- <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-100 px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
+ <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
  <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
  <span>{report.period?.label ?? 'Semua Angkatan'}</span>
  </div>

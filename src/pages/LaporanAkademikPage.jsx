@@ -282,7 +282,7 @@ export default function LaporanAkademikPage() {
  </div>
  {statusFilter !== 'all' && (
  <div className="flex items-center gap-2 shrink-0">
- <span className="rounded-lg bg-amber-100 dark:bg-amber-950/80 px-2.5 py-1 text-xs font-bold text-amber-800 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="rounded-lg bg-amber-500 dark:bg-amber-950/80 px-2.5 py-1 text-xs font-bold text-white dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60">
  Filter Aktif: {statusFilter === 'passed' ? 'Siswa Tuntas' : 'Perlu Remedial'}
  </span>
  <button
@@ -291,7 +291,7 @@ export default function LaporanAkademikPage() {
  setStatusFilter('all')
  setCurrentPage(1)
  }}
- className="rounded-lg bg-emerald-50 border border-emerald-200/80 dark:bg-emerald-950/60 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer"
+ className="rounded-lg bg-[#F2FBF7] border border-emerald-200/80 dark:bg-emerald-950/60 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer"
  >Atur Ulang Filter</button>
  </div>
  )}
@@ -385,7 +385,7 @@ export default function LaporanAkademikPage() {
  <TableCell className="px-4 py-3">
  <div className="flex items-center gap-2">
  <span className="text-xs font-black text-slate-900 dark:text-white">{r.final_score || 0} ({r.grade_letter || '-'})</span>
- <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold ${r.is_passed ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'}`}>
+ <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold ${r.is_passed ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300'}`}>
  {r.is_passed ? 'Tuntas' : 'Remedial'}
  </span>
  </div>

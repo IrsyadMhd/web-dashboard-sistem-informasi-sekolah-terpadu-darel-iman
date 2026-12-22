@@ -6,7 +6,7 @@ import AppModal from '@/components/app/AppModal'
 
 const REPORT_KPI_TONES = {
   emerald: {
-    card: '!bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500',
+    card: '!bg-[#F2FBF7] hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500',
     iconBox: '!bg-emerald-600 !text-white shadow-sm dark:!bg-emerald-600 dark:!text-white',
     tag: 'bg-white/90 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-emerald-900/80 dark:text-emerald-200 dark:border-emerald-800/60',
     title: 'text-emerald-800 dark:text-emerald-300',
@@ -15,7 +15,7 @@ const REPORT_KPI_TONES = {
     cta: 'text-emerald-700 dark:text-emerald-400',
   },
   blue: {
-    card: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500',
+    card: '!bg-[#F2FBF7] hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500',
     iconBox: '!bg-sky-600 !text-white shadow-sm dark:!bg-sky-600 dark:!text-white',
     tag: 'bg-white/90 text-sky-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-sky-900/80 dark:text-sky-200 dark:border-emerald-800/60',
     title: 'text-sky-800 dark:text-sky-300',
@@ -24,7 +24,7 @@ const REPORT_KPI_TONES = {
     cta: 'text-sky-700 dark:text-sky-400',
   },
   indigo: {
-    card: '!bg-indigo-100/90 hover:!bg-indigo-200/70 dark:!bg-indigo-950/50 dark:hover:!bg-indigo-950/70 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500',
+    card: '!bg-[#F2FBF7] hover:!bg-indigo-200/70 dark:!bg-indigo-950/50 dark:hover:!bg-indigo-950/70 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500',
     iconBox: '!bg-indigo-600 !text-white shadow-sm dark:!bg-indigo-600 dark:!text-white',
     tag: 'bg-white/90 text-indigo-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-indigo-900/80 dark:text-indigo-200 dark:border-emerald-800/60',
     title: 'text-indigo-800 dark:text-indigo-300',
@@ -33,7 +33,7 @@ const REPORT_KPI_TONES = {
     cta: 'text-indigo-700 dark:text-indigo-400',
   },
   teal: {
-    card: '!bg-teal-100/90 hover:!bg-teal-200/70 dark:!bg-teal-950/50 dark:hover:!bg-teal-950/70 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500',
+    card: '!bg-[#F2FBF7] hover:!bg-teal-200/70 dark:!bg-teal-950/50 dark:hover:!bg-teal-950/70 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500',
     iconBox: '!bg-teal-600 !text-white shadow-sm dark:!bg-teal-600 dark:text-white',
     tag: 'bg-white/90 text-teal-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-teal-900/80 dark:text-teal-200 dark:border-emerald-800/60',
     title: 'text-teal-800 dark:text-teal-300',
@@ -42,7 +42,7 @@ const REPORT_KPI_TONES = {
     cta: 'text-teal-700 dark:text-teal-400',
   },
   amber: {
-    card: '!bg-amber-100/90 hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500',
+    card: '!bg-[#F2FBF7] hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500',
     iconBox: '!bg-amber-600 !text-white shadow-sm dark:!bg-amber-600 dark:!text-white',
     tag: 'bg-white/90 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-amber-900/80 dark:text-amber-200 dark:border-emerald-800/60',
     title: 'text-amber-800 dark:text-amber-300',
@@ -51,7 +51,7 @@ const REPORT_KPI_TONES = {
     cta: 'text-amber-700 dark:text-amber-400',
   },
   sky: {
-    card: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500',
+    card: '!bg-[#F2FBF7] hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500',
     iconBox: '!bg-sky-600 !text-white shadow-sm dark:!bg-sky-600 dark:!text-white',
     tag: 'bg-white/90 text-sky-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-sky-900/80 dark:text-sky-200 dark:border-emerald-800/60',
     title: 'text-sky-800 dark:text-sky-300',
@@ -60,7 +60,7 @@ const REPORT_KPI_TONES = {
     cta: 'text-sky-700 dark:text-sky-400',
   },
   rose: {
-    card: '!bg-rose-100/90 hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500',
+    card: '!bg-[#F2FBF7] hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500',
     iconBox: '!bg-rose-600 !text-white shadow-sm dark:!bg-rose-600 dark:!text-white',
     tag: 'bg-white/90 text-rose-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-rose-900/80 dark:text-rose-200 dark:border-emerald-800/60',
     title: 'text-rose-800 dark:text-rose-300',
@@ -69,7 +69,7 @@ const REPORT_KPI_TONES = {
     cta: 'text-rose-700 dark:text-rose-400',
   },
   violet: {
-    card: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500',
+    card: '!bg-[#F2FBF7] hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs hover:border-emerald-500',
     iconBox: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
     tag: 'bg-white/90 text-purple-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-purple-900/80 dark:text-purple-200 dark:border-emerald-800/60',
     title: 'text-purple-800 dark:text-purple-300',
@@ -145,7 +145,7 @@ export function ReportKpiGrid({ items = [], details = [] }) {
  (e) =>
  e.is_baru === true ||
  (e.status_kepegawaian || '').toLowerCase().includes('baru') ||
- (e.tanggal_masuk || '').includes('2026')
+ (e.tanggal_masuk || '').includes(String(new Date().getFullYear()))
  )
  } else {
  filtered = [...allDetails]
@@ -283,7 +283,7 @@ export function ReportKpiGrid({ items = [], details = [] }) {
  <td className="py-2.5 px-3 font-mono text-slate-400">{idx + 1}</td>
  <td className="py-2.5 px-3">
  <div className="flex items-center gap-2.5">
- <div className={`flex h-8 w-8 items-center justify-center rounded-full font-bold text-[10px] shrink-0 ${isGuru ? 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300' : 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'}`}>
+ <div className={`flex h-8 w-8 items-center justify-center rounded-full font-bold text-[10px] shrink-0 ${isGuru ? 'bg-blue-600 text-white dark:bg-blue-950 dark:text-blue-300' : 'bg-indigo-600 text-white dark:bg-indigo-950 dark:text-indigo-300'}`}>
  {item.nama?.substring(0, 2).toUpperCase() || 'SD'}
  </div>
  <div>
@@ -294,18 +294,18 @@ export function ReportKpiGrid({ items = [], details = [] }) {
  </td>
  <td className="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200">{item.unit || '-'}</td>
  <td className="py-2.5 px-3">
- <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${isGuru ? 'bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300' : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'}`}>
+ <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${isGuru ? 'bg-blue-600 text-white dark:bg-blue-950 dark:text-blue-300' : 'bg-indigo-600 text-white dark:bg-indigo-950 dark:text-indigo-300'}`}>
  {item.jenis_sdm || 'Pegawai'}
  </span>
  </td>
  <td className="py-2.5 px-3 text-slate-700 dark:text-slate-300">{item.jabatan || item.divisi_mapel || '-'}</td>
  <td className="py-2.5 px-3 text-center">
- <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+ <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-emerald-950/40 dark:text-emerald-300">
  {item.status_kepegawaian || 'Tetap'}
  </span>
  </td>
  <td className="py-2.5 px-3 text-center">
- <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${(item.status || '').toLowerCase() === 'aktif' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300'}`}>
+ <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${(item.status || '').toLowerCase() === 'aktif' ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300'}`}>
  {item.status || 'Aktif'}
  </span>
  </td>

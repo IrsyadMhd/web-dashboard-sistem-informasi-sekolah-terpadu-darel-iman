@@ -1,10 +1,13 @@
 import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import HeroUiFilterSelect from '../components/ui/HeroUiFilterSelect'
+import HeroUiModalSelect from '../components/ui/HeroUiModalSelect'
+import PersonAvatar from '../components/ui/PersonAvatar'
+import AppBadge from '../components/app/AppBadge'
+import AppButton from '../components/app/AppButton'
 import {
   KpiStatCard
 } from '../components/app'
-import CustomSelect from "../components/ui/CustomSelect"
 import React, { useState, useMemo, useEffect } from 'react'
 import {
   Navigate
@@ -111,31 +114,6 @@ import {
   Badge
 } from '@/components/ui/badge'
 import {
-  Avatar,
-  AvatarFallback
-} from '@/components/ui/avatar'
-import {
-  Dialog,
-  DialogBody,
-  DialogClose,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle
-} from '@/components/ui/dialog'
-import {
-  AlertDialog
-} from '@/components/ui/alert-dialog'
-import {
-  Backdrop,
-  OverlayWrapper
-} from '@/components/ui/dialog'
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger
-} from '@/components/ui/hover-card'
-import {
   TableRoot,
   TableHeader,
   TableBody,
@@ -144,239 +122,12 @@ import {
   TableCell
 } from '@/components/ui/table'
 import {
-  Pagination
-} from '@/components/ui/pagination'
-import {
   Alert,
   AlertTitle,
   AlertDescription
 } from '@/components/ui/alert'
 import { IconTextarea } from '@/components/ui/IconField'
 import AppModal from '@/components/app/AppModal'
-
-
-
-// ── MODERN CARD TONES (§C HeroUI_Pengaturan_Halaman) ──
-const MODERN_CARD_TONES = {
-  emerald: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-[#E6F8F3] via-[#E6F8F3]/30 to-white dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-emerald-400',
-    glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
-    iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-emerald-800 dark:text-emerald-300',
-    title: 'text-emerald-800 dark:text-emerald-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-emerald-700 dark:text-emerald-400 font-bold',
-    subtext: 'text-emerald-700 dark:text-emerald-400 font-bold',
-    cta: 'text-emerald-700 dark:text-emerald-400 font-bold',
-    divider: 'border-emerald-100 dark:border-emerald-900/60',
-  },
-  blue: {
-    card: 'rounded-[22px] border-2 border-sky-300 dark:border-sky-700/80 bg-gradient-to-b from-[#E0F2FE]/70 via-[#E0F2FE]/20 to-white dark:from-sky-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-sky-400',
-    glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
-    iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-sky-800 dark:text-sky-300',
-    title: 'text-sky-800 dark:text-sky-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-sky-700 dark:text-sky-400 font-bold',
-    subtext: 'text-sky-700 dark:text-sky-400 font-bold',
-    cta: 'text-sky-700 dark:text-sky-400 font-bold',
-    divider: 'border-sky-100 dark:border-sky-900/60',
-  },
-  sky: {
-    card: 'rounded-[22px] border-2 border-sky-300 dark:border-sky-700/80 bg-gradient-to-b from-[#E0F2FE]/70 via-[#E0F2FE]/20 to-white dark:from-sky-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-sky-400',
-    glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
-    iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-sky-800 dark:text-sky-300',
-    title: 'text-sky-800 dark:text-sky-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-sky-700 dark:text-sky-400 font-bold',
-    subtext: 'text-sky-700 dark:text-sky-400 font-bold',
-    cta: 'text-sky-700 dark:text-sky-400 font-bold',
-    divider: 'border-sky-100 dark:border-sky-900/60',
-  },
-  cyan: {
-    card: 'rounded-[22px] border-2 border-teal-300 dark:border-teal-700/80 bg-gradient-to-b from-[#CCFBF1]/70 via-[#CCFBF1]/20 to-white dark:from-teal-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-teal-400',
-    glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
-    iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-teal-800 dark:text-teal-300',
-    title: 'text-teal-800 dark:text-teal-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-teal-700 dark:text-teal-400 font-bold',
-    subtext: 'text-teal-700 dark:text-teal-400 font-bold',
-    cta: 'text-teal-700 dark:text-teal-400 font-bold',
-    divider: 'border-teal-100 dark:border-teal-900/60',
-  },
-  indigo: {
-    card: 'rounded-[22px] border-2 border-indigo-300 dark:border-indigo-700/80 bg-gradient-to-b from-[#E0E7FF]/70 via-[#E0E7FF]/20 to-white dark:from-indigo-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-indigo-400',
-    glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
-    iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-indigo-800 dark:text-indigo-300',
-    title: 'text-indigo-800 dark:text-indigo-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-indigo-700 dark:text-indigo-400 font-bold',
-    subtext: 'text-indigo-700 dark:text-indigo-400 font-bold',
-    cta: 'text-indigo-700 dark:text-indigo-400 font-bold',
-    divider: 'border-indigo-100 dark:border-indigo-900/60',
-  },
-  rose: {
-    card: 'rounded-[22px] border-2 border-rose-300 dark:border-rose-700/80 bg-gradient-to-b from-[#FFE4E6]/70 via-[#FFE4E6]/20 to-white dark:from-rose-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-rose-400',
-    glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
-    iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-rose-800 dark:text-rose-300',
-    title: 'text-rose-800 dark:text-rose-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-rose-700 dark:text-rose-400 font-bold',
-    subtext: 'text-rose-700 dark:text-rose-400 font-bold',
-    cta: 'text-rose-700 dark:text-rose-400 font-bold',
-    divider: 'border-rose-100 dark:border-rose-900/60',
-  },
-  amber: {
-    card: 'rounded-[22px] border-2 border-amber-300 dark:border-amber-700/80 bg-gradient-to-b from-[#FEF3C7]/70 via-[#FEF3C7]/20 to-white dark:from-amber-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-amber-400',
-    glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
-    iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-amber-800 dark:text-amber-300',
-    title: 'text-amber-800 dark:text-amber-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-amber-700 dark:text-amber-400 font-bold',
-    subtext: 'text-amber-700 dark:text-amber-400 font-bold',
-    cta: 'text-amber-700 dark:text-amber-400 font-bold',
-    divider: 'border-amber-100 dark:border-amber-900/60',
-  },
-  violet: {
-    card: 'rounded-[22px] border-2 border-purple-300 dark:border-purple-700/80 bg-gradient-to-b from-[#F3E8FF]/70 via-[#F3E8FF]/20 to-white dark:from-purple-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-purple-400',
-    glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
-    iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-purple-800 dark:text-purple-300',
-    title: 'text-purple-800 dark:text-purple-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-purple-700 dark:text-purple-400 font-bold',
-    subtext: 'text-purple-700 dark:text-purple-400 font-bold',
-    cta: 'text-purple-700 dark:text-purple-400 font-bold',
-    divider: 'border-purple-100 dark:border-purple-900/60',
-  },
-  purple: {
-    card: 'rounded-[22px] border-2 border-purple-300 dark:border-purple-700/80 bg-gradient-to-b from-[#F3E8FF]/70 via-[#F3E8FF]/20 to-white dark:from-purple-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-purple-400',
-    glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
-    iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-purple-800 dark:text-purple-300',
-    title: 'text-purple-800 dark:text-purple-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-purple-700 dark:text-purple-400 font-bold',
-    subtext: 'text-purple-700 dark:text-purple-400 font-bold',
-    cta: 'text-purple-700 dark:text-purple-400 font-bold',
-    divider: 'border-purple-100 dark:border-purple-900/60',
-  },
-  teal: {
-    card: 'rounded-[22px] border-2 border-teal-300 dark:border-teal-700/80 bg-gradient-to-b from-[#CCFBF1]/70 via-[#CCFBF1]/20 to-white dark:from-teal-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-teal-400',
-    glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
-    iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-teal-800 dark:text-teal-300',
-    title: 'text-teal-800 dark:text-teal-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-teal-700 dark:text-teal-400 font-bold',
-    subtext: 'text-teal-700 dark:text-teal-400 font-bold',
-    cta: 'text-teal-700 dark:text-teal-400 font-bold',
-    divider: 'border-teal-100 dark:border-teal-900/60',
-  },
-  slate: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-emerald-200/80',
-    glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
-    iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-slate-800 dark:text-slate-300',
-    title: 'text-slate-800 dark:text-slate-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-slate-700 dark:text-slate-400 font-bold',
-    subtext: 'text-slate-700 dark:text-slate-400 font-bold',
-    cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
-  },
-}
-
-function ModernKpiCard({
-  icon: Icon,
-  title,
-  label,
-  value,
-  subtitle,
-  subtext,
-  description,
-  tag,
-  badge,
-  tone = 'emerald',
-  variant,
-  ctaText,
-  onClick,
-  active = false,
-  isActive = false,
-  className = '',
-  trend,
-  trendText,
-  card,
-  ...props
-}) {
-  return (
-    <KpiStatCard
-      icon={Icon || card?.icon}
-      title={card?.title || title || label}
-      value={card?.formattedValue ?? card?.value ?? value}
-      description={card?.subtext || subtitle || subtext || description || (trendText ? `${trend ? trend + ' ' : ''}${trendText}` : undefined)}
-      badge={card?.badgeText || badge || tag}
-      tone={variant || tone || card?.tone || 'emerald'}
-      ctaText={ctaText || card?.ctaText || card?.footerLabel}
-      onClick={onClick || card?.onClick}
-      className={className}
-      active={active || isActive}
-      trend={trend}
-      trendText={trendText}
-      card={card}
-      {...props}
-    />
-  )
-}
 
 export default function MonitoringTahfizhIbadahNonPesantrenPage() {
   const user = useAuthStore((state) => state.user)
@@ -414,12 +165,41 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
   const [isDetailOpen, setIsDetailOpen] = useState(false)
   const [isVerifyModalOpen, setIsVerifyModalOpen] = useState(false)
   const [teacherNoteInput, setTeacherNoteInput] = useState('')
+  const [verifyStatusInput, setVerifyStatusInput] = useState('verified_teacher')
+
+  // Fetch non-pesantren units
+  const { data: unitsData } = useQuery({
+    queryKey: ['education-units-non-pesantren'],
+    queryFn: () => educationUnitService.getDaftar({ per_page: 100 }),
+  })
+
+  // Filter out Pondok Pesantren units for non-pesantren monitoring view
+  const nonPesantrenUnits = useMemo(() => {
+    const list = unitsData?.data || []
+    return list.filter((u) => {
+      const uName = (u.name || u.nama_unit || '').toUpperCase()
+      const uType = (u.unit_type || u.jenis_unit || '').toUpperCase()
+      return !uName.includes('PESANTREN') && !uType.includes('PESANTREN') && !uName.includes('PONPES')
+    })
+  }, [unitsData])
+
+  // Resolve unit UUID for API queries (backend expects UUID, never unit code like TKIT-01)
+  const resolvedApiUnitId = useMemo(() => {
+    if (isScopedToLedUnit) {
+      return user?.unit_id || undefined
+    }
+    if (!filterUnit) return undefined
+    const matched = nonPesantrenUnits.find(
+      (u) => String(u.id) === String(filterUnit) || (u.code || '').toUpperCase() === String(filterUnit).toUpperCase() || u.name === filterUnit
+    )
+    return matched?.id || undefined
+  }, [isScopedToLedUnit, user?.unit_id, filterUnit, nonPesantrenUnits])
 
   // Query real students list from API
   const { data: studentsApiResponse } = useQuery({
-    queryKey: ['monitoring-tahfizh-students', filterUnit, filterKelas],
+    queryKey: ['monitoring-tahfizh-students', resolvedApiUnitId || 'all', filterKelas],
     queryFn: () => studentService.getDaftar({
-      unit_id: filterUnit || undefined,
+      unit_id: resolvedApiUnitId || undefined,
       per_page: 250,
     }),
   })
@@ -435,13 +215,20 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
     const mapped = rawStudents.map((st) => {
       const tahfizhMeta = st.tahfizh_record || st.tahfizh || {}
       const ibadahMeta = st.mutabaah_record || st.ibadah || {}
+      const stUnitId = st.unit_id || st.education_unit_id || st.unit?.id || st.education_unit?.id || ''
+      const matchedUnit = nonPesantrenUnits.find((u) => String(u.id) === String(stUnitId))
+      const resolvedUnitName = st.unit?.name || st.education_unit?.name || st.unit_name || matchedUnit?.name || (isScopedToLedUnit ? principalUnitName : '-')
+      const resolvedUnitCode = (st.unit?.code || st.education_unit?.code || st.unit_code || matchedUnit?.code || (isScopedToLedUnit ? principalUnitCode : '')).toUpperCase()
       return {
         id: st.id,
         student_name: st.full_name || st.name || st.nama || 'Siswa',
         nis: st.nis || st.metadata?.nis || '-',
-        unit_name: st.unit?.name || st.education_unit?.name || st.unit_name || '-',
-        unit_code: (st.unit?.code || st.education_unit?.code || st.unit_code || '').toUpperCase(),
-        class_name: st.kelas?.name || st.school_class?.name || st.class_name || 'Umum',
+        gender: st.gender || st.jenis_kelamin || st.metadata?.gender || st.metadata?.jenis_kelamin || null,
+        avatar_url: st.avatar_url || st.foto_url || st.foto || null,
+        unit_id: stUnitId,
+        unit_name: resolvedUnitName,
+        unit_code: resolvedUnitCode,
+        class_name: st.kelas?.nama_kelas || st.kelas?.name || st.school_class?.name || st.class_name || 'Umum',
         tahfizh: {
           current_surah: tahfizhMeta.current_surah || tahfizhMeta.surah || '-',
           current_ayat: tahfizhMeta.current_ayat || tahfizhMeta.ayat || '-',
@@ -468,13 +255,16 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
 
     if (isScopedToLedUnit) {
       return mapped.filter((st) => {
+        if (user?.unit_id && st.unit_id && String(st.unit_id) === String(user.unit_id)) {
+          return true
+        }
         const uCode = (st.unit_code || '').toUpperCase()
         const uName = (st.unit_name || '').toUpperCase()
         return uCode.includes(principalUnitCode) || uName.includes(principalUnitCode)
       })
     }
     return mapped
-  }, [studentsApiResponse, isScopedToLedUnit, principalUnitCode])
+  }, [studentsApiResponse, isScopedToLedUnit, principalUnitCode, principalUnitName, nonPesantrenUnits, user?.unit_id])
 
   const handleOpenKpiDetail = (type) => setActiveKpiModal(type)
   const handleCloseKpiModal = () => setActiveKpiModal(null)
@@ -509,7 +299,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(blob)
-    link.download = `laporan-monitoring-tahfizh-non-pesantren-${selectedDate || new Date().toISOString().split('T')[0]}.csv`
+    link.download = `laporan-monitoring-tahfizh-non-pesantren-${new Date().toISOString().split('T')[0]}.csv`
     link.click()
     URL.revokeObjectURL(link.href)
   }
@@ -550,27 +340,11 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(blob)
-    link.download = `laporan-kpi-tahfizh-mutabaah-${selectedDate || new Date().toISOString().split('T')[0]}.csv`
+    link.download = `laporan-kpi-tahfizh-mutabaah-${new Date().toISOString().split('T')[0]}.csv`
     link.click()
     URL.revokeObjectURL(link.href)
     handleCloseKpiModal()
   }
-
-  // Fetch non-pesantren units
-  const { data: unitsData } = useQuery({
-    queryKey: ['education-units-non-pesantren'],
-    queryFn: () => educationUnitService.getDaftar({ per_page: 100 }),
-  })
-
-  // Filter out Pondok Pesantren units for non-pesantren monitoring view
-  const nonPesantrenUnits = useMemo(() => {
-    const list = unitsData?.data || []
-    return list.filter((u) => {
-      const uName = (u.name || u.nama_unit || '').toUpperCase()
-      const uType = (u.unit_type || u.jenis_unit || '').toUpperCase()
-      return !uName.includes('PESANTREN') && !uType.includes('PESANTREN') && !uName.includes('PONPES')
-    })
-  }, [unitsData])
 
   // Extract list of all unique classes with unit code for dropdown (scoped by baseStudents)
   const uniqueClassesWithUnit = useMemo(() => {
@@ -803,13 +577,14 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
 
   const handleVerifyStudent = (student) => {
     setSelectedStudent(student)
+    setVerifyStatusInput(student.verification_status === 'pending' ? 'verified_teacher' : (student.verification_status || 'verified_teacher'))
     setTeacherNoteInput(student.teacher_notes || '')
     setIsVerifyModalOpen(true)
   }
 
   const submitVerification = () => {
     if (!selectedStudent) return
-    selectedStudent.verification_status = 'verified_teacher'
+    selectedStudent.verification_status = verifyStatusInput || 'verified_teacher'
     selectedStudent.teacher_notes = teacherNoteInput
     setIsVerifyModalOpen(false)
     setAlertFeedback({
@@ -841,10 +616,9 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
         {/* MODERN HERO CARD HEADER (§B / §7.7) */}
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="print:hidden">
           <HeroUiHeader
-            title="Monitoring Tahfizh & Mutaba'''ah Siswa Non-Pesantren"
             title="Monitoring Tahfizh & Mutaba'ah Siswa Non-Pesantren"
             subtitle="Pusat pemantauan terpadu setoran tahfizh, amalan ibadah yaumiyyah, kedisiplinan shalat 5 waktu, dan verifikasi guru unit sekolah non-ponpes."
-            badge="Monitoring Lintas Sekolah"
+            badge={isScopedToLedUnit ? (principalUnitName || 'Monitoring Unit') : 'Monitoring Lintas Sekolah'}
             icon={BookHeart}
             actions={
               <button
@@ -876,233 +650,245 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
 
         {/* Master Stats Grid (4 KPI Cards §C + §7.3 — klik untuk drill-down) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <ModernKpiCard
+          <KpiStatCard
             icon={BookOpen}
-            label="Capaian Tahfizh Unit"
+            title="Capaian Tahfizh Unit"
             value={`${kpiStats.totalBaris.toLocaleString('id-ID')} Baris`}
-            subtext={`Rata-rata ${kpiStats.avgJuz} Juz per siswa`}
-            tag="Target 89%"
+            description={`Rata-rata ${kpiStats.avgJuz} Juz per siswa`}
+            badge={kpiStats.totalBaris > 0 ? 'Progres Aktif' : 'Belum Ada Setoran'}
             tone="emerald"
             onClick={() => handleOpenKpiDetail('tahfizh')}
           />
-          <ModernKpiCard
+          <KpiStatCard
             icon={CheckCircle2}
-            label="Kedisiplinan Sholat 5 Waktu"
+            title="Kedisiplinan Sholat 5 Waktu"
             value={kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}
-            subtext="Pelaksanaan Jamaah & Tepat Waktu"
-            tag="Sangat Baik"
+            description="Pelaksanaan Jamaah & Tepat Waktu"
+            badge={kpiStats.avgSholat >= 85 ? 'Sangat Baik' : kpiStats.avgSholat > 0 ? 'Perlu Pembinaan' : 'Belum Tercatat'}
             tone="sky"
             onClick={() => handleOpenKpiDetail('sholat')}
           />
-          <ModernKpiCard
+          <KpiStatCard
             icon={Sparkles}
-            label="Amalan Sunnah & Tilawah"
+            title="Amalan Sunnah & Tilawah"
             value={kpiStats.avgSunnah != null ? `${kpiStats.avgSunnah}%` : '—'}
-            subtext="Dhuha, Tahajud, Tilawah, Dzikir"
-            tag="+5.4% Mgg Ini"
+            description="Dhuha, Tahajud, Tilawah, Dzikir"
+            badge={kpiStats.avgSunnah >= 80 ? 'Rutin' : kpiStats.avgSunnah > 0 ? 'Berkembang' : 'Belum Tercatat'}
             tone="violet"
             onClick={() => handleOpenKpiDetail('sunnah')}
           />
-          <ModernKpiCard
+          <KpiStatCard
             icon={UserCheck}
-            label="Status Verifikasi Log"
+            title="Status Verifikasi Log"
             value={kpiStats.verifiedPercent != null ? `${kpiStats.verifiedPercent}%` : '—'}
-            subtext={kpiStats.totalStudents > 0 ? `Log Terverifikasi (${kpiStats.verifiedTeacherCount}/${kpiStats.totalStudents} Siswa)` : 'Belum ada log siswa'}
-            tag="Aktif"
+            description={kpiStats.totalStudents > 0 ? `Log Terverifikasi (${kpiStats.verifiedTeacherCount}/${kpiStats.totalStudents} Siswa)` : 'Belum ada log siswa'}
+            badge={kpiStats.verifiedTeacherCount > 0 ? 'Terverifikasi' : 'Menunggu'}
             tone="amber"
             onClick={() => handleOpenKpiDetail('verifikasi')}
           />
         </div>
 
         {/* ── CARD PERINGKAT TOP 10 TAHFIZH TERBANYAK & FILTER PER KELAS ── */}
-        <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/60 bg-white p-5 sm:p-6 shadow-sm space-y-5 dark:border-emerald-800/60 dark:bg-[#1B2433]">
+        <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-5 sm:p-6 shadow-sm space-y-5">
           {/* Header Card Top 10 & Filter Controls */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4 dark:border-emerald-800/60">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4">
             {/* Title & Subtitle */}
             <div className="flex items-start sm:items-center gap-3">
-              <div className="flex h-9 w-11 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs shrink-0">
-                <Trophy className="w-6 h-6 text-emerald-600" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm shrink-0">
+                <Trophy className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
                     Top 10 Peringkat Teratas Tahfizh Al-Qur’an
                   </h3>
-                  <Badge color="amber" size="sm" className="font-semibold">Hafalan Terbanyak</Badge>
+                  <AppBadge variant="warning">Hafalan Terbanyak</AppBadge>
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Daftar 10 siswa dengan capaian baris & juz hafalan Al-Qur’an terbanyak
+                  Daftar 10 siswa dengan capaian baris &amp; juz hafalan Al-Qur’an terbanyak
                 </p>
               </div>
             </div>
 
             {/* Filter Controls (Unit & Kelas) */}
-            <div className="flex flex-wrap items-center gap-3 bg-slate-50/80 border border-emerald-200/80 p-2 rounded-xl shrink-0">
-              {/* Unit Sekolah */}
-              <div className="flex items-center gap-2">
-                <label htmlFor="top10-unit-filter" className="text-xs font-semibold text-slate-700 whitespace-nowrap flex items-center gap-1.5">
-                  <Building2 className="w-4 h-4 text-amber-600" /> Unit Sekolah:
-                </label>
-                <div className="relative">
-                  <CustomSelect
-                    id="top10-unit-filter"
-                    value={isScopedToLedUnit ? principalUnitCode : top10UnitFilter}
-                    disabled={isScopedToLedUnit}
-                    onChange={(e) => setTop10UnitFilter(e.target.value)}
-                    className="appearance-none rounded-xl border-2 border-[#b6f6d9] bg-white py-1.5 pl-3 pr-8 text-xs font-bold text-slate-800 focus:border-[#059669] focus:outline-none focus:ring-2 focus:ring-[#059669]/20 transition-all disabled:bg-slate-100 disabled:text-slate-700 disabled:cursor-not-allowed shadow-2xs dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200"
-                  >
-                    {isScopedToLedUnit ? (
-                      <option value={principalUnitCode}>{principalUnitName} (Unit Dipimpin)</option>
-                    ) : (
-                      <>
-                        <option value="">Semua Unit (Lintas Sekolah)</option>
-                        {nonPesantrenUnits.map((u) => (
-                          <option key={u.id} value={u.code || u.name}>
-                            {u.name} ({u.unit_type || 'Sekolah'})
-                          </option>
-                        ))}
-                      </>
-                    )}
-                  </CustomSelect>
-                  <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
-                </div>
-              </div>
+            <div className="flex flex-wrap items-center gap-2.5 bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 p-2 rounded-xl shrink-0">
+              <HeroUiFilterSelect
+                id="top10-unit-filter"
+                value={isScopedToLedUnit ? principalUnitCode : top10UnitFilter}
+                disabled={isScopedToLedUnit}
+                onChange={(val) => setTop10UnitFilter(val)}
+                options={
+                  isScopedToLedUnit
+                    ? [{ value: principalUnitCode, label: `${principalUnitName} (Unit Dipimpin)` }]
+                    : [
+                        { value: '', label: 'Semua Unit (Lintas Sekolah)' },
+                        ...nonPesantrenUnits.map((u) => ({
+                          value: u.code || u.name,
+                          label: `${u.name} (${u.unit_type || 'Sekolah'})`,
+                        })),
+                      ]
+                }
+                placeholder="Semua Unit"
+                icon={Building2}
+                ariaLabel="Filter unit top 10"
+                className="min-w-[190px]"
+                popoverWidth="min-w-[230px]"
+              />
 
-              {/* Separator Line */}
-              <div className="hidden sm:block h-4 w-px bg-slate-200" />
+              <HeroUiFilterSelect
+                id="top10-class-filter"
+                value={top10ClassFilter}
+                onChange={(val) => setTop10ClassFilter(val)}
+                options={[
+                  { value: '', label: 'Semua Kelas' },
+                  ...uniqueClassesWithUnit.map((item) => ({
+                    value: item.className,
+                    label: `${item.className} (${item.unitCode})`,
+                  })),
+                ]}
+                placeholder="Semua Kelas"
+                icon={Filter}
+                searchable={uniqueClassesWithUnit.length > 5}
+                ariaLabel="Filter kelas top 10"
+                className="min-w-[165px]"
+                popoverWidth="min-w-[200px]"
+              />
 
-              {/* Filter Kelas */}
-              <div className="flex items-center gap-2">
-                <label htmlFor="top10-class-filter" className="text-xs font-semibold text-slate-700 whitespace-nowrap flex items-center gap-1.5">
-                  <Filter className="w-4 h-4 text-emerald-600" /> Filter Kelas:
-                </label>
-                <div className="relative">
-                  <CustomSelect
-                    id="top10-class-filter"
-                    value={top10ClassFilter}
-                    onChange={(e) => setTop10ClassFilter(e.target.value)}
-                    className="appearance-none rounded-xl border-2 border-[#b6f6d9] bg-white py-1.5 pl-3 pr-8 text-xs font-bold text-slate-800 focus:border-[#059669] focus:outline-none focus:ring-2 focus:ring-[#059669]/20 transition-all shadow-2xs dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200"
-                  >
-                    <option value="">Semua Kelas</option>
-                    {uniqueClassesWithUnit.map((item) => (
-                      <option key={item.className} value={item.className}>
-                        {item.className} ({item.unitCode})
-                      </option>
-                    ))}
-                  </CustomSelect>
-                  <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
-                </div>
-              </div>
+              {((!isScopedToLedUnit && top10UnitFilter) || top10ClassFilter) && (
+                <AppButton
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    if (!isScopedToLedUnit) setTop10UnitFilter('')
+                    setTop10ClassFilter('')
+                  }}
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Atur Ulang</span>
+                </AppButton>
+              )}
             </div>
           </div>
 
-          {/* Top 3 Featured Winner Cards (Peringkat #1 🥇, #2 🥈, #3 🥉 - Fully Clickable Card) */}
+          {/* Top 3 Featured Winner Cards */}
           {top10TahfizhStudents.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {/* Rank 1 - Gold 🥇 */}
               {rank1Winner ? (
                 <div
                   onClick={() => { setSelectedStudent(rank1Winner); setIsDetailOpen(true) }}
                   className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-4.5 shadow-xs transition-all hover:shadow-md hover:scale-[1.01] cursor-pointer group"
                 >
-                  <div className="absolute top-3 right-3">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 text-white px-2.5 py-0.5 text-xs font-bold shadow-xs">
-                      🥇 Rank #1 Gold
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 text-white px-2.5 py-0.5 text-xs font-bold whitespace-nowrap shadow-xs">
+                      🥇 Peringkat #1
                     </span>
+                    <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300 truncate">{rank1Winner.class_name}</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Avatar size="lg" className="bg-amber-500 text-slate-600 font-bold ring-2 ring-amber-300">
-                      <AvatarFallback>{rank1Winner.student_name.slice(0, 2).toUpperCase()}</AvatarFallback>
-                    </Avatar>
-                    <div className="pr-16">
-                      <p className="font-extrabold text-slate-900 text-sm group-hover:text-amber-700 transition-colors">
+                    <PersonAvatar
+                      name={rank1Winner.student_name}
+                      gender={rank1Winner.gender}
+                      src={rank1Winner.avatar_url}
+                      category="student"
+                      size="lg"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="font-extrabold text-slate-900 dark:text-white text-sm group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors truncate">
                         {rank1Winner.student_name}
                       </p>
-                      <p className="text-xs text-slate-600 font-medium">
-                        NIS: {rank1Winner.nis} • <span className="text-amber-800 font-bold">{rank1Winner.class_name}</span>
+                      <p className="text-xs text-slate-600 dark:text-slate-400 font-medium truncate">
+                        NIS: {rank1Winner.nis}
                       </p>
                     </div>
                   </div>
                   <div className="mt-3 pt-3 border-t border-emerald-200/80 dark:border-emerald-800/80 flex items-center justify-between text-xs">
                     <div>
-                      <span className="text-slate-500">Capaian Hafalan:</span>
-                      <p className="font-extrabold text-amber-900 text-sm">{rank1Winner.tahfizh.total_baris} Baris (Juz {rank1Winner.tahfizh.juz_completed})</p>
+                      <span className="text-slate-500 dark:text-slate-400">Capaian Hafalan:</span>
+                      <p className="font-extrabold text-amber-800 dark:text-amber-300 text-sm">{rank1Winner.tahfizh.total_baris} Baris (Juz {rank1Winner.tahfizh.juz_completed})</p>
                     </div>
-                    <Badge color="emerald" size="sm">
+                    <AppBadge variant="success">
                       {rank1Winner.tahfizh.current_surah}
-                    </Badge>
+                    </AppBadge>
                   </div>
                 </div>
               ) : null}
 
-              {/* Rank 2 - Silver 🥈 */}
               {rank2Winner ? (
                 <div
                   onClick={() => { setSelectedStudent(rank2Winner); setIsDetailOpen(true) }}
                   className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-4.5 shadow-xs transition-all hover:shadow-md hover:scale-[1.01] cursor-pointer group"
                 >
-                  <div className="absolute top-3 right-3">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-600 text-white px-2.5 py-0.5 text-xs font-bold shadow-xs">
-                      🥈 Rank #2 Silver
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-600 text-white px-2.5 py-0.5 text-xs font-bold whitespace-nowrap shadow-xs">
+                      🥈 Peringkat #2
                     </span>
+                    <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300 truncate">{rank2Winner.class_name}</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Avatar size="lg" className="bg-slate-600 text-amber-600 font-bold ring-2 ring-slate-300">
-                      <AvatarFallback>{rank2Winner.student_name.slice(0, 2).toUpperCase()}</AvatarFallback>
-                    </Avatar>
-                    <div className="pr-16">
-                      <p className="font-extrabold text-slate-900 text-sm group-hover:text-slate-700 transition-colors">
+                    <PersonAvatar
+                      name={rank2Winner.student_name}
+                      gender={rank2Winner.gender}
+                      src={rank2Winner.avatar_url}
+                      category="student"
+                      size="lg"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="font-extrabold text-slate-900 dark:text-white text-sm group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors truncate">
                         {rank2Winner.student_name}
                       </p>
-                      <p className="text-xs text-slate-600 font-medium">
-                        NIS: {rank2Winner.nis} • <span className="text-slate-800 font-bold">{rank2Winner.class_name}</span>
+                      <p className="text-xs text-slate-600 dark:text-slate-400 font-medium truncate">
+                        NIS: {rank2Winner.nis}
                       </p>
                     </div>
                   </div>
-                  <div className="mt-3 pt-3 border-t border-emerald-200/80 flex items-center justify-between text-xs">
+                  <div className="mt-3 pt-3 border-t border-emerald-200/80 dark:border-emerald-800/80 flex items-center justify-between text-xs">
                     <div>
-                      <span className="text-slate-500">Capaian Hafalan:</span>
-                      <p className="font-extrabold text-slate-900 text-sm">{rank2Winner.tahfizh.total_baris} Baris (Juz {rank2Winner.tahfizh.juz_completed})</p>
+                      <span className="text-slate-500 dark:text-slate-400">Capaian Hafalan:</span>
+                      <p className="font-extrabold text-slate-900 dark:text-white text-sm">{rank2Winner.tahfizh.total_baris} Baris (Juz {rank2Winner.tahfizh.juz_completed})</p>
                     </div>
-                    <Badge color="sky" size="sm">
+                    <AppBadge variant="info">
                       {rank2Winner.tahfizh.current_surah}
-                    </Badge>
+                    </AppBadge>
                   </div>
                 </div>
               ) : null}
 
-              {/* Rank 3 - Bronze 🥉 */}
               {rank3Winner ? (
                 <div
                   onClick={() => { setSelectedStudent(rank3Winner); setIsDetailOpen(true) }}
-                  className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 bg-white dark:bg-[#1B2433] p-4.5 shadow-xs transition-all hover:shadow-md hover:scale-[1.01] cursor-pointer group"
+                  className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-4.5 shadow-xs transition-all hover:shadow-md hover:scale-[1.01] cursor-pointer group"
                 >
-                  <div className="absolute top-3 right-3">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-orange-600 text-white px-2.5 py-0.5 text-xs font-bold shadow-xs">
-                      🥉 Rank #3 Bronze
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-orange-600 text-white px-2.5 py-0.5 text-xs font-bold whitespace-nowrap shadow-xs">
+                      🥉 Peringkat #3
                     </span>
+                    <span className="text-[11px] font-bold text-orange-700 dark:text-orange-300 truncate">{rank3Winner.class_name}</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Avatar size="lg" className="bg-orange-600 text-white font-bold ring-2 ring-orange-300">
-                      <AvatarFallback>{rank3Winner.student_name.slice(0, 2).toUpperCase()}</AvatarFallback>
-                    </Avatar>
-                    <div className="pr-16">
-                      <p className="font-extrabold text-slate-900 text-sm group-hover:text-orange-700 transition-colors">
+                    <PersonAvatar
+                      name={rank3Winner.student_name}
+                      gender={rank3Winner.gender}
+                      src={rank3Winner.avatar_url}
+                      category="student"
+                      size="lg"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="font-extrabold text-slate-900 dark:text-white text-sm group-hover:text-orange-600 dark:group-hover:text-orange-300 transition-colors truncate">
                         {rank3Winner.student_name}
                       </p>
-                      <p className="text-xs text-slate-600 font-medium">
-                        NIS: {rank3Winner.nis} • <span className="text-orange-900 font-bold">{rank3Winner.class_name}</span>
+                      <p className="text-xs text-slate-600 dark:text-slate-400 font-medium truncate">
+                        NIS: {rank3Winner.nis}
                       </p>
                     </div>
                   </div>
-                  <div className="mt-3 pt-3 border-t border-emerald-200/60 flex items-center justify-between text-xs">
+                  <div className="mt-3 pt-3 border-t border-emerald-200/80 dark:border-emerald-800/80 flex items-center justify-between text-xs">
                     <div>
-                      <span className="text-slate-500">Capaian Hafalan:</span>
-                      <p className="font-extrabold text-orange-950 text-sm">{rank3Winner.tahfizh.total_baris} Baris (Juz {rank3Winner.tahfizh.juz_completed})</p>
+                      <span className="text-slate-500 dark:text-slate-400">Capaian Hafalan:</span>
+                      <p className="font-extrabold text-orange-900 dark:text-orange-300 text-sm">{rank3Winner.tahfizh.total_baris} Baris (Juz {rank3Winner.tahfizh.juz_completed})</p>
                     </div>
-                    <Badge color="violet" size="sm">
+                    <AppBadge variant="purple">
                       {rank3Winner.tahfizh.current_surah}
-                    </Badge>
+                    </AppBadge>
                   </div>
                 </div>
               ) : null}
@@ -1111,55 +897,59 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
 
           {/* Datatable Peringkat #4 s/d #10 */}
           {remainingTopStudents.length > 0 && (
-            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white overflow-hidden">
-              <div className="px-4 py-2.5 bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold uppercase tracking-wider text-xs flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">Peringkat Teratas Berikutnya (#4 s/d #{top10TahfizhStudents.length})</span>
-                <span className="text-xs text-slate-500">Total {top10TahfizhStudents.length} Siswa Terbanyak</span>
+            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] overflow-hidden">
+              <div className="px-4 py-2.5 bg-[#F2FBF7] dark:bg-emerald-950/60 border-b-2 border-emerald-200/90 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-100 font-bold uppercase tracking-wider text-xs flex items-center justify-between">
+                <span>Peringkat Teratas Berikutnya (#4 s/d #{top10TahfizhStudents.length})</span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 normal-case">Total {top10TahfizhStudents.length} Siswa Terbanyak</span>
               </div>
               <TableRoot fullBleed={false}>
-                <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
+                <TableHeader className="bg-[#F2FBF7] dark:bg-emerald-950/70 border-b-2 border-emerald-200/90 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
                   <TableRow>
-                    <TableHead className="py-2.5 px-4 font-semibold text-slate-700 text-xs w-20">Peringkat</TableHead>
-                    <TableHead className="py-2.5 px-4 font-semibold text-slate-700 text-xs">Siswa / NIS</TableHead>
-                    <TableHead className="py-2.5 px-4 font-semibold text-slate-700 text-xs">Kelas / Rombel</TableHead>
-                    <TableHead className="py-2.5 px-4 font-semibold text-slate-700 text-xs">Unit Sekolah</TableHead>
-                    <TableHead className="py-2.5 px-4 font-semibold text-slate-700 text-xs">Surah Terakhir</TableHead>
-                    <TableHead className="py-2.5 px-4 font-semibold text-slate-700 text-xs text-right">Total Hafalan</TableHead>
+                    <TableHead className="py-2.5 px-4 font-semibold text-xs w-20">Peringkat</TableHead>
+                    <TableHead className="py-2.5 px-4 font-semibold text-xs">Siswa / NIS</TableHead>
+                    <TableHead className="py-2.5 px-4 font-semibold text-xs">Kelas / Rombel</TableHead>
+                    <TableHead className="py-2.5 px-4 font-semibold text-xs">Unit Sekolah</TableHead>
+                    <TableHead className="py-2.5 px-4 font-semibold text-xs">Surah Terakhir</TableHead>
+                    <TableHead className="py-2.5 px-4 font-semibold text-xs text-right">Total Hafalan</TableHead>
                   </TableRow>
                 </TableHeader>
-                <TableBody className="divide-y divide-emerald-100/80">
+                <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
                   {remainingTopStudents.map((siswa, idx) => {
                     const rankNum = idx + 4
                     return (
                       <TableRow
                         key={siswa.id}
                         onClick={() => { setSelectedStudent(siswa); setIsDetailOpen(true) }}
-                        className="hover:bg-emerald-50/40 transition-colors cursor-pointer"
+                        className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition-colors cursor-pointer"
                       >
-                        <TableCell className="py-2.5 px-4 font-bold text-slate-600 text-xs">
-                          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 font-extrabold text-xs">
+                        <TableCell className="py-2.5 px-4 font-bold text-xs">
+                          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-white font-extrabold text-xs">
                             #{rankNum}
                           </span>
                         </TableCell>
                         <TableCell className="py-2.5 px-4">
                           <div className="flex items-center gap-2.5">
-                            <Avatar size="sm" className="bg-emerald-50 text-emerald-800 font-bold">
-                              <AvatarFallback>{siswa.student_name.slice(0, 2)}</AvatarFallback>
-                            </Avatar>
+                            <PersonAvatar
+                              name={siswa.student_name}
+                              gender={siswa.gender}
+                              src={siswa.avatar_url}
+                              category="student"
+                              size="sm"
+                            />
                             <div>
-                              <p className="font-semibold text-slate-900 text-xs hover:text-emerald-600">
+                              <p className="font-semibold text-slate-900 dark:text-white text-xs hover:text-emerald-600 dark:hover:text-emerald-400">
                                 {siswa.student_name}
                               </p>
                               <p className="text-xs text-slate-400">NIS: {siswa.nis}</p>
                             </div>
                           </div>
                         </TableCell>
-                        <TableCell className="py-2.5 px-4 text-xs font-medium text-slate-800">{siswa.class_name}</TableCell>
-                        <TableCell className="py-2.5 px-4"><Badge color="cyan" size="sm">{siswa.unit_name}</Badge></TableCell>
-                        <TableCell className="py-2.5 px-4 text-xs text-slate-700">{siswa.tahfizh.current_surah} ({siswa.tahfizh.current_ayat})</TableCell>
+                        <TableCell className="py-2.5 px-4 text-xs font-medium text-slate-800 dark:text-slate-200">{siswa.class_name}</TableCell>
+                        <TableCell className="py-2.5 px-4"><AppBadge variant="info">{siswa.unit_name}</AppBadge></TableCell>
+                        <TableCell className="py-2.5 px-4 text-xs text-slate-700 dark:text-slate-300">{siswa.tahfizh.current_surah} ({siswa.tahfizh.current_ayat})</TableCell>
                         <TableCell className="py-2.5 px-4 text-right">
-                          <span className="font-bold text-emerald-700 text-xs">{siswa.tahfizh.total_baris} Baris</span>
-                          <span className="text-xs text-slate-500 block">Juz {siswa.tahfizh.juz_completed}</span>
+                          <span className="font-bold text-emerald-700 dark:text-emerald-400 text-xs">{siswa.tahfizh.total_baris} Baris</span>
+                          <span className="text-xs text-slate-500 dark:text-slate-400 block">Juz {siswa.tahfizh.juz_completed}</span>
                         </TableCell>
                       </TableRow>
                     )
@@ -1171,9 +961,9 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
         </div>
 
         {/* Toolbar 2 Baris Sesuai Gold Standard Project Rules */}
-        <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-4 sm:p-5 space-y-4 shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
+        <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] shadow-md shadow-emerald-500/10">
           {/* Baris 1: Navigation Tabs & Vivid Gradient Squircle Action Buttons (§H.5) */}
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border-b border-emerald-200/90 dark:border-emerald-800/60 -mx-4 -mt-4 sm:-mx-5 sm:-mt-5 p-4 sm:p-5 mb-4">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border-b border-emerald-200/90 dark:border-emerald-800/60 p-4 sm:p-5">
             <AppTabs
               tabs={[
                 { id: 'rekap', label: 'Daftar Monitoring Siswa', icon: Layers },
@@ -1210,10 +1000,10 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
           </div>
 
           {/* Baris 2: Search Input + Filters + perPage Selector (§7.9 + §J.3) */}
-          <div className="-mx-4 -mb-4 sm:-mx-5 sm:-mb-5 px-4 py-3.5 sm:px-5 border-t border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20">
+          <div className="px-4 py-3.5 sm:px-5 bg-[#F2FBF7] dark:bg-emerald-950/20">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center w-full">
               {/* Search Input */}
-              <div className="sm:col-span-2 lg:col-span-4">
+              <div className="sm:col-span-2 lg:col-span-3">
                 <label htmlFor="mon-search" className="sr-only">Cari siswa, NIS, atau surah</label>
                 <div className="relative flex items-center">
                   <div className="pointer-events-none absolute left-3.5 flex items-center text-slate-400 dark:text-slate-500">
@@ -1225,8 +1015,18 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                     placeholder="Cari siswa, NIS, atau surah..."
                     value={search}
                     onChange={(e) => { setSearch(e.target.value); setPage(1) }}
-                    className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-10 pr-4 text-xs font-bold text-slate-800 placeholder:text-slate-400 transition-all focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs dark:bg-slate-900 dark:text-slate-100"
+                    className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-10 pr-9 text-xs font-bold text-slate-800 placeholder:text-slate-400 transition-all focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs dark:bg-slate-900 dark:text-slate-100"
                   />
+                  {search && (
+                    <button
+                      type="button"
+                      onClick={() => { setSearch(''); setPage(1) }}
+                      aria-label="Hapus pencarian"
+                      className="absolute right-2.5 flex h-5 w-5 items-center justify-center rounded-full text-slate-400 hover:bg-slate-200/70 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200 cursor-pointer"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -1300,7 +1100,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                   </div>
 
                   {/* Select perPage + Reset */}
-                  <div className={`${(search || filterUnit || filterKelas || filterStatus) ? 'lg:col-span-1' : 'lg:col-span-2'}`}>
+                  <div className="lg:col-span-2">
                     <HeroUiFilterSelect
                       value={perPage}
                       onChange={(val) => {
@@ -1322,16 +1122,17 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                     />
                   </div>
 
-                  {(search || filterUnit || filterKelas || filterStatus) && (
+                  {(search || (!isScopedToLedUnit && filterUnit) || filterKelas || filterStatus) && (
                     <div className="lg:col-span-1">
-                      <button
-                        type="button"
-                        onClick={() => { setSearch(''); setFilterUnit(''); setFilterKelas(''); setFilterStatus(''); setPage(1) }}
-                        className="w-full inline-flex items-center justify-center gap-1.5 h-10 rounded-xl border-2 border-emerald-300 bg-emerald-100 hover:bg-emerald-200 px-3 text-xs font-extrabold text-emerald-900 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 dark:text-emerald-200 transition-all active:scale-95 cursor-pointer shadow-xs"
+                      <AppButton
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => { setSearch(''); if (!isScopedToLedUnit) setFilterUnit(''); setFilterKelas(''); setFilterStatus(''); setPage(1) }}
+                        className="w-full h-10"
                       >
                         <RotateCcw className="h-3.5 w-3.5 shrink-0" />
                         <span>Atur Ulang</span>
-                      </button>
+                      </AppButton>
                     </div>
                   )}
                 </div>
@@ -1385,9 +1186,14 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                                       {/* Siswa & Rombel */}
                                       <TableCell className="py-3.5 px-4 align-top sm:align-middle">
                                         <div className="flex items-center gap-3">
-                                          <Avatar size="md" className="bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200 font-bold shrink-0">
-                                            <AvatarFallback>{siswa.student_name.slice(0, 2).toUpperCase()}</AvatarFallback>
-                                          </Avatar>
+                                          <PersonAvatar
+                                            name={siswa.student_name}
+                                            gender={siswa.gender}
+                                            src={siswa.avatar_url}
+                                            category="student"
+                                            size="md"
+                                            className="shrink-0"
+                                          />
                                           <div className="min-w-0">
                                             <p className="font-bold text-slate-900 dark:text-slate-100 text-sm hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer line-clamp-2" onClick={() => { setSelectedStudent(siswa); setIsDetailOpen(true) }}>
                                               {siswa.student_name}
@@ -1398,12 +1204,12 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                                           </div>
                                         </div>
                                         <div className="sm:hidden mt-2 flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-emerald-200/80 dark:border-emerald-800/60">
-                                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
+                                          <AppBadge variant="primary">
                                             {siswa.unit_name}
-                                          </span>
-                                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 tabular-nums">
+                                          </AppBadge>
+                                          <AppBadge variant="secondary" className="tabular-nums">
                                             {siswa.tahfizh.total_baris} baris
-                                          </span>
+                                          </AppBadge>
                                         </div>
                                       </TableCell>
 
@@ -1517,37 +1323,37 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                                   </div>
                                 </div>
 
-                                <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-800 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/60 px-3.5 py-1.5 rounded-xl self-start sm:self-auto shrink-0">
+                                <div className="inline-flex items-center gap-2 text-xs font-bold text-white bg-emerald-600 px-3.5 py-1.5 rounded-xl self-start sm:self-auto shrink-0 shadow-xs">
                                   <span className="font-black">{classTahfizhChartData.length} Rombel</span>
-                                  <span className="text-emerald-600 dark:text-emerald-400">Terdaftar</span>
+                                  <span className="text-emerald-100">Terdaftar</span>
                                 </div>
                               </div>
 
                               {/* Rincian Warna Ringkasan KPI */}
                               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950/40 dark:to-slate-900/60 p-3 flex items-center gap-3">
-                                  <span className="size-3 rounded-full bg-emerald-500 shrink-0 ring-4 ring-emerald-100 dark:ring-emerald-900/50" />
+                                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/30 p-3 flex items-center gap-3">
+                                  <span className="size-3 rounded-full bg-emerald-500 shrink-0 ring-4 ring-emerald-500/20" />
                                   <div className="min-w-0">
                                     <p className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Total Baris Hafalan</p>
                                     <p className="text-sm sm:text-base font-black text-slate-900 dark:text-white tabular-nums">{totalBarisAll.toLocaleString('id-ID')} Baris</p>
                                   </div>
                                 </div>
-                                <div className="rounded-xl border border-sky-200/80 dark:border-sky-800/60 bg-gradient-to-br from-sky-50 to-white dark:from-sky-950/40 dark:to-slate-900/60 p-3 flex items-center gap-3">
-                                  <span className="size-3 rounded-full bg-sky-500 shrink-0 ring-4 ring-sky-100 dark:ring-sky-900/50" />
+                                <div className="rounded-xl border border-sky-200/80 dark:border-sky-800/60 bg-white dark:bg-slate-900/60 p-3 flex items-center gap-3">
+                                  <span className="size-3 rounded-full bg-sky-500 shrink-0 ring-4 ring-sky-500/20" />
                                   <div className="min-w-0">
                                     <p className="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">Rata-rata Capaian</p>
                                     <p className="text-sm sm:text-base font-black text-slate-900 dark:text-white tabular-nums">{avgJuzAll} Juz</p>
                                   </div>
                                 </div>
-                                <div className="rounded-xl border border-teal-200/80 dark:border-teal-800/60 bg-gradient-to-br from-teal-50 to-white dark:from-teal-950/40 dark:to-slate-900/60 p-3 flex items-center gap-3">
-                                  <span className="size-3 rounded-full bg-teal-500 shrink-0 ring-4 ring-teal-100 dark:ring-teal-900/50" />
+                                <div className="rounded-xl border border-teal-200/80 dark:border-teal-800/60 bg-[#F2FBF7] dark:bg-teal-950/30 p-3 flex items-center gap-3">
+                                  <span className="size-3 rounded-full bg-teal-500 shrink-0 ring-4 ring-teal-500/20" />
                                   <div className="min-w-0">
                                     <p className="text-[10px] font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-300">Rombel Aktif Setoran</p>
                                     <p className="text-sm sm:text-base font-black text-slate-900 dark:text-white tabular-nums">{activeRombelCount} / {classTahfizhChartData.length}</p>
                                   </div>
                                 </div>
-                                <div className="rounded-xl border border-violet-200/80 dark:border-violet-800/60 bg-gradient-to-br from-violet-50 to-white dark:from-violet-950/40 dark:to-slate-900/60 p-3 flex items-center gap-3">
-                                  <span className="size-3 rounded-full bg-violet-500 shrink-0 ring-4 ring-violet-100 dark:ring-violet-900/50" />
+                                <div className="rounded-xl border border-violet-200/80 dark:border-violet-800/60 bg-white dark:bg-slate-900/60 p-3 flex items-center gap-3">
+                                  <span className="size-3 rounded-full bg-violet-500 shrink-0 ring-4 ring-violet-500/20" />
                                   <div className="min-w-0">
                                     <p className="text-[10px] font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">Total Santri Terdata</p>
                                     <p className="text-sm sm:text-base font-black text-slate-900 dark:text-white tabular-nums">{totalStudentsAll} Siswa</p>
@@ -1556,7 +1362,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                               </div>
 
                               {/* Chart Visual Container (Horizontal Scroll for 48+ Rombels) */}
-                              <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-900/50 bg-slate-50/40 dark:bg-slate-900/30 p-3 overflow-x-auto shadow-md shadow-emerald-500/10">
+                              <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-900/50 bg-[#F2FBF7] dark:bg-slate-900/30 p-3 overflow-x-auto shadow-md shadow-emerald-500/10">
                                 <div style={{ minWidth: `${tahfizhChartMinWidth}px` }} className="h-80 w-full">
                                   <ResponsiveContainer width="100%" height="100%">
                                     <BarChart data={classTahfizhChartData} margin={{ top: 12, right: 16, left: -8, bottom: 28 }}>
@@ -1658,8 +1464,8 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                                       <div
                                         key={item.className}
                                         className={`rounded-xl border p-2.5 transition-all text-left cursor-pointer ${hasProgress
-                                          ? 'border-emerald-300 bg-gradient-to-br from-emerald-50/90 to-teal-50/40 hover:border-emerald-500 dark:border-emerald-700/80 dark:from-emerald-950/50 dark:to-slate-900/60'
-                                          : 'border-emerald-200/70 bg-slate-50/80 hover:bg-emerald-50/60 dark:border-emerald-800/50 dark:bg-slate-900/40'
+                                          ? 'border-emerald-300 bg-[#F2FBF7] hover:border-emerald-500 dark:border-emerald-700/80 dark:bg-emerald-950/40'
+                                          : 'border-emerald-200/70 bg-white hover:bg-[#F2FBF7] dark:border-emerald-800/50 dark:bg-slate-900/40'
                                           }`}
                                         onClick={() => {
                                           setTop10ClassFilter(item.className)
@@ -1711,31 +1517,31 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                                   </div>
                                 </div>
 
-                                <div className="inline-flex items-center gap-2 text-xs font-bold text-sky-800 dark:text-sky-200 bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/60 px-3.5 py-1.5 rounded-xl self-start sm:self-auto shrink-0">
+                                <div className="inline-flex items-center gap-2 text-xs font-bold text-white bg-sky-600 px-3.5 py-1.5 rounded-xl self-start sm:self-auto shrink-0 shadow-xs">
                                   <span className="font-black">{worshipDisciplineChartData.length} Rombel</span>
-                                  <span className="text-sky-600 dark:text-sky-400">Non-Pesantren</span>
+                                  <span className="text-sky-100">Non-Pesantren</span>
                                 </div>
                               </div>
 
                               {/* Rincian Warna Kedisiplinan Ibadah */}
                               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <div className="rounded-xl border border-sky-200/80 dark:border-sky-800/60 bg-gradient-to-br from-sky-50 to-white dark:from-sky-950/40 dark:to-slate-900/60 p-3 flex items-center justify-between">
+                                <div className="rounded-xl border border-sky-200/80 dark:border-sky-800/60 bg-white dark:bg-slate-900/60 p-3 flex items-center justify-between">
                                   <div className="flex items-center gap-2.5">
-                                    <span className="size-3 rounded-full bg-sky-500 ring-4 ring-sky-100 dark:ring-sky-900/50" />
+                                    <span className="size-3 rounded-full bg-sky-500 ring-4 ring-sky-500/20" />
                                     <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Sholat Wajib 5 Waktu</span>
                                   </div>
                                   <span className="text-sm font-black text-sky-700 dark:text-sky-400 tabular-nums">{avgSholatWajib}%</span>
                                 </div>
-                                <div className="rounded-xl border border-violet-200/80 dark:border-violet-800/60 bg-gradient-to-br from-violet-50 to-white dark:from-violet-950/40 dark:to-slate-900/60 p-3 flex items-center justify-between">
+                                <div className="rounded-xl border border-violet-200/80 dark:border-violet-800/60 bg-white dark:bg-slate-900/60 p-3 flex items-center justify-between">
                                   <div className="flex items-center gap-2.5">
-                                    <span className="size-3 rounded-full bg-violet-500 ring-4 ring-violet-100 dark:ring-violet-900/50" />
+                                    <span className="size-3 rounded-full bg-violet-500 ring-4 ring-violet-500/20" />
                                     <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Sholat Sunnah Dhuha</span>
                                   </div>
                                   <span className="text-sm font-black text-violet-700 dark:text-violet-400 tabular-nums">{avgSholatDhuha}%</span>
                                 </div>
-                                <div className="rounded-xl border border-amber-200/80 dark:border-amber-800/60 bg-gradient-to-br from-amber-50 to-white dark:from-amber-950/40 dark:to-slate-900/60 p-3 flex items-center justify-between">
+                                <div className="rounded-xl border border-amber-200/80 dark:border-amber-800/60 bg-white dark:bg-slate-900/60 p-3 flex items-center justify-between">
                                   <div className="flex items-center gap-2.5">
-                                    <span className="size-3 rounded-full bg-amber-500 ring-4 ring-amber-100 dark:ring-amber-900/50" />
+                                    <span className="size-3 rounded-full bg-amber-500 ring-4 ring-amber-500/20" />
                                     <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Rawatib &amp; Dzikir</span>
                                   </div>
                                   <span className="text-sm font-black text-amber-700 dark:text-amber-400 tabular-nums">{avgRawatib}%</span>
@@ -1743,7 +1549,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                               </div>
 
                               {/* Chart Visual Container */}
-                              <div className="rounded-[22px] border border-sky-100 dark:border-sky-900/50 bg-slate-50/40 dark:bg-slate-900/30 p-3 overflow-x-auto shadow-md shadow-emerald-500/10">
+                              <div className="rounded-[22px] border border-sky-200/80 dark:border-sky-900/50 bg-[#F2FBF7] dark:bg-slate-900/30 p-3 overflow-x-auto shadow-md shadow-emerald-500/10">
                                 <div style={{ minWidth: `${worshipChartMinWidth}px` }} className="h-80 w-full">
                                   <ResponsiveContainer width="100%" height="100%">
                                     <BarChart data={worshipDisciplineChartData} margin={{ top: 12, right: 16, left: -8, bottom: 28 }}>
@@ -1785,7 +1591,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                                                   <p className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                                                     <CheckCircle2 className="w-4 h-4 text-sky-600" /> {label}
                                                   </p>
-                                                  <span className="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full">{data.studentCount} Siswa</span>
+                                                  <span className="text-[10px] bg-slate-800 text-white px-2 py-0.5 rounded-full font-bold">{data.studentCount} Siswa</span>
                                                 </div>
                                                 <div className="space-y-1.5 text-slate-700 dark:text-slate-300">
                                                   <p className="flex justify-between gap-4">
@@ -1838,10 +1644,10 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                               </div>
 
                               {/* Dynamic Summary Note */}
-                              <div className="rounded-xl border border-sky-200/80 dark:border-sky-800/60 bg-sky-50/70 dark:bg-sky-950/30 p-3.5 text-xs text-sky-900 dark:text-sky-200 flex items-start gap-2.5">
+                              <div className="rounded-xl border border-sky-200/80 dark:border-sky-800/60 bg-[#F2FBF7] dark:bg-sky-950/30 p-3.5 text-xs text-slate-700 dark:text-sky-200 flex items-start gap-2.5">
                                 <Info className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
                                 <div>
-                                  <span className="font-bold block mb-0.5">Catatan Lingkup Ibadah Siswa Non-Pesantren:</span>
+                                  <span className="font-bold text-slate-900 dark:text-white block mb-0.5">Catatan Lingkup Ibadah Siswa Non-Pesantren:</span>
                                   Evaluasi ibadah mencakup Sholat Fardhu 5 Waktu dan Sholat Sunnah Harian (Dhuha &amp; Rawatib). Sholat Sunnah Malam (Tahajud) dikecualikan karena siswa non-pesantren tinggal di rumah bersama orang tua/wali murid (bukan di dalam asrama pondok pesantren).
                                 </div>
                               </div>
@@ -1867,17 +1673,17 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                                 </div>
 
                                 <div className="grid grid-cols-2 gap-2.5">
-                                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 dark:bg-emerald-950/40 px-3 py-2 flex items-center gap-2">
+                                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/40 px-3 py-2 flex items-center gap-2">
                                     <span className="size-2.5 rounded-full bg-emerald-500 shrink-0" />
                                     <span className="text-[11px] font-bold text-emerald-900 dark:text-emerald-200">Setoran Tahfizh</span>
                                   </div>
-                                  <div className="rounded-xl border border-sky-200/80 dark:border-sky-800/60 bg-sky-50/60 dark:bg-sky-950/40 px-3 py-2 flex items-center gap-2">
+                                  <div className="rounded-xl border border-sky-200/80 dark:border-sky-800/60 bg-white dark:bg-sky-950/40 px-3 py-2 flex items-center gap-2">
                                     <span className="size-2.5 rounded-full bg-sky-500 shrink-0" />
                                     <span className="text-[11px] font-bold text-sky-900 dark:text-sky-200">Kedisiplinan Ibadah (%)</span>
                                   </div>
                                 </div>
 
-                                <div className="h-72 w-full rounded-2xl border border-emerald-100 dark:border-emerald-900/50 bg-slate-50/40 dark:bg-slate-900/30 p-3">
+                                <div className="h-72 w-full rounded-2xl border border-emerald-200/80 dark:border-emerald-900/50 bg-[#F2FBF7] dark:bg-slate-900/30 p-3">
                                   <ResponsiveContainer width="100%" height="100%">
                                     <AreaChart data={weeklyProgressChartData} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
                                       <defs>
@@ -1935,13 +1741,13 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                                         Perbandingan Capaian Antar Unit Non-Pesantren
                                       </h3>
                                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                        Rata-rata Juz Al-Qur'an &amp; Persentase Mutaba'ah di TKIT, SDIT, SMPIT, SMAIT
+                                        Rata-rata Juz Al-Qur&apos;an &amp; Persentase Mutaba&apos;ah {isScopedToLedUnit && principalUnitName ? `di ${principalUnitName}` : 'per unit pendidikan non-pesantren'}
                                       </p>
                                     </div>
                                   </div>
                                 </div>
 
-                                <div className="h-72 w-full rounded-2xl border border-violet-100 dark:border-violet-900/50 bg-slate-50/40 dark:bg-slate-900/30 p-3">
+                                <div className="h-72 w-full rounded-2xl border border-violet-200/80 dark:border-violet-900/50 bg-[#F2FBF7] dark:bg-slate-900/30 p-3">
                                   <ResponsiveContainer width="100%" height="100%">
                                     <BarChart data={unitComparisonChartData} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
                                       <defs>
@@ -1976,7 +1782,7 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                                 {unitComparisonChartData.length > 0 && (
                                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
                                     {unitComparisonChartData.map((u) => (
-                                      <div key={u.unit} className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-slate-900/50 p-2.5">
+                                      <div key={u.unit} className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-slate-900/50 p-2.5">
                                         <p className="text-[11px] font-black text-slate-900 dark:text-white truncate">{u.unit}</p>
                                         <p className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 mt-0.5">{u.tahfizh_avg_juz} Juz Avg</p>
                                         <p className="text-[10px] font-bold text-sky-700 dark:text-sky-400">{u.ibadah_pct}% Ibadah ({u.studentCount})</p>
@@ -1992,48 +1798,50 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
 
                       {/* TAB CONTENT 3: Verifikasi Log Harian Guru */}
                       {activeTab === 'verification' && (
-                        <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/60 bg-white p-5 shadow-sm space-y-4">
+                        <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-5 shadow-sm space-y-4">
                           <div>
-                            <h3 className="text-base font-semibold text-slate-900">Portal Verifikasi & Catatan Pembimbing Guru</h3>
-                            <p className="text-xs text-slate-500">Daftar entri mutaba'ah & setoran siswa yang membutuhkan respon / masukan guru</p>
+                            <h3 className="text-base font-semibold text-slate-900 dark:text-white">Portal Verifikasi &amp; Catatan Pembimbing Guru</h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400">Daftar entri mutaba'ah &amp; setoran siswa yang membutuhkan respon / masukan guru</p>
                           </div>
                           <div className="space-y-3">
                             {filteredStudents.map((st) => (
-                              <div key={st.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 hover:bg-emerald-50/40 transition-colors">
+                              <div key={st.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-slate-900/40 hover:border-emerald-400 transition-colors">
                                 <div className="flex items-start gap-3">
-                                  <Avatar size="md" className="bg-emerald-100 text-emerald-800 font-bold">
-                                    <AvatarFallback>{st.student_name.slice(0, 2)}</AvatarFallback>
-                                  </Avatar>
+                                  <PersonAvatar
+                                    name={st.student_name}
+                                    gender={st.gender}
+                                    src={st.avatar_url}
+                                    category="student"
+                                    size="md"
+                                  />
                                   <div>
-                                    <div className="flex items-center gap-2">
-                                      <span className="font-semibold text-slate-900 text-sm">{st.student_name}</span>
-                                      <Badge color="blue" size="sm">{st.class_name}</Badge>
+                                    <div className="flex flex-wrap items-center gap-2">
+                                      <span className="font-semibold text-slate-900 dark:text-white text-sm">{st.student_name}</span>
+                                      <AppBadge variant="info">{st.class_name}</AppBadge>
                                     </div>
-                                    <p className="text-xs text-slate-600 mt-1">
-                                      Hafalan: <span className="font-medium text-emerald-700">{st.tahfizh.current_surah} ({st.tahfizh.current_ayat})</span> • Sholat 5 Waktu: <span className="font-medium text-sky-700">{st.ibadah.sholat_5_waktu}%</span>
+                                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                                      Hafalan: <span className="font-medium text-emerald-700 dark:text-emerald-400">{st.tahfizh.current_surah} ({st.tahfizh.current_ayat})</span> • Sholat 5 Waktu: <span className="font-medium text-sky-700 dark:text-sky-400">{st.ibadah.sholat_5_waktu}%</span>
                                     </p>
-                                    <p className="text-xs text-slate-500 italic mt-1">
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 italic mt-1">
                                       "{st.teacher_notes || 'Belum ada catatan pembimbing'}"
                                     </p>
                                   </div>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                  <Button
+                                  <AppButton
                                     variant="ghost"
                                     size="sm"
-                                    className="text-slate-600 hover:bg-slate-200"
                                     onClick={() => { setSelectedStudent(st); setIsDetailOpen(true) }}
                                   >
                                     Lihat Log
-                                  </Button>
-                                  <Button
+                                  </AppButton>
+                                  <AppButton
                                     variant="primary"
                                     size="sm"
-                                    className="bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl h-9 px-4 text-sm font-medium"
                                     onClick={() => handleVerifyStudent(st)}
                                   >
                                     <Check className="w-4 h-4 mr-1" /> Verifikasi
-                                  </Button>
+                                  </AppButton>
                                 </div>
                               </div>
                             ))}
@@ -2045,81 +1853,74 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                       {selectedStudent && (
                         <AppModal
                           isOpen={isDetailOpen}
-                          onOpenChange={setIsDetailOpen}
-                          className="w-full max-w-xl"
-                        >
-                          <DialogHeader className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4">
-                            <div>
-                              <DialogTitle className="text-lg font-bold text-slate-900">
-                                Detail Monitoring Siswa: {selectedStudent.student_name}
-                              </DialogTitle>
-                              <DialogDescription className="text-xs text-slate-500 dark:text-slate-400">
-                                NIS: {selectedStudent.nis} • {selectedStudent.unit_name} ({selectedStudent.class_name})
-                              </DialogDescription>
+                          onClose={() => setIsDetailOpen(false)}
+                          title={`Detail Monitoring Siswa: ${selectedStudent.student_name}`}
+                          description={`NIS: ${selectedStudent.nis} • ${selectedStudent.unit_name} (${selectedStudent.class_name})`}
+                          icon={BookHeart}
+                          maxWidth="max-w-xl"
+                          footer={
+                            <div className="flex justify-end gap-2">
+                              <AppButton variant="danger" size="sm" onClick={() => setIsDetailOpen(false)}>
+                                Tutup
+                              </AppButton>
+                              <AppButton
+                                variant="primary"
+                                size="sm"
+                                onClick={() => { setIsDetailOpen(false); handleVerifyStudent(selectedStudent) }}
+                              >
+                                Beri Verifikasi / Catatan
+                              </AppButton>
                             </div>
-                          </DialogHeader>
-
-                          <DialogBody className="space-y-4">
+                          }
+                        >
+                          <div className="space-y-4">
                             {/* Ringkasan Tahfizh */}
-                            <div className="rounded-xl bg-emerald-50/60 p-4 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2">
+                            <div className="rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 p-4 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2">
                               <div className="flex items-center justify-between">
-                                <span className="font-semibold text-emerald-900 text-sm flex items-center gap-1.5">
-                                  <BookOpen className="w-4 h-4 text-emerald-600" /> Tahfizh Al-Qur'an
+                                <span className="font-semibold text-emerald-900 dark:text-emerald-200 text-sm flex items-center gap-1.5">
+                                  <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> Tahfizh Al-Qur'an
                                 </span>
-                                <Badge color="emerald" size="sm">Capaian: Juz {selectedStudent.tahfizh.juz_completed}</Badge>
+                                <AppBadge variant="success">Capaian: Juz {selectedStudent.tahfizh.juz_completed}</AppBadge>
                               </div>
-                              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs text-slate-700">
-                                <div><span className="text-slate-500">Surah Terakhir:</span> <p className="font-semibold">{selectedStudent.tahfizh.current_surah}</p></div>
-                                <div><span className="text-slate-500">Ayat:</span> <p className="font-semibold">{selectedStudent.tahfizh.current_ayat}</p></div>
+                              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs text-slate-700 dark:text-slate-300">
+                                <div><span className="text-slate-500 dark:text-slate-400">Surah Terakhir:</span> <p className="font-semibold text-slate-900 dark:text-white">{selectedStudent.tahfizh.current_surah}</p></div>
+                                <div><span className="text-slate-500 dark:text-slate-400">Ayat:</span> <p className="font-semibold text-slate-900 dark:text-white">{selectedStudent.tahfizh.current_ayat}</p></div>
                                 <div>
-                                  <span className="text-slate-500">Kelancaran:</span>{' '}
-                                  <p className={selectedStudent.tahfizh.kelancaran === 'Belum dinilai' ? 'italic text-slate-400 font-normal' : 'font-semibold text-emerald-700'}>
+                                  <span className="text-slate-500 dark:text-slate-400">Kelancaran:</span>{' '}
+                                  <p className={selectedStudent.tahfizh.kelancaran === 'Belum dinilai' ? 'italic text-slate-400 font-normal' : 'font-semibold text-emerald-700 dark:text-emerald-400'}>
                                     {selectedStudent.tahfizh.kelancaran}
                                   </p>
                                 </div>
-                                <div><span className="text-slate-500">Total Hafalan:</span> <p className="font-semibold">{selectedStudent.tahfizh.total_baris} Baris</p></div>
-                                <div><span className="text-slate-500">Target Unit:</span> <p className="font-semibold">Juz {selectedStudent.tahfizh.target_juz}</p></div>
-                                <div><span className="text-slate-500">Setoran Terakhir:</span> <p className="font-semibold">{selectedStudent.tahfizh.last_setoran}</p></div>
+                                <div><span className="text-slate-500 dark:text-slate-400">Total Hafalan:</span> <p className="font-semibold text-slate-900 dark:text-white">{selectedStudent.tahfizh.total_baris} Baris</p></div>
+                                <div><span className="text-slate-500 dark:text-slate-400">Target Unit:</span> <p className="font-semibold text-slate-900 dark:text-white">Juz {selectedStudent.tahfizh.target_juz}</p></div>
+                                <div><span className="text-slate-500 dark:text-slate-400">Setoran Terakhir:</span> <p className="font-semibold text-slate-900 dark:text-white">{selectedStudent.tahfizh.last_setoran}</p></div>
                               </div>
                             </div>
 
                             {/* Ringkasan Mutabaah Ibadah */}
-                            <div className="rounded-xl bg-sky-50/60 p-4 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2">
+                            <div className="rounded-xl bg-white dark:bg-slate-900/60 p-4 border border-sky-200/80 dark:border-sky-800/60 space-y-2">
                               <div className="flex items-center justify-between">
-                                <span className="font-semibold text-sky-900 text-sm flex items-center gap-1.5">
-                                  <BookHeart className="w-4 h-4 text-sky-600" /> Mutaba'ah Ibadah Harian
+                                <span className="font-semibold text-sky-900 dark:text-sky-200 text-sm flex items-center gap-1.5">
+                                  <BookHeart className="w-4 h-4 text-sky-600 dark:text-sky-400" /> Mutaba'ah Ibadah Harian
                                 </span>
-                                <Badge color="sky" size="sm">Sholat 5 Waktu: {selectedStudent.ibadah.sholat_5_waktu}%</Badge>
+                                <AppBadge variant="info">Sholat 5 Waktu: {selectedStudent.ibadah.sholat_5_waktu}%</AppBadge>
                               </div>
-                              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs text-slate-700">
-                                <div><span className="text-slate-500">Sholat Dhuha:</span> <p className="font-semibold">{selectedStudent.ibadah.sholat_dhuha}%</p></div>
-                                <div><span className="text-slate-500">Sholat Tahajud:</span> <p className="font-semibold">{selectedStudent.ibadah.tahajud}%</p></div>
-                                <div><span className="text-slate-500">Tilawah Harian:</span> <p className="font-semibold">{selectedStudent.ibadah.tilawah_harian}</p></div>
-                                <div><span className="text-slate-500">Dzikir Pagi/Petang:</span> <p className="font-semibold">{selectedStudent.ibadah.dzikir_pagi_petang}%</p></div>
-                                <div><span className="text-slate-500">Puasa Sunnah:</span> <p className="font-semibold">{selectedStudent.ibadah.puasa_sunnah}%</p></div>
-                                <div><span className="text-slate-500">Infaq/Sedekah:</span> <p className="font-semibold">{selectedStudent.ibadah.infaq}%</p></div>
+                              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs text-slate-700 dark:text-slate-300">
+                                <div><span className="text-slate-500 dark:text-slate-400">Sholat Dhuha:</span> <p className="font-semibold text-slate-900 dark:text-white">{selectedStudent.ibadah.sholat_dhuha}%</p></div>
+                                <div><span className="text-slate-500 dark:text-slate-400">Sholat Tahajud:</span> <p className="font-semibold text-slate-900 dark:text-white">{selectedStudent.ibadah.tahajud}%</p></div>
+                                <div><span className="text-slate-500 dark:text-slate-400">Tilawah Harian:</span> <p className="font-semibold text-slate-900 dark:text-white">{selectedStudent.ibadah.tilawah_harian}</p></div>
+                                <div><span className="text-slate-500 dark:text-slate-400">Dzikir Pagi/Petang:</span> <p className="font-semibold text-slate-900 dark:text-white">{selectedStudent.ibadah.dzikir_pagi_petang}%</p></div>
+                                <div><span className="text-slate-500 dark:text-slate-400">Puasa Sunnah:</span> <p className="font-semibold text-slate-900 dark:text-white">{selectedStudent.ibadah.puasa_sunnah}%</p></div>
+                                <div><span className="text-slate-500 dark:text-slate-400">Infaq/Sedekah:</span> <p className="font-semibold text-slate-900 dark:text-white">{selectedStudent.ibadah.infaq}%</p></div>
                               </div>
                             </div>
 
                             {/* Catatan Pembimbing Guru */}
-                            <div className="rounded-xl bg-slate-50 p-4 border border-emerald-200/80 dark:border-emerald-800/60">
-                              <span className="font-semibold text-slate-900 text-xs">Catatan Pembimbing / Wali Kelas:</span>
-                              <p className="text-xs text-slate-600 mt-1 italic">{selectedStudent.teacher_notes || 'Belum ada catatan.'}</p>
+                            <div className="rounded-xl bg-[#F2FBF7] dark:bg-slate-900/50 p-4 border border-emerald-200/80 dark:border-emerald-800/60">
+                              <span className="font-semibold text-slate-900 dark:text-white text-xs">Catatan Pembimbing / Wali Kelas:</span>
+                              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 italic">{selectedStudent.teacher_notes || 'Belum ada catatan.'}</p>
                             </div>
-                          </DialogBody>
-
-                          <DialogFooter className="flex justify-end gap-2 pt-4 border-t border-emerald-200/80">
-                            <button
-                              type="button"
-                              onClick={() => setIsDetailOpen(false)}
-                              className="inline-flex items-center gap-2 rounded-xl bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-700 hover:bg-rose-100 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-300 px-4 py-2 text-xs font-bold transition-all active:scale-95 cursor-pointer"
-                            >
-                              <span>Tutup</span>
-                            </button>
-                            <Button variant="primary" size="sm" className="bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl h-9 px-4 text-sm font-medium" onClick={() => { setIsDetailOpen(false); handleVerifyStudent(selectedStudent) }}>
-                              Beri Verifikasi / Catatan
-                            </Button>
-                          </DialogFooter>
+                          </div>
                         </AppModal>
                       )}
 
@@ -2127,293 +1928,267 @@ export default function MonitoringTahfizhIbadahNonPesantrenPage() {
                       {selectedStudent && (
                         <AppModal
                           isOpen={isVerifyModalOpen}
-                          onOpenChange={setIsVerifyModalOpen}
-                          className="w-full max-w-xl"
-                        >
-                          <DialogHeader className="border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3">
-                            <DialogTitle className="text-base font-bold text-slate-900">
-                              Verifikasi & Form Catatan Pembimbing
-                            </DialogTitle>
-                            <DialogDescription className="text-xs text-slate-500 dark:text-slate-400">
-                              Siswa: <span className="font-semibold text-slate-800">{selectedStudent.student_name}</span> ({selectedStudent.class_name})
-                            </DialogDescription>
-                          </DialogHeader>
-
-                          <DialogBody className="space-y-3">
-                            <div>
-                              <label className="block text-xs font-medium text-slate-700 mb-1">Status Verifikasi Guru</label>
-                              <CustomSelect className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-xs transition-all focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none">
-                                <option value="verified_teacher">Disetujui & Diverifikasi (Lancar/Sesuai)</option>
-                                <option value="pending">Perlu Pengulangan / Evaluasi</option>
-                              </CustomSelect>
+                          onClose={() => setIsVerifyModalOpen(false)}
+                          title="Verifikasi & Form Catatan Pembimbing"
+                          description={`Siswa: ${selectedStudent.student_name} (${selectedStudent.class_name})`}
+                          icon={UserCheck}
+                          maxWidth="max-w-xl"
+                          footer={
+                            <div className="flex justify-end gap-2">
+                              <AppButton variant="danger" size="sm" onClick={() => setIsVerifyModalOpen(false)}>
+                                Batal
+                              </AppButton>
+                              <AppButton variant="primary" size="sm" onClick={submitVerification}>
+                                Simpan Verifikasi
+                              </AppButton>
                             </div>
+                          }
+                        >
+                          <div className="space-y-4">
+                            <HeroUiModalSelect
+                              label="Status Verifikasi Guru"
+                              value={verifyStatusInput}
+                              onChange={setVerifyStatusInput}
+                              icon={ShieldCheck}
+                              options={[
+                                { value: 'verified_teacher', label: 'Disetujui & Diverifikasi (Lancar/Sesuai)' },
+                                { value: 'pending', label: 'Perlu Pengulangan / Evaluasi' },
+                              ]}
+                            />
 
                             <div>
-                              <label className="block text-xs font-medium text-slate-700 mb-1">Catatan Pembimbing / Ustadz Wali Kelas</label>
+                              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Catatan Pembimbing / Ustadz Wali Kelas</label>
                               <IconTextarea
                                 rows={4}
                                 value={teacherNoteInput}
                                 onChange={(e) => setTeacherNoteInput(e.target.value)}
                                 placeholder="Tuliskan catatan apresiasi, masukan tajwid, makhraj, atau motivasi ibadah harian..."
-                                className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white p-3 text-xs sm:text-sm text-slate-800 focus:border-emerald-200/80 focus:outline-none"
+                                className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 p-3 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:outline-none"
                               />
                             </div>
-                          </DialogBody>
-
-                          <DialogFooter className="flex justify-end gap-2 pt-3 border-t border-emerald-200/80">
-                            <button
-                              type="button"
-                              onClick={() => setIsVerifyModalOpen(false)}
-                              className="inline-flex items-center gap-2 rounded-xl bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-700 hover:bg-rose-100 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-300 px-4 py-2 text-xs font-bold transition-all active:scale-95 cursor-pointer"
-                            >
-                              <span>Batal</span>
-                            </button>
-                            <Button variant="primary" size="sm" className="rounded-xl font-bold cursor-pointer" onClick={submitVerification}>
-                              Simpan Verifikasi
-                            </Button>
-                          </DialogFooter>
+                          </div>
                         </AppModal>
                       )}
 
-                      {/* Modal Detail Master KPI (Dialog HeroUI Sesuai /docs/read/PROMPT/HEROUI_DIALOG_COMPONENT.md - 100% Dynamic Data) */}
+                      {/* Modal Detail Master KPI (HeroUI AppModal Declarative - 100% Dynamic Data) */}
                       {activeKpiModal && (
                         <AppModal
                           isOpen={Boolean(activeKpiModal)}
-                          onOpenChange={(isOpen) => !isOpen && handleCloseKpiModal()}
-                          className="w-full max-w-xl max-h-[85vh] overflow-y-auto"
+                          onClose={handleCloseKpiModal}
+                          title={
+                            activeKpiModal === 'tahfizh'
+                              ? 'Detail Capaian Tahfizh Unit'
+                              : activeKpiModal === 'sholat'
+                                ? 'Detail Kedisiplinan Sholat 5 Waktu'
+                                : activeKpiModal === 'sunnah'
+                                  ? 'Detail Amalan Sunnah & Tilawah Harian'
+                                  : 'Detail Status Verifikasi Log Mutaba’ah'
+                          }
+                          badge={
+                            activeKpiModal === 'tahfizh'
+                              ? (kpiStats.totalBaris > 0 ? 'Progres Aktif' : 'Belum Ada Setoran')
+                              : activeKpiModal === 'sholat'
+                                ? (kpiStats.avgSholat >= 85 ? 'Sangat Baik' : kpiStats.avgSholat > 0 ? 'Perlu Pembinaan' : 'Belum Tercatat')
+                                : activeKpiModal === 'sunnah'
+                                  ? (kpiStats.avgSunnah >= 80 ? 'Rutin' : kpiStats.avgSunnah > 0 ? 'Berkembang' : 'Belum Tercatat')
+                                  : (kpiStats.verifiedTeacherCount > 0 ? 'Terverifikasi' : 'Menunggu')
+                          }
+                          description={
+                            activeKpiModal === 'tahfizh'
+                              ? `Rekapitulasi pencapaian baris hafalan, target juz, dan distribusi setoran di ${principalUnitName} (${kpiStats.totalStudents} Siswa)`
+                              : activeKpiModal === 'sholat'
+                                ? `Tingkat partisipasi pelaksanaan sholat fardhu berjamaah dan tepat waktu di ${principalUnitName}`
+                                : activeKpiModal === 'sunnah'
+                                  ? `Rutinitas amalan sunnah, Sholat Dhuha, Tahajud, Tilawah, Dzikir Pagi/Petang, & Infaq di ${principalUnitName}`
+                                  : `Status persetujuan dan validasi catatan mutabaah harian siswa oleh Wali Kelas di ${principalUnitName}`
+                          }
+                          icon={
+                            activeKpiModal === 'tahfizh'
+                              ? BookOpen
+                              : activeKpiModal === 'sholat'
+                                ? CheckCircle2
+                                : activeKpiModal === 'sunnah'
+                                  ? Sparkles
+                                  : UserCheck
+                          }
+                          maxWidth="max-w-xl"
+                          footer={
+                            <div className="flex justify-end gap-2">
+                              <AppButton variant="danger" size="sm" onClick={handleCloseKpiModal}>
+                                Tutup
+                              </AppButton>
+                              <AppButton variant="primary" size="sm" onClick={handleDownloadKpiReport}>
+                                Unduh Laporan KPI
+                              </AppButton>
+                            </div>
+                          }
                         >
                           {/* KPI 1: Capaian Tahfizh Unit */}
                           {activeKpiModal === 'tahfizh' && (
-                            <>
-                              <DialogHeader className="border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3.5">
-                                <DialogTitle className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                                  <BookOpen className="w-5 h-5 text-white" />
-                                  Detail Capaian Tahfizh Unit
-                                  <Badge color="emerald" size="sm">Target 89%</Badge>
-                                </DialogTitle>
-                                <DialogDescription className="text-xs text-slate-500">
-                                  Rekapitulasi pencapaian baris hafalan, target juz, dan distribusi setoran di {principalUnitName} ({kpiStats.totalStudents} Siswa)
-                                </DialogDescription>
-                              </DialogHeader>
-
-                              <DialogBody className="space-y-4 text-xs sm:text-sm">
-                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 p-3 text-center">
-                                    <span className="text-xs font-medium text-emerald-700 block">Total Baris Setoran</span>
-                                    <span className="text-lg font-extrabold text-emerald-900">{kpiStats.totalBaris.toLocaleString('id-ID')} Baris</span>
-                                  </div>
-                                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/70 p-3 text-center">
-                                    <span className="text-xs font-medium text-sky-700 block">Rata-rata per Siswa</span>
-                                    <span className="text-lg font-extrabold text-sky-900">{kpiStats.avgJuz} Juz</span>
-                                  </div>
-                                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-violet-50/70 p-3 text-center">
-                                    <span className="text-xs font-medium text-violet-700 block">Total Siswa Terdaftar</span>
-                                    <span className="text-lg font-extrabold text-violet-900">{kpiStats.totalStudents} Siswa</span>
-                                  </div>
-                                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/70 p-3 text-center">
-                                    <span className="text-xs font-medium text-amber-700 block">Capaian Target</span>
-                                    <span className="text-lg font-extrabold text-amber-900">{kpiStats.verifiedPercent}%</span>
-                                  </div>
+                            <div className="space-y-4 text-xs sm:text-sm">
+                              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/30 p-3 text-center">
+                                  <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300 block">Total Baris Setoran</span>
+                                  <span className="text-lg font-extrabold text-emerald-900 dark:text-white">{kpiStats.totalBaris.toLocaleString('id-ID')} Baris</span>
                                 </div>
+                                <div className="rounded-xl border border-sky-200/80 dark:border-sky-800/60 bg-white dark:bg-slate-900/60 p-3 text-center">
+                                  <span className="text-xs font-medium text-sky-700 dark:text-sky-300 block">Rata-rata per Siswa</span>
+                                  <span className="text-lg font-extrabold text-sky-900 dark:text-white">{kpiStats.avgJuz} Juz</span>
+                                </div>
+                                <div className="rounded-xl border border-violet-200/80 dark:border-violet-800/60 bg-white dark:bg-slate-900/60 p-3 text-center">
+                                  <span className="text-xs font-medium text-violet-700 dark:text-violet-300 block">Total Siswa Terdaftar</span>
+                                  <span className="text-lg font-extrabold text-violet-900 dark:text-white">{kpiStats.totalStudents} Siswa</span>
+                                </div>
+                                <div className="rounded-xl border border-amber-200/80 dark:border-amber-800/60 bg-white dark:bg-slate-900/60 p-3 text-center">
+                                  <span className="text-xs font-medium text-amber-700 dark:text-amber-300 block">Capaian Target</span>
+                                  <span className="text-lg font-extrabold text-amber-900 dark:text-white">{kpiStats.verifiedPercent != null ? `${kpiStats.verifiedPercent}%` : '—'}</span>
+                                </div>
+                              </div>
 
-                                <div className="space-y-2">
-                                  <h4 className="font-bold text-slate-800 text-xs uppercase tracking-wider">Distribusi Capaian Rombel / Kelas</h4>
-                                  <div className="space-y-2.5">
-                                    {kpiStats.classBreakdown.map((item, idx) => {
-                                      const barColors = ['bg-emerald-500', 'bg-sky-500', 'bg-violet-500', 'bg-amber-500']
-                                      const colorClass = barColors[idx % barColors.length]
-                                      return (
-                                        <div key={item.className}>
-                                          <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1">
-                                            <span>{item.className}</span>
-                                            <span>{item.totalBaris.toLocaleString('id-ID')} Baris (Rata-rata {item.avgJuz} Juz)</span>
-                                          </div>
-                                          <div className="h-2 w-full bg-emerald-50 rounded-full overflow-hidden">
-                                            <div className={`h-full ${colorClass} rounded-full transition-all duration-300`} style={{ width: `${Math.max(15, item.percent)}%` }} />
-                                          </div>
+                              <div className="space-y-2">
+                                <h4 className="font-bold text-slate-800 dark:text-slate-200 text-xs uppercase tracking-wider">Distribusi Capaian Rombel / Kelas</h4>
+                                <div className="space-y-2.5">
+                                  {kpiStats.classBreakdown.map((item, idx) => {
+                                    const barColors = ['bg-emerald-500', 'bg-sky-500', 'bg-violet-500', 'bg-amber-500']
+                                    const colorClass = barColors[idx % barColors.length]
+                                    return (
+                                      <div key={item.className}>
+                                        <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                                          <span>{item.className}</span>
+                                          <span>{item.totalBaris.toLocaleString('id-ID')} Baris (Rata-rata {item.avgJuz} Juz)</span>
                                         </div>
-                                      )
-                                    })}
-                                  </div>
+                                        <div className="h-2 w-full bg-[#F2FBF7] dark:bg-slate-800 rounded-full overflow-hidden border border-emerald-200/60 dark:border-emerald-800/40">
+                                          <div className={`h-full ${colorClass} rounded-full transition-all duration-300`} style={{ width: `${Math.max(15, item.percent)}%` }} />
+                                        </div>
+                                      </div>
+                                    )
+                                  })}
                                 </div>
+                              </div>
 
-                                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 p-3 text-xs text-slate-600">
-                                  <span className="font-bold text-slate-800 block mb-0.5">ℹ️ Catatan Capaian Unit:</span>
-                                  Data dihitung secara dinamis dari {kpiStats.totalStudents} siswa terdaftar pada unit {principalUnitName}.
-                                </div>
-                              </DialogBody>
-                            </>
+                              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-slate-900/50 p-3 text-xs text-slate-600 dark:text-slate-300">
+                                <span className="font-bold text-slate-800 dark:text-white block mb-0.5">ℹ️ Catatan Capaian Unit:</span>
+                                Data dihitung secara dinamis dari {kpiStats.totalStudents} siswa terdaftar pada unit {principalUnitName}.
+                              </div>
+                            </div>
                           )}
 
                           {/* KPI 2: Kedisiplinan Sholat 5 Waktu */}
                           {activeKpiModal === 'sholat' && (
-                            <>
-                              <DialogHeader className="border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3.5">
-                                <DialogTitle className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                                  <CheckCircle2 className="w-5 h-5 text-sky-600" />
-                                  Detail Kedisiplinan Sholat 5 Waktu
-                                  <Badge color="sky" size="sm">Sangat Baik</Badge>
-                                </DialogTitle>
-                                <DialogDescription className="text-xs text-slate-500">
-                                  Tingkat partisipasi pelaksanaan sholat fardhu berjamaah dan tepat waktu di {principalUnitName}
-                                </DialogDescription>
-                              </DialogHeader>
+                            <div className="space-y-4 text-xs sm:text-sm">
+                              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                <div className="rounded-xl border border-sky-200/80 dark:border-sky-800/60 bg-white dark:bg-slate-900/60 p-3 text-center">
+                                  <span className="text-xs font-medium text-sky-700 dark:text-sky-300 block">Total Kehadiran Sholat</span>
+                                  <span className="text-lg font-extrabold text-sky-900 dark:text-white">{kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}</span>
+                                </div>
+                                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/30 p-3 text-center">
+                                  <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300 block">Pelaksanaan Berjamaah</span>
+                                  <span className="text-lg font-extrabold text-emerald-900 dark:text-white">{kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}</span>
+                                </div>
+                                <div className="rounded-xl border border-purple-200/80 dark:border-purple-800/60 bg-white dark:bg-slate-900/60 p-3 text-center">
+                                  <span className="text-xs font-medium text-purple-700 dark:text-purple-300 block">Tepat Waktu</span>
+                                  <span className="text-lg font-extrabold text-purple-900 dark:text-white">{kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}</span>
+                                </div>
+                              </div>
 
-                              <DialogBody className="space-y-4 text-xs sm:text-sm">
-                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/70 p-3 text-center">
-                                    <span className="text-xs font-medium text-sky-700 block">Total Kehadiran Sholat</span>
-                                    <span className="text-lg font-extrabold text-sky-900">{kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}</span>
+                              <div className="space-y-3 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl p-3.5 bg-white dark:bg-slate-900/50">
+                                <h4 className="font-bold text-slate-800 dark:text-slate-200 text-xs uppercase tracking-wider">Breakdown Persentase per Waktu Sholat</h4>
+                                <div className="space-y-2">
+                                  <div className="flex items-center justify-between text-xs">
+                                    <span className="font-semibold text-slate-700 dark:text-slate-300">Subuh Berjamaah</span>
+                                    <span className="font-bold text-sky-700 dark:text-sky-400">{kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}</span>
                                   </div>
-                                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 p-3 text-center">
-                                    <span className="text-xs font-medium text-emerald-700 block">Pelaksanaan Berjamaah</span>
-                                    <span className="text-lg font-extrabold text-emerald-900">{kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}</span>
+                                  <div className="flex items-center justify-between text-xs">
+                                    <span className="font-semibold text-slate-700 dark:text-slate-300">Dzuhur di Sekolah</span>
+                                    <span className="font-bold text-emerald-700 dark:text-emerald-400">{kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}</span>
                                   </div>
-                                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-purple-50/70 p-3 text-center">
-                                    <span className="text-xs font-medium text-purple-700 block">Tepat Waktu</span>
-                                    <span className="text-lg font-extrabold text-purple-900">{kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}</span>
+                                  <div className="flex items-center justify-between text-xs">
+                                    <span className="font-semibold text-slate-700 dark:text-slate-300">Ashar Berjamaah</span>
+                                    <span className="font-bold text-purple-700 dark:text-purple-400">{kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}</span>
+                                  </div>
+                                  <div className="flex items-center justify-between text-xs">
+                                    <span className="font-semibold text-slate-700 dark:text-slate-300">Maghrib Tepat Waktu</span>
+                                    <span className="font-bold text-amber-700 dark:text-amber-400">{kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}</span>
+                                  </div>
+                                  <div className="flex items-center justify-between text-xs">
+                                    <span className="font-semibold text-slate-700 dark:text-slate-300">Isya Berjamaah</span>
+                                    <span className="font-bold text-slate-800 dark:text-slate-200">{kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}</span>
                                   </div>
                                 </div>
-
-                                <div className="space-y-3 border border-emerald-200/80 rounded-xl p-3.5 bg-white">
-                                  <h4 className="font-bold text-slate-800 text-xs uppercase tracking-wider">Breakdown Persentase per Waktu Sholat</h4>
-                                  <div className="space-y-2">
-                                    <div className="flex items-center justify-between text-xs">
-                                      <span className="font-semibold text-slate-700">Subuh Berjamaah</span>
-                                      <span className="font-bold text-sky-700">{kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}</span>
-                                    </div>
-                                    <div className="flex items-center justify-between text-xs">
-                                      <span className="font-semibold text-slate-700">Dzuhur di Sekolah</span>
-                                      <span className="font-bold text-emerald-700">{kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}</span>
-                                    </div>
-                                    <div className="flex items-center justify-between text-xs">
-                                      <span className="font-semibold text-slate-700">Ashar Berjamaah</span>
-                                      <span className="font-bold text-purple-700">{kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}</span>
-                                    </div>
-                                    <div className="flex items-center justify-between text-xs">
-                                      <span className="font-semibold text-slate-700">Maghrib Tepat Waktu</span>
-                                      <span className="font-bold text-amber-700">{kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}</span>
-                                    </div>
-                                    <div className="flex items-center justify-between text-xs">
-                                      <span className="font-semibold text-slate-700">Isya Berjamaah</span>
-                                      <span className="font-bold text-slate-800">{kpiStats.avgSholat != null ? `${kpiStats.avgSholat}%` : '—'}</span>
-                                    </div>
-                                  </div>
-                                </div>
-                              </DialogBody>
-                            </>
+                              </div>
+                            </div>
                           )}
 
                           {/* KPI 3: Amalan Sunnah & Tilawah */}
                           {activeKpiModal === 'sunnah' && (
-                            <>
-                              <DialogHeader className="border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3.5">
-                                <DialogTitle className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                                  <Sparkles className="w-5 h-5 text-violet-600" />
-                                  Detail Amalan Sunnah & Tilawah Harian
-                                  <Badge color="violet" size="sm">+5.4% Mgg Ini</Badge>
-                                </DialogTitle>
-                                <DialogDescription className="text-xs text-slate-500">
-                                  Rutinitas amalan sunnah, Sholat Dhuha, Tahajud, Tilawah, Dzikir Pagi/Petang, & Infaq di {principalUnitName}
-                                </DialogDescription>
-                              </DialogHeader>
+                            <div className="space-y-4 text-xs sm:text-sm">
+                              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                <div className="rounded-xl border border-violet-200/80 dark:border-violet-800/60 bg-white dark:bg-slate-900/60 p-3 text-center">
+                                  <span className="text-xs font-medium text-violet-700 dark:text-violet-300 block">Rata-rata Kelengkapan</span>
+                                  <span className="text-lg font-extrabold text-violet-900 dark:text-white">{kpiStats.avgSunnah != null ? `${kpiStats.avgSunnah}%` : '—'}</span>
+                                </div>
+                                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/30 p-3 text-center">
+                                  <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300 block">Sholat Dhuha</span>
+                                  <span className="text-lg font-extrabold text-emerald-900 dark:text-white">{kpiStats.avgDhuha != null ? `${kpiStats.avgDhuha}%` : '—'}</span>
+                                </div>
+                                <div className="rounded-xl border border-amber-200/80 dark:border-amber-800/60 bg-white dark:bg-slate-900/60 p-3 text-center">
+                                  <span className="text-xs font-medium text-amber-700 dark:text-amber-300 block">Sholat Tahajud</span>
+                                  <span className="text-lg font-extrabold text-amber-900 dark:text-white">{kpiStats.avgTahajud != null ? `${kpiStats.avgTahajud}%` : '—'}</span>
+                                </div>
+                              </div>
 
-                              <DialogBody className="space-y-4 text-xs sm:text-sm">
-                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-violet-50/70 p-3 text-center">
-                                    <span className="text-xs font-medium text-violet-700 block">Rata-rata Kelengkapan</span>
-                                    <span className="text-lg font-extrabold text-violet-900">{kpiStats.avgSunnah != null ? `${kpiStats.avgSunnah}%` : '—'}</span>
+                              <div className="space-y-2 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl p-3.5 bg-white dark:bg-slate-900/50">
+                                <h4 className="font-bold text-slate-800 dark:text-slate-200 text-xs uppercase tracking-wider">Capaian Amalan Yaumiyah</h4>
+                                <div className="grid grid-cols-2 gap-2.5">
+                                  <div className="bg-[#F2FBF7] dark:bg-slate-800/60 p-2.5 rounded-lg border border-emerald-200/60 dark:border-emerald-800/50">
+                                    <span className="text-xs text-slate-500 dark:text-slate-400 block">Tilawah Harian</span>
+                                    <span className="font-bold text-slate-800 dark:text-white">{kpiStats.avgTilawah != null ? `${kpiStats.avgTilawah}% Siswa` : '—'}</span>
                                   </div>
-                                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 p-3 text-center">
-                                    <span className="text-xs font-medium text-emerald-700 block">Sholat Dhuha</span>
-                                    <span className="text-lg font-extrabold text-emerald-900">{kpiStats.avgDhuha != null ? `${kpiStats.avgDhuha}%` : '—'}</span>
+                                  <div className="bg-[#F2FBF7] dark:bg-slate-800/60 p-2.5 rounded-lg border border-emerald-200/60 dark:border-emerald-800/50">
+                                    <span className="text-xs text-slate-500 dark:text-slate-400 block">Dzikir Pagi &amp; Petang</span>
+                                    <span className="font-bold text-slate-800 dark:text-white">{kpiStats.avgDzikir != null ? `${kpiStats.avgDzikir}% Rutin` : '—'}</span>
                                   </div>
-                                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/70 p-3 text-center">
-                                    <span className="text-xs font-medium text-amber-700 block">Sholat Tahajud</span>
-                                    <span className="text-lg font-extrabold text-amber-900">{kpiStats.avgTahajud != null ? `${kpiStats.avgTahajud}%` : '—'}</span>
+                                  <div className="bg-[#F2FBF7] dark:bg-slate-800/60 p-2.5 rounded-lg border border-emerald-200/60 dark:border-emerald-800/50">
+                                    <span className="text-xs text-slate-500 dark:text-slate-400 block">Puasa Sunnah Senin-Kamis</span>
+                                    <span className="font-bold text-slate-800 dark:text-white">{kpiStats.avgPuasa != null ? `${kpiStats.avgPuasa}% Siswa` : '—'}</span>
+                                  </div>
+                                  <div className="bg-[#F2FBF7] dark:bg-slate-800/60 p-2.5 rounded-lg border border-emerald-200/60 dark:border-emerald-800/50">
+                                    <span className="text-xs text-slate-500 dark:text-slate-400 block">Infaq Harian Subuh</span>
+                                    <span className="font-bold text-slate-800 dark:text-white">{kpiStats.avgInfaq != null ? `${kpiStats.avgInfaq}% Partisipasi` : '—'}</span>
                                   </div>
                                 </div>
-
-                                <div className="space-y-2 border border-emerald-200/80 rounded-xl p-3.5 bg-white">
-                                  <h4 className="font-bold text-slate-800 text-xs uppercase tracking-wider">Capaian Amalan Yaumiyah</h4>
-                                  <div className="grid grid-cols-2 gap-2.5">
-                                    <div className="bg-slate-50 p-2.5 rounded-lg border border-emerald-200/60">
-                                      <span className="text-xs text-slate-500 block">Tilawah Harian</span>
-                                      <span className="font-bold text-slate-800">{kpiStats.avgTilawah != null ? `${kpiStats.avgTilawah}% Siswa` : '—'}</span>
-                                    </div>
-                                    <div className="bg-slate-50 p-2.5 rounded-lg border border-emerald-200/60">
-                                      <span className="text-xs text-slate-500 block">Dzikir Pagi & Petang</span>
-                                      <span className="font-bold text-slate-800">{kpiStats.avgDzikir != null ? `${kpiStats.avgDzikir}% Rutin` : '—'}</span>
-                                    </div>
-                                    <div className="bg-slate-50 p-2.5 rounded-lg border border-emerald-200/60">
-                                      <span className="text-xs text-slate-500 block">Puasa Sunnah Senin-Kamis</span>
-                                      <span className="font-bold text-slate-800">{kpiStats.avgPuasa != null ? `${kpiStats.avgPuasa}% Siswa` : '—'}</span>
-                                    </div>
-                                    <div className="bg-slate-50 p-2.5 rounded-lg border border-emerald-200/60">
-                                      <span className="text-xs text-slate-500 block">Infaq Harian Subuh</span>
-                                      <span className="font-bold text-slate-800">{kpiStats.avgInfaq != null ? `${kpiStats.avgInfaq}% Partisipasi` : '—'}</span>
-                                    </div>
-                                  </div>
-                                </div>
-                              </DialogBody>
-                            </>
+                              </div>
+                            </div>
                           )}
 
                           {/* KPI 4: Status Verifikasi Log */}
                           {activeKpiModal === 'verifikasi' && (
-                            <>
-                              <DialogHeader className="border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3.5">
-                                <DialogTitle className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                                  <UserCheck className="w-5 h-5 text-amber-600" />
-                                  Detail Status Verifikasi Log Mutaba’ah
-                                  <Badge color="amber" size="sm">Status Aktif</Badge>
-                                </DialogTitle>
-                                <DialogDescription className="text-xs text-slate-500">
-                                  Status persetujuan dan validasi catatan mutabaah harian siswa oleh Wali Kelas di {principalUnitName}
-                                </DialogDescription>
-                              </DialogHeader>
-
-                              <DialogBody className="space-y-4 text-xs sm:text-sm">
-                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 p-3 text-center">
-                                    <span className="text-xs font-medium text-slate-600 block">Total Siswa</span>
-                                    <span className="text-lg font-extrabold text-slate-900">{kpiStats.totalStudents} Siswa</span>
-                                  </div>
-                                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 p-3 text-center">
-                                    <span className="text-xs font-medium text-emerald-700 block">Verifikasi Guru</span>
-                                    <span className="text-lg font-extrabold text-emerald-900">{kpiStats.verifiedTeacherCount} Siswa ({kpiStats.verifiedPercent != null ? `${kpiStats.verifiedPercent}%` : '—'})</span>
-                                  </div>
-                                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/70 p-3 text-center">
-                                    <span className="text-xs font-medium text-sky-700 block">Verifikasi Ortu</span>
-                                    <span className="text-lg font-extrabold text-sky-900">{kpiStats.verifiedParentCount} Siswa ({kpiStats.parentVerifiedPercent != null ? `${kpiStats.parentVerifiedPercent}%` : '—'})</span>
-                                  </div>
-                                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/70 p-3 text-center">
-                                    <span className="text-xs font-medium text-amber-700 block">Belum Diverifikasi</span>
-                                    <span className="text-lg font-extrabold text-amber-900">{kpiStats.unverifiedCount} Siswa</span>
-                                  </div>
+                            <div className="space-y-4 text-xs sm:text-sm">
+                              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-900/60 p-3 text-center">
+                                  <span className="text-xs font-medium text-slate-600 dark:text-slate-400 block">Total Siswa</span>
+                                  <span className="text-lg font-extrabold text-slate-900 dark:text-white">{kpiStats.totalStudents} Siswa</span>
                                 </div>
-
-                                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/60 p-3.5 text-xs text-amber-900">
-                                  <span className="font-bold block mb-1">⚠️ Perhatian Pembimbing:</span>
-                                  Terdapat {kpiStats.totalStudents - kpiStats.verifiedTeacherCount} siswa yang catatan mutabaah & tahfizh-nya belum diverifikasi oleh Ustadz / Wali Kelas.
+                                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/30 p-3 text-center">
+                                  <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300 block">Verifikasi Guru</span>
+                                  <span className="text-lg font-extrabold text-emerald-900 dark:text-white">{kpiStats.verifiedTeacherCount} Siswa ({kpiStats.verifiedPercent != null ? `${kpiStats.verifiedPercent}%` : '—'})</span>
                                 </div>
-                              </DialogBody>
-                            </>
+                                <div className="rounded-xl border border-sky-200/80 dark:border-sky-800/60 bg-white dark:bg-slate-900/60 p-3 text-center">
+                                  <span className="text-xs font-medium text-sky-700 dark:text-sky-300 block">Verifikasi Ortu</span>
+                                  <span className="text-lg font-extrabold text-sky-900 dark:text-white">{kpiStats.verifiedParentCount} Siswa ({kpiStats.parentVerifiedPercent != null ? `${kpiStats.parentVerifiedPercent}%` : '—'})</span>
+                                </div>
+                                <div className="rounded-xl border border-amber-200/80 dark:border-amber-800/60 bg-white dark:bg-slate-900/60 p-3 text-center">
+                                  <span className="text-xs font-medium text-amber-700 dark:text-amber-300 block">Belum Diverifikasi</span>
+                                  <span className="text-lg font-extrabold text-amber-900 dark:text-white">{kpiStats.unverifiedCount} Siswa</span>
+                                </div>
+                              </div>
+
+                              <div className="rounded-xl border border-amber-300 dark:border-amber-700/60 bg-white dark:bg-slate-900/60 p-3.5 text-xs text-amber-800 dark:text-amber-300">
+                                <span className="font-bold block mb-1">⚠️ Perhatian Pembimbing:</span>
+                                Terdapat {kpiStats.totalStudents - kpiStats.verifiedTeacherCount} siswa yang catatan mutabaah &amp; tahfizh-nya belum diverifikasi oleh Ustadz / Wali Kelas.
+                              </div>
+                            </div>
                           )}
-
-                          {/* Common Dialog Footer */}
-                          <DialogFooter className="flex justify-end gap-2 pt-3 border-t border-emerald-200/80">
-                            <button
-                              type="button"
-                              onClick={handleCloseKpiModal}
-                              className="inline-flex items-center gap-2 rounded-xl bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-700 hover:bg-rose-100 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-300 px-4 py-2 text-xs font-bold transition-all active:scale-95 cursor-pointer"
-                            >
-                              <span>Tutup</span>
-                            </button>
-                            <Button variant="primary" size="sm" className="bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl h-9 px-4 text-sm font-medium" onClick={handleDownloadKpiReport}>
-                              Unduh Laporan KPI
-                            </Button>
-                          </DialogFooter>
                         </AppModal>
                       )}
                     </div>

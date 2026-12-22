@@ -215,14 +215,14 @@ export function LaporanSiswaPage() {
  const { summary, charts, unit_recaps, unit_recaps_total, details, insights, meta, report } = reportData
 
  const kpiItems = [
- { title: 'Total Siswa Aktif', value: summary.total_siswa_aktif, unit: 'Siswa', icon: Users, iconBg: 'bg-emerald-50 text-[#059669] dark:bg-emerald-950/40 dark:text-emerald-300' },
- { title: 'Siswa Laki-Laki', value: summary.siswa_laki_laki, unit: 'Laki-Laki', icon: Heart, iconBg: 'bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-300' },
- { title: 'Siswa Perempuan', value: summary.siswa_perempuan, unit: 'Perempuan', icon: Heart, iconBg: 'bg-pink-50 text-pink-600 dark:bg-pink-950/40 dark:text-pink-300' },
- { title: 'Siswa Baru (TA)', value: summary.siswa_baru, unit: 'Siswa Baru', icon: UserPlus, iconBg: 'bg-teal-50 text-teal-600 dark:bg-teal-950/40 dark:text-teal-300' },
- { title: 'Pindahan Masuk', value: summary.pindah_masuk, unit: 'Masuk', icon: ArrowRightLeft, iconBg: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-300' },
- { title: 'Belum Masuk Rombel', value: summary.belum_rombel, unit: 'Siswa', icon: AlertCircle, iconBg: 'bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-300' },
- { title: 'Rata-rata / Rombel', value: summary.avg_siswa_per_rombel, unit: 'Siswa', icon: School, iconBg: 'bg-sky-50 text-sky-600 dark:bg-sky-950/40 dark:text-sky-300' },
- { title: 'Pertumbuhan Siswa', value: `${summary.pertumbuhan_siswa}%`, unit: 'Growth', icon: TrendingUp, iconBg: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-300' },
+ { title: 'Total Siswa Aktif', value: summary.total_siswa_aktif, unit: 'Siswa', icon: Users, iconBg: 'bg-[#F2FBF7] text-[#059669] dark:bg-emerald-950/40 dark:text-emerald-300' },
+ { title: 'Siswa Laki-Laki', value: summary.siswa_laki_laki, unit: 'Laki-Laki', icon: Heart, iconBg: 'bg-[#F2FBF7] text-blue-600 dark:bg-blue-950/40 dark:text-blue-300' },
+ { title: 'Siswa Perempuan', value: summary.siswa_perempuan, unit: 'Perempuan', icon: Heart, iconBg: 'bg-[#F2FBF7] text-pink-600 dark:bg-pink-950/40 dark:text-pink-300' },
+ { title: 'Siswa Baru (TA)', value: summary.siswa_baru, unit: 'Siswa Baru', icon: UserPlus, iconBg: 'bg-[#F2FBF7] text-teal-600 dark:bg-teal-950/40 dark:text-teal-300' },
+ { title: 'Pindahan Masuk', value: summary.pindah_masuk, unit: 'Masuk', icon: ArrowRightLeft, iconBg: 'bg-[#F2FBF7] text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-300' },
+ { title: 'Belum Masuk Rombel', value: summary.belum_rombel, unit: 'Siswa', icon: AlertCircle, iconBg: 'bg-[#F2FBF7] text-amber-600 dark:bg-amber-950/40 dark:text-amber-300' },
+ { title: 'Rata-rata / Rombel', value: summary.avg_siswa_per_rombel, unit: 'Siswa', icon: School, iconBg: 'bg-[#F2FBF7] text-sky-600 dark:bg-sky-950/40 dark:text-sky-300' },
+ { title: 'Pertumbuhan Siswa', value: `${summary.pertumbuhan_siswa}%`, unit: 'Growth', icon: TrendingUp, iconBg: 'bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-300' },
  ]
 
  const recapColumns = [

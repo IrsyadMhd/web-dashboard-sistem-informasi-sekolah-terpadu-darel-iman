@@ -156,9 +156,9 @@ export default function ActiveScheduleNotice() {
  done
  ? 'bg-slate-200/80 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300'
  : isCurrent
- ? 'bg-emerald-100/90 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200'
+ ? 'bg-[#F2FBF7] text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200'
  : isUpcoming
- ? 'bg-amber-100/90 text-amber-950 dark:bg-amber-900/60 dark:text-amber-200'
+ ? 'bg-[#F2FBF7] text-amber-950 dark:bg-amber-900/60 dark:text-amber-200'
  : 'bg-slate-200/60 text-slate-600 dark:bg-sky-950/60 dark:text-sky-300'
  }`}
  >
@@ -200,14 +200,14 @@ export default function ActiveScheduleNotice() {
  </button>
  ) : isUpcoming ? (
  <div className="flex items-center gap-1.5 shrink-0">
- <span className="inline-flex items-center gap-1 rounded-xl bg-amber-100/90 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 px-3 py-1.5 text-xs font-extrabold shadow-2xs">
- <Clock className="size-3.5 text-amber-600 dark:text-amber-400" />
+ <span className="inline-flex items-center gap-1 rounded-xl bg-amber-500 dark:bg-amber-950/60 text-white dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 px-3 py-1.5 text-xs font-extrabold shadow-2xs">
+ <Clock className="size-3.5 text-white dark:text-amber-400" />
  <span>Belum Mulai (Presensi Nonaktif)</span>
  </span>
  </div>
  ) : (
  <div className="flex items-center gap-1.5 shrink-0">
- <span className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 px-3 py-1.5 text-xs font-bold shadow-2xs">
+ <span className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 dark:bg-emerald-950/40 text-white dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 px-3 py-1.5 text-xs font-bold shadow-2xs">
  <Clock className="size-3.5 text-slate-400" />
  <span>Di Luar Jam KBM</span>
  </span>
@@ -221,7 +221,7 @@ export default function ActiveScheduleNotice() {
  <button
  type="button"
  onClick={() => setIsExpanded(!isExpanded)}
- className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/90 px-3.5 py-1 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/70 dark:text-emerald-300 transition shadow-2xs cursor-pointer active:scale-95"
+ className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3.5 py-1 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/70 dark:text-emerald-300 transition shadow-2xs cursor-pointer active:scale-95"
  >
  {isExpanded ? (
  <>

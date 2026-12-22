@@ -23,14 +23,14 @@ export function AttendanceMethodSelector({ value, onChange }) {
  onClick={() => onChange(id)}
  className={`flex items-center justify-start gap-3.5 rounded-xl border p-4 text-left text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer ${
  isActive
- ? 'border-2 border-emerald-500 bg-emerald-50/70 text-emerald-950 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200 ring-2 ring-emerald-500/30 shadow-md scale-[1.01]'
- : 'border border-emerald-200/90 bg-emerald-50/40 text-slate-700 hover:border-emerald-300 hover:bg-emerald-50/80 hover:text-emerald-900 dark:border-emerald-800/60 dark:bg-[#1B2433] dark:text-slate-400 dark:hover:bg-slate-800/80 dark:hover:text-slate-200 shadow-2xs hover:shadow-xs'
+ ? 'border-2 border-emerald-500 bg-[#F2FBF7] text-emerald-950 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200 ring-2 ring-emerald-500/30 shadow-md scale-[1.01]'
+ : 'border border-emerald-200/90 bg-[#F2FBF7] text-slate-700 hover:border-emerald-300 hover:bg-emerald-50/80 hover:text-emerald-900 dark:border-emerald-800/60 dark:bg-[#1B2433] dark:text-slate-400 dark:hover:bg-slate-800/80 dark:hover:text-slate-200 shadow-2xs hover:shadow-xs'
  }`}
  >
  <div className={`flex size-10 items-center justify-center rounded-xl transition-colors shrink-0 ${
  isActive
  ? 'bg-emerald-600 text-white shadow-sm'
- : 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
+ : 'bg-[#F2FBF7] text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
  }`}>
  <Icon size={20} />
  </div>
@@ -270,7 +270,7 @@ export function AttendanceCapturePanel({ method, session, onRecorded, captureAct
 
  if (method === 'manual') {
  return (
- <div className="flex items-start gap-3.5 rounded-xl border border-emerald-200/90 dark:border-emerald-800/60 bg-emerald-50/70 dark:bg-emerald-950/40 p-4.5 shadow-2xs dark:border-emerald-800/60 dark:from-emerald-950/50 dark:via-emerald-900/30 dark:to-emerald-950/20">
+ <div className="flex items-start gap-3.5 rounded-xl border border-emerald-200/90 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/40 p-4.5 shadow-2xs dark:border-emerald-800/60 dark:from-emerald-950/50 dark:via-emerald-900/30 dark:to-emerald-950/20">
  <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs mt-0.5">
  <ListChecks size={20} />
  </div>
@@ -280,11 +280,11 @@ export function AttendanceCapturePanel({ method, session, onRecorded, captureAct
  </h4>
  <p className="mt-1 text-xs font-semibold text-emerald-900/90 dark:text-emerald-300/90 leading-relaxed">
  Gunakan tombol opsi status di bawah untuk checklist kehadiran siswa satu per satu (
- <span className="font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-100/90 dark:bg-emerald-900/60 px-1.5 py-0.5 rounded-md">Hadir</span>,{' '}
- <span className="font-extrabold text-amber-700 dark:text-amber-300 bg-amber-100/90 dark:bg-amber-900/60 px-1.5 py-0.5 rounded-md">Terlambat</span>,{' '}
- <span className="font-extrabold text-sky-700 dark:text-sky-300 bg-sky-100/90 dark:bg-sky-900/60 px-1.5 py-0.5 rounded-md">Izin</span>,{' '}
- <span className="font-extrabold text-violet-700 dark:text-violet-300 bg-violet-100/90 dark:bg-violet-900/60 px-1.5 py-0.5 rounded-md">Sakit</span>,{' '}
- <span className="font-extrabold text-rose-700 dark:text-rose-300 bg-rose-100/90 dark:bg-rose-900/60 px-1.5 py-0.5 rounded-md">Alpha</span>).
+ <span className="font-extrabold text-white dark:text-emerald-300 bg-emerald-600 dark:bg-emerald-900/60 px-1.5 py-0.5 rounded-md">Hadir</span>,{' '}
+ <span className="font-extrabold text-white dark:text-amber-300 bg-amber-500 dark:bg-amber-900/60 px-1.5 py-0.5 rounded-md">Terlambat</span>,{' '}
+ <span className="font-extrabold text-white dark:text-sky-300 bg-sky-600 dark:bg-sky-900/60 px-1.5 py-0.5 rounded-md">Izin</span>,{' '}
+ <span className="font-extrabold text-white dark:text-violet-300 bg-violet-600 dark:bg-violet-900/60 px-1.5 py-0.5 rounded-md">Sakit</span>,{' '}
+ <span className="font-extrabold text-white dark:text-rose-300 bg-rose-600 dark:bg-rose-900/60 px-1.5 py-0.5 rounded-md">Alpha</span>).
  </p>
  </div>
  </div>
@@ -293,9 +293,9 @@ export function AttendanceCapturePanel({ method, session, onRecorded, captureAct
 
  return (
  <div className="space-y-4 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
- {!captureActive && <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 p-3 text-xs font-semibold text-amber-800 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-300">Capture QR belum aktif. Simpan roster lalu klik <b>Mulai Capture</b>; server akan memeriksa status sesi sebelum menerima scan.</div>}
+ {!captureActive && <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 text-xs font-semibold text-amber-800 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-300">Capture QR belum aktif. Simpan roster lalu klik <b>Mulai Capture</b>; server akan memeriksa status sesi sebelum menerima scan.</div>}
  {/* Action Bar */}
- <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl bg-emerald-50/60 p-4 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:border-emerald-800/60">
+ <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl bg-[#F2FBF7] p-4 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:border-emerald-800/60">
  <div>
  <h4 className="text-sm font-bold text-emerald-900 dark:text-emerald-200 flex items-center gap-2">
  <Camera className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> Pemindai Kamera Live QR Code
@@ -344,8 +344,8 @@ export function AttendanceCapturePanel({ method, session, onRecorded, captureAct
  <div
  className={`flex items-center gap-3 rounded-xl p-3.5 text-xs font-semibold ${
  result.scan_status === 'success'
- ? 'bg-emerald-100/70 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200'
- : 'bg-rose-100/70 text-rose-900 dark:bg-rose-950/60 dark:text-rose-200'
+ ? 'bg-[#F2FBF7] text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200'
+ : 'bg-[#F2FBF7] text-rose-900 dark:bg-rose-950/60 dark:text-rose-200'
  }`}
  >
  {result.scan_status === 'success' ? (
@@ -375,7 +375,7 @@ export function AttendanceCapturePanel({ method, session, onRecorded, captureAct
             <button
               type="button"
               onClick={cameraActive ? stopCamera : startCamera}
-              className="h-9.5 px-3.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 text-xs font-black inline-flex items-center gap-1.5 transition cursor-pointer"
+              className="h-9.5 px-3.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 text-xs font-black inline-flex items-center gap-1.5 transition cursor-pointer"
             >
               {cameraActive ? (
                 <><CameraOff className="h-3.5 w-3.5 text-rose-500" /> Matikan Kamera</>
@@ -397,7 +397,7 @@ export function AttendanceCapturePanel({ method, session, onRecorded, captureAct
  <div className="relative z-10 p-5 space-y-4">
  {/* Warning jika capture belum aktif */}
  {!captureActive && (
- <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 p-3.5 text-xs font-semibold text-amber-800 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300">
+ <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 text-xs font-semibold text-amber-800 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300">
  <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
  <span>Kamera aktif untuk preview, namun <b>scan belum dapat diproses</b>. Klik tombol <b>"Mulai Capture"</b> terlebih dahulu agar data presensi dapat disimpan.</span>
  </div>
@@ -523,7 +523,7 @@ export function AttendanceCapturePanel({ method, session, onRecorded, captureAct
 
  {/* Camera Error Panel */}
  {cameraError && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/90 p-4 text-xs dark:border-emerald-800/60 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 space-y-2.5">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 text-xs dark:border-emerald-800/60 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 space-y-2.5">
  <div className="flex items-start gap-2.5">
  <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
  <div className="space-y-1">

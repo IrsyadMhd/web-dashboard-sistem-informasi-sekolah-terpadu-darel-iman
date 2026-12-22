@@ -277,7 +277,7 @@ export default function AcademicPage() {
                   Data laporan bulanan akademik yang tersimpan dalam sistem.
                 </p>
               </div>
-              <span className="rounded-full bg-emerald-50 border border-emerald-200/80 px-3 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+              <span className="rounded-full bg-emerald-600 border border-emerald-200/80 px-3 py-1 text-xs font-bold text-white dark:bg-emerald-950/60 dark:text-emerald-300">
                 {reportsList.length} Total
               </span>
             </div>

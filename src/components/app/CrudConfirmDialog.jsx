@@ -156,9 +156,9 @@ export function CrudConfirmDialog({
  <div
  className={`rounded-xl border p-3.5 space-y-1 mb-3 ${
  type === 'delete'
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/50 dark:border-emerald-800/60 dark:bg-rose-950/20'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-rose-950/20'
  : type === 'update'
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/50 dark:border-emerald-800/60 dark:bg-amber-950/20'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-amber-950/20'
  : 'border-emerald-200/80 bg-slate-50/60 dark:border-emerald-800/60 dark:bg-slate-900/50'
  }`}
  >
@@ -181,8 +181,8 @@ export function CrudConfirmDialog({
  <div
  className={`mt-3 rounded-xl p-3 text-xs font-semibold flex items-start gap-2 border ${
  type === 'delete'
- ? 'bg-rose-50/80 text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 dark:border-emerald-800/60'
- : 'bg-amber-50/80 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 dark:border-emerald-800/60'
+ ? 'bg-[#F2FBF7] text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 dark:border-emerald-800/60'
+ : 'bg-[#F2FBF7] text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 dark:border-emerald-800/60'
  }`}
  >
  <AlertTriangle className="size-4 shrink-0 mt-0.5" />

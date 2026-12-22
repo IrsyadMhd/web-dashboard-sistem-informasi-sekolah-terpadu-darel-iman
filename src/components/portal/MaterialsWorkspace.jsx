@@ -40,7 +40,7 @@ import { Badge } from '../ui/badge'
 const typeThemes = {
     video: {
         label: 'Video Belajar',
-        badge: 'bg-rose-100 text-rose-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:text-rose-300 dark:border-emerald-800/60',
+        badge: 'bg-rose-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:text-rose-300 dark:border-emerald-800/60',
         iconBg: 'bg-rose-600 text-white shadow-sm',
         topBar: 'bg-rose-500',
         borderLeft: 'border-l-4 border-l-rose-500',
@@ -48,7 +48,7 @@ const typeThemes = {
     },
     pdf: {
         label: 'Dokumen PDF',
-        badge: 'bg-amber-100 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/80 dark:text-amber-300 dark:border-emerald-800/60',
+        badge: 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/80 dark:text-amber-300 dark:border-emerald-800/60',
         iconBg: 'bg-amber-500 text-white shadow-sm',
         topBar: 'bg-amber-500',
         borderLeft: 'border-l-4 border-l-amber-500',
@@ -56,7 +56,7 @@ const typeThemes = {
     },
     dokumen: {
         label: 'Modul / Dokumen',
-        badge: 'bg-sky-100 text-sky-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/80 dark:text-sky-300 dark:border-emerald-800/60',
+        badge: 'bg-sky-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/80 dark:text-sky-300 dark:border-emerald-800/60',
         iconBg: 'bg-sky-600 text-white shadow-sm',
         topBar: 'bg-sky-500',
         borderLeft: 'border-l-4 border-l-sky-500',
@@ -64,7 +64,7 @@ const typeThemes = {
     },
     link: {
         label: 'Tautan Materi',
-        badge: 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60',
+        badge: 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60',
         iconBg: 'bg-emerald-600 text-white shadow-sm',
         topBar: 'bg-emerald-500',
         borderLeft: 'border-l-4 border-l-emerald-500',
@@ -85,34 +85,34 @@ const getSubjectColor = (subjectName = '') => {
     if (s.includes('agama') || s.includes('pai') || s.includes('tahfizh') || s.includes('tahsin') || s.includes('quran') || s.includes('fiqih')) {
         return {
             text: 'text-emerald-700 dark:text-emerald-300',
-            pill: 'bg-emerald-50 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60',
+            pill: 'bg-[#F2FBF7] text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60',
             dot: 'bg-emerald-500',
         }
     }
     if (s.includes('matematika') || s.includes('ipa') || s.includes('fisika') || s.includes('kimia') || s.includes('biologi')) {
         return {
             text: 'text-cyan-700 dark:text-cyan-300',
-            pill: 'bg-cyan-50 text-cyan-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-cyan-950/70 dark:text-cyan-300 dark:border-emerald-800/60',
+            pill: 'bg-[#F2FBF7] text-cyan-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-cyan-950/70 dark:text-cyan-300 dark:border-emerald-800/60',
             dot: 'bg-cyan-500',
         }
     }
     if (s.includes('bahasa') || s.includes('arab') || s.includes('inggris') || s.includes('indonesia')) {
         return {
             text: 'text-purple-700 dark:text-purple-300',
-            pill: 'bg-purple-50 text-purple-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/70 dark:text-purple-300 dark:border-emerald-800/60',
+            pill: 'bg-[#F2FBF7] text-purple-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/70 dark:text-purple-300 dark:border-emerald-800/60',
             dot: 'bg-purple-500',
         }
     }
     if (s.includes('ips') || s.includes('sejarah') || s.includes('sosiologi') || s.includes('geografi') || s.includes('ekonomi')) {
         return {
             text: 'text-amber-700 dark:text-amber-300',
-            pill: 'bg-amber-50 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/70 dark:text-amber-300 dark:border-emerald-800/60',
+            pill: 'bg-[#F2FBF7] text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/70 dark:text-amber-300 dark:border-emerald-800/60',
             dot: 'bg-amber-500',
         }
     }
     return {
         text: 'text-teal-700 dark:text-teal-300',
-        pill: 'bg-teal-50 text-teal-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/70 dark:text-teal-300 dark:border-emerald-800/60',
+        pill: 'bg-[#F2FBF7] text-teal-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/70 dark:text-teal-300 dark:border-emerald-800/60',
         dot: 'bg-teal-500',
     }
 }
@@ -209,7 +209,7 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
     if (loading) {
         return (
             <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-12 text-center shadow-sm dark:border-emerald-800/60 dark:bg-slate-900">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300">
                     <Loader2 className="h-7 w-7 animate-spin" />
                 </div>
                 <h3 className="mt-4 text-base font-black text-slate-800 dark:text-white">Memuat Materi Pembelajaran...</h3>
@@ -233,14 +233,14 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
                                     Materi & Modul Belajar Siswa
                                 </h2>
                                 {student?.unit_name && (
-                                    <span className="inline-flex items-center gap-1 rounded-full border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-black text-emerald-800 dark:text-emerald-300">
-                                        <School className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                                    <span className="inline-flex items-center gap-1 rounded-full border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-600 px-2.5 py-0.5 text-xs font-black text-white dark:text-emerald-300">
+                                        <School className="h-3 w-3 text-white dark:text-emerald-400" />
                                         {student.unit_name}
                                     </span>
                                 )}
                                 {(student?.kelas?.nama_kelas || student?.kelas?.name) && (
-                                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-500/15 px-2.5 py-0.5 text-xs font-black text-teal-800 dark:text-teal-300">
-                                        <Layers className="h-3 w-3 text-teal-600" />
+                                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-600 px-2.5 py-0.5 text-xs font-black text-white dark:text-teal-300">
+                                        <Layers className="h-3 w-3 text-white" />
                                         {student?.kelas?.nama_kelas || student?.kelas?.name}
                                     </span>
                                 )}
@@ -254,13 +254,13 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
                     {/* Quick Metrics KPI Counters */}
                     <div className="flex flex-wrap items-center gap-2 pt-2 sm:pt-0">
                         <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white/80 px-3.5 py-1.5 shadow-xs backdrop-blur-xs dark:border-emerald-800/60 dark:bg-slate-800/80">
-                            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 font-black text-xs dark:bg-emerald-950 dark:text-emerald-300">
+                            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-600 text-white font-black text-xs dark:bg-emerald-950 dark:text-emerald-300">
                                 {safeMaterials.length}
                             </span>
                             <span className="text-xs font-black text-slate-700 dark:text-slate-200">Total Materi</span>
                         </div>
                         <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white/80 px-3.5 py-1.5 shadow-xs backdrop-blur-xs dark:border-emerald-800/60 dark:bg-slate-800/80">
-                            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-100 text-teal-700 font-black text-xs dark:bg-teal-950 dark:text-teal-300">
+                            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-600 text-white font-black text-xs dark:bg-teal-950 dark:text-teal-300">
                                 {subjects.length}
                             </span>
                             <span className="text-xs font-black text-slate-700 dark:text-slate-200">Mata Pelajaran</span>
@@ -387,8 +387,8 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
                                         </div>
 
                                         {weekNumber && (
-                                            <span className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 px-2.5 py-1 text-xs font-black text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-700/80">
-                                                <Clock className="h-3 w-3 text-emerald-600" />
+                                            <span className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-2.5 py-1 text-xs font-black text-white dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-700/80">
+                                                <Clock className="h-3 w-3 text-white" />
                                                 Pekan {String(weekNumber).padStart(2, '0')}
                                             </span>
                                         )}
@@ -401,7 +401,7 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
                                             {subjectName}
                                         </span>
                                         {item.topik && (
-                                            <span className="inline-flex items-center rounded-lg border border-teal-200/80 dark:border-teal-800/60 bg-teal-50 dark:bg-teal-950/60 px-2 py-0.5 text-[10px] font-bold text-teal-800 dark:text-teal-300">
+                                            <span className="inline-flex items-center rounded-lg border border-teal-200/80 dark:border-teal-800/60 bg-teal-600 dark:bg-teal-950/60 px-2 py-0.5 text-[10px] font-bold text-white dark:text-teal-300">
                                                 {item.topik}
                                             </span>
                                         )}
@@ -419,7 +419,7 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
 
                                     {/* Modul Ajar Link Tag (if linked) */}
                                     {item.modul_ajar?.judul_modul && (
-                                        <div className="mt-3 flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-2 text-[10px] font-bold text-emerald-800 dark:border-emerald-800/60 dark:bg-slate-800/80 dark:text-emerald-300">
+                                        <div className="mt-3 flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-2 text-[10px] font-bold text-emerald-800 dark:border-emerald-800/60 dark:bg-slate-800/80 dark:text-emerald-300">
                                             <Layers className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
                                             <span className="truncate">{item.modul_ajar.judul_modul}</span>
                                         </div>
@@ -430,7 +430,7 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
                                     {/* Teacher & Date Metadata */}
                                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
                                         <div className="flex items-center gap-1.5 truncate max-w-[180px]">
-                                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white dark:bg-emerald-950/40 dark:text-emerald-300">
                                                 <User className="h-3 w-3" />
                                             </div>
                                             <span className="truncate">{teacherName}</span>
@@ -452,7 +452,7 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
                                                     href={med.url_eksternal || med.path_file}
                                                     target="_blank"
                                                     rel="noreferrer"
-                                                    className="flex items-center justify-between rounded-lg bg-emerald-50/40 p-1.5 px-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-50 dark:bg-slate-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60"
+                                                    className="flex items-center justify-between rounded-lg bg-[#F2FBF7] p-1.5 px-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-50 dark:bg-slate-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60"
                                                 >
                                                     <span className="truncate">{med.nama_file || '-'}</span>
                                                     <ExternalLink className="h-3 w-3 shrink-0 text-emerald-600" />
@@ -478,8 +478,8 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
                     })}
 
                     {!filteredMaterials.length && (
-                        <div className="col-span-full rounded-xl border-2 border-dashed border-emerald-300 dark:border-emerald-700 bg-emerald-50/20 px-6 py-14 text-center dark:border-emerald-800/60 dark:bg-slate-900/40">
-                            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-100/80 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                        <div className="col-span-full rounded-xl border-2 border-dashed border-emerald-300 dark:border-emerald-700 bg-[#F2FBF7] px-6 py-14 text-center dark:border-emerald-800/60 dark:bg-slate-900/40">
+                            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                                 <BookOpen className="h-7 w-7" />
                             </div>
                             <h3 className="mt-4 text-base font-black text-slate-800 dark:text-slate-100">
@@ -509,7 +509,7 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
                 icon={BookOpen}
                 maxWidth="max-w-4xl"
                 subHeader={
-                    <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-emerald-100/70 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 w-fit">
+                    <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 w-fit">
                         {[
                             { id: 'ringkasan', label: 'Ringkasan & Catatan', Icon: BookCheck },
                             { id: 'kurikulum', label: 'Capaian & Kurikulum', Icon: Target },
@@ -588,7 +588,7 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
 
                         {/* Link Eksternal Banner */}
                         {activeDetail.link && (
-                            <div className="flex items-center justify-between rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 p-4 dark:border-emerald-800/60 dark:bg-slate-800">
+                            <div className="flex items-center justify-between rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-slate-800">
                                 <div className="flex items-center gap-3 min-w-0">
                                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
                                         <Globe className="h-5 w-5" />
@@ -647,7 +647,7 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
 
                                 {/* Profil Pelajar Pancasila Badges */}
                                 {activeDetail.modul_ajar?.profil_pelajar_pancasila && (
-                                    <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-50/40 p-4 dark:border-emerald-800/60 dark:bg-teal-950/20">
+                                    <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-teal-950/20">
                                         <h4 className="text-xs font-black uppercase tracking-wider text-teal-900 dark:text-teal-200 mb-2.5 flex items-center gap-1.5">
                                             <Sparkles className="h-4 w-4 text-teal-600" />
                                             Dimensi Profil Pelajar Pancasila
@@ -724,7 +724,7 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
 
                                 {/* Rencana Penilaian / Asesmen */}
                                 {activeDetail.modul_ajar?.rencana_penilaian && (
-                                    <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/40 p-4 dark:border-emerald-800/60 dark:bg-amber-950/20">
+                                    <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-amber-950/20">
                                         <h4 className="text-xs font-black uppercase tracking-wider text-amber-900 dark:text-amber-200 mb-1.5 flex items-center gap-1.5">
                                             <Award className="h-4 w-4 text-amber-600" />
                                             Rencana Asesmen / Penilaian
@@ -790,7 +790,7 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
                                     {/* Kegiatan Pendahuluan */}
                                     <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/80 bg-white p-4.5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-slate-800">
                                         <div className="flex items-center gap-2 mb-2">
-                                            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800 font-black text-xs dark:bg-emerald-950 dark:text-emerald-300">
+                                            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-600 text-white font-black text-xs dark:bg-emerald-950 dark:text-emerald-300">
                                                 1
                                             </span>
                                             <h4 className="text-xs font-black uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
@@ -805,7 +805,7 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
                                     {/* Kegiatan Inti */}
                                     <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-4.5 shadow-sm dark:border-emerald-800/60 dark:bg-slate-800">
                                         <div className="flex items-center gap-2 mb-2">
-                                            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-100 text-teal-800 font-black text-xs dark:bg-teal-950 dark:text-teal-300">
+                                            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-600 text-white font-black text-xs dark:bg-teal-950 dark:text-teal-300">
                                                 2
                                             </span>
                                             <h4 className="text-xs font-black uppercase tracking-wider text-teal-900 dark:text-teal-200">
@@ -849,7 +849,7 @@ export default function MaterialsWorkspace({ materials = [], loading = false, st
                                             href={med.url_eksternal || med.path_file}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="flex min-h-11 items-center justify-between rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 p-3 text-xs font-bold text-emerald-800 hover:bg-emerald-50 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-emerald-300 transition-all"
+                                            className="flex min-h-11 items-center justify-between rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3 text-xs font-bold text-emerald-800 hover:bg-emerald-50 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-emerald-300 transition-all"
                                         >
                                             <span className="flex items-center gap-2 truncate">
                                                 <Download className="h-4 w-4 text-emerald-600" />

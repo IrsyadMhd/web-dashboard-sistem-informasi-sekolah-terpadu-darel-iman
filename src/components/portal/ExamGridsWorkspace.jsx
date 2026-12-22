@@ -43,7 +43,7 @@ const getGridTheme = (subjectName = '', examType = '') => {
   if (s.includes('tahfizh') || s.includes('quran') || s.includes('tajwid')) {
     return {
       label: 'Tahfizh',
-      badge: 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60',
+      badge: 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60',
       dot: 'bg-emerald-500',
       borderLeft: 'border-l-4 border-l-emerald-500',
       topBar: 'bg-white dark:bg-[#1B2433]',
@@ -54,7 +54,7 @@ const getGridTheme = (subjectName = '', examType = '') => {
   if (s.includes('matematika') || s.includes('mtk') || s.includes('kalkulus') || s.includes('hitung')) {
     return {
       label: 'Matematika',
-      badge: 'bg-blue-100 text-blue-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950 dark:text-blue-300 dark:border-emerald-800/60',
+      badge: 'bg-blue-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950 dark:text-blue-300 dark:border-emerald-800/60',
       dot: 'bg-blue-500',
       borderLeft: 'border-l-4 border-l-blue-500',
       topBar: 'bg-blue-500',
@@ -65,7 +65,7 @@ const getGridTheme = (subjectName = '', examType = '') => {
   if (s.includes('fisika') || s.includes('kimia') || s.includes('ipa') || s.includes('sains')) {
     return {
       label: 'Sains Eksakta',
-      badge: 'bg-cyan-100 text-cyan-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-cyan-950 dark:text-cyan-300 dark:border-emerald-800/60',
+      badge: 'bg-cyan-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-cyan-950 dark:text-cyan-300 dark:border-emerald-800/60',
       dot: 'bg-cyan-500',
       borderLeft: 'border-l-4 border-l-cyan-500',
       topBar: 'bg-cyan-500',
@@ -76,7 +76,7 @@ const getGridTheme = (subjectName = '', examType = '') => {
   if (s.includes('biologi') || s.includes('alam')) {
     return {
       label: 'Biologi',
-      badge: 'bg-teal-100 text-teal-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950 dark:text-teal-300 dark:border-emerald-800/60',
+      badge: 'bg-teal-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950 dark:text-teal-300 dark:border-emerald-800/60',
       dot: 'bg-teal-500',
       borderLeft: 'border-l-4 border-l-teal-500',
       topBar: 'bg-teal-500',
@@ -87,7 +87,7 @@ const getGridTheme = (subjectName = '', examType = '') => {
   if (s.includes('agama') || s.includes('pai') || s.includes('arab') || s.includes('fiqih') || s.includes('akidah')) {
     return {
       label: 'Diniyah & Bahasa Arab',
-      badge: 'bg-amber-100 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60',
+      badge: 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60',
       dot: 'bg-amber-500',
       borderLeft: 'border-l-4 border-l-amber-500',
       topBar: 'bg-amber-500',
@@ -98,7 +98,7 @@ const getGridTheme = (subjectName = '', examType = '') => {
   if (s.includes('indonesia') || s.includes('inggris') || s.includes('bahasa')) {
     return {
       label: 'Bahasa & Literasi',
-      badge: 'bg-violet-100 text-violet-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950 dark:text-violet-300 dark:border-emerald-800/60',
+      badge: 'bg-violet-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950 dark:text-violet-300 dark:border-emerald-800/60',
       dot: 'bg-violet-500',
       borderLeft: 'border-l-4 border-l-violet-500',
       topBar: 'bg-violet-500',
@@ -109,7 +109,7 @@ const getGridTheme = (subjectName = '', examType = '') => {
   if (s.includes('sejarah') || s.includes('pkn') || s.includes('sosial') || s.includes('ips') || s.includes('ekonomi')) {
     return {
       label: 'Sosial Humaniora',
-      badge: 'bg-rose-100 text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60',
+      badge: 'bg-rose-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60',
       dot: 'bg-rose-500',
       borderLeft: 'border-l-4 border-l-rose-500',
       topBar: 'bg-white dark:bg-[#1B2433]',
@@ -122,7 +122,7 @@ const getGridTheme = (subjectName = '', examType = '') => {
   if (e.includes('pts') || e.includes('tengah')) {
     return {
       label: examType || '-',
-      badge: 'bg-indigo-100 text-indigo-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950 dark:text-indigo-300 dark:border-emerald-800/60',
+      badge: 'bg-indigo-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950 dark:text-indigo-300 dark:border-emerald-800/60',
       dot: 'bg-indigo-500',
       borderLeft: 'border-l-4 border-l-indigo-500',
       topBar: 'bg-white dark:bg-[#1B2433]',
@@ -133,7 +133,7 @@ const getGridTheme = (subjectName = '', examType = '') => {
 
   return {
     label: examType || '-',
-    badge: 'bg-teal-100 text-teal-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950 dark:text-teal-300 dark:border-emerald-800/60',
+    badge: 'bg-teal-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950 dark:text-teal-300 dark:border-emerald-800/60',
     dot: 'bg-teal-500',
     borderLeft: 'border-l-4 border-l-teal-500',
     topBar: 'bg-white dark:bg-[#1B2433]',
@@ -280,7 +280,7 @@ export default function ExamGridsWorkspace({
     return (
       <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-12 text-center shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
         <div className="flex flex-col items-center justify-center p-0">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300">
             <Loader2 className="h-7 w-7 animate-spin" />
           </div>
           <h3 className="mt-4 text-base font-black text-slate-800 dark:text-white">Memuat Kisi-Kisi Ujian...</h3>
@@ -308,24 +308,24 @@ export default function ExamGridsWorkspace({
                 </h2>
                 {student?.unit_name && (
                   <span
-                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs inline-flex items-center gap-1 bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300"
+                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs inline-flex items-center gap-1 bg-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 text-white dark:text-emerald-300"
                   >
-                    <School className="h-3 w-3 text-emerald-600 dark:text-emerald-400 mr-1 inline" />
+                    <School className="h-3 w-3 text-white dark:text-emerald-400 mr-1 inline" />
                     {student.unit_name}
                   </span>
                 )}
                 {(student?.kelas?.nama_kelas || student?.kelas?.name) && (
                   <span
-                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs inline-flex items-center gap-1 bg-teal-500/15 border border-emerald-200/80 dark:border-emerald-800/60 text-teal-800 dark:text-teal-300"
+                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs inline-flex items-center gap-1 bg-teal-600 border border-emerald-200/80 dark:border-emerald-800/60 text-white dark:text-teal-300"
                   >
-                    <Layers className="h-3 w-3 text-teal-600 mr-1 inline" />
+                    <Layers className="h-3 w-3 text-white mr-1 inline" />
                     {student?.kelas?.nama_kelas || student?.kelas?.name}
                   </span>
                 )}
                 <span
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-[10px] inline-flex items-center gap-1 bg-blue-500/15 border border-emerald-200/80 dark:border-emerald-800/60 text-blue-800 dark:text-blue-300"
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-[10px] inline-flex items-center gap-1 bg-blue-600 border border-emerald-200/80 dark:border-emerald-800/60 text-white dark:text-blue-300"
                 >
-                  <Sparkles className="h-3 w-3 text-blue-600 mr-1 inline" />
+                  <Sparkles className="h-3 w-3 text-white mr-1 inline" />
                   {isParent ? 'Portal Wali Murid' : 'Portal Siswa'}
                 </span>
               </div>
@@ -340,7 +340,7 @@ export default function ExamGridsWorkspace({
             <span
               className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs bg-white/85 dark:bg-slate-800/85 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs"
             >
-              <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-emerald-100 text-emerald-700 font-black text-xs mr-1.5 dark:bg-emerald-950 dark:text-emerald-300">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-emerald-600 text-white font-black text-xs mr-1.5 dark:bg-emerald-950 dark:text-emerald-300">
                 {stats.totalGrids}
               </span>
               <span className="text-slate-700 dark:text-slate-200">Total Kisi-Kisi</span>
@@ -348,16 +348,16 @@ export default function ExamGridsWorkspace({
             <span
               className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs bg-white/85 dark:bg-slate-800/85 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs"
             >
-              <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-teal-100 text-teal-700 font-black text-xs mr-1.5 dark:bg-teal-950 dark:text-teal-300">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-teal-600 text-white font-black text-xs mr-1.5 dark:bg-teal-950 dark:text-teal-300">
                 {stats.subjectCount}
               </span>
               <span className="text-slate-700 dark:text-slate-200">Mata Pelajaran</span>
             </span>
             {stats.totalQuestions > 0 && (
               <span
-                className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs bg-blue-50/90 dark:bg-blue-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs text-blue-800 dark:text-blue-300"
+                className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs bg-blue-600 dark:bg-blue-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs text-white dark:text-blue-300"
               >
-                <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-blue-100 text-blue-800 font-black text-xs mr-1.5 dark:bg-blue-900/60 dark:text-blue-300">
+                <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-blue-600 text-white font-black text-xs mr-1.5 dark:bg-blue-900/60 dark:text-blue-300">
                   {stats.totalQuestions}
                 </span>
                 Butir Soal
@@ -505,7 +505,7 @@ export default function ExamGridsWorkspace({
                       <BookOpenCheck className="h-5 w-5" />
                     </span>
                     <span
-                     className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-extrabold bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80">
+                     className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-extrabold bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80">
                       {examType}
                     </span>
                   </div>
@@ -581,9 +581,9 @@ export default function ExamGridsWorkspace({
 
         {/* Empty State */}
         {!filteredGrids.length && (
-          <div className="col-span-full py-16 text-center rounded-[22px] border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/30 p-8 dark:bg-slate-900/40">
+          <div className="col-span-full py-16 text-center rounded-[22px] border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] p-8 dark:bg-slate-900/40">
             <div className="flex flex-col items-center justify-center p-0">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
                 <FileSpreadsheet className="h-7 w-7" />
               </div>
               <h4 className="mt-3 text-sm font-black text-slate-800 dark:text-white">Tidak Ada Kisi-Kisi Ujian</h4>
@@ -621,7 +621,7 @@ export default function ExamGridsWorkspace({
             footer={
               <div className="flex w-full items-center justify-between gap-3">
                 <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                  Dareliman Edu {student?.unit_name ? `· ${student.unit_name}` : ''}
+                  {student?.unit_name || 'Portal Akademik'}
                 </span>
                 <button
                   type="button"
@@ -670,15 +670,15 @@ export default function ExamGridsWorkspace({
                     </span>
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-center pt-1">
-                    <div className="rounded-lg bg-emerald-100/70 p-2 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-200">
+                    <div className="rounded-lg bg-[#F2FBF7] p-2 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-200">
                       <span className="text-[10px] font-bold block uppercase">Mudah</span>
                       <span className="text-sm font-black">{modalBobot.mudah || 0}%</span>
                     </div>
-                    <div className="rounded-lg bg-blue-100/70 p-2 text-blue-900 dark:bg-blue-950/70 dark:text-blue-200">
+                    <div className="rounded-lg bg-[#F2FBF7] p-2 text-blue-900 dark:bg-blue-950/70 dark:text-blue-200">
                       <span className="text-[10px] font-bold block uppercase">Sedang</span>
                       <span className="text-sm font-black">{modalBobot.sedang || 0}%</span>
                     </div>
-                    <div className="rounded-lg bg-amber-100/70 p-2 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200">
+                    <div className="rounded-lg bg-[#F2FBF7] p-2 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200">
                       <span className="text-[10px] font-bold block uppercase">Sukar (HOTS)</span>
                       <span className="text-sm font-black">{modalBobot.sukar || 0}%</span>
                     </div>
@@ -699,7 +699,7 @@ export default function ExamGridsWorkspace({
 
               {/* Catatan / Panduan Belajar */}
               {(activeModal.catatan || activeModal.saran_guru || activeModal.panduan) && (
-                <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 p-3.5 text-xs text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:text-emerald-300 leading-relaxed">
+                <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3.5 text-xs text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:text-emerald-300 leading-relaxed">
                   <span className="font-bold block mb-0.5">Catatan / Panduan Belajar:</span>
                   {activeModal.catatan || activeModal.saran_guru || activeModal.panduan}
                 </div>

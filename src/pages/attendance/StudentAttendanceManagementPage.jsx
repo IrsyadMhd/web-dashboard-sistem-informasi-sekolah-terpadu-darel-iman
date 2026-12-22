@@ -1,3 +1,4 @@
+import PersonAvatar from '@/components/ui/PersonAvatar'
 import AppPagination from '../../components/app/AppPagination'
 import CustomSelect from '../../components/ui/CustomSelect'
 import { HeroUiHeader } from '../../components/ui/HeroUiHeader'
@@ -635,7 +636,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-emerald-400 dark:border-emerald-700/50 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900',
  glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
  iconBox: 'bg-slate-100 border border-emerald-200/70 text-slate-700 shadow-xs dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300',
- tag: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300',
+ tag: 'bg-emerald-600 text-white dark:bg-emerald-900/60 dark:text-emerald-300',
  title: 'text-emerald-700 dark:text-emerald-400',
  val: 'text-emerald-700 dark:text-emerald-300',
  sub: 'text-emerald-600/80 dark:text-emerald-400/80',
@@ -645,7 +646,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-blue-400 dark:border-blue-700/50 dark:from-blue-950/40 dark:via-cyan-950/20 dark:to-slate-900',
  glow: 'bg-blue-400/20 group-hover:bg-blue-400/30',
  iconBox: 'bg-white dark:bg-[#1B2433] shadow-sm',
- tag: 'bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300',
+ tag: 'bg-sky-600 text-white dark:bg-blue-900/60 dark:text-blue-300',
  title: 'text-blue-700 dark:text-blue-400',
  val: 'text-blue-700 dark:text-blue-300',
  sub: 'text-blue-600/80 dark:text-blue-400/80',
@@ -655,7 +656,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-amber-400 dark:border-amber-700/50 dark:from-amber-950/40 dark:via-orange-950/20 dark:to-slate-900',
  glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
  iconBox: 'bg-white dark:bg-[#1B2433] shadow-sm',
- tag: 'bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300',
+ tag: 'bg-amber-500 text-white dark:bg-amber-900/60 dark:text-amber-300',
  title: 'text-amber-700 dark:text-amber-400',
  val: 'text-amber-700 dark:text-amber-300',
  sub: 'text-amber-600/80 dark:text-amber-400/80',
@@ -665,7 +666,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-rose-400 dark:border-rose-700/50 dark:from-rose-950/40 dark:via-pink-950/20 dark:to-slate-900',
  glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
  iconBox: 'bg-white dark:bg-[#1B2433] shadow-sm',
- tag: 'bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300',
+ tag: 'bg-rose-600 text-white dark:bg-rose-900/60 dark:text-rose-300',
  title: 'text-rose-700 dark:text-rose-400',
  val: 'text-rose-700 dark:text-rose-300',
  sub: 'text-rose-600/80 dark:text-rose-400/80',
@@ -675,7 +676,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-purple-400 dark:border-purple-700/50 dark:from-purple-950/40 dark:via-indigo-950/20 dark:to-slate-900',
  glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
  iconBox: 'bg-slate-100 border border-emerald-200/70 text-slate-700 dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300 shadow-sm',
- tag: 'bg-purple-100 text-purple-700 dark:bg-purple-900/60 dark:text-purple-300',
+ tag: 'bg-violet-600 text-white dark:bg-purple-900/60 dark:text-purple-300',
  title: 'text-purple-700 dark:text-purple-400',
  val: 'text-purple-700 dark:text-purple-300',
  sub: 'text-purple-600/80 dark:text-purple-400/80',
@@ -704,7 +705,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
     <div className="flex items-center justify-between mb-3">
      <div className="flex items-center gap-2.5">
       <div className={`flex size-9 items-center justify-center rounded-xl shadow-xs ${
-       active ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300'
+       active ? 'bg-emerald-600 text-white' : 'bg-[#F2FBF7] text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300'
       }`}>
        <Icon className="size-4.5" />
       </div>
@@ -715,7 +716,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
      {tag && (
       <span className={`rounded-lg px-2 py-0.5 text-[10px] font-black border ${
        active
-        ? 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-900/60 dark:text-emerald-300'
+        ? 'bg-emerald-600 text-white border-emerald-300 dark:bg-emerald-900/60 dark:text-emerald-300'
         : 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300'
       }`}>
        {tag}
@@ -840,8 +841,8 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  {/* Main Master Datatable Container Card (Canonical Emerald Datatable) */}
  <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
  {/* Workspace Navigation Tabs Toolbar Header (HeroUI Segmented Tabs Standard) */}
- <div className="relative z-30 bg-emerald-50/70 dark:bg-emerald-950/30 border-b border-emerald-200/90 dark:border-emerald-800/60 px-4 py-3 sm:px-6">
- <nav role="tablist" className="flex w-full items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap p-1.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs" aria-label="Modul Presensi Siswa">
+ <div className="relative z-30 bg-[#F2FBF7] dark:bg-emerald-950/30 border-b border-emerald-200/90 dark:border-emerald-800/60 px-4 py-3 sm:px-6">
+ <nav role="tablist" className="flex w-full items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap p-1.5 rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/30 border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs" aria-label="Modul Presensi Siswa">
  {[
    { id: 'rekap', label: 'Rekap Matriks', icon: Users, count: metrics.recapTotal },
    { id: 'sesi-pelajaran', label: 'Sesi Pelajaran', icon: BookOpen, count: metrics.sessionTotal },
@@ -897,7 +898,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
       {activeTab === 'koreksi' && 'Permohonan Koreksi Presensi Guru'}
       {activeTab === 'tindak-lanjut' && 'Catatan Penanganan & Tindak Lanjut Siswa'}
      </h2>
-     <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold shrink-0 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
+     <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold shrink-0 bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
       {Number(filteredList.length).toLocaleString('id-ID')} data
      </span>
     </div>
@@ -916,7 +917,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
     icon={Upload1}
     variant="import"
     size="md"
-    onClick={() => toastInfo('Import Data Presensi', 'Membuka dialog pengunggahan berkas masal...')}
+    onClick={() => toastInfo('Impor Data Presensi', 'Membuka dialog pengunggahan berkas masal...')}
     tooltip="Impor Data (.csv, .xls, .xlsx)"
     aria-label="Impor Data Presensi"
    />
@@ -1210,11 +1211,13 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  <TableRow key={item.student_id || item.id || idx} className="border-b border-emerald-200/80 dark:border-emerald-800/60 transition-all duration-200 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 hover:shadow-xs">
  <TableCell className="py-3.5 px-4 pl-5 sm:pl-6 md:pl-8">
  <div className="flex items-center gap-3">
- <Avatar size="sm">
- <AvatarFallback className="bg-blue-100 text-blue-700 font-bold dark:bg-blue-900 dark:text-blue-300">
- {(item.student_name || item.nama || item.name || 'S')[0]}
- </AvatarFallback>
- </Avatar>
+ <PersonAvatar
+ src={item.photo_url || item.avatar_url || item.foto}
+ name={item.student_name || item.nama || item.name || 'Siswa'}
+ gender={item.jenis_kelamin || item.gender}
+ category="student"
+ size="sm"
+ />
  <div>
  <div className="font-extrabold text-slate-900 dark:text-white">
  {item.student_name || item.nama || item.name || 'Siswa'}
@@ -1317,7 +1320,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  type="button"
  title="Lihat Detail Absen Sesi"
  aria-label="Lihat Detail Absen Sesi"
- className="flex size-8 items-center justify-center rounded-xl bg-indigo-100/90 text-indigo-600 hover:bg-indigo-600 hover:text-white dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md cursor-pointer"
+ className="flex size-8 items-center justify-center rounded-xl bg-indigo-600 text-white hover:bg-indigo-600 hover:text-white dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md cursor-pointer"
  onClick={(e) => {
  e.stopPropagation()
  setSelectedItem(item)
@@ -1393,7 +1396,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  disabled={busy}
  title="Setujui Izin"
  aria-label="Setujui Izin"
- className="flex size-8 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-600 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer disabled:opacity-50"
+ className="flex size-8 items-center justify-center rounded-xl bg-emerald-600 text-white hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer disabled:opacity-50"
  onClick={(e) => {
  e.stopPropagation()
  handleOpenPermReview(item, 'approved')
@@ -1414,7 +1417,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  disabled={busy}
  title="Tolak Izin"
  aria-label="Tolak Izin"
- className="flex size-8 items-center justify-center rounded-xl bg-rose-100/90 text-rose-600 hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer disabled:opacity-50"
+ className="flex size-8 items-center justify-center rounded-xl bg-rose-600 text-white hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer disabled:opacity-50"
  onClick={(e) => {
  e.stopPropagation()
  handleOpenPermReview(item, 'rejected')
@@ -1507,7 +1510,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  type="button"
  title="Setujui Koreksi"
  aria-label="Setujui Koreksi"
- className="flex size-8 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-600 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer"
+ className="flex size-8 items-center justify-center rounded-xl bg-emerald-600 text-white hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer"
  onClick={(e) => {
  e.stopPropagation()
  handleOpenCorrReview(item, 'approved')
@@ -1527,7 +1530,7 @@ export default function StudentAttendanceManagementPage({ initialTab = 'rekap' }
  type="button"
  title="Tolak Koreksi"
  aria-label="Tolak Koreksi"
- className="flex size-8 items-center justify-center rounded-xl bg-rose-100/90 text-rose-600 hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer"
+ className="flex size-8 items-center justify-center rounded-xl bg-rose-600 text-white hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer"
  onClick={(e) => {
  e.stopPropagation()
  handleOpenCorrReview(item, 'rejected')

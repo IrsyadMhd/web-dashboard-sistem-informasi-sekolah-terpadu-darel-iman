@@ -14,43 +14,46 @@ import { parseSpreadsheetFile, downloadSpreadsheetTemplate } from '../../utils/s
 import AppModal from '../app/AppModal'
 import { IconTextarea } from '@/components/ui/IconField'
 
+const CURRENT_YEAR = new Date().getFullYear()
+const ACTIVE_TA_SAMPLE = `${CURRENT_YEAR}/${CURRENT_YEAR + 1}`
+
 const SAMPLE_ROWS = [
  {
- kode_kurikulum: 'KUR-SD-SIT-2026',
- nama_kurikulum: 'Kurikulum Merdeka SIT SD 2026',
+ kode_kurikulum: `KUR-SD-SIT-${CURRENT_YEAR}`,
+ nama_kurikulum: `Kurikulum Merdeka SIT SD ${CURRENT_YEAR}`,
  jenis_kurikulum: 'SIT',
  jenjang: 'SD',
- unit_pendidikan: 'SDIT Dar el-Iman - Padang',
- tahun_ajaran: '2026/2027',
+ unit_pendidikan: 'Unit SDIT',
+ tahun_ajaran: ACTIVE_TA_SAMPLE,
  semester: 'Semester Ganjil',
- tanggal_mulai: '2026-07-15',
- tanggal_selesai: '2027-06-30',
+ tanggal_mulai: `${CURRENT_YEAR}-07-15`,
+ tanggal_selesai: `${CURRENT_YEAR + 1}-06-30`,
  status: 'Aktif',
- deskripsi: 'Kurikulum SIT untuk jenjang Sekolah Dasar 2026/2027',
+ deskripsi: `Kurikulum SIT untuk jenjang Sekolah Dasar ${ACTIVE_TA_SAMPLE}`,
  },
  {
- kode_kurikulum: 'KUR-SMP-SIT-2026',
- nama_kurikulum: 'Kurikulum Merdeka SIT SMP 2026',
+ kode_kurikulum: `KUR-SMP-SIT-${CURRENT_YEAR}`,
+ nama_kurikulum: `Kurikulum Merdeka SIT SMP ${CURRENT_YEAR}`,
  jenis_kurikulum: 'SIT',
  jenjang: 'SMP',
- unit_pendidikan: 'SMPIT 1 Dar el-Iman - Padang',
- tahun_ajaran: '2026/2027',
+ unit_pendidikan: 'Unit SMPIT',
+ tahun_ajaran: ACTIVE_TA_SAMPLE,
  semester: 'Semester Ganjil',
- tanggal_mulai: '2026-07-15',
- tanggal_selesai: '2027-06-30',
+ tanggal_mulai: `${CURRENT_YEAR}-07-15`,
+ tanggal_selesai: `${CURRENT_YEAR + 1}-06-30`,
  status: 'Aktif',
- deskripsi: 'Kurikulum SIT untuk jenjang SMPIT 2026/2027',
+ deskripsi: `Kurikulum SIT untuk jenjang SMPIT ${ACTIVE_TA_SAMPLE}`,
  },
  {
- kode_kurikulum: 'KUR-SMA-SIT-2026',
+ kode_kurikulum: `KUR-SMA-SIT-${CURRENT_YEAR}`,
  nama_kurikulum: 'Kurikulum Nasional Plus Pesantren SMA',
  jenis_kurikulum: 'Pesantren',
  jenjang: 'SMA',
- unit_pendidikan: 'SMAIT Dar el-Iman - Padang',
- tahun_ajaran: '2026/2027',
+ unit_pendidikan: 'Unit SMAIT',
+ tahun_ajaran: ACTIVE_TA_SAMPLE,
  semester: 'Semester Ganjil',
- tanggal_mulai: '2026-07-15',
- tanggal_selesai: '2027-06-30',
+ tanggal_mulai: `${CURRENT_YEAR}-07-15`,
+ tanggal_selesai: `${CURRENT_YEAR + 1}-06-30`,
  status: 'Aktif',
  deskripsi: 'Kurikulum terpadu pesantren dan nasional',
  },
@@ -234,8 +237,8 @@ export default function KurikulumImportModal({
     <AppModal
       isOpen={isOpen}
       onClose={() => !isSubmitting && resetModal()}
-      title="Import Data Kurikulum"
-      badge="Batch Import"
+      title="Impor Data Kurikulum"
+      badge="Impor Massal"
       description="Unggah berkas spreadsheet (Excel/CSV) untuk memperbarui data kurikulum massal."
       icon={FileInput}
       maxWidth="max-w-xl"
@@ -269,8 +272,8 @@ export default function KurikulumImportModal({
  <div
  className={`rounded-xl p-4 text-xs flex items-start gap-3 border ${
  result.success
- ? 'bg-emerald-50 border-emerald-200/80 dark:border-emerald-800/60 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-300'
- : 'bg-rose-50 border-emerald-200/80 dark:border-emerald-800/60 text-rose-900 dark:bg-rose-950/40 dark:border-emerald-800/60 dark:text-rose-300'
+ ? 'bg-[#F2FBF7] border-emerald-200/80 dark:border-emerald-800/60 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-300'
+ : 'bg-[#F2FBF7] border-emerald-200/80 dark:border-emerald-800/60 text-rose-900 dark:bg-rose-950/40 dark:border-emerald-800/60 dark:text-rose-300'
  }`}
  >
  {result.success ? (
@@ -279,7 +282,7 @@ export default function KurikulumImportModal({
  <AlertTriangle className="size-5 text-rose-600 shrink-0 mt-0.5" />
  )}
  <div>
- <p className="font-bold">{result.message || (result.success ? 'Import Sukses' : 'Gagal Import')}</p>
+ <p className="font-bold">{result.message || (result.success ? 'Import Sukses' : 'Gagal Impor')}</p>
  {result.count !== undefined && (
  <p className="mt-1 text-xs font-semibold">Total diproses: {result.count} data kurikulum</p>
  )}
@@ -308,7 +311,7 @@ export default function KurikulumImportModal({
  <button
  type="button"
  onClick={handleDownloadTemplateExcel}
- className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50 dark:bg-sky-950/40 px-3 py-1.5 text-xs font-bold text-sky-800 dark:text-sky-300 shadow-2xs hover:bg-sky-100 transition cursor-pointer"
+ className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-sky-950/40 px-3 py-1.5 text-xs font-bold text-sky-800 dark:text-sky-300 shadow-2xs hover:bg-sky-100 transition cursor-pointer"
  >
  <Download className="size-3.5" />
  Excel (.xlsx)
@@ -340,7 +343,7 @@ export default function KurikulumImportModal({
  onClick={() => setUseManualJson(false)}
  className={`px-3 py-1.5 text-xs font-bold rounded-xl transition cursor-pointer ${
  !useManualJson
- ? 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300'
+ ? 'bg-sky-600 text-white dark:bg-sky-950/60 dark:text-sky-300'
  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'
  }`}
  >
@@ -351,7 +354,7 @@ export default function KurikulumImportModal({
  onClick={() => setUseManualJson(true)}
  className={`px-3 py-1.5 text-xs font-bold rounded-xl transition cursor-pointer ${
  useManualJson
- ? 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300'
+ ? 'bg-sky-600 text-white dark:bg-sky-950/60 dark:text-sky-300'
  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'
  }`}
  >
@@ -377,9 +380,9 @@ export default function KurikulumImportModal({
  onClick={() => inputRef.current?.click()}
  className={`group relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-7 text-center transition-all duration-200 cursor-pointer ${
  isDragging
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/60 dark:border-emerald-800/60 dark:bg-sky-950/30'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-sky-950/30'
  : file
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/30 dark:border-emerald-800/60 dark:bg-sky-950/10'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-sky-950/10'
  : 'border-emerald-200/80 bg-slate-50/50 hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-sky-50/20 dark:border-emerald-700/80 dark:bg-slate-900/40 dark:hover:border-emerald-700'
  }`}
  >
@@ -428,7 +431,7 @@ export default function KurikulumImportModal({
 
  {/* Error Box */}
  {parseError && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/80 p-3.5 text-xs text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 flex items-center gap-2">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 text-xs text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 flex items-center gap-2">
  <AlertTriangle className="size-4 shrink-0 text-rose-600" />
  <span>{parseError}</span>
  </div>

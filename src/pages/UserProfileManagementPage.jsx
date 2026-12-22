@@ -111,14 +111,14 @@ export default function UserProfileManagementPage() {
       label: 'Profil User',
       icon: User,
       activeColor: 'bg-emerald-600 text-white shadow-sm',
-      inactiveColor: 'bg-emerald-100/90 text-emerald-700 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white hover:shadow-md hover:shadow-sm',
+      inactiveColor: 'bg-emerald-600 text-white hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white hover:shadow-md hover:shadow-sm',
     },
     {
       id: 'ganti-password',
       label: 'Ganti Password',
       icon: Lock,
       activeColor: 'bg-sky-600 text-white shadow-md shadow-sky-600/30',
-      inactiveColor: 'bg-sky-100/90 text-sky-700 hover:bg-sky-600 hover:text-white dark:bg-sky-950/60 dark:text-sky-300 dark:hover:bg-sky-600 dark:hover:text-white hover:shadow-md hover:shadow-sky-600/30',
+      inactiveColor: 'bg-sky-600 text-white hover:bg-sky-600 hover:text-white dark:bg-sky-950/60 dark:text-sky-300 dark:hover:bg-sky-600 dark:hover:text-white hover:shadow-md hover:shadow-sky-600/30',
     },
     ...(isParent
       ? [
@@ -127,7 +127,7 @@ export default function UserProfileManagementPage() {
           label: 'Password Login Anak',
           icon: KeyRound,
           activeColor: 'bg-amber-500 text-white shadow-sm',
-          inactiveColor: 'bg-amber-100/90 text-amber-700 hover:bg-amber-500 hover:text-white dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-500 dark:hover:text-white hover:shadow-md hover:shadow-sm',
+          inactiveColor: 'bg-amber-500 text-white hover:bg-amber-500 hover:text-white dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-500 dark:hover:text-white hover:shadow-md hover:shadow-sm',
         },
       ]
       : []),
@@ -136,21 +136,21 @@ export default function UserProfileManagementPage() {
       label: 'Keamanan 2FA',
       icon: ShieldCheck,
       activeColor: 'bg-violet-600 text-white shadow-md shadow-violet-600/30',
-      inactiveColor: 'bg-violet-100/90 text-violet-700 hover:bg-violet-600 hover:text-white dark:bg-violet-950/60 dark:text-violet-300 dark:hover:bg-violet-600 dark:hover:text-white hover:shadow-md hover:shadow-violet-600/30',
+      inactiveColor: 'bg-violet-600 text-white hover:bg-violet-600 hover:text-white dark:bg-violet-950/60 dark:text-violet-300 dark:hover:bg-violet-600 dark:hover:text-white hover:shadow-md hover:shadow-violet-600/30',
     },
     {
       id: 'session-login',
       label: 'Session Login',
       icon: Monitor,
       activeColor: 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20',
-      inactiveColor: 'bg-emerald-50 text-emerald-800 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white hover:shadow-md hover:shadow-sm',
+      inactiveColor: 'bg-[#F2FBF7] text-emerald-800 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white hover:shadow-md hover:shadow-sm',
     },
     {
       id: 'activity-login',
       label: 'Activity Login',
       icon: Activity,
       activeColor: 'bg-rose-600 text-white shadow-sm',
-      inactiveColor: 'bg-rose-100/90 text-rose-700 hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-600 dark:hover:text-white hover:shadow-md hover:shadow-sm',
+      inactiveColor: 'bg-rose-600 text-white hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-600 dark:hover:text-white hover:shadow-md hover:shadow-sm',
     },
     {
       id: 'unit-tahun',
@@ -158,7 +158,7 @@ export default function UserProfileManagementPage() {
       icon: Grid,
       restricted: !canEditUnitAndRole,
       activeColor: 'bg-teal-600 text-white shadow-sm',
-      inactiveColor: 'bg-teal-100/90 text-teal-700 hover:bg-teal-600 hover:text-white dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-600 dark:hover:text-white hover:shadow-md hover:shadow-sm',
+      inactiveColor: 'bg-teal-600 text-white hover:bg-teal-600 hover:text-white dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-600 dark:hover:text-white hover:shadow-md hover:shadow-sm',
     },
   ]
 
@@ -192,7 +192,7 @@ export default function UserProfileManagementPage() {
           variants={itemVariants}
           role="tablist"
           aria-label="Navigasi Pengaturan Profil"
-          className="rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/50 dark:bg-emerald-950/20 p-2 sm:p-2.5 shadow-xs overflow-x-auto no-scrollbar max-w-full"
+          className="rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/20 p-2 sm:p-2.5 shadow-xs overflow-x-auto no-scrollbar max-w-full"
         >
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-max">
             {tabs.map((tab) => {

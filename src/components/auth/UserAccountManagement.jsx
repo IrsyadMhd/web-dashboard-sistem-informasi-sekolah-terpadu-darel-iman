@@ -212,7 +212,7 @@ function PrintCredentialsModal({ open, onClose, users = [] }) {
  return `
  <div class="card-item">
  <div class="card-header">
- <div class="card-title">SLIP AKUN LOGIN DARELIMAN EDU</div>
+ <div class="card-title">SLIP AKUN LOGIN ${(pengaturan?.application_name || 'SISTEM SEKOLAH').toUpperCase()}</div>
  <div class="card-subtitle">${foundationName}</div>
  </div>
  <div class="card-body">
@@ -237,7 +237,7 @@ function PrintCredentialsModal({ open, onClose, users = [] }) {
  <!DOCTYPE html>
  <html>
  <head>
- <title>Cetak Kredensial Akun Login Dareliman Edu</title>
+ <title>Cetak Kredensial Akun Login</title>
  <style>
  @page { size: A4 portrait; margin: 15mm; }
  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11px; color: #0f172a; margin: 0; padding: 0; }
@@ -275,8 +275,8 @@ function PrintCredentialsModal({ open, onClose, users = [] }) {
  <body>
  <div class="header-kop">
  <h2>${foundationName.toUpperCase()}</h2>
- <h4>DARELIMAN EDU - SISTEM MANAJEMEN SEKOLAH TERPADU</h4>
- <p>${pengaturan?.address || 'Padang, Sumatera Barat'} • Telp: ${pengaturan?.phone || '-'} • Website: ${pengaturan?.website || '-'}</p>
+ <h4>${(pengaturan?.application_name || 'SISTEM MANAJEMEN SEKOLAH TERPADU').toUpperCase()}</h4>
+ <p>${pengaturan?.address || '-'} • Telp: ${pengaturan?.phone || '-'} • Website: ${pengaturan?.website || '-'}</p>
  </div>
 
  <div style="text-align: center; margin-bottom: 12px;">
@@ -365,7 +365,7 @@ function PrintCredentialsModal({ open, onClose, users = [] }) {
             className="h-9.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center gap-2 transition-all active:scale-95 cursor-pointer border-2 border-emerald-600 shadow-md shadow-emerald-600/20"
           >
             <Printer className="size-4" />
-            <span>Cetak / Print PDF Sekarang</span>
+            <span>Cetak / Unduh PDF Sekarang</span>
           </button>
         </>
       }
@@ -452,8 +452,8 @@ function PrintCredentialsModal({ open, onClose, users = [] }) {
  <span className="text-xs font-extrabold text-slate-700 dark:text-slate-300">
  Pratinjau Dokumen Cetak ({filteredUsers.length} Akun):
  </span>
- <span className="bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-2.5 py-0.5 rounded-full text-[10px] font-bold">
- Live Preview
+ <span className="bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 px-2.5 py-0.5 rounded-full text-[10px] font-bold">
+ Pratinjau Langsung
  </span>
  </div>
 
@@ -461,7 +461,7 @@ function PrintCredentialsModal({ open, onClose, users = [] }) {
  <div className="text-center border-b border-emerald-200/80 dark:border-emerald-700/80 pb-2">
  <div className="font-black text-emerald-800 dark:text-emerald-400 text-sm">{foundationName.toUpperCase()}</div>
  <div className="font-bold text-slate-700 dark:text-slate-300 text-xs">LAPORAN KREDENSIAL AKUN LOGIN &amp; PASSWORD</div>
- <div className="text-[10px] text-slate-500">Unit: {filterUnit.toUpperCase()} | Category: {filterCategory}</div>
+ <div className="text-[10px] text-slate-500">Unit: {filterUnit === 'all' ? 'Semua' : filterUnit.toUpperCase()} | Kategori: {filterCategory === 'all' ? 'Semua' : filterCategory}</div>
  </div>
 
  {printFormat === 'table' ? (
@@ -817,7 +817,7 @@ function AccountModal({ open, user, roles = [], saving, onClose, onSave, roleOnl
       <form id="user-account-modal-form" onSubmit={submit} className="space-y-4">
  {/* METHOD 1: LINKED ENTITY LOOKUP */}
  {!editing && !roleOnly && method === 'linked' && (
- <div className="space-y-3.5 rounded-xl p-4 bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/40">
+ <div className="space-y-3.5 rounded-xl p-4 bg-[#F2FBF7] dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/40">
  <label className="block text-xs font-extrabold text-emerald-900 dark:text-emerald-300">
  Langkah 1: Pilih Kategori Entitas Terdaftar
  </label>
@@ -890,7 +890,7 @@ function AccountModal({ open, user, roles = [], saving, onClose, onSave, roleOnl
  onClick={() => handleSelectEntity(entity)}
  className={`p-2.5 flex items-center justify-between text-xs cursor-pointer transition-colors ${
  isSelected
- ? 'bg-emerald-100/90 dark:bg-emerald-950/80 font-bold text-emerald-900 dark:text-emerald-200'
+ ? 'bg-[#F2FBF7] dark:bg-emerald-950/80 font-bold text-emerald-900 dark:text-emerald-200'
  : 'hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
  }`}
  >
@@ -980,12 +980,12 @@ function AccountModal({ open, user, roles = [], saving, onClose, onSave, roleOnl
 
  {/* Opsi Peran Tambahan untuk Pegawai/Guru */}
  {(form.person_type === 'employee' || entityCategory === 'employee' || form.role === 'Guru') && (
- <div className="sm:col-span-2 rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+ <div className="sm:col-span-2 rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/20">
  <div className="flex items-center justify-between mb-1.5">
  <span className="text-xs font-extrabold text-emerald-950 dark:text-emerald-200">
  Tugas / Peran Tambahan (Modular Multi-Role)
  </span>
- <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-100/70 dark:bg-emerald-900/50 px-2 py-0.5 rounded-full">
+ <span className="text-[10px] font-semibold text-white dark:text-emerald-300 bg-emerald-600 dark:bg-emerald-900/50 px-2 py-0.5 rounded-full">
  Opsional
  </span>
  </div>
@@ -1186,7 +1186,7 @@ function ResetPasswordModal({ isOpen, onClose, onConfirm, user, isSubmitting }) 
  </p>
 
  {error && (
- <div className="mb-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-xs font-semibold text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-300">
+ <div className="mb-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-[#F2FBF7] p-2.5 text-xs font-semibold text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-300">
  <AlertTriangle className="size-4 shrink-0 text-rose-600" />
  <span>{error}</span>
  </div>
@@ -1312,8 +1312,8 @@ function HarmonizedImportModal({
     <AppModal
       isOpen={Boolean(isOpen)}
       onClose={() => !isImporting && onClose()}
-      title="Import Akun Pengguna"
-      badge="Batch Import"
+      title="Impor Akun Pengguna"
+      badge="Impor Massal"
       description="Unggah berkas Excel atau CSV untuk impor akun pengguna massal"
       icon={Upload}
       maxWidth="max-w-md"
@@ -1372,7 +1372,7 @@ function HarmonizedImportModal({
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  Pilih Berkas Excel / CSV
  </label>
- <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-sky-300/80 bg-sky-50/30 p-6 hover:bg-sky-50/60 dark:border-sky-800/60 dark:bg-sky-950/20 dark:hover:bg-sky-950/30 transition cursor-pointer">
+ <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-sky-300/80 bg-[#F2FBF7] p-6 hover:bg-sky-50/60 dark:border-sky-800/60 dark:bg-sky-950/20 dark:hover:bg-sky-950/30 transition cursor-pointer">
  <input
  type="file"
  accept=".xlsx,.xls,.csv"
@@ -1407,7 +1407,7 @@ function HarmonizedImportModal({
  className={cn(
  'rounded-xl border p-4 transition-all duration-200',
  overwriteExisting
- ? 'border-amber-300/80 bg-amber-50/70 dark:border-amber-700/60 dark:bg-amber-950/25'
+ ? 'border-amber-300/80 bg-[#F2FBF7] dark:border-amber-700/60 dark:bg-amber-950/25'
  : 'border-emerald-200/80 bg-slate-50/50 dark:border-emerald-800/60 dark:bg-slate-900/30'
  )}
  >
@@ -1422,11 +1422,11 @@ function HarmonizedImportModal({
  <span className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
  <span>Timpa data jika email akun sudah terdaftar</span>
  {overwriteExisting ? (
- <span className="rounded-full bg-amber-200/80 px-2 py-0.5 text-[10px] font-extrabold text-amber-900 dark:bg-amber-900/80 dark:text-amber-200">
+ <span className="rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold text-white dark:bg-amber-900/80 dark:text-amber-200">
  Mode Timpa Aktif
  </span>
  ) : (
- <span className="rounded-full bg-sky-50 border border-sky-200/80 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
+ <span className="rounded-full bg-sky-600 border border-sky-200/80 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-sky-950/60 dark:text-sky-300">
  Lewati Duplikat
  </span>
  )}
@@ -1476,19 +1476,19 @@ function HarmonizedDuplicateModal({ data, onClose }) {
         <>
  {/* KPI Cards */}
  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
- <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-3 text-center dark:border-emerald-800/60 dark:bg-emerald-950/30">
+ <div className="rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-3 text-center dark:border-emerald-800/60 dark:bg-emerald-950/30">
  <p className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">Baru</p>
  <p className="text-lg font-black text-emerald-700 dark:text-emerald-300 mt-0.5">{data.berhasil || 0}</p>
  </div>
- <div className="rounded-xl border border-amber-200/80 bg-amber-50/50 p-3 text-center dark:border-amber-800/60 dark:bg-amber-950/30">
+ <div className="rounded-xl border border-amber-200/80 bg-[#F2FBF7] p-3 text-center dark:border-amber-800/60 dark:bg-amber-950/30">
  <p className="text-[10px] font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider">Ditimpa</p>
  <p className="text-lg font-black text-amber-700 dark:text-amber-300 mt-0.5">{data.diperbarui || 0}</p>
  </div>
- <div className="rounded-xl border border-sky-200/80 bg-sky-50/50 p-3 text-center dark:border-sky-800/60 dark:bg-sky-950/30">
+ <div className="rounded-xl border border-sky-200/80 bg-[#F2FBF7] p-3 text-center dark:border-sky-800/60 dark:bg-sky-950/30">
  <p className="text-[10px] font-bold text-sky-800 dark:text-sky-300 uppercase tracking-wider">Dilewati</p>
  <p className="text-lg font-black text-sky-700 dark:text-sky-300 mt-0.5">{data.duplikat || 0}</p>
  </div>
- <div className="rounded-xl border border-rose-200/80 bg-rose-50/50 p-3 text-center dark:border-rose-800/60 dark:bg-rose-950/30">
+ <div className="rounded-xl border border-rose-200/80 bg-[#F2FBF7] p-3 text-center dark:border-rose-800/60 dark:bg-rose-950/30">
  <p className="text-[10px] font-bold text-rose-800 dark:text-rose-300 uppercase tracking-wider">Gagal</p>
  <p className="text-lg font-black text-rose-700 dark:text-rose-300 mt-0.5">{data.gagal || 0}</p>
  </div>
@@ -1525,8 +1525,8 @@ function HarmonizedDuplicateModal({ data, onClose }) {
  className={cn(
  'inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold',
  dup.status === 'Ditimpa'
- ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
- : 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'
+ ? 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300'
+ : 'bg-sky-600 text-white dark:bg-sky-950 dark:text-sky-300'
  )}
  >
  {dup.status}
@@ -1577,19 +1577,19 @@ function HarmonizedSyncResultModal({ data, onClose }) {
         <>
  {/* KPI Summary */}
  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
- <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-3 text-center dark:border-emerald-800/60 dark:bg-emerald-950/30">
+ <div className="rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-3 text-center dark:border-emerald-800/60 dark:bg-emerald-950/30">
  <p className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">Total Baru</p>
  <p className="text-lg font-black text-emerald-700 dark:text-emerald-300 mt-0.5">{totalBaru}</p>
  </div>
- <div className="rounded-xl border border-teal-200/80 bg-teal-50/50 p-3 text-center dark:border-teal-800/60 dark:bg-teal-950/30">
+ <div className="rounded-xl border border-teal-200/80 bg-[#F2FBF7] p-3 text-center dark:border-teal-800/60 dark:bg-teal-950/30">
  <p className="text-[10px] font-bold text-teal-800 dark:text-teal-300 uppercase tracking-wider">Pegawai/Guru</p>
  <p className="text-lg font-black text-teal-700 dark:text-teal-300 mt-0.5">{data.pegawai || 0}</p>
  </div>
- <div className="rounded-xl border border-sky-200/80 bg-sky-50/50 p-3 text-center dark:border-sky-800/60 dark:bg-sky-950/30">
+ <div className="rounded-xl border border-sky-200/80 bg-[#F2FBF7] p-3 text-center dark:border-sky-800/60 dark:bg-sky-950/30">
  <p className="text-[10px] font-bold text-sky-800 dark:text-sky-300 uppercase tracking-wider">Siswa/Santri</p>
  <p className="text-lg font-black text-sky-700 dark:text-sky-300 mt-0.5">{data.siswa || 0}</p>
  </div>
- <div className="rounded-xl border border-violet-200/80 bg-violet-50/50 p-3 text-center dark:border-violet-800/60 dark:bg-violet-950/30">
+ <div className="rounded-xl border border-violet-200/80 bg-[#F2FBF7] p-3 text-center dark:border-violet-800/60 dark:bg-violet-950/30">
  <p className="text-[10px] font-bold text-violet-800 dark:text-violet-300 uppercase tracking-wider">Orang Tua</p>
  <p className="text-lg font-black text-violet-700 dark:text-violet-300 mt-0.5">{data.orang_tua || 0}</p>
  </div>
@@ -1602,7 +1602,7 @@ function HarmonizedSyncResultModal({ data, onClose }) {
  </div>
  <ul className="list-disc list-inside text-slate-600 dark:text-slate-300 space-y-1 pl-1">
  <li>
- Password Default Awal: <code className="font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950 px-1.5 py-0.5 rounded">{data.default_password || 'Password123!'}</code>
+ Password Default Awal: <code className="font-bold text-white dark:text-emerald-400 bg-emerald-600 dark:bg-emerald-950 px-1.5 py-0.5 rounded">{data.default_password || 'Password123!'}</code>
  </li>
  <li>
  Status Keamanan: <span className="font-semibold text-amber-700 dark:text-amber-400">Password Default (Wajib Ganti)</span>.
@@ -1780,9 +1780,9 @@ export default function UserAccountManagement({
  const totalBerhasil = (resData.berhasil || 0) + (resData.diperbarui || 0)
  const msg = `Impor selesai. ${totalBerhasil} berhasil (${resData.berhasil || 0} baru, ${resData.diperbarui || 0} ditimpa), ${resData.duplikat || 0} duplikat dilewati, ${resData.gagal || 0} gagal.`
  if (resData.gagal > 0 && totalBerhasil === 0) {
- toastError('Import Gagal', msg)
+ toastError('Impor Gagal', msg)
  } else {
- toastSuccess('Import Berhasil', msg)
+ toastSuccess('Impor Berhasil', msg)
  }
 
  if ((resData.duplicates && resData.duplicates.length > 0) || (resData.errors && resData.errors.length > 0) || resData.diperbarui > 0 || resData.duplikat > 0) {
@@ -1791,7 +1791,7 @@ export default function UserAccountManagement({
  } catch (err) {
  setIsImporting(false)
  const msg = err?.response?.data?.message || err.message || 'Gagal memproses impor data akun pengguna.'
- toastError('Import Gagal', msg)
+ toastError('Impor Gagal', msg)
  }
  }
 
@@ -1815,7 +1815,7 @@ export default function UserAccountManagement({
  <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
  Daftar Akun Pengguna
  </h2>
- <span className="inline-flex items-center rounded-full bg-emerald-100 dark:bg-emerald-950/80 px-2.5 py-0.5 text-[10px] font-black text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 dark:bg-emerald-950/80 px-2.5 py-0.5 text-[10px] font-black text-white dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
  {meta.total || users.length} Akun
  </span>
  </div>
@@ -1847,7 +1847,7 @@ export default function UserAccountManagement({
  </button>
  )}
 
- {/* Import Data Akun Button */}
+ {/* Impor Data Akun Button */}
  {canManageGlobalAccess && (
  <button
  type="button"
@@ -1859,7 +1859,7 @@ export default function UserAccountManagement({
  className="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-600 bg-sky-600 hover:bg-sky-700 text-white px-3.5 py-2 text-xs font-bold transition-all shadow-xs hover:shadow-md cursor-pointer hover:scale-[1.02] active:scale-95"
  >
  <Upload className="size-3.5" />
- <span>Import Akun</span>
+ <span>Impor Akun</span>
  </button>
  )}
 
@@ -1920,7 +1920,7 @@ export default function UserAccountManagement({
  </div>
 
  {/* Toolbar Baris 3: Filter Bar (Tombol Kategori Peran & Filter Unit) */}
- <div className="bg-emerald-50/35 dark:bg-[#1B2433] border-b border-emerald-200/80 dark:border-emerald-800/60 p-3 sm:p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+ <div className="bg-[#F2FBF7] dark:bg-[#1B2433] border-b border-emerald-200/80 dark:border-emerald-800/60 p-3 sm:p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
  {/* Filter Kategori Peran (Tanpa Pill & Tanpa Warna Abu-abu) */}
  <div className="flex items-center gap-1.5 flex-wrap">
  <span className="text-xs font-black text-emerald-800 dark:text-emerald-300 uppercase tracking-wider mr-1 inline-flex items-center gap-1.5 shrink-0">
@@ -1991,7 +1991,7 @@ export default function UserAccountManagement({
  setSearch('')
  setPage(1)
  }}
- className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 dark:border-rose-800/70 dark:bg-rose-950/40 dark:text-rose-300 text-xs font-bold transition-all cursor-pointer active:scale-95 whitespace-nowrap"
+ className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-rose-200 bg-[#F2FBF7] hover:bg-rose-100 text-rose-700 dark:border-rose-800/70 dark:bg-rose-950/40 dark:text-rose-300 text-xs font-bold transition-all cursor-pointer active:scale-95 whitespace-nowrap"
  >
  <RotateCcw className="size-3.5" />
  <span>Atur Ulang</span>
@@ -2041,7 +2041,7 @@ export default function UserAccountManagement({
                         <tr key={user.id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition-colors">
                           <td className="px-4 sm:px-6 py-3.5">
                             <div className="flex items-center gap-3">
-                              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 font-bold text-xs shadow-xs">
+                              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 font-bold text-xs shadow-xs">
                                 {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
                               </div>
                               <div className="min-w-0">
@@ -2057,7 +2057,7 @@ export default function UserAccountManagement({
 
                           <td className="px-4 py-3.5">
                             <div className="flex flex-col gap-1 items-start">
-                              <span className="inline-flex items-center rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/80 px-2 py-0.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                              <span className="inline-flex items-center rounded-lg bg-emerald-600 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/80 px-2 py-0.5 text-xs font-bold text-white dark:text-emerald-300">
                                 {roleDisplay}
                               </span>
                               {personType === 'standalone' ? (
@@ -2075,15 +2075,15 @@ export default function UserAccountManagement({
                           <td className="px-4 py-3.5">
                             {user.must_change_password ? (
                               <div className="space-y-0.5">
-                                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100/80 dark:bg-amber-950/80 px-2.5 py-1 text-xs font-bold text-amber-800 dark:text-amber-300 border border-amber-300">
-                                  <AlertTriangle className="size-3.5 text-amber-600 shrink-0" />
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 dark:bg-amber-950/80 px-2.5 py-1 text-xs font-bold text-white dark:text-amber-300 border border-amber-300">
+                                  <AlertTriangle className="size-3.5 text-white shrink-0" />
                                   <span>Password Default</span>
                                 </span>
                               </div>
                             ) : (
                               <div className="space-y-0.5">
-                                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/80 dark:bg-emerald-950/80 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-300">
-                                  <ShieldCheck className="size-3.5 text-emerald-600 shrink-0" />
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 dark:bg-emerald-950/80 px-2.5 py-1 text-xs font-bold text-white dark:text-emerald-300 border border-emerald-300">
+                                  <ShieldCheck className="size-3.5 text-white shrink-0" />
                                   <span>Sudah Diganti</span>
                                 </span>
                               </div>
@@ -2092,12 +2092,12 @@ export default function UserAccountManagement({
 
                           <td className="px-4 py-3.5 text-center">
                             {user.is_active ? (
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800">
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800">
                                 <UserCheck className="size-3.5" />
                                 <span>Aktif</span>
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800">
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-2.5 py-1 text-xs font-bold text-white border border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800">
                                 <UserX className="size-3.5" />
                                 <span>Nonaktif</span>
                               </span>

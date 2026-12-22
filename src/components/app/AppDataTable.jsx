@@ -79,7 +79,7 @@ export default function AppDataTable({
   hasActiveFilters,
   filteredEmptyTitle = 'Data tidak ditemukan',
   filteredEmptyDescription = 'Coba ubah kata kunci atau filter yang digunakan.',
-  filteredEmptyActionLabel = 'Reset Filter',
+  filteredEmptyActionLabel = 'Atur Ulang Filter',
   onResetFilters,
   isEmpty,
   onView,
@@ -259,7 +259,7 @@ export default function AppDataTable({
                   <div className="flex items-center gap-2.5 flex-wrap">
                     <h3 className={cn("text-base font-bold leading-tight", headerClassName?.includes("emerald") ? "text-emerald-900 dark:text-emerald-200" : "text-slate-900 dark:text-white")}>{title}</h3>
                     {countLabel && (
-                      <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold shrink-0", headerClassName?.includes("emerald") ? "bg-emerald-100 text-emerald-800 border-2 border-emerald-300 dark:bg-emerald-900/60 dark:text-emerald-200 dark:border-emerald-700/80" : "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80")}>
+                      <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold shrink-0", headerClassName?.includes("emerald") ? "bg-emerald-600 text-white border border-emerald-700 dark:bg-emerald-600 dark:text-white dark:border-emerald-500" : "bg-emerald-600 text-white border border-emerald-700")}>
                         {countLabel}
                       </span>
                     )}
@@ -279,7 +279,7 @@ export default function AppDataTable({
 
       {/* Toolbar: search + filter */}
       {showToolbar && (onSearchChange || search !== undefined || hasFilters) && (
-        <div className={cn('flex flex-col gap-3.5 px-4 py-3 sm:px-6 md:px-8 print:hidden', isEmerald ? 'border-b border-emerald-200/90 bg-emerald-50/20 dark:border-emerald-800/40 dark:bg-emerald-950/20' : 'border-b border-emerald-200/80 bg-gradient-to-r from-emerald-50/50 via-teal-50/30 to-emerald-50/50 dark:border-emerald-800/60 dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-900', toolbarClassName)}>
+        <div className={cn('flex flex-col gap-3.5 px-4 py-3 sm:px-6 md:px-8 print:hidden', isEmerald ? 'border-b border-emerald-200/90 bg-[#F2FBF7] dark:border-emerald-800/40 dark:bg-emerald-950/20' : 'border-b border-emerald-200/80 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-slate-900/60', toolbarClassName)}>
 
           {/* Row 2: Full-width Search Input */}
           {(onSearchChange || search !== undefined) && (
@@ -302,7 +302,7 @@ export default function AppDataTable({
 
           {/* Selected Rows Bulk Action */}
           {selectedKeys.length > 0 && resolvedBulkActions && (
-            <div className="flex flex-wrap items-center gap-2 rounded-xl bg-emerald-50/80 p-2.5 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+            <div className="flex flex-wrap items-center gap-2 rounded-xl bg-white p-2.5 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800/60">
               <span className="mr-1 text-xs font-bold text-[#059669] dark:text-[#18A972]">
                 {selectedKeys.length} data dipilih
               </span>
@@ -489,7 +489,7 @@ export default function AppDataTable({
                       title={canClickRow ? 'Klik baris untuk melihat detail' : undefined}
                       className={cn(
                         isEmerald ? 'border-b border-emerald-100/80 dark:border-emerald-900/40 transition-all duration-200 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 hover:shadow-xs' : 'border-b border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60 transition-all duration-200 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 hover:shadow-xs',
-                        selected && 'bg-emerald-50/50 dark:bg-emerald-950/30',
+                        selected && 'bg-[#F2FBF7] dark:bg-emerald-950/30',
                         canClickRow && 'cursor-pointer'
                       )}
                     >
@@ -558,7 +558,7 @@ export default function AppDataTable({
       )}
 
       {/* Pagination */}
-      {(showPagination || isClientPaginated) && !isLoading && !isError && !resolvedIsEmpty && (
+      {showPagination !== false && (showPagination || isClientPaginated) && !isLoading && !isError && !resolvedIsEmpty && (
         <div className={cn("w-full px-4 py-3.5 sm:px-6 md:px-8 print:hidden", isEmerald ? "border-t border-emerald-500/20 dark:border-emerald-800/40" : "border-t border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60")}>
           <AppPagination
             currentPage={isClientPaginated ? resolvedClientPage : (meta?.current_page ?? page ?? 1)}

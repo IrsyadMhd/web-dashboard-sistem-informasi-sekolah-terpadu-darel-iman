@@ -3,19 +3,18 @@ import React, { useState, useEffect, useCallback } from 'react'
 import {
 	FileSpreadsheet,
 	Save,
-	Calendar,
-	CheckCircle2,
 	AlertCircle,
 	FileText,
 	Send,
 	ListOrdered,
 	RefreshCw,
 	Sparkles,
-	Clock,
-	Check,
 } from 'lucide-react'
 import Swal from '@/components/ui/compat/swal-heroui'
 import AppModal from '../app/AppModal'
+import AppBadge from '../app/AppBadge'
+import AppDataTable from '../app/AppDataTable'
+import AppEmptyState from '../app/AppEmptyState'
 import { FieldLabel, FieldDescription } from '@/components/ui/field'
 import { dashboardPemantauanService } from '../../services/dashboardPemantauanService'
 import { IconInput, IconTextarea } from '@/components/ui/IconField'
@@ -156,14 +155,14 @@ export default function InputLaporanBulananModal({
 			zIndex={60}
 			bodyClassName="p-5 sm:p-6 space-y-4"
 			subHeader={
-				<div className="flex items-center gap-2 px-5 sm:px-6 py-2.5 bg-emerald-50/90 dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 shrink-0">
+				<div className="flex items-center gap-2 px-5 sm:px-6 py-2.5 bg-[#F2FBF7] dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 shrink-0">
 					<button
 						type="button"
 						onClick={() => setActiveTab('form')}
 						className={`px-3.5 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
 							activeTab === 'form'
 								? 'bg-emerald-600 text-white shadow-xs'
-								: 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
+								: 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-500/10 dark:text-slate-300 dark:hover:bg-slate-800'
 						}`}
 					>
 						<FileText className="size-3.5" />
@@ -178,7 +177,7 @@ export default function InputLaporanBulananModal({
 						className={`px-3.5 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
 							activeTab === 'history'
 								? 'bg-emerald-600 text-white shadow-xs'
-								: 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
+								: 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-500/10 dark:text-slate-300 dark:hover:bg-slate-800'
 						}`}
 					>
 						<ListOrdered className="size-3.5" />
@@ -186,7 +185,7 @@ export default function InputLaporanBulananModal({
 						<span className={`px-1.5 py-0.2 rounded-md text-[10px] font-black ${
 							activeTab === 'history'
 								? 'bg-white text-emerald-800'
-								: 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
+								: 'bg-emerald-600 text-white'
 						}`}>
 							{reportsList.length}
 						</span>
@@ -237,8 +236,10 @@ export default function InputLaporanBulananModal({
 			{activeTab === 'form' ? (
 				<form id="input-laporan-bulanan-form" onSubmit={handleSubmit} className="space-y-4">
 					{/* Form Info Box */}
-					<div className="flex items-start gap-3 p-3.5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-300 dark:border-emerald-700/80 text-xs">
-						<Sparkles className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+					<div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-emerald-300 dark:border-emerald-700/80 text-xs">
+						<span className="flex size-7 items-center justify-center rounded-lg bg-emerald-600 text-white shrink-0">
+							<Sparkles className="size-4 text-white" />
+						</span>
 						<div className="text-slate-700 dark:text-slate-200">
 							<p className="font-extrabold text-emerald-900 dark:text-emerald-200">Laporan Resmi Operasional</p>
 							<p className="mt-0.5 text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
@@ -310,7 +311,7 @@ export default function InputLaporanBulananModal({
 							placeholder="Contoh: Laporan Evaluasi & Kinerja Bulanan - November 2026"
 							className={`w-full h-10 px-3.5 rounded-xl border-2 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none transition-all shadow-xs dark:bg-slate-900 ${
 								errors.judulLaporan
-									? 'border-rose-400 bg-rose-50/50 dark:border-rose-700'
+									? 'border-rose-500 bg-white dark:border-rose-600'
 									: 'border-[#b6f6d9] bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-700/80'
 							}`}
 						/>
@@ -331,7 +332,7 @@ export default function InputLaporanBulananModal({
 							placeholder="Tuliskan capaian akademik, perkembangan tahfizh, kedisiplinan guru & siswa, serta program unit yang telah terealisasi..."
 							className={`w-full p-3.5 rounded-xl border-2 text-xs font-medium text-slate-800 dark:text-slate-100 outline-none transition-all shadow-xs dark:bg-slate-900 leading-relaxed ${
 								errors.ringkasanLaporan
-									? 'border-rose-400 bg-rose-50/50 dark:border-rose-700'
+									? 'border-rose-500 bg-white dark:border-rose-600'
 									: 'border-[#b6f6d9] bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-700/80'
 							}`}
 						/>
@@ -383,83 +384,91 @@ export default function InputLaporanBulananModal({
 
 					{loadingReports ? (
 						<div className="py-12 flex flex-col items-center justify-center text-slate-400">
-							<div className="size-7 border-2 border-emerald-300 border-t-emerald-600 rounded-full animate-spin mb-2" />
+							<RefreshCw className="size-7 text-emerald-600 animate-spin mb-2" />
 							<p className="text-xs font-bold text-slate-600 dark:text-slate-300">Memuat riwayat laporan...</p>
 						</div>
 					) : reportsList.length === 0 ? (
-						<div className="py-12 flex flex-col items-center justify-center text-center text-slate-400 rounded-2xl border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/30 dark:bg-emerald-950/20 p-6">
-							<FileSpreadsheet className="size-10 text-emerald-400 mb-2 stroke-1" />
-							<p className="text-xs font-bold text-slate-700 dark:text-slate-200">Belum Ada Laporan Terkirim</p>
-							<p className="text-[11px] text-slate-500 mt-0.5 max-w-sm">
-								Unit belum mengirimkan laporan kinerja resmi untuk periode tahun ini. Silakan input laporan baru melalui tab form.
-							</p>
-						</div>
+						<AppEmptyState
+							icon={FileSpreadsheet}
+							title="Belum Ada Laporan Terkirim"
+							description="Unit belum mengirimkan laporan kinerja resmi untuk periode tahun ini. Silakan input laporan baru melalui tab form."
+						/>
 					) : (
-						<div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
-							<table className="w-full text-left text-xs">
-								<thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 border-b-2 border-emerald-200/90 text-emerald-900 dark:text-emerald-200 font-black">
-									<tr>
-										<th className="py-2.5 px-3">Periode</th>
-										<th className="py-2.5 px-3">Judul &amp; Ringkasan</th>
-										<th className="py-2.5 px-3">Status</th>
-										<th className="py-2.5 px-3">Tanggal Input</th>
-									</tr>
-								</thead>
-								<tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 bg-white dark:bg-[#1B2433]">
-									{reportsList.map((r, idx) => {
+						<AppDataTable
+							data={reportsList}
+							keyField="id"
+							showToolbar={false}
+							columns={[
+								{
+									key: 'periode',
+									label: 'Periode',
+									render: (r) => {
 										const monthName = BULAN_LIST.find((b) => b.value === String(r.bulan))?.label || `Bulan ${r.bulan}`
+										return (
+											<div>
+												<span className="font-extrabold text-emerald-800 dark:text-emerald-300 block">
+													{monthName} {r.tahun}
+												</span>
+												<span className="text-[10px] text-slate-400 font-mono">
+													ID #{r.id || '-'}
+												</span>
+											</div>
+										)
+									},
+								},
+								{
+									key: 'judul_laporan',
+									label: 'Judul & Ringkasan',
+									render: (r) => (
+										<div>
+											<p className="font-extrabold text-slate-900 dark:text-white leading-tight">
+												{r.judul_laporan || 'Laporan Kinerja Bulanan'}
+											</p>
+											<p className="text-[11px] text-slate-600 dark:text-slate-300 font-medium line-clamp-2 mt-1 leading-snug">
+												{r.ringkasan_laporan || '-'}
+											</p>
+											{r.tindak_lanjut && (
+												<p className="text-[10px] text-amber-700 dark:text-amber-400 mt-1 font-semibold flex items-center gap-1">
+													<AlertCircle className="size-3 shrink-0" />
+													<span>Tindak lanjut: {r.tindak_lanjut}</span>
+												</p>
+											)}
+										</div>
+									),
+								},
+								{
+									key: 'status_validasi',
+									label: 'Status',
+									render: (r) => {
 										const isApproved = r.status_validasi === 'disetujui' || r.status_validasi === 'terverifikasi'
 										const isSubmitted = r.status_validasi === 'diajukan'
 										return (
-											<tr key={r.id || idx} className="hover:bg-emerald-50/50 dark:hover:bg-emerald-950/30 transition-colors">
-												<td className="py-3 px-3 align-top whitespace-nowrap">
-													<span className="font-extrabold text-emerald-800 dark:text-emerald-300 block">
-														{monthName} {r.tahun}
-													</span>
-													<span className="text-[10px] text-slate-400 font-mono">
-														ID #{r.id || idx + 1}
-													</span>
-												</td>
-												<td className="py-3 px-3 align-top">
-													<p className="font-extrabold text-slate-900 dark:text-white leading-tight">
-														{r.judul_laporan || 'Laporan Kinerja Bulanan'}
-													</p>
-													<p className="text-[11px] text-slate-600 dark:text-slate-300 font-medium line-clamp-2 mt-1 leading-snug">
-														{r.ringkasan_laporan || '-'}
-													</p>
-													{r.tindak_lanjut && (
-														<p className="text-[10px] text-amber-700 dark:text-amber-400 mt-1 font-semibold flex items-center gap-1">
-															<AlertCircle className="size-3 shrink-0" />
-															<span>Tindak lanjut: {r.tindak_lanjut}</span>
-														</p>
-													)}
-												</td>
-												<td className="py-3 px-3 align-top whitespace-nowrap">
-													<span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black border ${
-														isApproved
-															? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-															: isSubmitted
-															? 'bg-teal-50 text-teal-800 border-teal-300'
-															: 'bg-slate-100 text-slate-700 border-slate-300'
-													}`}>
-														{isApproved && <Check className="size-3" />}
-														{isSubmitted && <Clock className="size-3" />}
-														<span className="capitalize">{r.status_validasi || 'diajukan'}</span>
-													</span>
-												</td>
-												<td className="py-3 px-3 align-top whitespace-nowrap text-[11px] text-slate-500 font-medium">
-													{r.created_at ? new Date(r.created_at).toLocaleDateString('id-ID', {
-														day: 'numeric',
-														month: 'short',
-														year: 'numeric'
-													}) : 'Baru saja'}
-												</td>
-											</tr>
+											<AppBadge
+												variant={isApproved ? 'success' : isSubmitted ? 'info' : 'neutral'}
+												className="capitalize"
+											>
+												{r.status_validasi || 'diajukan'}
+											</AppBadge>
 										)
-									})}
-								</tbody>
-							</table>
-						</div>
+									},
+								},
+								{
+									key: 'created_at',
+									label: 'Tanggal Input',
+									render: (r) => (
+										<span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+											{r.created_at
+												? new Date(r.created_at).toLocaleDateString('id-ID', {
+													day: 'numeric',
+													month: 'short',
+													year: 'numeric',
+												})
+												: 'Baru saja'}
+										</span>
+									),
+								},
+							]}
+						/>
 					)}
 				</div>
 			)}

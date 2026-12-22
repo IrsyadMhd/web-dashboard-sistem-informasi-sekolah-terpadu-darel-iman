@@ -44,7 +44,7 @@ export default function JenisUnitDetailModal({ isOpen, onClose, data, onEdit }) 
       {data && (
         <>
  {/* Main Info Card */}
- <div className="p-4 bg-emerald-50/60 dark:bg-emerald-950/30 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 flex items-center justify-between gap-4">
+ <div className="p-4 bg-[#F2FBF7] dark:bg-emerald-950/30 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 flex items-center justify-between gap-4">
  <div className="flex items-center gap-3.5">
  <div className="p-3 bg-white dark:bg-slate-900 rounded-xl shadow-2xs border-2 border-[#b6f6d9] dark:border-emerald-800/60 text-[#059669] dark:text-[#10B981] shrink-0">
  {renderJenisUnitIcon(data.icon, 'w-7 h-7')}
@@ -54,7 +54,7 @@ export default function JenisUnitDetailModal({ isOpen, onClose, data, onEdit }) 
  <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-[#059669] text-white uppercase tracking-wider">
  {data.kode_jenis}
  </span>
- <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-200 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200 uppercase tracking-wider">
+ <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-600 text-white dark:bg-emerald-900/80 dark:text-emerald-200 uppercase tracking-wider">
  {data.jenjang}
  </span>
  </div>
@@ -67,7 +67,7 @@ export default function JenisUnitDetailModal({ isOpen, onClose, data, onEdit }) 
  <span
  className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold ${
  data.status
- ? 'bg-emerald-100 text-emerald-800 border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60'
  : 'bg-slate-100 text-slate-600 border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 dark:border-emerald-700/80'
  }`}
  >

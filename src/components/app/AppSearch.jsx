@@ -40,7 +40,7 @@ export default function AppSearch({
                     <X className="h-3.5 w-3.5" />
                 </button>
             ) : shortcut ? (
-                <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md border border-emerald-200/60 bg-emerald-50 px-1.5 py-0.5 text-[9px] font-bold text-slate-400 dark:border-emerald-700/80 dark:bg-emerald-950/40 dark:text-emerald-700">
+                <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md border border-emerald-200/60 bg-[#F2FBF7] px-1.5 py-0.5 text-[9px] font-bold text-slate-400 dark:border-emerald-700/80 dark:bg-emerald-950/40 dark:text-emerald-700">
                     {shortcut}
                 </span>
             ) : null}

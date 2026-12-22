@@ -375,7 +375,7 @@ export default function StudentLeaderAnalyticsSection({
  <h3 className="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white">
  Analisis Grafik Pergerakan Siswa
  </h3>
- <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100/80 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
+ <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
  <Sparkles className="size-3" /> Tren Terkini
  </span>
  </div>
@@ -403,8 +403,8 @@ export default function StudentLeaderAnalyticsSection({
  <button
  type="button"
  onClick={() => onKelasChange('')}
- title="Reset Filter Kelas"
- className="flex size-9 items-center justify-center rounded-xl bg-emerald-50 hover:bg-rose-100 hover:text-rose-600 text-emerald-700 text-xs font-bold transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-emerald-950/40 dark:text-emerald-300"
+ title="Atur Ulang Filter Kelas"
+ className="flex size-9 items-center justify-center rounded-xl bg-[#F2FBF7] hover:bg-rose-100 hover:text-rose-600 text-emerald-700 text-xs font-bold transition cursor-pointer border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-emerald-950/40 dark:text-emerald-300"
  >
  <X className="size-4" />
  </button>
@@ -502,7 +502,7 @@ export default function StudentLeaderAnalyticsSection({
  </div>
 
  {/* Category Tabs Filter */}
- <div className="flex flex-nowrap items-center gap-1.5 bg-emerald-50/90 dark:bg-emerald-950/60 p-1 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shrink-0 overflow-x-auto shadow-md shadow-emerald-500/10">
+ <div className="flex flex-nowrap items-center gap-1.5 bg-[#F2FBF7] dark:bg-emerald-950/60 p-1 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shrink-0 overflow-x-auto shadow-md shadow-emerald-500/10">
  {[
  { id: 'tahfizh', label: '📖 Tahfizh per Kelas' },
  { id: 'akademik', label: '🎓 3 Terbaik Akademik' },
@@ -545,7 +545,7 @@ export default function StudentLeaderAnalyticsSection({
  </div>
 
  {top3Rankings.length === 0 ? (
- <div className="text-center py-10 px-4 bg-emerald-50/40 dark:bg-slate-900/50 rounded-2xl border-2 border-dashed border-emerald-300/80 dark:border-emerald-800/60 text-xs font-semibold text-slate-600 dark:text-slate-400">
+ <div className="text-center py-10 px-4 bg-[#F2FBF7] dark:bg-slate-900/50 rounded-2xl border-2 border-dashed border-emerald-300/80 dark:border-emerald-800/60 text-xs font-semibold text-slate-600 dark:text-slate-400">
  Belum ada data prestasi {activeTab === 'tahfizh' ? 'tahfizh' : activeTab === 'akademik' ? 'akademik' : ''} siswa yang tercatat pada filter ini.
  </div>
  ) : (
@@ -698,7 +698,7 @@ export default function StudentLeaderAnalyticsSection({
                     >
                       {/* Rank Cell */}
                       <TableCell className="text-center">
-                        <span className="inline-flex size-7 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-xs font-black text-emerald-700 dark:text-emerald-300">
+                        <span className="inline-flex size-7 items-center justify-center rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 text-xs font-black text-emerald-700 dark:text-emerald-300">
                           #{rankNum}
                         </span>
                       </TableCell>

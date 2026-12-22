@@ -5,14 +5,7 @@ import {
   AnimatePresence
 } from 'framer-motion'
 import {
-  Button as HeroButton,
-  Input as HeroInput,
-  Spinner as HeroSpinner
-} from '@heroui/react'
-import { Chip as HeroChip } from '../components/ui/badge'
-import {
   Card,
-  CardHeader,
   CardContent
 } from '../components/ui/card'
 import {
@@ -20,44 +13,41 @@ import {
   ShieldCheck,
   AlertTriangle,
   Scale,
-  Award,
   BookOpen,
+  Bookmark,
+  ArrowUpDown,
   FileText,
-  UserCheck,
   Search,
-  Filter,
   Plus,
   RotateCcw,
-  Printer,
-  ChevronRight,
   Eye,
   CheckCircle2,
-  XCircle,
-  HelpCircle,
-  Clock,
   Sparkles,
   Building,
   School,
   Flame,
   Home,
-  Bookmark,
-  MessageSquare,
   AlertOctagon,
-  Calendar,
   Send,
   Pencil,
   Trash2,
   X,
-  ArrowUpDown
+  RefreshCw
 } from 'lucide-react'
 import Swal from '@/components/ui/compat/swal-heroui'
 import {
   PageContainer,
   AppBreadcrumb,
   AppModal,
-  AppTabs,
   PageToolbarActions,
-  KpiStatCard
+  KpiStatCard,
+  AppBadge,
+  AppButton,
+  AppDataTable,
+  AppEmptyState,
+  AppDatePicker,
+  PersonAvatar,
+  PersonIdentityCell
 } from '../components/app'
 import { SquircleActionButton } from '../components/master-data'
 import HeroUiHeader from '../components/ui/HeroUiHeader'
@@ -68,6 +58,7 @@ import {
 import {
   TextArea as UiTextArea
 } from '../components/ui/text-area'
+import { TimePicker } from '../components/ui/time-picker'
 import {
   canSwitchEducationUnit
 } from '../auth/portalResolver'
@@ -435,8 +426,8 @@ export default function DisciplinePointManagementPage() {
         label: `[${isAchievement ? 'Prestasi' : 'Pasal'} ${c.pasal_number || c.code}] ${c.rule_name || c.name}`,
         badge: `${isAchievement ? '+' : '-'}${absWeight} Poin`,
         badgeColor: isAchievement
-          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-          : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
+          ? 'bg-emerald-600 text-white'
+          : 'bg-rose-600 text-white',
         subtext: `Tingkat ${(c.level || '-').toUpperCase()} • ${isAchievement ? 'Poin Prestasi (+)' : (c.is_permanent ? 'Permanen (Tanpa Pemutihan)' : 'Bisa Diputihkan')}${c.direct_consequence ? ` • ${isAchievement ? 'Apresiasi' : 'Sanksi'}: ${c.direct_consequence}` : ''}`,
       }
     })
@@ -630,11 +621,11 @@ export default function DisciplinePointManagementPage() {
   const getLevelBadge = (level) => {
     switch (level) {
       case 'berat':
-        return <HeroChip size="sm" color="danger" variant="flat" className="font-bold">Berat</HeroChip>
+        return <AppBadge variant="danger" size="sm">Berat</AppBadge>
       case 'sedang':
-        return <HeroChip size="sm" color="warning" variant="flat" className="font-bold">Sedang</HeroChip>
+        return <AppBadge variant="warning" size="sm">Sedang</AppBadge>
       default:
-        return <HeroChip size="sm" color="success" variant="flat" className="font-bold">Ringan</HeroChip>
+        return <AppBadge variant="success" size="sm">Ringan</AppBadge>
     }
   }
 
@@ -642,18 +633,18 @@ export default function DisciplinePointManagementPage() {
   const getClusterBadge = (cluster) => {
     switch (cluster) {
       case 'asrama':
-        return <HeroChip size="sm" color="warning" variant="dot">Asrama</HeroChip>
+        return <AppBadge variant="warning" dot size="sm">Asrama</AppBadge>
       case 'kelas_halaqoh':
-        return <HeroChip size="sm" color="secondary" variant="dot">Kelas/Halaqoh</HeroChip>
+        return <AppBadge variant="purple" dot size="sm">Kelas/Halaqoh</AppBadge>
       case 'masjid':
-        return <HeroChip size="sm" color="success" variant="dot">Masjid</HeroChip>
+        return <AppBadge variant="success" dot size="sm">Masjid</AppBadge>
       default:
-        return <HeroChip size="sm" color="primary" variant="dot">Umum</HeroChip>
+        return <AppBadge variant="info" dot size="sm">Umum</AppBadge>
     }
   }
 
   return (
-    <PageContainer>
+    <PageContainer className="pb-20">
       {/* 1. HERO HEADER WITH AMBIENT GLOW */}
       <AppBreadcrumb
         items={[
@@ -700,59 +691,29 @@ export default function DisciplinePointManagementPage() {
             footer: 'Monitoring Aktif',
             icon: ShieldAlert,
             targetTab: 'violations',
-            theme: {
-              card: 'border-emerald-300 !bg-emerald-100/90 hover:!bg-emerald-200/70 hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:shadow-sm dark:border-emerald-800/60 dark:!bg-emerald-950/50',
-              glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
-              iconBox: '!bg-emerald-600 !text-white shadow-sm',
-              tag: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300',
-              title: 'text-emerald-800 dark:text-emerald-400',
-              val: 'text-emerald-900 dark:text-emerald-100',
-              sub: 'text-emerald-700/85 dark:text-emerald-300/80',
-              cta: 'text-emerald-700 dark:text-emerald-400',
-            },
           },
           {
             key: 'sp-aktif',
             label: 'Status SP1 / SP2 Aktif',
             value: stats?.active_sp_count ?? 0,
-            subtitle: 'Santri dalam pantauan khusus',
-            tag: 'Pantauan Khusus',
+            subtitle: 'Santri pantauan khusus',
+            tag: 'Pantauan',
             footer: 'Perlu Konseling',
             icon: AlertTriangle,
             targetTab: 'thresholds',
-            theme: {
-              card: 'border-emerald-200/80 !bg-amber-100/90 hover:!bg-amber-200/70 hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:shadow-sm dark:border-emerald-800/60 dark:!bg-amber-950/50',
-              glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
-              iconBox: '!bg-amber-600 !text-white shadow-sm',
-              tag: 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300',
-              title: 'text-amber-800 dark:text-amber-400',
-              val: 'text-amber-900 dark:text-amber-100',
-              sub: 'text-amber-700/85 dark:text-amber-300/80',
-              cta: 'text-amber-700 dark:text-amber-400',
-            },
           },
           {
             key: 'kasus-berat',
             label: 'Kasus Berat Permanen',
             value: stats?.permanent_violations_count ?? 0,
-            subtitle: 'Poin tidak dapat diputihkan',
-            tag: 'Tanpa Pemutihan',
+            subtitle: 'Poin bersifat permanen',
+            tag: 'Permanen',
             footer: 'Sanksi Tegas',
             icon: Flame,
             targetTab: 'violations',
             onCardClick: () => {
               setActiveTab('violations')
               setSelectedLevel('berat')
-            },
-            theme: {
-              card: 'border-emerald-200/80 !bg-rose-100/90 hover:!bg-rose-200/70 hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:shadow-sm dark:border-emerald-800/60 dark:!bg-rose-950/50',
-              glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
-              iconBox: '!bg-rose-600 !text-white shadow-sm',
-              tag: 'bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300',
-              title: 'text-rose-800 dark:text-rose-400',
-              val: 'text-rose-900 dark:text-rose-100',
-              sub: 'text-rose-700/85 dark:text-rose-300/80',
-              cta: 'text-rose-700 dark:text-rose-400',
             },
           },
           {
@@ -764,16 +725,6 @@ export default function DisciplinePointManagementPage() {
             footer: 'Evaluasi Positif',
             icon: CheckCircle2,
             targetTab: 'violations',
-            theme: {
-              card: 'border-emerald-200/80 !bg-teal-100/90 hover:!bg-teal-200/70 hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:shadow-sm dark:border-emerald-800/60 dark:!bg-teal-950/50',
-              glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
-              iconBox: '!bg-teal-600 !text-white shadow-sm',
-              tag: 'bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300',
-              title: 'text-teal-800 dark:text-teal-400',
-              val: 'text-teal-900 dark:text-teal-100',
-              sub: 'text-teal-700/85 dark:text-teal-300/80',
-              cta: 'text-teal-700 dark:text-teal-400',
-            },
           },
           {
             key: 'katalog-aturan',
@@ -784,16 +735,6 @@ export default function DisciplinePointManagementPage() {
             footer: 'Buku Saku Resmi',
             icon: Scale,
             targetTab: 'rules',
-            theme: {
-              card: 'border-emerald-200/80 bg-white hover:bg-emerald-50/40 hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:shadow-sm dark:border-emerald-800/60 dark:bg-slate-900',
-              glow: 'bg-emerald-400/15 group-hover:bg-emerald-400/25',
-              iconBox: '!bg-emerald-600 !text-white shadow-sm',
-              tag: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300',
-              title: 'text-emerald-800 dark:text-emerald-400',
-              val: 'text-emerald-950 dark:text-emerald-100',
-              sub: 'text-emerald-700/85 dark:text-emerald-300/80',
-              cta: 'text-emerald-700 dark:text-emerald-400',
-            },
           },
         ].map((card) => {
           const toneMap = {
@@ -828,7 +769,7 @@ export default function DisciplinePointManagementPage() {
 
       {/* 3. TABS NAVIGASI UTAMA (HERO UI SEGMENTED TABS STANDARD) */}
       <div className="mt-6">
-        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs w-fit">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs w-fit">
           {[
             {
               id: 'violations',
@@ -859,7 +800,7 @@ export default function DisciplinePointManagementPage() {
                 className={
                   isActive
                     ? 'bg-emerald-600 text-white font-black shadow-xs rounded-lg px-3 py-1.5 text-xs transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer'
-                    : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800 rounded-lg px-3 py-1.5 text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer'
+                    : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-500/10 dark:text-slate-300 dark:hover:bg-slate-800 rounded-lg px-3 py-1.5 text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer'
                 }
               >
                 <TabIcon className="w-3.5 h-3.5 shrink-0" />
@@ -867,7 +808,7 @@ export default function DisciplinePointManagementPage() {
                 <span
                   className={`px-1.5 py-0.2 rounded-md text-[10px] font-black ${isActive
                     ? 'bg-white text-emerald-800'
-                    : 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
+                    : 'bg-emerald-600 text-white'
                     }`}
                 >
                   {tabItem.badge}
@@ -906,10 +847,9 @@ export default function DisciplinePointManagementPage() {
               </div>
 
               <div className="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-end">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/70 dark:border-emerald-800/60 dark:text-emerald-300 text-xs font-black shadow-2xs">
-                  <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                <AppBadge variant="primary" size="md">
                   Total {pagination.total || 0} Kasus
-                </span>
+                </AppBadge>
 
                 <PageToolbarActions
                   primaryAction={{
@@ -932,7 +872,7 @@ export default function DisciplinePointManagementPage() {
                     setPage(1)
                   }}
                   options={unitFilterOptions}
-                  placeholder="Semua Unit Pendidikan"
+                  placeholder={!canSwitchUnit ? (user?.education_unit_name || user?.unit_name || 'Unit Dipimpin') : 'Semua Unit Pendidikan'}
                   icon={Building}
                   searchable={true}
                   size="sm"
@@ -1023,12 +963,12 @@ export default function DisciplinePointManagementPage() {
                 <SquircleActionButton
                   variant="restore"
                   icon={RotateCcw}
-                  label="Reset Filter"
+                  label="Atur Ulang"
                   onClick={() => {
                     setSearchInput('')
                     setSelectedCluster('all')
                     setSelectedLevel('all')
-                    setSelectedUnitId('all')
+                    if (canSwitchUnit) setSelectedUnitId('all')
                     setSelectedClassId('all')
                     setSortBy('date_desc')
                   }}
@@ -1036,160 +976,136 @@ export default function DisciplinePointManagementPage() {
               )}
             </div>
 
-            {/* Table Body */}
-            <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
-                  <tr>
-                    <th className="p-3.5 sm:px-4">Tanggal & Waktu</th>
-                    <th className="p-3.5 sm:px-4">Santri / Siswa</th>
-                    <th className="p-3.5 sm:px-4">Kluster & Pelanggaran</th>
-                    <th className="p-3.5 sm:px-4 text-center">Poin</th>
-                    <th className="p-3.5 sm:px-4">Pencatat (Petugas)</th>
-                    <th className="p-3.5 sm:px-4">Tindakan Langsung</th>
-                    <th className="p-3.5 sm:px-4 text-right"></th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
-                  {loading ? (
-                    <tr>
-                      <td colSpan={5} className="py-12 text-center">
-                        <HeroSpinner color="primary" label="Memuat data pelanggaran santri..." />
-                      </td>
-                    </tr>
-                  ) : violations.length === 0 ? (
-                    <tr>
-                      <td colSpan={5} className="py-16 px-4 text-center">
-                        <div className="max-w-md mx-auto flex flex-col items-center">
-                          <div className="w-16 h-16 rounded-xl bg-white dark:bg-[#1B2433] flex items-center justify-center shadow-lg shadow-sm mb-4 ring-8 ring-emerald-50 dark:ring-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                            <ShieldCheck className="w-8 h-8 text-emerald-600" />
-                          </div>
-
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-xs font-black mb-2 shadow-2xs">
-                            <Sparkles className="w-3.5 h-3.5 text-emerald-600" /> Status Disiplin: Kondusif & Tertib
-                          </span>
-
-                          <h4 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
-                            Alhamdulillah, Belum Ada Catatan Pelanggaran
-                          </h4>
-
-                          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
-                            Data kedisiplinan dan tata tertib santri berjalan dengan sangat baik pada filter terpilih.
-                          </p>
-
-                          <div className="mt-5 flex items-center gap-2">
-                            <HeroButton
-                              size="sm"
-                              color="primary"
-                              variant="solid"
-                              className="font-black bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] dark:text-white shadow-sm rounded-xl"
-                              startContent={<Plus className="w-4 h-4" />}
-                              onPress={() => setIsInputModalOpen(true)}
-                            >
-                              Catat Pelanggaran
-                            </HeroButton>
-
-                            {(selectedCluster !== 'all' || selectedLevel !== 'all' || selectedUnitId !== 'all' || searchInput || sortBy !== 'date_desc') && (
-                              <HeroButton
-                                size="sm"
-                                variant="flat"
-                                color="default"
-                                className="font-bold rounded-xl"
-                                startContent={<RotateCcw className="w-3.5 h-3.5" />}
-                                onPress={() => {
-                                  setSearchInput('')
-                                  setSelectedCluster('all')
-                                  setSelectedLevel('all')
-                                  setSelectedUnitId('all')
-                                  setSortBy('date_desc')
-                                }}
-                              >Atur Ulang Filter</HeroButton>
-                            )}
-                          </div>
-                        </div>
-                      </td>
-                    </tr>
-                  ) : (
-                    violations.map((row) => (
-                      <tr key={row.id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition">
-                        <td className="p-3.5 sm:px-4 font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
-                          {row.transaction_date
-                            ? new Intl.DateTimeFormat('id-ID', {
-                              timeZone: 'Asia/Jakarta',
-                              day: '2-digit',
-                              month: 'short',
-                              year: 'numeric',
-                            }).format(new Date(row.transaction_date))
-                            : '-'}
-                          <span className="block text-[10px] text-slate-500 font-normal">
-                            Lokasi: {row.incident_location || 'Kelas'}
-                          </span>
-                        </td>
-                        <td className="p-3.5 sm:px-4">
-                          <div className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                            <span>{row.student?.full_name || 'Santri'}</span>
-                            {(() => {
-                              const unitProgram = row.student?.education_unit?.program_type || row.student?.educationUnit?.program_type || row.student?.metadata?.program_type
-                              const isBoardingStudent = unitProgram === 'boarding'
-                              return (
-                                <HeroChip size="sm" variant="flat" color={isBoardingStudent ? 'warning' : 'default'} className="text-[10px] h-5">
-                                  {isBoardingStudent ? 'Boarding' : 'Fullday'}
-                                </HeroChip>
-                              )
-                            })()}
-                          </div>
-                          <div className="text-xs text-slate-500">
-                            NIS: {row.student?.nis || '-'} | Kelas: {row.student?.kelas?.nama_kelas || '-'}
-                          </div>
-                        </td>
-                        <td className="p-3.5 sm:px-4 max-w-xs">
-                          <div className="flex items-center gap-1.5 mb-1">
-                            {getClusterBadge(row.category?.cluster)}
-                            {getLevelBadge(row.category?.level)}
-                            {row.category?.is_permanent && (
-                              <HeroChip size="sm" color="danger" variant="solid" className="text-[9px] h-4 font-black">
-                                PERMANENT
-                              </HeroChip>
-                            )}
-                          </div>
-                          <p className="font-bold text-slate-800 dark:text-slate-200 truncate">{row.category?.name}</p>
-                          <p className="text-xs text-slate-500 line-clamp-1">{row.description}</p>
-                        </td>
-                        <td className="p-3.5 sm:px-4 text-center">
-                          <span className="inline-flex items-center px-2.5 py-1 rounded-xl font-black text-sm bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
-                            {Number(row.points) > 0 ? `+${row.points}` : row.points}
-                          </span>
-                        </td>
-                        <td className="p-3.5 sm:px-4 whitespace-nowrap">
-                          <span className="font-bold text-slate-800 dark:text-slate-200 block">
-                            {row.reported_by?.name || row.reportedBy?.name || 'Petugas'}
-                          </span>
-                          <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
-                            {row.recorder_role || 'Petugas Lapangan'}
-                          </span>
-                        </td>
-                        <td className="p-3.5 sm:px-4 max-w-xs">
-                          <span className="text-slate-600 dark:text-slate-300 block line-clamp-2">
-                            {row.direct_consequence_notes || row.category?.direct_consequence || '-'}
-                          </span>
-                        </td>
-                        <td className="p-3.5 sm:px-4 text-right whitespace-nowrap">
-                          <HeroButton
-                            size="sm"
-                            color="primary"
-                            variant="flat"
-                            startContent={<Eye className="w-3.5 h-3.5" />}
-                            onPress={() => handleOpenSummary(row.student_id)}
-                          >
-                            Lembar Skor
-                          </HeroButton>
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
+            {/* Table Body (Canonical AppDataTable) */}
+            <AppDataTable
+              data={violations}
+              keyField="id"
+              isLoading={loading}
+              showToolbar={false}
+              showPagination={false}
+              emptyIcon={ShieldCheck}
+              emptyTitle="Alhamdulillah, Belum Ada Catatan Pelanggaran"
+              emptyDescription="Data kedisiplinan dan tata tertib santri berjalan dengan sangat baik pada filter terpilih."
+              emptyActionLabel="Catat Pelanggaran"
+              emptyActionOnClick={() => setIsInputModalOpen(true)}
+              hasActiveFilters={selectedCluster !== 'all' || selectedLevel !== 'all' || selectedUnitId !== 'all' || Boolean(searchInput) || sortBy !== 'date_desc'}
+              onResetFilters={() => {
+                setSearchInput('')
+                setSelectedCluster('all')
+                setSelectedLevel('all')
+                setSelectedUnitId('all')
+                setSortBy('date_desc')
+              }}
+              columns={[
+                {
+                  key: 'transaction_date',
+                  label: 'Tanggal & Waktu',
+                  render: (row) => (
+                    <div className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                      {row.transaction_date
+                        ? new Intl.DateTimeFormat('id-ID', {
+                          timeZone: 'Asia/Jakarta',
+                          day: '2-digit',
+                          month: 'short',
+                          year: 'numeric',
+                        }).format(new Date(row.transaction_date))
+                        : '-'}
+                      <span className="block text-[10px] text-slate-500 font-normal">
+                        Lokasi: {row.incident_location || 'Kelas'}
+                      </span>
+                    </div>
+                  ),
+                },
+                {
+                  key: 'student',
+                  label: 'Santri / Siswa',
+                  render: (row) => {
+                    const unitProgram = row.student?.education_unit?.program_type || row.student?.educationUnit?.program_type || row.student?.metadata?.program_type
+                    const isBoardingStudent = unitProgram === 'boarding'
+                    return (
+                      <div className="space-y-1">
+                        <PersonIdentityCell
+                          name={row.student?.full_name || 'Santri'}
+                          subtitle={`NIS: ${row.student?.nis || '-'} • Kelas: ${row.student?.kelas?.nama_kelas || '-'}`}
+                          avatarUrl={row.student?.photo_url || row.student?.avatar_url || row.student?.foto}
+                          gender={row.student?.gender || row.student?.jenis_kelamin}
+                          category="student"
+                          size="sm"
+                        />
+                        <AppBadge variant={isBoardingStudent ? 'warning' : 'neutral'} size="xs">
+                          {isBoardingStudent ? 'Boarding' : 'Fullday'}
+                        </AppBadge>
+                      </div>
+                    )
+                  },
+                },
+                {
+                  key: 'category',
+                  label: 'Kluster & Pelanggaran',
+                  render: (row) => (
+                    <div className="max-w-xs space-y-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {getClusterBadge(row.category?.cluster)}
+                        {getLevelBadge(row.category?.level)}
+                        {row.category?.is_permanent && (
+                          <AppBadge variant="danger" size="xs">PERMANEN</AppBadge>
+                        )}
+                      </div>
+                      <p className="font-bold text-slate-800 dark:text-slate-200 truncate">{row.category?.name}</p>
+                      <p className="text-xs text-slate-500 line-clamp-1">{row.description}</p>
+                    </div>
+                  ),
+                },
+                {
+                  key: 'points',
+                  label: 'Poin',
+                  align: 'center',
+                  render: (row) => (
+                    <AppBadge variant="danger" size="sm">
+                      {Number(row.points) > 0 ? `+${row.points}` : row.points}
+                    </AppBadge>
+                  ),
+                },
+                {
+                  key: 'reported_by',
+                  label: 'Pencatat (Petugas)',
+                  render: (row) => (
+                    <div className="whitespace-nowrap">
+                      <span className="font-bold text-slate-800 dark:text-slate-200 block">
+                        {row.reported_by?.name || row.reportedBy?.name || 'Petugas'}
+                      </span>
+                      <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+                        {row.recorder_role || 'Petugas Lapangan'}
+                      </span>
+                    </div>
+                  ),
+                },
+                {
+                  key: 'consequence',
+                  label: 'Tindakan Langsung',
+                  render: (row) => (
+                    <span className="text-slate-600 dark:text-slate-300 block line-clamp-2 max-w-xs">
+                      {row.direct_consequence_notes || row.category?.direct_consequence || '-'}
+                    </span>
+                  ),
+                },
+                {
+                  key: 'aksi',
+                  label: 'Aksi',
+                  align: 'right',
+                  render: (row) => (
+                    <AppButton
+                      size="sm"
+                      variant="primary"
+                      onClick={() => handleOpenSummary(row.student_id)}
+                    >
+                      <Eye className="w-3.5 h-3.5 mr-1" />
+                      Lembar Skor
+                    </AppButton>
+                  ),
+                },
+              ]}
+            />
 
             {/* Pagination (Canonical AppPagination) */}
             {pagination.total > 0 && (
@@ -1214,7 +1130,7 @@ export default function DisciplinePointManagementPage() {
           <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433]">
             {/* Toolbar Master */}
             <div className="p-4 sm:p-5 bg-emerald-500/10 border-b border-emerald-200/80 dark:border-emerald-800/60 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full sm:w-auto flex-1 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto flex-1 max-w-2xl">
                 <div className="relative w-full sm:flex-1">
                   <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-600 z-10" />
                   <input
@@ -1270,8 +1186,8 @@ export default function DisciplinePointManagementPage() {
             </div>
 
             {/* Sub-Tab Filter Jenis Kategori (HeroUI Segmented Tabs) */}
-            <div className="px-4 sm:px-5 py-2.5 bg-emerald-50/70 dark:bg-emerald-950/30 border-b border-emerald-200/80 dark:border-emerald-800/60 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
+            <div className="px-4 sm:px-5 py-2.5 bg-[#F2FBF7] dark:bg-emerald-950/30 border-b border-emerald-200/80 dark:border-emerald-800/60 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-white dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
                 {[
                   { id: 'all', label: 'Semua Jenis', count: masterTypeCounts.all },
                   { id: 'violation', label: 'Pelanggaran (Minus)', count: masterTypeCounts.violation },
@@ -1286,14 +1202,14 @@ export default function DisciplinePointManagementPage() {
                       className={
                         isActive
                           ? 'bg-emerald-600 text-white font-black shadow-xs rounded-lg px-3 py-1.5 text-xs transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer'
-                          : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800 rounded-lg px-3 py-1.5 text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer'
+                          : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-500/10 dark:text-slate-300 dark:hover:bg-slate-800 rounded-lg px-3 py-1.5 text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer'
                       }
                     >
                       <span>{sub.label}</span>
                       <span
                         className={`px-1.5 py-0.2 rounded-md text-[10px] font-black ${isActive
                           ? 'bg-white text-emerald-800'
-                          : 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
+                          : 'bg-emerald-600 text-white'
                           }`}
                       >
                         {sub.count}
@@ -1307,154 +1223,159 @@ export default function DisciplinePointManagementPage() {
               </span>
             </div>
 
-            {/* Table Master Rules */}
-            <div className="overflow-x-auto bg-white dark:bg-[#1B2433]">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
-                  <tr>
-                    <th className="p-3.5 sm:px-4">Kode & No</th>
-                    <th className="p-3.5 sm:px-4">Jenis & Induk</th>
-                    <th className="p-3.5 sm:px-4">Nama Kategori & Rincian</th>
-                    <th className="p-3.5 sm:px-4 text-center">Poin</th>
-                    <th className="p-3.5 sm:px-4">Tingkat</th>
-                    <th className="p-3.5 sm:px-4">Konsekuensi / Apresiasi</th>
-                    <th className="p-3.5 sm:px-4 text-center">Status</th>
-                    {isAdmin && <th className="p-3.5 sm:px-4 text-right"></th>}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
-                  {categoriesLoading ? (
-                    <tr>
-                      <td colSpan={isAdmin ? 8 : 7} className="py-12 text-center">
-                        <HeroSpinner color="primary" label="Memuat katalog master tata tertib..." />
-                      </td>
-                    </tr>
-                  ) : filteredMasterCategories.length === 0 ? (
-                    <tr>
-                      <td colSpan={isAdmin ? 8 : 7} className="py-12 text-center text-slate-500 font-semibold">
-                        Belum ada data kategori untuk filter ini.
-                      </td>
-                    </tr>
-                  ) : (
-                    filteredMasterCategories.map((cat) => {
-                      const isAchievement = String(cat.type || '').toLowerCase() === 'achievement'
-                      const absWeight = Math.abs(Number(cat.point_weight || 0))
-                      return (
-                        <tr key={cat.id} className="hover:bg-emerald-50/30 dark:hover:bg-emerald-950/20 transition">
-                          <td className="p-3.5 sm:px-4 whitespace-nowrap font-mono font-bold text-slate-700 dark:text-slate-300">
-                            {cat.code}
-                            <span className="block text-[10px] text-slate-500 font-sans font-normal">
-                              No. {cat.pasal_number || '-'}
-                            </span>
-                          </td>
-                          <td className="p-3.5 sm:px-4 max-w-xs">
-                            <div className="mb-1">
-                              <span
-                                className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${isAchievement
-                                  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300'
-                                  : 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300'
-                                  }`}
-                              >
-                                {isAchievement ? 'Prestasi (+)' : 'Pelanggaran (-)'}
-                              </span>
-                            </div>
-                            <span className="font-bold text-emerald-900 dark:text-emerald-300 block line-clamp-2">
-                              {cat.rule_name || '-'}
-                            </span>
-                            <span className="text-[10px] text-slate-500 uppercase">{cat.cluster?.replace('_', ' ')}</span>
-                          </td>
-                          <td className="p-3.5 sm:px-4 max-w-sm">
-                            <p className="font-bold text-slate-900 dark:text-white">{cat.name}</p>
-                            {cat.violation_detail && (
-                              <p className="text-xs text-slate-500 mt-0.5 italic">Rincian: {cat.violation_detail}</p>
-                            )}
-                          </td>
-                          <td className="p-3.5 sm:px-4 text-center">
-                            <span
-                              className={`px-2 py-0.5 rounded-lg font-black ${isAchievement
-                                ? 'text-emerald-700 bg-emerald-100 dark:bg-emerald-950 dark:text-emerald-300'
-                                : 'text-rose-700 bg-rose-100 dark:bg-rose-950 dark:text-rose-300'
-                                }`}
-                            >
-                              {isAchievement ? `+${absWeight}` : `-${absWeight}`}
-                            </span>
-                          </td>
-                          <td className="p-3.5 sm:px-4 whitespace-nowrap">{getLevelBadge(cat.level)}</td>
-                          <td className="p-3.5 sm:px-4 max-w-xs">
-                            <span className="text-slate-700 dark:text-slate-300 font-medium">
-                              {cat.direct_consequence || '-'}
-                            </span>
-                          </td>
-                          <td className="p-3.5 sm:px-4 text-center whitespace-nowrap">
-                            {cat.is_permanent ? (
-                              <HeroChip size="sm" color="danger" variant="solid" className="text-[10px] font-black h-5">
-                                PERMANENT
-                              </HeroChip>
-                            ) : (
-                              <span className="text-slate-400 text-xs">-</span>
-                            )}
-                          </td>
-                          {isAdmin && (
-                            <td className="p-3.5 sm:px-4 text-right whitespace-nowrap">
-                              <div className="flex items-center justify-end gap-1">
-                                <HeroButton
-                                  isIconOnly
-                                  size="sm"
-                                  variant="light"
-                                  color="warning"
-                                  onPress={() => {
-                                    setEditingCategory(cat)
-                                    setCategoryForm({
-                                      type: cat.type || 'violation',
-                                      cluster: cat.cluster || 'peraturan_umum',
-                                      pasal_number: cat.pasal_number || '1',
-                                      rule_name: cat.rule_name || '',
-                                      name: cat.name || '',
-                                      violation_detail: cat.violation_detail || '',
-                                      level: cat.level || 'ringan',
-                                      code: cat.code || '',
-                                      point_weight: cat.point_weight !== undefined && cat.point_weight !== null ? Math.abs(Number(cat.point_weight)) : '',
-                                      direct_consequence: cat.direct_consequence || '',
-                                      is_permanent: Boolean(cat.is_permanent),
-                                      target_unit_type: cat.target_unit_type || 'all',
-                                    })
-                                    setIsCategoryModalOpen(true)
-                                  }}
-                                >
-                                  <Pencil className="w-3.5 h-3.5" />
-                                </HeroButton>
-                                <HeroButton
-                                  isIconOnly
-                                  size="sm"
-                                  variant="light"
-                                  color="danger"
-                                  onPress={() => {
-                                    Swal.fire({
-                                      title: 'Hapus Aturan?',
-                                      text: `Hapus aturan ${cat.name}?`,
-                                      icon: 'warning',
-                                      showCancelButton: true,
-                                      confirmButtonText: 'Ya, Hapus',
-                                    }).then(async (res) => {
-                                      if (res.isConfirmed) {
-                                        await disciplineService.deleteCategory(cat.id)
-                                        fetchCategories()
-                                      }
-                                    })
-                                  }}
-                                >
-                                  <Trash2 className="w-3.5 h-3.5" />
-                                </HeroButton>
-                              </div>
-                            </td>
-                          )}
-                        </tr>
-                      )
-                    })
-                  )}
-                </tbody>
-              </table>
-            </div>
+            {/* Table Master Rules (Canonical AppDataTable) */}
+            <AppDataTable
+              data={filteredMasterCategories}
+              keyField="id"
+              isLoading={categoriesLoading}
+              showToolbar={false}
+              showPagination={false}
+              emptyIcon={Scale}
+              emptyTitle="Belum Ada Aturan Pada Filter Ini"
+              emptyDescription="Tidak ada butir aturan tata tertib atau prestasi yang cocok dengan filter."
+              columns={[
+                {
+                  key: 'code',
+                  label: 'Kode & No',
+                  render: (cat) => (
+                    <div className="whitespace-nowrap font-mono font-bold text-slate-700 dark:text-slate-300">
+                      {cat.code}
+                      <span className="block text-[10px] text-slate-500 font-sans font-normal">
+                        No. {cat.pasal_number || '-'}
+                      </span>
+                    </div>
+                  ),
+                },
+                {
+                  key: 'rule_name',
+                  label: 'Jenis & Induk',
+                  render: (cat) => {
+                    const isAchievement = String(cat.type || '').toLowerCase() === 'achievement'
+                    return (
+                      <div className="max-w-xs space-y-1">
+                        <AppBadge variant={isAchievement ? 'success' : 'danger'} size="xs">
+                          {isAchievement ? 'Prestasi (+)' : 'Pelanggaran (-)'}
+                        </AppBadge>
+                        <span className="font-bold text-emerald-900 dark:text-emerald-300 block line-clamp-2">
+                          {cat.rule_name || '-'}
+                        </span>
+                        <span className="text-[10px] text-slate-500 uppercase">{cat.cluster?.replace('_', ' ')}</span>
+                      </div>
+                    )
+                  },
+                },
+                {
+                  key: 'name',
+                  label: 'Nama Kategori & Rincian',
+                  render: (cat) => (
+                    <div className="max-w-sm">
+                      <p className="font-bold text-slate-900 dark:text-white">{cat.name}</p>
+                      {cat.violation_detail && (
+                        <p className="text-xs text-slate-500 mt-0.5 italic">Rincian: {cat.violation_detail}</p>
+                      )}
+                    </div>
+                  ),
+                },
+                {
+                  key: 'point_weight',
+                  label: 'Poin',
+                  align: 'center',
+                  render: (cat) => {
+                    const isAchievement = String(cat.type || '').toLowerCase() === 'achievement'
+                    const absWeight = Math.abs(Number(cat.point_weight || 0))
+                    return (
+                      <AppBadge variant={isAchievement ? 'success' : 'danger'} size="sm">
+                        {isAchievement ? `+${absWeight}` : `-${absWeight}`}
+                      </AppBadge>
+                    )
+                  },
+                },
+                {
+                  key: 'level',
+                  label: 'Tingkat',
+                  render: (cat) => getLevelBadge(cat.level),
+                },
+                {
+                  key: 'direct_consequence',
+                  label: 'Konsekuensi / Apresiasi',
+                  render: (cat) => (
+                    <span className="text-slate-700 dark:text-slate-300 font-medium max-w-xs block">
+                      {cat.direct_consequence || '-'}
+                    </span>
+                  ),
+                },
+                {
+                  key: 'is_permanent',
+                  label: 'Status',
+                  align: 'center',
+                  render: (cat) =>
+                    cat.is_permanent ? (
+                      <AppBadge variant="danger" size="xs">PERMANEN</AppBadge>
+                    ) : (
+                      <span className="text-slate-400 text-xs">-</span>
+                    ),
+                },
+                ...(isAdmin
+                  ? [
+                    {
+                      key: 'aksi',
+                      label: 'Aksi',
+                      align: 'right',
+                      render: (cat) => (
+                        <div className="flex items-center justify-end gap-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingCategory(cat)
+                              setCategoryForm({
+                                type: cat.type || 'violation',
+                                cluster: cat.cluster || 'peraturan_umum',
+                                pasal_number: cat.pasal_number || '1',
+                                rule_name: cat.rule_name || '',
+                                name: cat.name || '',
+                                violation_detail: cat.violation_detail || '',
+                                level: cat.level || 'ringan',
+                                code: cat.code || '',
+                                point_weight: cat.point_weight !== undefined && cat.point_weight !== null ? Math.abs(Number(cat.point_weight)) : '',
+                                direct_consequence: cat.direct_consequence || '',
+                                is_permanent: Boolean(cat.is_permanent),
+                                target_unit_type: cat.target_unit_type || 'all',
+                              })
+                              setIsCategoryModalOpen(true)
+                            }}
+                            aria-label={`Edit ${cat.name}`}
+                            className="inline-flex size-8 items-center justify-center rounded-lg bg-amber-500 hover:bg-amber-600 text-white cursor-pointer"
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              Swal.fire({
+                                title: 'Hapus Aturan?',
+                                text: `Hapus aturan ${cat.name}?`,
+                                icon: 'warning',
+                                showCancelButton: true,
+                                confirmButtonText: 'Ya, Hapus',
+                              }).then(async (res) => {
+                                if (res.isConfirmed) {
+                                  await disciplineService.deleteCategory(cat.id)
+                                  fetchCategories()
+                                }
+                              })
+                            }}
+                            aria-label={`Hapus ${cat.name}`}
+                            className="inline-flex size-8 items-center justify-center rounded-lg bg-rose-600 hover:bg-rose-700 text-white cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      ),
+                    },
+                  ]
+                  : []),
+              ]}
+            />
           </div>
         </div>
       )}
@@ -1466,26 +1387,21 @@ export default function DisciplinePointManagementPage() {
             <Card
               key={t.id}
               className={`border-2 ${t.stage_order >= 5
-                ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/30 dark:border-emerald-800/60 dark:bg-rose-950/20'
+                ? 'border-rose-300 dark:border-rose-800/60 bg-white dark:bg-rose-950/20'
                 : t.stage_order >= 3
-                  ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/30 dark:border-emerald-800/60 dark:bg-amber-950/20'
-                  : 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/30 dark:border-emerald-800/60 dark:bg-emerald-950/20'
+                  ? 'border-amber-300 dark:border-amber-800/60 bg-white dark:bg-amber-950/20'
+                  : 'border-emerald-300 dark:border-emerald-800/60 bg-white dark:bg-emerald-950/20'
                 }`}
             >
               <CardContent className="p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <HeroChip
-                    size="sm"
-                    color={t.stage_order >= 5 ? 'danger' : t.stage_order >= 3 ? 'warning' : 'success'}
-                    variant="shadow"
-                    className="font-black"
-                  >
+                  <AppBadge variant={t.stage_order >= 5 ? 'danger' : t.stage_order >= 3 ? 'warning' : 'success'} size="sm">
                     Tingkat {t.stage_order}: {t.min_points} - {t.max_points ? `${t.max_points} Poin` : '250+ Poin'}
-                  </HeroChip>
+                  </AppBadge>
                   {t.letter_type && (
-                    <HeroChip size="sm" color="danger" variant="flat" className="font-bold uppercase">
+                    <AppBadge variant="danger" size="xs" className="uppercase">
                       {t.letter_type}
-                    </HeroChip>
+                    </AppBadge>
                   )}
                 </div>
 
@@ -1527,7 +1443,7 @@ export default function DisciplinePointManagementPage() {
             <button
               type="button"
               onClick={() => setIsInputModalOpen(false)}
-              className="h-9.5 px-4 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 dark:bg-slate-900 dark:hover:bg-emerald-950/40 dark:text-emerald-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-emerald-200 dark:border-emerald-800/60"
+              className="h-9.5 px-4 rounded-xl bg-white hover:bg-emerald-500/10 text-emerald-800 dark:bg-slate-900 dark:text-emerald-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-emerald-200 dark:border-emerald-800/60"
             >
               <X className="size-4" strokeWidth={2} />
               <span>Batal</span>
@@ -1545,7 +1461,7 @@ export default function DisciplinePointManagementPage() {
       >
         <form id="discipline-violation-form" onSubmit={handleSubmitViolation} className="space-y-5 text-xs">
           {/* SEKSI 1: IDENTIFIKASI SANTRI / SISWA */}
-          <div className="p-4 rounded-xl bg-emerald-50/35 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
+          <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#059669] text-white text-[10px] font-black">1</span>
@@ -1592,7 +1508,7 @@ export default function DisciplinePointManagementPage() {
                 {/* Hasil Daftar Siswa / Santri */}
                 {studentsLoading ? (
                   <div className="py-8 flex flex-col items-center justify-center gap-2">
-                    <HeroSpinner color="primary" size="sm" />
+                    <RefreshCw className="size-6 text-emerald-600 animate-spin" />
                     <span className="text-xs text-slate-500">Memuat data santri...</span>
                   </div>
                 ) : studentsList.length > 0 ? (
@@ -1606,12 +1522,17 @@ export default function DisciplinePointManagementPage() {
                           setViolationForm((prev) => ({ ...prev, student_id: st.id }))
                           setStudentSearchInput(st.name)
                         }}
-                        className="w-full text-left p-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white hover:bg-emerald-50/70 dark:bg-slate-800/80 dark:hover:bg-emerald-950/40 hover:border-emerald-300 dark:hover:border-emerald-700/80 transition shadow-2xs group flex items-center justify-between gap-2.5 cursor-pointer"
+                        className="w-full text-left p-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white hover:bg-emerald-500/10 dark:bg-slate-800/80 hover:border-emerald-300 dark:hover:border-emerald-700/80 transition shadow-2xs group flex items-center justify-between gap-2.5 cursor-pointer"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 font-black flex items-center justify-center shrink-0 shadow-xs text-xs">
-                            {(st.name || 'S').charAt(0).toUpperCase()}
-                          </div>
+                          <PersonAvatar
+                            src={st.photo_url || st.avatar_url || st.foto}
+                            name={st.name}
+                            gender={st.gender || st.jenis_kelamin}
+                            category="student"
+                            size="sm"
+                            className="shrink-0"
+                          />
                           <div className="min-w-0">
                             <h5 className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
                               {st.name}
@@ -1622,14 +1543,9 @@ export default function DisciplinePointManagementPage() {
                           </div>
                         </div>
                         <div className="flex flex-col items-end gap-0.5 shrink-0">
-                          <HeroChip
-                            size="sm"
-                            variant="flat"
-                            color={st.is_boarding ? 'warning' : 'success'}
-                            className="text-[9px] h-4 font-bold"
-                          >
+                          <AppBadge variant={st.is_boarding ? 'warning' : 'success'} size="xs">
                             {st.is_boarding ? 'Boarding' : 'Fullday'}
-                          </HeroChip>
+                          </AppBadge>
                           <span className="text-[9px] font-bold text-slate-400">
                             Poin: <span className={st.total_points > 0 ? 'text-rose-600 font-extrabold' : 'text-emerald-600 font-extrabold'}>{st.total_points}</span>
                           </span>
@@ -1645,22 +1561,24 @@ export default function DisciplinePointManagementPage() {
               </div>
             ) : (
               /* KARTU SANTRI TERPILIH (HERO UI CARD) */
-              <div className="p-3.5 rounded-xl bg-white dark:bg-[#1B2433] dark:from-emerald-950/60 dark:via-slate-900 dark:to-teal-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div className="p-3.5 rounded-xl bg-white dark:bg-card-dark border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="relative">
-                    <div className="w-11 h-9 rounded-xl bg-white dark:bg-[#1B2433] font-black flex items-center justify-center text-base shadow-md border border-emerald-200/80 dark:border-emerald-800/60">
-                      {(selectedStudent.name || 'S').charAt(0).toUpperCase()}
-                    </div>
-                    <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-emerald-200/80 dark:border-slate-900" />
-                  </div>
+                  <PersonAvatar
+                    src={selectedStudent.photo_url || selectedStudent.avatar_url || selectedStudent.foto}
+                    name={selectedStudent.name}
+                    gender={selectedStudent.gender || selectedStudent.jenis_kelamin}
+                    category="student"
+                    size="md"
+                    className="shrink-0"
+                  />
                   <div>
                     <div className="flex items-center gap-2">
                       <h4 className="text-sm font-black text-slate-900 dark:text-white">
                         {selectedStudent.name}
                       </h4>
-                      <HeroChip size="sm" variant="solid" color={studentUnitContext?.isBoarding ? 'warning' : 'primary'} className="text-[10px] h-4 font-extrabold">
+                      <AppBadge variant={studentUnitContext?.isBoarding ? 'warning' : 'info'} size="xs">
                         {studentUnitContext?.isBoarding ? 'Santri Boarding' : 'Siswa Fullday'}
-                      </HeroChip>
+                      </AppBadge>
                     </div>
                     <p className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 mt-0.5">
                       {studentUnitContext?.unitName} • Kelas: {selectedStudent.kelas_name} • NIS: {selectedStudent.nis}
@@ -1676,27 +1594,25 @@ export default function DisciplinePointManagementPage() {
                     </div>
                   </div>
                 </div>
-                <HeroButton
+                <AppButton
                   size="sm"
-                  variant="bordered"
-                  color="danger"
-                  onPress={() => {
+                  variant="danger"
+                  onClick={() => {
                     setSelectedStudent(null)
                     setViolationForm((prev) => ({ ...prev, student_id: '' }))
                     setStudentSearchInput('')
                   }}
-                  className="font-bold shrink-0 rounded-xl"
                 >
                   Ganti Santri
-                </HeroButton>
+                </AppButton>
               </div>
             )}
 
             {/* STATUS VERIFIKASI WEWENANG INPUT */}
             {studentUnitContext && (
               <div className={`p-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 ${studentUnitContext.isAuthorized
-                ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
-                : 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60'
+                ? 'bg-[#F2FBF7] text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
+                : 'bg-rose-600 text-white border border-rose-700'
                 }`}>
                 {studentUnitContext.isAuthorized ? (
                   <>
@@ -1705,7 +1621,7 @@ export default function DisciplinePointManagementPage() {
                   </>
                 ) : (
                   <>
-                    <AlertOctagon className="w-4 h-4 text-rose-600 shrink-0" />
+                    <AlertOctagon className="w-4 h-4 text-white shrink-0" />
                     <span>{studentUnitContext.reason}</span>
                   </>
                 )}
@@ -1714,7 +1630,7 @@ export default function DisciplinePointManagementPage() {
           </div>
 
           {/* SEKSI 2: PILIH ATURAN & PASAL BUKU SAKU */}
-          <div className="p-4 rounded-xl bg-emerald-50/35 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
+          <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
                 <span className="flex items-center justify-center w-5 h-5 rounded-lg bg-[#059669] text-white text-[10px] font-black">2</span>
@@ -1821,20 +1737,16 @@ export default function DisciplinePointManagementPage() {
 
             {/* KARTU PREVIEW PASAL TERPILIH */}
             {selectedCategory && (
-              <div className="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2 text-xs">
+              <div className="p-3.5 rounded-xl bg-white dark:bg-amber-950/40 border-2 border-amber-300 dark:border-amber-800/60 space-y-2 text-xs">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <span className="font-extrabold text-amber-950 dark:text-amber-200 text-sm">
                     Pasal {selectedCategory.pasal_number}: {selectedCategory.rule_name || selectedCategory.name}
                   </span>
                   <div className="flex items-center gap-1.5">
-                    <HeroChip size="sm" color="danger" variant="solid" className="font-black text-[10px] h-5">
-                      +{selectedCategory.point_weight} Poin
-                    </HeroChip>
+                    <AppBadge variant="danger" size="xs">+{selectedCategory.point_weight} Poin</AppBadge>
                     {getLevelBadge(selectedCategory.level)}
                     {selectedCategory.is_permanent && (
-                      <HeroChip size="sm" color="danger" variant="solid" className="text-[10px] font-black h-5">
-                        PERMANEN
-                      </HeroChip>
+                      <AppBadge variant="danger" size="xs">PERMANEN</AppBadge>
                     )}
                   </div>
                 </div>
@@ -1846,7 +1758,7 @@ export default function DisciplinePointManagementPage() {
                 )}
 
                 {selectedCategory.direct_consequence && (
-                  <div className="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-emerald-200/80 dark:border-emerald-800/60 text-xs">
+                  <div className="p-2.5 rounded-xl bg-[#F2FBF7] dark:bg-slate-900/80 border border-emerald-200/80 dark:border-emerald-800/60 text-xs">
                     <span className="font-bold text-rose-700 dark:text-rose-400 block">
                       Sanksi Langsung Buku Saku:
                     </span>
@@ -1860,11 +1772,11 @@ export default function DisciplinePointManagementPage() {
           </div>
 
           {/* SEKSI 3: DETAIL WAKTU, LOKASI & KRONOLOGI */}
-          <div className="p-4 rounded-xl bg-emerald-50/35 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
+          <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
             <div className="flex items-center gap-2">
               <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#059669] text-white text-[10px] font-black">3</span>
               <h4 className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200">
-                Waktu, Lokasi & Kronologi Insiden
+                Waktu, Lokasi &amp; Kronologi Insiden
               </h4>
             </div>
 
@@ -1873,12 +1785,11 @@ export default function DisciplinePointManagementPage() {
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Tanggal Kejadian
                 </label>
-                <UiInput
-                  type="date"
-                  size="sm"
+                <AppDatePicker
                   value={violationForm.transaction_date}
-                  onChange={(e) => setViolationForm({ ...violationForm, transaction_date: e.target.value })}
-                  className="w-full text-xs font-semibold rounded-xl border-emerald-200/80 dark:border-emerald-700/80 bg-white dark:bg-slate-800"
+                  onChange={(val) => setViolationForm({ ...violationForm, transaction_date: typeof val === 'string' ? val : (val?.target?.value ?? '') })}
+                  placeholder="Pilih tanggal kejadian"
+                  className="w-full"
                 />
               </div>
 
@@ -1972,43 +1883,44 @@ export default function DisciplinePointManagementPage() {
         }
       >
         {summaryLoading ? (
-          <div className="py-12 text-center">
-            <HeroSpinner color="primary" label="Memuat lembar skor santri..." />
+          <div className="py-12 flex flex-col items-center justify-center gap-2">
+            <RefreshCw className="size-6 text-emerald-600 animate-spin" />
+            <span className="text-xs text-slate-500">Memuat lembar skor santri...</span>
           </div>
         ) : summaryData ? (
           <>
             {/* Profil Santri */}
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-              <div>
-                <h4 className="font-black text-base text-slate-900 dark:text-white">
-                  {summaryData.student?.full_name}
-                </h4>
-                <p className="text-slate-500 mt-0.5">
-                  NIS: {summaryData.student?.nis} | Unit: {(summaryData.student?.education_unit || summaryData.student?.educationUnit)?.name || '-'} | Kelas: {summaryData.student?.kelas?.nama_kelas || '-'}
-                </p>
-              </div>
+            <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <PersonIdentityCell
+                name={summaryData.student?.full_name || 'Santri'}
+                subtitle={`NIS: ${summaryData.student?.nis || '-'} | Unit: ${(summaryData.student?.education_unit || summaryData.student?.educationUnit)?.name || '-'} | Kelas: ${summaryData.student?.kelas?.nama_kelas || '-'}`}
+                avatarUrl={summaryData.student?.photo_url || summaryData.student?.avatar_url}
+                gender={summaryData.student?.gender || summaryData.student?.jenis_kelamin}
+                category="student"
+                size="md"
+              />
               <div className="flex items-center gap-2">
                 {(() => {
                   const unitProgram = (summaryData.student?.education_unit || summaryData.student?.educationUnit)?.program_type || summaryData.student?.metadata?.program_type
                   const isBoardingSummary = unitProgram === 'boarding'
                   return (
-                    <HeroChip size="sm" color={isBoardingSummary ? 'warning' : 'default'} variant="flat">
+                    <AppBadge variant={isBoardingSummary ? 'warning' : 'neutral'} size="sm">
                       {isBoardingSummary ? 'Boarding' : 'Fullday'}
-                    </HeroChip>
+                    </AppBadge>
                   )
                 })()}
               </div>
             </div>
 
             {/* SPEEDOMETER / RISK PROGRESS BAR (0 - 250 POIN) */}
-            <div className="p-5 rounded-xl bg-white dark:bg-[#1B2433] space-y-3 shadow-xl border border-emerald-200/80 dark:border-emerald-800/60">
+            <div className="p-5 rounded-xl bg-white dark:bg-card-dark space-y-3 shadow-xl border border-emerald-200/80 dark:border-emerald-800/60">
               <div className="flex items-center justify-between">
                 <div>
                   <span className="text-xs text-slate-400 font-bold uppercase tracking-wider block">
                     Akumulasi Poin Pelanggaran
                   </span>
                   <div className="flex items-baseline gap-2 mt-1">
-                    <span className="text-3xl font-black text-rose-400">
+                    <span className="text-3xl font-black text-rose-500">
                       {summaryData.cumulative_points}
                     </span>
                     <span className="text-xs text-slate-400 font-semibold">/ 250 Poin Maksimal</span>
@@ -2016,43 +1928,41 @@ export default function DisciplinePointManagementPage() {
                 </div>
 
                 <div className="text-right">
-                  <HeroChip
-                    size="md"
-                    color={
+                  <AppBadge
+                    variant={
                       summaryData.cumulative_points >= 200
                         ? 'danger'
                         : summaryData.cumulative_points >= 100
                           ? 'warning'
                           : 'success'
                     }
-                    variant="shadow"
-                    className="font-black"
+                    size="md"
                   >
                     {summaryData.current_stage?.sanction_name || 'Status Aman'}
-                  </HeroChip>
+                  </AppBadge>
                 </div>
               </div>
 
               {/* Bar Visual Progress */}
-              <div className="w-full h-3.5 rounded-full bg-slate-700/80 overflow-hidden relative">
+              <div className="w-full h-3.5 rounded-full bg-slate-200 dark:bg-slate-700/80 overflow-hidden relative">
                 <div
                   className={`h-full transition-all duration-500 rounded-full ${summaryData.cumulative_points >= 200
-                    ? 'bg-white dark:bg-[#1B2433]'
+                    ? 'bg-rose-600'
                     : summaryData.cumulative_points >= 100
-                      ? 'bg-white dark:bg-[#1B2433]'
-                      : 'bg-white dark:bg-[#1B2433]'
+                      ? 'bg-amber-500'
+                      : 'bg-emerald-600'
                     }`}
                   style={{ width: `${Math.min(100, (summaryData.cumulative_points / 250) * 100)}%` }}
                 />
               </div>
 
-              <div className="flex justify-between text-[10px] text-slate-400 font-bold pt-1 border-t border-emerald-700/80">
+              <div className="flex justify-between text-[10px] text-slate-400 font-bold pt-1 border-t border-emerald-200/80 dark:border-emerald-700/80">
                 <span>1 Poin (Ringan)</span>
                 <span>31 Poin (Sedang)</span>
                 <span>100 Poin (ST)</span>
                 <span>150 Poin (SP1)</span>
                 <span>200 Poin (SP2)</span>
-                <span className="text-rose-400">250 Poin (Keluar)</span>
+                <span className="text-rose-500">250 Poin (Keluar)</span>
               </div>
             </div>
 
@@ -2070,13 +1980,13 @@ export default function DisciplinePointManagementPage() {
                   {summaryData.breakdown_by_cluster?.kelas_halaqoh || 0} Poin
                 </span>
               </div>
-              <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
+              <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800/60">
                 <span className="text-slate-500 text-[10px] font-bold block">C. Asrama</span>
                 <span className="text-base font-black text-amber-700 dark:text-amber-300">
                   {summaryData.breakdown_by_cluster?.asrama || 0} Poin
                 </span>
               </div>
-              <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
+              <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800/60">
                 <span className="text-slate-500 text-[10px] font-bold block">D. Masjid</span>
                 <span className="text-base font-black text-emerald-700 dark:text-emerald-300">
                   {summaryData.breakdown_by_cluster?.masjid || 0} Poin
@@ -2089,18 +1999,17 @@ export default function DisciplinePointManagementPage() {
               <div className="flex items-center justify-between">
                 <h5 className="font-extrabold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
                   <FileText className="w-4 h-4 text-emerald-600" />
-                  Surat Peringatan & Teguran Diterbitkan
+                  Surat Peringatan &amp; Teguran Diterbitkan
                 </h5>
                 {(isAdmin || isWakaKesantrian || isKepsek || isDivisi) && (
-                  <HeroButton
+                  <AppButton
                     size="sm"
-                    color="danger"
-                    variant="flat"
-                    startContent={<Send className="w-3.5 h-3.5" />}
-                    onPress={() => handleOpenLetterModal(summaryData.student, 'st')}
+                    variant="danger"
+                    onClick={() => handleOpenLetterModal(summaryData.student, 'st')}
                   >
+                    <Send className="w-3.5 h-3.5 mr-1" />
                     Terbitkan Surat Peringatan
-                  </HeroButton>
+                  </AppButton>
                 )}
               </div>
 
@@ -2111,7 +2020,7 @@ export default function DisciplinePointManagementPage() {
                   {(summaryData.warning_letters || []).map((letRow) => (
                     <div
                       key={letRow.id}
-                      className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between text-xs"
+                      className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between text-xs"
                     >
                       <div>
                         <span className="font-bold text-slate-900 dark:text-white block">
@@ -2121,9 +2030,9 @@ export default function DisciplinePointManagementPage() {
                           Diterbitkan: {letRow.issue_date} | Akumulasi: {letRow.cumulative_points} Poin
                         </span>
                       </div>
-                      <HeroChip size="sm" color={letRow.parent_summon_status === 'hadir' ? 'success' : 'warning'} variant="flat">
+                      <AppBadge variant={letRow.parent_summon_status === 'hadir' ? 'success' : 'warning'} size="sm">
                         {letRow.parent_summon_status?.replace('_', ' ')}
-                      </HeroChip>
+                      </AppBadge>
                     </div>
                   ))}
                 </div>
@@ -2204,14 +2113,32 @@ export default function DisciplinePointManagementPage() {
             <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
               Jadwal Pemanggilan Orang Tua / Wali
             </label>
-            <UiInput
-              type="datetime-local"
-              useNative
-              size="sm"
-              value={letterForm.parent_summon_date}
-              onChange={(e) => setLetterForm({ ...letterForm, parent_summon_date: e.target.value })}
-              className="w-full rounded-xl border-emerald-200/80 dark:border-emerald-700/80 bg-white dark:bg-slate-800"
-            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <AppDatePicker
+                value={(letterForm.parent_summon_date || '').split('T')[0] || ''}
+                onChange={(val) => {
+                  const datePart = typeof val === 'string' ? val : (val?.target?.value || '')
+                  const timePart = (letterForm.parent_summon_date || '').split('T')[1] || '08:00'
+                  setLetterForm({
+                    ...letterForm,
+                    parent_summon_date: datePart ? `${datePart}T${timePart}` : '',
+                  })
+                }}
+                placeholder="Pilih tanggal pemanggilan..."
+              />
+              <TimePicker
+                value={(letterForm.parent_summon_date || '').split('T')[1] || ''}
+                onChange={(e) => {
+                  const timePart = e?.target?.value || ''
+                  const datePart = (letterForm.parent_summon_date || '').split('T')[0] || new Date().toISOString().slice(0, 10)
+                  setLetterForm({
+                    ...letterForm,
+                    parent_summon_date: timePart ? `${datePart}T${timePart}` : datePart,
+                  })
+                }}
+                placeholder="08:00"
+              />
+            </div>
           </div>
 
           <div>
@@ -2303,8 +2230,8 @@ export default function DisciplinePointManagementPage() {
                   }))
                 }}
                 options={[
-                  { value: 'violation', label: 'Pelanggaran / Sanksi (Poin Minus)', badge: 'Minus', badgeColor: 'bg-rose-100 text-rose-800' },
-                  { value: 'achievement', label: 'Prestasi / Kebaikan (Poin Plus)', badge: 'Plus', badgeColor: 'bg-emerald-100 text-emerald-800' },
+                  { value: 'violation', label: 'Pelanggaran / Sanksi (Poin Minus)', badge: 'Minus', badgeColor: 'bg-rose-600 text-white' },
+                  { value: 'achievement', label: 'Prestasi / Kebaikan (Poin Plus)', badge: 'Plus', badgeColor: 'bg-emerald-600 text-white' },
                 ]}
                 placeholder="Pilih Jenis Kategori"
                 size="sm"

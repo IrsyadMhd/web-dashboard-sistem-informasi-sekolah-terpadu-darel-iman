@@ -14,13 +14,13 @@ import {
  Layers,
 } from 'lucide-react'
 import Swal from '@/components/ui/compat/swal-heroui'
-import { AppDataTable, KpiStatCard } from '../app'
+import { AppDataTable, KpiStatCard, AppBadge } from '../app'
 import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Alert, AlertIndicator, AlertContent, AlertTitle, AlertDescription } from '@/components/ui/alert'
 import AppModal from '../app/AppModal'
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import PersonAvatar from '../ui/PersonAvatar'
 import { DatePicker } from '@/components/ui/date-picker'
 import {
  Select,
@@ -51,189 +51,10 @@ const MONTHS = [
 
 ]
 
-const MODERN_CARD_TONES = {
-  emerald: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-[#E6F8F3] via-[#E6F8F3]/30 to-white dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-emerald-400',
-    glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
-    iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-emerald-800 dark:text-emerald-300',
-    title: 'text-emerald-800 dark:text-emerald-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-emerald-700 dark:text-emerald-400 font-bold',
-    subtext: 'text-emerald-700 dark:text-emerald-400 font-bold',
-    cta: 'text-emerald-700 dark:text-emerald-400 font-bold',
-    divider: 'border-emerald-100 dark:border-emerald-900/60',
-  },
-  blue: {
-    card: 'rounded-[22px] border-2 border-sky-300 dark:border-sky-700/80 bg-gradient-to-b from-[#E0F2FE]/70 via-[#E0F2FE]/20 to-white dark:from-sky-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-sky-400',
-    glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
-    iconBox: '!bg-sky-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-sky-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-sky-800 dark:text-sky-300',
-    title: 'text-sky-800 dark:text-sky-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-sky-700 dark:text-sky-400 font-bold',
-    subtext: 'text-sky-700 dark:text-sky-400 font-bold',
-    cta: 'text-sky-700 dark:text-sky-400 font-bold',
-    divider: 'border-sky-100 dark:border-sky-900/60',
-  },
-  sky: {
-    card: 'rounded-[22px] border-2 border-sky-300 dark:border-sky-700/80 bg-gradient-to-b from-[#E0F2FE]/70 via-[#E0F2FE]/20 to-white dark:from-sky-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-sky-400',
-    glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
-    iconBox: '!bg-sky-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-sky-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-sky-800 dark:text-sky-300',
-    title: 'text-sky-800 dark:text-sky-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-sky-700 dark:text-sky-400 font-bold',
-    subtext: 'text-sky-700 dark:text-sky-400 font-bold',
-    cta: 'text-sky-700 dark:text-sky-400 font-bold',
-    divider: 'border-sky-100 dark:border-sky-900/60',
-  },
-  cyan: {
-    card: 'rounded-[22px] border-2 border-teal-300 dark:border-teal-700/80 bg-gradient-to-b from-[#CCFBF1]/70 via-[#CCFBF1]/20 to-white dark:from-teal-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-teal-400',
-    glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
-    iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-teal-800 dark:text-teal-300',
-    title: 'text-teal-800 dark:text-teal-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-teal-700 dark:text-teal-400 font-bold',
-    subtext: 'text-teal-700 dark:text-teal-400 font-bold',
-    cta: 'text-teal-700 dark:text-teal-400 font-bold',
-    divider: 'border-teal-100 dark:border-teal-900/60',
-  },
-  indigo: {
-    card: 'rounded-[22px] border-2 border-indigo-300 dark:border-indigo-700/80 bg-gradient-to-b from-[#E0E7FF]/70 via-[#E0E7FF]/20 to-white dark:from-indigo-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-indigo-400',
-    glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
-    iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-indigo-800 dark:text-indigo-300',
-    title: 'text-indigo-800 dark:text-indigo-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-indigo-700 dark:text-indigo-400 font-bold',
-    subtext: 'text-indigo-700 dark:text-indigo-400 font-bold',
-    cta: 'text-indigo-700 dark:text-indigo-400 font-bold',
-    divider: 'border-indigo-100 dark:border-indigo-900/60',
-  },
-  rose: {
-    card: 'rounded-[22px] border-2 border-rose-300 dark:border-rose-700/80 bg-gradient-to-b from-[#FFE4E6]/70 via-[#FFE4E6]/20 to-white dark:from-rose-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-rose-400',
-    glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
-    iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-rose-800 dark:text-rose-300',
-    title: 'text-rose-800 dark:text-rose-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-rose-700 dark:text-rose-400 font-bold',
-    subtext: 'text-rose-700 dark:text-rose-400 font-bold',
-    cta: 'text-rose-700 dark:text-rose-400 font-bold',
-    divider: 'border-rose-100 dark:border-rose-900/60',
-  },
-  amber: {
-    card: 'rounded-[22px] border-2 border-amber-300 dark:border-amber-700/80 bg-gradient-to-b from-[#FEF3C7]/70 via-[#FEF3C7]/20 to-white dark:from-amber-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-amber-400',
-    glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
-    iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-amber-800 dark:text-amber-300',
-    title: 'text-amber-800 dark:text-amber-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-amber-700 dark:text-amber-400 font-bold',
-    subtext: 'text-amber-700 dark:text-amber-400 font-bold',
-    cta: 'text-amber-700 dark:text-amber-400 font-bold',
-    divider: 'border-amber-100 dark:border-amber-900/60',
-  },
-  violet: {
-    card: 'rounded-[22px] border-2 border-purple-300 dark:border-purple-700/80 bg-gradient-to-b from-[#F3E8FF]/70 via-[#F3E8FF]/20 to-white dark:from-purple-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-purple-400',
-    glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
-    iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-purple-800 dark:text-purple-300',
-    title: 'text-purple-800 dark:text-purple-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-purple-700 dark:text-purple-400 font-bold',
-    subtext: 'text-purple-700 dark:text-purple-400 font-bold',
-    cta: 'text-purple-700 dark:text-purple-400 font-bold',
-    divider: 'border-purple-100 dark:border-purple-900/60',
-  },
-  purple: {
-    card: 'rounded-[22px] border-2 border-purple-300 dark:border-purple-700/80 bg-gradient-to-b from-[#F3E8FF]/70 via-[#F3E8FF]/20 to-white dark:from-purple-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-purple-400',
-    glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
-    iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-purple-800 dark:text-purple-300',
-    title: 'text-purple-800 dark:text-purple-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-purple-700 dark:text-purple-400 font-bold',
-    subtext: 'text-purple-700 dark:text-purple-400 font-bold',
-    cta: 'text-purple-700 dark:text-purple-400 font-bold',
-    divider: 'border-purple-100 dark:border-purple-900/60',
-  },
-  teal: {
-    card: 'rounded-[22px] border-2 border-teal-300 dark:border-teal-700/80 bg-gradient-to-b from-[#CCFBF1]/70 via-[#CCFBF1]/20 to-white dark:from-teal-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-teal-400',
-    glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
-    iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-teal-800 dark:text-teal-300',
-    title: 'text-teal-800 dark:text-teal-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-teal-700 dark:text-teal-400 font-bold',
-    subtext: 'text-teal-700 dark:text-teal-400 font-bold',
-    cta: 'text-teal-700 dark:text-teal-400 font-bold',
-    divider: 'border-teal-100 dark:border-teal-900/60',
-  },
-  slate: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-slate-400',
-    glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
-    iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-slate-800 dark:text-slate-300',
-    title: 'text-slate-800 dark:text-slate-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-slate-700 dark:text-slate-400 font-bold',
-    subtext: 'text-slate-700 dark:text-slate-400 font-bold',
-    cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-800/60',
-  },
-}
-
 const label = (value) =>
 ({
- online: 'Online',
- offline: 'Offline',
+ online: 'Daring',
+ offline: 'Luring',
  hadir: 'Hadir',
  tepat_waktu: 'Hadir',
  terlambat: 'Terlambat',
@@ -247,33 +68,33 @@ const label = (value) =>
 }[value] || value || '-')
 
 // Custom Color Badge Renderers:
-// Status Online: Hijau jika Online, Merah jika Offline
+// Status Daring: Hijau jika Daring, Merah jika Luring
 const renderOnlineBadge = (status) => {
  const isOnline = status === 'online' || status === 'hadir'
  if (isOnline) {
  return (
- <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-extrabold text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60 shadow-2xs">
- <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
- Online
+ <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-extrabold text-white shadow-2xs">
+ <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
+ Daring
  </span>
  )
  }
  return (
- <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-100 px-2.5 py-1 text-xs font-extrabold text-rose-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60 shadow-2xs">
- <span className="h-2 w-2 rounded-full bg-rose-500" />
- Offline
+ <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-2.5 py-1 text-xs font-extrabold text-white shadow-2xs">
+ <span className="h-2 w-2 rounded-full bg-white" />
+ Luring
  </span>
  )
 }
 
-// Status Presensi: Hijau jika Hadir, Kuning jika Belum Presensi / Terlambat, Merah jika Absen, Sky jika Izin/Sakit
+// Status Presensi: Solid high-contrast pills dengan whitespace-nowrap
 const renderAttendanceBadge = (status) => {
  const st = String(status || '').toLowerCase()
 
  if (['hadir', 'tepat_waktu', 'online'].includes(st)) {
  return (
- <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-extrabold text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60 shadow-2xs">
- <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+ <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-extrabold text-white whitespace-nowrap shadow-2xs">
+ <span className="h-1.5 w-1.5 rounded-full bg-white shrink-0" />
  Hadir
  </span>
  )
@@ -282,8 +103,8 @@ const renderAttendanceBadge = (status) => {
  if (['belum_presensi', 'terlambat', 'ready'].includes(st)) {
  const labelText = st === 'terlambat' ? 'Terlambat' : 'Belum Presensi'
  return (
- <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-extrabold text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60 shadow-2xs">
- <span className="h-1.5 w-1.5 rounded-full bg-amber-600 dark:bg-amber-400" />
+ <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 px-2.5 py-1 text-xs font-extrabold text-white whitespace-nowrap shadow-2xs">
+ <span className="h-1.5 w-1.5 rounded-full bg-white shrink-0" />
  {labelText}
  </span>
  )
@@ -291,17 +112,17 @@ const renderAttendanceBadge = (status) => {
 
  if (['izin', 'sakit'].includes(st)) {
  return (
- <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-100 px-2.5 py-1 text-xs font-extrabold text-sky-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 dark:border-emerald-800/60 shadow-2xs">
- <span className="h-1.5 w-1.5 rounded-full bg-sky-600 dark:bg-sky-400" />
+ <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-600 px-2.5 py-1 text-xs font-extrabold text-white whitespace-nowrap shadow-2xs">
+ <span className="h-1.5 w-1.5 rounded-full bg-white shrink-0" />
  {st === 'sakit' ? 'Sakit' : 'Izin'}
  </span>
  )
  }
 
- // Fallback / Offline / Absen
+ // Fallback / Luring / Absen
  return (
- <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-100 px-2.5 py-1 text-xs font-extrabold text-rose-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60 shadow-2xs">
- <span className="h-1.5 w-1.5 rounded-full bg-rose-600 dark:bg-rose-400" />
+ <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-2.5 py-1 text-xs font-extrabold text-white whitespace-nowrap shadow-2xs">
+ <span className="h-1.5 w-1.5 rounded-full bg-white shrink-0" />
  {st === 'absen' || st === 'alpa' || st === 'offline' ? 'Absen' : label(st)}
  </span>
  )
@@ -420,6 +241,10 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  : `Tanggal: ${formatDateOnly(data?.date)}`,
  headers,
  rows: rowsToPrint,
+ signatures: [
+ { label: 'Mengetahui,', role: 'Kepala Sekolah / Pimpinan Unit', name: '_________________________' },
+ { label: 'Dibuat oleh,', role: 'Petugas Pemantauan Akademik', name: '_________________________' },
+ ],
  })
  }
 
@@ -480,7 +305,7 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  URL.revokeObjectURL(url)
  Swal.fire({
  icon: 'success',
- title: 'Export Berhasil',
+ title: 'Ekspor Berhasil',
  text: `Data pemantauan guru (${groupedTeacherRows.length} guru) berhasil diekspor.`,
  timer: 2000,
  showConfirmButton: false,
@@ -491,7 +316,7 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  const handleImportRows = (importedRows) => {
  Swal.fire({
  icon: 'success',
- title: 'Import Berhasil Dibaca',
+ title: 'Impor Berhasil Dibaca',
  text: `${importedRows.length} data pemantauan mengajar berhasil dibaca dari berkas.`,
  })
  setIsImportModalOpen(false)
@@ -521,19 +346,21 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  className="flex items-center gap-3 cursor-pointer group/teacher"
  title="Klik untuk melihat detail lengkap"
  >
- <Avatar size="sm">
- <AvatarFallback className="bg-emerald-100 text-emerald-800 font-extrabold text-xs dark:bg-emerald-950 dark:text-emerald-300">
- {(row.teacher?.name || '?').slice(0, 2).toUpperCase()}
- </AvatarFallback>
- </Avatar>
+ <PersonAvatar
+ name={row.teacher?.name || 'Guru'}
+ src={row.teacher?.photo_url || row.teacher?.foto}
+ gender={row.teacher?.gender}
+ category="teacher"
+ size="sm"
+ />
  <div>
  <p className="font-bold text-slate-800 dark:text-slate-100 group-hover/teacher:text-emerald-600 transition-colors border-b border-dashed border-emerald-300 dark:border-emerald-700/80">
  {row.teacher?.name || '-'}
  </p>
  <div className="flex items-center gap-1.5 mt-0.5">
- <Badge color="sky" size="xs">
+ <AppBadge variant="info" className="whitespace-nowrap">
  {row.schedules.length} Mapel / Jadwal
- </Badge>
+ </AppBadge>
  {row.unit?.name && (
  <span className="text-[10px] font-semibold text-slate-500">{row.unit.name}</span>
  )}
@@ -549,9 +376,9 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  <div className="space-y-1 cursor-pointer" onClick={() => setSelectedTeacherRow(row)}>
  {row.schedules.slice(0, 2).map((sch, idx) => (
  <div key={idx} className="flex items-center gap-1.5">
- <Badge color="cyan" size="xs">
+ <AppBadge variant="secondary" className="whitespace-nowrap">
  {sch.subject}
- </Badge>
+ </AppBadge>
  <span className="text-xs font-medium text-slate-500">
  ({sch.class})
  </span>
@@ -567,7 +394,7 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  },
  {
  key: 'online_status',
- label: 'Online',
+ label: 'Status Daring',
  render: (row) => renderOnlineBadge(row.online_status),
  },
  {
@@ -620,7 +447,7 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  Monitoring Data Guru Mengajar
  </h3>
  <p className="text-xs text-slate-500 dark:text-slate-400">
- Data real-time jadwal, presensi mengajar, aktivitas user, dan rekapitulasi periode ({activePeriod.toUpperCase()}). Server: {formatDateTime(data?.server_time)}
+ Data langsung jadwal, presensi mengajar, aktivitas pengguna, dan rekapitulasi periode ({activePeriod.toUpperCase()}). Server: {formatDateTime(data?.server_time)}
  </p>
  </div>
  </div>
@@ -638,7 +465,7 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
 
  <div className="p-4 md:p-6 space-y-6">
  {/* FILTER PERIODE PILL TAB SWITCHER */}
- <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/30 p-4.5 shadow-xs dark:bg-slate-900/40 space-y-4">
+ <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-4.5 shadow-xs dark:bg-slate-900/40 space-y-4">
  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100/80 dark:border-emerald-800/60 pb-3">
  <div className="flex items-center gap-2">
  <Filter className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
@@ -647,7 +474,7 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  </span>
  </div>
 
- <div className="flex flex-wrap rounded-xl bg-emerald-50 p-1 dark:bg-emerald-950/40">
+ <div className="flex flex-wrap rounded-xl bg-white border border-emerald-200/80 p-1 dark:bg-emerald-950/40 dark:border-emerald-800/60">
  {[
  ['harian', 'Harian', Calendar],
  ['mingguan', 'Mingguan', CalendarDays],
@@ -823,29 +650,29 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  {/* Modern KPI Summary Grid */}
  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
  {[
- { key: 'scheduled_today', title: 'Total Guru', icon: Users, tone: 'sky', tag: 'Guru' },
- { key: 'checked_in', title: 'Sudah Presensi', icon: Clock3, tone: 'emerald', tag: 'Presensi' },
- { key: 'not_checked_in', title: 'Belum Presensi', icon: Activity, tone: 'amber', tag: 'Belum' },
- { key: 'late', title: 'Terlambat', icon: Clock3, tone: 'rose', tag: 'Terlambat' },
- { key: 'active', title: 'Sedang Mengajar', icon: Radio, tone: 'purple', tag: 'Mengajar' },
- { key: 'completed', title: 'Selesai / Capaian', icon: BookOpen, tone: 'teal', tag: 'Selesai' },
- ].map(({ key, title, icon, tone, tag }) => (
+ { key: 'teachers_count', value: groupedTeacherRows.length, title: 'Total Guru', desc: 'Guru Terjadwal', icon: Users, tone: 'sky', tag: 'Guru' },
+ { key: 'scheduled_today', value: summary.scheduled_today ?? 0, title: 'Total Sesi', desc: 'Jadwal Terpantau', icon: CalendarDays, tone: 'teal', tag: 'Sesi' },
+ { key: 'checked_in', value: summary.checked_in ?? 0, title: 'Sudah Presensi', desc: 'Sesi Terpresensi', icon: Clock3, tone: 'emerald', tag: 'Presensi' },
+ { key: 'not_checked_in', value: summary.not_checked_in ?? 0, title: 'Belum Presensi', desc: 'Sesi Menunggu', icon: Activity, tone: 'amber', tag: 'Belum' },
+ { key: 'late', value: summary.late ?? 0, title: 'Terlambat', desc: 'Sesi Terlambat', icon: Clock3, tone: 'rose', tag: 'Terlambat' },
+ { key: 'active', value: summary.active ?? 0, title: 'Sedang Mengajar', desc: 'Sesi Berlangsung', icon: Radio, tone: 'purple', tag: 'Mengajar' },
+ ].map(({ key, value, title, desc, icon, tone, tag }) => (
  <KpiStatCard
  key={key}
  title={title}
- value={summary[key] ?? 0}
- description="Jumlah Guru"
+ value={value}
+ description={desc}
  badge={tag}
  icon={icon}
  tone={tone}
- leftFooterText="Data Guru"
+ leftFooterText={desc}
  ctaText="Detail"
  />
  ))}
  </div>
 
  {/* TOOLBAR UTAMA TOMBOL AKSI DI ATAS DATATABLE */}
- <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/40 p-3.5 dark:bg-[#1B2433]/80">
+ <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-3.5 dark:bg-[#1B2433]/80">
  <div className="flex items-center gap-2">
  <Layers className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
  <span className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">
@@ -856,13 +683,13 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  <div className="flex flex-wrap items-center gap-2 shrink-0">
  <SquircleActionButton
  variant="import"
- label="Import Data"
+ label="Impor Data"
  showLabel
  onClick={() => setIsImportModalOpen(true)}
  />
  <SquircleActionButton
  variant="export"
- label="Export Data"
+ label="Ekspor Data"
  showLabel
  onClick={handleExportCSV}
  />
@@ -892,7 +719,7 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  description={
  data?.range
  ? `Rentang Tanggal: ${formatDateOnly(data.range.start_date)} s/d ${formatDateOnly(data.range.end_date)} (Klik baris untuk melihat detail absensi per mapel & kelas)`
- : `Threshold online ${data?.presence_threshold_seconds || 90} detik; polling harian otomatis setiap 20 detik.`
+ : `Ambang status aktif ${data?.presence_threshold_seconds || 90} detik; pembaruan harian otomatis setiap 20 detik.`
  }
  columns={tableColumns}
  data={groupedTeacherRows}
@@ -952,6 +779,10 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  subtitle: `Unit: ${selectedTeacherRow.unit?.name || '-'} · Periode: ${activePeriod.toUpperCase()}`,
  headers,
  rows: rowsToPrint,
+ signatures: [
+ { label: 'Mengetahui,', role: 'Kepala Sekolah / Pimpinan Unit', name: '_________________________' },
+ { label: 'Guru Pengampu,', role: selectedTeacherRow.unit?.name || 'Unit Pendidikan', name: selectedTeacherRow.teacher?.name || '_________________________' },
+ ],
  })
  }}
  />
@@ -969,7 +800,7 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  {selectedTeacherRow && (
  <>
  {/* RINGKASAN PROFIL GURU & UNIT */}
- <div className="grid gap-3 sm:grid-cols-3 text-xs bg-slate-50 p-3.5 rounded-xl dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="grid gap-3 sm:grid-cols-3 text-xs bg-[#F2FBF7] p-3.5 rounded-xl dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60">
  <div>
  <span className="text-[10px] font-semibold text-slate-500 block">Nama Guru</span>
  <strong className="text-sm font-bold text-slate-900 dark:text-white">{selectedTeacherRow.teacher?.name || '-'}</strong>
@@ -979,7 +810,7 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  <strong className="text-sm font-bold text-slate-900 dark:text-white">{selectedTeacherRow.unit?.name || '-'}</strong>
  </div>
  <div>
- <span className="text-[10px] font-semibold text-slate-500 block">Status Online System</span>
+ <span className="text-[10px] font-semibold text-slate-500 block">Status Daring Sistem</span>
  <div className="mt-0.5">
  {renderOnlineBadge(selectedTeacherRow.online_status)}
  </div>
@@ -1023,7 +854,7 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
  </div>
 
  {/* STATISTIK REKAPITULASI PRESENSI UNTUK MAPEL INI */}
- <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2">
+ <div className="rounded-xl bg-[#F2FBF7] p-3 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2">
  <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 block">
  Status Rekapitulasi Presensi — {sch.subject} ({sch.class})
  </span>
@@ -1054,21 +885,21 @@ export default function TeacherMonitoringPanel({ data, loading, error, filters =
 
  {/* DETAIL SESI MENGAJAR */}
  <div className="grid grid-cols-2 gap-2 text-xs">
- <div className="rounded-xl bg-slate-50 p-2 dark:bg-slate-900/50">
+ <div className="rounded-xl bg-[#F2FBF7] border border-emerald-200/60 p-2 dark:bg-slate-900/50 dark:border-emerald-800/50">
  <span className="text-[10px] font-semibold text-slate-500 block">Waktu Presensi (Check-in)</span>
  <span className="font-bold text-slate-800 dark:text-slate-200">
  {formatDateTime(sch.attendance_at)}
  </span>
  </div>
 
- <div className="rounded-xl bg-slate-50 p-2 dark:bg-slate-900/50">
+ <div className="rounded-xl bg-[#F2FBF7] border border-emerald-200/60 p-2 dark:bg-slate-900/50 dark:border-emerald-800/50">
  <span className="text-[10px] font-semibold text-slate-500 block">Status Sesi Mengajar</span>
  <div className="mt-0.5">
  {renderAttendanceBadge(sch.teaching_status)}
  </div>
  </div>
 
- <div className="col-span-2 rounded-xl bg-slate-50 p-2 dark:bg-slate-900/50 flex justify-between items-center text-xs">
+ <div className="col-span-2 rounded-xl bg-[#F2FBF7] border border-emerald-200/60 p-2 dark:bg-slate-900/50 dark:border-emerald-800/50 flex justify-between items-center text-xs">
  <span className="font-medium text-slate-500">Mulai / Selesai Sesi Mengajar:</span>
  <span className="font-bold text-slate-800 dark:text-slate-200">
  {formatDateTime(sch.session_started_at)} / {formatDateTime(sch.session_completed_at)}

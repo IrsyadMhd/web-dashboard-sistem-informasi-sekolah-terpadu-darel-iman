@@ -93,8 +93,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -109,8 +109,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -125,8 +125,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -141,8 +141,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -157,8 +157,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -173,8 +173,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -189,8 +189,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -205,8 +205,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -221,8 +221,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -237,8 +237,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -253,8 +253,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -451,7 +451,7 @@ function HarmonizedBatchImportModal({ isOpen, onClose, onImportSuccess, notify }
  </>
  }
  >
- <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-center justify-between">
+ <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-center justify-between">
  <div className="flex items-center gap-3">
  <FileText className="h-5 w-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
  <div>
@@ -477,7 +477,7 @@ function HarmonizedBatchImportModal({ isOpen, onClose, onImportSuccess, notify }
  onClick={() => fileInputRef.current?.click()}
  className={`cursor-pointer rounded-xl border-2 border-dashed p-6 text-center transition-all ${
  dragActive
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 dark:bg-emerald-950/30'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/30'
  : 'border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 hover:bg-emerald-50/30 dark:bg-slate-900/40'
  }`}
  >
@@ -488,7 +488,7 @@ function HarmonizedBatchImportModal({ isOpen, onClose, onImportSuccess, notify }
  onChange={(e) => e.target.files?.[0] && handleProcessFile(e.target.files[0])}
  className="hidden"
  />
- <div className="mx-auto flex h-9 w-12 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 mb-3">
+ <div className="mx-auto flex h-9 w-12 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-900/50 dark:text-emerald-300 mb-3">
  <Upload className="h-6 w-6" />
  </div>
  <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
@@ -575,7 +575,7 @@ function HarmonizedSaveModal({ isOpen, onClose, onConfirm, isEdit, title, isSubm
  Apakah Anda yakin ingin {isEdit ? 'memperbarui pengaturan' : 'mempublikasikan'} sesi ujian CBT:
  </p>
 
- <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+ <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/20">
  <p className="text-xs font-black text-emerald-950 dark:text-emerald-100 line-clamp-2">{title || 'Sesi Ujian CBT'}</p>
  </div>
  </AppModal>
@@ -597,7 +597,7 @@ function HarmonizedBatchExportModal({
  <AppModal
  isOpen={isOpen}
  onClose={onClose}
- title={`Export Data ${moduleTitle}`}
+ title={`Ekspor Data ${moduleTitle}`}
  badge="Unduh Data"
  description="Pilih format berkas untuk mengekspor data sesuai filter aktif."
  icon={Download}
@@ -637,7 +637,7 @@ function HarmonizedBatchExportModal({
  onClick={() => setExportFormat(value)}
  className={`rounded-xl border p-4 text-left transition-all duration-200 cursor-pointer ${
  exportFormat === value
- ? 'border-emerald-500 bg-emerald-50/70 shadow-sm dark:border-emerald-700 dark:bg-emerald-950/40'
+ ? 'border-emerald-500 bg-[#F2FBF7] shadow-sm dark:border-emerald-700 dark:bg-emerald-950/40'
  : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:border-emerald-800/60 dark:bg-slate-900/40'
  }`}
  >
@@ -654,7 +654,7 @@ function HarmonizedBatchExportModal({
  ))}
  </div>
 
- <div className="p-3.5 rounded-xl bg-amber-50/70 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/30 text-xs text-amber-900 dark:text-amber-300 leading-relaxed">
+ <div className="p-3.5 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/30 text-xs text-amber-900 dark:text-amber-300 leading-relaxed">
  <p className="font-bold flex items-center gap-1.5 mb-0.5">
  <Sparkles className="size-3.5 text-amber-600 dark:text-amber-400" />
  Filter Ekspor Aktif
@@ -710,7 +710,7 @@ function HarmonizedDeleteModal({ isOpen, onClose, onConfirm, item, isSubmitting 
  Semua riwayat hasil penilaian dan sesi pengerjaan siswa yang terkait akan terhapus.
  </p>
 
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/50 p-3 dark:bg-rose-950/20">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 dark:bg-rose-950/20">
  <div className="flex items-start gap-2">
  <AlertTriangle className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
  <p className="text-xs text-rose-800 dark:text-rose-300">
@@ -1218,26 +1218,26 @@ export default function LmsUjianPage({
  switch (status) {
  case 'published':
  return (
- <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full bg-emerald-600 text-white dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
  <CheckCircle2 className="w-3.5 h-3.5" /> Dipublikasikan
  </span>
  )
  case 'berlangsung':
  return (
- <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 animate-pulse">
+ <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full bg-amber-500 text-white dark:bg-amber-950/70 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 animate-pulse">
  <Play className="w-3.5 h-3.5 fill-current" /> Berlangsung
  </span>
  )
  case 'selesai':
  return (
- <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full bg-purple-100 text-purple-800 dark:bg-purple-950/70 dark:text-purple-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full bg-violet-600 text-white dark:bg-purple-950/70 dark:text-purple-300 border border-emerald-200/80 dark:border-emerald-800/60">
  <Award className="w-3.5 h-3.5" /> Selesai
  </span>
  )
  case 'draft':
  default:
  return (
- <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60">
+ <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full bg-emerald-600 text-white dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60">
  <Clock className="w-3.5 h-3.5" /> Draft
  </span>
  )
@@ -1250,9 +1250,9 @@ export default function LmsUjianPage({
       onPrint={() => setIsPrintModalOpen(true)}
       printLabel="Cetak & PDF"
       onImport={() => setImportOpen(true)}
-      importLabel="Import Data"
+      importLabel="Impor Data"
       onExport={() => setIsExportModalOpen(true)}
-      exportLabel="Export Data"
+      exportLabel="Ekspor Data"
       onAdd={() => handleOpenModal()}
       addLabel="Terbitkan Ujian"
     />
@@ -1280,7 +1280,7 @@ export default function LmsUjianPage({
                 {item.judul_ujian || item.nama_ujian}
               </div>
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
                   <BookOpen className="w-3 h-3" />
                   {item.kisi_kisi?.judul_kisi || 'Kisi-kisi Ujian'}
                 </span>
@@ -1338,12 +1338,12 @@ export default function LmsUjianPage({
         render: (item) => (
           <div className="flex flex-wrap items-center justify-center gap-1.5">
             {item.acak_soal && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-600 text-white dark:bg-blue-950/60 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60">
                 <Shuffle className="w-3 h-3" /> Acak Soal
               </span>
             )}
             {item.tampilkan_nilai_langsung && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-emerald-200/80 dark:border-emerald-800/60">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-purple-600 text-white dark:bg-purple-950/60 dark:text-purple-300 border border-emerald-200/80 dark:border-emerald-800/60">
                 <Award className="w-3 h-3" /> Penilaian Otomatis
               </span>
             )}
@@ -1478,9 +1478,9 @@ export default function LmsUjianPage({
               ) : (
                 <div
                   title="Terkunci: Menampilkan data khusus unit wewenang Anda"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50 text-xs font-bold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-200"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-600 text-xs font-bold text-white dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-200"
                 >
-                  <School className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <School className="size-3.5 text-white dark:text-emerald-400" />
                   <span>{userUnitName}</span>
                   <Lock className="size-3 text-emerald-500 ml-0.5 opacity-80" />
                 </div>
@@ -1616,7 +1616,7 @@ export default function LmsUjianPage({
  setShowRowDetailModal(false)
  handleLaunchCbtEngine(rowDetailItem)
  }}
- className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200 text-xs font-bold hover:bg-emerald-200 dark:hover:bg-emerald-900 transition-colors"
+ className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-200 text-xs font-bold hover:bg-emerald-200 dark:hover:bg-emerald-900 transition-colors"
  >
  <Play className="w-3.5 h-3.5 fill-current" />
  Simulasi CBT
@@ -1641,19 +1641,19 @@ export default function LmsUjianPage({
  <div className="flex flex-wrap gap-2">
  {getStatusBadge(rowDetailItem.status)}
  {rowDetailItem.acak_soal && (
- <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-600 text-white dark:bg-blue-950/40 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60">
  <Shuffle className="w-3 h-3" /> Acak Soal
  </span>
  )}
  {rowDetailItem.tampilkan_nilai_langsung && (
- <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-purple-600 text-white dark:bg-purple-950/40 dark:text-purple-300 border border-emerald-200/80 dark:border-emerald-800/60">
  <Award className="w-3 h-3" /> Penilaian Otomatis
  </span>
  )}
  </div>
 
  <div className="grid grid-cols-2 gap-3">
- <div className="bg-emerald-50 dark:bg-emerald-950/30 rounded-xl p-3.5 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="bg-[#F2FBF7] dark:bg-emerald-950/30 rounded-xl p-3.5 border border-emerald-200/80 dark:border-emerald-800/60">
  <p className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Durasi Pengerjaan</p>
  <p className="text-base font-black text-emerald-800 dark:text-emerald-200 mt-0.5">{rowDetailItem.durasi_menit || 60} Menit</p>
  </div>
@@ -1809,7 +1809,7 @@ export default function LmsUjianPage({
  </div>
 
  {/* Pengaturan Engine CBT */}
- <div className="bg-emerald-50/60 dark:bg-emerald-950/30 p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 space-y-2.5">
+ <div className="bg-[#F2FBF7] dark:bg-emerald-950/30 p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 space-y-2.5">
  <div className="flex items-center gap-2">
  <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
  <h4 className="text-xs font-extrabold text-emerald-950 dark:text-emerald-200 uppercase tracking-wider">
@@ -2197,13 +2197,13 @@ export default function LmsUjianPage({
  <>
  {/* Ringkasan Analitik Cards */}
  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
- <div className="bg-emerald-50 dark:bg-emerald-950/40 p-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="bg-[#F2FBF7] dark:bg-emerald-950/40 p-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
  <span className="text-[10px] text-emerald-800 dark:text-emerald-300 block font-bold uppercase">Total Peserta</span>
  <span className="text-xl font-black text-emerald-900 dark:text-emerald-200 mt-1 block">
  {resultsData.ringkasan?.total_peserta} Siswa
  </span>
  </div>
- <div className="bg-blue-50 dark:bg-blue-950/40 p-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="bg-[#F2FBF7] dark:bg-blue-950/40 p-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
  <span className="text-[10px] text-blue-800 dark:text-blue-300 block font-bold uppercase">Kelulusan KKM</span>
  <span className="text-xl font-black text-blue-900 dark:text-blue-200 mt-1 block">
  {resultsData.ringkasan?.total_peserta > 0 && resultsData.ringkasan?.persentase_kelulusan != null ? `${resultsData.ringkasan?.persentase_kelulusan}%` : '—'}
@@ -2214,19 +2214,19 @@ export default function LmsUjianPage({
  </span>
  )}
  </div>
- <div className="bg-purple-50 dark:bg-purple-950/40 p-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="bg-[#F2FBF7] dark:bg-purple-950/40 p-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
  <span className="text-[10px] text-purple-800 dark:text-purple-300 block font-bold uppercase">Rata-rata Nilai</span>
  <span className="text-xl font-black text-purple-900 dark:text-purple-200 mt-1 block">
  {resultsData.ringkasan?.rata_nilai}
  </span>
  </div>
- <div className="bg-emerald-50 text-emerald-700  dark:bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 dark:border-emerald-800/60">
+ <div className="bg-[#F2FBF7] text-emerald-700  dark:bg-[#F2FBF7] p-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60 dark:border-emerald-800/60">
  <span className="text-[10px] text-emerald-700 dark:text-emerald-300  dark:text-emerald-700 dark:text-emerald-300  block font-bold uppercase">Nilai Tertinggi</span>
  <span className="text-xl font-black text-emerald-700 dark:text-emerald-300  dark:text-emerald-700 dark:text-emerald-300  mt-1 block">
  {resultsData.ringkasan?.nilai_tertinggi}
  </span>
  </div>
- <div className="bg-rose-50 dark:bg-rose-950/40 p-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 col-span-2 sm:col-span-1">
+ <div className="bg-[#F2FBF7] dark:bg-rose-950/40 p-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 col-span-2 sm:col-span-1">
  <span className="text-[10px] text-rose-800 dark:text-rose-300 block font-bold uppercase">Nilai Terendah</span>
  <span className="text-xl font-black text-rose-900 dark:text-rose-200 mt-1 block">
  {resultsData.ringkasan?.nilai_terendah}
@@ -2261,8 +2261,8 @@ export default function LmsUjianPage({
  <span
  className={`px-3 py-1 rounded-full text-[10px] font-black ${
  p.is_lulus
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
- : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ : 'bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60'
  }`}
  >
  {p.is_lulus ? 'LULUS' : 'TIDAK LULUS'}
@@ -2437,9 +2437,9 @@ export default function LmsUjianPage({
            align: 'center',
            render: (u) => (
              <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-extrabold capitalize ${
-               u.status === 'berlangsung' ? 'bg-amber-100 text-amber-800'
-                 : u.status === 'published' ? 'bg-sky-100 text-sky-800'
-                   : u.status === 'selesai' ? 'bg-emerald-100 text-emerald-800'
+               u.status === 'berlangsung' ? 'bg-amber-500 text-white'
+                 : u.status === 'published' ? 'bg-sky-600 text-white'
+                   : u.status === 'selesai' ? 'bg-emerald-600 text-white'
                      : 'bg-slate-100 text-slate-700'
              }`}>
                {u.status || 'draft'}

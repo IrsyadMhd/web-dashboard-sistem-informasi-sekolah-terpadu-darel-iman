@@ -52,7 +52,7 @@ export const Input = React.forwardRef(
       'flex min-h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-200 dark:bg-[#111827] dark:text-slate-100 dark:placeholder:text-slate-500 shadow-xs',
       (!hasExplicitHeight || /\bh-10\b/.test(className || '')) && '!h-10',
       isError
-        ? 'border-rose-400 bg-rose-50/50 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 dark:border-rose-600 dark:focus:ring-rose-500/20'
+        ? 'border-rose-400 bg-[#F2FBF7] focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 dark:border-rose-600 dark:focus:ring-rose-500/20'
         : 'border-[#b6f6d9] focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-700/80 dark:focus:border-emerald-500',
       className,
       !shouldSkipIcon && '!pl-9'

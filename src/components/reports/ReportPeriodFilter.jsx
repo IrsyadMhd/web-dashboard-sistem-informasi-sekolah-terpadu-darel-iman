@@ -74,7 +74,7 @@ export function ReportPeriodFilter({
  transition={{ type: 'spring', stiffness: 400, damping: 25 }}
  onClick={onRefresh}
  disabled={loading}
- className="inline-flex items-center gap-1.5 rounded-xl border-2 border-sky-200 bg-sky-100 px-3 py-1.5 text-xs font-bold text-sky-800 shadow-2xs transition-colors hover:bg-sky-200 disabled:opacity-50 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-200 dark:hover:bg-sky-900/70 cursor-pointer"
+ className="inline-flex items-center gap-1.5 rounded-xl border-2 border-sky-200 bg-sky-600 px-3 py-1.5 text-xs font-bold text-white shadow-2xs transition-colors hover:bg-sky-200 disabled:opacity-50 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-200 dark:hover:bg-sky-900/70 cursor-pointer"
  >
  <RefreshCw className={`h-3.5 w-3.5 text-sky-700 dark:text-sky-300 ${loading ? 'animate-spin' : ''}`} />
  <span>Segarkan</span>
@@ -87,7 +87,7 @@ export function ReportPeriodFilter({
  whileTap={{ scale: 0.95 }}
  transition={{ type: 'spring', stiffness: 400, damping: 25 }}
  onClick={onOpenPreview}
- className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-700 shadow-2xs transition-colors hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-sky-100 hover:text-sky-800 dark:border-emerald-800/60 dark:bg-sky-950/40 dark:text-sky-300 dark:hover:bg-sky-900/60 cursor-pointer"
+ className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3 py-1.5 text-xs font-bold text-sky-700 shadow-2xs transition-colors hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-sky-100 hover:text-sky-800 dark:border-emerald-800/60 dark:bg-sky-950/40 dark:text-sky-300 dark:hover:bg-sky-900/60 cursor-pointer"
  >
  <Eye className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
  <span>Preview</span>
@@ -100,7 +100,7 @@ export function ReportPeriodFilter({
  whileTap={{ scale: 0.95 }}
  transition={{ type: 'spring', stiffness: 400, damping: 25 }}
  onClick={onPrint}
- className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700 shadow-2xs transition-colors hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-emerald-100 hover:text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-900/60 cursor-pointer"
+ className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3 py-1.5 text-xs font-bold text-emerald-700 shadow-2xs transition-colors hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-emerald-100 hover:text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-900/60 cursor-pointer"
  >
  <Printer className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
  <span>Cetak</span>
@@ -113,7 +113,7 @@ export function ReportPeriodFilter({
  whileTap={{ scale: 0.95 }}
  transition={{ type: 'spring', stiffness: 400, damping: 25 }}
  onClick={onExportPdf}
- className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-700 shadow-2xs transition-colors hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-teal-100 hover:text-teal-800 dark:border-emerald-800/60 dark:bg-teal-950/40 dark:text-teal-300 dark:hover:bg-teal-900/60 cursor-pointer"
+ className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3 py-1.5 text-xs font-bold text-teal-700 shadow-2xs transition-colors hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-teal-100 hover:text-teal-800 dark:border-emerald-800/60 dark:bg-teal-950/40 dark:text-teal-300 dark:hover:bg-teal-900/60 cursor-pointer"
  >
  <FileText className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
  <span>PDF</span>

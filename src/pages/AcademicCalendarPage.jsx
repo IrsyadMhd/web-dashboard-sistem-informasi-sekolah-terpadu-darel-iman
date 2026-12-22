@@ -689,7 +689,7 @@ export default function AcademicCalendarPage() {
 
       {/* Toolbar & Filters (Navigator Bulan, Filter Satuan Pendidikan, Kategori, Search) */}
       {legacyLocalCount > 0 && canManage && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border-2 border-amber-300 bg-amber-50/90 px-4 py-3 text-xs dark:border-amber-700/80 dark:bg-amber-950/30">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border-2 border-amber-300 bg-[#F2FBF7] px-4 py-3 text-xs dark:border-amber-700/80 dark:bg-amber-950/30">
           <div className="space-y-0.5">
             <p className="font-black text-amber-900 dark:text-amber-200">
               Ditemukan {legacyLocalCount} agenda lokal lama di browser (localStorage).
@@ -709,7 +709,7 @@ export default function AcademicCalendarPage() {
           </button>
         </div>
       )}
- <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 bg-emerald-50/50 dark:bg-emerald-950/20 p-4 rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-sm">
+ <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 bg-[#F2FBF7] dark:bg-emerald-950/20 p-4 rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 shadow-sm">
  {/* Month / Year Navigator */}
  <div className="flex items-center gap-2">
  <Button
@@ -849,9 +849,9 @@ export default function AcademicCalendarPage() {
  key={cell.dateStr}
  onClick={() => setSelectedDateEvents(cell)}
  className={`min-h-[92px] p-2 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${isSelected
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/40 shadow-sm'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/40 shadow-sm'
  : isToday
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/20 dark:border-emerald-800/60'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60'
  : 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-900/50 hover:border-emerald-300 dark:hover:border-emerald-700/80'
  }`}
  >
@@ -988,7 +988,7 @@ export default function AcademicCalendarPage() {
  </span>
  )}
  {ev.isRuleChange && (
- <span className="inline-flex items-center px-1.5 py-0.5 rounded-md border border-indigo-300 bg-indigo-50 text-indigo-800 dark:border-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 text-[10px] font-bold">
+ <span className="inline-flex items-center px-1.5 py-0.5 rounded-md border border-indigo-300 bg-indigo-600 text-white dark:border-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 text-[10px] font-bold">
  Aturan Operasional
  </span>
  )}
@@ -1027,8 +1027,8 @@ export default function AcademicCalendarPage() {
  key={dim.key}
  className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${
  val
- ? 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
- : 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800'
+ ? 'bg-[#F2FBF7] text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
+ : 'bg-[#F2FBF7] text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800'
  }`}
  >
  {dim.label}: {val ? 'Ya' : 'Tidak'}
@@ -1040,7 +1040,7 @@ export default function AcademicCalendarPage() {
 
  {/* Alasan Penolakan */}
  {ev.approvalStatus === 'rejected' && ev.rejectionReason && (
- <div className="rounded-lg border border-rose-200 bg-rose-50/80 px-2 py-1 text-[10px] font-semibold text-rose-800 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200">
+ <div className="rounded-lg border border-rose-200 bg-rose-600 px-2 py-1 text-[10px] font-semibold text-white dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200">
  Alasan ditolak: {ev.rejectionReason}
  </div>
  )}
@@ -1391,7 +1391,7 @@ export default function AcademicCalendarPage() {
  </div>
 
  {formData.isRuleChange && canProposeOperationalRule && (
- <div className="rounded-xl border-2 border-emerald-200 bg-emerald-50/50 dark:border-emerald-800/60 dark:bg-emerald-950/30 p-3 space-y-2.5">
+ <div className="rounded-xl border-2 border-emerald-200 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/30 p-3 space-y-2.5">
  <div className="flex items-center justify-between">
  <span className="text-xs font-black text-emerald-900 dark:text-emerald-200">
  4 Dimensi Operasional Hari (Terpisah)
@@ -1492,7 +1492,7 @@ export default function AcademicCalendarPage() {
          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
            Tindakan ini akan menghapus jadwal kegiatan dari kalender akademik secara permanen.
          </p>
-         <div className="rounded-xl border border-rose-200/80 bg-rose-50/50 p-3.5 dark:border-rose-900/60 dark:bg-rose-950/20">
+         <div className="rounded-xl border border-rose-200/80 bg-[#F2FBF7] p-3.5 dark:border-rose-900/60 dark:bg-rose-950/20">
            <p className="text-xs font-black text-rose-950 dark:text-rose-100">
              {deleteEventItem?.title || 'Agenda'}
            </p>
@@ -1543,7 +1543,7 @@ export default function AcademicCalendarPage() {
          }
        >
          <form id="reject-calendar-form" onSubmit={confirmRejectEvent} className="space-y-3">
-           <div className="rounded-xl border border-rose-200/80 bg-rose-50/50 p-3 dark:border-rose-900/60 dark:bg-rose-950/20">
+           <div className="rounded-xl border border-rose-200/80 bg-[#F2FBF7] p-3 dark:border-rose-900/60 dark:bg-rose-950/20">
              <p className="text-xs font-black text-rose-950 dark:text-rose-100">
                {rejectEventItem?.title}
              </p>
@@ -1593,19 +1593,19 @@ export default function AcademicCalendarPage() {
          {localMigrationReport && (
            <div className="space-y-3 text-xs">
              <div className="grid grid-cols-4 gap-2 text-center">
-               <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-2">
+               <div className="rounded-xl border border-emerald-200 bg-[#F2FBF7] p-2">
                  <p className="text-[10px] font-bold text-emerald-700">Berhasil</p>
                  <p className="text-base font-black text-emerald-900">{localMigrationReport.migrated}</p>
                </div>
-               <div className="rounded-xl border border-sky-200 bg-sky-50 p-2">
+               <div className="rounded-xl border border-sky-200 bg-[#F2FBF7] p-2">
                  <p className="text-[10px] font-bold text-sky-700">Sudah Ada</p>
                  <p className="text-base font-black text-sky-900">{localMigrationReport.already_exists}</p>
                </div>
-               <div className="rounded-xl border border-amber-200 bg-amber-50 p-2">
+               <div className="rounded-xl border border-amber-200 bg-[#F2FBF7] p-2">
                  <p className="text-[10px] font-bold text-amber-700">Perlu Cek</p>
                  <p className="text-base font-black text-amber-900">{localMigrationReport.needs_review}</p>
                </div>
-               <div className="rounded-xl border border-rose-200 bg-rose-50 p-2">
+               <div className="rounded-xl border border-rose-200 bg-[#F2FBF7] p-2">
                  <p className="text-[10px] font-bold text-rose-700">Gagal</p>
                  <p className="text-base font-black text-rose-900">{localMigrationReport.failed}</p>
                </div>

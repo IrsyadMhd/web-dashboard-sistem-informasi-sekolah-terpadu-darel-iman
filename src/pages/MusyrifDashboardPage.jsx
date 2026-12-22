@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react'
+import PersonAvatar from '../components/ui/PersonAvatar'
+import { DatePicker } from '@/components/ui/date-picker'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -108,7 +110,7 @@ const MODERN_CARD_TONES = {
     card: 'border-emerald-300 bg-white dark:bg-[#1B2433] hover:border-emerald-500 dark:border-emerald-700/60 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900',
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: 'bg-slate-100 border border-emerald-200/70 text-slate-700 dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300 shadow-md shadow-sm',
-    tag: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 border border-emerald-200/80',
+    tag: 'bg-emerald-600 text-white dark:bg-emerald-900/60 dark:text-emerald-300 border border-emerald-200/80',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-emerald-900 dark:text-emerald-200',
     sub: 'text-emerald-700/80 dark:text-emerald-400/80',
@@ -117,7 +119,7 @@ const MODERN_CARD_TONES = {
     card: 'border-sky-300/80 bg-white dark:bg-[#1B2433] hover:border-sky-500 dark:border-sky-700/60 dark:from-sky-950/40 dark:via-blue-950/20 dark:to-slate-900',
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-white dark:bg-[#1B2433] shadow-md shadow-sky-500/30',
-    tag: 'bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300 border border-sky-200/80',
+    tag: 'bg-sky-600 text-white dark:bg-sky-900/60 dark:text-sky-300 border border-sky-200/80',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-sky-900 dark:text-sky-200',
     sub: 'text-sky-700/80 dark:text-sky-400/80',
@@ -126,7 +128,7 @@ const MODERN_CARD_TONES = {
     card: 'border-purple-300/80 bg-white dark:bg-[#1B2433] hover:border-purple-500 dark:border-purple-700/60 dark:from-purple-950/40 dark:via-indigo-950/20 dark:to-slate-900',
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: 'bg-white dark:bg-[#1B2433] shadow-md shadow-sm',
-    tag: 'bg-purple-100 text-purple-800 dark:bg-purple-900/60 dark:text-purple-300 border border-purple-200/80',
+    tag: 'bg-violet-600 text-white dark:bg-purple-900/60 dark:text-purple-300 border border-purple-200/80',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-purple-900 dark:text-purple-200',
     sub: 'text-purple-700/80 dark:text-purple-400/80',
@@ -135,7 +137,7 @@ const MODERN_CARD_TONES = {
     card: 'border-amber-300/80 bg-white dark:bg-[#1B2433] hover:border-amber-500 dark:border-amber-700/60 dark:from-amber-950/40 dark:via-orange-950/20 dark:to-slate-900',
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: 'bg-white dark:bg-[#1B2433] shadow-md shadow-sm',
-    tag: 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300 border border-amber-200/80',
+    tag: 'bg-amber-500 text-white dark:bg-amber-900/60 dark:text-amber-300 border border-amber-200/80',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-amber-900 dark:text-amber-200',
     sub: 'text-amber-700/80 dark:text-amber-400/80',
@@ -1322,7 +1324,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
     Swal.fire({
       icon: 'success',
-      title: 'Export Berhasil',
+      title: 'Ekspor Berhasil',
       text: `Berhasil mengunduh ${info.data.length} baris data datatable (${info.title}) dalam format CSV.`,
       timer: 2000,
       showConfirmButton: false,
@@ -1365,7 +1367,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
       Swal.fire({
         icon: 'success',
-        title: 'Import Berhasil',
+        title: 'Impor Berhasil',
         text: `Berhasil mengimpor ${importedData.length} baris data baru ke datatable (${info.title}).`,
       })
       e.target.value = ''
@@ -1525,60 +1527,60 @@ export default function MusyrifDashboardPage({ defaultTab }) {
       title: 'Presensi & Mutabaah',
       icon: Activity,
       badge: 'Utama',
-      badgeColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/70',
+      badgeColor: 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/70',
       iconBox: 'bg-emerald-600 text-white shadow-sm',
       cardClass: 'border-emerald-200/90 bg-white dark:bg-[#1B2433] dark:border-emerald-800/60 hover:border-emerald-400 hover:shadow-md',
-      activeBorder: 'border-emerald-600 dark:border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/40 shadow-md ring-2 ring-emerald-600/30',
+      activeBorder: 'border-emerald-600 dark:border-emerald-500 bg-[#F2FBF7] dark:bg-emerald-950/40 shadow-md ring-2 ring-emerald-600/30',
     },
     {
       id: 'tasmi',
       title: 'Log Ujian Tasmi’',
       icon: Award,
       badge: 'Tahfizh',
-      badgeColor: 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300 border border-violet-200/70',
+      badgeColor: 'bg-violet-600 text-white dark:bg-violet-950 dark:text-violet-300 border border-violet-200/70',
       iconBox: 'bg-purple-600 text-white shadow-sm',
       cardClass: 'border-purple-200/90 bg-white dark:bg-[#1B2433] dark:border-purple-800/60 hover:border-purple-400 hover:shadow-md',
-      activeBorder: 'border-purple-600 dark:border-purple-500 bg-purple-50/50 dark:bg-purple-950/40 shadow-md ring-2 ring-purple-600/30',
+      activeBorder: 'border-purple-600 dark:border-purple-500 bg-[#F2FBF7] dark:bg-purple-950/40 shadow-md ring-2 ring-purple-600/30',
     },
     {
       id: 'poin',
       title: 'Kedisiplinan & Poin',
       icon: ShieldAlert,
       badge: 'Sanksi/Prestasi',
-      badgeColor: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-200/70',
+      badgeColor: 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300 border border-amber-200/70',
       iconBox: 'bg-amber-500 text-white shadow-sm',
       cardClass: 'border-amber-200/90 bg-white dark:bg-[#1B2433] dark:border-amber-800/60 hover:border-amber-400 hover:shadow-md',
-      activeBorder: 'border-amber-600 dark:border-amber-500 bg-amber-50/50 dark:bg-amber-950/40 shadow-md ring-2 ring-amber-600/30',
+      activeBorder: 'border-amber-600 dark:border-amber-500 bg-[#F2FBF7] dark:bg-amber-950/40 shadow-md ring-2 ring-amber-600/30',
     },
     {
       id: 'klinik',
       title: 'Klinik Kesehatan',
       icon: HeartPulse,
       badge: 'Log Sakit',
-      badgeColor: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border border-rose-200/70',
+      badgeColor: 'bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300 border border-rose-200/70',
       iconBox: 'bg-rose-600 text-white shadow-sm',
       cardClass: 'border-rose-200/90 bg-white dark:bg-[#1B2433] dark:border-rose-800/60 hover:border-rose-400 hover:shadow-md',
-      activeBorder: 'border-rose-600 dark:border-rose-500 bg-rose-50/50 dark:bg-rose-950/40 shadow-md ring-2 ring-rose-600/30',
+      activeBorder: 'border-rose-600 dark:border-rose-500 bg-[#F2FBF7] dark:bg-rose-950/40 shadow-md ring-2 ring-rose-600/30',
     },
     {
       id: 'titipan',
       title: 'Penitipan HP/Laptop',
       icon: Smartphone,
       badge: 'Logistik',
-      badgeColor: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 border border-sky-200/70',
+      badgeColor: 'bg-sky-600 text-white dark:bg-sky-950 dark:text-sky-300 border border-sky-200/70',
       iconBox: 'bg-sky-600 text-white shadow-sm',
       cardClass: 'border-sky-200/90 bg-white dark:bg-[#1B2433] dark:border-sky-800/60 hover:border-sky-400 hover:shadow-md',
-      activeBorder: 'border-sky-600 dark:border-sky-500 bg-sky-50/50 dark:bg-sky-950/40 shadow-md ring-2 ring-sky-600/30',
+      activeBorder: 'border-sky-600 dark:border-sky-500 bg-[#F2FBF7] dark:bg-sky-950/40 shadow-md ring-2 ring-sky-600/30',
     },
     {
       id: 'perizinan',
       title: 'Perizinan & Absen Kembali',
       icon: CalendarCheck,
-      badge: 'Boarding Pass',
-      badgeColor: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200/70',
+      badge: 'Kartu Izin Keluar',
+      badgeColor: 'bg-indigo-600 text-white dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200/70',
       iconBox: 'bg-indigo-600 text-white shadow-sm',
       cardClass: 'border-indigo-200/90 bg-white dark:bg-[#1B2433] dark:border-indigo-800/60 hover:border-indigo-400 hover:shadow-md',
-      activeBorder: 'border-indigo-600 dark:border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/40 shadow-md ring-2 ring-indigo-600/30',
+      activeBorder: 'border-indigo-600 dark:border-indigo-500 bg-[#F2FBF7] dark:bg-indigo-950/40 shadow-md ring-2 ring-indigo-600/30',
     },
   ]
 
@@ -1620,7 +1622,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
       label: 'Santri & Asrama', sortable: true,
       render: (row) => (
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 font-extrabold text-xs flex items-center justify-center shrink-0 shadow-2xs">
+          <div className="w-8 h-8 rounded-xl bg-[#F2FBF7] border border-emerald-200/70 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 font-extrabold text-xs flex items-center justify-center shrink-0 shadow-2xs">
             {(String(row?.santri || row?.name || row?.full_name || 'S')).charAt(0).toUpperCase()}
           </div>
           <div>
@@ -1648,8 +1650,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                   <span
                     key={item.id || idx}
                     className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-bold border ${item.is_sunnah
-                      ? 'bg-purple-50 text-purple-800 border-purple-200/80 dark:bg-purple-950/60 dark:text-purple-200 dark:border-purple-800/60'
-                      : 'bg-emerald-50 text-emerald-800 border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/60'
+                      ? 'bg-[#F2FBF7] text-purple-800 border-purple-200/80 dark:bg-purple-950/60 dark:text-purple-200 dark:border-purple-800/60'
+                      : 'bg-[#F2FBF7] text-emerald-800 border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/60'
                       }`}
                     title={`${item.kegiatan} • ${item.status}${item.jam && item.jam !== '-' ? ` (${item.jam})` : ''}`}
                   >
@@ -1679,8 +1681,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
             </span>
             <span
               className={`inline-block text-[9px] px-1.5 py-0.2 rounded font-extrabold ${isSunnah
-                ? 'bg-purple-100 text-purple-700 dark:bg-purple-950/80 dark:text-purple-300'
-                : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300'
+                ? 'bg-violet-600 text-white dark:bg-purple-950/80 dark:text-purple-300'
+                : 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300'
                 }`}
             >
               {row.kategori || 'Sholat Wajib'}
@@ -1726,7 +1728,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
         <button
           type="button"
           onClick={() => setSelectedMutabaahDetail(row)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60 border border-emerald-200/80 dark:border-emerald-800/60 transition shadow-2xs"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-700 bg-[#F2FBF7] hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60 border border-emerald-200/80 dark:border-emerald-800/60 transition shadow-2xs"
           title="Lihat Detail Presensi & Mutaba'ah"
         >
           <Eye className="w-3.5 h-3.5" />
@@ -1777,7 +1779,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
     <PageContainer maxW="7xl" className="pb-20 xl:pb-8">
       <div className="space-y-6 pb-12">
         {/* Breadcrumb Navigation matching Teacher Workspace Style */}
-        <AppBreadcrumb items={[{ label: 'Workspace Musyrif Asrama' }]} />
+        <AppBreadcrumb items={[{ label: 'Ruang Kerja Musyrif Asrama' }]} />
 
         {/* MODERN HERO CARD HEADER (HEROUI CANONICAL) */}
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="print:hidden">
@@ -1785,7 +1787,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
             icon={Building2}
             title="Dashboard Musyrif & Pembimbing Asrama"
             tag={{ text: 'Musyrif / Pembimbing Asrama', icon: Sparkles }}
-            description="Workspace terpadu pengasuhan santri: presensi ibadah 24 jam, log ujian tasmi', kedisiplinan poin, klinik kesehatan, dan barang titipan."
+            description="Ruang kerja terpadu pengasuhan santri: presensi ibadah 24 jam, catatan ujian tasmi', kedisiplinan poin, klinik kesehatan, dan barang titipan."
             actions={
               <div className="flex items-center gap-2 flex-wrap">
                 <UiTooltip content="Input Presensi Ibadah Santri">
@@ -1875,9 +1877,9 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                   <h3 className="text-base font-black tracking-tight text-slate-900 dark:text-white">
                     Modul Layanan Keasramaan &amp; Pengasuhan
                   </h3>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100/90 dark:bg-emerald-950/80 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 dark:bg-emerald-950/80 px-2.5 py-0.5 text-xs font-extrabold text-white dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
                     <Sparkles className="size-3 text-amber-500 animate-pulse" />
-                    Musyrif Active Workspace
+                    Ruang Kerja Aktif Musyrif
                   </span>
                 </div>
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -1906,7 +1908,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                   role="tab"
                   aria-selected={isActive}
                   className={`flex flex-col items-center justify-center p-3.5 rounded-xl border transition-all text-center group cursor-pointer ${isActive
-                    ? 'border-emerald-600 dark:border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/40 shadow-md ring-2 ring-emerald-600/30'
+                    ? 'border-emerald-600 dark:border-emerald-500 bg-[#F2FBF7] dark:bg-emerald-950/40 shadow-md ring-2 ring-emerald-600/30'
                     : (mod.cardClass || 'border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/60 dark:hover:bg-emerald-950/40 hover:shadow-md')
                     }`}
                 >
@@ -1918,7 +1920,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                     {mod.title}
                   </span>
                   {mod.badge && (
-                    <span className={`mt-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${mod.badgeColor || 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'}`}>
+                    <span className={`mt-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${mod.badgeColor || 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'}`}>
                       {mod.badge}
                     </span>
                   )}
@@ -2003,8 +2005,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
               <Printer className="size-5" />
             </div>
             <div>
-              <h4 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white">Pemrosesan Datatable Active Workspace</h4>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Export CSV, Import berkas data, atau Cetak Laporan PDF untuk tab active: <strong className="text-emerald-600 dark:text-emerald-400 uppercase font-black">{activeTab}</strong></p>
+              <h4 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white">Pemrosesan Tabel Ruang Kerja Aktif</h4>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Ekspor CSV, Impor berkas data, atau Cetak Laporan PDF untuk tab aktif: <strong className="text-emerald-600 dark:text-emerald-400 uppercase font-black">{activeTab}</strong></p>
             </div>
           </div>
 
@@ -2012,7 +2014,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
             <SquircleActionButton
               variant="import"
               icon={Upload1}
-              label="Import Data CSV"
+              label="Impor Data CSV"
               showLabel
               className="!h-9 !rounded-xl !px-4 !text-xs !font-bold shadow-xs"
               onClick={handleImportClick}
@@ -2020,7 +2022,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
             <SquircleActionButton
               variant="export"
               icon={Download1}
-              label="Export CSV"
+              label="Ekspor CSV"
               showLabel
               className="!h-9 !rounded-xl !px-4 !text-xs !font-bold shadow-xs"
               onClick={handleExportCSV}
@@ -2062,7 +2064,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                             <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                               Kedisiplinan Shalat Berjamaah
                             </h3>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100/90 dark:bg-emerald-950/80 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 dark:bg-emerald-950/80 px-2.5 py-0.5 text-xs font-extrabold text-white dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
                               7 Hari Terakhir
                             </span>
                           </div>
@@ -2078,7 +2080,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
                       <div className="flex items-center gap-2.5 flex-wrap">
                         {/* FILTER BUTTONS: SEMUA | WAJIB | SUNNAH */}
-                        <div className="flex items-center gap-1 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-bold">
+                        <div className="flex items-center gap-1 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-bold">
                           <button
                             type="button"
                             onClick={() => setWorshipFilter('all')}
@@ -2102,7 +2104,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                           >
                             <Sun className="w-3.5 h-3.5" />
                             <span>Wajib (5 Waktu)</span>
-                            <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${worshipFilter === 'wajib' ? 'bg-emerald-700 text-white' : 'bg-emerald-50 dark:bg-emerald-950/40'}`}>
+                            <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${worshipFilter === 'wajib' ? 'bg-emerald-700 text-white' : 'bg-[#F2FBF7] dark:bg-emerald-950/40'}`}>
                               {worshipKpis.wajibCount}
                             </span>
                           </button>
@@ -2116,7 +2118,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                           >
                             <Moon className="w-3.5 h-3.5" />
                             <span>Sunnah</span>
-                            <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${worshipFilter === 'sunnah' ? 'bg-purple-700 text-white' : 'bg-emerald-50 dark:bg-emerald-950/40'}`}>
+                            <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${worshipFilter === 'sunnah' ? 'bg-purple-700 text-white' : 'bg-[#F2FBF7] dark:bg-emerald-950/40'}`}>
                               {worshipKpis.sunnahCount}
                             </span>
                           </button>
@@ -2134,14 +2136,14 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                       <div
                         onClick={() => setWorshipFilter('wajib')}
                         className={`p-3.5 rounded-2xl border-2 transition-all cursor-pointer flex items-center justify-between ${worshipFilter === 'wajib'
-                          ? 'bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-400 shadow-sm ring-2 ring-emerald-500/20'
+                          ? 'bg-[#F2FBF7] dark:bg-emerald-950/40 border-emerald-400 shadow-sm ring-2 ring-emerald-500/20'
                           : 'bg-white dark:bg-slate-800/80 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300'
                           }`}
                       >
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-1.5">
                             <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Sholat Wajib (5 Waktu)</span>
-                            <span className="text-[9px] px-1.5 py-0.2 rounded font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Wajib</span>
+                            <span className="text-[9px] px-1.5 py-0.2 rounded font-extrabold bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">Wajib</span>
                           </div>
                           <div className="text-xl font-black text-emerald-950 dark:text-emerald-200">
                             {worshipKpis.avgWajibPerDay}{' '}
@@ -2160,14 +2162,14 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                       <div
                         onClick={() => setWorshipFilter('sunnah')}
                         className={`p-3.5 rounded-2xl border-2 transition-all cursor-pointer flex items-center justify-between ${worshipFilter === 'sunnah'
-                          ? 'bg-purple-50/70 dark:bg-purple-950/40 border-purple-400 shadow-sm ring-2 ring-purple-500/20'
+                          ? 'bg-[#F2FBF7] dark:bg-purple-950/40 border-purple-400 shadow-sm ring-2 ring-purple-500/20'
                           : 'bg-white dark:bg-slate-800/80 border-emerald-200/80 dark:border-emerald-800/60 hover:border-purple-300'
                           }`}
                       >
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-1.5">
                             <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Sholat Sunnah</span>
-                            <span className="text-[9px] px-1.5 py-0.2 rounded font-extrabold bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">Sunnah</span>
+                            <span className="text-[9px] px-1.5 py-0.2 rounded font-extrabold bg-violet-600 text-white dark:bg-purple-950 dark:text-purple-300">Sunnah</span>
                           </div>
                           <div className="text-xl font-black text-purple-950 dark:text-purple-200">
                             {worshipKpis.avgSunnahPerDay}{' '}
@@ -2186,14 +2188,14 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                       <div
                         onClick={() => setWorshipFilter('all')}
                         className={`p-3.5 rounded-2xl border-2 transition-all cursor-pointer flex items-center justify-between ${worshipFilter === 'all'
-                          ? 'bg-teal-50/70 dark:bg-teal-950/40 border-teal-400 shadow-sm ring-2 ring-teal-500/20'
+                          ? 'bg-[#F2FBF7] dark:bg-teal-950/40 border-teal-400 shadow-sm ring-2 ring-teal-500/20'
                           : 'bg-white dark:bg-slate-800/80 border-emerald-200/80 dark:border-emerald-800/60 hover:border-teal-300'
                           }`}
                       >
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-1.5">
                             <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Total Akumulasi Ibadah</span>
-                            <span className="text-[9px] px-1.5 py-0.2 rounded font-extrabold bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300">7 Hari</span>
+                            <span className="text-[9px] px-1.5 py-0.2 rounded font-extrabold bg-teal-600 text-white dark:bg-teal-950 dark:text-teal-300">7 Hari</span>
                           </div>
                           <div className="text-xl font-black text-teal-950 dark:text-teal-200">
                             {worshipKpis.totalAll.toLocaleString('id-ID')}{' '}
@@ -2222,8 +2224,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                           {prayer.badge && (
                             <span
                               className={`text-[9px] px-1.5 py-0.2 rounded font-extrabold ${prayer.badge === 'Sunnah'
-                                ? 'bg-purple-100 text-purple-700 dark:bg-purple-950/80 dark:text-purple-300'
-                                : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300'
+                                ? 'bg-violet-600 text-white dark:bg-purple-950/80 dark:text-purple-300'
+                                : 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300'
                                 }`}
                             >
                               {prayer.badge}
@@ -2277,7 +2279,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                             <h3 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                               Mutaba'ah &amp; Presensi Keasramaan
                             </h3>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100/90 dark:bg-emerald-950/80 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 dark:bg-emerald-950/80 px-2.5 py-0.5 text-xs font-extrabold text-white dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
                               {filteredMutabaahLogs.length} Data
                             </span>
                           </div>
@@ -2324,7 +2326,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                         <SquircleActionButton
                           variant="export"
                           icon={Download1}
-                          label="Export CSV"
+                          label="Ekspor CSV"
                           showLabel
                           onClick={() => {
                             const exportData = filteredMutabaahLogs || []
@@ -2559,7 +2561,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                       <SquircleActionButton variant="view" icon={Plus} label="Catat Barang Titipan" showLabel onClick={() => setQuickActionModal('titipan')} />
                     </div>
                     <div className="p-4 sm:p-5 pb-0">
-                      <div className="rounded-xl border-2 border-[#b6f6d9] bg-emerald-50/40 dark:bg-slate-900/60 p-3.5 dark:border-emerald-800/60 text-xs text-emerald-950 dark:text-emerald-200">
+                      <div className="rounded-xl border-2 border-[#b6f6d9] bg-[#F2FBF7] dark:bg-slate-900/60 p-3.5 dark:border-emerald-800/60 text-xs text-emerald-950 dark:text-emerald-200">
                         📱 <strong>Logistik Asrama:</strong> Melacak status barang (<code>Dititipkan</code> / <code>Sudah Diambil</code>) lengkap dengan nama barang, kategori, dan serial number.
                       </div>
                     </div>
@@ -2634,7 +2636,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                       onClick={() => setPermitFilterStatus('late')}
                     />
                     <KpiStatCard
-                      title="Perlu Approval"
+                      title="Perlu Persetujuan"
                       value={dormitoryPermitsStatistik?.pending_approval ?? 0}
                       description="Izin baru & perpanjangan"
                       badge="Pending"
@@ -2685,7 +2687,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                         <SquircleActionButton
                           variant="danger"
                           icon={ShieldAlert}
-                          label="Fast-Track Darurat"
+                          label="Izin Darurat Cepat"
                           showLabel
                           className="!h-9 !rounded-xl !px-4 !text-xs !font-bold shadow-xs"
                           onClick={() => setQuickActionModal('perizinan_darurat')}
@@ -2711,13 +2713,13 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
                     {/* Filter & Search Bar */}
                     <div className="px-5 sm:px-6 py-3.5 bg-white dark:bg-[#1B2433] border-b border-emerald-200/80 dark:border-emerald-800/60 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 text-xs">
-                      <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto">
+                      <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto">
                         {[
                           { id: 'all', label: 'Semua Status' },
                           { id: 'active', label: 'Sedang di Luar' },
                           { id: 'medical', label: 'Izin Sakit / Rujuk' },
                           { id: 'late', label: 'Terlambat / Tindak Lanjut' },
-                          { id: 'approval', label: 'Perlu Approval' },
+                          { id: 'approval', label: 'Perlu Persetujuan' },
                           { id: 'returned', label: 'Kembali di Pondok' },
                         ].map((btn) => (
                           <button
@@ -2766,8 +2768,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                   {p.permit_number}
                                 </span>
                                 <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${p.permit_type === 'sakit_berobat' || p.presence_status === 'berobat'
-                                  ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                                  : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'
+                                  ? 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300'
+                                  : 'bg-[#F2FBF7] text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'
                                   }`}>
                                   {p.permit_type?.replace(/_/g, ' ')}
                                 </span>
@@ -2817,22 +2819,22 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                       {new Date(p.actual_return_at).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })}
                                     </div>
                                     {isLate ? (
-                                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-2 py-0.5 rounded-full border border-rose-200 dark:border-rose-900 mt-0.5">
+                                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-white dark:text-rose-400 bg-rose-600 dark:bg-rose-950/40 px-2 py-0.5 rounded-full border border-rose-200 dark:border-rose-900 mt-0.5">
                                         <ShieldAlert className="w-3 h-3" /> Terlambat +{p.late_minutes} Menit
                                       </span>
                                     ) : (
-                                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-900 mt-0.5">
+                                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-white dark:text-emerald-400 bg-emerald-600 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-900 mt-0.5">
                                         <CheckCircle2 className="w-3 h-3" /> Tepat Waktu
                                       </span>
                                     )}
                                   </div>
                                 ) : (
                                   <div>
-                                    <span className={`font-bold flex items-center gap-1 ${p.deadline_status === 'overdue' ? 'text-rose-600' : 'text-amber-600 dark:text-amber-400'}`}>
-                                      <Clock className="w-3.5 h-3.5" /> {p.presence_status === 'berobat' ? 'Sedang Berobat' : 'Sedang di Luar'}
+                                    <span className={`font-bold flex items-center gap-1 ${p.deadline_status === 'overdue' ? 'text-rose-600' : p.presence_status === 'di_luar' || p.presence_status === 'berobat' || p.presence_status === 'pulang' ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                                      <Clock className="w-3.5 h-3.5" /> {p.presence_status === 'berobat' ? 'Sedang Berobat' : p.presence_status === 'di_luar' ? 'Sedang di Luar' : p.presence_status === 'pulang' ? 'Pulang ke Rumah' : 'Di Pondok'}
                                     </span>
                                     {p.deadline_status === 'overdue' && (
-                                      <span className="inline-block mt-0.5 px-2 py-0.5 text-[9px] font-black rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">
+                                      <span className="inline-block mt-0.5 px-2 py-0.5 text-[9px] font-black rounded-full bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300">
                                         ⚠️ Melewati Batas Jam!
                                       </span>
                                     )}
@@ -2856,28 +2858,28 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                             return (
                               <div>
                                 {isSubmitted ? (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                                    ● Menunggu Approval
+                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300">
+                                    ● Menunggu Persetujuan
                                   </span>
                                 ) : isRejected ? (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">
+                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300">
                                     ● Ditolak
                                   </span>
                                 ) : (
                                   <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold ${p.presence_status === 'berobat'
-                                    ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                                    ? 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300'
                                     : p.presence_status === 'di_luar'
-                                      ? 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300'
+                                      ? 'bg-sky-600 text-white dark:bg-blue-950 dark:text-blue-300'
                                       : p.presence_status === 'pulang'
-                                        ? 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300'
-                                        : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                                        ? 'bg-violet-600 text-white dark:bg-purple-950 dark:text-purple-300'
+                                        : 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
                                     }`}>
                                     ● {p.presence_status === 'berobat' ? 'Sedang Berobat' : p.presence_status === 'di_luar' ? 'Sedang di Luar' : p.presence_status === 'pulang' ? 'Pulang ke Rumah' : 'Di Pondok'}
                                   </span>
                                 )}
                                 {isReturned && (
                                   <div className="mt-1">
-                                    <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800">
+                                    <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-600 text-white border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800">
                                       Kembali di Pondok
                                     </span>
                                   </div>
@@ -2914,7 +2916,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                     <button
                                       type="button"
                                       onClick={() => handleReviewSubmittedPermit(p, 'reject')}
-                                      className="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 font-bold text-xs shadow-sm inline-flex items-center gap-1 transition active:scale-95 cursor-pointer"
+                                      className="px-2.5 py-1 rounded-xl bg-[#F2FBF7] hover:bg-rose-100 text-rose-700 border border-rose-300 font-bold text-xs shadow-sm inline-flex items-center gap-1 transition active:scale-95 cursor-pointer"
                                     >
                                       <X className="w-3 h-3" /> Tolak
                                     </button>
@@ -2924,7 +2926,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                   <button
                                     type="button"
                                     onClick={() => handleCheckoutGate(p)}
-                                    className="px-2.5 py-1 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 font-bold text-xs shadow-sm inline-flex items-center gap-1 transition active:scale-95 cursor-pointer"
+                                    className="px-2.5 py-1 rounded-xl bg-[#F2FBF7] hover:bg-teal-100 text-teal-800 border border-teal-300 font-bold text-xs shadow-sm inline-flex items-center gap-1 transition active:scale-95 cursor-pointer"
                                   >
                                     <LogOut className="w-3 h-3 text-teal-600" /> Keluar
                                   </button>
@@ -2941,7 +2943,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                         admin_notes: '',
                                       })
                                     }}
-                                    className="px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs shadow-sm inline-flex items-center gap-1 transition active:scale-95 cursor-pointer animate-pulse"
+                                    className="px-2.5 py-1 rounded-xl bg-[#F2FBF7] hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs shadow-sm inline-flex items-center gap-1 transition active:scale-95 cursor-pointer animate-pulse"
                                   >
                                     <Clock className="w-3 h-3 text-amber-600" /> Perpanjangan
                                   </button>
@@ -2960,7 +2962,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                         notes: '',
                                       })
                                     }}
-                                    className="px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-300 font-bold text-xs shadow-sm inline-flex items-center gap-1 transition active:scale-95 cursor-pointer"
+                                    className="px-2.5 py-1 rounded-xl bg-[#F2FBF7] hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-300 font-bold text-xs shadow-sm inline-flex items-center gap-1 transition active:scale-95 cursor-pointer"
                                   >
                                     <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Kembali
                                   </button>
@@ -3013,7 +3015,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                   <form onSubmit={handleReturnCheckin} className="flex flex-col flex-1 overflow-hidden">
                     <DialogBody className="p-5 sm:p-6 pb-24 space-y-4 text-xs overflow-y-auto">
                       {/* Info Box Santri */}
-                      <div className="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 dark:bg-emerald-950/30 dark:border-emerald-900/50 space-y-1">
+                      <div className="p-3.5 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:bg-emerald-950/30 dark:border-emerald-900/50 space-y-1">
                         <div className="flex justify-between items-center font-bold">
                           <span className="text-slate-600 dark:text-slate-400">Santri:</span>
                           <span className="text-slate-900 dark:text-white font-extrabold text-sm">{selectedPermitForReturn.student?.full_name || selectedPermitForReturn.student?.name}</span>
@@ -3127,7 +3129,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                             Pilih Santri Binaan * <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">(Bisa lebih dari 1)</span>
                           </label>
                           {(newPermitForm.student_ids?.length > 0) && (
-                            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
+                            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-600 text-white dark:bg-emerald-950/70 dark:text-emerald-300">
                               {newPermitForm.student_ids.length} santri dipilih
                             </span>
                           )}
@@ -3160,7 +3162,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                               return (
                                 <span
                                   key={sid}
-                                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-900 dark:border-emerald-700/80 dark:bg-emerald-950/50 dark:text-emerald-200"
+                                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white dark:border-emerald-700/80 dark:bg-emerald-950/50 dark:text-emerald-200"
                                 >
                                   <span>{stObj?.full_name || stObj?.name || 'Santri'}</span>
                                   <button
@@ -3261,12 +3263,11 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                       <div className="grid grid-cols-2 gap-3">
                         <div>
                           <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Tanggal Pergi *</label>
-                          <IconInput
-                            type="date"
+                          <DatePicker
                             required
                             value={newPermitForm.departure_date}
                             onChange={(e) => setNewPermitForm({ ...newPermitForm, departure_date: e.target.value })}
-                            className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 px-3 py-2 dark:bg-slate-800 text-xs font-semibold focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none transition"
+                            className="w-full"
                           />
                         </div>
 
@@ -3285,12 +3286,11 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                       <div className="grid grid-cols-2 gap-3">
                         <div>
                           <label className="font-bold block mb-1 text-slate-700 dark:text-slate-300">Tanggal Pulang *</label>
-                          <IconInput
-                            type="date"
+                          <DatePicker
                             required
                             value={newPermitForm.return_date}
                             onChange={(e) => setNewPermitForm({ ...newPermitForm, return_date: e.target.value })}
-                            className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 px-3 py-2 dark:bg-slate-800 text-xs font-semibold focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none transition"
+                            className="w-full"
                           />
                         </div>
 
@@ -3424,7 +3424,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
                       <DialogBody className="p-4 sm:p-6 flex-1 overflow-y-auto min-h-0 space-y-4">
                         {/* 3 Mode Navigation Switcher */}
-                        <div className="flex items-center gap-1.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 p-1 shadow-2xs text-xs">
+                        <div className="flex items-center gap-1.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 p-1 shadow-2xs text-xs">
                           <button
                             onClick={() => setSholatTab('manual')}
                             className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg transition cursor-pointer font-black active:scale-95 ${sholatTab === 'manual' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'}`}
@@ -3479,21 +3479,21 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                   <button
                                     type="button"
                                     onClick={() => markAllStudentsStatus('hadir_berjamaah')}
-                                    className="flex-1 py-2 px-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200 font-extrabold text-xs transition"
+                                    className="flex-1 py-2 px-2 rounded-xl bg-[#F2FBF7] hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200 font-extrabold text-xs transition"
                                   >
                                     ✅ Semua Hadir
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => markAllStudentsStatus('terlambat')}
-                                    className="flex-1 py-2 px-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 dark:bg-amber-950 dark:text-amber-200 font-extrabold text-xs transition"
+                                    className="flex-1 py-2 px-2 rounded-xl bg-[#F2FBF7] hover:bg-amber-200 text-amber-800 dark:bg-amber-950 dark:text-amber-200 font-extrabold text-xs transition"
                                   >
                                     🟡 Masbuk
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => markAllStudentsStatus('tidak_hadir')}
-                                    className="flex-1 py-2 px-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 dark:bg-rose-950 dark:text-rose-200 font-extrabold text-xs transition"
+                                    className="flex-1 py-2 px-2 rounded-xl bg-[#F2FBF7] hover:bg-rose-200 text-rose-800 dark:bg-rose-950 dark:text-rose-200 font-extrabold text-xs transition"
                                   >
                                     ❌ Semua Alfa
                                   </button>
@@ -3518,11 +3518,13 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                     return (
                                       <div key={student.id} className="p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-800/40 rounded-xl transition">
                                         <div className="flex items-center gap-2.5">
-                                          <Avatar size="sm">
-                                            <AvatarFallback className="bg-sky-600 text-slate-600 font-bold text-[10px]">
-                                              {(String(sName || 'S')).charAt(0).toUpperCase()}
-                                            </AvatarFallback>
-                                          </Avatar>
+                                          <PersonAvatar
+                                            src={student.photo_url || student.avatar_url || student.foto}
+                                            name={sName}
+                                            gender={student.jenis_kelamin || student.gender}
+                                            category="student"
+                                            size="sm"
+                                          />
                                           <div>
                                             <div className="font-extrabold text-slate-900 dark:text-white text-xs">{sName}</div>
                                             <div className="text-[10px] text-slate-500 font-medium">NIS: {sNis} · {student.kamar || 'Asrama'}</div>
@@ -3658,7 +3660,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                 </div>
                               </div>
                             ) : (
-                              <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-5 dark:border-sky-900 dark:bg-sky-950/30 text-center space-y-2">
+                              <div className="rounded-xl border border-sky-200 bg-[#F2FBF7] p-5 dark:border-sky-900 dark:bg-sky-950/30 text-center space-y-2">
                                 <div className="relative w-24 h-24 mx-auto rounded-xl border-2 border-dashed border-sky-400 bg-white/80 dark:bg-slate-800 flex items-center justify-center p-2 shadow-xs">
                                   <QrCode className="w-12 h-9 text-sky-600 animate-pulse" />
                                 </div>
@@ -3671,8 +3673,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                             {cameraErrorInfo && (
                               <div
                                 className={`rounded-xl border p-3 text-xs space-y-1.5 ${cameraErrorInfo.actionType === 'notice'
-                                  ? 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-700/80 dark:bg-amber-950/40 dark:text-amber-200'
-                                  : 'border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-700/80 dark:bg-rose-950/40 dark:text-rose-200'
+                                  ? 'border-amber-300 bg-[#F2FBF7] text-amber-900 dark:border-amber-700/80 dark:bg-amber-950/40 dark:text-amber-200'
+                                  : 'border-rose-300 bg-[#F2FBF7] text-rose-900 dark:border-rose-700/80 dark:bg-rose-950/40 dark:text-rose-200'
                                   }`}
                               >
                                 <div className="flex items-center justify-between gap-2">
@@ -3706,7 +3708,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                 type="text"
                                 value={qrInput}
                                 onChange={(e) => setQrInput(e.target.value)}
-                                placeholder="Masukkan / Scan Token QR Kartu Santri..."
+                                placeholder="Masukkan / Pindai Kode QR Kartu Santri..."
                                 className="flex-1 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 p-2.5 dark:bg-slate-800 text-xs font-semibold focus:ring-2 focus:ring-sky-600/15 outline-none"
                               />
                               <button
@@ -3718,7 +3720,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                               </button>
                             </div>
                             {scanStatusMsg && (
-                              <div className="p-2.5 rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950 font-bold text-center">
+                              <div className="p-2.5 rounded-xl bg-emerald-600 text-white dark:bg-emerald-950 font-bold text-center">
                                 {scanStatusMsg}
                               </div>
                             )}
@@ -3728,7 +3730,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                         {/* TAB 3: SCAN RFID */}
                         {sholatTab === 'rfid' && (
                           <div className="space-y-4 text-xs">
-                            <div className="rounded-xl border border-violet-200 bg-violet-50/60 p-4 dark:border-violet-900 dark:bg-violet-950/30 text-center space-y-2">
+                            <div className="rounded-xl border border-violet-200 bg-[#F2FBF7] p-4 dark:border-violet-900 dark:bg-violet-950/30 text-center space-y-2">
                               <Radio className="w-10 h-9 mx-auto text-violet-600 animate-pulse" />
                               <p className="font-bold text-slate-800 dark:text-slate-200">Tempelkan Kartu RFID Santri pada Sensor Reader</p>
                               <p className="text-xs text-slate-500">Mendeteksi UID Kartu RFID dan mencatat presensi shalat secara langsung.</p>
@@ -3763,7 +3765,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                               </button>
                             </div>
                             {scanStatusMsg && (
-                              <div className="p-2.5 rounded-xl bg-violet-100 text-violet-800 dark:bg-violet-950 font-bold text-center">
+                              <div className="p-2.5 rounded-xl bg-violet-600 text-white dark:bg-violet-950 font-bold text-center">
                                 {scanStatusMsg}
                               </div>
                             )}
@@ -3826,7 +3828,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                           return (
                             <div className="space-y-4">
                               {/* 1. SELEKSI SANTRI BINAAN */}
-                              <div className="rounded-xl border border-emerald-500/25 bg-emerald-50/50 p-3.5 sm:p-4 dark:border-emerald-800/50 dark:bg-emerald-950/20 space-y-3">
+                              <div className="rounded-xl border border-emerald-500/25 bg-[#F2FBF7] p-3.5 sm:p-4 dark:border-emerald-800/50 dark:bg-emerald-950/20 space-y-3">
                                 <div className="flex items-center justify-between gap-2">
                                   <label htmlFor="modal-select-santri-binaan" className="text-xs font-black uppercase tracking-wider text-emerald-900 dark:text-emerald-300 flex items-center gap-1.5">
                                     <Users className="w-4 h-4 text-emerald-600" />
@@ -3867,7 +3869,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                     </div>
 
                                     <div className="flex flex-col items-end gap-1 shrink-0">
-                                      <span className="inline-flex items-center rounded-lg bg-emerald-100 px-2.5 py-1 text-[10px] font-black text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border-2 border-emerald-300">
+                                      <span className="inline-flex items-center rounded-lg bg-emerald-600 px-2.5 py-1 text-[10px] font-black text-white dark:bg-emerald-950/60 dark:text-emerald-300 border-2 border-emerald-300">
                                         {studentKamar}
                                       </span>
                                       <span className="text-[10px] text-slate-400 font-medium">
@@ -3897,7 +3899,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                         <span className="font-extrabold text-xs text-emerald-950 dark:text-emerald-100">
                                           Surah {lastStudentLog.hafalan_surah_name || `Surah ke-${lastStudentLog.hafalan_surah_number}`} (Ayat {lastStudentLog.hafalan_ayah_start || 1}–{lastStudentLog.hafalan_ayah_end || 1})
                                         </span>
-                                        <span className="inline-flex items-center rounded-md bg-emerald-200/80 px-2 py-0.5 text-[10px] font-bold text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200">
+                                        <span className="inline-flex items-center rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-emerald-900/60 dark:text-emerald-200">
                                           Juz {lastStudentLog.metadata?.juz || getJuzFromSurah(lastStudentLog.hafalan_surah_number)}
                                         </span>
                                         <button
@@ -3924,7 +3926,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                       </div>
                                     </div>
                                   ) : (
-                                    <div className="rounded-xl border border-dashed border-amber-300 bg-amber-50/50 p-3 dark:border-amber-700/60 dark:bg-amber-950/20 text-xs">
+                                    <div className="rounded-xl border border-dashed border-amber-300 bg-[#F2FBF7] p-3 dark:border-amber-700/60 dark:bg-amber-950/20 text-xs">
                                       <div className="flex items-center gap-1.5 font-bold text-amber-800 dark:text-amber-300">
                                         <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
                                         <span>Setoran Awal (Belum Ada Catatan Riwayat)</span>
@@ -3984,7 +3986,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                         <span>Surah dari Master Al-Qur'an</span>
                                         <span className="text-rose-500">*</span>
                                       </label>
-                                      <div className="flex items-center gap-1.5 bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 p-1 rounded-xl shadow-2xs">
+                                      <div className="flex items-center gap-1.5 bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 p-1 rounded-xl shadow-2xs">
                                         <button
                                           type="button"
                                           onClick={() => setQuranInputMode('interactive')}
@@ -4035,7 +4037,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                               })
                                             }}
                                             className={`w-full px-3.5 py-2 text-left flex items-center justify-between transition cursor-pointer ${setoranForm.surah_number === s.nomor
-                                              ? 'bg-emerald-100/90 font-black text-emerald-950 border-l-4 border-emerald-600 dark:bg-emerald-950 dark:text-emerald-200'
+                                              ? 'bg-[#F2FBF7] font-black text-emerald-950 border-l-4 border-emerald-600 dark:bg-emerald-950 dark:text-emerald-200'
                                               : 'hover:bg-emerald-50/60 text-slate-800 dark:text-slate-200 dark:hover:bg-slate-800/60'
                                               }`}
                                           >
@@ -4084,7 +4086,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                     const cs = quranSurahs.find((s) => s.nomor === setoranForm.surah_number) || { nama_latin: `Surah ${setoranForm.surah_number}`, jumlah_ayat: 40 }
                                     const maxAyats = cs.jumlah_ayat || 40
                                     return (
-                                      <div className="rounded-lg border border-emerald-200/80 bg-emerald-50/50 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/20 space-y-3">
+                                      <div className="rounded-lg border border-emerald-200/80 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/20 space-y-3">
                                         <div className="font-extrabold text-emerald-950 dark:text-emerald-200 flex items-center justify-between">
                                           <span className="flex items-center gap-2">
                                             <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -4247,7 +4249,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                     return (
                                       <div className="flex flex-col h-full bg-white dark:bg-[#1B2433] rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-sm overflow-hidden">
                                         {/* Surah Header */}
-                                        <div className="px-4 py-3 bg-emerald-50/80 dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 text-center shrink-0">
+                                        <div className="px-4 py-3 bg-[#F2FBF7] dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 text-center shrink-0">
                                           {currentSurah ? (
                                             <>
                                               <div className="text-2xl font-extrabold text-emerald-800 dark:text-emerald-200 leading-none" style={{ fontFamily: "'Amiri','Scheherazade New',serif", direction: 'rtl' }}>
@@ -4267,7 +4269,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
 
                                         {/* Bismillah */}
                                         {setoranForm.surah_number !== 9 && setoranForm.ayat_start === 1 && (
-                                          <div className="text-center py-2.5 px-4 bg-emerald-50/40 dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-900/50 shrink-0">
+                                          <div className="text-center py-2.5 px-4 bg-[#F2FBF7] dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-900/50 shrink-0">
                                             <span className="text-lg font-extrabold text-emerald-900 dark:text-amber-300" style={{ fontFamily: "'Amiri','Scheherazade New',serif", direction: 'rtl' }}>
                                               بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
                                             </span>
@@ -4293,7 +4295,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                               return (
                                                 <motion.div key={ayatNum} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="text-right" style={{ direction: 'rtl' }}>
                                                   <div className="flex items-start gap-2.5 justify-end">
-                                                    <div className="shrink-0 w-7 h-7 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 dark:bg-emerald-900/80 dark:border-emerald-700/60 dark:text-emerald-300 text-[10px] font-extrabold flex items-center justify-center mt-1" style={{ direction: 'ltr' }}>{ayatNum}</div>
+                                                    <div className="shrink-0 w-7 h-7 rounded-full bg-emerald-600 border border-emerald-300 text-white dark:bg-emerald-900/80 dark:border-emerald-700/60 dark:text-emerald-300 text-[10px] font-extrabold flex items-center justify-center mt-1" style={{ direction: 'ltr' }}>{ayatNum}</div>
                                                     <p className="flex-1 font-extrabold text-slate-900 dark:text-slate-100" style={{ fontFamily: "'Amiri','Scheherazade New','Noto Naskh Arabic',serif", direction: 'rtl', fontSize: '1.25rem', lineHeight: '2.4' }}>
                                                       {arabicText}
                                                     </p>
@@ -4384,24 +4386,24 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                           }))
 
                           const tasmiCategories = [
-                            { id: 'tasmi_1_juz', label: "Tasmi' 1 Juz", desc: 'Ujian Juz Tunggal', icon: '🌟', badge: '1 Juz', color: 'border-emerald-300 bg-emerald-50/70 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-700 dark:text-emerald-300' },
-                            { id: 'tasmi_5_juz', label: "Tasmi' 5 Juz", desc: 'Marhalah Wustha', icon: '🏅', badge: '5 Juz', color: 'border-sky-300 bg-sky-50/70 text-sky-800 dark:bg-sky-950/40 dark:border-sky-700 dark:text-sky-300' },
-                            { id: 'tasmi_10_juz', label: "Tasmi' 10 Juz", desc: "Marhalah 'Ulya", icon: '🎖️', badge: '10 Juz', color: 'border-purple-300 bg-purple-50/70 text-purple-800 dark:bg-purple-950/40 dark:border-purple-700 dark:text-purple-300' },
-                            { id: 'tasmi_30_juz', label: "Tasmi' 30 Juz", desc: 'Khatam Mumtaz', icon: '👑', badge: '30 Juz', color: 'border-amber-300 bg-amber-50/70 text-amber-800 dark:bg-amber-950/40 dark:border-amber-700 dark:text-amber-300' },
+                            { id: 'tasmi_1_juz', label: "Tasmi' 1 Juz", desc: 'Ujian Juz Tunggal', icon: '🌟', badge: '1 Juz', color: 'border-emerald-300 bg-[#F2FBF7] text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-700 dark:text-emerald-300' },
+                            { id: 'tasmi_5_juz', label: "Tasmi' 5 Juz", desc: 'Marhalah Wustha', icon: '🏅', badge: '5 Juz', color: 'border-sky-300 bg-[#F2FBF7] text-sky-800 dark:bg-sky-950/40 dark:border-sky-700 dark:text-sky-300' },
+                            { id: 'tasmi_10_juz', label: "Tasmi' 10 Juz", desc: "Marhalah 'Ulya", icon: '🎖️', badge: '10 Juz', color: 'border-purple-300 bg-[#F2FBF7] text-purple-800 dark:bg-purple-950/40 dark:border-purple-700 dark:text-purple-300' },
+                            { id: 'tasmi_30_juz', label: "Tasmi' 30 Juz", desc: 'Khatam Mumtaz', icon: '👑', badge: '30 Juz', color: 'border-amber-300 bg-[#F2FBF7] text-amber-800 dark:bg-amber-950/40 dark:border-amber-700 dark:text-amber-300' },
                           ]
 
                           const getPredikat = (score) => {
                             const num = Number(score) || 0
-                            if (num >= 90) return { label: 'Mumtaz (Istimewa)', color: 'text-emerald-700 bg-emerald-100 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300' }
-                            if (num >= 80) return { label: 'Jayyid Jiddan (Sangat Baik)', color: 'text-blue-700 bg-blue-100 border-blue-300 dark:bg-blue-950/60 dark:text-blue-300' }
-                            if (num >= 70) return { label: 'Jayyid (Baik)', color: 'text-amber-700 bg-amber-100 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300' }
-                            return { label: 'Maqbul (Cukup)', color: 'text-rose-700 bg-rose-100 border-rose-300 dark:bg-rose-950/60 dark:text-rose-300' }
+                            if (num >= 90) return { label: 'Mumtaz (Istimewa)', color: 'bg-emerald-600 text-white border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300' }
+                            if (num >= 80) return { label: 'Jayyid Jiddan (Sangat Baik)', color: 'bg-sky-600 text-white border-blue-300 dark:bg-blue-950/60 dark:text-blue-300' }
+                            if (num >= 70) return { label: 'Jayyid (Baik)', color: 'bg-amber-500 text-white border-amber-300 dark:bg-amber-950/60 dark:text-amber-300' }
+                            return { label: 'Maqbul (Cukup)', color: 'bg-rose-600 text-white border-rose-300 dark:bg-rose-950/60 dark:text-rose-300' }
                           }
 
                           return (
                             <div className="space-y-4">
                               {/* 1. SELEKSI SANTRI PESERTA TASMI' */}
-                              <div className="rounded-xl border border-emerald-500/25 bg-emerald-50/50 p-3.5 sm:p-4 dark:border-emerald-800/50 dark:bg-emerald-950/20 space-y-3">
+                              <div className="rounded-xl border border-emerald-500/25 bg-[#F2FBF7] p-3.5 sm:p-4 dark:border-emerald-800/50 dark:bg-emerald-950/20 space-y-3">
                                 <div className="flex items-center justify-between gap-2">
                                   <label htmlFor="select-tasmi-student" className="text-xs font-black uppercase tracking-wider text-emerald-900 dark:text-emerald-300 flex items-center gap-1.5">
                                     <Users className="w-4 h-4 text-emerald-600" />
@@ -4440,7 +4442,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                     </div>
                                   </div>
                                   <div className="flex flex-col items-end gap-1 shrink-0">
-                                    <span className="inline-flex items-center rounded-lg bg-amber-100 px-2.5 py-1 text-[10px] font-black text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-300/40">
+                                    <span className="inline-flex items-center rounded-lg bg-amber-500 px-2.5 py-1 text-[10px] font-black text-white dark:bg-amber-950/60 dark:text-amber-300 border border-amber-300/40">
                                       {studentKamar}
                                     </span>
                                     <span className="text-[10px] text-slate-400 font-medium">
@@ -4464,7 +4466,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                         type="button"
                                         onClick={() => setTasmiForm({ ...tasmiForm, type: cat.id })}
                                         className={`p-3 rounded-xl border text-left transition-all duration-200 flex flex-col justify-between cursor-pointer ${isSelected
-                                          ? 'ring-2 ring-amber-500 border-amber-500 bg-amber-50/90 dark:bg-amber-950/50 shadow-sm'
+                                          ? 'ring-2 ring-amber-500 border-amber-500 bg-[#F2FBF7] dark:bg-amber-950/50 shadow-sm'
                                           : 'border-emerald-200/80 hover:border-amber-300 bg-white dark:bg-slate-900 dark:border-emerald-800/60'
                                           }`}
                                       >
@@ -4564,7 +4566,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                     )}
 
                                     {tasmiForm.type === 'tasmi_30_juz' && (
-                                      <div className="h-9 px-3.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 font-extrabold flex items-center justify-between dark:bg-amber-950/40 dark:border-amber-700 dark:text-amber-200">
+                                      <div className="h-9 px-3.5 rounded-xl border border-amber-300 bg-[#F2FBF7] text-amber-900 font-extrabold flex items-center justify-between dark:bg-amber-950/40 dark:border-amber-700 dark:text-amber-200">
                                         <span>📖 Ujian Akbar 30 Juz Lengkap</span>
                                         <Badge color="warning" size="sm">Khatam</Badge>
                                       </div>
@@ -4734,8 +4736,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                               }))
                             }}
                             options={[
-                              { value: 'violation', label: 'Pelanggaran / Sanksi (Poin Minus)', badge: 'Minus', badgeColor: 'bg-rose-100 text-rose-800' },
-                              { value: 'achievement', label: 'Prestasi / Kebaikan (Poin Plus)', badge: 'Plus', badgeColor: 'bg-emerald-100 text-emerald-800' },
+                              { value: 'violation', label: 'Pelanggaran / Sanksi (Poin Minus)', badge: 'Minus', badgeColor: 'bg-rose-600 text-white' },
+                              { value: 'achievement', label: 'Prestasi / Kebaikan (Poin Plus)', badge: 'Plus', badgeColor: 'bg-emerald-600 text-white' },
                             ]}
                           />
                         </div>
@@ -4750,8 +4752,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                             </label>
                             <span
                               className={`text-[10.5px] font-extrabold px-2 py-0.5 rounded-md border ${poinForm.type === 'achievement'
-                                ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200/80 dark:border-emerald-800/60'
-                                : 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 border-rose-200/80 dark:border-rose-800/60'
+                                ? 'text-emerald-700 dark:text-emerald-300 bg-[#F2FBF7] dark:bg-emerald-950/60 border-emerald-200/80 dark:border-emerald-800/60'
+                                : 'text-rose-700 dark:text-rose-300 bg-[#F2FBF7] dark:bg-rose-950/60 border-rose-200/80 dark:border-rose-800/60'
                                 }`}
                             >
                               {filteredDisciplineCategories.length} Kategori Tersedia
@@ -4812,8 +4814,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                         ? 'Prestasi'
                                         : 'Pelanggaran',
                                   badgeColor: isAchievement
-                                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                                    : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
+                                    ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
+                                    : 'bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300',
                                 }
                               }),
                             ]}
@@ -5235,7 +5237,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-emerald-50/50 dark:bg-emerald-950/20 p-3 rounded-xl border border-emerald-200/60 dark:border-emerald-800/40">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#F2FBF7] dark:bg-emerald-950/20 p-3 rounded-xl border border-emerald-200/60 dark:border-emerald-800/40">
                           <div>
                             <label className="font-semibold block mb-1 text-emerald-900 dark:text-emerald-300">
                               Hari & Jam Mulai Pulang (Check-out) *
@@ -5346,7 +5348,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                       </div>
                       <div>
                         <span className="text-slate-500 font-medium block mb-1">Alasan Diajukan Wali Santri:</span>
-                        <p className="font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/30 p-2.5 rounded-xl border border-rose-200/60 dark:border-rose-800/40">
+                        <p className="font-semibold text-rose-600 dark:text-rose-400 bg-[#F2FBF7] dark:bg-rose-950/30 p-2.5 rounded-xl border border-rose-200/60 dark:border-rose-800/40">
                           "{selectedPermitForReview.extension_reason || 'Tidak ada catatan perpanjangan'}"
                         </p>
                       </div>
@@ -5527,17 +5529,17 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                     {/* RINGKASAN KEPATUHAN EVALUASI SHALAT */}
                     {modalBreakdownData?.summary && (
                       <div className="grid grid-cols-3 gap-2">
-                        <div className="p-2.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-center">
+                        <div className="p-2.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-center">
                           <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 block">Kepatuhan Total</span>
                           <span className="text-base font-black text-emerald-800 dark:text-emerald-200">{modalBreakdownData.summary.attendance_percentage}%</span>
                           <span className="text-[10px] text-emerald-600 dark:text-emerald-400 block font-medium">({modalBreakdownData.summary.total_attended}/{modalBreakdownData.summary.total_expected} Waktu)</span>
                         </div>
-                        <div className="p-2.5 rounded-xl bg-teal-50/80 dark:bg-teal-950/40 border border-teal-200/80 dark:border-teal-800/60 text-center">
+                        <div className="p-2.5 rounded-xl bg-[#F2FBF7] dark:bg-teal-950/40 border border-teal-200/80 dark:border-teal-800/60 text-center">
                           <span className="text-[10px] font-bold text-teal-700 dark:text-teal-300 block">Sholat Wajib</span>
                           <span className="text-base font-black text-teal-800 dark:text-teal-200">{modalBreakdownData.summary.total_wajib}</span>
                           <span className="text-[10px] text-teal-600 dark:text-teal-400 block font-medium">5 Waktu Terjadwal</span>
                         </div>
-                        <div className="p-2.5 rounded-xl bg-purple-50/80 dark:bg-purple-950/40 border border-purple-200/80 dark:border-purple-800/60 text-center">
+                        <div className="p-2.5 rounded-xl bg-[#F2FBF7] dark:bg-purple-950/40 border border-purple-200/80 dark:border-purple-800/60 text-center">
                           <span className="text-[10px] font-bold text-purple-700 dark:text-purple-300 block">Sholat Sunnah</span>
                           <span className="text-base font-black text-purple-800 dark:text-purple-200">{modalBreakdownData.summary.total_sunnah}</span>
                           <span className="text-[10px] text-purple-600 dark:text-purple-400 block font-medium">Tahajud &amp; Dhuha</span>
@@ -5574,7 +5576,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                             <div
                               key={item.key}
                               className={`p-3 rounded-xl border transition-all ${item.is_attended
-                                ? 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-200/70 dark:border-emerald-800/50'
+                                ? 'bg-[#F2FBF7] dark:bg-emerald-950/20 border-emerald-200/70 dark:border-emerald-800/50'
                                 : 'bg-slate-50/70 dark:bg-slate-900/40 border-emerald-200/70 dark:border-emerald-800/60'
                                 }`}
                             >
@@ -5594,8 +5596,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                                     </h5>
                                     <span
                                       className={`text-[9px] px-1.5 py-0.2 rounded font-extrabold ${item?.category === 'wajib'
-                                        ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-                                        : 'bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300'
+                                        ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
+                                        : 'bg-violet-600 text-white dark:bg-purple-950 dark:text-purple-300'
                                         }`}
                                     >
                                       {item?.category === 'wajib' ? 'Wajib' : 'Sunnah'}
@@ -5679,8 +5681,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                           {selectedMutabaahDetail.kegiatan || '-'}
                         </p>
                         <span className={`inline-block text-[9px] px-1.5 py-0.2 rounded font-extrabold ${(selectedMutabaahDetail.kategori && selectedMutabaahDetail.kategori.toLowerCase().includes('sunnah'))
-                          ? 'bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300'
-                          : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+                          ? 'bg-violet-600 text-white dark:bg-purple-950 dark:text-purple-300'
+                          : 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
                           }`}>
                           {selectedMutabaahDetail.kategori || 'Sholat Wajib'}
                         </span>
@@ -5868,7 +5870,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                         <CheckCircle2 className="w-6 h-6" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 mb-1">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 mb-1">
                           <Sparkles className="w-3 h-3" /> Konfirmasi Simpan Data
                         </span>
                         <DialogTitle className="text-base font-extrabold text-slate-900 dark:text-white text-left">
@@ -5880,7 +5882,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                       </div>
                     </div>
 
-                    <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/60 dark:bg-emerald-950/30 p-3.5 text-xs space-y-1">
+                    <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/30 p-3.5 text-xs space-y-1">
                       <div className="font-extrabold text-emerald-950 dark:text-emerald-200">
                         {pendingSaveConfirm.studentName}
                       </div>

@@ -155,7 +155,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  Ringkasan Analisis & Indikator Laporan
  </h3>
  </div>
- <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100/80 px-2.5 py-1 rounded-full dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="text-[10px] font-bold text-white bg-emerald-600 px-2.5 py-1 rounded-full dark:bg-emerald-950 dark:text-emerald-300">
  Klik kartu untuk rincian detail
  </span>
  </div>
@@ -220,7 +220,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <button
  type="button"
  onClick={() => setActiveModal(null)}
- className="flex size-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 hover:bg-slate-200 hover:text-slate-900 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-slate-700 dark:hover:text-white transition-colors cursor-pointer"
+ className="flex size-8 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-700 hover:bg-slate-200 hover:text-slate-900 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-slate-700 dark:hover:text-white transition-colors cursor-pointer"
  aria-label="Tutup"
  >
  <X className="h-4 w-4" />
@@ -231,7 +231,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  {topUnit ? (
  <div className="space-y-4">
  {/* Highlight Card */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30">
  <div className="text-xs font-bold text-emerald-800 dark:text-emerald-300">
  Unit Pendidikan Utama
  </div>
@@ -249,15 +249,15 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <span className="text-[10px] font-bold uppercase text-slate-400 block">Total SDM</span>
  <span className="text-base font-black text-slate-900 dark:text-white mt-0.5 block">{topUnit.total_sdm}</span>
  </div>
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-blue-50/60 p-3 dark:border-emerald-800/60 dark:bg-blue-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-blue-950/30">
  <span className="text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400 block">Tenaga Guru</span>
  <span className="text-base font-black text-blue-900 dark:text-blue-300 mt-0.5 block">{topUnit.guru}</span>
  </div>
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-indigo-50/60 p-3 dark:border-emerald-800/60 dark:bg-indigo-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-indigo-950/30">
  <span className="text-[10px] font-bold uppercase text-indigo-600 dark:text-indigo-400 block">Pegawai Non-Guru</span>
  <span className="text-base font-black text-indigo-900 dark:text-indigo-300 mt-0.5 block">{topUnit.non_guru}</span>
  </div>
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-50/60 p-3 dark:border-emerald-800/60 dark:bg-teal-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-teal-950/30">
  <span className="text-[10px] font-bold uppercase text-teal-600 dark:text-teal-400 block">SDM Aktif</span>
  <span className="text-base font-black text-teal-900 dark:text-teal-300 mt-0.5 block">{topUnit.aktif}</span>
  </div>
@@ -315,11 +315,11 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  const perc = totalSdmAll > 0 ? ((u.total_sdm / totalSdmAll) * 100).toFixed(1) : '0.0'
  const isTop = i === 0
  return (
- <tr key={i} className={`hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 ${isTop ? 'bg-emerald-50/40 dark:bg-emerald-950/20' : ''}`}>
+ <tr key={i} className={`hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 ${isTop ? 'bg-[#F2FBF7] dark:bg-emerald-950/20' : ''}`}>
  <td className="py-2 px-2 font-bold text-slate-900 dark:text-white">
  <div className="flex items-center gap-1.5">
  {isTop && (
- <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-extrabold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 shrink-0">
+ <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[9px] font-extrabold text-white dark:bg-emerald-950 dark:text-emerald-300 shrink-0">
  Terbanyak
  </span>
  )}
@@ -338,7 +338,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  setSelectedSdmUnit(u)
  setSdmSearch('')
  }}
- className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900 transition-colors cursor-pointer"
+ className="inline-flex items-center gap-1.5 rounded-lg bg-[#F2FBF7] px-2.5 py-1 text-xs font-bold text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900 transition-colors cursor-pointer"
  >
  <Users className="h-3.5 w-3.5" />
  <span>Daftar SDM ({u.total_sdm})</span>
@@ -396,7 +396,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <button
  type="button"
  onClick={() => setActiveModal(null)}
- className="flex size-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 hover:bg-slate-200 hover:text-slate-900 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-slate-700 dark:hover:text-white transition-colors cursor-pointer"
+ className="flex size-8 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-700 hover:bg-slate-200 hover:text-slate-900 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-slate-700 dark:hover:text-white transition-colors cursor-pointer"
  aria-label="Tutup"
  >
  <X className="h-4 w-4" />
@@ -407,7 +407,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  {topGuruUnit ? (
  <div className="space-y-4">
  {/* Highlight Card */}
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-blue-50/60 p-4 dark:border-emerald-800/60 dark:bg-blue-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-blue-950/30">
  <div className="text-xs font-bold text-blue-800 dark:text-blue-300">
  Unit Pendidikan dengan Tenaga Pendidik Terbanyak
  </div>
@@ -421,7 +421,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
 
  {/* Grid Stats */}
  <div className="grid grid-cols-3 gap-3">
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-blue-50 p-3 dark:border-emerald-800/60 dark:bg-blue-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-blue-950/30">
  <span className="text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400 block">Total Guru</span>
  <span className="text-lg font-black text-blue-900 dark:text-blue-300 mt-0.5 block">{topGuruUnit.guru}</span>
  </div>
@@ -429,7 +429,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <span className="text-[10px] font-bold uppercase text-slate-400 block">Non-Guru / Tendik</span>
  <span className="text-lg font-black text-slate-900 dark:text-white mt-0.5 block">{topGuruUnit.non_guru}</span>
  </div>
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 p-3 dark:border-emerald-800/60 dark:bg-emerald-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-emerald-950/30">
  <span className="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400 block">Total SDM Unit</span>
  <span className="text-lg font-black text-emerald-900 dark:text-emerald-300 mt-0.5 block">{topGuruUnit.total_sdm}</span>
  </div>
@@ -441,7 +441,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <span>Proporsi Guru vs Tendik</span>
  <span>{topGuruUnit.guru} Guru / {topGuruUnit.total_sdm} SDM</span>
  </div>
- <div className="h-3 w-full rounded-full bg-emerald-50 overflow-hidden dark:bg-emerald-950/40 flex">
+ <div className="h-3 w-full rounded-full bg-[#F2FBF7] overflow-hidden dark:bg-emerald-950/40 flex">
  <div
  className="h-full bg-blue-600 dark:bg-blue-500"
  style={{ width: `${topGuruUnit.total_sdm > 0 ? (topGuruUnit.guru / topGuruUnit.total_sdm) * 100 : 0}%` }}
@@ -485,11 +485,11 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  const perc = u.total_sdm > 0 ? ((u.guru / u.total_sdm) * 100).toFixed(1) : '0.0'
  const isTop = i === 0
  return (
- <tr key={i} className={`hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 ${isTop ? 'bg-blue-50/40 dark:bg-blue-950/20' : ''}`}>
+ <tr key={i} className={`hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 ${isTop ? 'bg-[#F2FBF7] dark:bg-blue-950/20' : ''}`}>
  <td className="py-2 px-2 font-bold text-slate-900 dark:text-white">
  <div className="flex items-center gap-1.5">
  {isTop && (
- <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[9px] font-extrabold text-blue-800 dark:bg-blue-950 dark:text-blue-300 shrink-0">
+ <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[9px] font-extrabold text-white dark:bg-blue-950 dark:text-blue-300 shrink-0">
  Terbanyak
  </span>
  )}
@@ -507,7 +507,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  setSelectedTeacherUnit(u)
  setTeacherSearch('')
  }}
- className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-600 hover:bg-blue-100 dark:bg-blue-950/60 dark:text-blue-300 dark:hover:bg-blue-900 transition-colors cursor-pointer"
+ className="inline-flex items-center gap-1.5 rounded-lg bg-[#F2FBF7] px-2.5 py-1 text-xs font-bold text-blue-600 hover:bg-blue-100 dark:bg-blue-950/60 dark:text-blue-300 dark:hover:bg-blue-900 transition-colors cursor-pointer"
  >
  <Users className="h-3.5 w-3.5" />
  <span>Daftar Guru ({u.guru})</span>
@@ -565,7 +565,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <button
  type="button"
  onClick={() => setActiveModal(null)}
- className="flex size-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 hover:bg-slate-200 hover:text-slate-900 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-slate-700 dark:hover:text-white transition-colors cursor-pointer"
+ className="flex size-8 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-700 hover:bg-slate-200 hover:text-slate-900 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-slate-700 dark:hover:text-white transition-colors cursor-pointer"
  aria-label="Tutup"
  >
  <X className="h-4 w-4" />
@@ -575,21 +575,21 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <DialogBody className="space-y-4 py-4 max-h-[70vh] overflow-y-auto">
  {/* Top Stat Bar */}
  <div className="grid grid-cols-3 gap-3">
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/70 p-4 dark:border-emerald-800/60 dark:bg-sky-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-sky-950/30">
  <span className="text-[10px] font-bold uppercase text-sky-600 dark:text-sky-400 block">SDM Laki-Laki</span>
  <span className="text-xl font-black text-sky-900 dark:text-sky-200 mt-0.5 block">{totalLaki} SDM</span>
  <span className="text-[10px] font-semibold text-sky-700 dark:text-sky-300 mt-1 block">
  {totalSdmAll > 0 ? roundPerc((totalLaki / totalSdmAll) * 100) : 0}% dari Total SDM
  </span>
  </div>
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-pink-50/70 p-4 dark:border-emerald-800/60 dark:bg-pink-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-pink-950/30">
  <span className="text-[10px] font-bold uppercase text-pink-600 dark:text-pink-400 block">SDM Perempuan</span>
  <span className="text-xl font-black text-pink-900 dark:text-pink-200 mt-0.5 block">{totalPerempuan} SDM</span>
  <span className="text-[10px] font-semibold text-pink-700 dark:text-pink-300 mt-1 block">
  {totalSdmAll > 0 ? roundPerc((totalPerempuan / totalSdmAll) * 100) : 0}% dari Total SDM
  </span>
  </div>
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-purple-50/70 p-4 dark:border-emerald-800/60 dark:bg-purple-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-purple-950/30">
  <span className="text-[10px] font-bold uppercase text-purple-600 dark:text-purple-400 block">Rasio Gender (L : P)</span>
  <span className="text-xl font-black text-purple-900 dark:text-purple-200 mt-0.5 block">
  1 : {totalPerempuan > 0 ? roundPerc(totalPerempuan / maxOne(totalLaki)) : 1}
@@ -677,7 +677,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <button
  type="button"
  onClick={() => setSelectedSdmUnit(null)}
- className="flex size-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 hover:bg-slate-200 hover:text-slate-900 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-slate-700 dark:hover:text-white transition-colors cursor-pointer"
+ className="flex size-8 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-700 hover:bg-slate-200 hover:text-slate-900 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-slate-700 dark:hover:text-white transition-colors cursor-pointer"
  aria-label="Tutup"
  >
  <X className="h-4 w-4" />
@@ -720,7 +720,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <td className="py-2.5 px-3 font-mono text-slate-400">{idx + 1}</td>
  <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white">
  <div className="flex items-center gap-2">
- <div className={`flex h-7 w-7 items-center justify-center rounded-full font-bold text-[10px] shrink-0 ${isGuru ? 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300' : 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'}`}>
+ <div className={`flex h-7 w-7 items-center justify-center rounded-full font-bold text-[10px] shrink-0 ${isGuru ? 'bg-blue-600 text-white dark:bg-blue-950 dark:text-blue-300' : 'bg-indigo-600 text-white dark:bg-indigo-950 dark:text-indigo-300'}`}>
  {e.nama?.substring(0, 2).toUpperCase() || 'SD'}
  </div>
  <span>{e.nama}</span>
@@ -728,13 +728,13 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  </td>
  <td className="py-2.5 px-3 font-mono text-slate-500 dark:text-slate-400">{e.niy || '-'}</td>
  <td className="py-2.5 px-3">
- <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${isGuru ? 'bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300' : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'}`}>
+ <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${isGuru ? 'bg-blue-600 text-white dark:bg-blue-950 dark:text-blue-300' : 'bg-indigo-600 text-white dark:bg-indigo-950 dark:text-indigo-300'}`}>
  {e.jenis_sdm || 'Pegawai'}
  </span>
  </td>
  <td className="py-2.5 px-3 text-slate-800 dark:text-slate-200">{e.jabatan || e.divisi_mapel || '-'}</td>
  <td className="py-2.5 px-3 text-center">
- <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-emerald-950 dark:text-emerald-300">
  {e.status_kepegawaian || 'Tetap'}
  </span>
  </td>
@@ -794,7 +794,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <button
  type="button"
  onClick={() => setSelectedTeacherUnit(null)}
- className="flex size-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 hover:bg-slate-200 hover:text-slate-900 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-slate-700 dark:hover:text-white transition-colors cursor-pointer"
+ className="flex size-8 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-700 hover:bg-slate-200 hover:text-slate-900 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-slate-700 dark:hover:text-white transition-colors cursor-pointer"
  aria-label="Tutup"
  >
  <X className="h-4 w-4" />
@@ -835,7 +835,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <td className="py-2.5 px-3 font-mono text-slate-400">{idx + 1}</td>
  <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white">
  <div className="flex items-center gap-2">
- <div className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-100 text-blue-700 font-bold text-[10px] dark:bg-blue-950 dark:text-blue-300 shrink-0">
+ <div className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-white font-bold text-[10px] dark:bg-blue-950 dark:text-blue-300 shrink-0">
  {t.nama?.substring(0, 2).toUpperCase() || 'GU'}
  </div>
  <span>{t.nama}</span>
@@ -845,7 +845,7 @@ export function ReportInsightCard({ insights, unitRecaps = [], summary = null, d
  <td className="py-2.5 px-3 text-slate-800 dark:text-slate-200">{t.jabatan || 'Guru'}</td>
  <td className="py-2.5 px-3 text-blue-600 dark:text-blue-400">{t.divisi_mapel || '-'}</td>
  <td className="py-2.5 px-3 text-center">
- <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-emerald-950 dark:text-emerald-300">
  {t.status_kepegawaian || 'Tetap'}
  </span>
  </td>

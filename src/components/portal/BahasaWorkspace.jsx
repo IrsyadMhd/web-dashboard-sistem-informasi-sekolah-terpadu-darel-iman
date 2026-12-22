@@ -139,7 +139,7 @@ export default function BahasaWorkspace({ student, loading: parentLoading }) {
  <Sparkles className="h-3 w-3" />
  Bilingual Arab & Inggris
  </span>
- <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 dark:bg-emerald-900/50 px-2.5 py-0.5 text-xs font-semibold text-white dark:text-emerald-300">
  <User className="h-3 w-3" />
  {studentName} ({className})
  </span>
@@ -157,7 +157,7 @@ export default function BahasaWorkspace({ student, loading: parentLoading }) {
  <button
  onClick={loadData}
  disabled={loading}
- className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-100/80 hover:bg-emerald-200/80 dark:bg-emerald-900/40 dark:text-emerald-300 transition-colors shadow-sm"
+ className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-[#F2FBF7] hover:bg-emerald-200/80 dark:bg-emerald-900/40 dark:text-emerald-300 transition-colors shadow-sm"
  >
  <RefreshCw className={cn("h-3.5 w-3.5", loading && "animate-spin")} />
  Segarkan
@@ -253,7 +253,7 @@ export default function BahasaWorkspace({ student, loading: parentLoading }) {
  </div>
  ) : submissions.length === 0 ? (
  <div className="rounded-xl border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 p-8 text-center bg-slate-50/50 dark:bg-slate-900/30">
- <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 mb-3">
+ <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-600 dark:bg-emerald-900/30 text-white mb-3">
  <BookOpen className="h-7 w-7" />
  </div>
  <h3 className="text-base font-bold text-slate-800 dark:text-white">Belum Ada Setoran Kosakata</h3>
@@ -267,10 +267,10 @@ export default function BahasaWorkspace({ student, loading: parentLoading }) {
  const isMutqin = sub.fluency_rating === 'mutqin'
  const isLancar = sub.fluency_rating === 'lancar'
  const badgeColor = isMutqin
- ? 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60'
  : isLancar
- ? 'bg-sky-100 text-sky-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 dark:border-emerald-800/60'
- : 'bg-rose-100 text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-emerald-800/60'
+ ? 'bg-sky-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 dark:border-emerald-800/60'
+ : 'bg-rose-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-emerald-800/60'
 
  const ratingLabel = isMutqin ? 'Mutqin' : isLancar ? 'Lancar' : 'Perlu Mengulang'
 
@@ -332,7 +332,7 @@ export default function BahasaWorkspace({ student, loading: parentLoading }) {
  <User className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
  Penguji: <strong className="text-slate-700 dark:text-slate-200 font-semibold">{sub.teacher?.name || 'Ustadz / Ustadzah'}</strong>
  </span>
- <span className="capitalize text-xs font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-md">
+ <span className="capitalize text-xs font-semibold text-white bg-emerald-600 dark:bg-emerald-950/40 px-2 py-0.5 rounded-md">
  {sub.vocabulary?.language || 'Arab'}
  </span>
  </div>
@@ -412,7 +412,7 @@ export default function BahasaWorkspace({ student, loading: parentLoading }) {
  >
  <div>
  <div className="flex items-center justify-between mb-2">
- <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+ <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300">
  {item.language === 'arabic' ? 'Arab' : 'Inggris'}
  </span>
  <span className="text-xs font-semibold text-slate-400">
@@ -428,7 +428,7 @@ export default function BahasaWorkspace({ student, loading: parentLoading }) {
  </p>
 
  {item.example_sentence && (
- <div className="mt-2.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 p-2.5 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="mt-2.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 p-2.5 border border-emerald-200/80 dark:border-emerald-800/60">
  <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 block mb-0.5">
  Contoh Kalimat:
  </span>
@@ -474,7 +474,7 @@ export default function BahasaWorkspace({ student, loading: parentLoading }) {
  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
  <div className="rounded-xl bg-white dark:bg-slate-800/80 p-4 border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm">
  <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-sm mb-2">
- <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-900 text-xs font-black">1</span>
+ <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F2FBF7] dark:bg-emerald-900 text-xs font-black">1</span>
  Sapaan Rutin Harian
  </div>
  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -484,7 +484,7 @@ export default function BahasaWorkspace({ student, loading: parentLoading }) {
 
  <div className="rounded-xl bg-white dark:bg-slate-800/80 p-4 border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm">
  <div className="flex items-center gap-2 text-teal-700 dark:text-teal-400 font-bold text-sm mb-2">
- <span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal-100 dark:bg-teal-900 text-xs font-black">2</span>
+ <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F2FBF7] dark:bg-teal-900 text-xs font-black">2</span>
  Apresiasi & Hindari Mencela
  </div>
  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -494,7 +494,7 @@ export default function BahasaWorkspace({ student, loading: parentLoading }) {
 
  <div className="rounded-xl bg-white dark:bg-slate-800/80 p-4 border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm">
  <div className="flex items-center gap-2 text-cyan-700 dark:text-cyan-400 font-bold text-sm mb-2">
- <span className="flex h-6 w-6 items-center justify-center rounded-full bg-cyan-100 dark:bg-cyan-900 text-xs font-black">3</span>
+ <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F2FBF7] dark:bg-cyan-900 text-xs font-black">3</span>
  Dukung Hari Bahasa (Yaumul Lughah)
  </div>
  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">

@@ -296,7 +296,7 @@ export default function SupervisiKbmSection({ onDataMutate }) {
 
  <div className="relative z-10 flex justify-between items-start pb-2">
  <div className="flex items-center gap-3 min-w-0 flex-1">
- <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 font-black text-sm shadow-sm border border-emerald-200/30">
+ <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 font-black text-sm shadow-sm border border-emerald-200/30">
  {item.guru_name.substring(0, 2).toUpperCase()}
  </div>
  <div className="min-w-0 flex-1">
@@ -385,7 +385,7 @@ export default function SupervisiKbmSection({ onDataMutate }) {
  type="button"
  onClick={() => handleOpenDetail(item)}
  title="Lihat Detail Rubrik"
- className="flex items-center justify-center h-8 w-8 rounded-xl bg-emerald-100/80 hover:bg-emerald-200/90 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 transition-colors cursor-pointer"
+ className="flex items-center justify-center h-8 w-8 rounded-xl bg-[#F2FBF7] hover:bg-emerald-200/90 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 transition-colors cursor-pointer"
  >
  <Eye className="w-4 h-4" />
  </button>
@@ -393,7 +393,7 @@ export default function SupervisiKbmSection({ onDataMutate }) {
  type="button"
  onClick={() => handleOpenEdit(item)}
  title="Ubah Catatan"
- className="flex items-center justify-center h-8 w-8 rounded-xl bg-sky-100/80 hover:bg-sky-200/90 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300 transition-colors cursor-pointer"
+ className="flex items-center justify-center h-8 w-8 rounded-xl bg-[#F2FBF7] hover:bg-sky-200/90 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300 transition-colors cursor-pointer"
  >
  <Edit3 className="w-4 h-4" />
  </button>
@@ -401,7 +401,7 @@ export default function SupervisiKbmSection({ onDataMutate }) {
  type="button"
  onClick={() => handleDelete(item.id)}
  title="Hapus Observasi"
- className="flex items-center justify-center h-8 w-8 rounded-xl bg-rose-100/80 hover:bg-rose-200/90 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 transition-colors cursor-pointer"
+ className="flex items-center justify-center h-8 w-8 rounded-xl bg-[#F2FBF7] hover:bg-rose-200/90 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 transition-colors cursor-pointer"
  >
  <Trash2 className="w-4 h-4" />
  </button>
@@ -413,11 +413,11 @@ export default function SupervisiKbmSection({ onDataMutate }) {
  </div>
 
  {filteredItems.length === 0 && !loading && (
- <Card className="p-10 text-center border-dashed border-2 border-emerald-300 dark:border-emerald-800/80 dark:border-emerald-700/80 rounded-[22px] bg-emerald-50/20 dark:bg-emerald-950/10">
+ <Card className="p-10 text-center border-dashed border-2 border-emerald-300 dark:border-emerald-800/80 dark:border-emerald-700/80 rounded-[22px] bg-[#F2FBF7] dark:bg-emerald-950/10">
  <CardContent className="flex flex-col items-center justify-center p-0">
  {items.length === 0 ? (
  <div className="space-y-3 max-w-md mx-auto">
- <div className="w-14 h-14 mx-auto rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shadow-inner">
+ <div className="w-14 h-14 mx-auto rounded-xl bg-emerald-600 dark:bg-emerald-950/60 text-white dark:text-emerald-300 flex items-center justify-center shadow-inner">
  <GraduationCap className="w-7 h-7" />
  </div>
  <h4 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
@@ -570,7 +570,7 @@ export default function SupervisiKbmSection({ onDataMutate }) {
  </div>
 
  {/* Rubrik Skor 6 Parameter */}
- <div className="p-3.5 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/80 space-y-3">
+ <div className="p-3.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/80 space-y-3">
  <h4 className="text-xs font-black text-emerald-900 dark:text-emerald-300">
  Rubrik Penilaian Kinerja KBM (Skala 1 - 4)
  </h4>
@@ -663,7 +663,7 @@ export default function SupervisiKbmSection({ onDataMutate }) {
  <h5 className="font-extrabold text-slate-800 dark:text-slate-200">Rincian Rubrik:</h5>
  <div className="grid grid-cols-2 gap-2">
  {Object.entries(selectedItem.rubrik || {}).map(([k, v]) => (
- <div key={k} className="p-2 rounded-lg bg-emerald-50/40 dark:bg-emerald-950/20 flex justify-between">
+ <div key={k} className="p-2 rounded-lg bg-[#F2FBF7] dark:bg-emerald-950/20 flex justify-between">
  <span className="capitalize">{k.replace(/_/g, ' ')}:</span>
  <span className="font-black text-emerald-700">{v} / 4</span>
  </div>
@@ -673,14 +673,14 @@ export default function SupervisiKbmSection({ onDataMutate }) {
 
  <div className="space-y-1 pt-2">
  <h5 className="font-extrabold text-slate-800 dark:text-slate-200">Apresiasi:</h5>
- <p className="p-2.5 rounded-lg bg-emerald-50/60 text-slate-700 border border-emerald-200/80 dark:border-emerald-800/60">
+ <p className="p-2.5 rounded-lg bg-[#F2FBF7] text-slate-700 border border-emerald-200/80 dark:border-emerald-800/60">
  {selectedItem.apresiasi || 'Belum ada catatan.'}
  </p>
  </div>
 
  <div className="space-y-1">
  <h5 className="font-extrabold text-slate-800 dark:text-slate-200">Rekomendasi Tindak Lanjut:</h5>
- <p className="p-2.5 rounded-lg bg-amber-50/60 text-slate-700 border border-emerald-200/80 dark:border-emerald-800/60">
+ <p className="p-2.5 rounded-lg bg-[#F2FBF7] text-slate-700 border border-emerald-200/80 dark:border-emerald-800/60">
  {selectedItem.rekomendasi || 'Belum ada catatan tindak lanjut.'}
  </p>
  </div>

@@ -391,9 +391,9 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  onChange={setFilterStatus}
  options={[
  { value: 'all', label: 'Semua Status Kelulusan' },
- { value: 'lulus', label: 'Lulus (Diterbitkan Syahadah)', badge: 'Lulus', badgeColor: 'bg-emerald-100 text-emerald-700' },
- { value: 'terjadwal', label: 'Terjadwal (Belum Diuji)', badge: 'Jadwal', badgeColor: 'bg-sky-100 text-sky-700' },
- { value: 'mengulang', label: 'Mengulang / Perlu Tahsin', badge: 'Ulang', badgeColor: 'bg-amber-100 text-amber-700' },
+ { value: 'lulus', label: 'Lulus (Diterbitkan Syahadah)', badge: 'Lulus', badgeColor: 'bg-emerald-600 text-white' },
+ { value: 'terjadwal', label: 'Terjadwal (Belum Diuji)', badge: 'Jadwal', badgeColor: 'bg-sky-600 text-white' },
+ { value: 'mengulang', label: 'Mengulang / Perlu Tahsin', badge: 'Ulang', badgeColor: 'bg-amber-500 text-white' },
  ]}
  icon={CheckCircle2}
  placeholder="Status Kelulusan"
@@ -413,7 +413,7 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  Daftar Peserta Munaqasyah & Verifikasi Syahadah
  </span>
  </div>
- <span className="text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-100/70 dark:bg-amber-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="text-xs font-bold text-white dark:text-amber-300 bg-amber-500 dark:bg-amber-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200/80 dark:border-emerald-800/60">
  {filteredItems.length} Santri Terdaftar
  </span>
  </div>
@@ -427,7 +427,7 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  <div className="py-16 text-center text-slate-400">
  {items.length === 0 ? (
  <div className="space-y-3 max-w-md mx-auto px-4">
- <div className="w-14 h-14 mx-auto rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 flex items-center justify-center shadow-inner">
+ <div className="w-14 h-14 mx-auto rounded-xl bg-amber-500 dark:bg-amber-950/60 text-white dark:text-amber-300 flex items-center justify-center shadow-inner">
  <Award className="w-7 h-7" />
  </div>
  <h4 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
@@ -475,7 +475,7 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  <TableRow key={item.id} className="hover:bg-amber-50/40 dark:hover:bg-amber-950/20 transition-colors">
  <TableCell>
  <div className="flex items-center gap-2.5 py-1">
- <div className="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 font-black text-xs flex items-center justify-center border border-emerald-200/80 dark:border-emerald-800/60 shrink-0">
+ <div className="w-8 h-8 rounded-xl bg-amber-500 dark:bg-amber-950 text-white dark:text-amber-300 font-black text-xs flex items-center justify-center border border-emerald-200/80 dark:border-emerald-800/60 shrink-0">
  {item.nama_siswa ? item.nama_siswa.charAt(0) : 'S'}
  </div>
  <div>
@@ -516,10 +516,10 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  <span
  className={`inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-black uppercase ${
  item.status === 'lulus'
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
  : item.status === 'terjadwal'
- ? 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60'
- : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ ? 'bg-sky-600 text-white dark:bg-sky-950/60 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ : 'bg-amber-500 text-white dark:bg-amber-950/60 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60'
  }`}
  >
  {item.status === 'lulus' ? 'LULUS TAHFIDZ' : item.status === 'terjadwal' ? 'TERJADWAL' : 'MENGULANG'}
@@ -549,7 +549,7 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  type="button"
  onClick={() => handleOpenEdit(item)}
  title="Ubah Data Munaqasyah"
- className="flex items-center justify-center h-8 w-8 rounded-xl bg-amber-100/80 hover:bg-amber-200/90 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 cursor-pointer transition-colors"
+ className="flex items-center justify-center h-8 w-8 rounded-xl bg-[#F2FBF7] hover:bg-amber-200/90 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 cursor-pointer transition-colors"
  >
  <Edit3 className="w-4 h-4" />
  </button>
@@ -557,7 +557,7 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  type="button"
  onClick={() => handleDelete(item.id)}
  title="Hapus Data Munaqasyah"
- className="flex items-center justify-center h-8 w-8 rounded-xl bg-rose-100/80 hover:bg-rose-200/90 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 cursor-pointer transition-colors"
+ className="flex items-center justify-center h-8 w-8 rounded-xl bg-[#F2FBF7] hover:bg-rose-200/90 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 cursor-pointer transition-colors"
  >
  <Trash2 className="w-4 h-4" />
  </button>
@@ -607,7 +607,7 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  >
  <div className="space-y-3.5">
  {/* Santri Selection */}
- <div className="p-3 rounded-xl bg-amber-50/60 dark:bg-amber-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2">
+ <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-amber-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2">
  <label className="block text-xs font-bold text-slate-800 dark:text-slate-200">
  Pilih Santri / Siswa (Master Database)
  </label>
@@ -860,7 +860,7 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  isOpen={isCertificateOpen}
  onClose={() => setIsCertificateOpen(false)}
  title="Syahadah Kelulusan Tahfizh Al-Qur'an"
- description="Dokumen resmi penjaminan mutu tahfizh sekali duduk Yayasan Dar el-Iman."
+ description="Dokumen resmi penjaminan mutu tahfizh sekali duduk lembaga pendidikan."
  maxWidth="max-w-xl"
  footer={
  <div className="flex justify-between w-full">
@@ -918,7 +918,7 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  NIS: {certItem.nis} • {certItem.unit_name}
  </p>
 
- <div className="py-3 px-4 rounded-xl bg-amber-100/60 border border-emerald-200/80 dark:border-emerald-800/60 max-w-md mx-auto">
+ <div className="py-3 px-4 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 max-w-md mx-auto">
  <p className="text-xs font-extrabold text-amber-950">
  Telah Lulus Ujian Munaqasyah Sekali Duduk
  </p>
@@ -934,7 +934,7 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  <div className="flex flex-col items-center">
  <div className="p-1.5 bg-white rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
  <QRCodeSVG
- value={`https://dareliman.sch.id/verify/syahadah/${certItem.nomor_syahadah}`}
+ value={`${typeof window !== 'undefined' ? window.location.origin : ''}/verify/syahadah/${certItem.nomor_syahadah}`}
  size={64}
  />
  </div>
@@ -942,7 +942,7 @@ export default function MunaqasyahTahfizhSection({ onDataMutate }) {
  </div>
 
  <div className="text-right text-xs">
- <p className="text-slate-500">Padang, {certItem.tanggal_ujian}</p>
+ <p className="text-slate-500">{certItem.tanggal_ujian}</p>
  <p className="font-bold text-slate-800 mt-1">Dewan Penguji Tahfizh,</p>
  <p className="font-extrabold text-amber-900 mt-8 underline">{certItem.penguji}</p>
  </div>

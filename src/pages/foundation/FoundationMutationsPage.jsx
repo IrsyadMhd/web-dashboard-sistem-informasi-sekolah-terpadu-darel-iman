@@ -298,7 +298,7 @@ export function FoundationMutationsPage() {
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
  <div
  onClick={() => setActiveKpiModal('peningkatan')}
- className="group flex items-center justify-between gap-2.5 rounded-2xl border-2 border-emerald-200/90 bg-emerald-50/50 p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md dark:border-emerald-800/60 dark:bg-[#1B2433] text-left cursor-pointer"
+ className="group flex items-center justify-between gap-2.5 rounded-2xl border-2 border-emerald-200/90 bg-[#F2FBF7] p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md dark:border-emerald-800/60 dark:bg-[#1B2433] text-left cursor-pointer"
  >
  <div className="flex items-center gap-3 min-w-0">
  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
@@ -309,12 +309,12 @@ export function FoundationMutationsPage() {
  <p className="text-[11px] text-emerald-700/85 dark:text-emerald-400/80 font-semibold leading-tight mt-0.5">Terdaftar Tahun Ajaran</p>
  </div>
  </div>
- <span className="shrink-0 rounded-lg bg-emerald-100 px-2 py-1 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300">Aktif</span>
+ <span className="shrink-0 rounded-lg bg-emerald-600 px-2 py-1 text-[10px] font-extrabold text-white dark:bg-emerald-900/60 dark:text-emerald-300">Aktif</span>
  </div>
 
  <div
  onClick={() => setActiveKpiModal('siswa_mobility')}
- className="group flex items-center justify-between gap-2.5 rounded-2xl border-2 border-sky-200/90 bg-sky-50/50 p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-md dark:border-sky-800/60 dark:bg-[#1B2433] text-left cursor-pointer"
+ className="group flex items-center justify-between gap-2.5 rounded-2xl border-2 border-sky-200/90 bg-[#F2FBF7] p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-md dark:border-sky-800/60 dark:bg-[#1B2433] text-left cursor-pointer"
  >
  <div className="flex items-center gap-3 min-w-0">
  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
@@ -325,12 +325,12 @@ export function FoundationMutationsPage() {
  <p className="text-[11px] text-sky-700/85 dark:text-sky-400/80 font-semibold leading-tight mt-0.5">Penerimaan Baru</p>
  </div>
  </div>
- <span className="shrink-0 rounded-lg bg-sky-100 px-2 py-1 text-[10px] font-extrabold text-sky-700 dark:bg-sky-900/60 dark:text-sky-300">Baru</span>
+ <span className="shrink-0 rounded-lg bg-sky-600 px-2 py-1 text-[10px] font-extrabold text-white dark:bg-sky-900/60 dark:text-sky-300">Baru</span>
  </div>
 
  <div
  onClick={() => setActiveKpiModal('siswa_mobility')}
- className="group flex items-center justify-between gap-2.5 rounded-2xl border-2 border-amber-200/90 bg-amber-50/60 p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md dark:border-amber-800/60 dark:bg-amber-950/40 text-left cursor-pointer"
+ className="group flex items-center justify-between gap-2.5 rounded-2xl border-2 border-amber-200/90 bg-[#F2FBF7] p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md dark:border-amber-800/60 dark:bg-amber-950/40 text-left cursor-pointer"
  >
  <div className="flex items-center gap-3 min-w-0">
  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
@@ -341,12 +341,12 @@ export function FoundationMutationsPage() {
  <p className="text-[11px] text-amber-700/85 dark:text-amber-300 font-semibold leading-tight mt-0.5">{totalMutasi} Mutasi Siswa</p>
  </div>
  </div>
- <span className="shrink-0 rounded-lg bg-amber-200/80 px-2 py-1 text-[10px] font-extrabold text-amber-800 dark:bg-amber-900 dark:text-amber-200">Mutasi</span>
+ <span className="shrink-0 rounded-lg bg-amber-500 px-2 py-1 text-[10px] font-extrabold text-white dark:bg-amber-900 dark:text-amber-200">Mutasi</span>
  </div>
 
  <div
  onClick={() => setActiveKpiModal('alumni')}
- className="group flex items-center justify-between gap-2.5 rounded-2xl border-2 border-purple-200/90 bg-purple-50/50 p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:shadow-md dark:border-purple-800/60 dark:bg-[#1B2433] text-left cursor-pointer"
+ className="group flex items-center justify-between gap-2.5 rounded-2xl border-2 border-purple-200/90 bg-[#F2FBF7] p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:shadow-md dark:border-purple-800/60 dark:bg-[#1B2433] text-left cursor-pointer"
  >
  <div className="flex items-center gap-3 min-w-0">
  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
@@ -357,7 +357,7 @@ export function FoundationMutationsPage() {
  <p className="text-[11px] text-purple-700/85 dark:text-purple-400/80 font-semibold leading-tight mt-0.5">Rekap Kelulusan</p>
  </div>
  </div>
- <span className="shrink-0 rounded-lg bg-purple-100 px-2 py-1 text-[10px] font-extrabold text-purple-700 dark:bg-purple-900/60 dark:text-purple-300">Alumni</span>
+ <span className="shrink-0 rounded-lg bg-purple-600 px-2 py-1 text-[10px] font-extrabold text-white dark:bg-purple-900/60 dark:text-purple-300">Alumni</span>
  </div>
  </div>
  </section>
@@ -375,7 +375,7 @@ export function FoundationMutationsPage() {
             <button
               type="button"
               onClick={() => setShowExport(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50 px-3.5 py-1.5 text-xs font-bold text-sky-700 shadow-xs transition-all duration-200 hover:scale-105 hover:bg-sky-100 hover:shadow-md dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3.5 py-1.5 text-xs font-bold text-sky-700 shadow-xs transition-all duration-200 hover:scale-105 hover:bg-sky-100 hover:shadow-md dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 cursor-pointer"
             >
               <FileSpreadsheet className="h-3.5 w-3.5 text-sky-600" />
               <span>Export Data</span>
@@ -426,7 +426,7 @@ export function FoundationMutationsPage() {
                   setPerPage(10)
                   setPage(1)
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 transition cursor-pointer"
               >Atur Ulang Filter</button>
             )}
           </div>

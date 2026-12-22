@@ -228,7 +228,7 @@ export default function DashboardPage() {
   const handleImportSubmit = (e) => {
     e.preventDefault()
     setIsImportModalOpen(false)
-    pushToast('success', 'Import Berhasil', 'Data master telah diperbarui.')
+    pushToast('success', 'Impor Berhasil', 'Data master telah diperbarui.')
   }
 
   return (
@@ -367,7 +367,7 @@ export default function DashboardPage() {
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-xl font-black text-slate-900 dark:text-white">{apiData?.monitoring_akademik?.kehadiran_guru ?? 0}%</span>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-emerald-50 dark:bg-emerald-950/40 overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-[#F2FBF7] dark:bg-emerald-950/40 overflow-hidden">
                     <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${apiData?.monitoring_akademik?.kehadiran_guru ?? 0}%` }} />
                   </div>
                 </div>
@@ -379,7 +379,7 @@ export default function DashboardPage() {
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-xl font-black text-slate-900 dark:text-white">{apiData?.monitoring_akademik?.kehadiran_siswa ?? 0}%</span>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-emerald-50 dark:bg-emerald-950/40 overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-[#F2FBF7] dark:bg-emerald-950/40 overflow-hidden">
                     <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${apiData?.monitoring_akademik?.kehadiran_siswa ?? 0}%` }} />
                   </div>
                 </div>
@@ -391,7 +391,7 @@ export default function DashboardPage() {
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-xl font-black text-slate-900 dark:text-white">{apiData?.monitoring_akademik?.input_nilai ?? 0}%</span>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-emerald-50 dark:bg-emerald-950/40 overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-[#F2FBF7] dark:bg-emerald-950/40 overflow-hidden">
                     <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${apiData?.monitoring_akademik?.input_nilai ?? 0}%` }} />
                   </div>
                   <p className="text-[10px] text-slate-400">Status input</p>
@@ -404,7 +404,7 @@ export default function DashboardPage() {
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-xl font-black text-slate-900 dark:text-white">{apiData?.monitoring_akademik?.input_tahfiz ?? 0}%</span>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-emerald-50 dark:bg-emerald-950/40 overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-[#F2FBF7] dark:bg-emerald-950/40 overflow-hidden">
                     <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${apiData?.monitoring_akademik?.input_tahfiz ?? 0}%` }} />
                   </div>
                   <p className="text-[10px] text-slate-400">Status input</p>
@@ -417,7 +417,7 @@ export default function DashboardPage() {
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-xl font-black text-slate-900 dark:text-white">{apiData?.monitoring_akademik?.input_mutabaah ?? 0}%</span>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-emerald-50 dark:bg-emerald-950/40 overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-[#F2FBF7] dark:bg-emerald-950/40 overflow-hidden">
                     <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${apiData?.monitoring_akademik?.input_mutabaah ?? 0}%` }} />
                   </div>
                   <p className="text-[10px] text-slate-400">Status input</p>
@@ -520,7 +520,7 @@ export default function DashboardPage() {
                 </div>
               </div>
               {/* Filter Tabs */}
-              <div className="flex items-center gap-1 mt-2 bg-emerald-50 dark:bg-emerald-950/40 p-1 rounded-xl w-fit text-xs font-bold">
+              <div className="flex items-center gap-1 mt-2 bg-[#F2FBF7] dark:bg-emerald-950/40 p-1 rounded-xl w-fit text-xs font-bold">
                 <button
                   onClick={() => setTabTahfizh('unit')}
                   className={`px-3 py-1 rounded-lg transition ${tabTahfizh === 'unit' ? 'bg-[#059669] text-white shadow-xs' : 'text-slate-500 dark:text-slate-400'}`}
@@ -651,7 +651,7 @@ export default function DashboardPage() {
                       </span>
                       <span className="font-extrabold text-emerald-600 dark:text-emerald-400">{rank.score}%</span>
                     </div>
-                    <div className="h-2 w-full bg-emerald-50 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div className="h-2 w-full bg-[#F2FBF7] dark:bg-slate-700 rounded-full overflow-hidden">
                       <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${rank.score}%` }} />
                     </div>
                   </div>
@@ -784,7 +784,7 @@ export default function DashboardPage() {
                 <button
                   onClick={() => navigate('/dashboard/attendance')}
                   aria-label="Akses cepat Absensi"
-                  className="group flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 border-2 border-emerald-300 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer min-h-[66px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
+                  className="group flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-[#F2FBF7] border border-emerald-200/70 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 border-2 border-emerald-300 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer min-h-[66px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
                 >
                   <Fingerprint className="h-5 w-5 text-slate-600 group-hover:scale-110 transition-transform stroke-[2]" />
                   <span className="text-[10px] font-extrabold text-white leading-tight block truncate w-full">Absensi</span>
@@ -814,7 +814,7 @@ export default function DashboardPage() {
                 <button
                   onClick={() => navigate('/dashboard/laporan-akademik')}
                   aria-label="Akses cepat Nilai"
-                  className="group flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 border border-amber-300/40 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer min-h-[66px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/40"
+                  className="group flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-[#F2FBF7] border border-emerald-200/70 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 border border-amber-300/40 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer min-h-[66px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/40"
                 >
                   <Award className="h-5 w-5 text-slate-600 group-hover:scale-110 transition-transform stroke-[2]" />
                   <span className="text-[10px] font-extrabold text-white leading-tight block truncate w-full">Nilai</span>
@@ -834,7 +834,7 @@ export default function DashboardPage() {
                 <button
                   onClick={() => navigate('/dashboard/yayasan/laporan')}
                   aria-label="Akses cepat Laporan"
-                  className="group flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 border-2 border-emerald-300 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer min-h-[66px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
+                  className="group flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-[#F2FBF7] border border-emerald-200/70 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 border-2 border-emerald-300 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer min-h-[66px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
                 >
                   <FileSpreadsheet className="h-5 w-5 text-slate-600 group-hover:scale-110 transition-transform stroke-[2]" />
                   <span className="text-[10px] font-extrabold text-white leading-tight block truncate w-full">Laporan</span>
@@ -844,7 +844,7 @@ export default function DashboardPage() {
                 <button
                   onClick={() => navigate('/dashboard/yayasan/informasi-sekolah')}
                   aria-label="Akses cepat Pengumuman"
-                  className="group flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 dark:bg-rose-950/60 dark:border-rose-800/60 dark:text-rose-400 border border-rose-300/40 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer min-h-[66px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40"
+                  className="group flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-[#F2FBF7] border border-rose-200 text-rose-600 dark:bg-rose-950/60 dark:border-rose-800/60 dark:text-rose-400 border border-rose-300/40 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer min-h-[66px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40"
                 >
                   <Megaphone className="h-5 w-5 text-white group-hover:scale-110 transition-transform stroke-[2]" />
                   <span className="text-[10px] font-extrabold text-white leading-tight block truncate w-full">Pengumuman</span>
@@ -922,7 +922,7 @@ export default function DashboardPage() {
         <Modal
           isOpen={isImportModalOpen}
           onClose={() => setIsImportModalOpen(false)}
-          title="Import Data Master Excel"
+          title="Impor Data Master Excel"
           footer={
             <>
               <Button variant="secondary" size="sm" onClick={() => setIsImportModalOpen(false)}>

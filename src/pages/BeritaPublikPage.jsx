@@ -25,7 +25,7 @@ export default function BeritaPublikPage() {
  const pengaturan = usePengaturanStore((state) => state.pengaturan)
  const logoUrl = pengaturan?.logo_url || pengaturan?.logoUrl || ''
  const namaSekolah = pengaturan?.school_name || pengaturan?.namaSekolah || 'Yayasan Pendidikan Islam'
- const namaAplikasi = pengaturan?.application_name || 'Dareliman Edu'
+ const namaAplikasi = pengaturan?.application_name || pengaturan?.school_name || 'Sistem Manajemen Sekolah'
  const teleponSekolah = pengaturan?.phone || pengaturan?.telepon || pengaturan?.school_phone || ''
 
  const [beritaList, setBeritaList] = useState([])
@@ -153,7 +153,7 @@ export default function BeritaPublikPage() {
  <article key={berita.id || berita.judul} className="berita-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm space-y-2.5 transition hover:shadow-md">
  <div className="flex items-center justify-between gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-400">
  <span>{berita.tanggal || berita.tanggal_publikasi || berita.date || '-'}</span>
- <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-black text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
  {berita.kategori || berita.category || 'INFORMASI'}
  </span>
  </div>

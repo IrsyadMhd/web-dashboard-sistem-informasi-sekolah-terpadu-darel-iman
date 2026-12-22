@@ -203,14 +203,14 @@ export function LaporanKelulusanPage() {
  const { summary, charts, unit_recaps, unit_recaps_total, details, insights, meta, report } = reportData
 
  const kpiItems = [
- { title: 'Total Peserta Kelulusan', value: summary.total_peserta, unit: 'Siswa', icon: GraduationCap, iconBg: 'bg-emerald-50 text-[#059669] dark:bg-emerald-950/40 dark:text-emerald-300' },
+ { title: 'Total Peserta Kelulusan', value: summary.total_peserta, unit: 'Siswa', icon: GraduationCap, iconBg: 'bg-[#F2FBF7] text-[#059669] dark:bg-emerald-950/40 dark:text-emerald-300' },
  { title: 'Total Siswa Lulus', value: summary.total_lulus, unit: 'Siswa', icon: Award, iconBg: 'bg-[#059669]/10 text-[#059669] dark:bg-emerald-950/40 dark:text-emerald-300' },
- { title: 'Tingkat Kelulusan', value: `${summary.persentase_kelulusan}%`, unit: 'Pass Rate', icon: Percent, iconBg: 'bg-teal-50 text-teal-600 dark:bg-teal-950/40 dark:text-teal-300' },
- { title: 'Lulus Tepat Waktu', value: summary.lulus_tepat_waktu, unit: 'Siswa', icon: Medal, iconBg: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-300' },
- { title: 'Laki-Laki Lulus', value: summary.laki_laki_lulus, unit: 'Siswa', icon: Heart, iconBg: 'bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-300' },
- { title: 'Perempuan Lulus', value: summary.perempuan_lulus, unit: 'Siswa', icon: Heart, iconBg: 'bg-pink-50 text-pink-600 dark:bg-pink-950/40 dark:text-pink-300' },
- { title: 'Tidak Lulus', value: summary.tidak_lulus, unit: 'Siswa', icon: XCircle, iconBg: 'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-300' },
- { title: 'Belum Ditetapkan', value: summary.belum_ditetapkan, unit: 'Proses', icon: Clock, iconBg: 'bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-300' },
+ { title: 'Tingkat Kelulusan', value: `${summary.persentase_kelulusan}%`, unit: 'Pass Rate', icon: Percent, iconBg: 'bg-[#F2FBF7] text-teal-600 dark:bg-teal-950/40 dark:text-teal-300' },
+ { title: 'Lulus Tepat Waktu', value: summary.lulus_tepat_waktu, unit: 'Siswa', icon: Medal, iconBg: 'bg-[#F2FBF7] text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-300' },
+ { title: 'Laki-Laki Lulus', value: summary.laki_laki_lulus, unit: 'Siswa', icon: Heart, iconBg: 'bg-[#F2FBF7] text-blue-600 dark:bg-blue-950/40 dark:text-blue-300' },
+ { title: 'Perempuan Lulus', value: summary.perempuan_lulus, unit: 'Siswa', icon: Heart, iconBg: 'bg-[#F2FBF7] text-pink-600 dark:bg-pink-950/40 dark:text-pink-300' },
+ { title: 'Tidak Lulus', value: summary.tidak_lulus, unit: 'Siswa', icon: XCircle, iconBg: 'bg-[#F2FBF7] text-rose-600 dark:bg-rose-950/40 dark:text-rose-300' },
+ { title: 'Belum Ditetapkan', value: summary.belum_ditetapkan, unit: 'Proses', icon: Clock, iconBg: 'bg-[#F2FBF7] text-amber-600 dark:bg-amber-950/40 dark:text-amber-300' },
  ]
 
  const recapColumns = [

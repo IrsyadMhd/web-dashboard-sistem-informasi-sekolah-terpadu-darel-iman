@@ -311,8 +311,8 @@ export const Swal = {
 
  <div className="p-5 space-y-4">
  {(text || html) && (
- <div className="text-sm font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
- {text || (html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : null)}
+ <div className="text-sm font-medium text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line">
+ {text || String(html || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n').replace(/<[^>]+>/g, '').trim()}
  </div>
  )}
 

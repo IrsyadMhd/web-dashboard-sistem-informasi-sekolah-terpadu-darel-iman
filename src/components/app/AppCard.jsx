@@ -64,7 +64,7 @@ export default function AppCard({
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-2">
               {badge && (
-                <span className="inline-flex items-center rounded-full bg-emerald-100/90 px-3 py-1 text-xs font-extrabold text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80">
+                <span className="inline-flex items-center rounded-full bg-emerald-600 px-3 py-1 text-xs font-extrabold text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80">
                   {badge}
                 </span>
               )}
@@ -156,13 +156,13 @@ export function GoldBannerCard({ className = '', children, ...props }) {
  */
 export function GoldPill({ tone = 'emerald', className = '', children, ...props }) {
   const tones = {
-    emerald: 'bg-emerald-100/90 text-emerald-800 border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80',
+    emerald: 'bg-[#F2FBF7] text-emerald-800 border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80',
     solid: 'bg-emerald-600 text-white border-emerald-600 shadow-xs',
-    teal: 'bg-teal-100/90 text-teal-800 border-teal-300/80 dark:bg-teal-950/70 dark:text-teal-300 dark:border-teal-700/80',
-    indigo: 'bg-indigo-100/90 text-indigo-800 border-indigo-300/80 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-700/80',
-    amber: 'bg-amber-100/90 text-amber-800 border-amber-300/80 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-700/80',
-    rose: 'bg-rose-100/90 text-rose-800 border-rose-300/80 dark:bg-rose-950/70 dark:text-rose-300 dark:border-rose-700/80',
-    sky: 'bg-sky-100/90 text-sky-800 border-sky-300/80 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-700/80',
+    teal: 'bg-[#F2FBF7] text-teal-800 border-teal-300/80 dark:bg-teal-950/70 dark:text-teal-300 dark:border-teal-700/80',
+    indigo: 'bg-[#F2FBF7] text-indigo-800 border-indigo-300/80 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-700/80',
+    amber: 'bg-[#F2FBF7] text-amber-800 border-amber-300/80 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-700/80',
+    rose: 'bg-[#F2FBF7] text-rose-800 border-rose-300/80 dark:bg-rose-950/70 dark:text-rose-300 dark:border-rose-700/80',
+    sky: 'bg-[#F2FBF7] text-sky-800 border-sky-300/80 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-700/80',
   }
   return (
     <span

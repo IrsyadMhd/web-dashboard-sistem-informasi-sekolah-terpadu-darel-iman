@@ -724,9 +724,9 @@ export default function TahfizhWorkspace({
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10.5px] bg-emerald-500/20 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300"
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10.5px] bg-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 text-white dark:text-emerald-300"
                 >
-                  <Sparkles className="h-3 w-3 text-emerald-600 mr-1 inline" />
+                  <Sparkles className="h-3 w-3 text-white mr-1 inline" />
                   Al-Qur'an & Tahfizh Santri
                 </span>
                 {student?.unit_name && (
@@ -825,17 +825,17 @@ export default function TahfizhWorkspace({
             <div className="relative flex flex-col justify-between gap-4 md:flex-row md:items-center">
               <div className="space-y-1.5 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 border border-emerald-200/80 dark:border-emerald-800/60 px-3 py-0.5 text-[10.5px] font-black uppercase tracking-wider text-amber-900 dark:text-amber-200">
-                    <BookOpen className="h-3.5 w-3.5 text-amber-600 dark:text-amber-300" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 border border-emerald-200/80 dark:border-emerald-800/60 px-3 py-0.5 text-[10.5px] font-black uppercase tracking-wider text-white dark:text-amber-200">
+                    <BookOpen className="h-3.5 w-3.5 text-white dark:text-amber-300" />
                     Tugas Pengulangan di Rumah
                   </span>
 
                   <span
                     className={cn(
-                      'font-black text-[10px]',
+                      'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-black text-[10px]',
                       pendingHomeMurajaah.status === 'submitted_by_parent'
-                        ? 'bg-sky-100 text-sky-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 dark:border-emerald-800/60'
-                        : 'bg-amber-100 text-amber-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
+                        ? 'bg-sky-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 dark:border-emerald-800/60'
+                        : 'bg-amber-500 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
                     )}
                   >
                     {pendingHomeMurajaah.status === 'submitted_by_parent'
@@ -874,7 +874,7 @@ export default function TahfizhWorkspace({
                     Lakukan & Kirim Setoran Muraja'ah
                   </HeroButton>
                 ) : (
-                  <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50 px-4 py-2 text-xs font-bold text-sky-800 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300">
+                  <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-4 py-2 text-xs font-bold text-sky-800 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300">
                     <CheckCircle className="h-4 w-4 text-sky-600 dark:text-sky-400 shrink-0" />
                     <span>Laporan pengulangan telah dikirim ke Ustadz. Menunggu verifikasi.</span>
                   </div>
@@ -1027,7 +1027,7 @@ export default function TahfizhWorkspace({
                 Hasil ujian sekali duduk &amp; sertifikasi hafalan juz santri.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-violet-100/90 text-violet-800 border border-violet-300/80 dark:bg-violet-950/70 dark:text-violet-300 dark:border-violet-700/80 font-extrabold text-xs">
+            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-violet-600 text-white border border-violet-300/80 dark:bg-violet-950/70 dark:text-violet-300 dark:border-violet-700/80 font-extrabold text-xs">
               {exams.length} Ujian
             </span>
           </div>
@@ -1035,7 +1035,7 @@ export default function TahfizhWorkspace({
             {exams.map((ex) => (
               <div
                 key={String(ex.id)}
-                className="rounded-2xl border border-violet-200 dark:border-violet-800/70 bg-violet-50/40 dark:bg-violet-950/20 p-4 flex items-start justify-between gap-3"
+                className="rounded-2xl border border-violet-200 dark:border-violet-800/70 bg-[#F2FBF7] dark:bg-violet-950/20 p-4 flex items-start justify-between gap-3"
               >
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-extrabold text-slate-900 dark:text-white">
@@ -1063,7 +1063,7 @@ export default function TahfizhWorkspace({
                   )}
                 </div>
                 {ex.final_score != null && (
-                  <div className="shrink-0 rounded-xl bg-violet-100 dark:bg-violet-900/50 border border-violet-200 dark:border-violet-700 px-3 py-2 text-center">
+                  <div className="shrink-0 rounded-xl bg-[#F2FBF7] dark:bg-violet-900/50 border border-violet-200 dark:border-violet-700 px-3 py-2 text-center">
                     <div className="text-base font-black text-violet-700 dark:text-violet-200">{ex.final_score}</div>
                     {ex.predicate && (
                       <div className="text-[10px] font-bold text-violet-600 dark:text-violet-300">{ex.predicate}</div>
@@ -1087,7 +1087,7 @@ export default function TahfizhWorkspace({
               Daftar seluruh setoran ziyadah harian, tilawah, dan pengulangan muroja'ah santri.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-xs">
+          <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-xs">
             {filteredLogs.length} Setoran Tercatat
           </span>
         </div>
@@ -1133,13 +1133,13 @@ export default function TahfizhWorkspace({
                     </span>
                     {aStart ? (
                       <span
-                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60"
+                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10px] bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60"
                       >
                         {aEnd && aEnd !== aStart ? `Ayat ${aStart} - ${aEnd}` : `Ayat ${aStart}`}
                       </span>
                     ) : (
                       <span
-                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10px] bg-teal-50 text-teal-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950 dark:text-teal-300 dark:border-emerald-800/60"
+                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10px] bg-teal-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950 dark:text-teal-300 dark:border-emerald-800/60"
                       >
                         {isMuraj ? "Muroja'ah" : item.tilawah_text ? 'Tilawah' : 'Ziyadah'}
                       </span>
@@ -1148,9 +1148,9 @@ export default function TahfizhWorkspace({
                     {/* Lencana Khusus Pengulangan di Rumah oleh Orang Tua */}
                     {isSubmittedByParent && (
                       <span
-                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10px] bg-sky-50 text-sky-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 dark:border-emerald-800/60"
+                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10px] bg-sky-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 dark:border-emerald-800/60"
                       >
-                        <User className="h-2.5 w-2.5 mr-1 inline text-sky-600" />
+                        <User className="h-2.5 w-2.5 mr-1 inline text-white" />
                         Muroja'ah di Rumah (Ortu)
                       </span>
                     )}
@@ -1218,7 +1218,7 @@ export default function TahfizhWorkspace({
                   {(item.metadata?.origin === 'parent_home_report' ||
                     item.metadata?.report_mode === 'home_range' ||
                     Boolean(item.metadata?.submitted_by_parent)) && (
-                    <span className="inline-flex items-center justify-center rounded-xl bg-teal-50 text-teal-800 border border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800/60 px-2.5 py-1 text-[11px] font-extrabold">
+                    <span className="inline-flex items-center justify-center rounded-xl bg-teal-600 text-white border border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800/60 px-2.5 py-1 text-[11px] font-extrabold">
                       Evaluasi di Rumah
                     </span>
                   )}
@@ -1227,11 +1227,11 @@ export default function TahfizhWorkspace({
                       {nilaiVal}
                     </span>
                   ) : isPending ? (
-                    <span className="inline-flex items-center justify-center rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 px-2.5 py-1 text-xs font-bold">
+                    <span className="inline-flex items-center justify-center rounded-xl bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300 px-2.5 py-1 text-xs font-bold">
                       Menunggu Verifikasi
                     </span>
                   ) : (
-                    <span className="inline-flex items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 px-2.5 py-1 text-xs font-bold">
+                    <span className="inline-flex items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950/40 dark:text-emerald-300 px-2.5 py-1 text-xs font-bold">
                       {isApproved ? 'Terverifikasi' : 'Tercatat'}
                     </span>
                   )}
@@ -1252,9 +1252,9 @@ export default function TahfizhWorkspace({
                   {parentSignatureName ? (
                     <span
                       title={`Ditandatangani oleh ${parentSignatureName}${parentNotesText ? `: "${parentNotesText}"` : ''}`}
-                      className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 px-2.5 py-1 text-[11px] font-bold"
+                      className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 px-2.5 py-1 text-[11px] font-bold"
                     >
-                      <FileCheck2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <FileCheck2 className="h-3.5 w-3.5 text-white dark:text-emerald-400" />
                       Ditandatangani
                     </span>
                   ) : item.id ? (
@@ -1262,7 +1262,7 @@ export default function TahfizhWorkspace({
                       size="sm"
                       variant="flat"
                       onPress={() => openSignModal(item)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/60 font-bold text-xs cursor-pointer shadow-2xs"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2FBF7] text-sky-800 border border-sky-200 hover:bg-sky-100 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/60 font-bold text-xs cursor-pointer shadow-2xs"
                     >
                       <PenLine className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
                       Tandatangani
@@ -1275,7 +1275,7 @@ export default function TahfizhWorkspace({
                       size="sm"
                       variant="flat"
                       onPress={() => openMurajaahModalWithRecord(parsed, false)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-emerald-100 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60 font-bold text-xs cursor-pointer shadow-2xs"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2FBF7] text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-emerald-100 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60 font-bold text-xs cursor-pointer shadow-2xs"
                     >
                       <RotateCw className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                       Ulangi (Muroja'ah)
@@ -1382,7 +1382,7 @@ export default function TahfizhWorkspace({
             }
           >
             <div className="space-y-4 text-slate-700 dark:text-slate-200">
-              <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30 space-y-2">
+              <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-slate-500 dark:text-slate-400">Rentang Hafalan:</span>
                   <span className="text-sm font-black text-emerald-800 dark:text-emerald-300">
@@ -1452,8 +1452,8 @@ export default function TahfizhWorkspace({
               <div className={cn(
                 'rounded-xl border-2 p-3.5 text-xs space-y-1.5',
                 detailParentSign
-                  ? 'border-[#b6f6d9] bg-emerald-50/70 dark:border-emerald-700/80 dark:bg-emerald-950/30'
-                  : 'border-amber-200 bg-amber-50/70 dark:border-amber-800/60 dark:bg-amber-950/30'
+                  ? 'border-[#b6f6d9] bg-[#F2FBF7] dark:border-emerald-700/80 dark:bg-emerald-950/30'
+                  : 'border-amber-200 bg-[#F2FBF7] dark:border-amber-800/60 dark:bg-amber-950/30'
               )}>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-black text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
@@ -1526,7 +1526,7 @@ export default function TahfizhWorkspace({
       >
         <div className="space-y-3.5">
           {signFeedback?.type === 'error' && (
-            <div className="rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs font-semibold text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200">
+            <div className="rounded-xl border border-rose-300 bg-[#F2FBF7] p-3 text-xs font-semibold text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200">
               {signFeedback.message}
             </div>
           )}
@@ -1543,7 +1543,7 @@ export default function TahfizhWorkspace({
               className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 p-3.5 text-xs font-medium text-slate-800 dark:text-slate-100 leading-relaxed focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
             />
           </div>
-          <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-3 text-xs text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200 flex items-start gap-2">
+          <div className="rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-3 text-xs text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200 flex items-start gap-2">
             <Info className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
             <p>
               Tanda tangan Anda dan catatan ini akan langsung terlihat oleh Guru Pembina Tahfizh di lembar kegiatan santri.
@@ -1582,8 +1582,8 @@ export default function TahfizhWorkspace({
               className={cn(
                 'flex items-start gap-2.5 rounded-xl p-3.5 text-xs font-semibold',
                 submitFeedback.type === 'success'
-                  ? 'bg-emerald-50 text-emerald-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-200 dark:border-emerald-800/60'
-                  : 'bg-rose-50 text-rose-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:text-rose-200 dark:border-emerald-800/60'
+                  ? 'bg-[#F2FBF7] text-emerald-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-200 dark:border-emerald-800/60'
+                  : 'bg-[#F2FBF7] text-rose-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:text-rose-200 dark:border-emerald-800/60'
               )}
             >
               {submitFeedback.type === 'success' ? (
@@ -1607,12 +1607,12 @@ export default function TahfizhWorkspace({
 
                   {/* Status Terkunci dari Guru (Persis Mobile-App) */}
                   {isMurajaahLockedByTeacher ? (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 text-amber-900 border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.5 text-[10px] font-black dark:bg-amber-950 dark:text-amber-200 dark:border-emerald-800/60">
-                      <Lock className="h-3 w-3 text-amber-600 dark:text-amber-300" /> Terkunci dari Guru
+                    <span className="inline-flex items-center gap-1 rounded-md bg-amber-500 text-white border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.5 text-[10px] font-black dark:bg-amber-950 dark:text-amber-200 dark:border-emerald-800/60">
+                      <Lock className="h-3 w-3 text-white dark:text-amber-300" /> Terkunci dari Guru
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.5 text-[10px] font-bold dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60">
-                      <Unlock className="h-3 w-3 text-emerald-600" /> Mandiri di Rumah
+                    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.5 text-[10px] font-bold dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60">
+                      <Unlock className="h-3 w-3 text-white" /> Mandiri di Rumah
                     </span>
                   )}
                 </div>
@@ -1651,7 +1651,7 @@ export default function TahfizhWorkspace({
                 )}
 
                 {activeSourceRecord?.notesTeacher && (
-                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/70 p-2.5 text-xs italic text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-2.5 text-xs italic text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-200">
                     Catatan Ustadz: "{activeSourceRecord.notesTeacher}"
                   </div>
                 )}
@@ -1665,7 +1665,7 @@ export default function TahfizhWorkspace({
                     'w-full inline-flex items-center justify-center gap-2 rounded-xl text-xs font-black cursor-pointer transition-all',
                     showMushafViewer
                       ? 'bg-emerald-600 text-white shadow-xs'
-                      : 'bg-emerald-100/80 text-emerald-800 hover:bg-emerald-200 dark:bg-emerald-950 dark:text-emerald-300'
+                      : 'bg-[#F2FBF7] text-emerald-800 hover:bg-emerald-200 dark:bg-emerald-950 dark:text-emerald-300'
                   )}
                 >
                   <BookOpen className="h-4 w-4" />
@@ -1708,7 +1708,7 @@ export default function TahfizhWorkspace({
                         Mushaf Ayat: Surah {selectedSurah?.nama_latin} ({ayatStart} - {ayatEnd})
                       </span>
                     </div>
-                    <span className="rounded-md bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10px] font-black dark:bg-emerald-950 dark:text-emerald-300">
+                    <span className="rounded-md bg-emerald-600 text-white px-2 py-0.5 text-[10px] font-black dark:bg-emerald-950 dark:text-emerald-300">
                       {repeatedVerses.length} Ayat Ditampilkan
                     </span>
                   </div>
@@ -1737,7 +1737,7 @@ export default function TahfizhWorkspace({
                           >
                             {/* Baris Atas: Nomor Ayat & Teks Arab Naskh */}
                             <div className="flex items-start justify-between gap-3">
-                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-800 text-[10.5px] font-black dark:bg-emerald-950 dark:text-emerald-300">
+                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white text-[10.5px] font-black dark:bg-emerald-950 dark:text-emerald-300">
                                 {noAyat}
                               </span>
                               <p
@@ -1773,7 +1773,7 @@ export default function TahfizhWorkspace({
               {/* 2. FORMULIR PENGULANGAN ORANG TUA */}
               <form onSubmit={handleSubmitMurajaah} className="space-y-4">
                 {!isMurajaahLockedByTeacher && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/40 dark:bg-emerald-950/20 p-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/20 p-3">
                     <div className="space-y-1">
                       <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
                         Surah Awal (Dari Setoran Ananda)
@@ -1976,7 +1976,7 @@ export default function TahfizhWorkspace({
                 </div>
 
                 {/* Status Notice Callout */}
-                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/70 p-3 text-xs text-sky-900 dark:border-emerald-800/60 dark:bg-sky-950/40 dark:text-sky-200 flex items-start gap-2">
+                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 text-xs text-sky-900 dark:border-emerald-800/60 dark:bg-sky-950/40 dark:text-sky-200 flex items-start gap-2">
                   <Info className="h-4 w-4 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
                   <p>
                     Data pengulangan ini akan disimpan ke database dan langsung diteruskan ke Guru / Ustadz Tahfizh untuk verifikasi dan penilaian mutqin.

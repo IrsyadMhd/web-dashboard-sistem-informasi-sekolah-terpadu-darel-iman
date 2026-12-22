@@ -30,14 +30,14 @@ export default function AlertPanel({
  const getAlertBg = (type) => {
  switch (type) {
  case 'warning':
- return 'bg-amber-50/70 border-emerald-200/80 dark:border-emerald-800/60 text-amber-900 dark:bg-amber-950/30 dark:border-emerald-800/60 dark:text-amber-200'
+ return 'bg-[#F2FBF7] border-emerald-200/80 dark:border-emerald-800/60 text-amber-900 dark:bg-amber-950/30 dark:border-emerald-800/60 dark:text-amber-200'
  case 'danger':
  case 'error':
- return 'bg-rose-50/70 border-emerald-200/80 dark:border-emerald-800/60 text-rose-900 dark:bg-rose-950/30 dark:border-emerald-800/60 dark:text-rose-200'
+ return 'bg-[#F2FBF7] border-emerald-200/80 dark:border-emerald-800/60 text-rose-900 dark:bg-rose-950/30 dark:border-emerald-800/60 dark:text-rose-200'
  case 'success':
- return 'bg-emerald-50/70 border-emerald-200/80 dark:border-emerald-800/60 text-emerald-900 dark:bg-emerald-950/30 dark:border-emerald-800/60 dark:text-emerald-200'
+ return 'bg-[#F2FBF7] border-emerald-200/80 dark:border-emerald-800/60 text-emerald-900 dark:bg-emerald-950/30 dark:border-emerald-800/60 dark:text-emerald-200'
  default:
- return 'bg-sky-50/70 border-emerald-200/80 dark:border-emerald-800/60 text-sky-900 dark:bg-sky-950/30 dark:border-emerald-800/60 dark:text-sky-200'
+ return 'bg-[#F2FBF7] border-emerald-200/80 dark:border-emerald-800/60 text-sky-900 dark:bg-sky-950/30 dark:border-emerald-800/60 dark:text-sky-200'
  }
  }
 

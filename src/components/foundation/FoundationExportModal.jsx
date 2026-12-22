@@ -57,10 +57,10 @@ export function FoundationExportModal({ isOpen, onClose, title, rows, filename }
  } else {
  downloadBlob(buildCsv(rows), `${baseName}.csv`, 'text/csv')
  }
- Swal.fire('Export Berhasil', `Data berhasil diekspor ke format ${format === 'pdf' ? 'PDF' : 'Excel (.xlsx)'}.`, 'success')
+ Swal.fire('Ekspor Berhasil', `Data berhasil diekspor ke format ${format === 'pdf' ? 'PDF' : 'Excel (.xlsx)'}.`, 'success')
  onClose()
  } catch {
- Swal.fire('Export Gagal', 'Terjadi kesalahan saat mengekspor data.', 'error')
+ Swal.fire('Ekspor Gagal', 'Terjadi kesalahan saat mengekspor data.', 'error')
  } finally {
  setExporting(false)
  }
@@ -91,7 +91,7 @@ export function FoundationExportModal({ isOpen, onClose, title, rows, filename }
  <button
  type="button"
  onClick={() => setFormat('xlsx')}
- className={`flex flex-col items-center gap-2 rounded-xl border-2 p-4 text-xs font-bold transition ${format === 'xlsx' ? 'border-emerald-600 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : 'border-emerald-200/80 dark:border-emerald-800/60 text-slate-600 hover:border-emerald-300 dark:hover:border-emerald-700'}`}
+ className={`flex flex-col items-center gap-2 rounded-xl border-2 p-4 text-xs font-bold transition ${format === 'xlsx' ? 'border-emerald-600 bg-[#F2FBF7] text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : 'border-emerald-200/80 dark:border-emerald-800/60 text-slate-600 hover:border-emerald-300 dark:hover:border-emerald-700'}`}
  >
  <FileSpreadsheet className="h-6 w-6" />
  Excel (.xlsx)
@@ -99,7 +99,7 @@ export function FoundationExportModal({ isOpen, onClose, title, rows, filename }
  <button
  type="button"
  onClick={() => setFormat('pdf')}
- className={`flex flex-col items-center gap-2 rounded-xl border-2 p-4 text-xs font-bold transition ${format === 'pdf' ? 'border-rose-600 bg-rose-50 text-rose-700' : 'border-emerald-200/80 dark:border-emerald-800/60 text-slate-600 hover:border-rose-300 dark:hover:border-rose-700'}`}
+ className={`flex flex-col items-center gap-2 rounded-xl border-2 p-4 text-xs font-bold transition ${format === 'pdf' ? 'border-rose-600 bg-[#F2FBF7] text-rose-700' : 'border-emerald-200/80 dark:border-emerald-800/60 text-slate-600 hover:border-rose-300 dark:hover:border-rose-700'}`}
  >
  <FileText className="h-6 w-6" />
  PDF

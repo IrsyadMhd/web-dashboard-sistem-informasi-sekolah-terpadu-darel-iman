@@ -172,7 +172,7 @@ function HarmonizedDeleteModal({ isOpen, onClose, onConfirm, item, isSubmitting 
           <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
             Apakah Anda yakin ingin menghapus modul ini? Data akan dipindahkan ke arsip.
           </p>
-          <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-rose-50/50 p-3.5 dark:bg-rose-950/20">
+          <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-3.5 dark:bg-rose-950/20">
             <p className="text-xs font-black text-rose-950 dark:text-rose-100">
               [{item?.kode_modul}] {item?.nama_modul}
             </p>
@@ -228,7 +228,7 @@ function HarmonizedDuplicateModal({ isOpen, onClose, onConfirm, item, isSubmitti
           <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
             Sistem akan membuat salinan baru dari modul ini dengan kode modul baru dan seluruh rincian mingguannya.
           </p>
-          <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/50 p-3.5 dark:bg-emerald-950/20">
+          <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-3.5 dark:bg-emerald-950/20">
             <p className="text-xs font-black text-emerald-950 dark:text-emerald-100">
               [{item?.kode_modul}] {item?.nama_modul}
             </p>
@@ -863,7 +863,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
 
   const pageActions = (
     <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap">
-      <SquircleActionButton variant="import" label="Import Data" onClick={() => setImportOpen(true)} />
+      <SquircleActionButton variant="import" label="Impor Data" onClick={() => setImportOpen(true)} />
       <SquircleActionButton variant="export" label="Export Data" onClick={handleExportCSV} />
       <SquircleActionButton variant="print" label="Cetak Data" onClick={() => setIsPrintModalOpen(true)} />
       <SquircleActionButton variant="primary" label="Tambah Modul Semester" onClick={handleOpenTambahModal} />
@@ -1154,7 +1154,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                 onClick={resetFilters}
                 disabled={!search && !filterTahun && filterUnit === (canViewAllUnits ? '' : effectiveUserUnitId) && !filterSemester && !filterKelas && !filterGuru && !filterStatus && perPage === 10}
                 className="inline-flex items-center justify-center gap-1.5 px-4 h-9 w-full sm:w-auto sm:ml-auto rounded-[14px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-slate-200 hover:bg-slate-300 dark:bg-[#1B2433] text-emerald-700 dark:text-emerald-300 text-xs font-semibold dark:hover:bg-emerald-950/40 transition cursor-pointer disabled:opacity-40"
-                title="Reset Filter"
+                title="Atur Ulang Filter"
               >
                 <RefreshCw className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span>Atur Ulang</span>
@@ -1257,7 +1257,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
         >
           <div className="-m-6">
             {/* Navigation Tabs */}
-            <div className="border-b border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/30 px-6">
+            <div className="border-b border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/30 px-6">
               <AppTabs
                 variant="pill"
                 tabs={[
@@ -1347,7 +1347,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                           Kelas / Rombel <span className="text-rose-500">*</span>
                         </label>
                         {isScopedUnitRole && (
-                          <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded font-semibold border border-emerald-200 dark:border-emerald-800">
+                          <span className="text-[10px] bg-emerald-600 dark:bg-emerald-950/60 text-white dark:text-emerald-300 px-1.5 py-0.5 rounded font-semibold border border-emerald-200 dark:border-emerald-800">
                             Unit Scoped
                           </span>
                         )}
@@ -1375,7 +1375,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                               setKelasSearchModal('')
                               setIsKelasModalOpen(true)
                             }}
-                            className="flex size-10 items-center justify-center rounded-xl bg-amber-100/90 text-amber-600 hover:bg-amber-500 hover:text-white dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-500 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer shadow-2xs shrink-0"
+                            className="flex size-10 items-center justify-center rounded-xl bg-amber-500 text-white hover:bg-amber-500 hover:text-white dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-500 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer shadow-2xs shrink-0"
                           >
                             <Layers className="size-5 transition-colors" />
                           </button>
@@ -1396,7 +1396,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                           Mata Pelajaran <span className="text-rose-500">*</span>
                         </label>
                         {isScopedUnitRole && (
-                          <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded font-semibold border border-emerald-200 dark:border-emerald-800">
+                          <span className="text-[10px] bg-emerald-600 dark:bg-emerald-950/60 text-white dark:text-emerald-300 px-1.5 py-0.5 rounded font-semibold border border-emerald-200 dark:border-emerald-800">
                             Unit Scoped
                           </span>
                         )}
@@ -1424,7 +1424,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                               setSubjectSearchModal('')
                               setIsSubjectModalOpen(true)
                             }}
-                            className="flex size-10 items-center justify-center rounded-xl bg-indigo-100/90 text-indigo-600 hover:bg-indigo-600 hover:text-white dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer shadow-2xs shrink-0"
+                            className="flex size-10 items-center justify-center rounded-xl bg-indigo-600 text-white hover:bg-indigo-600 hover:text-white dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer shadow-2xs shrink-0"
                           >
                             <BookOpenCheck className="size-5 transition-colors" />
                           </button>
@@ -1447,14 +1447,14 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                           Guru Pengampu <span className="text-rose-500">*</span>
                         </label>
                         {isScopedUnitRole && (
-                          <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded font-semibold border border-emerald-200 dark:border-emerald-800">
+                          <span className="text-[10px] bg-emerald-600 dark:bg-emerald-950/60 text-white dark:text-emerald-300 px-1.5 py-0.5 rounded font-semibold border border-emerald-200 dark:border-emerald-800">
                             Unit Scoped
                           </span>
                         )}
                       </div>
 
                       {selectedGuruObj ? (
-                        <div className="flex items-center justify-between gap-3 p-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/30 shadow-xs">
+                        <div className="flex items-center justify-between gap-3 p-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] dark:bg-emerald-950/30 shadow-xs">
                           <PersonIdentityCell
                             src={selectedGuruObj.foto || selectedGuruObj.photo_url || selectedGuruObj.avatar_url}
                             name={selectedGuruObj.nama_lengkap}
@@ -1471,7 +1471,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                                   setGuruSearchModal('')
                                   setIsGuruModalOpen(true)
                                 }}
-                                className="flex size-9 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-600 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer shadow-2xs shrink-0"
+                                className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer shadow-2xs shrink-0"
                               >
                                 <Users className="size-4 transition-colors" />
                               </button>
@@ -1483,7 +1483,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                             <button
                               type="button"
                               onClick={() => setFormData({ ...formData, guru_id: '' })}
-                              className="px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 dark:bg-rose-950 dark:text-rose-300 text-xs font-semibold flex items-center gap-1 transition"
+                              className="px-2.5 py-1.5 rounded-xl bg-[#F2FBF7] hover:bg-rose-200 text-rose-700 dark:bg-rose-950 dark:text-rose-300 text-xs font-semibold flex items-center gap-1 transition"
                             >
                               <X className="w-3.5 h-3.5" /> Hapus
                             </button>
@@ -1512,7 +1512,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                                 setGuruSearchModal('')
                                 setIsGuruModalOpen(true)
                               }}
-                              className="flex size-10 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-600 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer shadow-2xs shrink-0"
+                              className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors duration-200 hover:shadow-md hover:shadow-sm cursor-pointer shadow-2xs shrink-0"
                             >
                               <Users className="size-5 transition-colors" />
                             </button>
@@ -1836,7 +1836,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                     <button
                       type="button"
                       onClick={handleTambahDetailMateri}
-                      className="px-3 py-1.5 bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 rounded-xl hover:bg-emerald-200 transition font-bold flex items-center gap-1.5"
+                      className="px-3 py-1.5 bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 rounded-xl hover:bg-emerald-200 transition font-bold flex items-center gap-1.5"
                     >
                       <Plus className="h-4 w-4" /> Tambah Minggu
                     </button>
@@ -1906,7 +1906,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                               <button
                                 type="button"
                                 onClick={() => handleHapusDetailMateri(idx)}
-                                className="p-1.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300 transition-colors cursor-pointer"
+                                className="p-1.5 rounded-xl border border-rose-200 bg-[#F2FBF7] text-rose-600 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300 transition-colors cursor-pointer"
                                 title="Hapus Baris"
                               >
                                 <Trash2 className="h-4 w-4" />
@@ -1942,7 +1942,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                   </div>
 
                   {totalBobotPenilaian !== 100 && (
-                    <div className="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 rounded-xl text-rose-700 dark:text-rose-300 flex items-center gap-2 text-xs">
+                    <div className="p-3 bg-[#F2FBF7] dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 rounded-xl text-rose-700 dark:text-rose-300 flex items-center gap-2 text-xs">
                       <AlertTriangle className="text-rose-500 shrink-0 h-4 w-4" />
                       <span>
                         Peringatan: Total bobot penilaian saat ini adalah <b>{totalBobotPenilaian}%</b>. Sesuaikan angka di bawah hingga total pas 100%.
@@ -2117,7 +2117,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
         >
           <div className="space-y-4">
             {(isScopedUnitRole || formData.unit_pendidikan_id) && (
-              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-xs font-semibold border border-amber-200/80 dark:border-amber-800/60">
+              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F2FBF7] dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-xs font-semibold border border-amber-200/80 dark:border-amber-800/60">
                 <Building2 className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                 <span>
                   Daftar kelas difilter sesuai unit:{' '}
@@ -2160,7 +2160,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                     <div
                       key={k.id}
                       className={`flex items-center justify-between p-3 rounded-xl transition-all ${isSelected
-                          ? 'bg-amber-50/80 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800'
+                          ? 'bg-[#F2FBF7] dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800'
                           : 'hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 border border-transparent transition-colors'
                         }`}
                     >
@@ -2224,7 +2224,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
         >
           <div className="space-y-4">
             {(isScopedUnitRole || formData.unit_pendidikan_id) && (
-              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-300 text-xs font-semibold border border-indigo-200/80 dark:border-indigo-800/60">
+              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F2FBF7] dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-300 text-xs font-semibold border border-indigo-200/80 dark:border-indigo-800/60">
                 <Building2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <span>
                   Daftar mata pelajaran difilter sesuai unit:{' '}
@@ -2267,7 +2267,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                     <div
                       key={m.id}
                       className={`flex items-center justify-between p-3 rounded-xl transition-all ${isSelected
-                          ? 'bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-300 dark:border-indigo-800'
+                          ? 'bg-[#F2FBF7] dark:bg-indigo-950/40 border border-indigo-300 dark:border-indigo-800'
                           : 'hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 border border-transparent transition-colors'
                         }`}
                     >
@@ -2334,7 +2334,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
           <div className="space-y-4">
             {/* Unit Scope Banner */}
             {(isScopedUnitRole || formData.unit_pendidikan_id) && (
-              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-semibold border border-emerald-200/80 dark:border-emerald-800/60">
+              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-semibold border border-emerald-200/80 dark:border-emerald-800/60">
                 <Building2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span>
                   Data pegawai & guru difilter secara otomatis sesuai unit pendidikan:{' '}
@@ -2394,7 +2394,7 @@ export default function MasterModulSemesterPage({ embedded = false, hidePageHead
                     <div
                       key={g.id}
                       className={`flex items-center justify-between p-3 rounded-xl transition-all ${isSelected
-                          ? 'bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-300 dark:border-emerald-800'
+                          ? 'bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-emerald-300 dark:border-emerald-800'
                           : 'hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 border border-transparent transition-colors'
                         }`}
                     >

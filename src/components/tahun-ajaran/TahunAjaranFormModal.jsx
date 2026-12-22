@@ -261,7 +261,7 @@ export default function TahunAjaranFormModal({
  className={cn(
  'inline-flex items-center gap-1 rounded-full px-2 py-0.2 text-[10px] font-bold border',
  formData.is_active
- ? 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-900/60 dark:text-emerald-300 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-900/60 dark:text-emerald-300 dark:border-emerald-800/60'
  : 'bg-slate-200 text-slate-600 border-emerald-300 dark:bg-slate-700 dark:text-slate-400 dark:border-slate-600'
  )}
  >

@@ -217,9 +217,9 @@ function SummaryPills({ summary, keys, labels }) {
  if (!summary) return null
 
  const colors = {
- total: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800/60',
- laki_laki: 'bg-sky-50 text-sky-800 dark:bg-sky-950/60 dark:text-sky-200 border border-emerald-200/80 dark:border-emerald-800/60',
- perempuan: 'bg-rose-50 text-rose-800 dark:bg-rose-950/60 dark:text-rose-200 border border-emerald-200/80 dark:border-emerald-800/60',
+ total: 'bg-[#F2FBF7] text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800/60',
+ laki_laki: 'bg-[#F2FBF7] text-sky-800 dark:bg-sky-950/60 dark:text-sky-200 border border-emerald-200/80 dark:border-emerald-800/60',
+ perempuan: 'bg-[#F2FBF7] text-rose-800 dark:bg-rose-950/60 dark:text-rose-200 border border-emerald-200/80 dark:border-emerald-800/60',
  }
 
  return (
@@ -367,7 +367,7 @@ export default function DivisiPendidikanKpiModal({ type, isOpen, onClose, unitId
  className="ring-2 ring-emerald-500/30 shrink-0"
  />
  <div className="flex-1 min-w-0 space-y-1">
- <span className="inline-block rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+ <span className="inline-block rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-emerald-950/60 dark:text-emerald-300">
  {isGuru ? 'Guru Pengajar' : type === 'unit_monitored' ? 'Unit Sekolah' : 'Profil Siswa'}
  </span>
  <h4 className="text-sm font-extrabold text-slate-900 dark:text-white ">
@@ -407,8 +407,8 @@ export default function DivisiPendidikanKpiModal({ type, isOpen, onClose, unitId
  <span
  className={`inline-flex items-center rounded-lg px-2.5 py-0.5 text-xs font-bold ${
  isSuccess
- ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
- : 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'bg-amber-500 text-white dark:bg-amber-950/60 dark:text-amber-300'
  }`}
  >
  {value ?? '-'}
@@ -431,51 +431,51 @@ export default function DivisiPendidikanKpiModal({ type, isOpen, onClose, unitId
 
 const MODAL_TONES = {
  unit_monitored: {
- iconBg: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
+ iconBg: 'bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300',
  topBorder: 'bg-white dark:bg-card-dark',
  },
  total_siswa: {
- iconBg: 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300',
+ iconBg: 'bg-sky-600 text-white dark:bg-sky-950/60 dark:text-sky-300',
  topBorder: 'bg-white dark:bg-card-dark',
  },
  total_guru: {
- iconBg: 'bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300',
+ iconBg: 'bg-purple-600 text-white dark:bg-purple-950/60 dark:text-purple-300',
  topBorder: 'bg-white dark:bg-card-dark',
  },
  laporan_bulanan_masuk: {
- iconBg: 'bg-teal-100 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300',
+ iconBg: 'bg-teal-600 text-white dark:bg-teal-950/60 dark:text-teal-300',
  topBorder: 'bg-white dark:bg-card-dark',
  },
  laporan_bulanan_belum: {
- iconBg: 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300',
+ iconBg: 'bg-rose-600 text-white dark:bg-rose-950/60 dark:text-rose-300',
  topBorder: 'bg-white dark:bg-card-dark',
  },
  total_prestasi: {
- iconBg: 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300',
+ iconBg: 'bg-amber-500 text-white dark:bg-amber-950/60 dark:text-amber-300',
  topBorder: 'bg-white dark:bg-card-dark',
  },
  monitoring_non_pesantren: {
- iconBg: 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300',
+ iconBg: 'bg-sky-600 text-white dark:bg-sky-950/60 dark:text-sky-300',
  topBorder: 'bg-white dark:bg-card-dark',
  },
  monitoring_divisi: {
- iconBg: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
+ iconBg: 'bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300',
  topBorder: 'bg-white dark:bg-card-dark',
  },
  master_kurikulum: {
- iconBg: 'bg-violet-100 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300',
+ iconBg: 'bg-violet-600 text-white dark:bg-violet-950/60 dark:text-violet-300',
  topBorder: 'bg-white dark:bg-card-dark',
  },
  verifikasi_prestasi: {
- iconBg: 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300',
+ iconBg: 'bg-amber-500 text-white dark:bg-amber-950/60 dark:text-amber-300',
  topBorder: 'bg-white dark:bg-card-dark',
  },
  laporan_lintas_unit: {
- iconBg: 'bg-pink-100 text-pink-700 dark:bg-pink-950/60 dark:text-pink-300',
+ iconBg: 'bg-pink-600 text-white dark:bg-pink-950/60 dark:text-pink-300',
  topBorder: 'bg-white dark:bg-card-dark',
  },
  laporan_akademik: {
- iconBg: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300',
+ iconBg: 'bg-indigo-600 text-white dark:bg-indigo-950/60 dark:text-indigo-300',
  topBorder: 'bg-white dark:bg-card-dark',
  },
 }
@@ -542,7 +542,7 @@ const MODAL_TONES = {
  }
  >
  {/* Rapi Toolbar (Baris 1: Summary Pills & Segarkan Data; Baris 2: Search Bar & PerPage Selector) */}
- <div className="flex flex-col gap-3.5 border-b border-emerald-200/80 bg-emerald-50/40 p-4 dark:border-emerald-800/60 dark:bg-slate-900/40">
+ <div className="flex flex-col gap-3.5 border-b border-emerald-200/80 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-slate-900/40">
  {/* Baris 1: Summary Badges + Soft Sky Squircle Refresh Button */}
  <div className="flex flex-wrap items-center justify-between gap-3">
  <SummaryPills summary={summary} keys={config.summaryKeys} labels={config.summaryLabels} />
@@ -599,7 +599,7 @@ const MODAL_TONES = {
  <Skeleton className="h-14 w-full rounded-xl" />
  </div>
  ) : error ? (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 p-6 text-center text-xs text-rose-700 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-6 text-center text-xs text-rose-700 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300">
  <p className="font-bold">{error}</p>
  <button
  type="button"

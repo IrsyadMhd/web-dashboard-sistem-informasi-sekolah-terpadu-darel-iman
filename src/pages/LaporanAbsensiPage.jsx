@@ -248,8 +248,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
         iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-        tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-emerald-800 dark:text-emerald-300',
         title: 'text-emerald-800 dark:text-emerald-300',
         val: 'text-slate-900 dark:text-white',
@@ -264,8 +264,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
         iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
         iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-        tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-sky-800 dark:text-sky-300',
         title: 'text-sky-800 dark:text-sky-300',
         val: 'text-slate-900 dark:text-white',
@@ -280,8 +280,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
         iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
         iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-        tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-sky-800 dark:text-sky-300',
         title: 'text-sky-800 dark:text-sky-300',
         val: 'text-slate-900 dark:text-white',
@@ -296,8 +296,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
         iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-        tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-teal-800 dark:text-teal-300',
         title: 'text-teal-800 dark:text-teal-300',
         val: 'text-slate-900 dark:text-white',
@@ -312,8 +312,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
         iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-        tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-indigo-800 dark:text-indigo-300',
         title: 'text-indigo-800 dark:text-indigo-300',
         val: 'text-slate-900 dark:text-white',
@@ -328,8 +328,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
         iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-        tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-rose-800 dark:text-rose-300',
         title: 'text-rose-800 dark:text-rose-300',
         val: 'text-slate-900 dark:text-white',
@@ -344,8 +344,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
         iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-        tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-amber-800 dark:text-amber-300',
         title: 'text-amber-800 dark:text-amber-300',
         val: 'text-slate-900 dark:text-white',
@@ -360,8 +360,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
         iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-        tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-purple-800 dark:text-purple-300',
         title: 'text-purple-800 dark:text-purple-300',
         val: 'text-slate-900 dark:text-white',
@@ -376,8 +376,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
         iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-        tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-purple-800 dark:text-purple-300',
         title: 'text-purple-800 dark:text-purple-300',
         val: 'text-slate-900 dark:text-white',
@@ -392,8 +392,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
         iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-        tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-teal-800 dark:text-teal-300',
         title: 'text-teal-800 dark:text-teal-300',
         val: 'text-slate-900 dark:text-white',
@@ -408,8 +408,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
         iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-        tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-slate-800 dark:text-slate-300',
         title: 'text-slate-800 dark:text-slate-300',
         val: 'text-slate-900 dark:text-white',
@@ -1022,7 +1022,7 @@ export default function LaporanAbsensiPage() {
                                             <Sparkles className="size-3 animate-pulse text-white" />
                                             Laporan Presensi Pembelajaran
                                         </span>
-                                        <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
+                                        <span className="inline-flex items-center rounded-full bg-emerald-600 px-3 py-0.5 text-xs font-bold text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
                                             {formatAngka(rows.length)} Data Presensi
                                         </span>
                                     </div>
@@ -1315,7 +1315,7 @@ export default function LaporanAbsensiPage() {
 
                         <div className="flex items-center gap-3 flex-wrap">
                             {/* Mode Sortir / Group Switcher (Berdasarkan Siswa vs Berdasarkan Mata Pelajaran) */}
-                            <div className="flex items-center gap-1 p-1 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-200/80 dark:border-emerald-700/80">
+                            <div className="flex items-center gap-1 p-1 bg-[#F2FBF7] dark:bg-emerald-950/40 rounded-xl border border-emerald-200/80 dark:border-emerald-700/80">
                                 <button
                                     type="button"
                                     onClick={() => { setGroupByMode('siswa'); setPage(1); }}
@@ -1352,7 +1352,7 @@ export default function LaporanAbsensiPage() {
                                 onPrint={printReport}
                                 printLabel="Cetak Laporan"
                                 onImport={() => setIsImportModalOpen(true)}
-                                importLabel="Import Data (.csv, .xlsx, .xls)"
+                                importLabel="Impor Data (.csv, .xlsx, .xls)"
                                 onExport={() => setIsExportModalOpen(true)}
                                 exportLabel={`Export Datatable (${activeGroupedRows.length} Data)`}
                             />
@@ -1442,11 +1442,11 @@ export default function LaporanAbsensiPage() {
                                                                     </div>
 
                                                                     <div className="grid grid-cols-2 gap-2 text-xs">
-                                                                        <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+                                                                        <div className="p-2 rounded-lg bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
                                                                             <span className="text-[10px] text-emerald-600 font-bold block">Hadir</span>
                                                                             <strong className="text-sm font-black text-emerald-700 dark:text-emerald-300">{group.hadir}</strong>
                                                                         </div>
-                                                                        <div className="p-2 rounded-lg bg-violet-50 dark:bg-violet-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+                                                                        <div className="p-2 rounded-lg bg-[#F2FBF7] dark:bg-violet-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
                                                                             <span className="text-[10px] text-violet-600 font-bold block">Terlambat</span>
                                                                             <strong className="text-sm font-black text-violet-700 dark:text-violet-300">{group.terlambat}</strong>
                                                                         </div>
@@ -1482,11 +1482,11 @@ export default function LaporanAbsensiPage() {
                                                 </TableCell>
                                                 <TableCell className="py-3.5 px-3">
                                                     <div className="flex items-center gap-1.5 flex-wrap">
-                                                        <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300" title="Hadir">{group.hadir} H</span>
-                                                        {group.terlambat > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-violet-100 text-violet-800 dark:bg-violet-950/80 dark:text-violet-300" title="Terlambat">{group.terlambat} T</span>}
-                                                        {group.izin > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-950/80 dark:text-sky-300" title="Izin">{group.izin} I</span>}
-                                                        {group.sakit > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300" title="Sakit">{group.sakit} S</span>}
-                                                        {group.alpa > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300" title="Alpha">{group.alpa} A</span>}
+                                                        <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300" title="Hadir">{group.hadir} H</span>
+                                                        {group.terlambat > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-violet-600 text-white dark:bg-violet-950/80 dark:text-violet-300" title="Terlambat">{group.terlambat} T</span>}
+                                                        {group.izin > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-sky-600 text-white dark:bg-sky-950/80 dark:text-sky-300" title="Izin">{group.izin} I</span>}
+                                                        {group.sakit > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-amber-500 text-white dark:bg-amber-950/80 dark:text-amber-300" title="Sakit">{group.sakit} S</span>}
+                                                        {group.alpa > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-rose-600 text-white dark:bg-rose-950/80 dark:text-rose-300" title="Alpha">{group.alpa} A</span>}
                                                     </div>
                                                 </TableCell>
                                                 <TableCell className="py-3.5 px-3 text-center">
@@ -1510,7 +1510,7 @@ export default function LaporanAbsensiPage() {
                                                     <HoverCard>
                                                         <HoverCardTrigger className="cursor-pointer text-left focus:outline-none block">
                                                             <div className="flex items-center gap-2.5 group/mapel">
-                                                                <div className="size-9 rounded-xl bg-emerald-100/90 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 group-hover/mapel:scale-105 transition-transform">
+                                                                <div className="size-9 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 group-hover/mapel:scale-105 transition-transform">
                                                                     <BookOpen className="size-4" />
                                                                 </div>
                                                                 <div>
@@ -1535,24 +1535,24 @@ export default function LaporanAbsensiPage() {
                                                                     </div>
                                                                 </div>
                                                                 <div className="grid grid-cols-2 gap-2 text-xs">
-                                                                    <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+                                                                    <div className="p-2 rounded-lg bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
                                                                         <span className="text-[10px] text-emerald-600 font-bold block">Hadir</span>
                                                                         <strong className="text-sm font-black text-emerald-700 dark:text-emerald-300">{group.hadir}</strong>
                                                                     </div>
-                                                                    <div className="p-2 rounded-lg bg-violet-50 dark:bg-violet-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+                                                                    <div className="p-2 rounded-lg bg-[#F2FBF7] dark:bg-violet-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
                                                                         <span className="text-[10px] text-violet-600 font-bold block">Terlambat</span>
                                                                         <strong className="text-sm font-black text-violet-700 dark:text-violet-300">{group.terlambat}</strong>
                                                                     </div>
-                                                                    <div className="p-2 rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+                                                                    <div className="p-2 rounded-lg bg-[#F2FBF7] dark:bg-sky-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
                                                                         <span className="text-[10px] text-sky-600 font-bold block">Izin</span>
                                                                         <strong className="text-sm font-black text-sky-700 dark:text-sky-300">{group.izin}</strong>
                                                                     </div>
-                                                                    <div className="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+                                                                    <div className="p-2 rounded-lg bg-[#F2FBF7] dark:bg-amber-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
                                                                         <span className="text-[10px] text-amber-600 font-bold block">Sakit</span>
                                                                         <strong className="text-sm font-black text-amber-700 dark:text-amber-300">{group.sakit}</strong>
                                                                     </div>
                                                                 </div>
-                                                                <div className="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60 flex justify-between items-center text-xs">
+                                                                <div className="p-2 rounded-lg bg-[#F2FBF7] dark:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60 flex justify-between items-center text-xs">
                                                                     <span className="text-[10px] text-rose-600 font-bold">Alpha</span>
                                                                     <strong className="text-sm font-black text-rose-700 dark:text-rose-300">{group.alpa}</strong>
                                                                 </div>
@@ -1588,11 +1588,11 @@ export default function LaporanAbsensiPage() {
                                             </TableCell>
                                             <TableCell className="py-3.5 px-3">
                                                 <div className="flex items-center gap-1.5 flex-wrap">
-                                                    <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300" title="Hadir">{group.hadir} H</span>
-                                                    {group.terlambat > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-violet-100 text-violet-800 dark:bg-violet-950/80 dark:text-violet-300" title="Terlambat">{group.terlambat} T</span>}
-                                                    {group.izin > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-950/80 dark:text-sky-300" title="Izin">{group.izin} I</span>}
-                                                    {group.sakit > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300" title="Sakit">{group.sakit} S</span>}
-                                                    {group.alpa > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300" title="Alpha">{group.alpa} A</span>}
+                                                    <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300" title="Hadir">{group.hadir} H</span>
+                                                    {group.terlambat > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-violet-600 text-white dark:bg-violet-950/80 dark:text-violet-300" title="Terlambat">{group.terlambat} T</span>}
+                                                    {group.izin > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-sky-600 text-white dark:bg-sky-950/80 dark:text-sky-300" title="Izin">{group.izin} I</span>}
+                                                    {group.sakit > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-amber-500 text-white dark:bg-amber-950/80 dark:text-amber-300" title="Sakit">{group.sakit} S</span>}
+                                                    {group.alpa > 0 && <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-rose-600 text-white dark:bg-rose-950/80 dark:text-rose-300" title="Alpha">{group.alpa} A</span>}
                                                 </div>
                                             </TableCell>
                                             <TableCell className="py-3.5 px-3 text-center">
@@ -1755,23 +1755,23 @@ export default function LaporanAbsensiPage() {
                         <div className="space-y-4">
                             {/* Stats Header Bar inside Modal */}
                             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center text-xs">
-                                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-[#b6f6d9] dark:border-emerald-700/80">
+                                <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-[#b6f6d9] dark:border-emerald-700/80">
                                     <span className="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400 uppercase block">Hadir</span>
                                     <strong className="text-lg font-black text-emerald-800 dark:text-emerald-200 tabular-nums">{selectedSubjectGroup.hadir}</strong>
                                 </div>
-                                <div className="p-3 rounded-xl bg-violet-50 dark:bg-violet-950/40 border-2 border-violet-200 dark:border-violet-800/70">
+                                <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-violet-950/40 border-2 border-violet-200 dark:border-violet-800/70">
                                     <span className="text-[10px] font-extrabold text-violet-700 dark:text-violet-400 uppercase block">Terlambat</span>
                                     <strong className="text-lg font-black text-violet-800 dark:text-violet-200 tabular-nums">{selectedSubjectGroup.terlambat}</strong>
                                 </div>
-                                <div className="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border-2 border-sky-200 dark:border-sky-800/70">
+                                <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-sky-950/40 border-2 border-sky-200 dark:border-sky-800/70">
                                     <span className="text-[10px] font-extrabold text-sky-700 dark:text-sky-400 uppercase block">Izin</span>
                                     <strong className="text-lg font-black text-sky-800 dark:text-sky-200 tabular-nums">{selectedSubjectGroup.izin}</strong>
                                 </div>
-                                <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-200 dark:border-amber-800/70">
+                                <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-amber-950/40 border-2 border-amber-200 dark:border-amber-800/70">
                                     <span className="text-[10px] font-extrabold text-amber-700 dark:text-amber-400 uppercase block">Sakit</span>
                                     <strong className="text-lg font-black text-amber-800 dark:text-amber-200 tabular-nums">{selectedSubjectGroup.sakit}</strong>
                                 </div>
-                                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border-2 border-rose-200 dark:border-rose-800/70">
+                                <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-rose-950/40 border-2 border-rose-200 dark:border-rose-800/70">
                                     <span className="text-[10px] font-extrabold text-rose-700 dark:text-rose-400 uppercase block">Alpha</span>
                                     <strong className="text-lg font-black text-rose-800 dark:text-rose-200 tabular-nums">{selectedSubjectGroup.alpa}</strong>
                                 </div>
@@ -1897,23 +1897,23 @@ export default function LaporanAbsensiPage() {
                     {selectedStudentGroup && (
                         <div className="space-y-4">
                             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center text-xs">
-                                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-[#b6f6d9] dark:border-emerald-700/80">
+                                <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-[#b6f6d9] dark:border-emerald-700/80">
                                     <span className="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400 uppercase block">Hadir</span>
                                     <strong className="text-lg font-black text-emerald-800 dark:text-emerald-200 tabular-nums">{selectedStudentGroup.hadir}</strong>
                                 </div>
-                                <div className="p-3 rounded-xl bg-violet-50 dark:bg-violet-950/40 border-2 border-violet-200 dark:border-violet-800/70">
+                                <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-violet-950/40 border-2 border-violet-200 dark:border-violet-800/70">
                                     <span className="text-[10px] font-extrabold text-violet-700 dark:text-violet-400 uppercase block">Terlambat</span>
                                     <strong className="text-lg font-black text-violet-800 dark:text-violet-200 tabular-nums">{selectedStudentGroup.terlambat}</strong>
                                 </div>
-                                <div className="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border-2 border-sky-200 dark:border-sky-800/70">
+                                <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-sky-950/40 border-2 border-sky-200 dark:border-sky-800/70">
                                     <span className="text-[10px] font-extrabold text-sky-700 dark:text-sky-400 uppercase block">Izin</span>
                                     <strong className="text-lg font-black text-sky-800 dark:text-sky-200 tabular-nums">{selectedStudentGroup.izin}</strong>
                                 </div>
-                                <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-200 dark:border-amber-800/70">
+                                <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-amber-950/40 border-2 border-amber-200 dark:border-amber-800/70">
                                     <span className="text-[10px] font-extrabold text-amber-700 dark:text-amber-400 uppercase block">Sakit</span>
                                     <strong className="text-lg font-black text-amber-800 dark:text-amber-200 tabular-nums">{selectedStudentGroup.sakit}</strong>
                                 </div>
-                                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border-2 border-rose-200 dark:border-rose-800/70">
+                                <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-rose-950/40 border-2 border-rose-200 dark:border-rose-800/70">
                                     <span className="text-[10px] font-extrabold text-rose-700 dark:text-rose-400 uppercase block">Alpha</span>
                                     <strong className="text-lg font-black text-rose-800 dark:text-rose-200 tabular-nums">{selectedStudentGroup.alpa}</strong>
                                 </div>
@@ -1984,7 +1984,7 @@ export default function LaporanAbsensiPage() {
 
                             <DialogBody className="flex-1 overflow-y-auto py-4 space-y-4">
                                 {/* Modal Toolbar: Search & Export */}
-                                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-emerald-50/70 border border-emerald-200/80 dark:bg-emerald-950/30 dark:border-emerald-800/60 p-3 rounded-2xl">
+                                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#F2FBF7] border border-emerald-200/80 dark:bg-emerald-950/30 dark:border-emerald-800/60 p-3 rounded-2xl">
                                     <div className="relative w-full sm:w-80">
                                         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                                         <input
@@ -2067,7 +2067,7 @@ export default function LaporanAbsensiPage() {
                                                                 </button>
                                                             </TableCell>
                                                             <TableCell className="py-3 px-4">
-                                                                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                                                                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
                                                                     {unitName}
                                                                 </span>
                                                             </TableCell>
@@ -2237,7 +2237,7 @@ export default function LaporanAbsensiPage() {
                                     </div>
                                     <div>
                                         <DialogTitle className="text-base font-black text-slate-900 dark:text-slate-100">
-                                            Export Data Absensi
+                                            Ekspor Data Absensi
                                         </DialogTitle>
                                         <DialogDescription className="text-xs text-slate-500 mt-0.5">
                                             Ekspor {rows.length} data sesuai filter aktif.
@@ -2262,7 +2262,7 @@ export default function LaporanAbsensiPage() {
                                                 type="button"
                                                 onClick={() => setExportFormat(fmt.id)}
                                                 className={`flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all cursor-pointer ${exportFormat === fmt.id
-                                                    ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 ring-2 ring-amber-500/20 font-bold'
+                                                    ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 ring-2 ring-amber-500/20 font-bold'
                                                     : 'border-emerald-200/80 dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 hover:bg-slate-100'
                                                     }`}
                                             >
@@ -2337,7 +2337,7 @@ export default function LaporanAbsensiPage() {
                                     </div>
                                     <div>
                                         <DialogTitle className="text-base font-black text-slate-900 dark:text-slate-100">
-                                            Import Data Absensi Pembelajaran
+                                            Impor Data Absensi Pembelajaran
                                         </DialogTitle>
                                         <DialogDescription className="text-xs text-slate-500 mt-0.5">
                                             Upload file spreadsheet (.csv, .xlsx, .xls) berisi data presensi siswa.
@@ -2347,9 +2347,9 @@ export default function LaporanAbsensiPage() {
                             </DialogHeader>
 
                             <DialogBody className="py-4 space-y-4">
-                                <div className="flex items-center justify-between p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+                                <div className="flex items-center justify-between p-3 rounded-xl bg-[#F2FBF7] dark:bg-sky-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
                                     <div>
-                                        <span className="text-xs font-bold text-sky-900 dark:text-sky-200 block">Template Format Import</span>
+                                        <span className="text-xs font-bold text-sky-900 dark:text-sky-200 block">Template Format Impor</span>
                                         <span className="text-xs text-sky-700 dark:text-sky-400 block">Unduh contoh template dengan header NIS, Tanggal, Status, dsb.</span>
                                     </div>
                                     <button
@@ -2399,7 +2399,7 @@ export default function LaporanAbsensiPage() {
                                 </div>
 
                                 {importError && (
-                                    <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-rose-700 dark:text-rose-300 font-medium">
+                                    <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-rose-700 dark:text-rose-300 font-medium">
                                         {importError}
                                     </div>
                                 )}
@@ -2459,7 +2459,7 @@ export default function LaporanAbsensiPage() {
                                         }
                                     }}
                                 >
-                                    {isImporting ? 'Memproses...' : 'Import Data'}
+                                    {isImporting ? 'Memproses...' : 'Impor Data'}
                                 </Button>
                             </DialogFooter>
                     </AppModal>

@@ -1,3 +1,4 @@
+import PersonAvatar from '@/components/ui/PersonAvatar'
 import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
 import HeroUiModalSelect from '@/components/ui/HeroUiModalSelect'
 import AppPagination from '../components/app/AppPagination'
@@ -817,31 +818,31 @@ export default function StudentWorshipAttendancePage() {
 
  const MODERN_CARD_TONES = {
  sky: {
- badgeBg: 'bg-sky-500/10 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300 border-sky-500/20',
+ badgeBg: 'bg-sky-600 text-white dark:bg-sky-500/20 dark:text-sky-300 border-sky-500/20',
  iconGradient: 'from-sky-500 via-blue-600 to-indigo-700 shadow-sky-500/25',
  glow: 'bg-sky-500/15 group-hover:bg-sky-500/25',
  border: 'hover:border-sky-400/60 dark:hover:border-sky-500/40',
  },
  emerald: {
- badgeBg: 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 border-emerald-500/20',
+ badgeBg: 'bg-emerald-600 text-white dark:bg-emerald-500/20 dark:text-emerald-300 border-emerald-500/20',
  iconGradient: 'from-emerald-500 via-emerald-600 to-teal-700 shadow-sm',
  glow: 'bg-emerald-500/15 group-hover:bg-emerald-500/25',
  border: 'hover:border-emerald-400/60 dark:hover:border-emerald-500/40',
  },
  amber: {
- badgeBg: 'bg-amber-500/10 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 border-amber-500/20',
+ badgeBg: 'bg-amber-500 text-white dark:bg-amber-500/20 dark:text-amber-300 border-amber-500/20',
  iconGradient: 'from-amber-500 via-orange-600 to-amber-700 shadow-sm',
  glow: 'bg-amber-500/15 group-hover:bg-amber-500/25',
  border: 'hover:border-amber-400/60 dark:hover:border-amber-500/40',
  },
  purple: {
- badgeBg: 'bg-purple-500/10 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300 border-purple-500/20',
+ badgeBg: 'bg-purple-600 text-white dark:bg-purple-500/20 dark:text-purple-300 border-purple-500/20',
  iconGradient: 'from-purple-500 via-violet-600 to-indigo-700 shadow-sm',
  glow: 'bg-purple-500/15 group-hover:bg-purple-500/25',
  border: 'hover:border-purple-400/60 dark:hover:border-purple-500/40',
  },
  rose: {
- badgeBg: 'bg-rose-500/10 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300 border-rose-500/20',
+ badgeBg: 'bg-rose-600 text-white dark:bg-rose-500/20 dark:text-rose-300 border-rose-500/20',
  iconGradient: 'from-rose-500 via-rose-600 to-red-700 shadow-sm',
  glow: 'bg-rose-500/15 group-hover:bg-rose-500/25',
  border: 'hover:border-rose-400/60 dark:hover:border-rose-500/40',
@@ -925,7 +926,7 @@ export default function StudentWorshipAttendancePage() {
  <Sparkles className="size-3 text-amber-300 animate-pulse" />
  Manajemen Presensi Ibadah Siswa
  </span>
- <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-3 py-0.5 text-xs font-bold text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
  {userUnitName}
  </span>
  </div>
@@ -1042,7 +1043,7 @@ export default function StudentWorshipAttendancePage() {
  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
  Pilih Metode Presensi Siswa
  </h3>
- <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold text-white dark:bg-emerald-950 dark:text-emerald-300">
  Interactive Mode
  </span>
  </div>
@@ -1052,7 +1053,7 @@ export default function StudentWorshipAttendancePage() {
  </div>
 
  {/* Method Switcher Buttons with Framer Motion Sliding Pill (layoutId="activeWorshipMethodBg") */}
- <div className="relative flex flex-wrap items-center gap-1.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 p-1 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
+ <div className="relative flex flex-wrap items-center gap-1.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 p-1 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
  {[
  {
  key: 'MANUAL',
@@ -1119,7 +1120,7 @@ export default function StudentWorshipAttendancePage() {
  animate={{ opacity: 1, y: 0 }}
  exit={{ opacity: 0, y: -6 }}
  transition={{ duration: 0.2 }}
- className="flex items-center justify-between rounded-xl bg-sky-50/80 p-3 text-xs dark:bg-sky-950/30 border border-sky-100 dark:border-sky-900/50"
+ className="flex items-center justify-between rounded-xl bg-[#F2FBF7] p-3 text-xs dark:bg-sky-950/30 border border-sky-100 dark:border-sky-900/50"
  >
  <div className="flex items-center gap-2">
  <CheckCircle className="h-4 w-4 text-sky-600 shrink-0" />
@@ -1137,7 +1138,7 @@ export default function StudentWorshipAttendancePage() {
  animate={{ opacity: 1, y: 0 }}
  exit={{ opacity: 0, y: -6 }}
  transition={{ duration: 0.2 }}
- className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 rounded-xl bg-indigo-50/80 p-3 text-xs dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50"
+ className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 rounded-xl bg-[#F2FBF7] p-3 text-xs dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50"
  >
  <div className="flex items-center gap-2">
  <Camera className="h-4 w-4 text-indigo-600 shrink-0" />
@@ -1167,7 +1168,7 @@ export default function StudentWorshipAttendancePage() {
  animate={{ opacity: 1, y: 0 }}
  exit={{ opacity: 0, y: -6 }}
  transition={{ duration: 0.2 }}
- className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 rounded-xl bg-emerald-50/80 p-3 text-xs dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50"
+ className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 rounded-xl bg-[#F2FBF7] p-3 text-xs dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50"
  >
  <div className="flex items-center gap-2">
  <Wifi className="h-4 w-4 text-emerald-600 shrink-0 animate-pulse" />
@@ -1197,7 +1198,7 @@ export default function StudentWorshipAttendancePage() {
  <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] shadow-md shadow-emerald-500/10 overflow-hidden">
  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between px-4 py-3.5 sm:px-6 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border-b border-emerald-200/90 dark:border-emerald-800/60">
  <div className="flex items-center gap-3">
- <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs">
+ <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs">
  <CalendarDays className="h-5 w-5" />
  </div>
  <div>
@@ -1209,7 +1210,7 @@ export default function StudentWorshipAttendancePage() {
  </p>
  </div>
  </div>
- <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/90 dark:bg-emerald-950/80 border border-emerald-200/80 dark:border-emerald-800/80 px-3 py-1 text-xs font-extrabold text-emerald-800 dark:text-emerald-300 self-start sm:self-auto shrink-0">
+ <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 dark:bg-emerald-950/80 border border-emerald-200/80 dark:border-emerald-800/80 px-3 py-1 text-xs font-extrabold text-white dark:text-emerald-300 self-start sm:self-auto shrink-0">
  <span>Total:</span>
  <span>{sessions.length} Sesi</span>
  </div>
@@ -1236,7 +1237,7 @@ export default function StudentWorshipAttendancePage() {
  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-black text-sm shadow-xs transition-colors ${
  isSelected
  ? 'bg-emerald-600 text-white border border-emerald-500'
- : 'bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300'
+ : 'bg-[#F2FBF7] text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300'
  }`}
  >
  {sess.template?.nama?.charAt(0) || 'S'}
@@ -1249,8 +1250,8 @@ export default function StudentWorshipAttendancePage() {
  <span
  className={`rounded-full px-2 py-0.5 text-[9px] font-black ${
  isWajib
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
- : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
+ : 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300'
  }`}
  >
  {isWajib ? 'Wajib' : 'Sunnah'}
@@ -1293,7 +1294,7 @@ export default function StudentWorshipAttendancePage() {
  handleOpenAttendingModal('hadir')
  }}
  className={`rounded-full px-2.5 py-0.5 text-[10px] font-black transition-all hover:scale-105 active:scale-95 cursor-pointer ${
- isSelected ? 'bg-emerald-600 text-white shadow-xs' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ isSelected ? 'bg-emerald-600 text-white shadow-xs' : 'bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300'
  }`}
  >
  {countHadir}/{totalStudents} Siswa (Lihat Siswa)
@@ -1324,7 +1325,7 @@ export default function StudentWorshipAttendancePage() {
  </h3>
  <button
  onClick={() => handleOpenEditSessionModal(selectedSession)}
- className="inline-flex items-center gap-1 rounded-lg bg-sky-50 border border-sky-200/80 px-2.5 py-1 text-xs font-bold text-sky-700 shadow-2xs transition-all hover:bg-sky-100 hover:scale-105 active:scale-95 dark:bg-sky-950/50 dark:border-sky-800 dark:text-sky-300"
+ className="inline-flex items-center gap-1 rounded-lg bg-[#F2FBF7] border border-sky-200/80 px-2.5 py-1 text-xs font-bold text-sky-700 shadow-2xs transition-all hover:bg-sky-100 hover:scale-105 active:scale-95 dark:bg-sky-950/50 dark:border-sky-800 dark:text-sky-300"
  >
  <Edit className="h-3.5 w-3.5 text-sky-600" />
  <span>Ubah Jam Manual</span>
@@ -1367,7 +1368,7 @@ export default function StudentWorshipAttendancePage() {
  {/* HeroUI Standard Action Buttons: Import, Export, Cetak (Printer) */}
  <SquircleActionButton
  variant="import"
- label="Import Data Presensi"
+ label="Impor Data Presensi"
  onClick={() => toastInfo('Import Presensi', 'Membuka dialog import presensi masal...')}
  />
  <SquircleActionButton
@@ -1483,7 +1484,7 @@ export default function StudentWorshipAttendancePage() {
  setVerifyNotes(student.notes || '')
  setShowVerifyModal(true)
  }}
- className={`transition-all hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 cursor-pointer ${student.selected ? 'bg-emerald-50/60 dark:bg-emerald-950/30' : ''}`}
+ className={`transition-all hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 cursor-pointer ${student.selected ? 'bg-[#F2FBF7] dark:bg-emerald-950/30' : ''}`}
  >
  {worshipMethod === 'MANUAL' && (
  <TableCell className="px-4 py-3.5 text-center" onClick={(e) => e.stopPropagation()}>
@@ -1497,7 +1498,7 @@ export default function StudentWorshipAttendancePage() {
  )}
  <TableCell className="px-4 sm:px-6 py-3.5 font-semibold text-slate-900 dark:text-white">
  <div className="flex items-center gap-2.5">
- <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 font-bold text-xs dark:bg-emerald-950 dark:text-emerald-300 shrink-0">
+ <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600 text-white font-bold text-xs dark:bg-emerald-950 dark:text-emerald-300 shrink-0">
  {student.name.charAt(0)}
  </div>
  <div>
@@ -1520,22 +1521,22 @@ export default function StudentWorshipAttendancePage() {
  </TableCell>
  <TableCell className="hidden sm:table-cell px-4 py-3.5 text-slate-600 dark:text-slate-300 font-mono">{student.nisn}</TableCell>
  <TableCell className="hidden md:table-cell px-4 py-3.5">
- <span className="rounded-lg bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300">
+ <span className="rounded-lg bg-emerald-600 border border-emerald-200/80 px-2.5 py-1 text-[10px] font-semibold text-white dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300">
  {student.class_name}
  </span>
  </TableCell>
  <TableCell className="px-4 py-3.5">
  <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
  student.status === 'hadir_berjamaah'
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
  : student.status === 'masbuk'
- ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+ ? 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300'
  : student.status === 'uzur_sakit'
- ? 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300'
+ ? 'bg-violet-600 text-white dark:bg-purple-950 dark:text-purple-300'
  : student.status === 'izin'
- ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'
+ ? 'bg-sky-600 text-white dark:bg-sky-950 dark:text-sky-300'
  : student.status === 'alpa'
- ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
+ ? 'bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300'
  : 'bg-slate-100 text-slate-600 dark:bg-sky-950/60 dark:text-sky-300'
  }`}>
  {student.status === 'hadir_berjamaah' && 'Hadir Berjamaah'}
@@ -1790,7 +1791,7 @@ export default function StudentWorshipAttendancePage() {
  <div className="space-y-4">
 
  <div className="space-y-3.5 text-xs">
- <div className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-3 dark:border-emerald-900/40 dark:bg-emerald-950/20">
+ <div className="rounded-xl border border-emerald-100 bg-[#F2FBF7] p-3 dark:border-emerald-900/40 dark:bg-emerald-950/20">
  <p className="font-bold text-slate-900 dark:text-white">{selectedStudentForVerify.name}</p>
  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
  NISN: {selectedStudentForVerify.nisn} • Kelas: {selectedStudentForVerify.class_name}
@@ -1944,7 +1945,7 @@ export default function StudentWorshipAttendancePage() {
  <div className="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
 
  {/* Filter Tabs & Search Bar */}
- <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-emerald-50/70 p-3 rounded-xl dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-[#F2FBF7] p-3 rounded-xl dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
  {/* Status Filter Buttons */}
  <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold">
  {[
@@ -1984,14 +1985,14 @@ export default function StudentWorshipAttendancePage() {
  <button
  onClick={handlePrintModalTable}
  title="Cetak Data Presensi Modal"
- className="p-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 hover:bg-sky-100 transition-all dark:bg-sky-950 dark:border-sky-800 dark:text-sky-300 shrink-0"
+ className="p-2 rounded-xl bg-[#F2FBF7] border border-sky-200 text-sky-700 hover:bg-sky-100 transition-all dark:bg-sky-950 dark:border-sky-800 dark:text-sky-300 shrink-0"
  >
  <Printer className="size-4" />
  </button>
  <button
  onClick={handleDownloadPdfModalTable}
  title="Unduh PDF Data Modal"
- className="p-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 hover:bg-amber-100 transition-all dark:bg-amber-950 dark:border-amber-800 dark:text-amber-300 shrink-0"
+ className="p-2 rounded-xl bg-[#F2FBF7] border border-amber-200 text-amber-700 hover:bg-amber-100 transition-all dark:bg-amber-950 dark:border-amber-800 dark:text-amber-300 shrink-0"
  >
  <Download className="size-4" />
  </button>
@@ -2024,11 +2025,13 @@ export default function StudentWorshipAttendancePage() {
  
  <td className="p-3">
  <div className="flex items-center gap-2.5">
- <Avatar size="sm" status="online">
- <AvatarFallback className="bg-emerald-100 font-extrabold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
- {st.name.substring(0, 2).toUpperCase()}
- </AvatarFallback>
- </Avatar>
+ <PersonAvatar
+ src={st.photo_url || st.avatar_url || st.foto}
+ name={st.name || 'Siswa'}
+ gender={st.jenis_kelamin || st.gender}
+ category="student"
+ size="sm"
+ />
  <div>
  <p className="font-bold text-slate-900 dark:text-white">{st.name}</p>
  <p className="text-[10px] text-slate-400">NISN: {st.nisn}</p>

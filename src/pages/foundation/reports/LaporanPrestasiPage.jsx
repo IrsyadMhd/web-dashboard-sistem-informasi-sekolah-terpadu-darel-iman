@@ -58,12 +58,7 @@ import {
 } from '../../../components/common'
 
 // HeroUI Core Components
-import {
-  Avatar,
-  AvatarImage,
-  AvatarFallback,
-  AvatarBadge
-} from '../../../components/ui/avatar'
+import { PersonAvatar, AppBadge, AppButton } from '../../../components/app'
 import {
   Badge
 } from '../../../components/ui/badge'
@@ -85,15 +80,6 @@ import {
   AlertIndicator,
   AlertTitle
 } from '../../../components/ui/alert'
-import {
-  Dialog,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogBody,
-  DialogFooter,
-  DialogClose
-} from '../../../components/ui/dialog'
 import AppPagination from '../../../components/app/AppPagination'
 import {
   Pagination
@@ -133,11 +119,11 @@ import {
 import AppModal from '@/components/app/AppModal'
 
 const CATEGORY_COLORS = {
-  tahfizh: { bg: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60', badgeColor: 'emerald' },
-  santri: { bg: 'bg-cyan-50 text-cyan-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-cyan-950/40 dark:text-cyan-300 dark:border-emerald-800/60', badgeColor: 'cyan' },
-  olahraga: { bg: 'bg-amber-50 text-amber-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 dark:border-emerald-800/60', badgeColor: 'warning' },
-  lomba: { bg: 'bg-purple-50 text-purple-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/40 dark:text-purple-300 dark:border-emerald-800/60', badgeColor: 'purple' },
-  akademik: { bg: 'bg-rose-50 text-rose-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 dark:border-emerald-800/60', badgeColor: 'pink' },
+  tahfizh: { bg: 'bg-emerald-600 text-white border-emerald-700', badgeColor: 'emerald' },
+  santri: { bg: 'bg-teal-600 text-white border-teal-700', badgeColor: 'cyan' },
+  olahraga: { bg: 'bg-amber-500 text-white border-amber-600', badgeColor: 'warning' },
+  lomba: { bg: 'bg-purple-600 text-white border-purple-700', badgeColor: 'purple' },
+  akademik: { bg: 'bg-rose-600 text-white border-rose-700', badgeColor: 'pink' },
 }
 
 const TINGKAT_BADGES = {
@@ -153,8 +139,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -169,8 +155,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -185,8 +171,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -201,8 +187,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -217,8 +203,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white border border-indigo-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white border border-indigo-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -233,8 +219,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -249,8 +235,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -265,8 +251,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -281,8 +267,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -297,8 +283,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -313,8 +299,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-slate-600 text-white border border-slate-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-slate-600 text-white border border-slate-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -554,6 +540,14 @@ export function LaporanPrestasiPage() {
     ]
 
   const unitComparisonData = charts?.unit_comparison || []
+  const resolvedUnitLabel =
+    report?.unit_name ||
+    user?.education_unit_name ||
+    user?.education_unit?.name ||
+    user?.employee?.unit?.name ||
+    user?.unit_name ||
+    user?.unit?.name ||
+    'Unit Pendidikan'
 
   return (
     <PageContainer maxW="7xl" className="space-y-6 pb-12">
@@ -585,12 +579,12 @@ export function LaporanPrestasiPage() {
           description={
             isFoundationRole
               ? (report?.description || 'Rekapitulasi capaian prestasi siswa per Unit Pendidikan, Kepala Sekolah, dan Divisi Pendidikan dengan profil avatar siswa & kartu apresiasi.')
-              : `Capaian dan rekapitulasi prestasi siswa di lingkungan ${report?.unit_name || 'unit pendidikan'} terintegrasi data yayasan.`
+              : `Capaian dan rekapitulasi prestasi siswa di lingkungan ${resolvedUnitLabel} terintegrasi data yayasan.`
           }
           icon={Trophy}
           roleBadge={{ text: isFoundationRole ? 'Laporan Prestasi Siswa Yayasan' : 'Laporan Prestasi Siswa Unit', icon: Sparkles }}
           chips={[
-            ...(!isFoundationRole ? [report?.unit_name || user?.unit_name || user?.unit?.name || 'Unit Pendidikan'] : []),
+            ...(!isFoundationRole ? [resolvedUnitLabel] : []),
             `Periode: ${report?.period?.label || 'Tahun Berjalan'}`,
           ]}
           actions={
@@ -613,10 +607,12 @@ export function LaporanPrestasiPage() {
           {
             label: 'Total Prestasi',
             value: new Intl.NumberFormat('id-ID').format(summary.total_prestasi || 0),
-            subtitle: isFoundationRole ? 'Tercatat di sistem yayasan' : `Tercatat di unit ${report?.unit_name || 'sekolah'}`,
+            subtitle: isFoundationRole
+              ? 'Tercatat di sistem yayasan'
+              : `Tercatat di ${resolvedUnitLabel}`,
             icon: Trophy,
             tone: 'emerald',
-            percent: '100%',
+            percent: summary.total_prestasi > 0 ? '100%' : '0%',
             onClick: () => {
               handleFilterChange('jenis_prestasi', 'all')
               handleFilterChange('tingkat_prestasi', 'all')
@@ -703,8 +699,7 @@ export function LaporanPrestasiPage() {
                 </p>
               </div>
 
-              <div className={`flex items-center justify-between text-xs font-bold pt-2.5 mt-3 border-t ${t.divider}`}>
-                <span className={`font-bold leading-tight truncate flex-1 ${t.sub}`}>{subtitle}</span>
+              <div className={`flex items-center justify-end text-xs font-bold pt-2.5 mt-3 border-t ${t.divider}`}>
                 <span className={`inline-flex items-center gap-1 font-extrabold group-hover:translate-x-0.5 transition-transform ${t.cta}`}>
                   Filter &rarr;
                 </span>
@@ -724,14 +719,6 @@ export function LaporanPrestasiPage() {
                 <Filter className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 Filter Laporan Prestasi
               </h3>
-              <button
-                type="button"
-                onClick={handleResetFilters}
-                className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer flex items-center gap-1"
-              >
-                <RotateCcw className="h-3 w-3" />
-                Reset Filter
-              </button>
             </div>
 
             <div className="space-y-3">
@@ -783,15 +770,15 @@ export function LaporanPrestasiPage() {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="w-full flex items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300 cursor-pointer transition-colors"
+              className="w-full flex items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-2 text-xs font-bold text-emerald-800 hover:bg-emerald-500/10 dark:bg-emerald-950/50 dark:text-emerald-300 cursor-pointer transition-colors"
             >
-              <RotateCcw className="h-3.5 w-3.5" /> Reset Filter Laporan
+              <RotateCcw className="h-3.5 w-3.5" /> Atur Ulang Filter Laporan
             </button>
           </div>
         </div>
 
-        {/* Col 2: Grafik Tren / Tingkat Prestasi (Jika Yayasan: Perbandingan per Unit; Jika Kepsek: Distribusi Tingkat di Unit) */}
-        <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+        {/* Col 2: Grafik Tren / Tingkat Prestasi */}
+        <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-card-dark p-5">
           <div className="relative z-10 h-full flex flex-col justify-between">
             <div className="flex items-center justify-between mb-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-2.5">
               <div>
@@ -799,12 +786,12 @@ export function LaporanPrestasiPage() {
                   {isFoundationRole ? 'Perbandingan Prestasi per Unit' : 'Sebaran Prestasi per Tingkat'}
                 </h4>
                 <p className="text-xs text-slate-400">
-                  {isFoundationRole ? 'Total prestasi per satuan pendidikan' : `Capaian kejuaraan di ${report?.unit_name || 'unit sekolah'}`}
+                  {isFoundationRole ? 'Total prestasi per satuan pendidikan' : `Capaian kejuaraan di ${resolvedUnitLabel}`}
                 </p>
               </div>
-              <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+              <AppBadge variant="primary" size="xs">
                 {isFoundationRole ? 'Unit Rekap' : 'Tingkat'}
-              </span>
+              </AppBadge>
             </div>
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -832,16 +819,16 @@ export function LaporanPrestasiPage() {
         </div>
 
         {/* Col 3: Grafik Donut Komposisi Kategori Prestasi (PieChart) */}
-        <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433]">
+        <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-card-dark p-5">
           <div className="relative z-10 h-full flex flex-col justify-between">
             <div className="flex items-center justify-between mb-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-2.5">
               <div>
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white">Komposisi Bidang Prestasi</h4>
                 <p className="text-xs text-slate-400">Persentase sebaran kategori</p>
               </div>
-              <span className="rounded-lg bg-purple-50 px-2 py-0.5 text-[10px] font-bold text-purple-700 dark:bg-purple-950 dark:text-purple-300">
+              <AppBadge variant="purple" size="xs">
                 Kategori
-              </span>
+              </AppBadge>
             </div>
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -878,12 +865,12 @@ export function LaporanPrestasiPage() {
                 <Sparkles className="h-5 w-5 text-amber-500 animate-pulse" />
                 {isFoundationRole
                   ? 'Siswa Berprestasi Utama per Unit Pendidikan'
-                  : `Siswa Berprestasi Utama (${report?.unit_name || user?.unit_name || user?.unit?.name || 'Unit Pendidikan'})`}
+                  : `Siswa Berprestasi Utama (${resolvedUnitLabel})`}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {isFoundationRole
                   ? 'Kartu apresiasi siswa penerima nilai prestasi tertinggi dari masing-masing unit pendidikan yayasan.'
-                  : `Kartu apresiasi siswa penerima nilai prestasi tertinggi di lingkungan ${report?.unit_name || 'unit pendidikan'}.`}
+                  : `Kartu apresiasi siswa penerima nilai prestasi tertinggi di lingkungan ${resolvedUnitLabel}.`}
               </p>
             </div>
             <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
@@ -927,12 +914,14 @@ export function LaporanPrestasiPage() {
 
                   <CardContent className="space-y-3 pt-1">
                     <div className="flex items-center gap-3">
-                      <Avatar size="lg" status="online">
-                        {card.avatar_url && <AvatarImage src={card.avatar_url} alt={card.full_name} />}
-                        <AvatarFallback className="bg-emerald-100 font-black text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
-                          {initials}
-                        </AvatarFallback>
-                      </Avatar>
+                      <PersonAvatar
+                        src={card.avatar_url}
+                        name={card.full_name}
+                        gender={card.gender || card.jenis_kelamin}
+                        category="student"
+                        size="lg"
+                        className="shrink-0"
+                      />
                       <div className="min-w-0 flex-1">
                         <h4 className=" text-sm font-extrabold text-slate-900 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-400">
                           {card.full_name}
@@ -943,17 +932,13 @@ export function LaporanPrestasiPage() {
                       </div>
                     </div>
 
-                    <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 p-2.5 dark:border-emerald-800/60 dark:bg-slate-800/50">
+                    <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-2.5 dark:bg-slate-800/50">
                       <p className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">
                         {card.nama_prestasi}
                       </p>
                       <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px]">
-                        <span className="rounded-md bg-emerald-100 px-2 py-0.5 font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                          {card.badge_kategori}
-                        </span>
-                        <span className="rounded-md bg-amber-100 px-2 py-0.5 font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                          {card.tingkat_prestasi}
-                        </span>
+                        <AppBadge variant="success" size="xs">{card.badge_kategori}</AppBadge>
+                        <AppBadge variant="warning" size="xs">{card.tingkat_prestasi}</AppBadge>
                       </div>
                     </div>
                   </CardContent>
@@ -962,7 +947,7 @@ export function LaporanPrestasiPage() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="w-full justify-between text-xs font-bold text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/50 cursor-pointer"
+                      className="w-full justify-between text-xs font-bold text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-400 cursor-pointer"
                       onClick={() => handleOpenStudentDetail(card)}
                     >
                       <span>Lihat Profil Prestasi</span>
@@ -979,31 +964,31 @@ export function LaporanPrestasiPage() {
       {/* ── 5. MASTER DATATABLE CONTAINER (EMERALD STANDAR BENCHMARK) ── */}
       <section id="tabel-laporan-prestasi" className="scroll-mt-6 relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-card-dark">
         {/* Toolbar Header Baris 1: Tab Switcher & Squircle Action Buttons */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-900/50 p-5 dark:border-emerald-800/60">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-slate-900/50 p-5">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                 <Award className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
                 {isFoundationRole
                   ? 'Rekapitulasi & Daftar Rinci Prestasi Siswa'
-                  : `Daftar Siswa Berprestasi (${report?.unit_name || user?.unit_name || user?.unit?.name || 'Unit Pendidikan'})`}
+                  : `Daftar Siswa Berprestasi (${resolvedUnitLabel})`}
               </h3>
-              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+              <AppBadge variant="primary">
                 {meta?.total || (details || []).length} Data
-              </span>
+              </AppBadge>
             </div>
             <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
               {isFoundationRole
                 ? 'Pusat data individual prestasi, perbandingan unit, dan laporan kepala sekolah terverifikasi yayasan.'
-                : `Pusat data individual prestasi siswa terverifikasi di lingkungan ${report?.unit_name || 'unit pendidikan'}.`}
+                : `Pusat data individual prestasi siswa terverifikasi di lingkungan ${resolvedUnitLabel}.`}
             </p>
           </div>
 
-          {/* Action Buttons: Export Excel, Pratinjau, Cetak PDF */}
-          <div className="flex items-center gap-2 flex-nowrap shrink-0 overflow-visible py-1">
+          {/* Action Buttons: Ekspor Excel, Pratinjau, Cetak PDF */}
+          <div className="flex items-center gap-2 flex-wrap shrink-0 overflow-visible py-1">
             <SquircleActionButton
               variant="export"
-              label="Export Data Excel (.xlsx)"
+              label="Ekspor Data Excel (.xlsx)"
               onClick={() => setIsExportOpen(true)}
             />
             <SquircleActionButton
@@ -1022,13 +1007,13 @@ export function LaporanPrestasiPage() {
         </div>
 
         {/* Toolbar Baris 2: Search Debounced + Tab Switcher */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 bg-slate-50/50 dark:bg-slate-900/50 border-b border-emerald-200/80 dark:border-emerald-800/60">
-          {/* Tab View Selector: Hanya aktif untuk Yayasan. Untuk Kepala Sekolah, cangkupan eksklusif pada unitnya sendiri */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 bg-[#F2FBF7] dark:bg-slate-900/50 border-b border-emerald-200/80 dark:border-emerald-800/60">
+          {/* Tab View Selector */}
           {isFoundationRole ? (
             <div
               role="tablist"
               aria-label="Tab View Laporan Prestasi"
-              className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 overflow-x-auto no-scrollbar max-w-full shrink-0 shadow-2xs"
+              className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-white dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 overflow-x-auto no-scrollbar max-w-full shrink-0 shadow-2xs"
             >
               <button
                 type="button"
@@ -1037,7 +1022,7 @@ export function LaporanPrestasiPage() {
                 onClick={() => setActiveTab('unit')}
                 className={`inline-flex items-center justify-center text-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border ${activeTab === 'unit'
                   ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                  : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+                  : 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-500/10 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                   }`}
               >
                 <Building2 className="h-3.5 w-3.5" />
@@ -1051,7 +1036,7 @@ export function LaporanPrestasiPage() {
                 onClick={() => setActiveTab('kepsek')}
                 className={`inline-flex items-center justify-center text-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border ${activeTab === 'kepsek'
                   ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                  : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+                  : 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-500/10 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                   }`}
               >
                 <UserCheck className="h-3.5 w-3.5" />
@@ -1065,7 +1050,7 @@ export function LaporanPrestasiPage() {
                 onClick={() => setActiveTab('divisi')}
                 className={`inline-flex items-center justify-center text-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border ${activeTab === 'divisi'
                   ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                  : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+                  : 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-500/10 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                   }`}
               >
                 <Layers className="h-3.5 w-3.5" />
@@ -1079,7 +1064,7 @@ export function LaporanPrestasiPage() {
                 onClick={() => setActiveTab('details')}
                 className={`inline-flex items-center justify-center text-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 select-none active:scale-95 border ${activeTab === 'details'
                   ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                  : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+                  : 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-500/10 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                   }`}
               >
                 <Users className="h-3.5 w-3.5" />
@@ -1088,9 +1073,9 @@ export function LaporanPrestasiPage() {
             </div>
           ) : (
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-100/90 dark:bg-emerald-950/80 px-3 py-1.5 text-xs font-black text-emerald-800 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
-                <Building2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                Cakupan Unit: {report?.unit_name || user?.unit_name || user?.unit?.name || 'Unit Pendidikan'}
+              <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-black text-white shadow-xs">
+                <Building2 className="h-3.5 w-3.5 text-white" />
+                Cakupan Unit: {resolvedUnitLabel}
               </span>
             </div>
           )}
@@ -1129,8 +1114,8 @@ export function LaporanPrestasiPage() {
               <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 text-xs">
                 {(unit_recaps || []).map((u) => (
                   <TableRow key={u.unit_id} className="transition hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30">
-                    <TableCell className="py-3 px-4 font-extrabold text-slate-900 dark:text-emerald-600">
-                      <span className="mr-2 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                    <TableCell className="py-3 px-4 font-extrabold text-slate-900 dark:text-white">
+                      <span className="mr-2 rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
                         {u.unit_code}
                       </span>
                       {u.unit_name}
@@ -1152,12 +1137,13 @@ export function LaporanPrestasiPage() {
                     <TableCell className="py-3 px-4">
                       {u.top_student ? (
                         <div className="flex items-center gap-2">
-                          <Avatar size="xs">
-                            {u.top_student.avatar_url && <AvatarImage src={u.top_student.avatar_url} alt={u.top_student.full_name} />}
-                            <AvatarFallback className="bg-emerald-100 text-[10px] text-emerald-800">
-                              {u.top_student.full_name[0]}
-                            </AvatarFallback>
-                          </Avatar>
+                          <PersonAvatar
+                            src={u.top_student.avatar_url}
+                            name={u.top_student.full_name}
+                            gender={u.top_student.gender || u.top_student.jenis_kelamin}
+                            category="student"
+                            size="xs"
+                          />
                           <span className="truncate text-xs font-bold text-slate-800 dark:text-slate-200">
                             {u.top_student.full_name}
                           </span>
@@ -1169,7 +1155,7 @@ export function LaporanPrestasiPage() {
                   </TableRow>
                 ))}
                 {unit_recaps_total && (
-                  <TableRow className="bg-emerald-50/80 font-black text-emerald-950 dark:bg-emerald-950/60 dark:text-emerald-200 border-t-2 border-emerald-300">
+                  <TableRow className="bg-[#F2FBF7] font-black text-emerald-950 dark:bg-emerald-950/60 dark:text-emerald-200 border-t-2 border-emerald-300">
                     <TableCell className="py-3 px-4" colSpan={2}>{unit_recaps_total.unit_name}</TableCell>
                     <TableCell className="py-3 px-4 text-right text-sm font-black text-emerald-700 dark:text-emerald-300">{unit_recaps_total.total_prestasi}</TableCell>
                     <TableCell className="py-3 px-4 text-right">{unit_recaps_total.siswa_berprestasi_count}</TableCell>
@@ -1203,9 +1189,9 @@ export function LaporanPrestasiPage() {
               <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40 text-xs">
                 {(kepala_sekolah_recaps || []).map((k) => (
                   <TableRow key={k.unit_id} className="transition hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30">
-                    <TableCell className="py-3 px-4 font-extrabold text-slate-900 dark:text-emerald-600">
+                    <TableCell className="py-3 px-4 font-extrabold text-slate-900 dark:text-white">
                       <div className="flex items-center gap-2">
-                        <div className="rounded-full bg-emerald-100 p-1.5 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                        <div className="rounded-full bg-emerald-600 p-1.5 text-white shadow-xs">
                           <UserCheck className="h-4 w-4" />
                         </div>
                         <span>{k.kepala_sekolah_name}</span>
@@ -1239,7 +1225,7 @@ export function LaporanPrestasiPage() {
         {isFoundationRole && activeTab === 'divisi' && (
           <div className="p-6 space-y-6">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/20 p-5 dark:border-emerald-800/60 dark:bg-slate-800/40">
+              <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-5 dark:bg-slate-800/40">
                 <h4 className="text-xs font-extrabold text-slate-800 dark:text-slate-200 mb-3">
                   Distribusi Prestasi Berdasarkan Kategori
                 </h4>
@@ -1266,7 +1252,7 @@ export function LaporanPrestasiPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/20 p-5 dark:border-emerald-800/60 dark:bg-slate-800/40">
+              <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-5 dark:bg-slate-800/40">
                 <h4 className="text-xs font-extrabold text-slate-800 dark:text-slate-200 mb-3">
                   Perbandingan Total Prestasi per Unit Pendidikan
                 </h4>
@@ -1291,12 +1277,12 @@ export function LaporanPrestasiPage() {
 
         {/* ── SUB-VIEW TAB 4 / DEFAULT: DAFTAR RINCI SISWA (UNTUK KEPALA SEKOLAH ATAU TAB DETAILS YAYASAN) ── */}
         {(!isFoundationRole || activeTab === 'details') && (
-          <div className="border-t border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60">
-            <div className="p-4 bg-emerald-50/30 dark:bg-emerald-950/20 flex items-center justify-between">
+          <div className="border-t border-emerald-200/80 dark:border-emerald-800/60">
+            <div className="p-4 bg-[#F2FBF7] dark:bg-emerald-950/20 flex items-center justify-between">
               <h4 className="text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
                 {isFoundationRole
                   ? 'Daftar Rinci Profil Prestasi Siswa Terverifikasi'
-                  : `Daftar Rinci Profil Prestasi Siswa (${report?.unit_name || user?.unit_name || user?.unit?.name || 'Unit Pendidikan'})`}
+                  : `Daftar Rinci Profil Prestasi Siswa (${resolvedUnitLabel})`}
               </h4>
               <span className="text-xs font-bold text-slate-500">
                 Halaman {meta?.current_page || 1} dari {meta?.last_page || 1}
@@ -1328,15 +1314,17 @@ export function LaporanPrestasiPage() {
                         key={row.id}
                         className="transition hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30"
                       >
-                        {/* Student Profil with HeroUI Avatar */}
+                        {/* Student Profil with PersonAvatar */}
                         <TableCell className="py-3 px-4">
                           <div className="flex items-center gap-3">
-                            <Avatar size="md" status="online">
-                              {row.avatar_url && <AvatarImage src={row.avatar_url} alt={row.student_name} />}
-                              <AvatarFallback className="bg-emerald-100 font-extrabold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                                {initials}
-                              </AvatarFallback>
-                            </Avatar>
+                            <PersonAvatar
+                              src={row.avatar_url}
+                              name={row.student_name}
+                              gender={row.gender || row.jenis_kelamin}
+                              category="student"
+                              size="md"
+                              className="shrink-0"
+                            />
                             <div className="min-w-0">
                               <span className="block font-extrabold text-slate-900 dark:text-white">
                                 {row.student_name}
@@ -1367,8 +1355,8 @@ export function LaporanPrestasiPage() {
                             </div>
                           ) : (
                             <div>
-                              <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-extrabold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                                <GraduationCap className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                              <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-extrabold text-white shadow-xs">
+                                <GraduationCap className="h-3.5 w-3.5 text-white" />
                                 {row.class_name}
                               </span>
                             </div>
@@ -1457,41 +1445,28 @@ export function LaporanPrestasiPage() {
       {isDetailModalOpen && selectedStudentDetail && (
         <AppModal
           isOpen={isDetailModalOpen}
-          onOpenChange={setIsDetailModalOpen}
-          modalClassName="z-[70] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5"
-          className="w-full max-w-xl"
+          onClose={() => setIsDetailModalOpen(false)}
+          title="Profil Prestasi Siswa"
+          description="Detail biodata dan riwayat pencapaian prestasi siswa terverifikasi di bawah Yayasan."
+          icon={Trophy}
+          maxWidth="max-w-xl"
+          zIndex={70}
+          footer={
+            <AppButton variant="secondary" size="sm" onClick={() => setIsDetailModalOpen(false)}>
+              Tutup Profil
+            </AppButton>
+          }
         >
-          <DialogHeader>
-            <div className="flex items-center gap-3">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
-                <Trophy className="h-5 w-5 text-white" />
-              </div>
-              <div>
-                <DialogTitle className="text-base font-black text-slate-900 dark:text-emerald-600">
-                  Profil Prestasi Siswa
-                </DialogTitle>
-                <DialogDescription className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Detail biodata dan riwayat pencapaian prestasi siswa terverifikasi di bawah Yayasan.
-                </DialogDescription>
-              </div>
-            </div>
-          </DialogHeader>
-
-          <DialogBody className="space-y-4 py-4 text-xs">
-            <div className="flex items-center gap-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 p-4 dark:border-emerald-800/60 dark:bg-slate-800/60">
-              <Avatar size="xl" status="online">
-                {selectedStudentDetail.student?.avatar_url && (
-                  <AvatarImage
-                    src={selectedStudentDetail.student.avatar_url}
-                    alt={selectedStudentDetail.student.full_name}
-                  />
-                )}
-                <AvatarFallback className="bg-emerald-200 text-xl font-black text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100">
-                  {selectedStudentDetail.student?.full_name
-                    ? selectedStudentDetail.student.full_name.slice(0, 2).toUpperCase()
-                    : 'SW'}
-                </AvatarFallback>
-              </Avatar>
+          <div className="space-y-4 text-xs">
+            <div className="flex items-center gap-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-4 dark:bg-slate-800/60">
+              <PersonAvatar
+                src={selectedStudentDetail.student?.avatar_url}
+                name={selectedStudentDetail.student?.full_name || selectedStudentDetail.student_name}
+                gender={selectedStudentDetail.student?.gender || selectedStudentDetail.gender}
+                category="student"
+                size="detail"
+                className="shrink-0"
+              />
               <div className="min-w-0 flex-1">
                 <h4 className="text-sm font-black text-slate-900 dark:text-white">
                   {selectedStudentDetail.student?.full_name || selectedStudentDetail.student_name}
@@ -1506,25 +1481,25 @@ export function LaporanPrestasiPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 p-3 dark:border-emerald-800/60 dark:bg-slate-800/40">
+              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3 dark:bg-slate-800/40">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Nama Prestasi</span>
                 <span className="mt-0.5 block font-extrabold text-slate-800 dark:text-slate-200">
                   {selectedStudentDetail.nama_prestasi}
                 </span>
               </div>
-              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 p-3 dark:border-emerald-800/60 dark:bg-slate-800/40">
+              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3 dark:bg-slate-800/40">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tingkat Prestasi</span>
                 <span className="mt-0.5 block font-extrabold text-slate-800 dark:text-slate-200">
                   {selectedStudentDetail.tingkat_prestasi}
                 </span>
               </div>
-              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 p-3 dark:border-emerald-800/60 dark:bg-slate-800/40">
+              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3 dark:bg-slate-800/40">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Kategori / Bidang</span>
                 <span className="mt-0.5 block font-extrabold text-slate-800 dark:text-slate-200">
                   {selectedStudentDetail.jenis_prestasi}
                 </span>
               </div>
-              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50 p-3 dark:border-emerald-800/60 dark:bg-slate-800/40">
+              <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-3 dark:bg-slate-800/40">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tanggal Diperoleh</span>
                 <span className="mt-0.5 block font-mono font-bold text-slate-800 dark:text-slate-200">
                   {selectedStudentDetail.tanggal_prestasi || selectedStudentDetail.tanggal_prestasi_formatted || '-'}
@@ -1532,28 +1507,20 @@ export function LaporanPrestasiPage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl bg-emerald-50 p-3 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-              <span className="text-xs font-extrabold text-emerald-900 dark:text-emerald-200">Total Nilai Poin Prestasi</span>
-              <span className="text-lg font-black text-emerald-700 dark:text-emerald-300">
+            <div className="flex items-center justify-between rounded-xl bg-emerald-600 text-white p-3 shadow-xs">
+              <span className="text-xs font-extrabold">Total Nilai Poin Prestasi</span>
+              <span className="text-lg font-black">
                 {selectedStudentDetail.nilai_prestasi || 0} Poin
               </span>
             </div>
 
             <div className="pt-1">
               <span className="text-xs font-bold text-slate-500">Keterangan / Catatan Apresiasi</span>
-              <p className="mt-1 rounded-lg bg-slate-50 p-2 text-xs text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+              <p className="mt-1 rounded-lg bg-[#F2FBF7] p-2.5 text-xs text-slate-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300">
                 {selectedStudentDetail.keterangan || 'Tidak ada keterangan tambahan.'}
               </p>
             </div>
-          </DialogBody>
-
-          <DialogFooter>
-            <DialogClose asChild>
-              <Button variant="ghost" size="sm" className="rounded-xl h-9.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 font-black border border-slate-300 dark:border-slate-700 cursor-pointer">
-                Tutup Profil
-              </Button>
-            </DialogClose>
-          </DialogFooter>
+          </div>
         </AppModal>
       )}
 

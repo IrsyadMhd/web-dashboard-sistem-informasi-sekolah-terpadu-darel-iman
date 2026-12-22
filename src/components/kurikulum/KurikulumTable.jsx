@@ -25,29 +25,29 @@ export default function KurikulumTable({
   const getJenisBadgeColor = (jenis, nama = '') => {
     const val = `${jenis || ''} ${nama || ''}`.toLowerCase()
     if (val.includes('pesantren') || val.includes('ponpes') || val.includes('mahad')) {
-      return 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-700/80'
+      return 'bg-amber-500 text-white border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-700/80'
     }
     if (val.includes('merdeka')) {
-      return 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80'
+      return 'bg-emerald-600 text-white border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80'
     }
     if (val.includes('nasional') || val.includes('k13')) {
-      return 'bg-cyan-100 text-cyan-800 border-cyan-300 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-700/80'
+      return 'bg-cyan-600 text-white border-cyan-300 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-700/80'
     }
     if (val.includes('lokal') || val.includes('tahfizh')) {
-      return 'bg-violet-100 text-violet-800 border-violet-300 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-700/80'
+      return 'bg-violet-600 text-white border-violet-300 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-700/80'
     }
-    return 'bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-700/80'
+    return 'bg-sky-600 text-white border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-700/80'
   }
 
   const getJenjangBadgeColor = (jenjang, nama = '') => {
     const val = `${jenjang || ''} ${nama || ''}`.toLowerCase()
-    if (val.includes('mi')) return 'bg-teal-100 text-teal-800 border-teal-300 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-700/80'
-    if (val.includes('sd')) return 'bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-700/80'
-    if (val.includes('smp') || val.includes('mts')) return 'bg-indigo-100 text-indigo-800 border-indigo-300 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-700/80'
-    if (val.includes('sma') || val.includes('ma') || val.includes('smk')) return 'bg-purple-100 text-purple-800 border-purple-300 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-700/80'
-    if (val.includes('tk') || val.includes('paud') || val.includes('ra')) return 'bg-pink-100 text-pink-800 border-pink-300 dark:bg-pink-950/60 dark:text-pink-300 dark:border-pink-700/80'
-    if (val.includes('pesantren') || val.includes('ponpes')) return 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-700/80'
-    return 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80'
+    if (val.includes('mi')) return 'bg-teal-600 text-white border-teal-300 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-700/80'
+    if (val.includes('sd')) return 'bg-sky-600 text-white border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-700/80'
+    if (val.includes('smp') || val.includes('mts')) return 'bg-indigo-600 text-white border-indigo-300 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-700/80'
+    if (val.includes('sma') || val.includes('ma') || val.includes('smk')) return 'bg-purple-600 text-white border-purple-300 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-700/80'
+    if (val.includes('tk') || val.includes('paud') || val.includes('ra')) return 'bg-pink-600 text-white border-pink-300 dark:bg-pink-950/60 dark:text-pink-300 dark:border-pink-700/80'
+    if (val.includes('pesantren') || val.includes('ponpes')) return 'bg-amber-500 text-white border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-700/80'
+    return 'bg-emerald-600 text-white border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80'
   }
 
   return (
@@ -72,7 +72,7 @@ export default function KurikulumTable({
               title={onDetail ? 'Klik baris untuk melihat detail kurikulum' : undefined}
               className={`hover:bg-emerald-50/40 dark:hover:bg-slate-800/50 transition-colors ${
                 onDetail ? 'cursor-pointer' : ''
-              } ${isTerhapus ? 'bg-rose-50/30 dark:bg-rose-950/20 opacity-75' : ''}`}
+              } ${isTerhapus ? 'bg-[#F2FBF7] dark:bg-rose-950/20 opacity-75' : ''}`}
             >
               {/* Kurikulum & Jenjang */}
               <td className="py-3.5 px-4">
@@ -88,13 +88,13 @@ export default function KurikulumTable({
                       <span className="font-mono text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
                         {item.kode_kurikulum}
                       </span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-600 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-[10px] font-extrabold text-white dark:text-emerald-300">
                         {item.subjects_count ?? (Array.isArray(item.subjects) ? item.subjects.length : 0)} Mapel
                       </span>
                       <span className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-extrabold uppercase ${
                         String(item.program_type || 'fullday').toLowerCase() === 'boarding'
-                          ? 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800'
-                          : 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800'
+                          ? 'bg-[#F2FBF7] text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800'
+                          : 'bg-[#F2FBF7] text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800'
                       }`}>
                         {item.program_type || 'fullday'}
                       </span>
@@ -145,9 +145,9 @@ export default function KurikulumTable({
                   {!isTerhapus && (
                     <span className={`text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-md border ${
                       item.approval_status === 'approved'
-                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800'
+                        ? 'bg-[#F2FBF7] text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800'
                         : item.approval_status === 'submitted'
-                        ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800'
+                        ? 'bg-[#F2FBF7] text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800'
                         : 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
                     }`}>
                       {item.approval_status === 'approved'
@@ -170,7 +170,7 @@ export default function KurikulumTable({
                   <button
                     type="button"
                     onClick={() => onRestore && onRestore(item)}
-                    className="p-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 transition-colors cursor-pointer"
+                    className="p-1.5 rounded-xl border border-emerald-200 bg-[#F2FBF7] text-emerald-600 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 transition-colors cursor-pointer"
                     title="Pulihkan Data"
                   >
                     <RotateCcw className="w-4 h-4" />

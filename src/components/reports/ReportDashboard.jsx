@@ -57,8 +57,8 @@ export default function ReportDashboard({
  {description && <p>{description}</p>}
  </div>
  <div className="report-header-actions">
- <button type="button" onClick={() => exportCsv(`${exportName}.csv`, exportColumns, rows)}><FileSpreadsheet size={17} /> Export Excel</button>
- <button type="button" onClick={() => window.print()}><FileDown size={17} /> Export PDF</button>
+ <button type="button" onClick={() => exportCsv(`${exportName}.csv`, exportColumns, rows)}><FileSpreadsheet size={17} /> Ekspor Excel</button>
+ <button type="button" onClick={() => window.print()}><FileDown size={17} /> Ekspor PDF</button>
  <button type="button" className="report-primary-button" onClick={() => window.print()}><Printer size={17} /> Cetak Laporan</button>
  </div>
  </header>
@@ -121,7 +121,7 @@ export default function ReportDashboard({
  </div>
  <div className="w-full flex flex-wrap items-center justify-center gap-2 pt-2">
  {distribution.map((item) => (
- <div key={item.label} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-medium"><i className="size-2.5 rounded-full shrink-0" style={{ background: item.color }} /><span>{item.label}</span><strong className="font-bold text-slate-900 dark:text-white">{formatNumber(item.value)}</strong></div>
+ <div key={item.label} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-medium"><i className="size-2.5 rounded-full shrink-0" style={{ background: item.color }} /><span>{item.label}</span><strong className="font-bold text-slate-900 dark:text-white">{formatNumber(item.value)}</strong></div>
  ))}
  </div>
  </div>
@@ -167,8 +167,8 @@ export default function ReportDashboard({
  </article>
  <article className="report-card report-quick-card">
  <div className="report-card__title"><h2>Aksi Cepat</h2></div>
- <button type="button" onClick={() => exportCsv(`${exportName}.csv`, exportColumns, rows)}><FileSpreadsheet size={19} /><span><strong>Export Excel</strong><small>Unduh data dalam format spreadsheet</small></span></button>
- <button type="button" onClick={() => window.print()}><FileDown size={19} /><span><strong>Export PDF</strong><small>Simpan laporan sebagai PDF</small></span></button>
+ <button type="button" onClick={() => exportCsv(`${exportName}.csv`, exportColumns, rows)}><FileSpreadsheet size={19} /><span><strong>Ekspor Excel</strong><small>Unduh data dalam format spreadsheet</small></span></button>
+ <button type="button" onClick={() => window.print()}><FileDown size={19} /><span><strong>Ekspor PDF</strong><small>Simpan laporan sebagai PDF</small></span></button>
  <button type="button" onClick={() => window.print()}><Printer size={19} /><span><strong>Cetak Laporan</strong><small>Cetak tampilan laporan</small></span></button>
  <button type="button" onClick={onRefresh}><CalendarDays size={19} /><span><strong>Perbarui Data</strong><small>Muat data terbaru dari sistem</small></span></button>
  </article>

@@ -79,7 +79,7 @@ const CONTAINERS = {
  component: MasterTahunAjaranPage,
  icon: BookOpen,
  description: 'Periode Akademik',
- squircleStyle: 'bg-sky-100 text-sky-600 dark:bg-sky-950/80 dark:text-sky-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-sky-600 text-white dark:bg-sky-950/80 dark:text-sky-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  key: 'semester',
@@ -87,7 +87,7 @@ const CONTAINERS = {
  component: MasterModulSemesterPage,
  icon: Zap,
  description: 'Modul Semester',
- squircleStyle: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/80 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/80',
+ squircleStyle: 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/80',
  },
  {
  key: 'kurikulum',
@@ -95,7 +95,7 @@ const CONTAINERS = {
  component: MasterKurikulumPage,
  icon: LayoutGrid,
  description: 'Acuan Standar',
- squircleStyle: 'bg-purple-100 text-purple-600 dark:bg-purple-950/80 dark:text-purple-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-violet-600 text-white dark:bg-purple-950/80 dark:text-purple-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  key: 'kelas-rombel',
@@ -103,7 +103,7 @@ const CONTAINERS = {
  component: MasterKelasPage,
  icon: Layers,
  description: 'Rombongan Belajar',
- squircleStyle: 'bg-orange-100 text-orange-600 dark:bg-orange-950/80 dark:text-orange-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-orange-500 text-white dark:bg-orange-950/80 dark:text-orange-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  key: 'mata-pelajaran',
@@ -111,7 +111,7 @@ const CONTAINERS = {
  component: MasterSubjectPage,
  icon: BookOpenCheck,
  description: 'Master Subjek',
- squircleStyle: 'bg-pink-100 text-pink-600 dark:bg-pink-950/80 dark:text-pink-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-rose-600 text-white dark:bg-pink-950/80 dark:text-pink-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  key: 'jadwal',
@@ -119,7 +119,7 @@ const CONTAINERS = {
  component: MasterSchedulePage,
  icon: Clock,
  description: 'Waktu & Ruang',
- squircleStyle: 'bg-rose-100 text-rose-600 dark:bg-rose-950/80 dark:text-rose-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-rose-600 text-white dark:bg-rose-950/80 dark:text-rose-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  key: 'rumus-penilaian',
@@ -128,7 +128,7 @@ const CONTAINERS = {
  icon: Calculator,
  description: 'Akademik, Tahfizh & Mutabaah',
  requiredPermission: 'assessment_formula.view',
- squircleStyle: 'bg-teal-100 text-teal-700 dark:bg-teal-950/80 dark:text-teal-300 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-teal-600 text-white dark:bg-teal-950/80 dark:text-teal-300 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  key: 'program-ibadah',
@@ -137,7 +137,7 @@ const CONTAINERS = {
  icon: ShieldCheck,
  description: 'Full Day & Ramadan',
  requiredPermission: 'worship_assessment.setting.view',
- squircleStyle: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80',
+ squircleStyle: 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80',
  },
  ],
  },
@@ -154,7 +154,7 @@ const CONTAINERS = {
  icon: Target,
  description: 'Standar Capaian',
  hideForTeacher: true,
- squircleStyle: 'bg-sky-100 text-sky-600 dark:bg-sky-950/80 dark:text-sky-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-sky-600 text-white dark:bg-sky-950/80 dark:text-sky-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  key: 'tp',
@@ -162,7 +162,7 @@ const CONTAINERS = {
  component: MasterTujuanPembelajaranPage,
  icon: FileText,
  description: 'Tujuan & Alur',
- squircleStyle: 'bg-purple-100 text-purple-600 dark:bg-purple-950/80 dark:text-purple-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-violet-600 text-white dark:bg-purple-950/80 dark:text-purple-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  key: 'modul-ajar',
@@ -170,7 +170,7 @@ const CONTAINERS = {
  component: LmsModulAjarPage,
  icon: BookOpen,
  description: 'Perencanaan RPP/MA',
- squircleStyle: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/80 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/80',
+ squircleStyle: 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/80',
  },
  {
  key: 'kisi-kisi',
@@ -178,7 +178,7 @@ const CONTAINERS = {
  component: LmsKisiKisiPage,
  icon: HelpCircle,
  description: 'Matriks Soal',
- squircleStyle: 'bg-purple-100 text-purple-600 dark:bg-purple-950/80 dark:text-purple-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-violet-600 text-white dark:bg-purple-950/80 dark:text-purple-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  key: 'bank-soal',
@@ -186,7 +186,7 @@ const CONTAINERS = {
  component: LmsBankSoalPage,
  icon: Database,
  description: 'Repository Soal',
- squircleStyle: 'bg-orange-100 text-orange-600 dark:bg-orange-950/80 dark:text-orange-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-orange-500 text-white dark:bg-orange-950/80 dark:text-orange-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  ],
  },
@@ -202,7 +202,7 @@ const CONTAINERS = {
  component: LmsMateriPage,
  icon: BookOpen,
  description: 'Bahan Ajar',
- squircleStyle: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/80 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/80',
+ squircleStyle: 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/80',
  },
  {
  key: 'media',
@@ -210,7 +210,7 @@ const CONTAINERS = {
  component: LmsMediaPage,
  icon: Film,
  description: 'Video & Audio',
- squircleStyle: 'bg-sky-100 text-sky-600 dark:bg-sky-950/80 dark:text-sky-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-sky-600 text-white dark:bg-sky-950/80 dark:text-sky-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  key: 'referensi',
@@ -218,7 +218,7 @@ const CONTAINERS = {
  component: LmsReferensiPage,
  icon: Bookmark,
  description: 'Pustaka & Link',
- squircleStyle: 'bg-purple-100 text-purple-600 dark:bg-purple-950/80 dark:text-purple-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-violet-600 text-white dark:bg-purple-950/80 dark:text-purple-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  key: 'aktivitas',
@@ -226,7 +226,7 @@ const CONTAINERS = {
  component: LmsAktivitasBelajarPage,
  icon: Activity,
  description: 'Kegiatan Kelas',
- squircleStyle: 'bg-orange-100 text-orange-600 dark:bg-orange-950/80 dark:text-orange-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-orange-500 text-white dark:bg-orange-950/80 dark:text-orange-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  key: 'diskusi',
@@ -234,7 +234,7 @@ const CONTAINERS = {
  component: LmsDiskusiPage,
  icon: MessageSquare,
  description: 'Forum Interaktif',
- squircleStyle: 'bg-pink-100 text-pink-600 dark:bg-pink-950/80 dark:text-pink-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-rose-600 text-white dark:bg-pink-950/80 dark:text-pink-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  ],
  },
@@ -250,7 +250,7 @@ const CONTAINERS = {
  component: LmsPenugasanPage,
  icon: ClipboardList,
  description: 'Instruksi Tugas',
- squircleStyle: 'bg-sky-100 text-sky-600 dark:bg-sky-950/80 dark:text-sky-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-sky-600 text-white dark:bg-sky-950/80 dark:text-sky-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  key: 'pengumpulan',
@@ -258,7 +258,7 @@ const CONTAINERS = {
  component: LmsPengumpulanTugasPage,
  icon: UploadCloud,
  description: 'Lembar Kerja Siswa',
- squircleStyle: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/80 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/80',
+ squircleStyle: 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/80',
  },
  {
  key: 'cbt',
@@ -266,7 +266,7 @@ const CONTAINERS = {
  component: LmsUjianPage,
  icon: Laptop,
  description: 'Evaluasi CBT',
- squircleStyle: 'bg-rose-100 text-rose-600 dark:bg-rose-950/80 dark:text-rose-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-rose-600 text-white dark:bg-rose-950/80 dark:text-rose-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  key: 'penilaian',
@@ -274,7 +274,7 @@ const CONTAINERS = {
  component: LmsPenilaianPage,
  icon: Award,
  description: 'Rekap Penilaian',
- squircleStyle: 'bg-amber-100 text-amber-600 dark:bg-amber-950/80 dark:text-amber-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-amber-500 text-white dark:bg-amber-950/80 dark:text-amber-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  ],
  },
@@ -290,7 +290,7 @@ const CONTAINERS = {
  component: LmsPenilaianPage,
  icon: Award,
  description: 'Input & Formatif',
- squircleStyle: 'bg-sky-100 text-sky-600 dark:bg-sky-950/80 dark:text-sky-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-sky-600 text-white dark:bg-sky-950/80 dark:text-sky-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  key: 'rekap',
@@ -298,7 +298,7 @@ const CONTAINERS = {
  component: LmsPenilaianPage,
  icon: BarChart2,
  description: 'Analisis Sumatif',
- squircleStyle: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/80 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/80',
+ squircleStyle: 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/80',
  },
  {
  key: 'rapor',
@@ -306,7 +306,7 @@ const CONTAINERS = {
  component: LmsRaporPage,
  icon: GraduationCap,
  description: 'Cetak & PDF',
- squircleStyle: 'bg-purple-100 text-purple-600 dark:bg-purple-950/80 dark:text-purple-400 border border-emerald-200/80 dark:border-emerald-800/60',
+ squircleStyle: 'bg-violet-600 text-white dark:bg-purple-950/80 dark:text-purple-400 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  ],
  },

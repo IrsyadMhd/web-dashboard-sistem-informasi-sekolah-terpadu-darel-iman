@@ -62,11 +62,11 @@ export const JadwalSholatWidget = ({ kabkotaId = '1' }) => {
  }, [kabkotaId])
 
  const items = [
- { label: 'Subuh', key: 'subuh', icon: Sunrise, color: 'text-indigo-600 bg-indigo-50 border-emerald-200/80' },
- { label: 'Dzuhur', key: 'dzuhur', icon: Sun, color: 'text-amber-600 bg-amber-50 border-emerald-200/80' },
- { label: 'Ashar', key: 'ashar', icon: Sun, color: 'text-orange-600 bg-orange-50 border-emerald-200/80' },
- { label: 'Maghrib', key: 'maghrib', icon: Sunset, color: 'text-rose-600 bg-rose-50 border-emerald-200/80' },
- { label: 'Isya', key: 'isya', icon: Moon, color: 'text-purple-600 bg-purple-50 border-emerald-200/80' },
+ { label: 'Subuh', key: 'subuh', icon: Sunrise, color: 'text-indigo-600 bg-[#F2FBF7] border-emerald-200/80' },
+ { label: 'Dzuhur', key: 'dzuhur', icon: Sun, color: 'text-amber-600 bg-[#F2FBF7] border-emerald-200/80' },
+ { label: 'Ashar', key: 'ashar', icon: Sun, color: 'text-orange-600 bg-[#F2FBF7] border-emerald-200/80' },
+ { label: 'Maghrib', key: 'maghrib', icon: Sunset, color: 'text-rose-600 bg-[#F2FBF7] border-emerald-200/80' },
+ { label: 'Isya', key: 'isya', icon: Moon, color: 'text-purple-600 bg-[#F2FBF7] border-emerald-200/80' },
  ]
 
  const todayStr = new Date().toLocaleDateString('id-ID', {
@@ -132,7 +132,7 @@ export const JadwalSholatWidget = ({ kabkotaId = '1' }) => {
  : 'bg-white/10 border-emerald-200/15 hover:bg-white/15'
  }`}
  >
- <div className={`p-2 rounded-lg mb-1.5 ${isNext ? 'bg-emerald-100 text-emerald-700' : 'bg-white/10 text-emerald-200'}`}>
+ <div className={`p-2 rounded-lg mb-1.5 ${isNext ? 'bg-emerald-600 text-white' : 'bg-white/10 text-emerald-200'}`}>
  <IconComp className="w-4 h-4" />
  </div>
  <span className={`text-xs font-semibold ${isNext ? 'text-slate-700' : 'text-emerald-100/90'}`}>{item.label}</span>

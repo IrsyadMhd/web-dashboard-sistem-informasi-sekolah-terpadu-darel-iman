@@ -188,8 +188,8 @@ export function FoundationOrgStructurePage() {
         icon={Network}
         actions={(
           <>
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-extrabold px-3 py-2 text-[10px] border border-emerald-300/80 dark:border-emerald-700/60">
-              <ShieldAlert className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300 font-extrabold px-3 py-2 text-[10px] border border-emerald-300/80 dark:border-emerald-700/60">
+              <ShieldAlert className="h-3.5 w-3.5 text-white dark:text-emerald-400" />
               Mode Monitoring • Akses Read-Only
             </span>
             <MasterActionButton variant="export" icon={FileSpreadsheet} onClick={() => setShowExport(true)}>
@@ -241,10 +241,10 @@ export function FoundationOrgStructurePage() {
         <div className="space-y-6">
           {[1, 2, 3].map((lvl) => (
             <div key={lvl} className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] animate-pulse p-6">
-              <div className="h-6 w-48 rounded-xl bg-emerald-50 dark:bg-emerald-950/40" />
+              <div className="h-6 w-48 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40" />
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {[1, 2].map((i) => (
-                  <div key={i} className="h-28 rounded-xl bg-emerald-50 dark:bg-emerald-950/40" />
+                  <div key={i} className="h-28 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40" />
                 ))}
               </div>
             </div>
@@ -264,7 +264,7 @@ export function FoundationOrgStructurePage() {
             >
               <div className="flex items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 font-mono text-xs font-black text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-700/60 shadow-xs">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2FBF7] font-mono text-xs font-black text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-700/60 shadow-xs">
                     L{lvlGroup.level}
                   </span>
                   <div>
@@ -274,7 +274,7 @@ export function FoundationOrgStructurePage() {
                     </p>
                   </div>
                 </div>
-                <span className="rounded-xl bg-emerald-100 dark:bg-emerald-950/60 px-3 py-1 text-xs font-black text-emerald-900 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-700/60">
+                <span className="rounded-xl bg-emerald-600 dark:bg-emerald-950/60 px-3 py-1 text-xs font-black text-white dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-700/60">
                   Level {lvlGroup.level}
                 </span>
               </div>
@@ -288,7 +288,7 @@ export function FoundationOrgStructurePage() {
                       className={`group relative flex flex-col justify-between rounded-xl border-2 p-4 transition-all duration-200 hover:shadow-md ${
                         isFilled
                           ? 'border-emerald-200/90 bg-white hover:border-emerald-400 dark:border-emerald-800/80 dark:bg-[#151D2A] dark:hover:border-emerald-600 shadow-xs'
-                          : 'border-dashed border-amber-300 dark:border-amber-700/70 bg-amber-50/30 dark:bg-amber-950/15'
+                          : 'border-dashed border-amber-300 dark:border-amber-700/70 bg-[#F2FBF7] dark:bg-amber-950/15'
                       }`}
                     >
                       <div>

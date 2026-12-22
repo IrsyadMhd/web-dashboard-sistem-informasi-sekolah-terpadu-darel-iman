@@ -1,4 +1,5 @@
 import AppPagination from '../components/app/AppPagination'
+import { getActiveAcademicYear, getActiveSemester } from '../utils/documentIdentity'
 import {
   useMemo,
   useState,
@@ -125,8 +126,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -141,8 +142,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -157,8 +158,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -173,8 +174,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -189,8 +190,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -205,8 +206,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -221,8 +222,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -237,8 +238,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -253,8 +254,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -269,8 +270,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -285,8 +286,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -385,7 +386,7 @@ function HarmonizedDeleteModal({ isOpen, onClose, onConfirm, item, isSubmitting 
           <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
             Apakah Anda yakin ingin menghapus jadwal mengajar ini? Tindakan ini tidak dapat dibatalkan.
           </p>
-          <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-rose-50/50 p-3.5 dark:bg-rose-950/20">
+          <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-3.5 dark:bg-rose-950/20">
             <p className="text-xs font-black text-rose-950 dark:text-rose-100">
               {item?.subject?.name || item?.mata_pelajaran?.nama_mapel || 'Mata Pelajaran'} • {item?.school_class?.nama_kelas || item?.kelas?.nama_kelas || 'Kelas'}
             </p>
@@ -543,6 +544,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
   const [importPreviewData, setImportPreviewData] = useState([])
   const [isImporting, setIsImporting] = useState(false)
   const [importFailures, setImportFailures] = useState([])
+  const [overwriteExisting, setOverwriteExisting] = useState(false)
   const [showExportModal, setShowExportModal] = useState(false)
   const [exportFormat, setExportFormat] = useState('xlsx')
   const [isPrintModalOpen, setIsPrintModalOpen] = useState(false)
@@ -1425,102 +1427,86 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
     }
   }
 
-  // Process Import for Harmonized Import Modal
+  // Process Import for Harmonized Import Modal (Bulk Multi-Sheet Backend Import)
   const handleProcessImport = async () => {
     if (!importFile) return
     setIsImporting(true)
     setImportFailures([])
     try {
-      const allRows = await parseSpreadsheetFile(importFile)
-      if (allRows.length === 0) {
-        pushToast('Peringatan', 'Berkas spreadsheet tidak memiliki baris data.', 'error')
-        setIsImporting(false)
-        return
+      const formData = new FormData()
+      formData.append('file', importFile)
+      formData.append('overwrite', overwriteExisting ? '1' : '0')
+      const resolvedUnitId = (!canSelectUnit && userUnitId) ? userUnitId : (unitFilter || '')
+      if (resolvedUnitId) {
+        formData.append('unit_pendidikan_id', resolvedUnitId)
       }
 
-      let success = 0
-      const failures = []
-      for (let index = 0; index < allRows.length; index += 1) {
-        const row = allRows[index]
-        try {
-          const payload = {
-            ...row,
-            academic_year_id: row.academic_year_id || yearFilter || undefined,
-            semester_id: row.semester_id || semesterFilter || undefined,
-            day_of_week: Number(row.day_of_week),
-            time_start: String(row.time_start || '').trim().slice(0, 5),
-            time_end: String(row.time_end || '').trim().slice(0, 5),
-            is_active: !['0', 'false', 'nonaktif'].includes(String(row.is_active).toLowerCase()),
-          }
-          await scheduleService.tambah(payload)
-          success += 1
-        } catch (error) {
-          const resData = error.response?.data
-          let detailMsg = resData?.message || 'Data tidak valid'
-          if (resData?.errors && typeof resData.errors === 'object') {
-            const errList = Object.values(resData.errors).flat()
-            if (errList.length > 0) {
-              detailMsg = errList.join(' • ')
-            }
-          }
-          failures.push({
-            row: index + 2,
-            message: detailMsg,
-            data: row,
-          })
-        }
-      }
+      const res = await scheduleService.prosesImport(formData)
+      const resData = res?.data || res || {}
       queryClient.invalidateQueries({ queryKey: ['schedules'] })
       setIsImporting(false)
 
-      if (failures.length === 0) {
+      const created = Number(resData.berhasil || 0)
+      const updated = Number(resData.diperbarui || 0)
+      const skipped = Number(resData.duplikat || 0)
+      const failed = Number(resData.gagal || 0)
+      const errorList = Array.isArray(resData.errors) ? resData.errors : []
+
+      if (failed === 0) {
         setShowImportModal(false)
         setImportFile(null)
         setImportPreviewData([])
         setImportFailures([])
-        pushToast('Import Berhasil', `${success} jadwal pelajaran berhasil diimport.`, 'success')
+        pushToast(
+          'Import Selesai',
+          `${created} jadwal baru ditambahkan${updated > 0 ? `, ${updated} diperbarui` : ''}${skipped > 0 ? `, ${skipped} duplikat dilewati` : ''}.`,
+          'success'
+        )
       } else {
-        setImportFailures(failures)
-        if (success > 0) {
-          pushToast(
-            'Import Sebagian Berhasil',
-            `${success} jadwal berhasil, ${failures.length} baris gagal divalidasi. Periksa rincian pada banner di atas.`,
-            'warning'
-          )
-        } else {
-          pushToast(
-            'Import Gagal',
-            `Seluruh ${failures.length} baris data gagal divalidasi oleh server (Error 422). Periksa rincian pada banner merah di atas.`,
-            'error'
-          )
-        }
+        setImportFailures(
+          errorList.map((msg, i) => ({
+            row: i + 1,
+            message: typeof msg === 'string' ? msg : JSON.stringify(msg),
+          }))
+        )
+        pushToast(
+          created + updated > 0 ? 'Import Sebagian Berhasil' : 'Impor Gagal',
+          `${created} baru, ${updated} diperbarui, ${skipped} dilewati, ${failed} baris gagal divalidasi.`,
+          created + updated > 0 ? 'warning' : 'error'
+        )
       }
     } catch (err) {
       setIsImporting(false)
-      pushToast('Gagal Impor', err.message || 'Gagal membaca berkas spreadsheet.', 'error')
+      const detailMsg = err.response?.data?.message || err.message || 'Gagal mengimpor berkas jadwal.'
+      setImportFailures([{ row: '-', message: detailMsg }])
+      pushToast('Gagal Impor', detailMsg, 'error')
     }
   }
 
   // Template Download for Harmonized Import Modal
-  const handleDownloadTemplate = (type = 'xlsx') => {
+  const handleDownloadTemplate = async (type = 'xlsx') => {
+    const res = await downloadFileFromApi('/schedules/import-template', { format: type }, type, 'template_import_jadwal')
+    if (res?.success) return
+
     const sampleData = [
       {
-        kelas_id: 'uuid-kelas',
-        employee_id: 'uuid-guru',
-        subject_id: 'uuid-mapel',
-        academic_year_id: 'uuid-tahun-ajaran',
-        semester_id: 'uuid-semester',
-        day_of_week: '1',
-        time_start: '07:30',
-        time_end: '09:00',
-        week_type: 'all',
-        is_active: '1',
+        No: 1,
+        Hari: 'Senin',
+        'Jam Mulai': '07:30',
+        'Jam Selesai': '08:45',
+        'Mata Pelajaran': subjects?.[0]?.nama_mapel || subjects?.[0]?.name || 'Bahasa Arab',
+        Kelas: classes?.[0]?.nama_kelas || classes?.[0]?.name || 'Kelas 1A',
+        'Guru Pengampu': teachers?.[0]?.nama_lengkap || teachers?.[0]?.name || 'Nama Guru',
+        'Tahun Ajaran': academicYears?.find((y) => y.is_active)?.name || academicYears?.[0]?.name || getActiveAcademicYear(),
+        Semester: semesters?.find((s) => s.is_active)?.name || semesters?.[0]?.name || getActiveSemester(),
+        Ruangan: classes?.[0]?.ruangan || classes?.[0]?.nama_kelas || 'Ruang 1A',
+        Status: 'Aktif',
       },
     ]
-    downloadSpreadsheetTemplate(sampleData, 'template_import_jadwal', type)
+    downloadSpreadsheetTemplate(sampleData, 'template_import_jadwal', type, 'Jadwal Pelajaran')
   }
 
-  // Harmonized Batch Export Handler
+  // Harmonized Ekspor Massal Handler
   const handleProcessExport = async () => {
     setShowExportModal(false)
 
@@ -1545,7 +1531,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
         ]),
         filename: `laporan_jadwal_${new Date().toISOString().slice(0, 10)}.pdf`,
       })
-      pushToast('Export Berhasil', 'Dokumen PDF jadwal pelajaran berhasil diunduh.', 'success')
+      pushToast('Ekspor Berhasil', 'Dokumen PDF jadwal pelajaran berhasil diunduh.', 'success')
       return
     }
 
@@ -1572,7 +1558,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
       )
 
       if (res?.success) {
-        pushToast('Export Berhasil', `Data jadwal berhasil diekspor ke format .${exportFormat.toUpperCase()}.`, 'success')
+        pushToast('Ekspor Berhasil', `Data jadwal berhasil diekspor ke format .${exportFormat.toUpperCase()}.`, 'success')
         return
       }
 
@@ -1597,7 +1583,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
           exportFormat,
           'Jadwal Pelajaran'
         )
-        pushToast('Export Berhasil', `Data jadwal berhasil diekspor ke format .${exportFormat.toUpperCase()}.`, 'success')
+        pushToast('Ekspor Berhasil', `Data jadwal berhasil diekspor ke format .${exportFormat.toUpperCase()}.`, 'success')
       } else {
         pushToast('Error', 'Gagal mengunduh berkas ekspor jadwal.', 'error')
       }
@@ -1624,7 +1610,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
           exportFormat,
           'Jadwal Pelajaran'
         )
-        pushToast('Export Berhasil', `Data jadwal berhasil diekspor ke format .${exportFormat.toUpperCase()}.`, 'success')
+        pushToast('Ekspor Berhasil', `Data jadwal berhasil diekspor ke format .${exportFormat.toUpperCase()}.`, 'success')
       } else {
         pushToast('Error', 'Gagal mengunduh berkas ekspor.', 'error')
       }
@@ -1713,9 +1699,9 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
       onPrint={() => setIsPrintModalOpen(true)}
       printLabel="Cetak Jadwal Pelajaran"
       onImport={canManage ? () => setShowImportModal(true) : undefined}
-      importLabel="Import Data Jadwal"
+      importLabel="Impor Data Jadwal"
       onExport={canManage ? () => setShowExportModal(true) : undefined}
-      exportLabel="Export Data Jadwal"
+      exportLabel="Ekspor Data Jadwal"
       onAdd={canManage ? openAdd : undefined}
       addLabel="Tambah Jadwal Baru"
     />
@@ -1756,7 +1742,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
         }
       >
         {/* Tab Pemilih Format Dokumen */}
-        <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl">
+        <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl">
           <button
             type="button"
             onClick={() => setPrintFormatMode('matrix')}
@@ -1818,7 +1804,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
             </div>
 
             {/* Callout Info Zero Hardcode */}
-            <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/70 p-3.5 dark:bg-emerald-950/40">
+            <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-3.5 dark:bg-emerald-950/40">
               <div className="flex items-start gap-2.5">
                 <ShieldCheck className="size-4.5 text-emerald-600 shrink-0 mt-0.5" />
                 <div className="text-xs text-emerald-950 dark:text-emerald-200 leading-snug">
@@ -1884,7 +1870,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
               <button
                 type="button"
                 onClick={() => handleExecutePrint('clean')}
-                className="w-full flex items-center justify-between p-3.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/70 hover:bg-emerald-100/70 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 text-left transition-all duration-200 cursor-pointer shadow-2xs hover:shadow-xs group"
+                className="w-full flex items-center justify-between p-3.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] hover:bg-emerald-100/70 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 text-left transition-all duration-200 cursor-pointer shadow-2xs hover:shadow-xs group"
               >
                 <div className="flex items-center gap-3">
                   <div className="size-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
@@ -1900,7 +1886,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
               <button
                 type="button"
                 onClick={() => handleExecutePrint('pdf')}
-                className="w-full flex items-center justify-between p-3.5 rounded-xl border-2 border-rose-300 dark:border-rose-800/70 bg-rose-50/70 hover:bg-rose-100/70 dark:bg-rose-950/30 dark:hover:bg-rose-900/40 text-left transition-all duration-200 cursor-pointer shadow-2xs hover:shadow-xs group"
+                className="w-full flex items-center justify-between p-3.5 rounded-xl border-2 border-rose-300 dark:border-rose-800/70 bg-[#F2FBF7] hover:bg-rose-100/70 dark:bg-rose-950/30 dark:hover:bg-rose-900/40 text-left transition-all duration-200 cursor-pointer shadow-2xs hover:shadow-xs group"
               >
                 <div className="flex items-center gap-3">
                   <div className="size-9 rounded-xl bg-rose-600 text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
@@ -1924,7 +1910,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
         isOpen={showExportModal}
         onClose={() => setShowExportModal(false)}
         icon={Download}
-        title="Export Data Jadwal"
+        title="Ekspor Data Jadwal"
         badge="Unduh"
         description="Pilih format berkas untuk mengekspor data jadwal pelajaran"
         maxWidth="max-w-md"
@@ -1961,8 +1947,8 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
               className={cn(
                 'flex cursor-pointer items-center gap-3 rounded-xl border-2 p-3.5 transition-all',
                 exportFormat === opt.value
-                  ? 'border-emerald-500 bg-emerald-50/70 shadow-xs ring-2 ring-emerald-500/20 dark:border-emerald-600 dark:bg-emerald-950/40'
-                  : 'border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/20 hover:border-emerald-400 dark:hover:bg-emerald-950/30'
+                  ? 'border-emerald-500 bg-[#F2FBF7] shadow-xs ring-2 ring-emerald-500/20 dark:border-emerald-600 dark:bg-emerald-950/40'
+                  : 'border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] hover:border-emerald-400 dark:hover:bg-emerald-950/30'
               )}
             >
               <input
@@ -1981,7 +1967,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
           ))}
 
           {/* Active Scope Summary */}
-          <div className="mt-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/40 p-3 dark:bg-emerald-950/20 text-xs">
+          <div className="mt-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-3 dark:bg-emerald-950/20 text-xs">
             <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
               <span>Total Data Terpilih:</span>
               <span className="font-extrabold text-emerald-700 dark:text-emerald-400">
@@ -2000,8 +1986,8 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
         onClose={() => { if (!isImporting) setShowImportModal(false) }}
         icon={Upload}
         title="Import Jadwal Pelajaran"
-        badge="Batch Import"
-        description="Unggah berkas spreadsheet (.csv) untuk impor jadwal pelajaran massal"
+        badge="Impor Massal"
+        description="Unggah berkas Excel (.xlsx/.xls) atau CSV untuk impor jadwal pelajaran massal (mendukung multi-sheet)"
         maxWidth="max-w-xl"
         footer={
           <div className="flex items-center justify-between w-full">
@@ -2033,7 +2019,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
         <div className="space-y-4">
           {/* Error Banner Rincian Gagal Validasi Server */}
           {importFailures.length > 0 && (
-            <div className="flex flex-col gap-2 rounded-xl border-2 border-rose-300 dark:border-rose-800/60 bg-rose-50/95 p-4 text-rose-900 dark:bg-rose-950/50 dark:text-rose-200 shadow-sm animate-fadeIn">
+            <div className="flex flex-col gap-2 rounded-xl border-2 border-rose-300 dark:border-rose-800/60 bg-[#F2FBF7] p-4 text-rose-900 dark:bg-rose-950/50 dark:text-rose-200 shadow-sm animate-fadeIn">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 font-black text-xs text-rose-800 dark:text-rose-300 uppercase tracking-wide">
                   <AlertTriangle className="size-4.5 text-rose-600 dark:text-rose-400 shrink-0" />
@@ -2052,8 +2038,8 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
               </p>
               <div className="max-h-40 overflow-y-auto space-y-2 text-xs pr-1">
                 {importFailures.map((f, idx) => (
-                  <div key={idx} className="rounded-xl border border-rose-200 dark:border-rose-800/60 bg-rose-50/50 p-2.5 dark:bg-slate-900/70 flex items-start gap-2">
-                    <span className="font-bold text-rose-800 dark:text-rose-300 shrink-0 rounded bg-rose-100 dark:bg-rose-900/60 px-1.5 py-0.5 text-[10px]">
+                  <div key={idx} className="rounded-xl border border-rose-200 dark:border-rose-800/60 bg-[#F2FBF7] p-2.5 dark:bg-slate-900/70 flex items-start gap-2">
+                    <span className="font-bold text-white dark:text-rose-300 shrink-0 rounded bg-rose-600 dark:bg-rose-900/60 px-1.5 py-0.5 text-[10px]">
                       Baris {f.row}
                     </span>
                     <p className="text-slate-700 dark:text-slate-300 font-medium leading-relaxed">{f.message}</p>
@@ -2064,7 +2050,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
           )}
 
           {/* Unduh Template Card */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/40 p-4 dark:bg-slate-900/40">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-4 dark:bg-slate-900/40">
             <div className="flex items-center gap-3">
               <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs shrink-0">
                 <Download className="size-4.5 text-white" strokeWidth={2.2} />
@@ -2078,7 +2064,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
               <button
                 type="button"
                 onClick={() => handleDownloadTemplate('xlsx')}
-                className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-100/70 hover:bg-emerald-200/70 text-emerald-800 px-3 py-1.5 text-xs font-bold transition-all dark:bg-emerald-950/40 dark:text-emerald-300 cursor-pointer hover:scale-[1.02] active:scale-95"
+                className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] hover:bg-emerald-200/70 text-emerald-800 px-3 py-1.5 text-xs font-bold transition-all dark:bg-emerald-950/40 dark:text-emerald-300 cursor-pointer hover:scale-[1.02] active:scale-95"
               >
                 <div className="flex size-5 items-center justify-center rounded-md bg-emerald-600 text-white">
                   <Download className="size-3 text-white" strokeWidth={2.2} />
@@ -2099,7 +2085,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
           </div>
 
           {/* Dropzone Upload */}
-          <label className="group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-400 dark:border-emerald-700 bg-emerald-50/40 p-6 text-center transition-all duration-200 hover:border-emerald-500 hover:bg-emerald-50/70 hover:shadow-xs dark:bg-slate-900/30 dark:hover:bg-emerald-950/20">
+          <label className="group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-400 dark:border-emerald-700 bg-[#F2FBF7] p-6 text-center transition-all duration-200 hover:border-emerald-500 hover:bg-emerald-50/70 hover:shadow-xs dark:bg-slate-900/30 dark:hover:bg-emerald-950/20">
             <div className="mb-2.5 flex size-12 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm transition-transform duration-200 group-hover:scale-110">
               <FileSpreadsheet className="size-6 text-white" strokeWidth={2.2} />
             </div>
@@ -2110,7 +2096,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
               Mendukung format Excel Spreadsheet (.xlsx, .xls) dan CSV (.csv)
             </p>
             {importFile && (
-              <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-100/80 px-3 py-1 text-xs font-bold text-emerald-700 border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+              <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
                 <CheckCircle2 className="size-3.5" />
                 <span>{(importFile.size / 1024).toFixed(1)} KB · Berkas Siap Diunggah</span>
               </div>
@@ -2118,16 +2104,25 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
             <input type="file" accept=".xlsx,.xls,.csv" onChange={handleFileSelect} className="hidden" />
           </label>
 
-          {/* Guidance Banner */}
-          <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/70 p-3.5 dark:bg-emerald-950/30 flex items-start gap-2.5">
+          {/* Guidance Banner & Overwrite Toggle */}
+          <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-3.5 dark:bg-emerald-950/30 flex items-start gap-2.5">
             <ShieldCheck className="size-4.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
             <div className="space-y-1 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
               <p className="font-bold text-emerald-700 dark:text-emerald-300">Panduan Pengisian Berkas Impor:</p>
-              <p>• Kolom <strong>kelas_id</strong>, <strong>employee_id</strong>, dan <strong>subject_id</strong> wajib berupa UUID unik terdaftar di sistem.</p>
-              <p>• Jam <strong>time_start</strong> &amp; <strong>time_end</strong> wajib format <code>HH:mm</code> (contoh: <code>07:30</code> dan <code>09:00</code>).</p>
-              <p>• Hari <strong>day_of_week</strong> diisi angka 1 (Senin) hingga 7 (Minggu).</p>
+              <p>• Gunakan kolom <strong>Hari</strong>, <strong>Jam Mulai</strong>, <strong>Jam Selesai</strong>, <strong>Mata Pelajaran</strong>, <strong>Kelas</strong>, <strong>Guru Pengampu</strong>, <strong>Tahun Ajaran</strong>, <strong>Semester</strong>, <strong>Ruangan</strong>, dan <strong>Status</strong> (nama kelas, mapel, dan guru dicocokkan otomatis oleh sistem).</p>
+              <p>• Mendukung multi-sheet per rombel serta guru majemuk (dipisah kata <code>dan</code> atau <code>/</code>).</p>
             </div>
           </div>
+
+          <label className="flex items-center gap-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={overwriteExisting}
+              onChange={(e) => setOverwriteExisting(e.target.checked)}
+              className="size-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+            />
+            <span>Timpa/perbarui jadwal jika slot (Kelas, Hari, Jam Mulai–Selesai) sudah ada</span>
+          </label>
 
           {/* Table Preview */}
           {importPreviewData.length > 0 && (
@@ -2140,11 +2135,11 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                   </span>
                 </p>
               </div>
-              <div className="max-h-44 overflow-auto rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/20 shadow-2xs dark:bg-[#182232]">
+              <div className="max-h-44 overflow-auto rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] shadow-2xs dark:bg-[#182232]">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
                     <tr>
-                      {['Kelas ID', 'Guru ID', 'Mapel ID', 'Hari', 'Mulai', 'Selesai'].map((h) => (
+                      {['Hari', 'Jam', 'Mata Pelajaran', 'Kelas', 'Guru Pengampu', 'Ruangan'].map((h) => (
                         <th key={h} className="px-3 py-2.5">{h}</th>
                       ))}
                     </tr>
@@ -2152,12 +2147,14 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                   <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
                     {importPreviewData.map((r, i) => (
                       <tr key={i} className="hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30 transition-colors">
-                        <td className="px-3 py-2 font-mono text-slate-700 dark:text-slate-300 truncate max-w-[100px]">{r.kelas_id || '-'}</td>
-                        <td className="px-3 py-2 font-mono text-slate-700 dark:text-slate-300 truncate max-w-[100px]">{r.employee_id || '-'}</td>
-                        <td className="px-3 py-2 font-mono text-slate-700 dark:text-slate-300 truncate max-w-[100px]">{r.subject_id || '-'}</td>
-                        <td className="px-3 py-2 font-medium text-slate-900 dark:text-white">{r.day_of_week || '-'}</td>
-                        <td className="px-3 py-2 font-medium text-slate-900 dark:text-white">{r.time_start || '-'}</td>
-                        <td className="px-3 py-2 font-medium text-slate-900 dark:text-white">{r.time_end || '-'}</td>
+                        <td className="px-3 py-2 font-medium text-slate-900 dark:text-white">{r.Hari || r.hari || r.day_of_week || '-'}</td>
+                        <td className="px-3 py-2 font-mono text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                          {(r['Jam Mulai'] || r.jam_mulai || r.time_start || '-') + ' - ' + (r['Jam Selesai'] || r.jam_selesai || r.time_end || '-')}
+                        </td>
+                        <td className="px-3 py-2 text-slate-800 dark:text-slate-200 truncate max-w-[140px]">{r['Mata Pelajaran'] || r.mata_pelajaran || r.subject_id || '-'}</td>
+                        <td className="px-3 py-2 text-slate-800 dark:text-slate-200 truncate max-w-[110px]">{r.Kelas || r.kelas || r.kelas_id || '-'}</td>
+                        <td className="px-3 py-2 text-slate-700 dark:text-slate-300 truncate max-w-[140px]">{r['Guru Pengampu'] || r.guru_pengampu || r.employee_id || '-'}</td>
+                        <td className="px-3 py-2 text-slate-700 dark:text-slate-300 truncate max-w-[100px]">{r.Ruangan || r.ruangan || '-'}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -2250,7 +2247,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
               className={cn(
                 'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl  shadow-md',
                 (stats.total_bentrok ?? 0) > 0
-                  ? 'bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 shadow-sm'
+                  ? 'bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 shadow-sm'
                   : 'bg-white dark:bg-[#1B2433] shadow-sm'
               )}
             >
@@ -2297,7 +2294,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                   'rounded-xl px-4 py-2 text-xs font-black shadow-xs transition-all duration-150 cursor-pointer',
                   conflictOnlyFilter
                     ? 'bg-rose-700 text-white hover:bg-rose-800 dark:bg-rose-600 dark:hover:bg-rose-700'
-                    : 'bg-rose-100 text-rose-800 hover:bg-rose-200 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-900/60 dark:text-rose-200 dark:border-emerald-800/60'
+                    : 'bg-rose-600 text-white hover:bg-rose-200 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-900/60 dark:text-rose-200 dark:border-emerald-800/60'
                 )}
               >
                 {conflictOnlyFilter ? 'Tampilkan Semua Jadwal' : 'Filter Hanya Bentrok'}
@@ -2323,7 +2320,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                   <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                     {viewMode === 'table' ? 'Daftar Jadwal & Plot Mengajar' : 'Matriks Mingguan Jadwal Pelajaran'}
                   </h3>
-                  <span className="inline-flex items-center rounded-full bg-emerald-100/90 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border-2 border-emerald-300 dark:border-emerald-800">
+                  <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-extrabold text-white dark:bg-emerald-950/80 dark:text-emerald-300 border-2 border-emerald-300 dark:border-emerald-800">
                     {Number(meta.total ?? 0).toLocaleString('id-ID')} jadwal
                   </span>
                 </div>
@@ -2379,7 +2376,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
             {/* Filter Unit: Terkunci untuk Kepala Sekolah, Guru & TU; Dropdown untuk Divisi Pendidikan, Super Admin & Yayasan */}
             {!canSelectUnit ? (
               /* Badge unit terkunci (read-only) untuk role unit (Kepala Sekolah, Guru, TU) */
-              <div className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 px-3 py-2 text-xs font-bold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 shrink-0" title={isKepsek ? 'Unit Pendidikan Kepala Sekolah' : (isTu ? 'Unit Kerja Tata Usaha' : 'Unit Anda')}>
+              <div className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] px-3 py-2 text-xs font-bold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 shrink-0" title={isKepsek ? 'Unit Pendidikan Kepala Sekolah' : (isTu ? 'Unit Kerja Tata Usaha' : 'Unit Anda')}>
                 <ShieldCheck className="size-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>
                   {unitOptions.find((u) => String(u.id) === String(unitFilter))?.name ||
@@ -2557,7 +2554,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                 conflictOnlyFilter
                   ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-600 text-white shadow-xs'
                   : (stats.total_bentrok ?? 0) > 0
-                    ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 text-rose-800 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300'
+                    ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-rose-800 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300'
                     : 'border-emerald-200/80 bg-white text-slate-600 hover:bg-emerald-50/40 dark:border-emerald-700/80 dark:bg-slate-800/80 dark:text-slate-300'
               )}
             >
@@ -2590,7 +2587,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
               <button
                 type="button"
                 onClick={resetFilters}
-                className="w-full sm:w-auto sm:ml-auto justify-center inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/80 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-950/60 transition-colors shrink-0 cursor-pointer"
+                className="w-full sm:w-auto sm:ml-auto justify-center inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-950/60 transition-colors shrink-0 cursor-pointer"
               >
                 <RefreshCcw className="size-3.5" />
                 <span>Atur Ulang Filter</span>
@@ -2621,7 +2618,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
             <div
               role="tablist"
               aria-label="Filter Hari Jadwal"
-              className="flex w-full items-center gap-1.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border-2 border-emerald-300 dark:border-emerald-700/80 p-1.5 shadow-xs overflow-x-auto no-scrollbar"
+              className="flex w-full items-center gap-1.5 rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/30 border-2 border-emerald-300 dark:border-emerald-700/80 p-1.5 shadow-xs overflow-x-auto no-scrollbar"
             >
               <div className="flex w-full gap-1.5 overflow-x-auto no-scrollbar">
                 {DAYS_MAP.map((day) => {
@@ -2656,7 +2653,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                           'rounded-full px-2 py-0.5 text-[10px] font-black',
                           isDayActive
                             ? 'bg-white/20'
-                            : 'bg-emerald-100/90 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300'
+                            : 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300'
                         )}
                       >
                         {dayCount}
@@ -2683,8 +2680,8 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                       </span>
                       <div className="flex items-center gap-1.5">
                         {item.has_conflict && (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-rose-100 px-1.5 py-0.5 text-[10px] font-black text-rose-700 dark:bg-rose-950/80 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                            <AlertTriangle className="size-3 text-rose-600 dark:text-rose-400" />
+                          <span className="inline-flex items-center gap-1 rounded-md bg-rose-600 px-1.5 py-0.5 text-[10px] font-black text-white dark:bg-rose-950/80 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                            <AlertTriangle className="size-3 text-white dark:text-rose-400" />
                             Bentrok
                           </span>
                         )}
@@ -2696,8 +2693,8 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
 
                     <div className="mt-2 flex items-center gap-1.5 flex-wrap">
                       {item.activity_type && item.activity_type !== 'kbm' && (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-blue-100 px-1.5 py-0.5 text-[10px] font-black text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                          <Sparkles className="size-2.5 text-blue-600 dark:text-blue-400" />
+                        <span className="inline-flex items-center gap-1 rounded-md bg-blue-600 px-1.5 py-0.5 text-[10px] font-black text-white dark:bg-blue-950/80 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                          <Sparkles className="size-2.5 text-white dark:text-blue-400" />
                           Kegiatan Non-KBM
                         </span>
                       )}
@@ -2747,7 +2744,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
             <AppEmptyState
               title="Belum Ada Jadwal Pelajaran"
               description="Tidak ada jadwal yang sesuai dengan filter. Tambahkan jadwal baru atau sesuaikan kata kunci pencarian."
-              actionLabel={activeFilterCount > 0 || search ? 'Reset Filter' : 'Tambah Jadwal'}
+              actionLabel={activeFilterCount > 0 || search ? 'Atur Ulang Filter' : 'Tambah Jadwal'}
               onAction={activeFilterCount > 0 || search ? resetFilters : openAdd}
             />
           </div>
@@ -2775,8 +2772,8 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                       <td className="p-4">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           {item.activity_type && item.activity_type !== 'kbm' && (
-                            <span className="inline-flex items-center gap-1 rounded-md bg-blue-100 px-1.5 py-0.5 text-[10px] font-black text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                              <Sparkles className="size-2.5 text-blue-600 dark:text-blue-400" />
+                            <span className="inline-flex items-center gap-1 rounded-md bg-blue-600 px-1.5 py-0.5 text-[10px] font-black text-white dark:bg-blue-950/80 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                              <Sparkles className="size-2.5 text-white dark:text-blue-400" />
                               Non-KBM
                             </span>
                           )}
@@ -2828,8 +2825,8 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                         </div>
                         <div className="flex items-center gap-1.5 mt-1">
                           {item.has_conflict && (
-                            <span className="inline-flex items-center gap-1 rounded-md bg-rose-100 px-1.5 py-0.5 text-[10px] font-black text-rose-700 dark:bg-rose-950/80 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                              <AlertTriangle className="size-3 text-rose-600 dark:text-rose-400" />
+                            <span className="inline-flex items-center gap-1 rounded-md bg-rose-600 px-1.5 py-0.5 text-[10px] font-black text-white dark:bg-rose-950/80 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                              <AlertTriangle className="size-3 text-white dark:text-rose-400" />
                               Bentrok
                             </span>
                           )}
@@ -2953,7 +2950,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
         {detailDrawerItem && (
           <div className="space-y-4 p-1">
             {/* Header Highlight Card */}
-            <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+            <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
                   {detailDrawerItem.nama_hari ||
@@ -2968,8 +2965,8 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
               </div>
               <div className="mt-1 flex items-center gap-2 flex-wrap">
                 {detailDrawerItem.activity_type && detailDrawerItem.activity_type !== 'kbm' && (
-                  <span className="inline-flex items-center gap-1 rounded-md bg-blue-100 px-1.5 py-0.5 text-[10px] font-black text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60">
-                    <Sparkles className="size-2.5 text-blue-600 dark:text-blue-400" />
+                  <span className="inline-flex items-center gap-1 rounded-md bg-blue-600 px-1.5 py-0.5 text-[10px] font-black text-white dark:bg-blue-950/80 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                    <Sparkles className="size-2.5 text-white dark:text-blue-400" />
                     Kegiatan Non-KBM
                   </span>
                 )}
@@ -3156,7 +3153,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
 
           {/* Conflict Warning Banner */}
           {liveConflicts.length > 0 ? (
-            <div className="flex flex-col gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/95 p-4 text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/50 dark:text-rose-200 shadow-sm animate-fadeIn">
+            <div className="flex flex-col gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/50 dark:text-rose-200 shadow-sm animate-fadeIn">
               <div className="flex items-center gap-2 font-black text-xs text-rose-800 dark:text-rose-300 uppercase tracking-wide">
                 <AlertTriangle className="size-4.5 text-rose-600 dark:text-rose-400 shrink-0" />
                 <span>Terdeteksi {liveConflicts.length} Jadwal Bertabrakan (Bentrok)</span>
@@ -3171,7 +3168,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
               </div>
             </div>
           ) : conflictWarning ? (
-            <div className="flex items-start gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 p-4 text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300">
+            <div className="flex items-start gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300">
               <AlertTriangle className="h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" />
               <div className="text-xs">
                 <strong className="block font-bold">Peringatan Bentrok / Validasi:</strong>
@@ -3181,7 +3178,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
           ) : null}
 
           {/* GRUP 1: INFORMASI & PERIODE AKADEMIK */}
-          <div className="space-y-4 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/30 p-4.5 sm:p-5 dark:bg-slate-900/40 shadow-xs">
+          <div className="space-y-4 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-4.5 sm:p-5 dark:bg-slate-900/40 shadow-xs">
             <h4 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#059669] dark:text-[#10B981]">
               <Building2 className="h-4 w-4" />
               <span>1. Informasi & Periode Akademik</span>
@@ -3266,7 +3263,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
           </div>
 
           {/* GRUP 2: JENIS JADWAL & ALOKASI AKTIVITAS */}
-          <div className="space-y-4 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/30 p-4.5 sm:p-5 dark:bg-slate-900/40 shadow-xs">
+          <div className="space-y-4 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-4.5 sm:p-5 dark:bg-slate-900/40 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3">
               <h4 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#059669] dark:text-[#10B981]">
                 <BookOpen className="h-4 w-4" />
@@ -3402,7 +3399,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                         type="button"
                         disabled={filteredSubjects.length === 0 || !form.subject_id}
                         onClick={() => setGuruPickerOpen(true)}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[#059669] hover:text-emerald-700 dark:text-[#10B981] bg-emerald-50 hover:bg-emerald-100/90 dark:bg-emerald-950/50 px-2 py-0.5 rounded-lg border-2 border-emerald-300 dark:border-emerald-800/80 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#059669] hover:text-emerald-700 dark:text-[#10B981] bg-[#F2FBF7] hover:bg-emerald-100/90 dark:bg-emerald-950/50 px-2 py-0.5 rounded-lg border-2 border-emerald-300 dark:border-emerald-800/80 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         <Search className="h-3 w-3" />
                         <span>Cari & Pilih Guru</span>
@@ -3450,7 +3447,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                           return (
                             <span
                               key={empId}
-                              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/80 dark:bg-emerald-950/50 px-2.5 py-1 text-xs font-bold text-emerald-950 dark:text-emerald-100 shadow-2xs"
+                              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/50 px-2.5 py-1 text-xs font-bold text-emerald-950 dark:text-emerald-100 shadow-2xs"
                             >
                               <span>{guruObj?.nama_lengkap || 'Guru'}</span>
                               {idx === 0 && (
@@ -3524,7 +3521,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                         return (
                           <span
                             key={empId}
-                            className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/80 dark:bg-emerald-950/50 px-2.5 py-1 text-xs font-bold text-emerald-950 dark:text-emerald-100 shadow-2xs"
+                            className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/50 px-2.5 py-1 text-xs font-bold text-emerald-950 dark:text-emerald-100 shadow-2xs"
                           >
                             <span>{guruObj?.nama_lengkap || 'Guru'}</span>
                             {idx === 0 && (
@@ -3551,7 +3548,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
           </div>
 
           {/* GRUP 3: WAKTU, RINCIAN HARI KOSONG & REKOMENDASI JAM BEBAS BENTROK (2 KOLOM HERO UI) */}
-          <div className="space-y-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/20 p-4.5 sm:p-5 dark:border-emerald-800/60 dark:bg-emerald-950/15 shadow-sm">
+          <div className="space-y-4 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-4.5 sm:p-5 dark:border-emerald-800/60 dark:bg-emerald-950/15 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3">
               <h4 className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#059669] dark:text-[#10B981]">
                 <Clock3 className="h-4 w-4" />
@@ -3567,7 +3564,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
               {/* ── KOLOM 1 (KIRI): RINCIAN HARI & INPUT MANUAL ── */}
               <div className="space-y-4">
                 {/* Pemilihan Hari & Ketersediaan Slot */}
-                <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/30 p-4 dark:bg-slate-900/40 shadow-xs">
+                <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-4 dark:bg-slate-900/40 shadow-xs">
                   {/* Target Konteks KBM Realtime */}
                   <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2.5 rounded-xl bg-slate-50/50 dark:bg-slate-900/50 p-2.5 sm:p-3 border border-emerald-200/80 dark:border-emerald-800/80">
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -3589,7 +3586,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                         </span>
                       </div>
                     </div>
-                    <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-950/80 px-2 py-0.5 rounded-md border-2 border-emerald-300 dark:border-emerald-800">
+                    <span className="text-[10px] font-bold text-white dark:text-emerald-300 bg-emerald-600 dark:bg-emerald-950/80 px-2 py-0.5 rounded-md border-2 border-emerald-300 dark:border-emerald-800">
                       Sinkronisasi Aktif
                     </span>
                   </div>
@@ -3623,9 +3620,9 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                             isSelected
                               ? 'border-emerald-600 bg-emerald-600 text-white shadow-md shadow-emerald-600/20 ring-2 ring-emerald-500/30'
                               : isEmpty
-                                ? 'border-[#b6f6d9] dark:border-emerald-800 bg-emerald-50/80 hover:bg-emerald-100/80 dark:bg-emerald-950/40 text-slate-800 dark:text-slate-200'
+                                ? 'border-[#b6f6d9] dark:border-emerald-800 bg-[#F2FBF7] hover:bg-emerald-100/80 dark:bg-emerald-950/40 text-slate-800 dark:text-slate-200'
                                 : status === 'partial'
-                                  ? 'border-[#b6f6d9] dark:border-emerald-800/60 bg-teal-50/50 hover:bg-teal-100/60 dark:bg-slate-900 text-slate-800 dark:text-slate-200'
+                                  ? 'border-[#b6f6d9] dark:border-emerald-800/60 bg-[#F2FBF7] hover:bg-teal-100/60 dark:bg-slate-900 text-slate-800 dark:text-slate-200'
                                   : 'border-slate-200 bg-slate-100/80 hover:bg-slate-200/70 dark:border-emerald-700/80 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300'
                           )}
                         >
@@ -3666,7 +3663,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
 
                   {/* Notice Rincian Hari Kosong */}
                   {availabilityData?.days && (
-                    <div className="mt-3 flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300 bg-emerald-50/70 dark:bg-slate-900/80 p-2.5 sm:p-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 leading-relaxed">
+                    <div className="mt-3 flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300 bg-[#F2FBF7] dark:bg-slate-900/80 p-2.5 sm:p-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 leading-relaxed">
                       <Sparkles className="size-4 text-emerald-600 shrink-0 mt-0.5" />
                       <span>
                         <strong>Rekomendasi Hari:</strong>{' '}
@@ -3687,7 +3684,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                 </div>
 
                 {/* Input Manual Jam Mulai & Selesai & Pola Minggu */}
-                <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/30 p-4 dark:bg-slate-900/40 shadow-xs space-y-3.5">
+                <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-4 dark:bg-slate-900/40 shadow-xs space-y-3.5">
                   <div className="grid grid-cols-2 gap-3.5">
                     {/* Jam Mulai */}
                     <div>
@@ -3754,7 +3751,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
 
                   {/* Live Status Jam Terpilih */}
                   {form.time_start && form.time_end && liveConflicts.length === 0 ? (
-                    <div className="flex items-center gap-1.5 p-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-300 text-xs font-bold">
+                    <div className="flex items-center gap-1.5 p-2 rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-300 text-xs font-bold">
                       <CheckCircle2 className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                       <span>✓ Jam {form.time_start} - {form.time_end} Aman & Bebas Bentrok</span>
                     </div>
@@ -3763,7 +3760,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
               </div>
 
               {/* ── KOLOM 2 (KANAN): REKOMENDASI JAM KOSONG (BEBAS BENTROK) ── */}
-              <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/30 p-4 dark:bg-slate-900/40 shadow-xs space-y-4 h-full flex flex-col justify-between">
+              <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-4 dark:bg-slate-900/40 shadow-xs space-y-4 h-full flex flex-col justify-between">
                 <div>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-emerald-200/80 dark:border-emerald-800/60">
                     <div>
@@ -3815,7 +3812,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                                 'flex items-center justify-between p-3 rounded-xl text-xs font-bold transition-all cursor-pointer border text-left',
                                 isCurrentFilled
                                   ? 'bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] dark:text-white border-slate-600 shadow-md ring-2 ring-emerald-500/50'
-                                  : 'bg-emerald-50/70 hover:bg-emerald-100 text-emerald-950 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60'
+                                  : 'bg-[#F2FBF7] hover:bg-emerald-100 text-emerald-950 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60'
                               )}
                             >
                               <div className="flex items-center gap-2 min-w-0">
@@ -3845,7 +3842,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                   const occupied = currentDayDetail?.occupied_slots || []
                   if (occupied.length === 0) {
                     return (
-                      <div className="p-3 rounded-xl bg-emerald-50/70 border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/30 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-xs font-medium flex items-center gap-2">
+                      <div className="p-3 rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/30 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-xs font-medium flex items-center gap-2">
                         <Sparkles className="size-4 text-emerald-600 shrink-0" />
                         <span>Hari ini 100% kosong (bebas sesi). Seluruh rentang jam KBM siap digunakan.</span>
                       </div>
@@ -3861,7 +3858,7 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                         {occupied.map((occ, oIdx) => (
                           <span
                             key={oIdx}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-800 dark:bg-rose-950/40 dark:border-emerald-800/60 dark:text-rose-300 text-xs font-medium"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-600 border border-emerald-200/80 dark:border-emerald-800/60 text-white dark:bg-rose-950/40 dark:border-emerald-800/60 dark:text-rose-300 text-xs font-medium"
                           >
                             <span className="font-mono font-bold text-[10px]">{occ.time_start} - {occ.time_end}</span>
                             <span>: {occ.subject_name}</span>
@@ -3947,12 +3944,12 @@ export default function MasterSchedulePage({ embedded = false, hideBreadcrumb = 
                   key={guru.id}
                   onClick={() => toggleTeacherInForm(guru.id)}
                   className={`flex items-center justify-between p-3.5 rounded-xl border-2 cursor-pointer transition-all ${isSelected
-                    ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/30'
+                    ? 'border-emerald-500 bg-[#F2FBF7] dark:bg-emerald-950/30'
                     : 'border-[#b6f6d9] hover:border-emerald-400 hover:bg-slate-50 dark:border-emerald-800/60 dark:hover:bg-slate-800/40'
                     }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="h-9 w-10 rounded-xl bg-emerald-100 font-bold text-emerald-800 flex items-center justify-center text-sm shadow-sm">
+                    <div className="h-9 w-10 rounded-xl bg-[#F2FBF7] font-bold text-emerald-800 flex items-center justify-center text-sm shadow-sm">
                       {guru.nama_lengkap?.charAt(0) || 'G'}
                     </div>
                     <div>

@@ -262,7 +262,7 @@ export function FoundationStudentsPage() {
  guruWali: {
  name: 'Guru Wali',
  },
- schoolCity: eduUnit?.metadata?.city || 'Padang',
+ schoolCity: eduUnit?.metadata?.city || '',
  })
  }
 
@@ -292,7 +292,7 @@ export function FoundationStudentsPage() {
             badge="Siswa Yayasan"
             icon={GraduationCap}
             actions={
-              <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-100 px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
+              <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
                 <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>Siswa Terkini</span>
               </div>
@@ -351,7 +351,7 @@ export function FoundationStudentsPage() {
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
  <Card
  onClick={() => setActiveKpiModal('peningkatan')}
- className="group relative overflow-hidden rounded-2xl border-2 border-emerald-200/90 bg-emerald-50/50 dark:bg-[#1B2433] dark:border-emerald-800/60 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md cursor-pointer"
+ className="group relative overflow-hidden rounded-2xl border-2 border-emerald-200/90 bg-[#F2FBF7] dark:bg-[#1B2433] dark:border-emerald-800/60 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md cursor-pointer"
  >
  <Card.Content className="flex flex-row items-center justify-between gap-2.5 p-3.5">
  <div className="flex items-center gap-3 min-w-0">
@@ -363,13 +363,13 @@ export function FoundationStudentsPage() {
  <p className="text-[11px] text-emerald-700/85 dark:text-emerald-400/80 font-semibold leading-tight mt-0.5">{activeCount.toLocaleString('id-ID')} Terdaftar</p>
  </div>
  </div>
- <Chip size="sm" color="success" variant="soft" className="font-extrabold text-[10px] shrink-0">Aktif</Chip>
+ <Chip size="sm" color="success" variant="primary" className="font-extrabold text-[10px] shrink-0 bg-emerald-600 text-white">Aktif</Chip>
  </Card.Content>
  </Card>
 
  <Card
  onClick={() => setActiveKpiModal('siswa_mobility')}
- className="group relative overflow-hidden rounded-2xl border-2 border-sky-200/90 bg-sky-50/50 dark:bg-[#1B2433] dark:border-sky-800/60 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-md cursor-pointer"
+ className="group relative overflow-hidden rounded-2xl border-2 border-sky-200/90 bg-[#F2FBF7] dark:bg-[#1B2433] dark:border-sky-800/60 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-md cursor-pointer"
  >
  <Card.Content className="flex flex-row items-center justify-between gap-2.5 p-3.5">
  <div className="flex items-center gap-3 min-w-0">
@@ -381,13 +381,13 @@ export function FoundationStudentsPage() {
  <p className="text-[11px] text-sky-700/85 dark:text-sky-400/80 font-semibold leading-tight mt-0.5">Penerimaan Baru</p>
  </div>
  </div>
- <Chip size="sm" color="accent" variant="soft" className="font-extrabold text-[10px] shrink-0">Baru</Chip>
+ <Chip size="sm" color="accent" variant="primary" className="font-extrabold text-[10px] shrink-0 bg-sky-600 text-white">Baru</Chip>
  </Card.Content>
  </Card>
 
  <Card
  onClick={() => setActiveKpiModal('siswa_mobility')}
- className="group relative overflow-hidden rounded-2xl border-2 border-amber-200/90 bg-amber-50/50 dark:bg-[#1B2433] dark:border-amber-800/60 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md cursor-pointer"
+ className="group relative overflow-hidden rounded-2xl border-2 border-amber-200/90 bg-[#F2FBF7] dark:bg-[#1B2433] dark:border-amber-800/60 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md cursor-pointer"
  >
  <Card.Content className="flex flex-row items-center justify-between gap-2.5 p-3.5">
  <div className="flex items-center gap-3 min-w-0">
@@ -399,13 +399,13 @@ export function FoundationStudentsPage() {
  <p className="text-[11px] text-amber-700/85 dark:text-amber-400/80 font-semibold leading-tight mt-0.5">Riwayat Mutasi</p>
  </div>
  </div>
- <Chip size="sm" color="warning" variant="soft" className="font-extrabold text-[10px] shrink-0">Mutasi</Chip>
+ <Chip size="sm" color="warning" variant="primary" className="font-extrabold text-[10px] shrink-0 bg-amber-500 text-white">Mutasi</Chip>
  </Card.Content>
  </Card>
 
  <Card
  onClick={() => setActiveKpiModal('alumni')}
- className="group relative overflow-hidden rounded-2xl border-2 border-purple-200/90 bg-purple-50/50 dark:bg-[#1B2433] dark:border-purple-800/60 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:shadow-md cursor-pointer"
+ className="group relative overflow-hidden rounded-2xl border-2 border-purple-200/90 bg-[#F2FBF7] dark:bg-[#1B2433] dark:border-purple-800/60 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-400 hover:shadow-md cursor-pointer"
  >
  <Card.Content className="flex flex-row items-center justify-between gap-2.5 p-3.5">
  <div className="flex items-center gap-3 min-w-0">
@@ -417,7 +417,7 @@ export function FoundationStudentsPage() {
  <p className="text-[11px] text-purple-700/85 dark:text-purple-400/80 font-semibold leading-tight mt-0.5">Rekap Kelulusan</p>
  </div>
  </div>
- <Chip size="sm" color="default" variant="soft" className="font-extrabold text-[10px] shrink-0 bg-purple-100 text-purple-700 dark:bg-purple-900/60 dark:text-purple-300">Alumni</Chip>
+ <Chip size="sm" color="default" variant="primary" className="font-extrabold text-[10px] shrink-0 bg-violet-600 text-white dark:bg-purple-900/60 dark:text-purple-300">Alumni</Chip>
  </Card.Content>
  </Card>
  </div>
@@ -440,7 +440,7 @@ export function FoundationStudentsPage() {
  <h2 className="text-base font-bold text-emerald-900 dark:text-emerald-200 leading-tight">
  Daftar Siswa Aktif
  </h2>
- <span className="inline-flex items-center rounded-full bg-emerald-100 text-emerald-800 border-2 border-emerald-300 px-2.5 py-0.5 text-xs font-bold dark:bg-emerald-900/60 dark:text-emerald-200 dark:border-emerald-700/80">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 text-white border-2 border-emerald-300 px-2.5 py-0.5 text-xs font-bold dark:bg-emerald-900/60 dark:text-emerald-200 dark:border-emerald-700/80">
  {totalItems} siswa
  </span>
  </div>
@@ -453,10 +453,10 @@ export function FoundationStudentsPage() {
  <button
  type="button"
  onClick={() => setShowExport(true)}
- className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50 px-3.5 py-1.5 text-xs font-bold text-sky-700 shadow-xs transition-all duration-200 hover:scale-105 hover:bg-sky-100 hover:shadow-md dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 cursor-pointer"
+ className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3.5 py-1.5 text-xs font-bold text-sky-700 shadow-xs transition-all duration-200 hover:scale-105 hover:bg-sky-100 hover:shadow-md dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 cursor-pointer"
  >
  <FileSpreadsheet className="h-3.5 w-3.5 text-sky-600" />
- <span>Export Data Siswa</span>
+ <span>Ekspor Data Siswa</span>
  </button>
  <button
  type="button"
@@ -471,7 +471,7 @@ export function FoundationStudentsPage() {
  </div>
 
  {/* Baris 2: Full-width Search Input */}
- <div className="border-b border-emerald-500/20 dark:border-emerald-800/40 bg-emerald-50/20 dark:bg-emerald-950/20 px-5 py-3">
+ <div className="border-b border-emerald-500/20 dark:border-emerald-800/40 bg-[#F2FBF7] dark:bg-emerald-950/20 px-5 py-3">
  <div className="relative">
  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600 dark:text-emerald-400 z-10" />
  <input
@@ -496,7 +496,7 @@ export function FoundationStudentsPage() {
  </div>
 
  {/* Baris 3: Horizontal Filter Bar (HeroUiFilterSelect + Reset) */}
- <div className="flex flex-wrap items-center gap-2.5 border-b border-emerald-500/20 dark:border-emerald-800/40 bg-emerald-50/30 dark:bg-emerald-950/30 px-5 py-3">
+ <div className="flex flex-wrap items-center gap-2.5 border-b border-emerald-500/20 dark:border-emerald-800/40 bg-[#F2FBF7] dark:bg-emerald-950/30 px-5 py-3">
  <div className="w-full sm:w-56">
  <HeroUiFilterSelect
  size="sm"
@@ -666,7 +666,7 @@ export function FoundationStudentsPage() {
                           type="button"
                           title="Cetak Laporan Perkembangan Pekanan"
                           onClick={() => handlePrintWeekly(st)}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-indigo-200/80 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 hover:scale-105 active:scale-95 transition-all dark:border-indigo-800/60 dark:bg-indigo-950/60 dark:text-indigo-300 shadow-2xs cursor-pointer"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-indigo-200/80 bg-[#F2FBF7] text-indigo-700 hover:bg-indigo-100 hover:scale-105 active:scale-95 transition-all dark:border-indigo-800/60 dark:bg-indigo-950/60 dark:text-indigo-300 shadow-2xs cursor-pointer"
                         >
                           <Printer className="h-4 w-4" />
                         </button>

@@ -166,7 +166,7 @@ const Input = ({
         className="w-full"
         inputClassName={`py-2.5 text-xs font-semibold rounded-xl border-2 shadow-xs transition-colors ${
           error
-            ? 'border-rose-300 dark:border-rose-800 bg-rose-50/20 focus:border-rose-500 focus:ring-rose-500/20'
+            ? 'border-rose-300 dark:border-rose-800 bg-[#F2FBF7] focus:border-rose-500 focus:ring-rose-500/20'
             : 'border-emerald-300 dark:border-emerald-700/80 bg-white hover:border-emerald-400 focus:border-emerald-600 dark:bg-card-dark'
         }`}
         placeholder={placeholder || 'Pilih tanggal...'}
@@ -193,7 +193,7 @@ const Input = ({
           inputMode={isRupiah ? 'numeric' : undefined}
           className={`w-full rounded-xl border-2 py-2.5 text-xs font-semibold text-slate-800 placeholder:text-slate-400/80 transition-all duration-200 outline-none hover:border-emerald-400 focus:border-emerald-600 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900/50 dark:text-slate-100 dark:hover:border-emerald-500 dark:focus:border-emerald-400 dark:focus:bg-slate-900 dark:focus:ring-emerald-400/20 shadow-xs ${
             error
-              ? 'border-rose-300 dark:border-rose-800 bg-rose-50/20 focus:border-rose-500 focus:ring-rose-500/20 dark:bg-rose-950/20'
+              ? 'border-rose-300 dark:border-rose-800 bg-[#F2FBF7] focus:border-rose-500 focus:ring-rose-500/20 dark:bg-rose-950/20'
               : 'bg-white border-emerald-300 dark:border-emerald-700/80 dark:bg-card-dark'
           } ${isRupiah ? (Icon ? 'pl-14 pr-4' : 'pl-10 pr-4') : (Icon ? 'pl-10 pr-4' : 'px-3.5')}`}
           {...props}
@@ -1140,7 +1140,7 @@ export default function StudentFormModal({
  isActive
  ? 'bg-emerald-600 text-white shadow-xs border border-emerald-500/40 dark:border-emerald-600/50'
  : isDone
- ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 hover:bg-emerald-100/80 border border-emerald-200/80 dark:border-emerald-800/60'
+ ? 'bg-[#F2FBF7] text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 hover:bg-emerald-100/80 border border-emerald-200/80 dark:border-emerald-800/60'
  : 'bg-white text-slate-400 border border-emerald-200/80 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-800/60 dark:border-emerald-700/80 dark:text-slate-500'
  }`}
  >
@@ -1201,9 +1201,9 @@ export default function StudentFormModal({
       <div ref={modalBodyRef} className="space-y-4">
  {/* In-Modal Alert Banner */}
  {modalError && (
- <div className="mb-5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/90 p-4 text-xs text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/50 dark:text-rose-300 flex items-start justify-between gap-3 shadow-xs animate-in fade-in duration-200">
+ <div className="mb-5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 text-xs text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/50 dark:text-rose-300 flex items-start justify-between gap-3 shadow-xs animate-in fade-in duration-200">
  <div className="flex items-start gap-3">
- <div className="flex size-7 items-center justify-center rounded-xl bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 shadow-xs shrink-0 mt-0.5">
+ <div className="flex size-7 items-center justify-center rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 shadow-xs shrink-0 mt-0.5">
  <AlertTriangle className="size-4" strokeWidth={2.2} />
  </div>
  <div>
@@ -1236,7 +1236,7 @@ export default function StudentFormModal({
  <div>
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-2">Foto Profil Siswa</label>
  {formData.foto_url ? (
- <div className="flex items-center gap-4 p-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 dark:bg-emerald-950/40 dark:border-emerald-800/60">
+ <div className="flex items-center gap-4 p-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/40 dark:border-emerald-800/60">
  <PersonAvatar
  src={formData.foto_url}
  name={formData.full_name}
@@ -1258,7 +1258,7 @@ export default function StudentFormModal({
  </div>
  </div>
  ) : (
- <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/20 p-5 text-center hover:bg-emerald-50/35 hover:border-emerald-300 dark:hover:border-emerald-700 cursor-pointer transition-all dark:border-emerald-800/60 dark:bg-slate-900/30">
+ <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-5 text-center hover:bg-emerald-50/35 hover:border-emerald-300 dark:hover:border-emerald-700 cursor-pointer transition-all dark:border-emerald-800/60 dark:bg-slate-900/30">
  <div className="mb-2 flex size-10 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] border border-emerald-200/80 dark:border-emerald-800/60 text-[#059669] dark:from-emerald-950/60 dark:to-teal-950/40 dark:border-emerald-800/60 dark:text-[#10B981]">
  <Upload className="size-5" strokeWidth={2.2} />
  </div>
@@ -1391,7 +1391,7 @@ export default function StudentFormModal({
  Tentukan klasifikasi masuk siswa untuk pemetaan data pokok dan riwayat mutasi
  </p>
  </div>
- <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white dark:bg-emerald-900/60 dark:text-emerald-300">
  <Sparkles className="size-3" />
  <span>Klasifikasi Siswa</span>
  </span>
@@ -1439,7 +1439,7 @@ export default function StudentFormModal({
  {/* Jika Pindahan Internal: Tampilkan field Unit Asal */}
  {formData.jenis_pendaftaran === 'pindahan_internal' && (
  <div className="mt-4 pt-4 border-t border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60">
- <div className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50/80 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:border-emerald-800/60 mb-3">
+ <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:border-emerald-800/60 mb-3">
  <AlertTriangle className="size-4 text-amber-600 shrink-0 mt-0.5" />
  <p className="text-xs text-amber-800 dark:text-amber-300 font-medium leading-relaxed">
  Siswa tercatat sebagai <strong>Pindahan Internal Yayasan</strong>. Pilih unit pendidikan asal siswa di bawah ini untuk menghubungkan histori kesiswaan.
@@ -1678,7 +1678,7 @@ export default function StudentFormModal({
  />
  <Select label="Pilih Kelas" name="kelas_id" icon={Building} options={classOptions} {...getProps('kelas_id')} />
  {/* Sinergi Virtual Account Bank Syariah Indonesia (BSI) */}
- <div className="sm:col-span-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+ <div className="sm:col-span-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
  <div className="flex items-center gap-2">
  <CreditCard className="size-4 text-emerald-600 dark:text-emerald-400" />

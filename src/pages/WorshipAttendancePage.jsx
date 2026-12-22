@@ -112,18 +112,18 @@ import { IconInput, IconTextarea } from '@/components/ui/IconField'
 function getAttendancePill(status) {
  switch (status) {
  case 'hadir_berjamaah':
- return <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Berjamaah</span>
+ return <span className="inline-flex items-center rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white dark:bg-emerald-950 dark:text-emerald-300">Berjamaah</span>
  case 'hadir_sendiri':
- return <span className="inline-flex items-center rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-800 dark:bg-sky-950 dark:text-sky-300">Munfarid</span>
+ return <span className="inline-flex items-center rounded-full bg-sky-600 px-3 py-1 text-xs font-bold text-white dark:bg-sky-950 dark:text-sky-300">Munfarid</span>
  case 'terlambat':
- return <span className="inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">Terlambat</span>
+ return <span className="inline-flex items-center rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-white dark:bg-amber-950 dark:text-amber-300">Terlambat</span>
  case 'tidak_hadir':
- return <span className="inline-flex items-center rounded-full bg-rose-100 px-3 py-1 text-xs font-bold text-rose-800 dark:bg-rose-950 dark:text-rose-300">Tidak Hadir</span>
+ return <span className="inline-flex items-center rounded-full bg-rose-600 px-3 py-1 text-xs font-bold text-white dark:bg-rose-950 dark:text-rose-300">Tidak Hadir</span>
  case 'haid':
  case 'uzur_syarii':
- return <span className="inline-flex items-center rounded-full bg-purple-100 px-3 py-1 text-xs font-bold text-purple-800 dark:bg-purple-950 dark:text-purple-300">Haid / Uzur</span>
+ return <span className="inline-flex items-center rounded-full bg-purple-600 px-3 py-1 text-xs font-bold text-white dark:bg-purple-950 dark:text-purple-300">Haid / Uzur</span>
  default:
- return <span className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200/80 px-3 py-1 text-xs font-bold text-emerald-700 dark:bg-sky-950/60 dark:text-sky-300">Belum Verifikasi</span>
+ return <span className="inline-flex items-center rounded-full bg-emerald-600 border border-emerald-200/80 px-3 py-1 text-xs font-bold text-white dark:bg-sky-950/60 dark:text-sky-300">Belum Verifikasi</span>
  }
 }
 
@@ -134,8 +134,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -150,8 +150,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -166,8 +166,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -182,8 +182,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -198,8 +198,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -214,8 +214,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -230,8 +230,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -246,8 +246,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -262,8 +262,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -278,8 +278,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -294,8 +294,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -738,6 +738,7 @@ export default function WorshipAttendancePage() {
  const pctTerlambat = totalSantriCount > 0 ? ((countTerlambat / totalSantriCount) * 100).toFixed(1) : '0.0'
  const pctTidakHadir = totalSantriCount > 0 ? ((countTidakHadir / totalSantriCount) * 100).toFixed(1) : '0.0'
  const pctHaid = totalSantriCount > 0 ? ((countHaid / totalSantriCount) * 100).toFixed(1) : '0.0'
+ const pctBelumVerifikasi = totalSantriCount > 0 ? ((countBelumVerifikasi / totalSantriCount) * 100).toFixed(1) : '0.0'
 
  const containerVariants = {
  hidden: { opacity: 0 },
@@ -779,7 +780,7 @@ export default function WorshipAttendancePage() {
                   <Sparkles className="size-3 animate-pulse text-white" />
  Ibadah Santri Pesantren
  </span>
- <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-3 py-0.5 text-xs font-bold text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
  Pondok Pesantren
  </span>
  </div>
@@ -829,7 +830,7 @@ export default function WorshipAttendancePage() {
 
  {/* ── SCOPED ALERT NOTICE UNTUK KEPALA SEKOLAH REGULER (NON-PESANTREN) ── */}
  {!isPesantrenUnit && userRole !== 'Superadmin' && userRole !== 'Pengurus Yayasan' && (
- <div className="mb-6 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/90 p-5 shadow-sm dark:border-emerald-800/60 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 space-y-3.5">
+ <div className="mb-6 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-5 shadow-sm dark:border-emerald-800/60 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 space-y-3.5">
  <div className="flex items-start gap-3.5">
  <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white shadow-sm">
  <AlertCircle className="h-6 w-6" />
@@ -839,7 +840,7 @@ export default function WorshipAttendancePage() {
  <h3 className="text-base font-bold text-amber-950 dark:text-amber-100">
  Akses Terbatasi — Unit Sekolah {userUnitName}
  </h3>
- <span className="rounded-full bg-amber-200/80 px-2.5 py-0.5 text-[10px] font-bold text-amber-900">
+ <span className="rounded-full bg-amber-500 px-2.5 py-0.5 text-[10px] font-bold text-white">
  Sekolah Reguler
  </span>
  </div>
@@ -924,7 +925,7 @@ export default function WorshipAttendancePage() {
  icon={ShieldCheck}
  label="Belum Verifikasi"
  value={countBelumVerifikasi}
- subtext="6.3%"
+ subtext={`${pctBelumVerifikasi}%`}
  tone="teal"
  />
  </motion.section>
@@ -953,13 +954,13 @@ export default function WorshipAttendancePage() {
  onClick={() => handleOpenSession(s)}
  className={`w-full text-left rounded-xl border p-3.5 transition-all ${
  isSel
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/30'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/30'
  : 'border-emerald-100/80 bg-white hover:border-emerald-200/80 dark:border-emerald-800/60 dark:bg-[#111827]'
  }`}
  >
  <div className="flex items-start justify-between gap-2">
  <div className="flex items-center gap-2">
- <div className={`flex h-8 w-8 items-center justify-center rounded-lg ${isSel ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'}`}>
+ <div className={`flex h-8 w-8 items-center justify-center rounded-lg ${isSel ? 'bg-emerald-600 text-white dark:bg-emerald-900 dark:text-emerald-300' : 'bg-[#F2FBF7] text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'}`}>
  {isSun ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
  </div>
  <div>
@@ -974,8 +975,8 @@ export default function WorshipAttendancePage() {
  <div className="flex items-center gap-1">
  <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${
  isOpened
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
- : 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
+ : 'bg-sky-600 text-white dark:bg-blue-950 dark:text-blue-300'
  }`}>
  {isOpened ? 'Opened' : 'Upcoming'}
  </span>
@@ -1013,7 +1014,7 @@ export default function WorshipAttendancePage() {
  <h2 className="text-base font-bold text-slate-900 dark:text-white">
  {sessionDetail.template?.nama}
  </h2>
- <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-bold text-white dark:bg-emerald-950 dark:text-emerald-300">
  Opened
  </span>
  <SquircleActionButton
@@ -1053,7 +1054,7 @@ export default function WorshipAttendancePage() {
  </div>
 
  {/* Sub Tabs */}
- <div className="flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs w-full sm:w-fit">
+ <div className="flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs w-full sm:w-fit">
  {[
  { id: 'presensi', label: 'Data Presensi' },
  { id: 'musyrif', label: 'Verifikasi Musyrif' },
@@ -1090,11 +1091,11 @@ export default function WorshipAttendancePage() {
  onClick={() => setWorshipMethod('MANUAL')}
  className={`flex items-start gap-3 rounded-xl border p-3 text-left transition-all ${
  worshipMethod === 'MANUAL'
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 dark:border-emerald-800/60 dark:bg-emerald-950/30 ring-1 ring-emerald-500'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/30 ring-1 ring-emerald-500'
  : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:border-emerald-800/60 dark:bg-slate-800'
  }`}
  >
- <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${worshipMethod === 'MANUAL' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300' : 'bg-emerald-50 text-emerald-700'}`}>
+ <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${worshipMethod === 'MANUAL' ? 'bg-emerald-600 text-white dark:bg-emerald-900 dark:text-emerald-300' : 'bg-[#F2FBF7] text-emerald-700'}`}>
  <UserCheck className="h-5 w-5" />
  </div>
  <div>
@@ -1109,11 +1110,11 @@ export default function WorshipAttendancePage() {
  onClick={() => setWorshipMethod('QRCODE')}
  className={`flex items-start gap-3 rounded-xl border p-3 text-left transition-all ${
  worshipMethod === 'QRCODE'
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 dark:border-emerald-800/60 dark:bg-emerald-950/30 ring-1 ring-emerald-500'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/30 ring-1 ring-emerald-500'
  : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:border-emerald-800/60 dark:bg-slate-800'
  }`}
  >
- <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${worshipMethod === 'QRCODE' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300' : 'bg-emerald-50 text-emerald-700'}`}>
+ <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${worshipMethod === 'QRCODE' ? 'bg-emerald-600 text-white dark:bg-emerald-900 dark:text-emerald-300' : 'bg-[#F2FBF7] text-emerald-700'}`}>
  <QrCode className="h-5 w-5" />
  </div>
  <div>
@@ -1128,11 +1129,11 @@ export default function WorshipAttendancePage() {
  onClick={() => setWorshipMethod('RFID')}
  className={`flex items-start gap-3 rounded-xl border p-3 text-left transition-all ${
  worshipMethod === 'RFID'
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 dark:border-emerald-800/60 dark:bg-emerald-950/30 ring-1 ring-emerald-500'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/30 ring-1 ring-emerald-500'
  : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:border-emerald-800/60 dark:bg-slate-800'
  }`}
  >
- <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${worshipMethod === 'RFID' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300' : 'bg-emerald-50 text-emerald-700'}`}>
+ <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${worshipMethod === 'RFID' ? 'bg-emerald-600 text-white dark:bg-emerald-900 dark:text-emerald-300' : 'bg-[#F2FBF7] text-emerald-700'}`}>
  <Radio className="h-5 w-5" />
  </div>
  <div>
@@ -1144,7 +1145,7 @@ export default function WorshipAttendancePage() {
 
  {/* ── INTERACTIVE METHOD PANELS ───────────────────────── */}
  {worshipMethod === 'QRCODE' && (
- <div className="mt-3 space-y-2.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30 animate-in fade-in duration-200">
+ <div className="mt-3 space-y-2.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30 animate-in fade-in duration-200">
  <div className="flex items-center justify-between">
  <div className="flex items-center gap-2">
  <QrCode className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
@@ -1182,13 +1183,13 @@ export default function WorshipAttendancePage() {
  )}
 
  {worshipMethod === 'RFID' && (
- <div className="mt-3 space-y-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/50 p-3.5 dark:border-emerald-800/60 dark:bg-sky-950/30 animate-in fade-in duration-200">
+ <div className="mt-3 space-y-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-sky-950/30 animate-in fade-in duration-200">
  <div className="flex items-center justify-between">
  <div className="flex items-center gap-2">
  <Wifi className="h-4 w-4 text-sky-600 dark:text-sky-400 animate-pulse" />
  <span className="text-xs font-bold text-sky-900 dark:text-sky-200">Pembaca RFID Reader Standby</span>
  </div>
- <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-sky-900 dark:text-sky-300">
+ <span className="rounded-full bg-sky-600 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-sky-900 dark:text-sky-300">
  🔴 Ready to Tap
  </span>
  </div>
@@ -1275,7 +1276,7 @@ export default function WorshipAttendancePage() {
  <SquircleActionButton
  variant="restore"
  icon={RotateCcw}
- label="Reset Filter"
+ label="Atur Ulang Filter"
  onClick={() => {
  setFilterStatus('')
  setFilterKamar('')
@@ -1315,7 +1316,7 @@ export default function WorshipAttendancePage() {
  onClick={() => { setSelectedStudent(d); setShowStudentDrawer(true) }}
  className="flex items-center gap-2.5 text-left"
  >
- <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-xs font-bold text-emerald-800 dark:bg-emerald-950/40 dark:text-slate-200">
+ <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white dark:bg-emerald-950/40 dark:text-slate-200">
  {(d.student?.nama_lengkap || 'S')[0]}
  </div>
  <div>
@@ -1351,14 +1352,14 @@ export default function WorshipAttendancePage() {
  <button
  onClick={() => handleQuickStatusChange(d.student_id || d.id, 'hadir_berjamaah')}
  title="Verifikasi Berjamaah"
- className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-400"
+ className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2FBF7] text-emerald-600 hover:bg-emerald-100 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-400"
  >
  <Check className="h-3.5 w-3.5" />
  </button>
  <button
  onClick={() => { setVerifyStudentId(d.student_id || d.id); setShowVerifyModal(true) }}
  title="Edit Status"
- className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-100 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-400"
+ className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2FBF7] text-amber-600 hover:bg-amber-100 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-400"
  >
  <Edit className="h-3.5 w-3.5" />
  </button>
@@ -1476,7 +1477,7 @@ export default function WorshipAttendancePage() {
 
  <div className="space-y-3 relative before:absolute before:left-3.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-100 dark:before:bg-slate-800">
  <div className="flex items-start gap-3 relative z-10">
- <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
  <Check className="h-3.5 w-3.5" />
  </div>
  <div>
@@ -1490,9 +1491,9 @@ export default function WorshipAttendancePage() {
  {activeDetails.filter((d) => d.attendance_status && d.attendance_status !== 'belum_verifikasi').slice(0, 3).map((item, idx) => (
  <div key={item.id || idx} className="flex items-start gap-3 relative z-10">
  <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
- item.attendance_status === 'hadir_berjamaah' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' :
- item.attendance_status === 'terlambat' ? 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300' :
- 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300'
+ item.attendance_status === 'hadir_berjamaah' ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300' :
+ item.attendance_status === 'terlambat' ? 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300' :
+ 'bg-sky-600 text-white dark:bg-sky-950 dark:text-sky-300'
  }`}>
  <User className="h-3.5 w-3.5" />
  </div>
@@ -1547,7 +1548,7 @@ export default function WorshipAttendancePage() {
  {templates.map((t) => (
  <div key={t.id} className="rounded-[22px] border-2 border-emerald-300 bg-white p-5 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <div className="flex items-center justify-between mb-2">
- <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-bold text-white dark:bg-emerald-950 dark:text-emerald-300">
  {t.category}
  </span>
  <span className="text-xs font-mono text-slate-400">{t.code}</span>

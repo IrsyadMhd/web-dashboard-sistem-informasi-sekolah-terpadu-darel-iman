@@ -1,5 +1,6 @@
 import AppPagination from '../components/app/AppPagination'
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
+import PersonAvatar from '../components/ui/PersonAvatar'
 import { usePengaturanStore } from '../stores/pengaturanStore'
 import { getActiveAcademicYear, getActiveSemester } from '../utils/documentIdentity'
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
@@ -120,8 +121,8 @@ import { IconTextarea } from '@/components/ui/IconField'
 
 const toneStyles = {
   emerald: {
-    cardBg: '!bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
-    card: '!bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    cardBg: 'bg-white hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    card: 'bg-white hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
     iconBg: '!bg-emerald-600 !text-white shadow-sm dark:!bg-emerald-600 dark:!text-white',
     iconColor: '!text-white',
     badge: 'bg-white/90 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-emerald-900/80 dark:text-emerald-200',
@@ -132,8 +133,8 @@ const toneStyles = {
     cta: 'text-emerald-700 dark:text-emerald-400',
   },
   violet: {
-    cardBg: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
-    card: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    cardBg: 'bg-white hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    card: 'bg-white hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
     iconBg: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
     iconColor: '!text-white',
     badge: 'bg-white/90 text-purple-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-purple-900/80 dark:text-purple-200',
@@ -144,8 +145,8 @@ const toneStyles = {
     cta: 'text-purple-700 dark:text-purple-400',
   },
   purple: {
-    cardBg: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
-    card: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    cardBg: 'bg-white hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    card: 'bg-white hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
     iconBg: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
     iconColor: '!text-white',
     badge: 'bg-white/90 text-purple-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-purple-900/80 dark:text-purple-200',
@@ -156,8 +157,8 @@ const toneStyles = {
     cta: 'text-purple-700 dark:text-purple-400',
   },
   sky: {
-    cardBg: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
-    card: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    cardBg: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    card: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
     iconBg: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconColor: '!text-white',
     badge: 'bg-white/90 text-sky-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-sky-900/80 dark:text-sky-200',
@@ -168,8 +169,8 @@ const toneStyles = {
     cta: 'text-sky-700 dark:text-sky-400',
   },
   blue: {
-    cardBg: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
-    card: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    cardBg: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    card: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
     iconBg: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconColor: '!text-white',
     badge: 'bg-white/90 text-sky-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-sky-900/80 dark:text-sky-200',
@@ -180,8 +181,8 @@ const toneStyles = {
     cta: 'text-sky-700 dark:text-sky-400',
   },
   amber: {
-    cardBg: '!bg-amber-100/90 hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
-    card: '!bg-amber-100/90 hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    cardBg: 'bg-white hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    card: 'bg-white hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
     iconBg: '!bg-amber-600 !text-white shadow-sm dark:!bg-amber-600 dark:!text-white',
     iconColor: '!text-white',
     badge: 'bg-white/90 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-amber-900/80 dark:text-amber-200',
@@ -192,8 +193,8 @@ const toneStyles = {
     cta: 'text-amber-700 dark:text-amber-400',
   },
   rose: {
-    cardBg: '!bg-rose-100/90 hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
-    card: '!bg-rose-100/90 hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    cardBg: 'bg-white hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
+    card: 'bg-white hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-200/80',
     iconBg: '!bg-rose-600 !text-white shadow-sm dark:!bg-rose-600 dark:!text-white',
     iconColor: '!text-white',
     badge: 'bg-white/90 text-rose-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-rose-900/80 dark:text-rose-200',
@@ -209,30 +210,57 @@ const toneStyles = {
  * Authentic Official School Report Card Document Component
  * Rendered for on-screen modal preview (Lihat Rapor Digital & Cetak PDF)
  */
+function resolveRaporLogoUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return ''
+  if (/^https?:\/\//i.test(rawUrl) || rawUrl.startsWith('data:')) return rawUrl
+  const apiBase = import.meta.env.VITE_API_BASE_URL || ''
+  const origin = apiBase ? apiBase.replace(/\/api(\/v\d+)?\/?$/i, '') : ''
+  return `${origin}/${rawUrl.replace(/^\/+/, '')}`
+}
+
 function OfficialRaporSheet({ digitalData }) {
   const pengaturan = usePengaturanStore((s) => s.pengaturan)
   if (!digitalData) return null
 
   const school = digitalData.school_info || {}
-  const siswa = digitalData.siswa || {}
   const rapor = digitalData.rapor || {}
-  const wali = digitalData.wali_kelas || {}
-  const mapelList = digitalData.nilai_mapel || []
+  const siswa = digitalData.siswa || rapor.siswa || {}
+  const wali = digitalData.wali_kelas || rapor.wali_kelas || {}
+  const mapelList = digitalData.nilai_mapel || digitalData.grades || []
   const foundationName = school.foundation_name || pengaturan?.school_name || ''
-  const unitName = school.name || ''
-  const addressText = school.address || pengaturan?.address || ''
+  const unitName = school.name || school.nama_sekolah || rapor.kelas?.unit_pendidikan?.name || ''
+  const addressText = school.address || school.alamat || pengaturan?.address || ''
   const phoneText = school.phone || pengaturan?.phone || ''
-  const activeTa = rapor.tahun_ajaran?.year || rapor.tahun_ajaran?.nama || getActiveAcademicYear(pengaturan)
-  const activeSem = rapor.semester?.nama || getActiveSemester(pengaturan)
+  const logoSrc = resolveRaporLogoUrl(school.logo_url || pengaturan?.logo_url || pengaturan?.logo)
+  const studentName = siswa.name || siswa.full_name || '-'
+  const studentNisn = siswa.nisn || '-'
+  const studentNis = siswa.nis || '-'
+  const activeTa = rapor.tahun_ajaran?.year || rapor.tahun_ajaran?.nama || rapor.tahun_ajaran?.name || getActiveAcademicYear(pengaturan)
+  const rawSem = rapor.semester?.nama || rapor.semester?.name || getActiveSemester(pengaturan)
+  const activeSem = String(rawSem || '').replace(/^semester\s+/i, '').trim() || 'Ganjil'
+  const logoFallbackInitials = (unitName || foundationName || 'DI')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() || '')
+    .join('')
 
   return (
     <div className="bg-white text-slate-900 p-6 sm:p-10 rounded-sm border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl font-serif text-xs leading-relaxed space-y-5 max-w-4xl mx-auto my-2">
       {/* 1. KOP SURAT YAYASAN & SEKOLAH (100% DARI DATABASE) */}
       <div className="text-center border-b-4 border-double border-emerald-200/80 pb-4 space-y-1">
         <div className="flex items-center justify-center gap-3 mb-1">
-          <div className="w-12 h-9 rounded-full bg-emerald-800 text-white font-bold flex items-center justify-center text-lg font-sans shadow-md">
-            {pengaturan?.logo_text || 'SIT'}
-          </div>
+          {logoSrc ? (
+            <img
+              src={logoSrc}
+              alt={unitName || foundationName || 'Logo Sekolah'}
+              className="h-14 w-14 object-contain shrink-0"
+            />
+          ) : (
+            <div className="h-12 w-12 rounded-full bg-emerald-800 text-white font-bold flex items-center justify-center text-sm font-sans shadow-md shrink-0">
+              {logoFallbackInitials || 'DI'}
+            </div>
+          )}
           <div>
             {foundationName && (
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 font-sans">{foundationName}</h2>
@@ -265,7 +293,7 @@ function OfficialRaporSheet({ digitalData }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5 p-3.5 rounded-lg bg-slate-50/90 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-sans">
         <div className="flex">
           <span className="w-28 font-bold text-slate-600">Nama Siswa</span>
-          <span className="font-bold text-slate-900">: {siswa.name || '-'}</span>
+          <span className="font-bold text-slate-900">: {studentName}</span>
         </div>
         <div className="flex">
           <span className="w-28 font-bold text-slate-600">Kelas / Rombel</span>
@@ -273,19 +301,19 @@ function OfficialRaporSheet({ digitalData }) {
         </div>
         <div className="flex">
           <span className="w-28 font-bold text-slate-600">NISN / NIS</span>
-          <span className="font-semibold text-slate-800">: {siswa.nisn || '-'} / {siswa.nis || '-'}</span>
+          <span className="font-semibold text-slate-800">: {studentNisn} / {studentNis}</span>
         </div>
         <div className="flex">
           <span className="w-28 font-bold text-slate-600">Semester</span>
-          <span className="font-semibold text-slate-800">: {rapor.semester?.nama || '-'}</span>
+          <span className="font-semibold text-slate-800">: {activeSem}</span>
         </div>
         <div className="flex">
           <span className="w-28 font-bold text-slate-600">Nama Sekolah</span>
-          <span className="font-semibold text-slate-800">: {unitName || '-'}</span>
+          <span className="font-semibold text-slate-800">: {unitName || foundationName || '-'}</span>
         </div>
         <div className="flex">
           <span className="w-28 font-bold text-slate-600">Tahun Ajaran</span>
-          <span className="font-semibold text-slate-800">: {rapor.tahun_ajaran?.year || '-'}</span>
+          <span className="font-semibold text-slate-800">: {activeTa || '-'}</span>
         </div>
       </div>
 
@@ -322,9 +350,9 @@ function OfficialRaporSheet({ digitalData }) {
                     <td className="border border-emerald-200/80 p-2 text-center font-extrabold font-mono text-[#059669]">
                       {n.final_score}
                     </td>
-                    <td className="border border-emerald-200/80 p-2 text-center font-bold font-mono">{n.grade}</td>
+                    <td className="border border-emerald-200/80 p-2 text-center font-bold font-mono">{n.grade || n.grade_letter || '-'}</td>
                     <td className="border border-emerald-200/80 p-2 text-slate-800 leading-snug">
-                      {n.catatan || 'Menunjukkan penguasaan kompetensi yang sangat baik dalam memahami materi pembelajaran.'}
+                      {n.catatan || n.notes || 'Menunjukkan penguasaan kompetensi yang sangat baik dalam memahami materi pembelajaran.'}
                     </td>
                   </tr>
                 ))
@@ -450,11 +478,20 @@ function OfficialRaporSheet({ digitalData }) {
 function printRaporDocument(digitalData) {
   if (!digitalData) return
 
+  const pengaturan = usePengaturanStore.getState()?.pengaturan
   const school = digitalData.school_info || {}
-  const siswa = digitalData.siswa || {}
   const rapor = digitalData.rapor || {}
-  const wali = digitalData.wali_kelas || {}
-  const mapelList = digitalData.nilai_mapel || []
+  const siswa = digitalData.siswa || rapor.siswa || {}
+  const wali = digitalData.wali_kelas || rapor.wali_kelas || {}
+  const mapelList = digitalData.nilai_mapel || digitalData.grades || []
+  const foundationName = school.foundation_name || pengaturan?.school_name || ''
+  const unitName = school.name || school.nama_sekolah || rapor.kelas?.unit_pendidikan?.name || ''
+  const addressText = school.address || school.alamat || pengaturan?.address || ''
+  const logoSrc = resolveRaporLogoUrl(school.logo_url || pengaturan?.logo_url || pengaturan?.logo)
+  const studentName = siswa.name || siswa.full_name || '-'
+  const rawSem = rapor.semester?.nama || rapor.semester?.name || getActiveSemester()
+  const cleanSem = String(rawSem || '').replace(/^semester\s+/i, '').trim() || 'Ganjil'
+  const activeTa = rapor.tahun_ajaran?.year || rapor.tahun_ajaran?.nama || rapor.tahun_ajaran?.name || getActiveAcademicYear()
 
   const iframe = document.createElement('iframe')
   iframe.style.position = 'fixed'
@@ -597,18 +634,19 @@ function printRaporDocument(digitalData) {
  </head>
  <body>
  <div class="header">
- ${(school.foundation_name || usePengaturanStore.getState()?.pengaturan?.school_name) ? `<div class="header-logo">${school.foundation_name || usePengaturanStore.getState()?.pengaturan?.school_name}</div>` : ''}
- ${school.name ? `<h1>${school.name}</h1>` : ''}
- ${(school.address || usePengaturanStore.getState()?.pengaturan?.address) ? `<p>${school.address || usePengaturanStore.getState()?.pengaturan?.address}</p>` : ''}
+ ${logoSrc ? `<img src="${logoSrc}" alt="Logo" style="height:52px;width:52px;object-fit:contain;margin-bottom:4px;" />` : ''}
+ ${foundationName ? `<div class="header-logo">${foundationName}</div>` : ''}
+ ${unitName ? `<h1>${unitName}</h1>` : ''}
+ ${addressText ? `<p>${addressText}</p>` : ''}
  </div>
 
  <div class="title">LAPORAN HASIL BELAJAR SISWA (RAPOR DIGITAL)</div>
- <div class="subtitle">KURIKULUM MERDEKA • SEMESTER ${rapor.semester?.nama || getActiveSemester()} • TA ${rapor.tahun_ajaran?.year || rapor.tahun_ajaran?.nama || getActiveAcademicYear()}</div>
+ <div class="subtitle">KURIKULUM MERDEKA • SEMESTER ${cleanSem} • TA ${activeTa}</div>
 
  <table class="meta-table">
  <tr>
  <td width="15%"><strong>Nama Siswa</strong></td>
- <td width="35%">: <strong>${siswa.name || '-'}</strong></td>
+ <td width="35%">: <strong>${studentName}</strong></td>
  <td width="18%"><strong>Kelas / Rombel</strong></td>
  <td width="32%">: <strong>${rapor.kelas?.nama_kelas || '-'}</strong></td>
  </tr>
@@ -616,13 +654,13 @@ function printRaporDocument(digitalData) {
  <td><strong>NISN / NIS</strong></td>
  <td>: ${siswa.nisn || '-'} / ${siswa.nis || '-'}</td>
  <td><strong>Semester / TA</strong></td>
- <td>: ${rapor.semester?.nama || '-'} • ${rapor.tahun_ajaran?.year || '-'}</td>
+ <td>: ${cleanSem} • ${activeTa}</td>
  </tr>
  </table>
 
  <div class="section-title">A. CAPAIAN AKADEMIK MATA PELAJARAN</div>
  <table class="data-table">
- <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
+ <thead>
  <tr>
  <th width="4%">No</th>
  <th width="32%" class="text-left">Mata Pelajaran</th>
@@ -639,8 +677,8 @@ function printRaporDocument(digitalData) {
  <td class="font-bold">${n.subject_name || '-'}</td>
  <td class="text-center">${n.kkm ?? 75}</td>
  <td class="text-center font-bold">${n.final_score ?? '-'}</td>
- <td class="text-center font-bold">${n.grade ?? '-'}</td>
- <td>${n.catatan || 'Menunjukkan penguasaan kompetensi yang sangat baik'}</td>
+ <td class="text-center font-bold">${n.grade || n.grade_letter || '-'}</td>
+ <td>${n.catatan || n.notes || 'Menunjukkan penguasaan kompetensi yang sangat baik'}</td>
  </tr>
  `).join('')}
  </tbody>
@@ -749,7 +787,7 @@ function HarmonizedDeleteRaporModal({ isOpen, onClose, onConfirm, item, isSubmit
           <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
             Apakah Anda yakin ingin menghapus data rapor siswa <strong className="text-slate-900 dark:text-white">{item.siswa?.nama_lengkap || item.siswa_nama || 'ini'}</strong>?
           </p>
-          <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/50 p-3 dark:border-emerald-800/60 dark:bg-rose-950/20">
+          <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-rose-950/20">
             <div className="flex items-start gap-2">
               <AlertTriangle className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
               <p className="text-xs text-rose-800 dark:text-rose-300">
@@ -1164,7 +1202,7 @@ export default function LmsRaporPage({ tabNav = null }) {
     if (format === 'print') {
       printCleanTable({
         title: 'Laporan Rekap Rapor Digital Siswa',
-        subtitle: `Dicetak ${targetList.length} Siswa | Dareliman Edu`,
+        subtitle: `Dicetak ${targetList.length} Siswa | ${usePengaturanStore.getState()?.pengaturan?.application_name || usePengaturanStore.getState()?.pengaturan?.school_name || 'Sistem Akademik'}`,
         columns,
         data: targetList,
       })
@@ -1172,7 +1210,7 @@ export default function LmsRaporPage({ tabNav = null }) {
       downloadPdfTable({
         filename: 'rekap-rapor-digital-siswa.pdf',
         title: 'Laporan Rekap Rapor Digital Siswa',
-        subtitle: `Dicetak ${targetList.length} Siswa | Dareliman Edu`,
+        subtitle: `Dicetak ${targetList.length} Siswa | ${usePengaturanStore.getState()?.pengaturan?.application_name || usePengaturanStore.getState()?.pengaturan?.school_name || 'Sistem Akademik'}`,
         columns,
         data: targetList,
       })
@@ -1208,11 +1246,11 @@ export default function LmsRaporPage({ tabNav = null }) {
       case 'diterbitkan':
         return <Badge color="success" size="sm">DITERBITKAN</Badge>
       case 'final':
-        return <Badge color="violet" size="sm">FINAL VALIDATED</Badge>
+        return <Badge color="violet" size="sm">TERVALIDASI FINAL</Badge>
       case 'direvisi':
         return <Badge color="warning" size="sm">DIREVISI</Badge>
       default:
-        return <Badge color="warning" size="sm">DRAFT</Badge>
+        return <Badge color="warning" size="sm">DRAF</Badge>
     }
   }
 
@@ -1240,7 +1278,7 @@ export default function LmsRaporPage({ tabNav = null }) {
         subText: 'Siap Dilihat Ortu',
       },
       {
-        label: 'Draft / Validasi',
+        label: 'Draf / Validasi',
         statusKey: 'draft',
         value: stats.draft || 0,
         icon: Clock,
@@ -1249,7 +1287,7 @@ export default function LmsRaporPage({ tabNav = null }) {
         subText: 'Validasi Wali Kelas',
       },
       {
-        label: 'Final Validated',
+        label: 'Tervalidasi Final',
         statusKey: 'final',
         value: stats.final || 0,
         icon: Check,
@@ -1290,7 +1328,7 @@ export default function LmsRaporPage({ tabNav = null }) {
     return [
       { name: 'Diterbitkan', value: Number(stats.diterbitkan ?? 0), color: '#0EA5E9' },
       { name: 'Final', value: Number(stats.final ?? 0), color: '#8B5CF6' },
-      { name: 'Draft', value: Number(stats.draft ?? 0), color: '#F59E0B' },
+      { name: 'Draf', value: Number(stats.draft ?? 0), color: '#F59E0B' },
       { name: 'Direvisi', value: Number(stats.direvisi ?? 0), color: '#F43F5E' },
     ]
   }, [stats])
@@ -1361,7 +1399,7 @@ export default function LmsRaporPage({ tabNav = null }) {
                       onClick={() => setShowGenerateModal(true)}
                       className="group relative flex shrink-0 items-center gap-2.5 rounded-xl border border-emerald-200/80 bg-white hover:border-emerald-300 hover:bg-emerald-50/40 dark:border-emerald-800/60 dark:bg-[#111827] dark:hover:bg-emerald-950/30 px-3 py-2 cursor-pointer transition-colors duration-150"
                     >
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg shadow-xs bg-amber-100 text-amber-600 dark:bg-amber-950/80 dark:text-amber-400 border border-emerald-200/80 dark:border-emerald-800/60">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg shadow-xs bg-amber-500 text-white dark:bg-amber-950/80 dark:text-amber-400 border border-emerald-200/80 dark:border-emerald-800/60">
                         <RefreshCw className="h-4 w-4" />
                       </div>
                       <div className="flex flex-col pr-0.5 text-left">
@@ -1379,7 +1417,7 @@ export default function LmsRaporPage({ tabNav = null }) {
                       onClick={handleOpenCreateModal}
                       className="group relative flex shrink-0 items-center gap-2.5 rounded-xl border border-emerald-200/80 bg-white hover:border-emerald-300 hover:bg-emerald-50/40 dark:border-emerald-800/60 dark:bg-[#111827] dark:hover:bg-emerald-950/30 px-3 py-2 cursor-pointer transition-colors duration-150"
                     >
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg shadow-xs bg-emerald-100 text-emerald-600 dark:bg-emerald-950/80 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/80">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg shadow-xs bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/80">
                         <Plus className="h-4 w-4" />
                       </div>
                       <div className="flex flex-col pr-0.5 text-left">
@@ -1403,7 +1441,7 @@ export default function LmsRaporPage({ tabNav = null }) {
           <motion.div variants={itemVariants}>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
               {/* Column 1: Filter Laporan Rapor */}
-              <article className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 !bg-emerald-100/90 dark:!bg-emerald-950/50 p-5 sm:p-6 shadow-sm flex flex-col justify-between h-full">
+              <article className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-5 sm:p-6 shadow-sm flex flex-col justify-between h-full">
                 <div>
                   <div className="flex items-center justify-between mb-4 pb-3 border-b border-emerald-200/80 dark:border-emerald-800/60">
                     <h2 className="text-base font-bold text-slate-900 dark:text-white">Filter Laporan Rapor</h2>
@@ -1415,7 +1453,7 @@ export default function LmsRaporPage({ tabNav = null }) {
                       }}
                       className="text-xs font-semibold text-[#059669] dark:text-emerald-400 hover:underline cursor-pointer"
                     >
-                      Reset Filter
+                      Atur Ulang
                     </button>
                   </div>
 
@@ -1525,7 +1563,7 @@ export default function LmsRaporPage({ tabNav = null }) {
               </article>
 
               {/* Column 2: Grafik Tren Utama (BarChart) */}
-              <article className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 !bg-emerald-100/90 dark:!bg-emerald-950/50 p-5 sm:p-6 shadow-sm flex flex-col justify-between h-full">
+              <article className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:!bg-emerald-950/50 p-5 sm:p-6 shadow-sm flex flex-col justify-between h-full">
                 <div className="flex items-center justify-between mb-4 pb-3 border-b border-emerald-200/80 dark:border-emerald-800/60">
                   <h2 className="text-base font-bold text-slate-900 dark:text-white">Analisis Skor per Kelas</h2>
                   <span className="text-xs font-semibold text-slate-400">Rata-Rata Nilai</span>
@@ -1544,7 +1582,7 @@ export default function LmsRaporPage({ tabNav = null }) {
               </article>
 
               {/* Column 3: Grafik Distribusi Status Rapor (PieChart) */}
-              <article className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 !bg-emerald-100/90 dark:!bg-emerald-950/50 p-5 sm:p-6 shadow-sm flex flex-col justify-between h-full">
+              <article className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:!bg-emerald-950/50 p-5 sm:p-6 shadow-sm flex flex-col justify-between h-full">
                 <div className="flex items-center justify-between mb-4 pb-3 border-b border-emerald-200/80 dark:border-emerald-800/60">
                   <h2 className="text-base font-bold text-slate-900 dark:text-white">Distribusi Status Rapor</h2>
                   <span className="text-xs font-bold text-slate-500">{stats.total_rapor || dataList.length} Total</span>
@@ -1591,18 +1629,18 @@ export default function LmsRaporPage({ tabNav = null }) {
           <motion.div variants={itemVariants}>
             <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-sm dark:bg-[#1B2433]">
               {/* Datatable Toolbar Header Baris 1 */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3.5 sm:px-6 md:px-8 bg-emerald-50/50 dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-800/60">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3.5 sm:px-6 md:px-8 bg-[#F2FBF7] dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-800/60">
                 <div className="flex items-center gap-3">
-                  <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shrink-0 shadow-xs">
-                    <Award className="size-5 text-emerald-600" strokeWidth={2.2} />
+                  <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white shrink-0 shadow-xs">
+                    <Award className="size-5 text-white" strokeWidth={2.2} />
                   </div>
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
                       <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                         Daftar Rapor Digital Siswa
                       </h3>
-                      <span className="inline-flex items-center rounded-full bg-emerald-100 dark:bg-emerald-950/80 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800/60">
-                        {pagination.total || dataList.length} Records
+                      <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-extrabold text-white shadow-2xs">
+                        {stats.total_rapor || pagination.total || dataList.length} Data
                       </span>
                     </div>
                     <p className="mt-0.5 text-xs font-medium text-slate-600 dark:text-slate-300">
@@ -1623,14 +1661,14 @@ export default function LmsRaporPage({ tabNav = null }) {
                   <SquircleActionButton
                     variant="export"
                     onClick={() => exportDatatable(dataList, 'csv')}
-                    label="Export Datatable (.csv, .xlsx)"
+                    label="Ekspor Data Tabel (.csv, .xlsx)"
                   />
 
                   {/* 3. Import */}
                   <SquircleActionButton
                     variant="import"
                     onClick={() => setIsImportModalOpen(true)}
-                    label="Import Data Rapor (.csv, .xlsx)"
+                    label="Impor Data Rapor (.csv, .xlsx)"
                   />
 
                   {/* 4. Cetak */}
@@ -1680,11 +1718,13 @@ export default function LmsRaporPage({ tabNav = null }) {
                             <HoverCard>
                               <HoverCardTrigger asChild>
                                 <div className="cursor-pointer group flex items-center gap-2.5">
-                                  <Avatar size="sm">
-                                    <AvatarFallback className="bg-emerald-100 text-emerald-800 text-xs font-bold">
-                                      {(item.siswa?.name || 'S').charAt(0)}
-                                    </AvatarFallback>
-                                  </Avatar>
+                                  <PersonAvatar
+                                    src={item.siswa?.photo_url || item.siswa?.avatar_url}
+                                    name={item.siswa?.name || 'Siswa'}
+                                    gender={item.siswa?.jenis_kelamin || item.siswa?.gender}
+                                    category="student"
+                                    size="sm"
+                                  />
                                   <div>
                                     <div className="font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 transition-colors">
                                       {item.siswa?.name || 'Siswa Tanpa Nama'}
@@ -1697,15 +1737,17 @@ export default function LmsRaporPage({ tabNav = null }) {
                               </HoverCardTrigger>
                               <HoverCardContent className="w-64 p-3 bg-white dark:bg-[#1B2433] rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xl z-50">
                                 <div className="flex items-center gap-3">
-                                  <Avatar size="md">
-                                    <AvatarFallback className="bg-emerald-100 text-emerald-800 font-bold">
-                                      {(item.siswa?.name || 'S').charAt(0)}
-                                    </AvatarFallback>
-                                  </Avatar>
+                                  <PersonAvatar
+                                    src={item.siswa?.photo_url || item.siswa?.avatar_url}
+                                    name={item.siswa?.name || 'Siswa'}
+                                    gender={item.siswa?.jenis_kelamin || item.siswa?.gender}
+                                    category="student"
+                                    size="md"
+                                  />
                                   <div>
                                     <h4 className="font-bold text-sm text-slate-900 dark:text-white">{item.siswa?.name}</h4>
-                                    <p className="text-xs text-slate-500">NISN: {item.siswa?.nisn || '-'}</p>
-                                    <span className="inline-block mt-1 text-[10px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">
+                                    <p className="text-xs text-slate-500">NIS: {item.siswa?.nis || '-'} | NISN: {item.siswa?.nisn || '-'}</p>
+                                    <span className="inline-block mt-1 text-[10px] px-2 py-0.5 rounded bg-emerald-600 text-white font-semibold">
                                       {item.kelas?.nama_kelas || 'Kelas'}
                                     </span>
                                   </div>
@@ -1729,7 +1771,7 @@ export default function LmsRaporPage({ tabNav = null }) {
 
                           {/* Rata-Rata Nilai */}
                           <TableCell className="py-3.5 px-4 text-center align-top">
-                            <span className="inline-block px-3 py-1 rounded-lg bg-emerald-50 text-[#059669] dark:bg-emerald-950/60 dark:text-emerald-300 font-extrabold text-base border border-emerald-200/80 dark:border-emerald-800/60">
+                            <span className="inline-block px-3 py-1 rounded-lg bg-[#F2FBF7] text-[#059669] dark:bg-emerald-950/60 dark:text-emerald-300 font-extrabold text-base border border-emerald-200/80 dark:border-emerald-800/60">
                               {item.rata_rata}
                             </span>
                           </TableCell>
@@ -1737,7 +1779,7 @@ export default function LmsRaporPage({ tabNav = null }) {
                           {/* Ranking Kelas */}
                           <TableCell className="py-3.5 px-4 text-center align-top">
                             {item.peringkat_kelas ? (
-                              <span className="inline-flex items-center gap-1 font-bold text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 px-2.5 py-1 rounded-full text-xs">
+                              <span className="inline-flex items-center gap-1 font-bold text-white dark:text-amber-400 bg-amber-500 dark:bg-amber-950/50 px-2.5 py-1 rounded-full text-xs">
                                 🏆 Ke-{item.peringkat_kelas}
                                 {item.total_siswa_kelas ? ` dari ${item.total_siswa_kelas}` : ''}
                               </span>
@@ -2051,7 +2093,7 @@ export default function LmsRaporPage({ tabNav = null }) {
             </AppModal>
           )}
 
-          {/* MODAL 4: Cetak / Export PDF Modal */}
+          {/* MODAL 4: Cetak / Ekspor PDF Modal */}
           {showPrintModal && (
             <AppModal isOpen={showPrintModal} onClose={() => setShowPrintModal(false)} className="max-w-4xl bg-slate-100 dark:bg-slate-900">
               <DialogHeader className="pb-3 border-b border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between">
@@ -2155,7 +2197,7 @@ export default function LmsRaporPage({ tabNav = null }) {
                           <TableRow key={row.id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
                             <TableCell className="py-2.5 px-3">
                               <div className="font-bold text-slate-900 dark:text-white">{row.siswa?.name || 'Siswa'}</div>
-                              <div className="text-[10px] text-slate-400 font-mono">NISN: {row.siswa?.nisn || '-'}</div>
+                              <div className="text-[10px] text-slate-400 font-mono">NIS: {row.siswa?.nis || '-'} | NISN: {row.siswa?.nisn || '-'}</div>
                             </TableCell>
                             <TableCell className="py-2.5 px-3">
                               <div className="font-medium text-slate-800 dark:text-slate-200">{row.kelas?.nama_kelas || '-'}</div>
@@ -2339,7 +2381,7 @@ export default function LmsRaporPage({ tabNav = null }) {
                                   {r.siswa?.name || 'Siswa'}
                                 </div>
                                 <div className="text-[10px] text-slate-400 font-mono">
-                                  NISN: {r.siswa?.nisn || '-'} | {r.kelas?.nama_kelas || '-'} ({r.semester?.nama || '-'})
+                                  NIS: {r.siswa?.nis || '-'} | NISN: {r.siswa?.nisn || '-'} | {r.kelas?.nama_kelas || '-'} ({r.semester?.nama || '-'})
                                 </div>
                               </div>
                             </div>
@@ -2366,7 +2408,7 @@ export default function LmsRaporPage({ tabNav = null }) {
                     onClick={() => handleExecutePrint('csv')}
                     className="gap-1.5 text-amber-700 border-emerald-200/80 dark:border-emerald-800/60 dark:text-amber-400 hover:bg-amber-50"
                   >
-                    <Download1 className="w-4 h-4" /> Export CSV
+                    <Download1 className="w-4 h-4" /> Ekspor CSV
                   </Button>
                   <Button
                     variant="ghost"
@@ -2390,7 +2432,7 @@ export default function LmsRaporPage({ tabNav = null }) {
             </AppModal>
           )}
 
-          {/* MODAL 7: Import Data Rapor Modal (.csv, .xlsx, .xls) */}
+          {/* MODAL 7: Impor Data Rapor Modal (.csv, .xlsx, .xls) */}
           {isImportModalOpen && (
             <AppModal
               isOpen={isImportModalOpen}
@@ -2399,7 +2441,7 @@ export default function LmsRaporPage({ tabNav = null }) {
             >
               <DialogHeader className="pb-3 border-b border-emerald-200/80 dark:border-emerald-800/60">
                 <DialogTitle className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                  <Upload1 className="size-5 text-sky-500" /> Import Data Rapor Digital Siswa
+                  <Upload1 className="size-5 text-sky-500" /> Impor Data Rapor Digital Siswa
                 </DialogTitle>
                 <DialogDescription className="text-xs text-slate-500 mt-1">
                   Upload file spreadsheet (.csv, .xlsx, .xls) berisi data rata-rata nilai, peringkat, dan catatan rapor.
@@ -2407,9 +2449,9 @@ export default function LmsRaporPage({ tabNav = null }) {
               </DialogHeader>
 
               <DialogBody className="py-4 space-y-4">
-                <div className="flex items-center justify-between p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+                <div className="flex items-center justify-between p-3 rounded-xl bg-[#F2FBF7] dark:bg-sky-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
                   <div>
-                    <span className="text-xs font-bold text-sky-900 dark:text-sky-200 block">Template Format Import</span>
+                    <span className="text-xs font-bold text-sky-900 dark:text-sky-200 block">Template Format Impor</span>
                     <span className="text-xs text-sky-700 dark:text-sky-400 block">Unduh contoh template CSV dengan kolom NISN, Nama, Kelas, Rata-Rata, Ranking.</span>
                   </div>
                   <button
@@ -2459,7 +2501,7 @@ export default function LmsRaporPage({ tabNav = null }) {
                 </div>
 
                 {importError && (
-                  <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-rose-700 dark:text-rose-300 font-medium">
+                  <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-rose-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-rose-700 dark:text-rose-300 font-medium">
                     {importError}
                   </div>
                 )}
@@ -2500,7 +2542,7 @@ export default function LmsRaporPage({ tabNav = null }) {
                     }
                   }}
                 >
-                  {isImporting ? 'Memproses...' : 'Import Data'}
+                  {isImporting ? 'Memproses...' : 'Impor Data'}
                 </Button>
               </DialogFooter>
             </AppModal>
