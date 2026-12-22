@@ -207,6 +207,8 @@ export default function StudentCardHorizontal({
  <PersonAvatar
  src={data.foto}
  name={data.nama}
+ gender={data.gender || data.jenis_kelamin || data.raw?.gender || data.raw?.jenis_kelamin}
+ category="student"
  size="card"
  className={`h-full! w-full! border-0 shadow-none ${photoShapeClass}`}
  />

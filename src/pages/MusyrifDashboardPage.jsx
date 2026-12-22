@@ -1227,10 +1227,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
             { key: 'serial', label: 'Serial Number', sortable: true },
             { key: 'status', label: 'Status Penyerahan', sortable: true },
           ],
-          data: customTables.titipan || tables.titipan_logs || [
-            { santri: 'Muhammad Al-Fatih', item: 'Smartphone Android', serial: 'SN-901823', status: 'Tersimpan di Brankas' },
-            { santri: 'Abdullah Azzam', item: 'Laptop ASUS', serial: 'SN-441209', status: 'Diambil untuk Tugas' },
-          ],
+          data: customTables.titipan || tables.titipan_logs || [],
         }
       case 'perizinan':
         return {
@@ -2736,18 +2733,6 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                           </button>
                         ))}
                       </div>
-
-                      <div className="relative w-full lg:w-72">
-                        <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
-                        <input
-                          type="text"
-                          value={permitSearch}
-                          onChange={(e) => setPermitSearch(e.target.value)}
-                          onKeyDown={(e) => { if (e.key === 'Enter') fetchDormitoryPermits() }}
-                          placeholder="Cari santri, no izin, tujuan..."
-                          className="w-full h-10 pl-8 pr-3 rounded-xl border-2 border-[#b6f6d9] bg-white dark:border-emerald-700/80 dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none shadow-xs transition-all"
-                        />
-                      </div>
                     </div>
 
                     {/* Table Container (Standard AppDataTable Emerald) */}
@@ -2757,7 +2742,8 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                       title=""
                       data={dormitoryPermits}
                       loading={loadingPermits}
-                      searchable={true}
+                      search={permitSearch}
+                      onSearchChange={setPermitSearch}
                       searchPlaceholder="Cari nama santri, nomor izin, atau tujuan..."
                       clientPagination={true}
                       clientPageSize={10}
@@ -5764,7 +5750,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                           const lokasi = b?.lokasi || 'Masjid Pesantren'
                           const hadirCount = b?.attended_count ?? b?.hadir_count ?? 0
                           const totalDays = b?.total_days ?? b?.total_count ?? 1
-                          const percentage = b?.percentage ?? 100
+                          const percentage = b?.percentage ?? 0
 
                           return {
                             item: `Sholat: ${title} (${badge})`,
@@ -5796,7 +5782,7 @@ export default function MusyrifDashboardPage({ defaultTab }) {
                             { item: 'Periode Evaluasi', nilai: modalBreakdownPeriod.toUpperCase() },
                             {
                               item: 'Kepatuhan Total',
-                              nilai: `${modalBreakdownData?.summary?.attendance_percentage || 100}% (${modalBreakdownData?.summary?.total_attended || 0} Terverifikasi)`,
+                              nilai: `${modalBreakdownData?.summary?.attendance_percentage ?? 0}% (${modalBreakdownData?.summary?.total_attended || 0} Terverifikasi)`,
                             },
                             ...breakdownRows,
                             { item: 'Aktivitas Terpilih', nilai: selectedMutabaahDetail.kegiatan },

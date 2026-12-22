@@ -128,7 +128,16 @@ export function FoundationUnitsPage() {
  }, [])
 
  const [search, setSearch] = useState('')
+ const [debouncedSearch, setDebouncedSearch] = useState('')
  const [selectedLevel, setSelectedLevel] = useState('all')
+
+ useEffect(() => {
+ const timer = setTimeout(() => {
+ setDebouncedSearch(search.trim())
+ setPage(1)
+ }, 350)
+ return () => clearTimeout(timer)
+ }, [search])
  const [selectedStatus, setSelectedStatus] = useState('all')
  const [page, setPage] = useState(1)
  const [perPage, setPerPage] = useState(10)
@@ -145,7 +154,7 @@ export function FoundationUnitsPage() {
  setError(false)
  try {
  const params = {
- search: search || undefined,
+ search: debouncedSearch || undefined,
  status: selectedStatus !== 'all' ? selectedStatus : undefined,
  academic_year_id: selectedAcademicYear !== 'all' ? selectedAcademicYear : undefined,
  per_page: 100,
@@ -169,7 +178,7 @@ export function FoundationUnitsPage() {
  setLoading(false)
  setIsFetching(false)
  }
- }, [search, selectedStatus, selectedAcademicYear])
+ }, [debouncedSearch, selectedStatus, selectedAcademicYear])
 
  useEffect(() => {
  fetchUnits()
@@ -425,7 +434,7 @@ export function FoundationUnitsPage() {
  title="Unit Aktif"
  value={loading ? '—' : Number(activeUnits ?? 0).toLocaleString('id-ID')}
  description="Seluruh jenjang sekolah"
- badge="Kinerja +12%"
+ badge="Aktif"
  icon={TrendingUp}
  tone="emerald"
  onClick={() => setActiveKpiModal('peningkatan')}
@@ -453,7 +462,7 @@ export function FoundationUnitsPage() {
  />
  <KpiStatCard
  title="Siswa Berprestasi"
- value={loading ? '—' : Number(prestasiCount || 15).toLocaleString('id-ID')}
+ value={loading ? '—' : Number(prestasiCount ?? 0).toLocaleString('id-ID')}
  description="Capaian kejuaraan unit"
  badge="Juara"
  icon={Award}

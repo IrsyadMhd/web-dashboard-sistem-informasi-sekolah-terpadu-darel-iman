@@ -196,8 +196,10 @@ function AlumniHoverCard({ row, children }) {
  <HoverCardTrigger asChild>
  <div className="cursor-pointer">
  <PersonIdentityCell
- avatarUrl={row.photo || row.avatar || row.foto}
+ src={row.photo || row.avatar || row.foto}
  name={row.full_name || row.nama || '-'}
+ gender={row.jenis_kelamin || row.gender}
+ category="student"
  subtitle={`NIS: ${row.nis || row.nisn || '-'}`}
  />
  </div>
@@ -1698,7 +1700,7 @@ export default function KelolaAlumniPage() {
  }`}
  >
  <div className="flex items-center gap-3">
- <div className={`p-2.5 rounded-xl ${categoryTab === 'all' ? 'bg-white/20 dark:bg-emerald-950/40 dark:text-slate-900' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'}`}>
+ <div className={`p-2.5 rounded-xl ${categoryTab === 'all' ? 'bg-white/20 text-white' : 'bg-emerald-600 text-white'}`}>
  <School className="w-5 h-5" />
  </div>
  <div>
@@ -1706,7 +1708,7 @@ export default function KelolaAlumniPage() {
  <div className="text-lg font-black mt-0.5">{counts.all} Siswa</div>
  </div>
  </div>
- <div className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40">
+ <div className={`text-xs font-bold px-2.5 py-1 rounded-full ${categoryTab === 'all' ? 'bg-white/20 text-white' : 'bg-emerald-600 text-white'}`}>
  Gabungan
  </div>
  </button>
@@ -1805,7 +1807,7 @@ export default function KelolaAlumniPage() {
  </div>
  ) : error ? (
  <div className="h-64 flex flex-col items-center justify-center text-center p-4">
- <div className="flex size-14 items-center justify-center rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 mb-3 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
+ <div className="flex size-14 items-center justify-center rounded-xl bg-rose-600 text-white mb-3 shadow-xs">
  <AlertCircle className="size-7" />
  </div>
  <p className="text-sm font-bold text-rose-700 dark:text-rose-300">Gagal Memuat Data Perpindahan</p>
@@ -1911,7 +1913,7 @@ export default function KelolaAlumniPage() {
  </div>
  ) : error ? (
  <div className="h-64 flex flex-col items-center justify-center text-center p-4">
- <div className="flex size-14 items-center justify-center rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 mb-3 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
+ <div className="flex size-14 items-center justify-center rounded-xl bg-rose-600 text-white mb-3 shadow-xs">
  <AlertCircle className="size-7" />
  </div>
  <p className="text-sm font-bold text-rose-700 dark:text-rose-300">Gagal Memuat Data Kelulusan</p>
@@ -1992,7 +1994,7 @@ export default function KelolaAlumniPage() {
  description="Data alumni dan mutasi siswa sesuai filter dan unit pendidikan."
  countLabel={`${filteredList.length} alumni`}
  actions={
- <div className="flex items-center gap-2.5 flex-nowrap shrink-0 py-1">
+ <div className="flex flex-wrap items-center gap-2.5 py-1">
  {canManage && (
                   <>
                     <IconButton
@@ -2690,8 +2692,10 @@ export default function KelolaAlumniPage() {
  <td className="py-2.5 px-3.5">
  <PersonIdentityCell
  name={sName}
- subtext={sNis !== '-' ? `NIS: ${sNis}` : 'Siswa'}
- avatarUrl={row.photo_url || row.avatar_url || row.foto}
+ subtitle={sNis !== '-' ? `NIS: ${sNis}` : 'Siswa'}
+ gender={row.jenis_kelamin || row.gender}
+ category="student"
+ src={row.photo_url || row.avatar_url || row.foto}
  />
  </td>
  <td className="py-2.5 px-3.5 font-medium text-slate-700 dark:text-slate-300">
@@ -3276,7 +3280,7 @@ export default function KelolaAlumniPage() {
  placeholder="Ketik nama siswa / NIS untuk memfilter modal ini..."
  value={modalSearch}
  onChange={(e) => setModalSearch(e.target.value)}
- className="w-full h-9 text-xs rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-900 dark:border-emerald-700/80 px-3 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20"
+ className="w-full h-10 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20"
  />
  </div>
 
@@ -3337,8 +3341,10 @@ export default function KelolaAlumniPage() {
  <td className="py-2.5 px-3 text-slate-400 font-mono text-center">{idx + 1}</td>
  <td className="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-100">
  <PersonIdentityCell
- avatarUrl={row.photo || row.avatar || row.foto}
+ src={row.photo || row.avatar || row.foto}
  name={row.full_name || row.nama || '-'}
+ gender={row.jenis_kelamin || row.gender}
+ category="student"
  subtitle={`NIS: ${row.nis || row.nisn || '-'}`}
  />
  </td>
@@ -3488,8 +3494,10 @@ export default function KelolaAlumniPage() {
  {/* Header Banner Identity */}
  <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-emerald-200/80 dark:bg-slate-900/50 dark:border-emerald-800/60">
  <PersonIdentityCell
- avatarUrl={selectedAlumniDetail.photo || selectedAlumniDetail.avatar || selectedAlumniDetail.foto}
+ src={selectedAlumniDetail.photo || selectedAlumniDetail.avatar || selectedAlumniDetail.foto}
  name={selectedAlumniDetail.full_name || selectedAlumniDetail.nama || '-'}
+ gender={selectedAlumniDetail.jenis_kelamin || selectedAlumniDetail.gender}
+ category="student"
  subtitle={`NIS: ${selectedAlumniDetail.nis || selectedAlumniDetail.nisn || '-'}`}
  className="flex-1"
  />

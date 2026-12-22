@@ -101,6 +101,7 @@ import {
   cn
 } from '../lib/utils'
 import PageContainer from '../components/app/PageContainer'
+import { TimePicker } from '../components/ui/time-picker'
 import AppBreadcrumb from '../components/app/AppBreadcrumb'
 import AppBadge from '../components/app/AppBadge'
 import AppSkeleton from '../components/app/AppSkeleton'
@@ -301,6 +302,7 @@ export default function RekapAbsensiGerbangPage() {
   )
 
   const userUnitId = user?.unit_id || user?.education_unit_id || user?.employee?.unit_id || user?.metadata?.education_unit_id || user?.metadata?.unit_id || ''
+  const userUnitName = user?.education_unit_name || user?.unit_name || user?.unit?.name || (typeof user?.unit === 'string' ? user.unit : '') || ''
   const isMultiUnitUser = useMemo(() => canSwitchEducationUnit(user), [user])
 
   const [date, setDate] = useState(today())
@@ -313,7 +315,7 @@ export default function RekapAbsensiGerbangPage() {
 
   // Multi-unit state
   const [units, setUnits] = useState([])
-  const [selectedUnit, setSelectedUnit] = useState(userUnitId || '')
+  const [selectedUnit, setSelectedUnit] = useState(userUnitId ? String(userUnitId) : '')
   const [selectedClass, setSelectedClass] = useState('')
   const [selectedStudentId, setSelectedStudentId] = useState('')
 
@@ -330,10 +332,18 @@ export default function RekapAbsensiGerbangPage() {
   const [isPrintModalOpen, setIsPrintModalOpen] = useState(false)
   const [selectedDetailStudent, setSelectedDetailStudent] = useState(null)
 
-  const unitOptions = useMemo(() => [
-    { value: '', label: 'Semua Unit Pendidikan' },
-    ...units.map((u) => ({ value: String(u.id), label: u.nama || u.name }))
-  ], [units])
+  const unitOptions = useMemo(() => {
+    const mapped = units.map((u) => ({ value: String(u.id), label: u.nama || u.name }))
+    if (!isMultiUnitUser && userUnitId) {
+      const targetId = String(userUnitId)
+      const matched = mapped.find((opt) => opt.value === targetId)
+      return [matched || { value: targetId, label: userUnitName || 'Unit Sekolah' }]
+    }
+    return [
+      { value: '', label: 'Semua Unit Pendidikan' },
+      ...mapped,
+    ]
+  }, [units, isMultiUnitUser, userUnitId, userUnitName])
 
   const periodOptions = useMemo(() => [
     { value: 'semua', label: 'Semua Periode Data' },
@@ -557,6 +567,12 @@ export default function RekapAbsensiGerbangPage() {
       setLoadingStudents(false)
     }
   }, [studentSearch, selectedUnit])
+
+  useEffect(() => {
+    if (!isMultiUnitUser && userUnitId) {
+      setSelectedUnit(String(userUnitId))
+    }
+  }, [isMultiUnitUser, userUnitId])
 
   useEffect(() => {
     fetchUnits()
@@ -1177,6 +1193,18 @@ export default function RekapAbsensiGerbangPage() {
         badge="Rekap & Scanner Gerbang"
         icon={Clock}
         className="mb-6"
+        actions={
+          !isGuru && (
+            <button
+              type="button"
+              onClick={() => setShowScheduleModal(true)}
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 text-xs font-extrabold shadow-sm transition-all active:scale-95 cursor-pointer"
+            >
+              <Settings className="size-4 text-white" />
+              <span>Atur Jadwal Gerbang</span>
+            </button>
+          )
+        }
       />
 
       {/* ── TERMINAL PEMINDAI GERBANG (INTEGRATED SCANNER TERMINAL) ──────────── */}
@@ -1198,7 +1226,7 @@ export default function RekapAbsensiGerbangPage() {
                   {/* Terminal Header */}
                   <div className="flex items-center justify-between pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
                     <div className="flex items-center gap-3">
-                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs">
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                         <QrCode className="size-5" />
                       </div>
                       <div>
@@ -1333,7 +1361,7 @@ export default function RekapAbsensiGerbangPage() {
                           transition={{ repeat: Infinity, duration: 2.5, ease: 'easeInOut' }}
                         />
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs">
+                          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                             <QrCode className="size-5" />
                           </div>
                           <div className="min-w-0">
@@ -1348,10 +1376,10 @@ export default function RekapAbsensiGerbangPage() {
                         <button
                           type="button"
                           onClick={openCameraModal}
-                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-4 py-2.5 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap shrink-0 shadow-sm"
+                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-xs font-extrabold hover:scale-[1.03] transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap shrink-0 shadow-sm"
                         >
                           <div className="flex size-5 items-center justify-center rounded-lg bg-white/20">
-                            <Camera className="size-3.5 text-emerald-600" strokeWidth={2.2} />
+                            <Camera className="size-3.5 text-white" strokeWidth={2.2} />
                           </div>
                           <span>Buka Kamera Pemindai</span>
                         </button>
@@ -1670,7 +1698,7 @@ export default function RekapAbsensiGerbangPage() {
  <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-xs">
+                      <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                         <Filter className="size-4" />
                       </div>
                       <div className="min-w-0">
@@ -1773,7 +1801,7 @@ export default function RekapAbsensiGerbangPage() {
  Unit Pendidikan
  </label>
  <HeroUiFilterSelect
- value={selectedUnit}
+ value={selectedUnit ? String(selectedUnit) : ''}
  disabled={!isMultiUnitUser && Boolean(userUnitId)}
  onChange={(val) => {
  setSelectedUnit(val)
@@ -1782,7 +1810,8 @@ export default function RekapAbsensiGerbangPage() {
  setCurrentPage(1)
  }}
  options={unitOptions}
- placeholder="Semua Unit"
+ placeholder={unitOptions.find((opt) => opt.value === String(selectedUnit || ''))?.label || 'Semua Unit'}
+ ariaLabel="Unit Pendidikan"
  icon={Building2}
  searchable={true}
  widthClass="w-full"
@@ -1836,12 +1865,12 @@ export default function RekapAbsensiGerbangPage() {
  <div className="flex flex-col flex-1">
                   <div className="flex items-center justify-between gap-2 mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-xs">
+                      <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                         <TrendingUp className="size-4" />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">Waktu Masuk</h3>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 truncate">Tren ketepatan per jam</p>
+                        <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Waktu Masuk</h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Tren ketepatan per jam</p>
                       </div>
                     </div>
                     <AppBadge variant={loading ? 'secondary' : error ? 'danger' : chartData.length > 0 ? 'success' : 'secondary'} size="sm" className="shrink-0">
@@ -1853,7 +1882,7 @@ export default function RekapAbsensiGerbangPage() {
  <AppSkeleton variant="card" className="h-full" />
  ) : error ? (
  <div className="flex h-full flex-col items-center justify-center text-center p-4">
- <div className="flex size-12 items-center justify-center rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 mb-3 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="flex size-12 items-center justify-center rounded-xl bg-rose-600 text-white mb-3 shadow-xs">
  <AlertTriangle className="size-6" />
  </div>
  <p className="text-xs font-bold text-rose-700 dark:text-rose-300">Gagal Memuat Tren Jam Masuk</p>
@@ -1861,8 +1890,8 @@ export default function RekapAbsensiGerbangPage() {
  </div>
  ) : chartData.length === 0 ? (
  <div className="flex h-full flex-col items-center justify-center text-center p-4">
- <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 mb-3 border border-emerald-200/80 dark:border-emerald-800/60">
- <TrendingUp className="size-6 opacity-60" />
+ <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-600 text-white mb-3 shadow-xs">
+ <TrendingUp className="size-6" />
  </div>
  <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
  Belum ada tren waktu masuk untuk periode ini
@@ -1914,7 +1943,7 @@ export default function RekapAbsensiGerbangPage() {
  <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-xs">
+                      <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                         <ChartPieIcon className="size-4" />
                       </div>
                       <div className="min-w-0">
@@ -1933,7 +1962,7 @@ export default function RekapAbsensiGerbangPage() {
  </div>
  ) : error ? (
  <div className="flex h-64 flex-col items-center justify-center text-center p-4">
- <div className="flex size-12 items-center justify-center rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 mb-3 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="flex size-12 items-center justify-center rounded-xl bg-rose-600 text-white mb-3 shadow-xs">
  <AlertTriangle className="size-6" />
  </div>
  <p className="text-xs font-bold text-rose-700 dark:text-rose-300">
@@ -1945,8 +1974,8 @@ export default function RekapAbsensiGerbangPage() {
  </div>
  ) : !metrics.hasData ? (
  <div className="flex h-64 flex-col items-center justify-center text-center p-4">
- <div className="flex size-12 items-center justify-center rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 mb-3 border border-emerald-200/80 dark:border-emerald-800/60">
- <ChartPieIcon className="size-6 opacity-60" />
+ <div className="flex size-12 items-center justify-center rounded-xl bg-sky-600 text-white mb-3 shadow-xs">
+ <ChartPieIcon className="size-6" />
  </div>
  <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
  Belum ada data absensi gerbang untuk periode ini
@@ -2004,13 +2033,13 @@ export default function RekapAbsensiGerbangPage() {
               {/* Header Baris 1: Title & Action Buttons */}
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-4 py-3.5 sm:px-6 md:px-8 bg-emerald-50/50 dark:bg-emerald-950/20 border-b border-emerald-200/80 dark:border-emerald-800/80">
                 <div className="flex items-center gap-3">
-                  <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shrink-0 shadow-xs">
+                  <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white shrink-0 shadow-xs">
                     <Users className="size-5" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
                       <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">Hasil Scan & Rekap Absensi Gerbang</h2>
-                      <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+                      <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-extrabold text-white shadow-2xs">
                         {formatAngka(sortedRows.length)} Data
                       </span>
                     </div>
@@ -2020,7 +2049,7 @@ export default function RekapAbsensiGerbangPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 max-w-full lg:shrink-0 self-start lg:self-auto flex-wrap">
                   <SquircleActionButton
                     variant="restore"
                     icon={QrCode}
@@ -2282,132 +2311,20 @@ export default function RekapAbsensiGerbangPage() {
               </div>
             </motion.div>
 
-            {/* Summary Card Interactive Datatable Modal */}
+            {/* Summary Card Interactive Datatable Modal (AppModal Deklaratif Standar) */}
             {cardModal.isOpen && (
-              <Backdrop isOpen={cardModal.isOpen} onOpenChange={closeCardModal} className="z-[70] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
-                <AppModal
-                  isOpen={cardModal.isOpen}
-                  onOpenChange={(open) => !open && closeCardModal()}
-                  showCloseButton={false}
-                  className="w-full max-w-xl max-h-[90vh] flex flex-col rounded-xl bg-white dark:bg-[#1B2433] border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl overflow-hidden p-0"
-                >
-                  <DialogHeader className="p-5 flex flex-row items-center justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 shrink-0">
-                    <div className="flex items-center gap-3">
-                      <div className="flex size-11 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm shrink-0">
-                        <Sparkles className="size-5 text-white" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <DialogTitle className="text-sm sm:text-base font-black text-slate-900 dark:text-slate-600">
-                            {cardModal.title}
-                          </DialogTitle>
-                          <AppBadge variant={cardModal.tone === 'rose' ? 'danger' : cardModal.tone === 'amber' ? 'warning' : cardModal.tone === 'sky' || cardModal.tone === 'violet' ? 'info' : 'success'}>
-                            {modalRows.length} Data Scan
-                          </AppBadge>
-                        </div>
-                        <DialogDescription className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                          Daftar rincian log scan gerbang siswa dengan status {cardModal.title} pada periode {dateFrom || date} s/d {dateTo || date}
-                        </DialogDescription>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={closeCardModal}
-                      aria-label="Tutup modal"
-                      className="size-9 flex items-center justify-center rounded-xl bg-white/20 hover:bg-rose-500 text-white border border-white/25 active:scale-95 transition-all duration-200 shadow-xs cursor-pointer shrink-0"
-                    >
-                      <X className="size-4 text-white" strokeWidth={2.25} />
-                    </button>
-                  </DialogHeader>
-
-                  <DialogBody className="flex-1 overflow-y-auto py-4 space-y-4">
-                    {/* Modal Search Toolbar */}
-                    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/50 dark:bg-slate-900/50 dark:from-emerald-950/20 dark:via-teal-950/10 dark:to-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/80 p-3 rounded-xl">
-                      <div className="relative w-full sm:w-80">
-                        <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-emerald-600/70 dark:text-emerald-400" />
-                        <input
-                          type="text"
-                          placeholder="Cari nama siswa, NIS, atau kelas..."
-                          value={cardModal.searchQuery}
-                          onChange={(e) => setCardModal((prev) => ({ ...prev, searchQuery: e.target.value, page: 1 }))}
-                          className="w-full rounded-lg border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white pl-10 pr-8 py-2 text-xs font-semibold text-slate-800 outline-none transition-all placeholder:text-slate-400 focus:border-[#059669] focus:ring-4 focus:ring-[#059669]/12 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-100"
-                        />
-                        {cardModal.searchQuery && (
-                          <button
-                            type="button"
-                            onClick={() => setCardModal((prev) => ({ ...prev, searchQuery: '', page: 1 }))}
-                            aria-label="Bersihkan pencarian"
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                          >
-                            <X className="h-3.5 w-3.5" />
-                          </button>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Modal Datatable */}
-                    <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
-                      <TableRoot className="w-full text-left text-xs">
-                        <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/80 dark:via-teal-950/60 dark:to-emerald-950/80 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-300 font-extrabold uppercase">
-                          <TableRow>
-
-                            <TableHead className="py-2.5 px-4 text-xs">Siswa</TableHead>
-                            <TableHead className="py-2.5 px-4 text-xs">NIS/NISN</TableHead>
-                            <TableHead className="py-2.5 px-4 text-xs">Kelas</TableHead>
-                            <TableHead className="py-2.5 px-4 text-xs">Jam Masuk</TableHead>
-                            <TableHead className="py-2.5 px-4 text-xs">Jam Pulang</TableHead>
-                            <TableHead className="py-2.5 px-4 text-xs">Status</TableHead>
-                          </TableRow>
-                        </TableHeader>
-                        <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
-                          {paginatedModalRows.length > 0 ? (
-                            paginatedModalRows.map((row, idx) => {
-                              const studentName = row.student?.nama_lengkap || row.student?.full_name || 'Siswa'
-                              const studentNis = row.student?.nis || row.student?.nisn || '-'
-                              const kelasName = row.school_class?.name || row.school_class?.nama_kelas || '-'
-
-                              return (
-                                <TableRow key={row.id || idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition-colors">
-                                  <TableCell className="py-3 px-4 font-medium text-slate-500 tabular-nums">
-                                    {(cardModal.page - 1) * MODAL_PAGE_SIZE + idx + 1}
-                                  </TableCell>
-                                  <TableCell className="py-3 px-4 font-bold text-slate-900 dark:text-emerald-600">
-                                    {studentName}
-                                  </TableCell>
-                                  <TableCell className="py-3 px-4 font-mono text-slate-600 dark:text-slate-400">
-                                    {studentNis}
-                                  </TableCell>
-                                  <TableCell className="py-3 px-4 font-medium text-slate-800 dark:text-slate-200">
-                                    {kelasName}
-                                  </TableCell>
-                                  <TableCell className="py-3 px-4 text-emerald-700 dark:text-emerald-400 font-bold tabular-nums">
-                                    {row.check_in_time || '-'}
-                                  </TableCell>
-                                  <TableCell className="py-3 px-4 text-sky-700 dark:text-sky-400 font-bold tabular-nums">
-                                    {row.check_out_time || '-'}
-                                  </TableCell>
-                                  <TableCell className="py-3 px-4">
-                                    <AppBadge variant={getAttendanceBadgeVariant(row.status)}>
-                                      {row.status || 'HADIR'}
-                                    </AppBadge>
-                                  </TableCell>
-                                </TableRow>
-                              )
-                            })
-                          ) : (
-                            <TableRow>
-                              <TableCell colSpan={7} className="py-8 text-center text-slate-400 font-medium">
-                                {cardModal.searchQuery ? 'Tidak ada data presensi yang cocok dengan pencarian.' : 'Belum ada data pada kategori ini.'}
-                              </TableCell>
-                            </TableRow>
-                          )}
-                        </TableBody>
-                      </TableRoot>
-                    </div>
-                  </DialogBody>
-
-                  <DialogFooter className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-emerald-200/80 dark:border-emerald-800/60">
-                    <span className="text-xs text-slate-500 font-medium">
+              <AppModal
+                isOpen={cardModal.isOpen}
+                onClose={closeCardModal}
+                maxWidth="max-w-3xl"
+                zIndex={70}
+                title={cardModal.title}
+                badge={`${modalRows.length} Data Scan`}
+                description={`Rincian log scan gerbang kategori "${cardModal.title}" periode ${dateFrom || date} s/d ${dateTo || date}`}
+                icon={Sparkles}
+                footer={
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-3 w-full">
+                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                       Menampilkan {modalRows.length ? (cardModal.page - 1) * MODAL_PAGE_SIZE + 1 : 0}–{Math.min(cardModal.page * MODAL_PAGE_SIZE, modalRows.length)} dari {modalRows.length} data
                     </span>
                     <div className="flex items-center gap-2.5">
@@ -2437,17 +2354,99 @@ export default function RekapAbsensiGerbangPage() {
                       <button
                         type="button"
                         onClick={closeCardModal}
-                        className="inline-flex items-center gap-2 rounded-xl bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 px-4 py-2.5 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 transition-all duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer"
+                        className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black border border-slate-300 dark:border-slate-700 transition-all active:scale-95 cursor-pointer"
                       >
-                        <div className="flex size-5 items-center justify-center rounded-lg bg-white/20">
-                          <X className="size-3.5 text-rose-600" strokeWidth={2.2} />
-                        </div>
-                        <span>Tutup</span>
+                        Tutup
                       </button>
                     </div>
-                  </DialogFooter>
-                </AppModal>
-              </Backdrop>
+                  </div>
+                }
+              >
+                {/* Modal Search Toolbar */}
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/80 p-3 rounded-xl">
+                  <div className="relative w-full sm:w-80">
+                    <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-emerald-600 dark:text-emerald-400" />
+                    <input
+                      type="text"
+                      placeholder="Cari nama siswa, NIS, atau kelas..."
+                      value={cardModal.searchQuery}
+                      onChange={(e) => setCardModal((prev) => ({ ...prev, searchQuery: e.target.value, page: 1 }))}
+                      className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-10 pr-8 text-xs font-semibold text-slate-800 outline-none transition-all placeholder:text-slate-400 focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/20 dark:bg-slate-900 dark:text-slate-100"
+                    />
+                    {cardModal.searchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setCardModal((prev) => ({ ...prev, searchQuery: '', page: 1 }))}
+                        aria-label="Bersihkan pencarian"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Modal Datatable */}
+                {paginatedModalRows.length > 0 ? (
+                  <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
+                    <TableRoot className="w-full text-left text-xs">
+                      <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-200 font-extrabold uppercase">
+                        <TableRow>
+                          <TableHead className="py-2.5 px-4 text-xs w-12">#</TableHead>
+                          <TableHead className="py-2.5 px-4 text-xs">Siswa</TableHead>
+                          <TableHead className="py-2.5 px-4 text-xs">NIS/NISN</TableHead>
+                          <TableHead className="py-2.5 px-4 text-xs">Kelas</TableHead>
+                          <TableHead className="py-2.5 px-4 text-xs">Jam Masuk</TableHead>
+                          <TableHead className="py-2.5 px-4 text-xs">Jam Pulang</TableHead>
+                          <TableHead className="py-2.5 px-4 text-xs">Status</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
+                        {paginatedModalRows.map((row, idx) => {
+                          const studentName = row.student?.nama_lengkap || row.student?.full_name || 'Siswa'
+                          const studentNis = row.student?.nis || row.student?.nisn || '-'
+                          const kelasName = row.school_class?.name || row.school_class?.nama_kelas || '-'
+
+                          return (
+                            <TableRow key={row.id || idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition-colors">
+                              <TableCell className="py-3 px-4 font-medium text-slate-500 tabular-nums">
+                                {(cardModal.page - 1) * MODAL_PAGE_SIZE + idx + 1}
+                              </TableCell>
+                              <TableCell className="py-3 px-4 font-bold text-slate-900 dark:text-white">
+                                {studentName}
+                              </TableCell>
+                              <TableCell className="py-3 px-4 font-mono text-slate-600 dark:text-slate-400">
+                                {studentNis}
+                              </TableCell>
+                              <TableCell className="py-3 px-4 font-medium text-slate-800 dark:text-slate-200">
+                                {kelasName}
+                              </TableCell>
+                              <TableCell className="py-3 px-4 text-emerald-700 dark:text-emerald-400 font-bold tabular-nums">
+                                {row.check_in_time || '-'}
+                              </TableCell>
+                              <TableCell className="py-3 px-4 text-sky-700 dark:text-sky-400 font-bold tabular-nums">
+                                {row.check_out_time || '-'}
+                              </TableCell>
+                              <TableCell className="py-3 px-4">
+                                <AppBadge variant={getAttendanceBadgeVariant(row.status)}>
+                                  {row.status || 'HADIR'}
+                                </AppBadge>
+                              </TableCell>
+                            </TableRow>
+                          )
+                        })}
+                      </TableBody>
+                    </TableRoot>
+                  </div>
+                ) : (
+                  <div className="rounded-[22px] border-2 border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-900/40 p-6">
+                    <AppEmptyState
+                      title={cardModal.searchQuery ? 'Data presensi tidak ditemukan' : 'Belum ada data pada kategori ini'}
+                      description={cardModal.searchQuery ? 'Coba ubah kata kunci pencarian nama siswa, NIS, atau NIY.' : 'Belum ada catatan presensi yang tercatat pada kategori ringkasan ini.'}
+                    />
+                  </div>
+                )}
+              </AppModal>
             )}
 
             {/* Modal Detail Rincian Presensi Siswa saat Klik Data */}
@@ -2695,13 +2694,12 @@ export default function RekapAbsensiGerbangPage() {
                       <label htmlFor="sched-jam-masuk" className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                         Jam Masuk Sekolah <span className="text-rose-500">*</span>
                       </label>
-                      <IconInput
+                      <TimePicker
                         id="sched-jam-masuk"
-                        type="time"
                         required
+                        isClearable={false}
                         value={scheduleConfig.jam_masuk}
                         onChange={(e) => setScheduleConfig({ ...scheduleConfig, jam_masuk: e.target.value })}
-                        className="w-full rounded-xl border border-emerald-200/80 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100"
                       />
                     </div>
                     <div>
@@ -2716,33 +2714,31 @@ export default function RekapAbsensiGerbangPage() {
                         max="120"
                         value={scheduleConfig.toleransi_menit}
                         onChange={(e) => setScheduleConfig({ ...scheduleConfig, toleransi_menit: e.target.value })}
-                        className="w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100"
+                        className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 px-3.5 text-xs font-semibold text-slate-800 dark:text-slate-100"
                       />
                     </div>
                     <div>
                       <label htmlFor="sched-jam-pulang" className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                         Jam Pulang Sekolah <span className="text-rose-500">*</span>
                       </label>
-                      <IconInput
+                      <TimePicker
                         id="sched-jam-pulang"
-                        type="time"
                         required
+                        isClearable={false}
                         value={scheduleConfig.jam_pulang}
                         onChange={(e) => setScheduleConfig({ ...scheduleConfig, jam_pulang: e.target.value })}
-                        className="w-full rounded-xl border border-emerald-200/80 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100"
                       />
                     </div>
                     <div>
                       <label htmlFor="sched-cutoff" className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                         Batas Jam Cutoff Alpha <span className="text-rose-500">*</span>
                       </label>
-                      <IconInput
+                      <TimePicker
                         id="sched-cutoff"
-                        type="time"
                         required
+                        isClearable={false}
                         value={scheduleConfig.jam_cutoff_alpha}
                         onChange={(e) => setScheduleConfig({ ...scheduleConfig, jam_cutoff_alpha: e.target.value })}
-                        className="w-full rounded-xl border border-emerald-200/80 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100"
                       />
                     </div>
                   </div>
@@ -2751,12 +2747,12 @@ export default function RekapAbsensiGerbangPage() {
                     <button
                       type="submit"
                       disabled={savingSchedule}
-                      className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 px-5 py-2.5 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 hover:scale-[1.03] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer shadow-sm"
+                      className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 text-xs font-extrabold transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer shadow-sm"
                     >
                       {savingSchedule ? (
-                        <span className="size-3.5 animate-spin rounded-full border-2 border-emerald-200/80 border-t-transparent" />
+                        <span className="size-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
                       ) : (
-                        <CheckCircle2 className="size-3.5 text-slate-600" strokeWidth={2.2} />
+                        <CheckCircle2 className="size-3.5 text-white" strokeWidth={2.2} />
                       )}
                       <span>{savingSchedule ? 'Menyimpan...' : 'Simpan Pengaturan'}</span>
                     </button>
@@ -2771,7 +2767,7 @@ export default function RekapAbsensiGerbangPage() {
                     </h4>
                     <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
                       <TableRoot className="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-                        <TableHeader className="bg-white dark:bg-[#1B2433] border-b border-emerald-200/80 dark:border-emerald-800/60 dark:from-emerald-950/80 dark:via-teal-950/60 dark:to-emerald-950/80 text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300">
+                        <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 text-xs font-extrabold uppercase text-emerald-950 dark:text-emerald-200">
                           <TableRow>
                             <TableHead className="px-3.5 py-2">Unit</TableHead>
                             <TableHead className="px-3.5 py-2">Masuk</TableHead>
@@ -2783,7 +2779,7 @@ export default function RekapAbsensiGerbangPage() {
                         <TableBody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
                           {allUnitsSchedules.map((u) => (
                             <TableRow key={u.unit_id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20">
-                              <TableCell className="px-3.5 py-2 font-bold text-slate-900 dark:text-emerald-600">{u.unit_name}</TableCell>
+                              <TableCell className="px-3.5 py-2 font-bold text-slate-900 dark:text-white">{u.unit_name}</TableCell>
                               <TableCell className="px-3.5 py-2 font-bold text-emerald-700 dark:text-emerald-400">{u.schedule.jam_masuk}</TableCell>
                               <TableCell className="px-3.5 py-2">{u.schedule.toleransi_menit}m</TableCell>
                               <TableCell className="px-3.5 py-2 font-bold text-indigo-700 dark:text-indigo-400">{u.schedule.jam_pulang}</TableCell>

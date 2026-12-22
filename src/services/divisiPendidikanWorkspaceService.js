@@ -358,10 +358,10 @@ export const divisiPendidikanWorkspaceService = {
   getLaporanReviewOptions: async () => {
     try {
       const res = await api.get('/divisi/revisi-laporan-options')
-      return res?.data?.data || { units: [], active_year: '2026/2027', statuses: [] }
+      return res?.data?.data || { units: [], active_year: '', statuses: [] }
     } catch (e) {
       console.error('Failed to fetch laporan review options:', e)
-      return { units: [], active_year: '2026/2027', statuses: [] }
+      return { units: [], active_year: '', statuses: [] }
     }
   },
 

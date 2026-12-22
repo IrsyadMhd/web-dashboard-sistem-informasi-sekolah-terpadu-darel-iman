@@ -843,7 +843,7 @@ export default function MasterJabatanPage() {
                 </HoverCardTrigger>
                 <HoverCardContent className="w-64 p-3.5 border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:border-emerald-800/60 dark:bg-card-dark shadow-xl rounded-xl">
                   <div className="flex items-center gap-2.5 mb-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs">
                       <FaSitemap className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
@@ -880,7 +880,7 @@ export default function MasterJabatanPage() {
       className: 'w-[26%]',
       render: (row) => (
         <div className="space-y-1">
-          <span className="inline-block px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-800/60">
+          <span className="inline-block px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-600 text-white shadow-2xs">
             Level {row.level_jabatan}: {row.level_label}
           </span>
           <p className="text-xs font-bold text-emerald-800 dark:text-emerald-400 truncate">{row.satuan_kerja || 'Belum ditentukan'}</p>
@@ -1192,7 +1192,7 @@ export default function MasterJabatanPage() {
  icon={FaSitemap}
  countLabel={`${Number(paginationInfo?.total || daftarJabatan.length).toLocaleString('id-ID')} Jabatan`}
  actions={
- <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap">
+ <div className="flex items-center gap-1.5 sm:gap-2.5 max-w-full lg:shrink-0 self-start lg:self-auto flex-wrap">
 						<IconButton icon={Printer} tooltip="Cetak & Export Data Jabatan" variant="print" onClick={() => setPrintOptionModalOpen(true)} />
 						{canEditPosition && (
 							<IconButton icon={Upload1} tooltip="Import Data Jabatan (.csv, .xlsx)" variant="import" onClick={() => setIsImportModalOpen(true)} />
@@ -1533,10 +1533,10 @@ export default function MasterJabatanPage() {
                     value={kpiModalSearch}
                     onChange={(e) => setKpiModalSearch(e.target.value)}
                     placeholder="Cari kode, nama jabatan, atau satuan kerja..."
-                    className="h-9 w-full pl-10 pr-4"
+                    className="h-10 w-full pl-10 pr-4"
                   />
  </div>
- <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-[#059669] border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800/60">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white shadow-2xs">
  {filteredKpiItems.length} Jabatan
  </span>
  </div>
@@ -1567,7 +1567,7 @@ export default function MasterJabatanPage() {
                             </td>
                             <td className="px-4 py-3">
                               <div className="space-y-0.5">
-                                <span className="inline-flex rounded-lg bg-slate-100 px-2 py-0.5 text-[10px] font-bold dark:bg-slate-800">
+                                <span className="inline-flex rounded-lg bg-slate-700 px-2 py-0.5 text-[10px] font-bold text-white shadow-2xs dark:bg-slate-700">
                                   {item.satuan_kerja || '-'}
                                 </span>
                                 <p className="text-[10px] text-slate-500">{item.unit_sekolah?.nama || item.unit_sekolah?.name || 'Semua Unit'}</p>

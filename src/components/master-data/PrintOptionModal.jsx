@@ -21,6 +21,7 @@ import { useAuthStore } from '../../stores/authStore'
 import { resolveUnitDetails, isCentralOrYayasanRole, canRenderUnitLogoForRole } from '../../utils/printHelper'
 import { PrintHeader } from '../common/PrintHeader'
 import AppModal from '../app/AppModal'
+import UnitLogoAvatar from '../ui/UnitLogoAvatar'
 import {
   Select,
   SelectTrigger,
@@ -175,20 +176,13 @@ export function PrintOptionModal({
               {/* 1. Active Unit / Scope Badge */}
               <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-emerald-200/80 dark:border-emerald-800/60">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="size-9 rounded-xl bg-white dark:bg-slate-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 p-1 flex items-center justify-center shrink-0 shadow-2xs">
-                    {currentUnit.isUnitScope !== false && canRenderUnitLogoForRole(user) && currentUnit.logoUrl ? (
-                      <img
-                        src={currentUnit.logoUrl}
-                        alt={currentUnit.unitType}
-                        className="max-h-full max-w-full object-contain"
-                        onError={(e) => {
-                          e.target.style.display = 'none'
-                        }}
-                      />
-                    ) : (
-                      <Building className="size-4.5 text-emerald-600 dark:text-emerald-400" />
-                    )}
-                  </div>
+                  <UnitLogoAvatar
+                    src={currentUnit.isUnitScope !== false && canRenderUnitLogoForRole(user) ? currentUnit.logoUrl : null}
+                    unitType={currentUnit.unitType}
+                    name={currentUnit.name || 'Unit Pendidikan'}
+                    size="md"
+                    imgClassName="h-full w-full object-contain p-1"
+                  />
                   <div className="min-w-0">
                     <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
                       {currentUnit.isUnitScope !== false ? 'Unit Header Cetak' : 'Lingkup Dokumen Cetak'}
@@ -200,7 +194,7 @@ export function PrintOptionModal({
                     </div>
                   </div>
                 </div>
-                <span className="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/80 text-[#047857] dark:text-emerald-300 font-black text-[10px] tracking-wider uppercase border border-emerald-200/80 dark:border-emerald-800/60">
+                <span className="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-black text-[10px] tracking-wider uppercase shadow-xs">
                   {currentUnit.isUnitScope !== false ? currentUnit.unitType : 'PUSAT / YAYASAN'}
                 </span>
               </div>
@@ -349,7 +343,7 @@ export function PrintOptionModal({
                     value={String(selectedTeacherId || '')}
                     onChange={(val) => onTeacherChange && onTeacherChange(String(val || ''))}
                   >
-                    <SelectTrigger className="w-full h-10 px-3 text-xs font-semibold bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 rounded-xl dark:text-emerald-600 shadow-2xs">
+                    <SelectTrigger className="w-full h-10 px-3 text-xs font-semibold bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-700/80 rounded-xl dark:text-slate-100 shadow-2xs">
                       <SelectValue placeholder="-- Semua Guru (Cetak Seluruh Data) --" />
                     </SelectTrigger>
                     <SelectContent className="z-50 max-h-60 overflow-y-auto bg-white dark:bg-[#1B2433] border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl shadow-xl p-1">

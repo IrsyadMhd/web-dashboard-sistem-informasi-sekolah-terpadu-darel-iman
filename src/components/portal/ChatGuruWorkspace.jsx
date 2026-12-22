@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import AppModal from '@/components/app/AppModal'
 import { useToast } from '@/components/app/ToastProvider'
-import CustomSelect from '@/components/ui/CustomSelect'
+import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
+import PersonAvatar from '@/components/ui/PersonAvatar'
 import { resolveApiBaseUrl } from '@/services/api'
 
 const MAX_CHAT_FILE_BYTES = 20 * 1024 * 1024 // 20 MB
@@ -164,17 +165,15 @@ const ChatMessageBubble = React.memo(function ChatMessageBubble({
  <div className={`flex items-start gap-2.5 ${isOwn ? 'justify-end' : 'justify-start'} mb-3`}>
  {/* Avatar untuk pesan masuk di sebelah kiri */}
  {!isOwn && (
- msg.sender_avatar || msg.sender_foto ? (
- <img
+ <PersonAvatar
  src={msg.sender_avatar || msg.sender_foto}
- alt={senderName}
- className="h-8 w-8 rounded-full object-cover shrink-0 ring-2 ring-blue-300 dark:ring-blue-600 mt-0.5 shadow-2xs"
+ name={senderName}
+ gender={msg.sender_gender || msg.jenis_kelamin}
+ category={msg.sender_category}
+ hubungan={msg.sender_hubungan}
+ size="sm"
+ className="mt-0.5 ring-2 ring-blue-300 dark:ring-blue-600"
  />
- ) : (
- <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 text-xs font-black shrink-0 shadow-2xs mt-0.5">
- {(senderName || 'P')[0]}
- </div>
- )
  )}
 
  <div className={`flex flex-col ${isOwn ? 'items-end' : 'items-start'} max-w-[85%] sm:max-w-[78%]`}>
@@ -314,17 +313,15 @@ const ChatMessageBubble = React.memo(function ChatMessageBubble({
 
  {/* Avatar untuk pesan keluar / balasan di sebelah kanan */}
  {isOwn && (
- msg.sender_avatar || msg.sender_foto ? (
- <img
+ <PersonAvatar
  src={msg.sender_avatar || msg.sender_foto}
- alt="Anda"
- className="h-8 w-8 rounded-full object-cover shrink-0 ring-2 ring-emerald-300 dark:ring-emerald-600 mt-0.5 shadow-2xs"
+ name={senderName || 'Anda'}
+ gender={msg.sender_gender || msg.jenis_kelamin}
+ category={msg.sender_category}
+ hubungan={msg.sender_hubungan}
+ size="sm"
+ className="mt-0.5 ring-2 ring-emerald-300 dark:ring-emerald-600"
  />
- ) : (
- <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 text-xs font-black shrink-0 shadow-2xs mt-0.5">
- {(senderName || 'A')[0]}
- </div>
- )
  )}
  </div>
  </React.Fragment>
@@ -1235,7 +1232,7 @@ export default function ChatGuruWorkspace({
  ? 'Cari Div. Pendidikan...'
  : 'Cari percakapan...'
  }
- className="h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50/80 pl-9 pr-3 text-xs font-medium outline-none focus:border-emerald-500 focus:bg-white dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-slate-50/80 pl-9 pr-3 text-xs font-medium outline-none focus:border-emerald-500 focus:bg-white dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white"
  />
  </div>
 
@@ -1247,7 +1244,7 @@ export default function ChatGuruWorkspace({
  setSelectedStatus('all')
  setSearch('')
  }}
- className="flex h-9 items-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 px-2.5 text-xs font-bold text-amber-700 hover:bg-amber-100 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 shadow-2xs transition cursor-pointer shrink-0"
+ className="flex h-10 items-center gap-1 rounded-xl border border-emerald-200/80 bg-amber-50 px-2.5 text-xs font-bold text-amber-700 hover:bg-amber-100 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 shadow-2xs transition cursor-pointer shrink-0"
  title="Reset Filter"
  >
  <Filter className="h-3.5 w-3.5" />
@@ -1258,35 +1255,41 @@ export default function ChatGuruWorkspace({
 
  {/* ROW 2: UNIT & STATUS FILTER DROPDOWNS (2 Equal Columns - ZERO SHIFTING) */}
  <div className="grid grid-cols-2 gap-2">
- <CustomSelect
+ <HeroUiFilterSelect
  value={selectedUnit}
- onChange={(e) => {
- const val = e.target.value
- setSelectedUnit(val)
- fetchContacts(search, val, selectedStatus)
+ onChange={(val) => {
+ const next = String(val || 'all')
+ setSelectedUnit(next)
+ fetchContacts(search, next, selectedStatus)
  }}
- className="h-8 w-full rounded-xl border-2 border-[#b6f6d9] bg-slate-50/80 px-2 text-xs font-bold text-slate-700 shadow-2xs outline-none focus:border-emerald-500 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 cursor-pointer truncate"
- >
- <option value="all">Semua Unit</option>
- {availableUnits.map((u) => (
- <option key={u.id} value={u.id}>{u.name}</option>
- ))}
- </CustomSelect>
+ options={[
+ { value: 'all', label: 'Semua Unit' },
+ ...availableUnits.map((u) => ({ value: String(u.id), label: u.name })),
+ ]}
+ hideIcon
+ ariaLabel="Filter unit chat"
+ widthClass="w-full"
+ popoverWidth="w-56"
+ />
 
- <CustomSelect
+ <HeroUiFilterSelect
  value={selectedStatus}
- onChange={(e) => {
- const val = e.target.value
- setSelectedStatus(val)
- fetchContacts(search, selectedUnit, val)
+ onChange={(val) => {
+ const next = String(val || 'all')
+ setSelectedStatus(next)
+ fetchContacts(search, selectedUnit, next)
  }}
- className="h-8 w-full rounded-xl border-2 border-[#b6f6d9] bg-slate-50/80 px-2 text-xs font-bold text-slate-700 shadow-2xs outline-none focus:border-emerald-500 dark:border-emerald-800/60 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 cursor-pointer truncate"
- >
- <option value="all">Status: Semua</option>
- <option value="online">Status: Online</option>
- <option value="busy">Status: Sibuk</option>
- <option value="offline">Status: Offline</option>
- </CustomSelect>
+ options={[
+ { value: 'all', label: 'Status: Semua' },
+ { value: 'online', label: 'Status: Online' },
+ { value: 'busy', label: 'Status: Sibuk' },
+ { value: 'offline', label: 'Status: Offline' },
+ ]}
+ hideIcon
+ ariaLabel="Filter status chat"
+ widthClass="w-full"
+ popoverWidth="w-48"
+ />
  </div>
 
  {/* ROW 3: CATEGORY TABS PILLS */}
@@ -1505,20 +1508,15 @@ export default function ChatGuruWorkspace({
  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-600 text-white font-bold shadow-2xs">
  <Users className="h-4.5 w-4.5" />
  </div>
- ) : getAvatarUrl(contact) ? (
- <img
- src={getAvatarUrl(contact)}
- alt={contact.name}
- className="h-10 w-10 rounded-full object-cover shadow-2xs ring-1 ring-slate-200"
- onError={(e) => {
- e.target.style.display = 'none'
- if (e.target.nextSibling) e.target.nextSibling.style.display = 'flex'
- }}
- />
  ) : (
- <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 text-xs font-black shadow-2xs">
- {(contact.name || 'P')[0]}
- </div>
+ <PersonAvatar
+ src={getAvatarUrl(contact)}
+ name={mode === 'teacher' ? (contact.parent_name || contact.name || 'Orang Tua') : (contact.name || contact.nama_lengkap || 'Pegawai')}
+ gender={contact.jenis_kelamin || contact.gender}
+ hubungan={contact.hubungan}
+ category={mode === 'teacher' ? 'parent' : 'staff'}
+ size="md"
+ />
  )}
  {contact.type !== 'group' && renderPresenceDot(contact.status, isOnline)}
  </div>
@@ -1588,20 +1586,15 @@ export default function ChatGuruWorkspace({
  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-700 text-white font-bold shadow-2xs">
  <Users className="h-4.5 w-4.5" />
  </div>
- ) : getAvatarUrl(contact) ? (
- <img
- src={getAvatarUrl(contact)}
- alt={displayName}
- className="h-10 w-10 rounded-full object-cover shadow-2xs ring-1 ring-slate-200"
- onError={(e) => {
- e.target.style.display = 'none'
- if (e.target.nextSibling) e.target.nextSibling.style.display = 'flex'
- }}
- />
  ) : (
- <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 text-xs font-black shadow-2xs">
- {displayName[0]}
- </div>
+ <PersonAvatar
+ src={getAvatarUrl(contact)}
+ name={displayName}
+ gender={contact.jenis_kelamin || contact.gender}
+ hubungan={contact.hubungan}
+ category={mode === 'teacher' ? 'parent' : 'staff'}
+ size="md"
+ />
  )}
  {contact.type !== 'group' && renderPresenceDot(contact.status, isOnline)}
  </div>
@@ -1677,20 +1670,15 @@ export default function ChatGuruWorkspace({
  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-700 text-white font-bold shadow-2xs">
  <Users className="h-5 w-5" />
  </div>
- ) : getAvatarUrl(selectedContact) ? (
- <img
- src={getAvatarUrl(selectedContact)}
- alt={selectedContact.name}
- className="h-10 w-10 rounded-full object-cover shadow-2xs ring-1 ring-slate-200"
- onError={(e) => {
- e.target.style.display = 'none'
- if (e.target.nextSibling) e.target.nextSibling.style.display = 'flex'
- }}
- />
  ) : (
- <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 text-xs font-black shadow-2xs">
- {(selectedContact.name || 'P')[0]}
- </div>
+ <PersonAvatar
+ src={getAvatarUrl(selectedContact)}
+ name={mode === 'teacher' ? (selectedContact.parent_name || selectedContact.name || 'Orang Tua') : (selectedContact.name || selectedContact.nama_lengkap || 'Pegawai')}
+ gender={selectedContact.jenis_kelamin || selectedContact.gender}
+ hubungan={selectedContact.hubungan}
+ category={mode === 'teacher' ? 'parent' : 'staff'}
+ size="md"
+ />
  )}
  {selectedContact.type !== 'group' && renderPresenceDot(selectedContact.status, selectedContact.is_online || selectedContact.status === 'online')}
  </div>

@@ -60,6 +60,7 @@ import { FAB } from '../components/ui/fab'
 import ActiveScheduleNotice from '../components/attendance/ActiveScheduleNotice'
 import FloatingChatWidget from '../components/portal/FloatingChatWidget'
 import PersonAvatar from '../components/ui/PersonAvatar'
+import UnitLogoAvatar from '../components/ui/UnitLogoAvatar'
 import HeroUiFilterSelect from '../components/ui/HeroUiFilterSelect'
 import GlobalSearchModal from '../components/GlobalSearchModal'
 import NotificationCenter from '../components/app/NotificationCenter'
@@ -479,6 +480,26 @@ export default function DashboardLayout() {
   }, [])
 
   const namaTampil = user?.name || 'Pengguna'
+  const userGender =
+    user?.jenis_kelamin ||
+    user?.gender ||
+    user?.employee?.jenis_kelamin ||
+    user?.student?.gender ||
+    user?.metadata?.jenis_kelamin ||
+    user?.metadata?.gender ||
+    null
+  const userHubungan = user?.hubungan || user?.parent?.hubungan || user?.metadata?.hubungan || null
+  const userAvatarCategory = useMemo(() => {
+    const firstRole = Array.isArray(user?.roles) ? user.roles[0] : user?.role
+    const roleLabel = String(
+      typeof firstRole === 'string' ? firstRole : firstRole?.name || firstRole?.display_name || '',
+    ).toLowerCase()
+    if (roleLabel.includes('siswa') || roleLabel.includes('santri')) return 'student'
+    if (roleLabel.includes('orang tua') || roleLabel.includes('orang_tua') || roleLabel.includes('wali')) {
+      return 'parent'
+    }
+    return 'staff'
+  }, [user])
   const impersonatedSession = useMemo(() => {
     try {
       return JSON.parse(localStorage.getItem('school_erp_superadmin_session') || 'null')
@@ -1251,19 +1272,19 @@ export default function DashboardLayout() {
       {/* Mobile Overlay */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs md:hidden"
+          className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
         />
       )}
 
-      <div className={`flex flex-1 min-h-screen ${pengaturan.sidebar_position === 'right' ? 'md:flex-row-reverse' : ''}`}>
+      <div className={`flex flex-1 min-h-screen ${pengaturan.sidebar_position === 'right' ? 'lg:flex-row-reverse' : ''}`}>
         {/* Left Sidebar (Sticky & Collapsible - Clean White Theme) */}
         {(() => {
           const isEffectiveCollapsed = collapsed && !mobileMenuOpen
           return (
             <aside
-              className={`site-sidebar fixed inset-y-0 z-50 flex flex-col justify-between border-emerald-200/90 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] transition-all duration-300 ease-in-out md:sticky md:top-0 md:h-screen ${pengaturan.sidebar_position === 'right' ? 'right-0 border-l' : 'left-0 border-r'} ${isEffectiveCollapsed ? 'md:w-20' : 'md:w-64'
-                } ${mobileMenuOpen ? 'translate-x-0 w-72 shadow-2xl' : pengaturan.sidebar_position === 'right' ? 'translate-x-full md:translate-x-0' : '-translate-x-full md:translate-x-0'}`}
+              className={`site-sidebar fixed inset-y-0 z-50 flex flex-col justify-between border-emerald-200/90 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] transition-all duration-300 ease-in-out lg:sticky lg:top-0 lg:h-screen ${pengaturan.sidebar_position === 'right' ? 'right-0 border-l' : 'left-0 border-r'} ${isEffectiveCollapsed ? 'lg:w-20' : 'lg:w-64'
+                } ${mobileMenuOpen ? 'translate-x-0 w-72 shadow-2xl' : pengaturan.sidebar_position === 'right' ? 'translate-x-full lg:translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
               style={{
                 background: isDarkMode
                   ? (pengaturan.sidebar_style === 'gradient'
@@ -1280,7 +1301,7 @@ export default function DashboardLayout() {
               <button
                 type="button"
                 onClick={() => setCollapsed(!collapsed)}
-                className="hidden md:flex absolute -right-3 top-4 z-30 h-6.5 w-6.5 items-center justify-center rounded-full bg-[#059669] hover:bg-[#047857] text-white shadow-md shadow-emerald-950/20 border border-emerald-400/40 transition-all active:scale-95 cursor-pointer"
+                className="hidden lg:flex absolute -right-3 top-4 z-30 h-6.5 w-6.5 items-center justify-center rounded-full bg-[#059669] hover:bg-[#047857] text-white shadow-md shadow-emerald-950/20 border border-emerald-400/40 transition-all active:scale-95 cursor-pointer"
                 title={collapsed ? 'Perluas Sidebar' : 'Ciutkan Sidebar'}
               >
                 {collapsed ? <ChevronRight className="h-3.5 w-3.5 text-white" /> : <ChevronLeft className="h-3.5 w-3.5 text-white" />}
@@ -1318,7 +1339,7 @@ export default function DashboardLayout() {
                     aria-label="Tutup Menu Navigasi"
                     title="Tutup Menu Navigasi"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="md:hidden text-slate-600 hover:text-slate-900 dark:text-slate-400 p-1 cursor-pointer"
+                    className="lg:hidden text-slate-600 hover:text-slate-900 dark:text-slate-400 p-1 cursor-pointer"
                   >
                     <X className="h-5 w-5" />
                   </button>
@@ -1652,6 +1673,9 @@ export default function DashboardLayout() {
                     <PersonAvatar
                       src={user?.photo_url || user?.avatar_url || user?.avatar || user?.photo || user?.profile_photo_url}
                       name={namaTampil}
+                      gender={userGender}
+                      hubungan={userHubungan}
+                      category={userAvatarCategory}
                       size="sm"
                       className="border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 shadow-sm"
                     />
@@ -1701,7 +1725,7 @@ export default function DashboardLayout() {
             {/* LEFT CONTROLS: Mobile Menu Toggle, Active Unit Switcher & Field Pencarian (Search Field moved to left near unit) */}
             <div className="flex flex-1 min-w-0 items-center gap-2 sm:gap-3">
               {/* Mobile Menu Toggle */}
-              <div className="group relative flex items-center justify-center md:hidden">
+              <div className="group relative flex items-center justify-center lg:hidden">
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(true)}
@@ -1761,13 +1785,22 @@ export default function DashboardLayout() {
                             setActiveUnit(unit.id)
                             setUnitDropdownOpen(false)
                           }}
-                          className={`w-full text-left flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${activeUnit === unit.id
+                          className={`w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${activeUnit === unit.id
                             ? 'bg-sky-100 text-sky-900 font-bold dark:bg-sky-950/80 dark:text-sky-300'
                             : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800/60'
                             }`}
                         >
-                          <span>{unit.name}</span>
-                          {activeUnit === unit.id && <span className="h-2 w-2 rounded-full bg-sky-600 dark:bg-sky-400" />}
+                          <span className="flex items-center gap-2 min-w-0">
+                            <UnitLogoAvatar
+                              src={unit}
+                              unitType={unit.level || unit.code}
+                              name={unit.name}
+                              size="xs"
+                              className="rounded-lg"
+                            />
+                            <span className="truncate">{unit.name}</span>
+                          </span>
+                          {activeUnit === unit.id && <span className="h-2 w-2 rounded-full bg-sky-600 dark:bg-sky-400 shrink-0" />}
                         </button>
                       ))}
                     </div>
@@ -1776,7 +1809,7 @@ export default function DashboardLayout() {
               )}
 
               {/* 2. Field Pencarian (Search Bar - Soft Pastel Emerald Green, Geser ke kiri mendekati unit) */}
-              <div className="hidden md:flex min-w-[200px] max-w-xs flex-1 items-center group relative">
+              <div className="hidden md:flex min-w-[140px] max-w-xs flex-1 items-center group relative">
                 <button
                   type="button"
                   onClick={() => setIsSearchModalOpen(true)}
@@ -1931,6 +1964,9 @@ export default function DashboardLayout() {
                   <PersonAvatar
                     src={user?.photo_url || user?.avatar_url || user?.avatar || user?.photo || user?.profile_photo_url}
                     name={namaTampil}
+                    gender={userGender}
+                    hubungan={userHubungan}
+                    category={userAvatarCategory}
                     size="table"
                     shape="square"
                     alt={`Foto profil ${namaTampil}`}
@@ -1966,6 +2002,9 @@ export default function DashboardLayout() {
                             <PersonAvatar
                               src={user?.photo_url || user?.avatar_url || user?.avatar || user?.photo || user?.profile_photo_url}
                               name={namaTampil}
+                              gender={userGender}
+                              hubungan={userHubungan}
+                              category={userAvatarCategory}
                               size="card"
                               shape="square"
                               alt={`Foto profil ${namaTampil}`}
@@ -2144,7 +2183,7 @@ export default function DashboardLayout() {
         </div>
       </div>
 
-      {/* Mobile Bottom Navigation (Responsive Mobile View <= 768px / md:hidden) */}
+      {/* Mobile Bottom Navigation (Responsive Mobile/Tablet View < 1024px / lg:hidden) */}
       <AppBottomNavigation
         items={[
           { to: defaultPortal, label: 'Beranda', icon: LayoutDashboard, end: true },

@@ -736,7 +736,7 @@ export default function MutabaahAnalyticsPage({ view }) {
             },
             period: {
                 title: `Pekan (${weekFromStr} s.d. ${weekToStr})`,
-                academicYear: options.data?.academic_years?.find((y) => y.is_active)?.name || options.data?.academic_years?.[0]?.name || '2026/2027',
+                academicYear: options.data?.academic_years?.find((y) => y.is_active)?.name || options.data?.academic_years?.[0]?.name || '-',
             },
             showTahfizh: false, // ZERO TAHFIZH SESUAI PERMINTAAN MUTLAK
             morningAttendance,
@@ -1726,7 +1726,7 @@ export default function MutabaahAnalyticsPage({ view }) {
             {/* 🟢 MAIN TABLE & FILTER CARD (Data Mutabaah Santri) */}
             <motion.section variants={itemVariants} initial="hidden" animate="visible" className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
                 {/* Header Baris 1: Title & Standard PageToolbarActions */}
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-4 py-3.5 sm:px-6 md:px-8 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border-b border-emerald-200/90 dark:border-emerald-800/60">
+                <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between px-4 py-3.5 sm:px-6 md:px-8 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border-b border-emerald-200/90 dark:border-emerald-800/60">
                     <div className="flex min-w-0 flex-1 items-center gap-3">
                         <div className="flex size-10 sm:size-11 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-600 dark:bg-emerald-950/50 dark:border-emerald-800/60 dark:text-emerald-400 shrink-0 shadow-xs">
                             <BookMarked className="size-5" />
@@ -1746,7 +1746,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                         </div>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-2 self-start sm:self-auto">
+                    <div className="flex max-w-full flex-wrap lg:shrink-0 items-center gap-2 self-start lg:self-auto">
                         <PageToolbarActions
                             onPrint={() => setPrintOptionModalOpen(true)}
                             printLabel="Cetak Laporan"
@@ -1941,8 +1941,18 @@ export default function MutabaahAnalyticsPage({ view }) {
                                     placeholder="Cari santri/NIS..."
                                     value={filters.search || ''}
                                     onChange={(e) => update('search', e.target.value)}
-                                    className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-10 pr-4 text-xs font-bold text-slate-800 placeholder:text-slate-400/80 transition-all duration-200 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-slate-100"
+                                    className="w-full h-10 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white pl-10 pr-9 text-xs font-bold text-slate-800 placeholder:text-slate-400/80 transition-all duration-200 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-slate-100"
                                 />
+                                {filters.search ? (
+                                    <button
+                                        type="button"
+                                        onClick={() => update('search', '')}
+                                        aria-label="Hapus pencarian"
+                                        className="absolute right-2.5 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full bg-slate-200 hover:bg-rose-500 text-slate-600 hover:text-white dark:bg-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                                    >
+                                        <X className="size-3" />
+                                    </button>
+                                ) : null}
                             </div>
                         </div>
 

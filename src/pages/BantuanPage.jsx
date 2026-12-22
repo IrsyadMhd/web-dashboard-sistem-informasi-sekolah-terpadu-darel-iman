@@ -1,4 +1,4 @@
-import CustomSelect from "../components/ui/CustomSelect"
+import HeroUiFilterSelect from "../components/ui/HeroUiFilterSelect"
 import { HeroUiHeader } from '../components/ui/HeroUiHeader'
 import React, { useState, useMemo, useEffect, useCallback } from 'react'
 import {
@@ -729,35 +729,37 @@ export default function BantuanPage() {
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Peran / Role Pengguna
  </label>
- <CustomSelect
+ <HeroUiFilterSelect
  value={ticketForm.role}
- onChange={(e) => setTicketForm({ ...ticketForm, role: e.target.value })}
- className="w-full rounded-xl border-2 border-[#b6f6d9] bg-white px-3.5 py-2.5 text-xs font-medium text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
- >
- <option value="Guru">Guru Mata Pelajaran / Walas</option>
- <option value="Musyrif">Musyrif / Guru Tahfizh</option>
- <option value="TU / Admin">Staf TU / Operator IT</option>
- <option value="Kepala Sekolah">Kepala Sekolah / Pengurus</option>
- <option value="Orang Tua / Siswa">Orang Tua / Santri</option>
- </CustomSelect>
+ onChange={(val) => setTicketForm({ ...ticketForm, role: val })}
+ ariaLabel="Peran / Role Pengguna"
+ options={[
+ { value: 'Guru', label: 'Guru Mata Pelajaran / Walas' },
+ { value: 'Musyrif', label: 'Musyrif / Guru Tahfizh' },
+ { value: 'TU / Admin', label: 'Staf TU / Operator IT' },
+ { value: 'Kepala Sekolah', label: 'Kepala Sekolah / Pengurus' },
+ { value: 'Orang Tua / Siswa', label: 'Orang Tua / Santri' },
+ ]}
+ />
  </div>
 
  <div>
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
  Kategori Kendala
  </label>
- <CustomSelect
+ <HeroUiFilterSelect
  value={ticketForm.category}
- onChange={(e) => setTicketForm({ ...ticketForm, category: e.target.value })}
- className="w-full rounded-xl border-2 border-[#b6f6d9] bg-white px-3.5 py-2.5 text-xs font-medium text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
- >
- <option value="Akademik & LMS">Akademik & LMS</option>
- <option value="Absensi Digital">Absensi Digital & Gerbang</option>
- <option value="Tahfizh & Mutabaah">Tahfizh & Mutabaah</option>
- <option value="Keuangan & SPP">Keuangan & Administrasi</option>
- <option value="Akun & Password">Akun & Password Sesi</option>
- <option value="Lainnya">Lainnya</option>
- </CustomSelect>
+ onChange={(val) => setTicketForm({ ...ticketForm, category: val })}
+ ariaLabel="Kategori Kendala"
+ options={[
+ { value: 'Akademik & LMS', label: 'Akademik & LMS' },
+ { value: 'Absensi Digital', label: 'Absensi Digital & Gerbang' },
+ { value: 'Tahfizh & Mutabaah', label: 'Tahfizh & Mutabaah' },
+ { value: 'Keuangan & SPP', label: 'Keuangan & Administrasi' },
+ { value: 'Akun & Password', label: 'Akun & Password Sesi' },
+ { value: 'Lainnya', label: 'Lainnya' },
+ ]}
+ />
  </div>
  </div>
 

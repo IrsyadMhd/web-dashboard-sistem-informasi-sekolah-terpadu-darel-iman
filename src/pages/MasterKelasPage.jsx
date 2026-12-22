@@ -1288,6 +1288,8 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
         <PersonIdentityCell
           src={item.wali_kelas?.photo_url || item.wali_kelas?.avatar_url || item.wali_kelas?.foto}
           name={item.wali_kelas?.nama_tampil || item.wali_kelas?.nama_lengkap || item.wali_kelas?.name || 'Belum diatur'}
+          gender={item.wali_kelas?.jenis_kelamin || item.wali_kelas?.gender}
+          category="staff"
           subtitle={item.wali_kelas?.niy ? `NIY ${item.wali_kelas.niy}` : 'Wali kelas'}
         />
       ),
@@ -1483,7 +1485,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  onClick={() => handleDownloadTemplate('csv')}
  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-all dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200 cursor-pointer hover:scale-[1.02] active:scale-95"
  >
- <div className="flex size-5 items-center justify-center rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+ <div className="flex size-5 items-center justify-center rounded-md bg-emerald-600 text-white">
  <Download className="size-3" strokeWidth={2.2} />
  </div>
  <span>CSV</span>
@@ -1517,7 +1519,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <div className="flex items-center justify-between">
  <p className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
  <span>Preview Data Berkas</span>
- <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
  {importPreviewData.length} baris
  </span>
  </p>
@@ -1535,7 +1537,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  {importPreviewData.map((r, i) => (
  <TableRow key={i} className="hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30 transition-colors">
  <TableCell className="px-3 py-2 font-mono font-semibold text-slate-700 dark:text-slate-300">{r.kode}</TableCell>
- <TableCell className="px-3 py-2 font-medium text-slate-900 dark:text-emerald-600">{r.nama}</TableCell>
+ <TableCell className="px-3 py-2 font-medium text-slate-900 dark:text-slate-100">{r.nama}</TableCell>
  <TableCell className="px-3 py-2 text-slate-600 dark:text-slate-300">{r.tingkat}</TableCell>
  <TableCell className="px-3 py-2">
  <span className={cn(
@@ -1589,7 +1591,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  Opsi Timpa Aktif
  </span>
  ) : (
- <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+ <span className="inline-flex items-center rounded-full bg-sky-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
  Lewati Duplikat (Default)
  </span>
  )}
@@ -1686,7 +1688,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <TableRow key={idx} className="hover:bg-emerald-50/40 transition-colors dark:hover:bg-emerald-950/30">
  <TableCell className="px-3 py-2 font-mono text-slate-500">{item.baris}</TableCell>
  <TableCell className="px-3 py-2 font-mono font-bold text-slate-800 dark:text-slate-200">{item.kode}</TableCell>
- <TableCell className="px-3 py-2 font-semibold text-slate-900 dark:text-emerald-600">{item.nama}</TableCell>
+ <TableCell className="px-3 py-2 font-semibold text-slate-900 dark:text-slate-100">{item.nama}</TableCell>
  <TableCell className="px-3 py-2">
  <span className={cn(
  "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold",
@@ -1904,7 +1906,7 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  >
  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
  <div className="flex items-center gap-3">
- <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm shrink-0 border-2 border-emerald-300 dark:border-emerald-800">
+ <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm shrink-0">
  <Building2 className="size-5" />
  </div>
  <div>
@@ -2662,6 +2664,8 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <PersonAvatar
  src={selectedKelasSiswa.wali_kelas?.photo_url || selectedKelasSiswa.wali_kelas?.avatar_url || selectedKelasSiswa.wali_kelas?.foto}
  name={selectedKelasSiswa.wali_kelas?.nama_tampil || selectedKelasSiswa.wali_kelas?.name || 'Belum Ditugaskan'}
+ gender={selectedKelasSiswa.wali_kelas?.jenis_kelamin || selectedKelasSiswa.wali_kelas?.gender}
+ category="staff"
  size="detail"
  />
  <div>
@@ -2802,6 +2806,8 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
  <PersonIdentityCell
  src={siswaItem.photo_url || siswaItem.photo}
  name={siswaItem.full_name || siswaItem.nama || 'Siswa'}
+ gender={siswaItem.jenis_kelamin || siswaItem.gender}
+ category="student"
  />
  </TableCell>
  <TableCell className="py-3 px-4">
@@ -3094,8 +3100,8 @@ export default function MasterKelasPage({ embedded = false, hidePageHeader = fal
 
  {/* Danger Notice Box */}
  <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/70 p-3.5 text-xs font-semibold text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300 leading-relaxed flex items-start gap-2.5">
- <div className="flex size-5 shrink-0 items-center justify-center rounded-lg  bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 mt-0.5">
- <AlertTriangle className="size-3 text-rose-600" />
+ <div className="flex size-5 shrink-0 items-center justify-center rounded-lg bg-rose-600 text-white mt-0.5">
+ <AlertTriangle className="size-3 text-white" />
  </div>
  <div className="flex-1">
  Apakah Anda yakin ingin menghapus data kelas <strong>"{deleteTarget.nama_kelas || deleteTarget.name}"</strong>? Data kelas akan diarsipkan ke sistem soft delete.

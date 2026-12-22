@@ -1,4 +1,4 @@
-import CustomSelect from "../components/ui/CustomSelect"
+import HeroUiFilterSelect from "../components/ui/HeroUiFilterSelect"
 import React, { useMemo, useState } from 'react'
 import { useDebounce } from '@/hooks/useDebounce'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
@@ -370,6 +370,9 @@ export default function ParentsPage() {
                       <PersonIdentityCell
                         src={parent.photo_url || parent.avatar_url || parent.foto}
                         name={parent.nama}
+                        gender={parent.jenis_kelamin || parent.gender}
+                        hubungan={parent.hubungan}
+                        category="parent"
                         subtitle={parent.email !== '-' ? parent.email : (parent.nik !== '-' ? `NIK: ${parent.nik}` : '')}
                       />
                       <MasterBadge
@@ -447,6 +450,9 @@ export default function ParentsPage() {
  <PersonAvatar
  src={selectedParent.photo_url || selectedParent.avatar_url || selectedParent.foto}
  name={selectedParent.nama}
+ gender={selectedParent.jenis_kelamin || selectedParent.gender}
+ hubungan={selectedParent.hubungan}
+ category="parent"
  size="card"
  />
  <div>
@@ -512,16 +518,17 @@ export default function ParentsPage() {
  </div>
 
  <div className="space-y-1.5">
- <label className="text-xs font-bold text-slate-700">Hubungan Keluarga *</label>
- <CustomSelect
- value={formData.hubungan}
- onChange={(e) => setFormData({ ...formData, hubungan: e.target.value })}
- className="w-full rounded-xl border-2 border-[#b6f6d9] px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
- >
- <option value="Ayah">Ayah</option>
- <option value="Ibu">Ibu</option>
- <option value="Wali">Wali</option>
- </CustomSelect>
+ <label className="text-xs font-bold text-slate-700 dark:text-slate-200">Hubungan Keluarga *</label>
+ <HeroUiFilterSelect
+ value={formData.hubungan || 'Ayah'}
+ onChange={(val) => setFormData({ ...formData, hubungan: val || 'Ayah' })}
+ ariaLabel="Hubungan Keluarga"
+ options={[
+ { value: 'Ayah', label: 'Ayah' },
+ { value: 'Ibu', label: 'Ibu' },
+ { value: 'Wali', label: 'Wali' },
+ ]}
+ />
  </div>
 
  <div className="space-y-1.5">

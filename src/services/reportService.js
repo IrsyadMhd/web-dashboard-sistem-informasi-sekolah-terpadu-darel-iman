@@ -194,7 +194,7 @@ export function adaptUnitPrestasiResponse(rawResponse, user = null, filters = {}
       tingkat_prestasi: item.tingkat_prestasi || 'Internal Sekolah',
       tanggal_prestasi: item.tanggal_prestasi ? String(item.tanggal_prestasi).slice(0, 10) : '-',
       nilai_prestasi: Number(item.nilai_prestasi || 0),
-      tahun_ajaran: item.tahun_ajaran || '2026/2027',
+      tahun_ajaran: item.tahun_ajaran || '-',
       keterangan: item.keterangan || '-',
       avatar_url: student.avatar_url || null,
       student: {

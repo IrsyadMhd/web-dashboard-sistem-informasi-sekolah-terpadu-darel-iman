@@ -419,7 +419,7 @@ export default function ParentDashboardPage() {
  <div className="flex items-center justify-between text-xs font-bold text-slate-500 group-hover:text-sky-700 dark:text-slate-400 dark:hover:text-sky-400 transition-colors pt-3 mt-3 border-t border-emerald-200/80 dark:border-emerald-800/80">
  <span>
  {dashboardData?.latest_tahfizh?.ayah_start
- ? `Ayat ${dashboardData.latest_tahfizh.ayah_start}-${dashboardData.latest_tahfizh.ayah_end} • Skor ${dashboardData.latest_tahfizh.score ?? 80}`
+ ? `Ayat ${dashboardData.latest_tahfizh.ayah_start}-${dashboardData.latest_tahfizh.ayah_end}${dashboardData.latest_tahfizh.score != null ? ` • Skor ${dashboardData.latest_tahfizh.score}` : ''}`
  : (dashboardData?.kpi?.total_tahfizh_ayat > 0
  ? `${dashboardData.kpi.total_tahfizh_ayat} total ayat terhafal`
  : (tahfizhData?.target_status || 'Target semester'))}

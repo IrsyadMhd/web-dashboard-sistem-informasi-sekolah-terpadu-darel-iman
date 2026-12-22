@@ -748,7 +748,7 @@ export default function MasterJenisUnitPendidikanPage() {
               </HoverCardTrigger>
               <HoverCardContent className="w-68 p-4 border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:border-emerald-800/60 dark:bg-card-dark shadow-xl rounded-xl">
                 <div className="flex items-center gap-2.5 mb-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                     {renderJenisUnitIcon(row.icon, 'w-5 h-5')}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -782,7 +782,7 @@ export default function MasterJenisUnitPendidikanPage() {
       label: 'Jenjang & Lingkup', sortable: true,
       className: 'w-[24%]',
       render: (row) => (
-        <span className="inline-flex rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 px-2.5 py-1 text-[10px] font-black text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+        <span className="inline-flex rounded-xl bg-emerald-600 px-2.5 py-1 text-[10px] font-black text-white shadow-2xs">
           {row.jenjang || '—'}
         </span>
       ),
@@ -1664,14 +1664,14 @@ export default function MasterJenisUnitPendidikanPage() {
  <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">Kode: {item.kode_jenis || item.kode || item.code || '-'}</span>
  </TableCell>
  <TableCell className="px-4 py-3">
- <span className="inline-flex rounded-lg bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800 border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950 dark:border-emerald-800/60 dark:text-emerald-300">
+ <span className="inline-flex rounded-lg bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
  {item.jenjang || '-'}
  </span>
  </TableCell>
- <TableCell className="px-4 py-3 text-center font-bold tabular-nums">{item.urutan ?? '-'} tabular-nums</TableCell>
+ <TableCell className="px-4 py-3 text-center font-bold tabular-nums">{item.urutan ?? '-'}</TableCell>
  <TableCell className="px-4 py-3 text-center">
  {item.is_deleted || item.terhapus || Boolean(item.deleted_at) ? (
- <span className="inline-flex items-center rounded-full bg-rose-100 px-2.5 py-0.5 text-[10px] font-bold text-rose-700 border border-emerald-200/80 dark:border-emerald-800/60">Terhapus</span>
+ <span className="inline-flex items-center rounded-full bg-rose-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">Terhapus</span>
  ) : (
  <span
  className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold border ${

@@ -192,6 +192,8 @@ export default function StudentCardVertical({
  <PersonAvatar
  src={data.foto}
  name={data.nama}
+ gender={data.gender || data.jenis_kelamin || data.raw?.gender || data.raw?.jenis_kelamin}
+ category="student"
  size="profile"
  className={`h-full! w-full! border-0 shadow-none ${photoShapeClass}`}
  />

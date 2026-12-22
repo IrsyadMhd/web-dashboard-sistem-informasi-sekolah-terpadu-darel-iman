@@ -240,7 +240,7 @@ export default function DisciplineSupervisionSection() {
         <KpiStatCard
           icon={ShieldCheck}
           title="Rata-Rata Kepatuhan"
-          value={`${macro_kpi?.overall_compliance_rate ?? 100}%`}
+          value={`${macro_kpi?.overall_compliance_rate ?? 0}%`}
           description={`${macro_kpi?.clean_students ?? 0} dari ${macro_kpi?.total_students ?? 0} Santri Tertib`}
           badge={selectedUnitId !== 'all' ? 'Unit Terpilih' : 'Se-Yayasan'}
           tone="emerald"

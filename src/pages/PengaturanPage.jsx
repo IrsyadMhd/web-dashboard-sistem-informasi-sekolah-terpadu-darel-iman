@@ -14,6 +14,7 @@ import AppBreadcrumb from '../components/app/AppBreadcrumb'
 import PageContainer from '../components/app/PageContainer'
 import AppModal from '../components/app/AppModal'
 import AppTabs from '../components/app/AppTabs'
+import TimePicker from '../components/ui/time-picker'
 import {
   useToast
 } from '../components/app'
@@ -292,7 +293,7 @@ function SaveConfirmModal({
                   </div>
                 </button>
               ) : (
-                <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[10px] font-black text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-[10px] font-black text-white shadow-xs">
                   {form.logo_text || 'LOGO'}
                 </div>
               )}
@@ -1152,7 +1153,7 @@ export default function PengaturanPage() {
           badge="Akses Khusus Super Admin & Admin"
           icon={AppWindow}
           actions={
-            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 self-start sm:self-auto flex-wrap">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 max-w-full lg:shrink-0 self-start lg:self-auto flex-wrap">
               <Button
                 type="button"
                 variant="ghost"
@@ -1252,6 +1253,8 @@ export default function PengaturanPage() {
                     />
                     <Field
                       label="Website Resmi Lembaga"
+                      name="institution_website"
+                      autoComplete="off"
                       value={form.website || ''}
                       onChange={(v) => update('website', v)}
                       icon={Globe}
@@ -1395,6 +1398,9 @@ export default function PengaturanPage() {
                         <div className="relative">
                           <input
                             type={showMapboxToken ? 'text' : 'password'}
+                            name="mapbox_public_token"
+                            autoComplete="new-password"
+                            data-lpignore="true"
                             value={form.mapbox_token || ''}
                             onChange={(e) => update('mapbox_token', e.target.value)}
                             placeholder="pk.eyJ1Ijoi..."
@@ -1706,7 +1712,7 @@ export default function PengaturanPage() {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2.5 shrink-0 flex-wrap sm:flex-nowrap self-start xl:self-center">
+                      <div className="flex items-center gap-2.5 flex-wrap self-start xl:self-center">
                         <Button
                           type="button"
                           variant="ghost"
@@ -1821,7 +1827,7 @@ export default function PengaturanPage() {
                               <span className="text-xs font-black text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
                                 Sekolah Umum (Default)
                               </span>
-                              <span className="rounded-full bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-slate-700 dark:text-slate-300 shrink-0">
+                              <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs shrink-0">
                                 Standar
                               </span>
                             </div>
@@ -2612,7 +2618,7 @@ export default function PengaturanPage() {
                             <SelectItem key={ay.id} id={ay.id}>{ay.label}</SelectItem>
                           ))
                         ) : (
-                          <SelectItem id={form.tahun_ajaran_aktif || '2026/2027'}>{form.tahun_ajaran_aktif || '2026/2027'}</SelectItem>
+                          <SelectItem id={form.tahun_ajaran_aktif || '-'}>{form.tahun_ajaran_aktif || 'Belum diatur'}</SelectItem>
                         )}
                       </SelectContent>
                     </Select>
@@ -2631,21 +2637,27 @@ export default function PengaturanPage() {
                       </SelectContent>
                     </Select>
 
-                    <Field
-                      label="Jam Masuk Absensi Gerbang (HH:MM)"
-                      type="time"
-                      value={form.jam_masuk_gerbang || '07:15'}
-                      onChange={(v) => update('jam_masuk_gerbang', v)}
-                      icon={Clock}
-                    />
+                    <div className="block space-y-2 text-xs font-bold text-slate-700 dark:text-slate-200">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <Clock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <span className="truncate">Jam Masuk Absensi Gerbang (HH:MM)</span>
+                      </div>
+                      <TimePicker
+                        value={form.jam_masuk_gerbang || '07:15'}
+                        onChange={(v) => update('jam_masuk_gerbang', v)}
+                      />
+                    </div>
 
-                    <Field
-                      label="Jam Pulang Absensi Gerbang (HH:MM)"
-                      type="time"
-                      value={form.jam_pulang_gerbang || '15:30'}
-                      onChange={(v) => update('jam_pulang_gerbang', v)}
-                      icon={Clock}
-                    />
+                    <div className="block space-y-2 text-xs font-bold text-slate-700 dark:text-slate-200">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <Clock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <span className="truncate">Jam Pulang Absensi Gerbang (HH:MM)</span>
+                      </div>
+                      <TimePicker
+                        value={form.jam_pulang_gerbang || '15:30'}
+                        onChange={(v) => update('jam_pulang_gerbang', v)}
+                      />
+                    </div>
 
                     <Field
                       label="Toleransi Keterlambatan (Menit)"
@@ -3019,7 +3031,7 @@ function Field({ label, value = '', onChange, icon: Icon, isTextarea = false, ..
   return (
     <div className="block space-y-2 text-xs font-bold text-slate-700 dark:text-slate-200">
       <div className="flex items-center gap-1.5 min-w-0">
-        {Icon && <Icon className="h-3.5 w-3.5 text-white shrink-0" />}
+        {Icon && <Icon className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />}
         <span className="truncate">{label}</span>
       </div>
       {isTextarea ? (
@@ -3035,7 +3047,6 @@ function Field({ label, value = '', onChange, icon: Icon, isTextarea = false, ..
           {...props}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="h-9 text-xs bg-slate-50 dark:bg-slate-900 border-emerald-200/80 dark:border-emerald-800/60"
           className="h-10 text-xs font-bold bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-xs"
         />
       )}

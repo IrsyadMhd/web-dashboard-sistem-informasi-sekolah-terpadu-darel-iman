@@ -135,21 +135,38 @@ export default function AppDataTable({
   const handleSearch = (e) => {
     const value = e.target.value
     setInternalSearch(value)
+    setClientPage(1)
     onSearchChange?.(value)
   }
 
   const filteredData = useMemo(() => {
     if (serverControlled || hasCustomTable) return data
-    if (!searchValue) return data
+    const trimmed = String(searchValue || '').trim().toLowerCase()
+    if (!trimmed) return data
+    const tokens = trimmed.split(/\s+/).filter(Boolean)
     const keys = searchableKeys || columns.map((c) => c.key).filter(Boolean)
-    const term = String(searchValue).toLowerCase()
-    return data.filter((row) =>
-      keys.some((key) => {
-        const val = row?.[key]
-        if (val === null || val === undefined) return false
-        return String(val).toLowerCase().includes(term)
-      })
-    )
+
+    const flattenValue = (val, depth = 0) => {
+      if (val === null || val === undefined || depth > 2) return ''
+      if (typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean') {
+        return String(val)
+      }
+      if (Array.isArray(val)) {
+        return val.map((item) => flattenValue(item, depth + 1)).join(' ')
+      }
+      if (typeof val === 'object') {
+        return Object.values(val).map((v) => flattenValue(v, depth + 1)).join(' ')
+      }
+      return ''
+    }
+
+    return data.filter((row) => {
+      const haystack = keys
+        .map((key) => flattenValue(row?.[key]))
+        .join(' ')
+        .toLowerCase()
+      return tokens.every((tok) => haystack.includes(tok))
+    })
   }, [data, searchValue, searchableKeys, columns, serverControlled, hasCustomTable])
 
   const sortedData = useMemo(() => {
@@ -160,7 +177,7 @@ export default function AppDataTable({
       if (typeof activeCol?.sortValue === 'function') return activeCol.sortValue(row)
       const raw = row?.[sortKey]
       if (raw !== null && typeof raw === 'object') {
-        return raw.name ?? raw.nama ?? raw.nama_kelas ?? raw.title ?? raw.label ?? raw.kode ?? ''
+        return raw.full_name ?? raw.name ?? raw.nama ?? raw.nama_kelas ?? raw.title ?? raw.label ?? raw.kode ?? ''
       }
       return raw
     }
@@ -221,9 +238,9 @@ export default function AppDataTable({
     >
       {/* Card Header (Row 1): Title / Description on Left, Action Buttons on Right */}
       {(title || description || actions) && (
-        <div className={cn("flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent px-4 py-4 sm:px-6 md:px-8 print:hidden", headerClassName)}>
+        <div className={cn("flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent px-4 py-4 sm:px-6 md:px-8 print:hidden", headerClassName)}>
           {(title || description) && (
-            <div className="flex min-w-0 flex-1 items-center gap-3.5">
+            <div className="flex min-w-[240px] flex-1 items-center gap-3.5">
               {/* Squircle Header Icon Container */}
               <div className={cn(
                 "flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 border-0",
@@ -253,7 +270,7 @@ export default function AppDataTable({
             </div>
           )}
           {actions && (
-            <div className="flex shrink-0 flex-wrap items-center gap-2 self-start sm:self-auto">
+            <div className="flex max-w-full flex-wrap items-center gap-2 self-start md:self-auto">
               {actions}
             </div>
           )}

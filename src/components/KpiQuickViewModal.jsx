@@ -24,16 +24,19 @@ import {
  FileText,
  CheckCircle2,
  Calculator,
+ ArrowUpDown,
+ ArrowUp,
+ ArrowDown,
 } from 'lucide-react'
+import { globalToast } from './app/ToastProvider'
 import api from '../services/api'
 import { useAuthStore } from '../stores/authStore'
 import { useDebounce } from '../hooks/useDebounce'
-import { Pagination } from './ui/pagination'
-import { Modal } from './ui/modal'
+import AppModal from './app/AppModal'
+import AppEmptyState from './app/AppEmptyState'
 import { Button } from './ui/button'
 import { Badge } from './ui/badge'
 import { Skeleton } from './ui/skeleton'
-import { EmptyState } from './ui/empty-state'
 import KpiDetailDrawer from './KpiDetailDrawer'
 import HeroUiFilterSelect from './ui/HeroUiFilterSelect'
 
@@ -77,9 +80,10 @@ const MODAL_CONFIGS = {
  },
  siswa: {
  title: 'Data Siswa Aktif',
- subtitle: 'Daftar Seluruh Peserta Didik Aktif Yayasan',
+ subtitle: 'Daftar Peserta Didik Aktif Terdaftar',
  icon: GraduationCap,
  endpoint: '/foundation/students',
+ defaultParams: { status: 'aktif' },
  linkTo: '/dashboard/master/siswa',
  },
  orang_tua: {
@@ -286,13 +290,14 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
     cachedUnitsByUser.userId === (user?.id || null) && cachedUnitsByUser.list ? cachedUnitsByUser.list : []
   )
 
-  // Pagination & Filters
+  // Sorting & Filters
   const [page, setPage] = useState(1)
   const [perPage, setPerPage] = useState(10)
   const [search, setSearch] = useState('')
   const debouncedSearch = useDebounce(search, 350)
   const [selectedUnit, setSelectedUnit] = useState(initialUnitId || 'all')
   const [selectedStatus, setSelectedStatus] = useState('all')
+  const [sortConfig, setSortConfig] = useState({ key: '', direction: 'asc' })
 
   useEffect(() => {
     if (isOpen && initialUnitId) {
@@ -342,6 +347,11 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
     userRoles.some((r) =>
       ['Super Admin', 'Ketua Yayasan', 'Kepala Sekolah', 'Administrator', 'Admin', 'Operator', 'Staf', 'Guru', 'Guru BK'].includes(r)
     ) || userPermissions.length > 0
+  const canNavigateDetail = Boolean(
+    canAccessDetail &&
+    config?.linkTo &&
+    (!config.linkTo.includes('hak-akses') || canAccessHakAkses)
+  )
 
   // Fetch Units for Filter Dropdown with per-user cache
   useEffect(() => {
@@ -425,6 +435,17 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
             to: resData.data.to ?? Math.min(page * perPage, resData.data.total),
             isServerPaginated: true,
           }
+        } else if (Array.isArray(resData.data) && resData.meta && typeof resData.meta.total === 'number') {
+          dataList = resData.data
+          pagination = {
+            current_page: resData.meta.current_page || page,
+            last_page: resData.meta.last_page || 1,
+            total: resData.meta.total,
+            per_page: resData.meta.per_page || perPage,
+            from: resData.meta.from ?? ((page - 1) * perPage + 1),
+            to: resData.meta.to ?? Math.min(page * perPage, resData.meta.total),
+            isServerPaginated: true,
+          }
         } else if (Array.isArray(resData.data)) {
           dataList = resData.data
         } else if (Array.isArray(resData)) {
@@ -463,8 +484,9 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
       setStats(null)
       setPaginationMeta(null)
       setSearch('')
-      setSelectedUnit('all')
+      setSelectedUnit(initialUnitId || 'all')
       setSelectedStatus('all')
+      setSortConfig({ key: '', direction: 'asc' })
       setPage(1)
       setError(false)
       setSelectedDetailId(null)
@@ -486,11 +508,6 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [isOpen, selectedDetailId, onClose])
 
-  if (!isOpen || !config) return null
-
-  const IconComponent = config.icon || Building2
-
-  // Client-side fallback filter & pagination when endpoint is unpaginated
   const filteredItems = (Array.isArray(items) ? items : []).filter((row) => {
     if (paginationMeta?.isServerPaginated) return true
     if (!debouncedSearch) return true
@@ -513,9 +530,77 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
         isServerPaginated: false,
       }
 
-  const displayItems = paginationMeta?.isServerPaginated
-    ? items
-    : filteredItems.slice((page - 1) * perPage, page * perPage)
+  const rawDisplayItems =
+    paginationMeta?.isServerPaginated && items.length <= perPage
+      ? items
+      : filteredItems.slice((page - 1) * perPage, page * perPage)
+
+  const getSortValue = (row, key) => {
+    if (!row || !key) return ''
+    switch (key) {
+      case 'unit':
+        return row.unit?.name || row.education_unit?.name || row.unit_pendidikan?.name || row.unit?.code || ''
+      case 'jabatan':
+        return row.position?.nama_jabatan || row.position?.name || row.jabatan || ''
+      case 'kelas':
+        return row.kelas?.nama_kelas || row.school_class?.name || ''
+      case 'roles':
+        return (row.roles || []).map((r) => (typeof r === 'string' ? r : r?.name)).filter(Boolean).join(', ')
+      default:
+        return row[key] ?? ''
+    }
+  }
+
+  const displayItems = useMemo(() => {
+    if (!sortConfig.key) return rawDisplayItems
+    const dir = sortConfig.direction === 'desc' ? -1 : 1
+    return [...rawDisplayItems].sort((a, b) => {
+      const va = getSortValue(a, sortConfig.key)
+      const vb = getSortValue(b, sortConfig.key)
+      if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * dir
+      return String(va ?? '').localeCompare(String(vb ?? ''), 'id', { numeric: true, sensitivity: 'base' }) * dir
+    })
+  }, [rawDisplayItems, sortConfig])
+
+  if (!isOpen || !config) return null
+
+  const IconComponent = config.icon || Building2
+
+  const handleSort = (key) => {
+    setSortConfig((prev) => ({
+      key,
+      direction: prev.key === key && prev.direction === 'asc' ? 'desc' : 'asc',
+    }))
+  }
+
+  const lockedUnitObj =
+    units.find((u) => String(u.id) === String(selectedUnit)) || (units.length === 1 ? units[0] : null)
+  const isUnitLocked = !canAccessFoundation && (units.length <= 1 || Boolean(initialUnitId))
+
+  const handleExportCsv = () => {
+    const source = filteredItems.length > 0 ? filteredItems : items
+    if (!source || source.length === 0) return
+    const sampleKeys = Object.keys(source[0]).filter((k) => {
+      const v = source[0][k]
+      return v === null || typeof v !== 'object'
+    })
+    const headers = sampleKeys.length > 0 ? sampleKeys : ['id']
+    const escapeCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`
+    const csvRows = [
+      headers.map(escapeCell).join(','),
+      ...source.map((row) => headers.map((h) => escapeCell(row?.[h])).join(',')),
+    ]
+    const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `${String(config.title || 'rincian-kpi').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
+    globalToast.success('Unduh CSV Berhasil', `${source.length} data ${config.title || 'KPI'} berhasil diunduh.`)
+  }
 
   const handleOpenRowDetail = (rowId) => {
     setSelectedDetailType(resolvedType)
@@ -524,35 +609,20 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
 
   return (
     <>
-      <Modal
- isOpen={isOpen}
- onClose={onClose}
- maxWidth="max-w-6xl"
- title={
- <div className="flex items-center gap-3.5 py-0.5">
- <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm">
- <IconComponent className="size-5 text-white" />
- </div>
- <div className="min-w-0">
- <div className="flex items-center gap-2 flex-wrap">
- <h3 className="text-base sm:text-lg font-black tracking-tight text-white leading-tight">
- {config.title}
- </h3>
- <span className="inline-flex items-center gap-1 rounded-full bg-white/20 text-white border border-white/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider shrink-0">
- <Sparkles className="size-3" /> Data Terkini
- </span>
- </div>
- <p className="text-xs sm:text-sm text-emerald-100 font-medium mt-1 truncate">
- {config.subtitle}
- </p>
- </div>
- </div>
- }
- footer={
+      <AppModal
+        isOpen={isOpen}
+        onClose={onClose}
+        maxWidth="max-w-6xl"
+        zIndex={60}
+        title={config.title}
+        badge="Data Terkini"
+        description={`${isUnitLocked && lockedUnitObj?.name ? `Khusus Unit ${lockedUnitObj.name} · ` : ''}${config.subtitle}`}
+        icon={IconComponent}
+        footer={
           <div className="flex w-full flex-col gap-3">
             {/* Top row of footer: Pagination & Items per page */}
             {effectivePaginationMeta.total > 0 && (
-              <div className="border-b border-emerald-100/80 dark:border-emerald-800/80 pb-3">
+              <div className="border-b border-emerald-200/80 dark:border-emerald-800/80 pb-3">
                 <AppPagination
                   currentPage={effectivePaginationMeta.current_page}
                   totalPages={effectivePaginationMeta.last_page}
@@ -565,15 +635,24 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
             )}
 
             {/* Bottom row of footer: Action Buttons */}
-            <div className="flex items-center justify-between gap-2.5">
-              <span className="text-[11px] text-slate-400 font-medium hidden sm:inline">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium hidden sm:inline">
                 Gunakan filter di atas untuk mempersempit pencarian
               </span>
-              <div className="flex items-center gap-2.5 ml-auto">
+              <div className="flex items-center flex-wrap gap-2 sm:ml-auto">
+                {items.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleExportCsv}
+                    className="h-9.5 px-4 rounded-xl border border-emerald-700 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm text-xs font-black transition-all cursor-pointer active:scale-95"
+                  >
+                    Unduh CSV
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={onClose}
-                  className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
+                  className="h-9.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-slate-300 dark:border-slate-700"
                 >
                   Tutup
                 </button>
@@ -582,20 +661,20 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
                   type="button"
                   onClick={fetchData}
                   disabled={loading}
-                  className="h-9.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border-2 border-sky-600 shadow-xs disabled:opacity-50"
+                  className="h-9.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer border border-sky-700 shadow-xs disabled:opacity-50"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
                   <span>Muat Ulang</span>
                 </button>
 
-                {canAccessDetail && config.linkTo && (
+                {canNavigateDetail && (
                   <button
                     type="button"
                     onClick={() => {
                       onClose()
                       navigate(config.linkTo)
                     }}
-                    className="h-9.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer border-2 border-emerald-600 shadow-md shadow-emerald-600/20"
+                    className="h-9.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer border border-emerald-700 shadow-md shadow-emerald-600/20"
                   >
                     <span>Lihat Detail</span>
                     <ArrowRight className="h-4 w-4" />
@@ -605,103 +684,128 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
             </div>
           </div>
         }
- >
- <div className="space-y-5">
- {/* BANNER TRANSPARANSI FORMULA KPI */}
- <RenderKpiFormulaBanner
- config={config}
- canAccessDetail={canAccessDetail}
- onGoToDetail={() => {
- onClose()
- navigate(config.linkTo)
- }}
- />
+      >
+        <div className="space-y-5">
+          {/* BANNER TRANSPARANSI FORMULA KPI */}
+          <RenderKpiFormulaBanner
+            config={config}
+            canAccessDetail={canNavigateDetail}
+            onGoToDetail={() => {
+              onClose()
+              navigate(config.linkTo)
+            }}
+          />
 
- {/* 1. TOP SUMMARY CARDS & SPARKLINE OVERVIEW */}
- <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
- <RenderStatsOverview type={resolvedType} items={paginationMeta?.isServerPaginated ? items : filteredItems} stats={{ ...stats, total: effectivePaginationMeta.total ?? stats?.total }} loading={loading} />
- </div>
+          {/* 1. TOP SUMMARY CARDS & SPARKLINE OVERVIEW */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 items-stretch">
+            <RenderStatsOverview type={resolvedType} items={paginationMeta?.isServerPaginated ? items : filteredItems} stats={{ ...stats, total: effectivePaginationMeta.total ?? stats?.total }} loading={loading} />
+          </div>
 
- {/* 2. SEARCH & FILTER BAR */}
- <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-emerald-200/80 dark:bg-[#13221f]/50 dark:border-emerald-800/60">
- <div className="relative flex-1">
- <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
- <input
- type="text"
- value={search}
- onChange={(e) => setSearch(e.target.value)}
- placeholder={`Cari ${config.title.replace(/^Data\s+/i, '').toLowerCase()}...`}
- className="h-10 w-full pl-10 pr-4 text-xs font-bold bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-800 dark:text-slate-100 shadow-xs transition-all"
- />
- </div>
-
- <div className="flex flex-wrap items-center gap-2">
- {!['unit_pendidikan', 'role', 'pengguna', 'pengguna_tanpa_role', 'total_konseling'].includes(resolvedType) && units.length > 0 && (
- <div className="w-44">
- <HeroUiFilterSelect
- size="sm"
- value={String(selectedUnit)}
- onChange={(val) => setSelectedUnit(val)}
- options={[
- { value: 'all', label: 'Semua Unit' },
- ...units.map((u) => ({
- value: String(u.id),
- label: u.name || u.code,
- })),
- ]}
- placeholder="Semua Unit"
- aria-label="Filter Unit Pendidikan"
- />
- </div>
- )}
-
- {resolvedType !== 'role' && resolvedType !== 'pengguna_tanpa_role' && (
- <div className="w-44 shrink-0">
- <HeroUiFilterSelect
- size="sm"
- value={selectedStatus}
- onChange={(val) => setSelectedStatus(val)}
- options={[
- { value: 'all', label: 'Semua Status' },
- { value: 'aktif', label: 'Aktif' },
- { value: 'nonaktif', label: 'Nonaktif' },
- ]}
- placeholder="Semua Status"
- aria-label="Filter Status"
- />
- </div>
- )}
- </div>
- </div>
-
- {/* 3. CONTENT TABLE PREVIEW (MAX 10 ITEMS) / SKELETON / ERROR / EMPTY STATE */}
- {loading ? (
- <RenderTableSkeleton />
- ) : error ? (
- <div className="flex flex-col items-center justify-center p-8 text-center rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/50 dark:border-emerald-800/60 dark:bg-rose-950/20">
- <AlertCircle className="h-10 w-10 text-rose-500 mb-2" />
- <h4 className="text-sm font-bold text-slate-800 dark:text-white">Data tidak dapat dimuat</h4>
- <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md">
- Terjadi kesalahan saat mengunduh data dari server. Silakan coba beberapa saat lagi.
- </p>
- <Button variant="primary" size="sm" onClick={fetchData} className="mt-4 gap-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl">
- <RefreshCw className="h-3.5 w-3.5" />
- <span>Coba Lagi</span>
- </Button>
- </div>
- ) : items.length === 0 ? (
- <EmptyState
- title="Belum Ada Data"
- description={`Tidak ada record data ${config.title.toLowerCase()} yang sesuai dengan filter pencarian.`}
- />
- ) : (
- <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
-              <RenderKpiTable type={resolvedType} items={displayItems} fromIndex={effectivePaginationMeta.from || 1} onViewDetail={handleOpenRowDetail} />
-
+          {/* 2. SEARCH & FILTER BAR */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border-2 border-emerald-200/80 dark:bg-slate-900/60 dark:border-emerald-800/60">
+            <div className="relative flex-1 min-w-0">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={`Cari ${config.title.replace(/^Data\s+/i, '').toLowerCase()}...`}
+                className="h-10 w-full pl-10 pr-8 text-xs font-bold bg-white dark:bg-slate-900 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-800 dark:text-slate-100 shadow-xs transition-all"
+              />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch('')}
+                  aria-label="Hapus kata kunci pencarian"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                >
+                  ✕
+                </button>
+              )}
             </div>
- )}
- </div>
- </Modal>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {!['unit_pendidikan', 'role', 'pengguna', 'pengguna_tanpa_role', 'total_konseling'].includes(resolvedType) && units.length > 0 && (
+                <div className="w-full sm:w-44">
+                  <HeroUiFilterSelect
+                    size="sm"
+                    value={isUnitLocked && lockedUnitObj ? String(lockedUnitObj.id) : String(selectedUnit)}
+                    onChange={(val) => !isUnitLocked && setSelectedUnit(val)}
+                    disabled={isUnitLocked}
+                    options={isUnitLocked
+                      ? units.map((u) => ({
+                          value: String(u.id),
+                          label: u.name || u.code,
+                        }))
+                      : [
+                          { value: 'all', label: 'Semua Unit' },
+                          ...units.map((u) => ({
+                            value: String(u.id),
+                            label: u.name || u.code,
+                          })),
+                        ]}
+                    placeholder={isUnitLocked ? (lockedUnitObj?.name || 'Unit Aktif') : 'Semua Unit'}
+                    aria-label="Filter Unit Pendidikan"
+                  />
+                </div>
+              )}
+
+              {resolvedType !== 'role' && resolvedType !== 'pengguna_tanpa_role' && (
+                <div className="w-full sm:w-44 shrink-0">
+                  <HeroUiFilterSelect
+                    size="sm"
+                    value={selectedStatus}
+                    onChange={(val) => setSelectedStatus(val)}
+                    options={[
+                      { value: 'all', label: 'Semua Status' },
+                      { value: 'aktif', label: 'Aktif' },
+                      { value: 'nonaktif', label: 'Nonaktif' },
+                    ]}
+                    placeholder="Semua Status"
+                    aria-label="Filter Status"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* 3. CONTENT TABLE PREVIEW / SKELETON / ERROR / EMPTY STATE */}
+          {loading ? (
+            <RenderTableSkeleton />
+          ) : error ? (
+            <div className="flex flex-col items-center justify-center p-8 text-center rounded-2xl border-2 border-rose-300 dark:border-rose-800/80 bg-white dark:bg-card-dark shadow-sm">
+              <div className="flex size-12 items-center justify-center rounded-2xl bg-rose-600 text-white mb-3 shadow-xs">
+                <AlertCircle className="h-6 w-6 text-white" />
+              </div>
+              <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">Data tidak dapat dimuat</h4>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md">
+                Terjadi kesalahan saat mengunduh data dari server. Silakan coba beberapa saat lagi.
+              </p>
+              <Button variant="danger" size="sm" onClick={fetchData} className="mt-4 gap-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl">
+                <RefreshCw className="h-3.5 w-3.5" />
+                <span>Coba Lagi</span>
+              </Button>
+            </div>
+          ) : items.length === 0 ? (
+            <AppEmptyState
+              icon={IconComponent}
+              title="Belum Ada Data"
+              description={`Tidak ada ${config.title.toLowerCase()} yang sesuai dengan filter pencarian.`}
+            />
+          ) : (
+            <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-card-dark shadow-md shadow-emerald-500/10">
+              <RenderKpiTable
+                type={resolvedType}
+                items={displayItems}
+                fromIndex={effectivePaginationMeta.from || 1}
+                onViewDetail={handleOpenRowDetail}
+                sortConfig={sortConfig}
+                onSort={handleSort}
+              />
+            </div>
+          )}
+        </div>
+      </AppModal>
 
  {/* ITEM DETAIL DRAWER (PANEL SAMPING KANAN) */}
  <KpiDetailDrawer
@@ -795,13 +899,13 @@ function RenderStatsOverview({ type, items, stats, loading }) {
  { label: 'Total Siswa', val: items.reduce((acc, u) => acc + Number(u.siswa_aktif_count || 0), 0), trend: 'Siswa', color: 'text-amber-600' },
  ],
  guru: [
- { label: 'Total Guru', val: stats?.total ?? effectivePaginationMeta.total ?? items.length, trend: 'Pendidik', color: 'text-emerald-600' },
+ { label: 'Total Guru', val: stats?.total ?? items.length, trend: 'Pendidik', color: 'text-emerald-600' },
  { label: 'Guru Aktif', val: stats?.aktif ?? items.filter((g) => (g.status || '').toLowerCase() === 'aktif' || (g.status || '').toLowerCase() === 'active' || !g.status).length, trend: 'Aktif', color: 'text-blue-600' },
  { label: 'Guru Tetap', val: stats?.tetap ?? items.filter((g) => (g.status_pegawai || '').toLowerCase().includes('tetap')).length, trend: 'Tetap', color: 'text-indigo-600' },
  { label: 'Guru Honorer', val: stats?.honorer ?? items.filter((g) => (g.status_pegawai || '').toLowerCase().includes('honorer')).length, trend: 'Honorer', color: 'text-amber-600' },
  ],
  total_teachers: [
- { label: 'Total Guru Pengajar', val: stats?.total ?? effectivePaginationMeta.total ?? items.length, trend: 'Pendidik', color: 'text-emerald-600' },
+ { label: 'Total Guru Pengajar', val: stats?.total ?? items.length, trend: 'Pendidik', color: 'text-emerald-600' },
  { label: 'Guru Aktif', val: stats?.aktif ?? items.filter((g) => (g.status || '').toLowerCase() === 'aktif' || (g.status || '').toLowerCase() === 'active' || !g.status).length, trend: 'Aktif', color: 'text-blue-600' },
  { label: 'Guru Tetap', val: stats?.tetap ?? items.filter((g) => (g.status_pegawai || '').toLowerCase().includes('tetap')).length, trend: 'Tetap', color: 'text-indigo-600' },
  { label: 'Guru Honorer', val: stats?.honorer ?? items.filter((g) => (g.status_pegawai || '').toLowerCase().includes('honorer')).length, trend: 'Honorer', color: 'text-amber-600' },
@@ -814,7 +918,7 @@ function RenderStatsOverview({ type, items, stats, loading }) {
  ],
  pegawai: [
  { label: 'Total Pegawai', val: stats?.total || items.length, trend: 'SDM', color: 'text-emerald-600' },
- { label: 'Pegawai Aktif', val: stats?.aktif ?? items.filter((p) => p.status === 'aktif' || p.status === 'Active' || !p.status).length, trend: 'Aktif', color: 'text-blue-600' },
+ { label: 'Pegawai Aktif', val: stats?.aktif ?? items.filter((p) => { const st = String(p.status || '').toLowerCase(); return st === 'aktif' || st === 'active' || !p.status }).length, trend: 'Aktif', color: 'text-blue-600' },
  { label: 'Pegawai Cuti', val: stats?.cuti ?? items.filter((p) => (p.status || '').toLowerCase().includes('cuti')).length, trend: 'Cuti', color: 'text-amber-600' },
  { label: 'Pegawai Nonaktif', val: stats?.nonaktif ?? items.filter((p) => (p.status || '').toLowerCase().includes('nonaktif')).length, trend: 'Nonaktif', color: 'text-rose-600' },
  ],
@@ -850,8 +954,8 @@ function RenderStatsOverview({ type, items, stats, loading }) {
  ],
  pengguna: [
  { label: 'Pengguna Aktif', val: stats?.total ?? items.length, trend: 'Akun', color: 'text-emerald-600' },
- { label: 'Sudah Memiliki Role', val: items.filter((u) => (u.roles || []).length > 0).length, trend: 'Role', color: 'text-blue-600' },
- { label: 'Wajib Ganti Password', val: items.filter((u) => u.must_change_password).length, trend: 'Keamanan', color: 'text-amber-600' },
+ { label: 'Sudah Memiliki Role', val: stats?.with_role ?? items.filter((u) => (u.roles || []).length > 0).length, trend: 'Role', color: 'text-blue-600' },
+ { label: 'Wajib Ganti Password', val: stats?.must_change_password ?? items.filter((u) => u.must_change_password).length, trend: 'Keamanan', color: 'text-amber-600' },
  { label: 'Data Ditampilkan', val: items.length, trend: 'Baris', color: 'text-indigo-600' },
  ],
  role: [
@@ -913,24 +1017,48 @@ function RenderStatsOverview({ type, items, stats, loading }) {
  const normalizedType = KEY_ALIASES[type] || type
  const list = statCardsMap[normalizedType] || statCardsMap.unit_pendidikan
 
- return list.map((card, idx) => (
- <div key={idx} className="p-3 rounded-xl bg-white dark:bg-[#13221f] border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs space-y-1">
- <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
+ return list.map((card, idx) => {
+ const accentBar = card.color?.includes('sky') || card.color?.includes('blue')
+   ? 'from-sky-500 to-blue-600 border-sky-300 dark:border-sky-700/80'
+   : card.color?.includes('rose')
+     ? 'from-rose-500 to-red-600 border-rose-300 dark:border-rose-700/80'
+     : card.color?.includes('amber')
+       ? 'from-amber-500 to-orange-500 border-amber-300 dark:border-amber-700/80'
+       : card.color?.includes('indigo') || card.color?.includes('purple')
+         ? 'from-indigo-500 to-violet-600 border-indigo-300 dark:border-indigo-700/80'
+         : 'from-emerald-500 to-teal-600 border-emerald-300 dark:border-emerald-700/80'
+ const badgeBg = card.color?.includes('sky') || card.color?.includes('blue')
+   ? 'bg-sky-600 text-white'
+   : card.color?.includes('rose')
+     ? 'bg-rose-600 text-white'
+     : card.color?.includes('amber')
+       ? 'bg-amber-500 text-white'
+       : card.color?.includes('indigo') || card.color?.includes('purple')
+         ? 'bg-indigo-600 text-white'
+         : 'bg-emerald-600 text-white'
+
+ return (
+ <div key={idx} className={`relative overflow-hidden rounded-2xl bg-white dark:bg-card-dark border-2 ${accentBar.split(' ').slice(2).join(' ')} shadow-sm`}>
+ <div className={`h-1 w-full bg-gradient-to-r ${accentBar.split(' ').slice(0, 2).join(' ')}`} />
+ <div className="p-3.5 space-y-1.5">
+ <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
  <span>{card.label}</span>
  {card.trend && (
- <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
- <TrendingUp className="h-3 w-3" />
+ <span className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-black shadow-2xs ${badgeBg}`}>
+ <TrendingUp className="h-2.5 w-2.5" />
  {card.trend}
  </span>
  )}
  </div>
- <div className={`text-lg sm:text-xl font-black ${card.color} dark:text-white`}>
+ <div className={`text-xl font-black ${card.color} dark:text-white`}>
         {typeof card.val === "number" || (card.val !== null && card.val !== "" && !isNaN(card.val) && !isNaN(Number(card.val)))
           ? Number(card.val).toLocaleString("id-ID")
           : (card.val ?? 0)}
  </div>
  </div>
- ))
+ </div>
+ )
+ })
 }
 
 // Sub-component: Skeleton Table
@@ -953,9 +1081,9 @@ function ActionButton({ rowId, onViewDetail }) {
       onClick={() => onViewDetail(rowId)}
       title="Lihat Detail"
       aria-label="Lihat Detail"
-      className="flex size-8 items-center justify-center rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-600 hover:text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-400 dark:hover:bg-emerald-900/60 transition-all cursor-pointer shadow-2xs active:scale-95 mx-auto"
+      className="flex size-8 items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-all cursor-pointer shadow-xs active:scale-95 mx-auto"
     >
-      <Eye className="size-4 text-emerald-600 dark:text-emerald-400" />
+      <Eye className="size-4 text-white" />
     </button>
   )
 }
@@ -966,7 +1094,27 @@ ActionButton.propTypes = {
 }
 
 // Sub-component: Render specific table headers and rows according to requested KPI type with AKSI column
-function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail }) {
+function SortTh({ label, sortKey, sortConfig, onSort, className = '' }) {
+  const isActive = sortConfig?.key === sortKey
+  return (
+    <th className={`px-4 py-3 ${className}`}>
+      <button
+        type="button"
+        onClick={() => onSort?.(sortKey)}
+        className="inline-flex items-center gap-1 font-extrabold uppercase tracking-wider hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors cursor-pointer"
+      >
+        <span>{label}</span>
+        {isActive ? (
+          sortConfig.direction === 'desc' ? <ArrowDown className="size-3" /> : <ArrowUp className="size-3" />
+        ) : (
+          <ArrowUpDown className="size-3 opacity-50" />
+        )}
+      </button>
+    </th>
+  )
+}
+
+function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail, sortConfig, onSort }) {
  switch (type) {
  case 'unit_pendidikan':
  return (
@@ -1054,11 +1202,11 @@ function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail }) {
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
  <tr>
  <th className="px-3.5 py-3 text-center w-12">No</th>
- <th className="px-4 py-3">NIY</th>
- <th className="px-4 py-3">Nama Pegawai</th>
- <th className="px-4 py-3">Jabatan</th>
- <th className="px-4 py-3">Unit</th>
- <th className="px-4 py-3 text-center">Status</th>
+ <SortTh label="NIY" sortKey="niy" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Nama Pegawai" sortKey="nama_lengkap" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Jabatan" sortKey="jabatan" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Unit" sortKey="unit" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Status" sortKey="status" sortConfig={sortConfig} onSort={onSort} className="text-center" />
  <th className="px-4 py-3 text-center"></th>
  </tr>
  </thead>
@@ -1092,12 +1240,12 @@ function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail }) {
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
  <tr>
  <th className="px-3.5 py-3 text-center w-12">No</th>
- <th className="px-4 py-3">NIS</th>
- <th className="px-4 py-3">Nama Siswa</th>
- <th className="px-4 py-3">Gender</th>
- <th className="px-4 py-3">Unit</th>
- <th className="px-4 py-3">Kelas</th>
- <th className="px-4 py-3 text-center">Status</th>
+ <SortTh label="NIS" sortKey="nis" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Nama Siswa" sortKey="full_name" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Gender" sortKey="gender" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Unit" sortKey="unit" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Kelas" sortKey="kelas" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Status" sortKey="is_active" sortConfig={sortConfig} onSort={onSort} className="text-center" />
  <th className="px-4 py-3 text-center"></th>
  </tr>
  </thead>
@@ -1247,11 +1395,11 @@ function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail }) {
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
  <tr>
  <th className="px-3.5 py-3 text-center w-12">No</th>
- <th className="px-4 py-3">Nama Pengguna</th>
- <th className="px-4 py-3">Email</th>
- <th className="px-4 py-3">Role</th>
- <th className="px-4 py-3 text-center">Status</th>
- <th className="px-4 py-3">Dibuat</th>
+ <SortTh label="Nama Pengguna" sortKey="name" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Email" sortKey="email" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Role" sortKey="roles" sortConfig={sortConfig} onSort={onSort} />
+ <SortTh label="Status" sortKey="is_active" sortConfig={sortConfig} onSort={onSort} className="text-center" />
+ <SortTh label="Dibuat" sortKey="created_at" sortConfig={sortConfig} onSort={onSort} />
  </tr>
  </thead>
  <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">

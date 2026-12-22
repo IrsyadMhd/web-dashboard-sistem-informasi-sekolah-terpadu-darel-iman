@@ -446,8 +446,8 @@ export default function DeleteApprovalPage() {
  {/* Toolbar Header */}
  <div className="p-4 sm:p-5 bg-slate-50/50 dark:bg-slate-900/50 border-b border-emerald-200/80 dark:border-emerald-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
  <div className="flex items-center gap-2.5">
- <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 shadow-xs dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 shadow-sm">
- <FileText className="size-4 text-slate-600" />
+ <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+ <FileText className="size-4 text-white" />
  </div>
  <div>
  <h3 className="text-base font-extrabold text-slate-900 dark:text-white">

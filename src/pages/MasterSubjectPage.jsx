@@ -943,7 +943,7 @@ export default function MasterSubjectPage({
  setPage(1)
  }}
  >
- <HeroSelectTrigger className="w-full h-9 rounded-xl border-2 border-emerald-300/80 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-2xs transition-all hover:border-emerald-500 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:border-emerald-800/80 dark:bg-slate-900 dark:text-slate-100">
+ <HeroSelectTrigger className="w-full h-10 rounded-xl border-2 border-emerald-300/80 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-2xs transition-all hover:border-emerald-500 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:border-emerald-800/80 dark:bg-slate-900 dark:text-slate-100">
  <HeroSelectValue placeholder="Semua Unit" />
  </HeroSelectTrigger>
  <HeroSelectContent className="z-50 max-h-72 overflow-y-auto bg-white dark:bg-[#1B2433] border border-emerald-200 dark:border-emerald-800/80 rounded-xl shadow-2xl p-1.5 animate-in fade-in zoom-in-95">
@@ -1954,7 +1954,7 @@ export default function MasterSubjectPage({
  Opsi Timpa Aktif
  </span>
  ) : (
- <span className="inline-flex items-center rounded-full bg-sky-50 border border-sky-200/80 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+ <span className="inline-flex items-center rounded-full bg-sky-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
  Lewati Duplikat (Default)
  </span>
  )}

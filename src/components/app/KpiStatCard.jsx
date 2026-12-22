@@ -242,9 +242,12 @@ export function KpiStatCard({
         >
           {typeof effectiveValue === 'number' ? effectiveValue.toLocaleString('id-ID') : effectiveValue}
         </strong>
-        <p className="text-xs text-slate-600 dark:text-slate-400 font-medium truncate block">
-          {effectiveSubtitle || 'Lihat Rincian'}
-        </p>
+        {effectiveSubtitle &&
+          effectiveSubtitle.trim().toLowerCase() !== String(leftFooterText || '').trim().toLowerCase() && (
+          <p className="text-xs text-slate-600 dark:text-slate-400 font-medium truncate block">
+            {effectiveSubtitle}
+          </p>
+        )}
       </div>
 
       <div className={cn('flex items-center justify-between text-xs font-bold pt-2.5 mt-3 border-t', currentTone.divider)}>

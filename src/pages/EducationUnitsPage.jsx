@@ -96,6 +96,7 @@ import {
 import {
   PersonIdentityCell
 } from '../components/ui/PersonIdentityCell'
+import UnitLogoAvatar from '../components/ui/UnitLogoAvatar'
 import ActionDropdown from '../components/app/ActionDropdown'
 import {
   isFoundationUser
@@ -126,6 +127,7 @@ import AppSkeleton from '../components/app/AppSkeleton'
 import AppEmptyState from '../components/app/AppEmptyState'
 import AppErrorState from '../components/app/AppErrorState'
 import PageContainer from '../components/app/PageContainer'
+import { TimePicker } from '../components/ui/time-picker'
 import {
   useToast
 } from '../components/app'
@@ -200,18 +202,6 @@ import {
   Button
 } from '@/components/ui/button'
 import {
-  Dialog,
-  DialogBody,
-  DialogClose,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle
-} from '@/components/ui/dialog'
-import {
-  Backdrop
-} from '@/components/ui/dialog'
-import {
   FieldDescription,
   FieldError,
   FieldLabel
@@ -280,7 +270,7 @@ function parseFromApi(item) {
     accreditation: meta.accreditation || '',
     sk_pendirian: meta.sk_pendirian || '',
     tgl_sk: meta.tgl_sk || '',
-    logo_url: meta.logo_url || '',
+    logo_url: item?.logo_url || meta.logo_url || meta.logo || (meta.logo_path ? `/storage/${String(meta.logo_path).replace(/^\/+/, '')}` : ''),
     is_active: item?.is_active ?? true,
     cbt_enabled: item?.cbt_enabled ?? meta.cbt_enabled ?? (String(item?.level || item?.code || item?.name || '').toUpperCase().includes('SMA')),
     description: item?.description || '',
@@ -1277,13 +1267,13 @@ export default function EducationUnitsPage() {
         const style = getUnitStyle(row.unit_type)
         return (
           <div className="flex min-w-0 items-center gap-3">
-            {row.logo_url ? (
-              <img src={row.logo_url} alt="" className="h-9 w-10 shrink-0 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 object-cover shadow-sm" />
-            ) : (
-              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[10px] font-black shadow-sm ${style.bg} ${style.text}`}>
-                {row.unit_type || 'UP'}
-              </span>
-            )}
+            <UnitLogoAvatar
+              src={row.logo_url}
+              unitType={row.unit_type}
+              name={row.name}
+              size="md"
+              className="shrink-0"
+            />
             <span className="min-w-0 flex-1">
               <HoverCard>
                 <HoverCardTrigger
@@ -1298,13 +1288,14 @@ export default function EducationUnitsPage() {
                   {row.name || '—'}
                 </HoverCardTrigger>
                 <HoverCardContent className="w-64 p-0 overflow-hidden border-2 border-emerald-300/80 bg-white dark:border-emerald-700/80 dark:bg-card-dark shadow-xl rounded-xl">
-                  <div className={`relative h-24 w-full ${style.bg} ${style.text} flex items-center justify-center font-black text-xl`}>
-                    {row.logo_url ? (
-                      <img src={row.logo_url} alt={row.name} className="h-full w-full object-cover" />
-                    ) : (
-                      <span>{row.unit_type || 'UP'}</span>
-                    )}
-                  </div>
+                  <UnitLogoAvatar
+                    src={row.logo_url}
+                    unitType={row.unit_type}
+                    name={row.name}
+                    size="banner"
+                    shape="none"
+                    className="border-0 rounded-none w-full"
+                  />
                   <div className="p-3.5 space-y-1.5">
                     <div className="flex justify-between items-start gap-2">
                       <h4 className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
@@ -1385,13 +1376,13 @@ export default function EducationUnitsPage() {
     return (
       <div className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-700/80 dark:bg-card-dark">
         <div className="flex items-start gap-3">
-          {row.logo_url ? (
-            <img src={row.logo_url} alt="" className="h-9 w-12 shrink-0 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 object-cover" />
-          ) : (
-            <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-[10px] font-black ${style.bg} ${style.text}`}>
-              {row.unit_type || 'UP'}
-            </span>
-          )}
+          <UnitLogoAvatar
+            src={row.logo_url}
+            unitType={row.unit_type}
+            name={row.name}
+            size="lg"
+            className="shrink-0"
+          />
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-2">
               <div>
@@ -1843,13 +1834,13 @@ export default function EducationUnitsPage() {
           <>
                   {/* Hero Card */}
                   <div className="flex items-center gap-4 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/30 dark:bg-slate-900/40 p-4 shadow-2xs">
-                    {detailUnit.logo_url ? (
-                      <img src={detailUnit.logo_url} alt={detailUnit.name} className="h-16 w-16 shrink-0 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 object-cover shadow-sm" />
-                    ) : (
-                      <span className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-xl text-xs font-black shadow-sm ${getUnitStyle(detailUnit.unit_type).bg} ${getUnitStyle(detailUnit.unit_type).text}`}>
-                        {detailUnit.unit_type || 'UP'}
-                      </span>
-                    )}
+                    <UnitLogoAvatar
+                      src={detailUnit.logo_url}
+                      unitType={detailUnit.unit_type}
+                      name={detailUnit.name}
+                      size="detail"
+                      className="shrink-0"
+                    />
                     <div className="min-w-0 flex-1">
                       <h2 className="text-base font-black text-slate-900 dark:text-white">{detailUnit.name}</h2>
                       <div className="mt-1 flex flex-wrap items-center gap-2">
@@ -1873,9 +1864,9 @@ export default function EducationUnitsPage() {
                         {[
                           ['Kode Unit', detailUnit.code || '-'],
                           ['NPSN', detailUnit.npsn || '-'],
-                          ['Akreditasi', detailUnit.accreditation || 'Terakreditasi A'],
+                          ['Akreditasi', detailUnit.accreditation || '-'],
                           ['Tahun Berdiri', detailUnit.established_year || '-'],
-                          ['Email', detailUnit.email || 'info@sekolah.sch.id'],
+                          ['Email', detailUnit.email || '-'],
                           ['Telepon', detailUnit.phone || '-'],
                         ].map(([label, value]) => (
                           <div key={label} className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white p-3 dark:bg-slate-800/50">
@@ -1892,9 +1883,9 @@ export default function EducationUnitsPage() {
                             <School className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                             Model Sistem Pembelajaran & Jam Operasional
                           </div>
-                          <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold border ${detailUnit.program_type === 'boarding'
-                            ? 'bg-emerald-50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-50/70 dark:border-emerald-800/60'
-                            : 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60'
+                          <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold border shadow-2xs ${detailUnit.program_type === 'boarding'
+                            ? 'bg-emerald-600 text-white border-emerald-600'
+                            : 'bg-teal-600 text-white border-teal-600'
                             }`}>
                             {detailUnit.program_type === 'boarding' ? <Moon className="size-3" /> : <Sun className="size-3" />}
                             {detailUnit.program_type === 'boarding' ? 'Boarding / Pesantren (24 Jam)' : 'Fullday School'}
@@ -2027,10 +2018,10 @@ export default function EducationUnitsPage() {
                             {/* Kartu Siswa */}
                             <div className="relative overflow-hidden rounded-2xl border-2 border-[#b6f6d9] bg-white p-5 sm:p-6 shadow-sm dark:border-emerald-700/80 dark:bg-card-dark print:hidden">
                               <div className="flex items-center justify-between">
-                                <div className="flex h-9 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400">
-                                  <GraduationCap className="h-5 w-5" />
+                                <div className="flex size-11 items-center justify-center rounded-xl bg-amber-600 text-white shadow-sm">
+                                  <GraduationCap className="h-5 w-5 text-white" />
                                 </div>
-                                <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-extrabold text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
+                                <span className="rounded-full bg-amber-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-2xs">
                                   Peserta Didik
                                 </span>
                               </div>
@@ -2051,7 +2042,7 @@ export default function EducationUnitsPage() {
                                 <div className="flex h-12 w-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/40 dark:border-emerald-600/50 dark:bg-emerald-600">
                                   <UsersRound className="size-6 sm:size-7 h-5 w-5 text-white" />
                                 </div>
-                                <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-2xs">
                                   Pendidik
                                 </span>
                               </div>
@@ -2069,10 +2060,10 @@ export default function EducationUnitsPage() {
                             {/* Kartu Pegawai */}
                             <div className="relative overflow-hidden rounded-2xl border-2 border-[#b6f6d9] bg-white p-5 sm:p-6 shadow-sm dark:border-emerald-700/80 dark:bg-card-dark print:hidden">
                               <div className="flex items-center justify-between">
-                                <div className="flex h-9 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600 dark:bg-cyan-500/20 dark:text-cyan-400">
-                                  <UsersRound className="h-5 w-5" />
+                                <div className="flex size-11 items-center justify-center rounded-xl bg-cyan-600 text-white shadow-sm">
+                                  <UsersRound className="h-5 w-5 text-white" />
                                 </div>
-                                <span className="rounded-full bg-cyan-50 px-2 py-0.5 text-[10px] font-extrabold text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300">
+                                <span className="rounded-full bg-cyan-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-2xs">
                                   Staf / Tendik
                                 </span>
                               </div>
@@ -2090,10 +2081,10 @@ export default function EducationUnitsPage() {
                             {/* Kartu Kelas & Rombel */}
                             <div className="relative overflow-hidden rounded-2xl border-2 border-[#b6f6d9] bg-white p-5 sm:p-6 shadow-sm dark:border-emerald-700/80 dark:bg-card-dark print:hidden">
                               <div className="flex items-center justify-between">
-                                <div className="flex h-9 w-10 items-center justify-center rounded-xl bg-purple-500/10 text-purple-600 dark:bg-purple-500/20 dark:text-purple-400">
-                                  <School className="h-5 w-5" />
+                                <div className="flex size-11 items-center justify-center rounded-xl bg-purple-600 text-white shadow-sm">
+                                  <School className="h-5 w-5 text-white" />
                                 </div>
-                                <span className="rounded-full bg-purple-50 px-2 py-0.5 text-[10px] font-extrabold text-purple-700 dark:bg-purple-950/60 dark:text-purple-300">
+                                <span className="rounded-full bg-purple-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-2xs">
                                   Rombel
                                 </span>
                               </div>
@@ -2151,6 +2142,8 @@ export default function EducationUnitsPage() {
                                   <PersonIdentityCell
                                     src={guru.foto || guru.avatar}
                                     name={guru.nama_lengkap || guru.nama || guru.name}
+                                    gender={guru.jenis_kelamin || guru.gender}
+                                    category="staff"
                                     subtitle={guru.position?.name || guru.jabatan || 'Guru / Pendidik'}
                                   />
                                   <HeroStatusBadge active={guru.is_active !== false} />
@@ -2173,6 +2166,8 @@ export default function EducationUnitsPage() {
                                   <PersonIdentityCell
                                     src={siswa.foto}
                                     name={siswa.nama || siswa.full_name}
+                                    gender={siswa.jenis_kelamin || siswa.gender}
+                                    category="student"
                                     subtitle={`NIS: ${siswa.nis || '-'}`}
                                   />
                                   <HeroStatusBadge active={siswa.is_active !== false} />
@@ -2283,9 +2278,13 @@ export default function EducationUnitsPage() {
                             return (
                               <div key={u.id || idx} className="flex flex-wrap items-center justify-between gap-3 p-3.5 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
                                 <div className="flex items-center gap-3 min-w-0">
-                                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[10px] font-black ${uStyle.bg} ${uStyle.text}`}>
-                                    {u.unit_type || 'UP'}
-                                  </span>
+                                  <UnitLogoAvatar
+                                    src={u.logo_url}
+                                    unitType={u.unit_type}
+                                    name={u.name}
+                                    size="md"
+                                    className="shrink-0"
+                                  />
                                   <div className="min-w-0">
                                     <p className="font-extrabold text-slate-900 dark:text-white text-xs truncate">
                                       {u.name}
@@ -2468,7 +2467,13 @@ export default function EducationUnitsPage() {
                         <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">Foto / Logo Unit</label>
                         {formData.logo_url ? (
                           <div className="flex items-center gap-4 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800 bg-emerald-50/70 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30">
-                            <img src={formData.logo_url} alt="Logo" className="h-14 w-14 shrink-0 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 object-cover shadow-xs" />
+                            <UnitLogoAvatar
+                              src={formData.logo_url}
+                              unitType={formData.unit_type}
+                              name={formData.name}
+                              size="detail"
+                              className="shrink-0"
+                            />
                             <div>
                               <p className="text-xs font-extrabold text-slate-800 dark:text-slate-100">Logo unit terpasang</p>
                               <button type="button" onClick={() => setFormData(p => ({ ...p, logo_url: '' }))} className="mt-1 text-xs font-bold text-rose-600 hover:underline cursor-pointer">Hapus & Upload Ulang</button>
@@ -2476,11 +2481,15 @@ export default function EducationUnitsPage() {
                           </div>
                         ) : (
                           <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 p-6 text-center transition-all hover:border-emerald-300 dark:hover:border-emerald-200/80 hover:bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:hover:border-emerald-200/80">
-                            <div className="mb-2 flex size-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 shadow-xs">
-                              <Upload className="size-5" />
-                            </div>
-                            <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Klik untuk Unggah Logo Unit</span>
-                            <span className="mt-0.5 text-[10px] text-slate-400">Format PNG, JPG maks 2MB</span>
+                            <UnitLogoAvatar
+                              src=""
+                              unitType={formData.unit_type}
+                              name={formData.name || 'Unit'}
+                              size="lg"
+                              className="mb-2"
+                            />
+                            <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Klik untuk Unggah Logo Unit (Saat Ini Ikon Default)</span>
+                            <span className="mt-0.5 text-[10px] text-slate-400">Format PNG, JPG maks 2MB — otomatis menggantikan ikon default setelah diunggah</span>
                             <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
                           </label>
                         )}
@@ -2733,36 +2742,24 @@ export default function EducationUnitsPage() {
                             <label htmlFor="jam_masuk" className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                               Jam Masuk / Mulai
                             </label>
-                            <div className="relative flex items-center">
-                              <div className="pointer-events-none absolute left-3 flex items-center text-slate-400">
-                                <Clock className="size-3.5" />
-                              </div>
-                              <input
-                                id="jam_masuk"
-                                type="time"
-                                value={formData.jam_masuk}
-                                onChange={e => setFormData(p => ({ ...p, jam_masuk: e.target.value }))}
-                                className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 pl-9 pr-3 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-xs focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
-                              />
-                            </div>
+                            <TimePicker
+                              id="jam_masuk"
+                              value={formData.jam_masuk}
+                              onChange={e => setFormData(p => ({ ...p, jam_masuk: e.target.value }))}
+                              isClearable={false}
+                            />
                           </div>
 
                           <div className="space-y-1">
                             <label htmlFor="jam_pulang" className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                               Jam Pulang Siswa/Santri
                             </label>
-                            <div className="relative flex items-center">
-                              <div className="pointer-events-none absolute left-3 flex items-center text-slate-400">
-                                <Clock className="size-3.5" />
-                              </div>
-                              <input
-                                id="jam_pulang"
-                                type="time"
-                                value={formData.jam_pulang}
-                                onChange={e => setFormData(p => ({ ...p, jam_pulang: e.target.value }))}
-                                className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 pl-9 pr-3 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-xs focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
-                              />
-                            </div>
+                            <TimePicker
+                              id="jam_pulang"
+                              value={formData.jam_pulang}
+                              onChange={e => setFormData(p => ({ ...p, jam_pulang: e.target.value }))}
+                              isClearable={false}
+                            />
                           </div>
 
                           <div className="space-y-1">
@@ -3601,7 +3598,7 @@ export default function EducationUnitsPage() {
                   {/* Unduh Template Card */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 p-4">
                     <div className="flex items-center gap-3">
-                      <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 text-emerald-700 dark:text-emerald-300 shrink-0">
+                      <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs shrink-0">
                         <Download className="size-4.5" strokeWidth={2.2} />
                       </div>
                       <div>
@@ -3655,7 +3652,7 @@ export default function EducationUnitsPage() {
                       <div className="flex items-center justify-between">
                         <p className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                           <span>Preview Data Berkas</span>
-                          <span className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                          <span className="inline-flex items-center rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                             {importPreviewData.length} baris
                           </span>
                         </p>
@@ -3673,7 +3670,7 @@ export default function EducationUnitsPage() {
                             {importPreviewData.map((r, i) => (
                               <TableRow key={i} className="hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30 transition-colors">
                                 <TableCell className="px-3 py-2 font-mono font-semibold text-slate-700 dark:text-slate-300">{r.kode}</TableCell>
-                                <TableCell className="px-3 py-2 font-medium text-slate-900 dark:text-emerald-600">{r.nama}</TableCell>
+                                <TableCell className="px-3 py-2 font-medium text-slate-900 dark:text-slate-100">{r.nama}</TableCell>
                                 <TableCell className="px-3 py-2 text-slate-600 dark:text-slate-300">{r.tingkat}</TableCell>
                                 <TableCell className="px-3 py-2">
                                   <span className={cn(
@@ -3715,7 +3712,7 @@ export default function EducationUnitsPage() {
                               Mode Timpa Aktif
                             </span>
                           ) : (
-                            <span className="rounded-full bg-sky-50 border border-sky-200/80 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
+                            <span className="rounded-full bg-sky-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                               Lewati Duplikat
                             </span>
                           )}
@@ -3815,7 +3812,7 @@ export default function EducationUnitsPage() {
                               <TableRow key={idx} className="hover:bg-emerald-50/40 transition-colors dark:hover:bg-emerald-950/30">
                                 <TableCell className="px-3 py-2 font-mono text-slate-500">{item.baris}</TableCell>
                                 <TableCell className="px-3 py-2 font-mono font-bold text-slate-800 dark:text-slate-200">{item.kode || '-'}</TableCell>
-                                <TableCell className="px-3 py-2 font-semibold text-slate-900 dark:text-emerald-600">{item.nama}</TableCell>
+                                <TableCell className="px-3 py-2 font-semibold text-slate-900 dark:text-slate-100">{item.nama}</TableCell>
                                 <TableCell className="px-3 py-2">
                                   <span className={cn(
                                     "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold",

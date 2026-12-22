@@ -3,7 +3,7 @@ import AppDataTable from "../components/app/AppDataTable"
 import { PageToolbarActions } from "../components/app/PageToolbarActions"
 import AppModal from "../components/app/AppModal"
 import { HeroUiHeader } from "../components/ui/HeroUiHeader"
-import CustomSelect from "../components/ui/CustomSelect"
+import HeroUiFilterSelect from "../components/ui/HeroUiFilterSelect"
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { DatePicker } from '@/components/ui/date-picker'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -579,60 +579,66 @@ export default function LaporanPegawaiPage() {
  <div className="space-y-3">
  <div>
  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Unit Kerja</label>
- <CustomSelect
+ <HeroUiFilterSelect
  value={unit}
- onChange={(e) => { setUnit(e.target.value); setHalaman(1); }}
- className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
- >
- <option value="semua">Semua Unit Kerja</option>
- {daftarUnit.map((u) => <option key={u} value={u}>{u}</option>)}
- </CustomSelect>
+ onChange={(val) => { setUnit(val || 'semua'); setHalaman(1); }}
+ ariaLabel="Unit Kerja"
+ searchable={daftarUnit.length > 5}
+ options={[
+ { value: 'semua', label: 'Semua Unit Kerja' },
+ ...daftarUnit.map((u) => ({ value: u, label: u })),
+ ]}
+ />
  </div>
 
  <div>
  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Jabatan</label>
- <CustomSelect
+ <HeroUiFilterSelect
  value={jabatan}
- onChange={(e) => { setJabatan(e.target.value); setHalaman(1); }}
- className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
- >
- <option value="semua">Semua Jabatan</option>
- {daftarJabatan.map((j) => <option key={j} value={j}>{j}</option>)}
- </CustomSelect>
+ onChange={(val) => { setJabatan(val || 'semua'); setHalaman(1); }}
+ ariaLabel="Jabatan"
+ searchable={daftarJabatan.length > 5}
+ options={[
+ { value: 'semua', label: 'Semua Jabatan' },
+ ...daftarJabatan.map((j) => ({ value: j, label: j })),
+ ]}
+ />
  </div>
 
  <div>
  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Jenis Kelamin</label>
- <CustomSelect
+ <HeroUiFilterSelect
  value={jenisKelamin}
- onChange={(e) => { setJenisKelamin(e.target.value); setHalaman(1); }}
- className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
- >
- <option value="semua">Semua Gender</option>
- <option value="L">Laki-laki (L)</option>
- <option value="P">Perempuan (P)</option>
- </CustomSelect>
+ onChange={(val) => { setJenisKelamin(val || 'semua'); setHalaman(1); }}
+ ariaLabel="Jenis Kelamin"
+ options={[
+ { value: 'semua', label: 'Semua Gender' },
+ { value: 'L', label: 'Laki-laki (L)' },
+ { value: 'P', label: 'Perempuan (P)' },
+ ]}
+ />
  </div>
 
  <div>
  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Status Keaktifan</label>
- <CustomSelect
+ <HeroUiFilterSelect
  value={status}
- onChange={(e) => { setStatus(e.target.value); setHalaman(1); }}
- className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
- >
- <option value="semua">Semua Status</option>
- <option value="aktif">Aktif</option>
- <option value="nonaktif">Non-aktif / Cuti</option>
- </CustomSelect>
+ onChange={(val) => { setStatus(val || 'semua'); setHalaman(1); }}
+ ariaLabel="Status Keaktifan"
+ options={[
+ { value: 'semua', label: 'Semua Status' },
+ { value: 'aktif', label: 'Aktif' },
+ { value: 'nonaktif', label: 'Non-aktif / Cuti' },
+ ]}
+ />
  </div>
 
  <div>
  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Periode Tanggal</label>
- <CustomSelect
+ <HeroUiFilterSelect
  value={period}
- onChange={(e) => {
- const nextP = e.target.value
+ onChange={(val) => {
+ const nextP = val || 'semua'
  setPeriod(nextP)
  if (nextP !== 'custom' && nextP !== 'semua') {
  const { from, to } = getPeriodDateRange(nextP)
@@ -644,16 +650,17 @@ export default function LaporanPegawaiPage() {
  }
  setHalaman(1)
  }}
- className="w-full h-10 px-3 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
- >
- <option value="semua">Semua Periode</option>
- <option value="hari">Hari Ini</option>
- <option value="minggu">7 Hari Terakhir</option>
- <option value="bulan">Bulan Ini</option>
- <option value="semester">6 Bulan Terakhir</option>
- <option value="tahun">Tahun Ini</option>
- <option value="custom">Rentang Kustom</option>
- </CustomSelect>
+ ariaLabel="Periode Tanggal"
+ options={[
+ { value: 'semua', label: 'Semua Periode' },
+ { value: 'hari', label: 'Hari Ini' },
+ { value: 'minggu', label: '7 Hari Terakhir' },
+ { value: 'bulan', label: 'Bulan Ini' },
+ { value: 'semester', label: '6 Bulan Terakhir' },
+ { value: 'tahun', label: 'Tahun Ini' },
+ { value: 'custom', label: 'Rentang Kustom' },
+ ]}
+ />
  </div>
 
  <div className="grid grid-cols-2 gap-2 pt-1">
@@ -663,7 +670,7 @@ export default function LaporanPegawaiPage() {
  value={dateFrom}
  onChange={(e) => { setDateFrom(e.target.value); setPeriod('custom'); setHalaman(1); }}
  placeholder="Mulai..."
- inputClassName="h-8 text-xs"
+ inputClassName="h-10 text-xs"
  />
  </div>
  <div>
@@ -672,7 +679,7 @@ export default function LaporanPegawaiPage() {
  value={dateTo}
  onChange={(e) => { setDateTo(e.target.value); setPeriod('custom'); setHalaman(1); }}
  placeholder="Selesai..."
- inputClassName="h-8 text-xs"
+ inputClassName="h-10 text-xs"
  />
  </div>
  </div>
@@ -757,19 +764,18 @@ export default function LaporanPegawaiPage() {
 
             <div className="relative flex items-center gap-1.5">
               <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Per Halaman:</span>
-              <div className="relative">
-                <CustomSelect
-                  value={perHalaman}
-                  onChange={(e) => { setPerHalaman(Number(e.target.value)); setHalaman(1); }}
-                  className="h-10 cursor-pointer appearance-none rounded-xl border-2 border-[#b6f6d9] bg-emerald-50/20 pl-3 pr-8 text-xs font-semibold text-slate-700 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:text-slate-200"
-                >
-                  <option value={10}>10</option>
-                  <option value={20}>20</option>
-                  <option value={50}>50</option>
-                  <option value={100}>100</option>
-                </CustomSelect>
-                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
-              </div>
+              <HeroUiFilterSelect
+                value={String(perHalaman)}
+                onChange={(val) => { setPerHalaman(Number(val)); setHalaman(1); }}
+                ariaLabel="Jumlah data per halaman"
+                className="w-24"
+                options={[
+                  { value: '10', label: '10' },
+                  { value: '20', label: '20' },
+                  { value: '50', label: '50' },
+                  { value: '100', label: '100' },
+                ]}
+              />
             </div>
           </div>
         }
@@ -826,7 +832,12 @@ export default function LaporanPegawaiPage() {
                           onClick={() => setSelectedRowModal(item)}
                           className="font-extrabold text-slate-900 dark:text-white text-xs border-b border-dashed border-slate-400/60 hover:border-emerald-600 transition-colors cursor-pointer text-left"
                         >
-                          <PersonIdentityCell name={nameStr} subtitle={nipStr !== '-' ? `NIP: ${nipStr}` : null} />
+                          <PersonIdentityCell
+                            name={nameStr}
+                            gender={genderStr}
+                            category="staff"
+                            subtitle={nipStr !== '-' ? `NIP: ${nipStr}` : null}
+                          />
                         </button>
                       </TableCell>
 

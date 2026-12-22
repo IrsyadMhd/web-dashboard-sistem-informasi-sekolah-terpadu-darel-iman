@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
-import CustomSelect from '@/components/ui/CustomSelect'
+import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
 import { useQuery } from '@tanstack/react-query'
 import {
  MessageCircle,
@@ -237,19 +237,20 @@ export default function FloatingChatWidget() {
  {/* Actions: Child Switcher & Control Buttons */}
  <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
  {!isMinimized && isParent && children.length > 1 && widgetMode === 'parent' && (
- <div className="relative">
- <CustomSelect
+ <div className="min-w-[92px] max-w-[140px]">
+ <HeroUiFilterSelect
  value={childId}
- onChange={(e) => setChildId(e.target.value)}
- className="h-8 appearance-none rounded-xl border border-white/25 bg-white/15 pl-2.5 pr-6 text-[11px] font-bold text-white outline-none backdrop-blur hover:bg-white/25 [&>option]:text-slate-900"
- >
- {children.map((c) => (
- <option key={c.id} value={c.id}>
- {c.full_name.split(' ')[0]}
- </option>
- ))}
- </CustomSelect>
- <ChevronDown className="pointer-events-none absolute right-1.5 top-2.5 h-3 w-3 text-white/90" />
+ onChange={(val) => setChildId(val)}
+ options={children.map((c) => ({
+ value: c.id,
+ label: c.full_name.split(' ')[0],
+ }))}
+ hideIcon
+ ariaLabel="Pilih anak"
+ widthClass="w-full"
+ popoverWidth="w-40"
+ triggerClassName="!h-8 !rounded-xl !border !border-white/25 !bg-white/15 !px-2.5 !text-[11px] !font-bold !text-white backdrop-blur hover:!bg-white/25 [&_svg]:!text-white/90"
+ />
  </div>
  )}
 

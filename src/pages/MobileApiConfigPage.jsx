@@ -535,7 +535,7 @@ export default function MobileApiConfigPage() {
         badge="Konfigurasi Terpusat"
         icon={Smartphone}
         actions={
-          <div className="flex items-center gap-2 shrink-0 self-start sm:self-center flex-wrap">
+          <div className="flex items-center gap-2 max-w-full lg:shrink-0 self-start lg:self-center flex-wrap">
             <Button
               type="button"
               onClick={() => navigate("/dashboard/pengaturan/menu-navigasi")}
@@ -964,7 +964,7 @@ export default function MobileApiConfigPage() {
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-black text-slate-800">Pratinjau Kontainer Berita & Informasi</span>
-                        <span className="text-[10px] font-extrabold text-teal-800 bg-white/80 px-2 py-0.5 rounded-md border border-emerald-200/80 dark:border-emerald-800/60">
+                        <span className="text-[10px] font-extrabold text-teal-800 bg-white/90 dark:bg-slate-800/90 dark:text-teal-300 px-2 py-0.5 rounded-md border border-emerald-200/80 dark:border-emerald-700/80">
                           Gradasi Aktif
                         </span>
                       </div>
@@ -1179,7 +1179,7 @@ export default function MobileApiConfigPage() {
                             type="button"
                             onClick={() => moveSection(item.type, -1)}
                             disabled={index === 0}
-                            className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 p-2 text-slate-600 hover:bg-white disabled:opacity-30 dark:border-emerald-700/80 dark:text-slate-300"
+                            className="rounded-xl border border-emerald-200/80 p-2 text-slate-600 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-30 dark:border-emerald-700/80 dark:text-slate-300"
                             title="Naikkan urutan"
                           >
                             <ArrowUp className="h-4 w-4" />
@@ -1188,7 +1188,7 @@ export default function MobileApiConfigPage() {
                             type="button"
                             onClick={() => moveSection(item.type, 1)}
                             disabled={index === sortedSections.length - 1}
-                            className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 p-2 text-slate-600 hover:bg-white disabled:opacity-30 dark:border-emerald-700/80 dark:text-slate-300"
+                            className="rounded-xl border border-emerald-200/80 p-2 text-slate-600 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-30 dark:border-emerald-700/80 dark:text-slate-300"
                             title="Turunkan urutan"
                           >
                             <ArrowDown className="h-4 w-4" />
@@ -1466,11 +1466,11 @@ export default function MobileApiConfigPage() {
 
                           <div className="flex items-center gap-2">
                             {slide.image_url ? (
-                              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                              <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-2xs">
                                 Gambar Kustom Aktif
                               </span>
                             ) : (
-                              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-slate-700 dark:text-emerald-300">
+                              <span className="rounded-full bg-slate-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                                 Asset Bawaan Standar
                               </span>
                             )}

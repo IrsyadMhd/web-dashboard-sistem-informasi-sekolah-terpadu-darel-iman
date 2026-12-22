@@ -144,7 +144,7 @@ export function HeroUiHeader({
 
       <div className="relative z-10 flex flex-col gap-3">
         {/* Top Header Row: Icon, Title & Role Tag on Left; Actions & Secondary Badge on Right */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 min-w-0">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 min-w-0">
           {/* Left: Icon Badge & Title Information */}
           <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
             {icon && (
@@ -240,7 +240,7 @@ export function HeroUiHeader({
 
           {/* Right: Actions or Secondary Highlight Badge */}
           {(actions || secondaryBadge) && (
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start sm:self-center">
+            <div className="flex flex-wrap items-center gap-2.5 max-w-full lg:shrink-0 self-start lg:self-center">
               {secondaryBadge && (
                 typeof secondaryBadge === 'string' ? (
                   <div

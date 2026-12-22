@@ -247,15 +247,15 @@ const squircleVariants = {
 	},
 	edit: {
 		icon: Pencil,
-		iconColor: 'text-amber-500 dark:text-amber-400',
+		iconColor: 'text-white',
 		classes:
-			'border border-amber-300 dark:border-amber-700 bg-amber-50 text-amber-800 hover:bg-amber-100/80 dark:bg-amber-950/60 dark:text-amber-300 shadow-2xs',
+			'bg-amber-500 hover:bg-amber-600 dark:bg-amber-500 dark:hover:bg-amber-600 text-white font-semibold shadow-xs',
 	},
 	delete: {
 		icon: Trash2,
-		iconColor: 'text-rose-600 dark:text-rose-400',
+		iconColor: 'text-white',
 		classes:
-			'border border-rose-300 dark:border-rose-700 bg-rose-50 text-rose-700 hover:bg-rose-100/80 dark:bg-rose-950/60 dark:text-rose-300 shadow-2xs',
+			'bg-rose-600 hover:bg-rose-700 dark:bg-rose-600 dark:hover:bg-rose-700 text-white font-semibold shadow-xs',
 	},
 	danger: {
 		icon: Trash2,
@@ -265,8 +265,9 @@ const squircleVariants = {
 	},
 	restore: {
 		icon: RotateCcw,
+		iconColor: 'text-white',
 		classes:
-			'border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 text-emerald-800 hover:bg-emerald-100/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60',
+			'bg-sky-600 hover:bg-sky-700 dark:bg-sky-600 dark:hover:bg-sky-700 text-white font-semibold shadow-xs',
 	},
 	setActive: {
 		icon: Star,
@@ -448,38 +449,38 @@ export function SquircleActionButton({
 // Ikon squircle beraksen tone + judul kontras tinggi + subjudul sekunder.
 const quickAccessTones = {
 	emerald: {
-		card: 'border-emerald-500/30 hover:border-emerald-500/60 !bg-emerald-100/90 hover:!bg-emerald-200/70 dark:border-emerald-600/40 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70',
-		badge: '!bg-emerald-600 !text-white !border-emerald-600 shadow-xs dark:!bg-emerald-600 dark:!text-white',
-		titleHover: 'group-hover:text-emerald-800 dark:group-hover:text-emerald-300',
+		card: 'border-emerald-300 hover:border-emerald-500 !bg-white hover:!bg-emerald-50/40 dark:border-emerald-700/80 dark:!bg-[#1B2433] dark:hover:!bg-emerald-950/60',
+		badge: '!bg-emerald-600 !text-white !border-emerald-600 shadow-sm dark:!bg-emerald-600 dark:!text-white',
+		titleHover: 'group-hover:text-emerald-700 dark:group-hover:text-emerald-300',
 	},
 	sky: {
-		card: 'border-sky-500/30 hover:border-sky-500/60 !bg-sky-100/90 hover:!bg-sky-200/70 dark:border-sky-600/40 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70',
-		badge: '!bg-sky-600 !text-white !border-sky-600 shadow-xs dark:!bg-sky-600 dark:!text-white',
-		titleHover: 'group-hover:text-sky-800 dark:group-hover:text-sky-300',
+		card: 'border-sky-300 hover:border-sky-500 !bg-white hover:!bg-sky-50/40 dark:border-sky-700/80 dark:!bg-[#1B2433] dark:hover:!bg-sky-950/60',
+		badge: '!bg-sky-600 !text-white !border-sky-600 shadow-sm dark:!bg-sky-600 dark:!text-white',
+		titleHover: 'group-hover:text-sky-700 dark:group-hover:text-sky-300',
 	},
 	purple: {
-		card: 'border-purple-500/30 hover:border-purple-500/60 !bg-purple-100/90 hover:!bg-purple-200/70 dark:border-purple-600/40 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70',
-		badge: '!bg-purple-600 !text-white !border-purple-600 shadow-xs dark:!bg-purple-600 dark:!text-white',
-		titleHover: 'group-hover:text-purple-800 dark:group-hover:text-purple-300',
+		card: 'border-purple-300 hover:border-purple-500 !bg-white hover:!bg-purple-50/40 dark:border-purple-700/80 dark:!bg-[#1B2433] dark:hover:!bg-purple-950/60',
+		badge: '!bg-purple-600 !text-white !border-purple-600 shadow-sm dark:!bg-purple-600 dark:!text-white',
+		titleHover: 'group-hover:text-purple-700 dark:group-hover:text-purple-300',
 	},
 	amber: {
-		card: 'border-amber-500/30 hover:border-amber-500/60 !bg-amber-100/90 hover:!bg-amber-200/70 dark:border-amber-600/40 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70',
-		badge: '!bg-amber-600 !text-white !border-amber-600 shadow-xs dark:!bg-amber-600 dark:!text-white',
-		titleHover: 'group-hover:text-amber-800 dark:group-hover:text-amber-300',
+		card: 'border-amber-300 hover:border-amber-500 !bg-white hover:!bg-amber-50/40 dark:border-amber-700/80 dark:!bg-[#1B2433] dark:hover:!bg-amber-950/60',
+		badge: '!bg-amber-600 !text-white !border-amber-600 shadow-sm dark:!bg-amber-600 dark:!text-white',
+		titleHover: 'group-hover:text-amber-700 dark:group-hover:text-amber-300',
 	},
 	rose: {
-		card: 'border-rose-500/30 hover:border-rose-500/60 !bg-rose-100/90 hover:!bg-rose-200/70 dark:border-rose-600/40 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70',
-		badge: '!bg-rose-600 !text-white !border-rose-600 shadow-xs dark:!bg-rose-600 dark:!text-white',
-		titleHover: 'group-hover:text-rose-800 dark:group-hover:text-rose-300',
+		card: 'border-rose-300 hover:border-rose-500 !bg-white hover:!bg-rose-50/40 dark:border-rose-700/80 dark:!bg-[#1B2433] dark:hover:!bg-rose-950/60',
+		badge: '!bg-rose-600 !text-white !border-rose-600 shadow-sm dark:!bg-rose-600 dark:!text-white',
+		titleHover: 'group-hover:text-rose-700 dark:group-hover:text-rose-300',
 	},
 	teal: {
-		card: 'border-teal-500/30 hover:border-teal-500/60 !bg-teal-100/90 hover:!bg-teal-200/70 dark:border-teal-600/40 dark:!bg-teal-950/50 dark:hover:!bg-teal-950/70',
-		badge: '!bg-teal-600 !text-white !border-teal-600 shadow-xs dark:!bg-teal-600 dark:!text-white',
-		titleHover: 'group-hover:text-teal-800 dark:group-hover:text-teal-300',
+		card: 'border-teal-300 hover:border-teal-500 !bg-white hover:!bg-teal-50/40 dark:border-teal-700/80 dark:!bg-[#1B2433] dark:hover:!bg-teal-950/60',
+		badge: '!bg-teal-600 !text-white !border-teal-600 shadow-sm dark:!bg-teal-600 dark:!text-white',
+		titleHover: 'group-hover:text-teal-700 dark:group-hover:text-teal-300',
 	},
 	slate: {
-		card: 'border-emerald-300 hover:border-slate-400 !bg-slate-100/90 hover:!bg-slate-200/70 dark:border-emerald-700/80 dark:!bg-slate-900/60 dark:hover:!bg-slate-900/80',
-		badge: '!bg-slate-600 !text-white !border-slate-600 shadow-xs dark:!bg-slate-600 dark:!text-white',
+		card: 'border-slate-300 hover:border-slate-500 !bg-white hover:!bg-slate-50/60 dark:border-slate-700/80 dark:!bg-[#1B2433] dark:hover:!bg-slate-800/80',
+		badge: '!bg-slate-700 !text-white !border-slate-700 shadow-sm dark:!bg-slate-700 dark:!text-white',
 		titleHover: 'group-hover:text-slate-800 dark:group-hover:text-slate-200',
 	},
 }
@@ -827,12 +828,12 @@ export function MasterBadge({ variant = 'neutral', children, color, className = 
  )
 }
 
-export function MasterStatusBadge({ active, status, activeLabel = 'Aktif', inactiveLabel = 'Tidak Aktif' }) {
+export function MasterStatusBadge({ active, status, activeLabel = 'Aktif', inactiveLabel = 'Tidak Aktif', className = '', ...props }) {
  const isCurrentlyActive = active !== undefined 
  ? Boolean(active) 
  : (status === true || String(status).toLowerCase() === 'aktif' || String(status).toLowerCase() === 'active')
  return (
- <AppBadge variant={isCurrentlyActive ? 'success' : 'danger'} dot>
+ <AppBadge variant={isCurrentlyActive ? 'success' : 'danger'} dot className={className} {...props}>
  {isCurrentlyActive ? activeLabel : inactiveLabel}
  </AppBadge>
  )

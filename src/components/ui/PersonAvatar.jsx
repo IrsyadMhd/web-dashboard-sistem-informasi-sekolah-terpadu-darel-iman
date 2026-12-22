@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { UserRound } from 'lucide-react'
 import { resolveBackendOrigin } from '../../services/api'
+import IslamicAvatarIcon, { resolveIslamicAvatar } from './IslamicAvatarIcon'
 
 const sizeClassMap = {
     xs: 'h-7 w-7 text-xs',
     sm: 'h-8 w-8 text-xs',
     table: 'h-9 w-9 text-xs',
+    md: 'h-10 w-10 text-sm',
+    lg: 'h-12 w-12 text-base',
     card: 'h-14 w-14 text-base',
     detail: 'h-16 w-16 text-lg',
     profile: 'h-32 w-32 text-2xl',
@@ -98,11 +101,8 @@ export function resolveAvatarUrl(src) {
 
     let url = trimmed
     if (/^https?:\/\//i.test(url)) {
-        if (typeof window !== 'undefined' && window.location) {
-            const currentHost = window.location.hostname || 'localhost'
-            if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/storage\/|\/app\/|\/uploads\/)/i.test(url)) {
-                url = url.replace(/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i, backendOrigin)
-            }
+        if (/^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)(:\d+)?(\/storage\/|\/app\/|\/uploads\/)/i.test(url)) {
+            url = url.replace(/^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)(:\d+)?/i, backendOrigin)
         }
         return url
     }
@@ -122,6 +122,9 @@ export default function PersonAvatar({
     className = '',
     alt,
     showPreview = false,
+    gender = null,
+    category = null,
+    hubungan = null,
 }) {
     const [imageFailed, setImageFailed] = useState(false)
 
@@ -130,6 +133,18 @@ export default function PersonAvatar({
     }, [src])
 
     const resolvedSrc = useMemo(() => resolveAvatarUrl(src), [src])
+
+    const effectiveGender =
+        gender ||
+        (src && typeof src === 'object'
+            ? src.jenis_kelamin || src.jenisKelamin || src.gender || src.raw?.jenis_kelamin || src.user?.jenis_kelamin || null
+            : null)
+    const effectiveHubungan =
+        hubungan || (src && typeof src === 'object' ? src.hubungan || src.raw?.hubungan || null : null)
+    const islamicAvatar = useMemo(
+        () => resolveIslamicAvatar({ gender: effectiveGender, category, hubungan: effectiveHubungan }),
+        [effectiveGender, category, effectiveHubungan],
+    )
 
     const isCircle = shape === 'circle'
     const wrapperClass = [
@@ -140,19 +155,27 @@ export default function PersonAvatar({
     ].filter(Boolean).join(' ')
 
     const fallbackClass = [
-        'flex h-full w-full items-center justify-center bg-white dark:bg-[#1B2433]',
-        getFallbackTone(name),
-        'font-bold uppercase tracking-wide',
+        'flex h-full w-full items-center justify-center text-white shadow-inner',
+        islamicAvatar ? islamicAvatar.gradient : `bg-gradient-to-br ${getFallbackTone(name)}`,
+        'font-extrabold uppercase tracking-wide',
     ].filter(Boolean).join(' ')
 
     if (!resolvedSrc || imageFailed) {
         return (
-            <span className={wrapperClass} title={name}>
-                {resolvedSrc && imageFailed ? (
-                    <UserRound className="h-1/2 w-1/2 text-white/90" />
-                ) : (
-                    <span className={fallbackClass}>{getInitials(name)}</span>
-                )}
+            <span
+                className={wrapperClass}
+                title={name}
+                data-avatar-variant={islamicAvatar?.variant || (name ? 'initials' : 'generic')}
+            >
+                <span className={fallbackClass}>
+                    {islamicAvatar ? (
+                        <IslamicAvatarIcon variant={islamicAvatar.variant} className="h-[78%] w-[78%] text-white" />
+                    ) : name ? (
+                        getInitials(name)
+                    ) : (
+                        <UserRound className="h-1/2 w-1/2 text-white" />
+                    )}
+                </span>
             </span>
         )
     }

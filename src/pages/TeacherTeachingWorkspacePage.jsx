@@ -2420,16 +2420,16 @@ export default function TeacherTeachingWorkspacePage() {
     if (cardItem.id === 'presensi') {
       const target = getCurrentSchedule() || schedules[0] || null
       const st = target ? getScheduleStatus(target) : null
-      if (!target || (!st.isActive && !st.canFillAttendance)) {
+      changeTab('presensi')
+      if (!target || (!st?.isActive && !st?.canFillAttendance)) {
         addToast(
           'warning',
           'Di Luar Jadwal KBM',
-          'Presensi dapat diakses pada jadwal KBM aktif hari ini.'
+          'Menampilkan panel presensi. Input presensi live aktif saat jam KBM berlangsung.'
         )
         return
       }
       openPresensiModal(target)
-      changeTab('presensi')
       return
     }
     changeTab(cardItem.id)

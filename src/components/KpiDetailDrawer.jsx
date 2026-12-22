@@ -22,11 +22,29 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import api from '../services/api'
-import { Modal } from './ui/modal'
+import AppModal from './app/AppModal'
+import AppEmptyState from './app/AppEmptyState'
+import AppBadge from './app/AppBadge'
 import { Button } from './ui/button'
-import { Badge } from './ui/badge'
 import { Skeleton } from './ui/skeleton'
 import { usePengaturanStore } from '../stores/pengaturanStore'
+
+function formatTanggalIndo(val) {
+  if (!val) return ''
+  const str = String(val).trim()
+  if (!str) return ''
+  if (/^\d{4}-\d{2}-\d{2}/.test(str)) {
+    const parsed = new Date(str)
+    if (!Number.isNaN(parsed.getTime())) {
+      return new Intl.DateTimeFormat('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }).format(parsed)
+    }
+  }
+  return str
+}
 
 const ENDPOINT_MAP = {
   unit_pendidikan: '/foundation/units',
@@ -92,19 +110,20 @@ export default function KpiDetailDrawer({ type, id, isOpen, onClose }) {
   const titleText = TITLE_MAP[type] || 'Detail Data'
 
   return (
-    <Modal
+    <AppModal
       isOpen={isOpen}
       onClose={onClose}
       title={titleText}
       description="Rincian informasi terpadu & riwayat data lengkap"
-      maxWidth="3xl"
+      icon={Building2}
+      maxWidth="max-w-3xl"
       zIndex={90}
       footer={
         <div className="flex items-center justify-end w-full">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-900/60 px-5 py-2 border-2 border-emerald-300 dark:border-emerald-700/80 cursor-pointer text-xs transition-all active:scale-95 shadow-xs"
+            className="h-9.5 px-5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-black text-xs transition-all active:scale-95 cursor-pointer"
           >
             Tutup
           </button>
@@ -115,14 +134,16 @@ export default function KpiDetailDrawer({ type, id, isOpen, onClose }) {
         {loading ? (
           <RenderDetailSkeleton />
         ) : error ? (
-          <div className="flex flex-col items-center justify-center p-8 text-center rounded-2xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/50 dark:bg-rose-950/20">
-            <AlertCircle className="h-10 w-10 text-rose-500 mb-2" />
-            <h4 className="text-sm font-bold text-slate-800 dark:text-white">Detail data tidak dapat dimuat</h4>
+          <div className="flex flex-col items-center justify-center p-8 text-center rounded-2xl border-2 border-rose-300 dark:border-rose-800 bg-white dark:bg-card-dark shadow-sm">
+            <div className="flex size-12 items-center justify-center rounded-2xl bg-rose-600 text-white mb-3 shadow-xs">
+              <AlertCircle className="h-6 w-6 text-white" />
+            </div>
+            <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">Detail data tidak dapat dimuat</h4>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               Silakan periksa jaringan dan coba beberapa saat lagi.
             </p>
             <Button
-              variant="primary"
+              variant="danger"
               size="sm"
               onClick={fetchDetail}
               className="mt-4 gap-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold text-xs shadow-xs"
@@ -132,18 +153,16 @@ export default function KpiDetailDrawer({ type, id, isOpen, onClose }) {
             </Button>
           </div>
         ) : !data ? (
-          <div className="flex flex-col items-center justify-center p-8 text-center rounded-2xl border-2 border-amber-300 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/20">
-            <AlertCircle className="h-10 w-10 text-amber-500 mb-2" />
-            <h4 className="text-sm font-bold text-slate-800 dark:text-white">Data tidak ditemukan</h4>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Data sudah tidak tersedia atau telah terhapus dari database.
-            </p>
-          </div>
+          <AppEmptyState
+            icon={AlertCircle}
+            title="Data Tidak Ditemukan"
+            description="Data sudah tidak tersedia atau telah terhapus dari database."
+          />
         ) : (
           <RenderDetailContent type={type} data={data} />
         )}
       </div>
-    </Modal>
+    </AppModal>
   )
 }
 
@@ -217,9 +236,9 @@ function RenderDetailContent({ type, data }) {
                 <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">{data.jenis_unit || data.level || 'Unit Pendidikan'}</p>
               </div>
             </div>
-            <Badge variant={data.is_active || data.status === 'aktif' ? 'success' : 'secondary'} className="rounded-xl font-bold">
+            <AppBadge variant={data.is_active || data.status === 'aktif' ? 'success' : 'gray'} className="rounded-xl font-bold">
               {data.is_active || data.status === 'aktif' ? 'Aktif' : 'Nonaktif'}
-            </Badge>
+            </AppBadge>
           </div>
 
           {/* 1. Identitas Unit */}
@@ -235,9 +254,9 @@ function RenderDetailContent({ type, data }) {
               <Field label="Tahun Berdiri" value={data.tahun_berdiri || data.unit?.tahun_berdiri} />
               <Field label="Akreditasi" value={data.akreditasi || data.unit?.akreditasi || 'A (Sangat Baik)'} />
               <Field label="No SK Pendirian" value={data.no_sk_pendirian || data.unit?.no_sk_pendirian} />
-              <Field label="Tanggal SK Pendirian" value={data.tgl_sk_pendirian || data.unit?.tgl_sk_pendirian} />
+              <Field label="Tanggal SK Pendirian" value={formatTanggalIndo(data.tgl_sk_pendirian || data.unit?.tgl_sk_pendirian)} />
               <Field label="No Izin Operasional" value={data.no_izin_operasional || data.unit?.no_izin_operasional} />
-              <Field label="Tanggal Izin Operasional" value={data.tgl_izin_operasional || data.unit?.tgl_izin_operasional} />
+              <Field label="Tanggal Izin Operasional" value={formatTanggalIndo(data.tgl_izin_operasional || data.unit?.tgl_izin_operasional)} />
             </div>
           </div>
 
@@ -315,13 +334,13 @@ function RenderDetailContent({ type, data }) {
       return (
         <div className="space-y-5">
           <div className="p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60 flex items-center gap-3">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200 font-black text-xl border border-emerald-300 dark:border-emerald-700">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white font-black text-xl shadow-xs">
               {data.nama_lengkap?.substring(0, 2).toUpperCase() || 'PG'}
             </div>
             <div>
               <h4 className="text-base font-extrabold text-emerald-950 dark:text-white">{data.nama_lengkap}</h4>
               <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{data.position?.nama_jabatan || data.jabatan || 'Pegawai'}</p>
-              <Badge variant="success" className="mt-1 font-bold rounded-xl">NIY: {data.niy || data.nik || '-'}</Badge>
+              <AppBadge variant="success" className="mt-1 font-bold rounded-xl">NIY: {data.niy || data.nik || '-'}</AppBadge>
             </div>
           </div>
 
@@ -331,7 +350,7 @@ function RenderDetailContent({ type, data }) {
             <Field label="Unit Kerja" value={data.unit?.name || '-'} />
             <Field label="Jabatan" value={data.position?.nama_jabatan || data.jabatan || 'Pendidik'} />
             <Field label="Status Pegawai" value={data.status_pegawai || 'Tetap'} />
-            <Field label="Status Keaktifan" value={<Badge variant="success" className="rounded-xl font-bold">{data.status || 'Aktif'}</Badge>} />
+            <Field label="Status Keaktifan" value={<AppBadge variant="success" className="rounded-xl font-bold">{data.status || 'Aktif'}</AppBadge>} />
           </div>
 
           <div className="p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60 space-y-3">
@@ -354,9 +373,9 @@ function RenderDetailContent({ type, data }) {
             <div>
               <h4 className="text-base font-extrabold text-emerald-950 dark:text-white">{data.full_name}</h4>
               <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">NIS: {data.nis || data.nisn || '-'}</p>
-              <Badge variant={data.is_active ? 'success' : 'secondary'} className="mt-1 rounded-xl font-bold">
+              <AppBadge variant={data.is_active ? 'success' : 'gray'} className="mt-1 rounded-xl font-bold">
                 {data.is_active ? 'Siswa Aktif' : 'Nonaktif'}
-              </Badge>
+              </AppBadge>
             </div>
           </div>
 
@@ -367,7 +386,14 @@ function RenderDetailContent({ type, data }) {
             <Field label="Tahun Masuk" value={data.tahun_masuk} />
             <Field label="Unit Pendidikan" value={data.education_unit?.name || data.unit?.name} />
             <Field label="Kelas / Rombel" value={data.kelas?.nama_kelas || data.school_class?.name} />
-            <Field label="Tempat, Tgl Lahir" value={data.birth_place ? `${data.birth_place}, ${data.birth_date || ''}` : '-'} />
+            <Field
+              label="Tempat, Tgl Lahir"
+              value={
+                data.birth_place || data.birth_date
+                  ? [data.birth_place, formatTanggalIndo(data.birth_date)].filter(Boolean).join(', ')
+                  : '-'
+              }
+            />
             <Field label="Status Siswa" value={data.is_active ? 'Aktif Terdaftar' : 'Telah Lulus / Keluar'} />
           </div>
 
@@ -391,7 +417,7 @@ function RenderDetailContent({ type, data }) {
             <div>
               <h4 className="text-base font-extrabold text-emerald-950 dark:text-white">{data.full_name || 'Orang Tua / Wali'}</h4>
               <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Orang Tua Terdaftar</p>
-              <Badge variant="purple" className="mt-1 rounded-xl font-bold">{childrenList.length} Anak Terhubung</Badge>
+              <AppBadge variant="purple" className="mt-1 rounded-xl font-bold">{childrenList.length} Anak Terhubung</AppBadge>
             </div>
           </div>
 

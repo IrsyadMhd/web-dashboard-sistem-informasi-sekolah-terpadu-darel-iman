@@ -1515,18 +1515,48 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
     }
   }
 
+  const formatTipeLabel = (tipe) => {
+    const map = {
+      pg: 'Pilihan Ganda',
+      pilihan_ganda: 'Pilihan Ganda',
+      pilihan_ganda_kompleks: 'Pilihan Ganda Kompleks',
+      isian_singkat: 'Isian Singkat',
+      esai: 'Esai / Uraian',
+      essay: 'Esai / Uraian',
+      uraian: 'Esai / Uraian',
+      benar_salah: 'Benar / Salah',
+      menjodohkan: 'Menjodohkan',
+    }
+    return map[String(tipe || '').toLowerCase()] || tipe || '-'
+  }
+
   const getTipeBadge = (tipe) => {
-    switch (tipe) {
+    switch (String(tipe || '').toLowerCase()) {
       case 'pg':
+      case 'pilihan_ganda':
         return (
           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shadow-2xs">
             <CheckSquare className="w-3.5 h-3.5" /> Pilihan Ganda
           </span>
         )
+      case 'pilihan_ganda_kompleks':
+        return (
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300 border border-teal-200 dark:border-teal-800 shadow-2xs">
+            <CheckSquare className="w-3.5 h-3.5" /> PG Kompleks
+          </span>
+        )
+      case 'isian_singkat':
+        return (
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-100 text-cyan-800 dark:bg-cyan-950/60 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800 shadow-2xs">
+            <FileText className="w-3.5 h-3.5" /> Isian Singkat
+          </span>
+        )
       case 'esai':
+      case 'essay':
+      case 'uraian':
         return (
           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200 dark:border-purple-800 shadow-2xs">
-            <FileText className="w-3.5 h-3.5" /> Essay / Esai
+            <FileText className="w-3.5 h-3.5" /> Esai / Uraian
           </span>
         )
       case 'benar_salah':
@@ -1544,22 +1574,22 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
       default:
         return (
           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-            {tipe}
+            {formatTipeLabel(tipe)}
           </span>
         )
     }
   }
 
   const getKesulitanBadge = (level) => {
-    switch (level) {
+    switch (String(level || '').toLowerCase()) {
       case 'mudah':
-        return <span className="px-2 py-0.5 text-xs rounded-md bg-emerald- text-emerald- dark:bg-emerald-/50 dark:text-emerald- font-bold">Mudah</span>
+        return <span className="px-2 py-0.5 text-xs rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-bold">Mudah</span>
       case 'sedang':
         return <span className="px-2 py-0.5 text-xs rounded-md bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300 font-bold">Sedang</span>
       case 'sulit':
         return <span className="px-2 py-0.5 text-xs rounded-md bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300 font-bold">Sulit</span>
       default:
-        return <span className="px-2 py-0.5 text-xs rounded-md bg-slate-100 text-slate-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-semibold">{level}</span>
+        return <span className="px-2 py-0.5 text-xs rounded-md bg-slate-100 text-slate-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-semibold">{level || '-'}</span>
     }
   }
 
@@ -3245,7 +3275,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                 {
                   header: 'Tipe',
                   align: 'center',
-                  render: (s) => <span className="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[10px] font-extrabold uppercase">{s.tipe_soal || '-'}</span>,
+                  render: (s) => <span className="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[10px] font-extrabold">{formatTipeLabel(s.tipe_soal)}</span>,
                 },
                 {
                   header: 'Status',

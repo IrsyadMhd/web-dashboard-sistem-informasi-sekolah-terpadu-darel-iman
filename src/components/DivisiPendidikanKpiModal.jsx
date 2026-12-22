@@ -19,11 +19,7 @@ import {
  ChevronRight,
 } from 'lucide-react'
 
-import {
- Avatar,
- AvatarImage,
- AvatarFallback,
-} from '@/components/ui/avatar'
+import PersonAvatar from '@/components/ui/PersonAvatar'
 
 import {
  HoverCard,
@@ -341,14 +337,14 @@ export default function DivisiPendidikanKpiModal({ type, isOpen, onClose, unitId
  return (
  <HoverCard>
  <HoverCardTrigger className="inline-flex items-center gap-3 cursor-pointer group text-left max-w-full">
- <Avatar size="sm" className="ring-2 ring-emerald-500/20 group-hover:ring-emerald-500 transition-all shrink-0">
- {row.avatar_url ? (
- <AvatarImage src={row.avatar_url} alt={value} />
- ) : null}
- <AvatarFallback className="bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-bold text-[10px]">
- {initials}
- </AvatarFallback>
- </Avatar>
+ <PersonAvatar
+ src={row.avatar_url || row.photo_url || row.foto}
+ name={value}
+ gender={row.jenis_kelamin || row.gender}
+ category={isGuru ? 'staff' : 'student'}
+ size="sm"
+ className="ring-2 ring-emerald-500/20 group-hover:ring-emerald-500 transition-all shrink-0"
+ />
  <div className="min-w-0 flex-1 overflow-hidden">
  <p className="font-extrabold text-slate-900 dark:text-white truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
  {value ?? '-'}
@@ -362,14 +358,14 @@ export default function DivisiPendidikanKpiModal({ type, isOpen, onClose, unitId
  </HoverCardTrigger>
  <HoverCardContent className="w-80 p-4 rounded-xl bg-white dark:bg-[#111827] border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl z-50">
  <div className="flex items-start gap-3.5">
- <Avatar size="xl" className="ring-2 ring-emerald-500/30 shrink-0">
- {row.avatar_url ? (
- <AvatarImage src={row.avatar_url} alt={value} />
- ) : null}
- <AvatarFallback className="bg-emerald-600 text-white font-extrabold text-base">
- {initials}
- </AvatarFallback>
- </Avatar>
+ <PersonAvatar
+ src={row.avatar_url || row.photo_url || row.foto}
+ name={value}
+ gender={row.jenis_kelamin || row.gender}
+ category={isGuru ? 'staff' : 'student'}
+ size="card"
+ className="ring-2 ring-emerald-500/30 shrink-0"
+ />
  <div className="flex-1 min-w-0 space-y-1">
  <span className="inline-block rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
  {isGuru ? 'Guru Pengajar' : type === 'unit_monitored' ? 'Unit Sekolah' : 'Profil Siswa'}

@@ -1227,7 +1227,7 @@ export default function LmsRaporPage({ tabNav = null }) {
         value: total,
         icon: FileText,
         tone: 'emerald',
-        percent: 100,
+        percent: total > 0 ? 100 : 0,
         subText: 'Dokumen Terdaftar',
       },
       {
@@ -1237,7 +1237,7 @@ export default function LmsRaporPage({ tabNav = null }) {
         icon: CheckCircle2,
         tone: 'sky',
         percent: calcPercent(stats.diterbitkan || 0),
-        subText: 'Siap Dilihat Ortum',
+        subText: 'Siap Dilihat Ortu',
       },
       {
         label: 'Draft / Validasi',
@@ -1263,7 +1263,7 @@ export default function LmsRaporPage({ tabNav = null }) {
         value: stats.rata_rata_sekolah || 0,
         icon: Award,
         tone: 'rose',
-        percent: 100,
+        percent: total > 0 ? Math.min(100, Number(stats.rata_rata_sekolah || 0)) : 0,
         subText: 'Indeks Prestasi',
       },
     ]
@@ -1271,13 +1271,7 @@ export default function LmsRaporPage({ tabNav = null }) {
 
   const chartData = useMemo(() => {
     if (!dataList.length) {
-      return [
-        { name: 'Kelas 7A', nilai: 85 },
-        { name: 'Kelas 7B', nilai: 82 },
-        { name: 'Kelas 8A', nilai: 88 },
-        { name: 'Kelas 8B', nilai: 84 },
-        { name: 'Kelas 9A', nilai: 89 },
-      ]
+      return []
     }
     const grouped = {}
     dataList.forEach((r) => {
@@ -1294,10 +1288,10 @@ export default function LmsRaporPage({ tabNav = null }) {
 
   const pieData = useMemo(() => {
     return [
-      { name: 'Diterbitkan', value: stats.diterbitkan || 12, color: '#0EA5E9' },
-      { name: 'Final', value: stats.final || 8, color: '#8B5CF6' },
-      { name: 'Draft', value: stats.draft || 5, color: '#F59E0B' },
-      { name: 'Direvisi', value: stats.direvisi || 2, color: '#F43F5E' },
+      { name: 'Diterbitkan', value: Number(stats.diterbitkan ?? 0), color: '#0EA5E9' },
+      { name: 'Final', value: Number(stats.final ?? 0), color: '#8B5CF6' },
+      { name: 'Draft', value: Number(stats.draft ?? 0), color: '#F59E0B' },
+      { name: 'Direvisi', value: Number(stats.direvisi ?? 0), color: '#F43F5E' },
     ]
   }, [stats])
 
@@ -1436,8 +1430,18 @@ export default function LmsRaporPage({ tabNav = null }) {
                           placeholder="Cari Siswa / NISN..."
                           value={filters.search}
                           onChange={(e) => setFilters((prev) => ({ ...prev, search: e.target.value }))}
-                          className="w-full pl-8 pr-3 h-9 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
+                          className="w-full pl-8 pr-8 h-9 text-xs rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500"
                         />
+                        {filters.search ? (
+                          <button
+                            type="button"
+                            onClick={() => setFilters((prev) => ({ ...prev, search: '' }))}
+                            aria-label="Hapus pencarian"
+                            className="absolute right-2 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full bg-slate-200 hover:bg-rose-500 text-slate-600 hover:text-white dark:bg-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                          >
+                            <X className="w-3 h-3" />
+                          </button>
+                        ) : null}
                       </div>
                     </div>
 

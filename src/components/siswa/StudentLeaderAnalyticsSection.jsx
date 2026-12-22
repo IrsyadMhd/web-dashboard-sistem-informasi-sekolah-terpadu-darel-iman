@@ -32,7 +32,7 @@ import {
 } from 'recharts'
 import { KpiStatCard } from '../app'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../ui/card'
-import { Avatar, AvatarImage, AvatarFallback } from '../ui/avatar'
+import PersonAvatar from '../ui/PersonAvatar'
 import { Badge } from '../ui/badge'
 import { ChartContainer } from '../ui/chart'
 import { Input } from '../ui/input'
@@ -585,12 +585,14 @@ export default function StudentLeaderAnalyticsSection({
  {/* Student Avatar + Profile Info */}
  <div className="flex items-start gap-4">
  <div className="relative shrink-0">
- <Avatar size="xxl" className="border border-emerald-200/80 dark:border-emerald-800/60 shadow-md group-hover:scale-105 transition-transform">
- <AvatarImage src={item.foto} alt={item.nama} />
- <AvatarFallback className="bg-emerald-100 text-emerald-800 font-black text-lg">
- {item.nama.substring(0, 2).toUpperCase()}
- </AvatarFallback>
- </Avatar>
+ <PersonAvatar
+ src={item.foto}
+ name={item.nama}
+ gender={item.gender || item.jenis_kelamin || item.raw?.gender || item.raw?.jenis_kelamin}
+ category="student"
+ size="detail"
+ className="border border-emerald-200/80 dark:border-emerald-800/60 shadow-md group-hover:scale-105 transition-transform"
+ />
  <span className="absolute -bottom-1 -right-1 flex size-6 items-center justify-center rounded-full bg-emerald-600 text-[10px] font-black text-white shadow-sm">
  {medalIcon}
  </span>
@@ -704,12 +706,14 @@ export default function StudentLeaderAnalyticsSection({
                       {/* Student Identity & Class Cell */}
                       <TableCell>
                         <div className="flex items-center gap-3">
-                          <Avatar size="md" className="shrink-0 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
-                            <AvatarImage src={item.foto} alt={item.nama} />
-                            <AvatarFallback className="bg-emerald-100 text-emerald-800 font-extrabold text-xs">
-                              {item.nama.substring(0, 2).toUpperCase()}
-                            </AvatarFallback>
-                          </Avatar>
+                          <PersonAvatar
+                            src={item.foto}
+                            name={item.nama}
+                            gender={item.gender || item.jenis_kelamin || item.raw?.gender || item.raw?.jenis_kelamin}
+                            category="student"
+                            size="md"
+                            className="shrink-0 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs"
+                          />
                           <div className="min-w-0 flex flex-col gap-0.5">
                             <span className="font-extrabold text-slate-900 dark:text-white block truncate text-xs">
                               {item.nama}
@@ -879,12 +883,14 @@ export default function StudentLeaderAnalyticsSection({
  </TableCell>
  <TableCell>
  <div className="flex items-center gap-3">
- <Avatar size="md" className="shrink-0 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
- <AvatarImage src={st.foto || st.photo_url} alt={st.nama || st.full_name} />
- <AvatarFallback className="bg-emerald-100 text-emerald-800 font-extrabold text-xs">
- {(st.nama || st.full_name || 'S').substring(0, 2).toUpperCase()}
- </AvatarFallback>
- </Avatar>
+ <PersonAvatar
+ src={st.foto || st.photo_url}
+ name={st.nama || st.full_name}
+ gender={st.gender || st.jenis_kelamin || st.raw?.gender || st.raw?.jenis_kelamin}
+ category="student"
+ size="md"
+ className="shrink-0 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs"
+ />
  <div className="min-w-0">
  <span className="font-extrabold text-slate-900 dark:text-white block truncate text-xs">
  {st.nama || st.full_name}

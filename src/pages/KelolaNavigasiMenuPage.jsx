@@ -889,13 +889,13 @@ export default function KelolaNavigasiMenuPage() {
  </div>
  )}
  <div className="relative w-full sm:w-64">
- <Search className="absolute left-3 top-2.5 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+ <Search className="absolute left-3 top-3 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
  <input
  type="text"
  placeholder={activePlatformTab === 'modules' ? 'Cari nama / id modul...' : 'Cari nama menu / rute...'}
  value={searchQuery}
  onChange={(e) => setSearchQuery(e.target.value)}
- className="h-9 w-full rounded-xl border-2 border-[#b6f6d9] bg-white pl-9 pr-3 text-xs text-slate-800 outline-none transition focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
+ className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-white pl-9 pr-3 text-xs text-slate-800 outline-none transition focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
  />
  </div>
  </div>
@@ -1382,8 +1382,8 @@ export default function KelolaNavigasiMenuPage() {
  }}
  className="group relative flex items-center gap-3.5 rounded-xl border-2 border-emerald-200 bg-white p-3 transition-all hover:border-emerald-500 hover:shadow-md cursor-pointer dark:border-emerald-800/80 dark:bg-[#1B2433]"
  >
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 shadow-sm group-hover:scale-105 transition">
- {renderLucideIcon(formData.icon, 'h-5 w-5 text-emerald-700 dark:text-emerald-300')}
+ <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm group-hover:scale-105 transition">
+ {renderLucideIcon(formData.icon, 'h-5 w-5 text-white')}
  </div>
  <div className="min-w-0 flex-1">
  <span className="block text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
@@ -1406,8 +1406,8 @@ export default function KelolaNavigasiMenuPage() {
  }}
  className="group relative flex items-center gap-3.5 rounded-xl border-2 border-violet-200 bg-white p-3 transition-all hover:border-violet-500 hover:shadow-md cursor-pointer dark:border-violet-800/80 dark:bg-[#1B2433]"
  >
- <div className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-50 dark:bg-violet-950/40 shadow-sm group-hover:scale-105 transition border border-violet-200/80 dark:border-violet-800/60">
- {renderMaterialIconPreview(formData.icon_mobile, 'h-5 w-5 text-violet-700 dark:text-violet-300')}
+ <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-white shadow-sm group-hover:scale-105 transition">
+ {renderMaterialIconPreview(formData.icon_mobile, 'h-5 w-5 text-white')}
  </div>
  <div className="min-w-0 flex-1">
  <span className="block text-[10px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">
@@ -2123,7 +2123,7 @@ export default function KelolaNavigasiMenuPage() {
  }}
  className="flex items-center gap-3 rounded-xl border border-emerald-200/80 bg-white p-2.5 cursor-pointer hover:border-emerald-500 transition dark:border-emerald-700/80 dark:bg-slate-900"
  >
- <div className="flex h-9 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-400">
+ <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
  {renderLucideIcon(moduleFormData.icon || 'Layers', 'h-5 w-5')}
  </div>
  <div className="flex-1 min-w-0">

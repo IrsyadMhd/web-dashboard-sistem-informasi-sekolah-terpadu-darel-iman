@@ -95,12 +95,8 @@ import {
 import {
     studentService
 } from '../services/studentService'
+import PersonAvatar from '../components/ui/PersonAvatar'
 import PersonIdentityCell from '../components/ui/PersonIdentityCell'
-import {
-    Avatar,
-    AvatarFallback,
-    AvatarImage
-} from '../components/ui/avatar'
 import {
     Dialog,
     DialogBody,
@@ -1189,7 +1185,7 @@ export default function LaporanAbsensiPage() {
                                                 value={draft.date_from}
                                                 onChange={(e) => updateDraftAndFilter({ ...draft, date_from: e.target.value, period: 'custom' })}
                                                 placeholder="Mulai..."
-                                                inputClassName="h-8 text-xs"
+                                                inputClassName="h-10 text-xs"
                                             />
                                         </div>
                                         <div>
@@ -1198,7 +1194,7 @@ export default function LaporanAbsensiPage() {
                                                 value={draft.date_to}
                                                 onChange={(e) => updateDraftAndFilter({ ...draft, date_to: e.target.value, period: 'custom' })}
                                                 placeholder="Selesai..."
-                                                inputClassName="h-8 text-xs"
+                                                inputClassName="h-10 text-xs"
                                             />
                                         </div>
                                     </div>
@@ -1407,6 +1403,8 @@ export default function LaporanAbsensiPage() {
                                                                     <PersonIdentityCell
                                                                         src={group.student?.photo_url || group.student?.photo || group.student?.photo_thumb}
                                                                         name={group.studentName}
+                                                                        gender={group.student?.gender || group.student?.jenis_kelamin}
+                                                                        category="student"
                                                                         className="group-hover/btn:opacity-80 transition-opacity"
                                                                     />
                                                                 </div>
@@ -1414,10 +1412,14 @@ export default function LaporanAbsensiPage() {
                                                             <HoverCardContent side="right" align="start" className="w-72 p-4 bg-white dark:bg-card-dark border border-emerald-300 dark:border-emerald-700/80 shadow-2xl rounded-2xl z-50">
                                                                 <div className="space-y-3">
                                                                     <div className="flex items-center gap-3">
-                                                                        <Avatar className="size-11 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
-                                                                            <AvatarImage src={group.student?.photo_url || group.student?.photo} />
-                                                                            <AvatarFallback className="bg-emerald-100 text-emerald-800 font-bold">{(group.studentName).slice(0, 2).toUpperCase()}</AvatarFallback>
-                                                                        </Avatar>
+                                                                        <PersonAvatar
+                                                                            src={group.student?.photo_url || group.student?.photo}
+                                                                            name={group.studentName}
+                                                                            gender={group.student?.gender || group.student?.jenis_kelamin}
+                                                                            category="student"
+                                                                            size="lg"
+                                                                            className="border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs"
+                                                                        />
                                                                         <div className="min-w-0 flex-1">
                                                                             <h4 className="font-bold text-sm text-slate-900 dark:text-white ">
                                                                                 {group.studentName}
@@ -2057,6 +2059,8 @@ export default function LaporanAbsensiPage() {
                                                                     <PersonIdentityCell
                                                                         src={studentPhoto}
                                                                         name={studentName}
+                                                                        gender={row.siswa?.gender || row.siswa?.jenis_kelamin}
+                                                                        category="student"
                                                                         subtitle={studentNis ? `NIS: ${studentNis}` : null}
                                                                         className="group-hover:opacity-80 transition-opacity"
                                                                     />
@@ -2146,11 +2150,14 @@ export default function LaporanAbsensiPage() {
                         className="w-full max-w-xl"
                     >
                             <DialogHeader className="flex flex-col items-center text-center">
-                                <Avatar size="xl" src={selectedStudentProfile.photo_thumb || selectedStudentProfile.photo_url || selectedStudentProfile.photo} alt={selectedStudentProfile.full_name} className="mb-3 size-20 shadow-md">
-                                    <AvatarFallback className="bg-emerald-600 text-white font-black text-2xl">
-                                        {(selectedStudentProfile.full_name || 'S')[0]}
-                                    </AvatarFallback>
-                                </Avatar>
+                                <PersonAvatar
+                                    src={selectedStudentProfile.photo_thumb || selectedStudentProfile.photo_url || selectedStudentProfile.photo}
+                                    name={selectedStudentProfile.full_name}
+                                    gender={selectedStudentProfile.gender || selectedStudentProfile.jenis_kelamin}
+                                    category="student"
+                                    size="detail"
+                                    className="mb-3 size-20 shadow-md"
+                                />
                                 <DialogTitle className="text-lg font-bold text-slate-900 dark:text-slate-100">
                                     {selectedStudentProfile.full_name}
                                 </DialogTitle>

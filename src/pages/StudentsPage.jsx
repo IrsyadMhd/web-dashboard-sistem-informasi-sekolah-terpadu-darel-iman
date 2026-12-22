@@ -1,4 +1,5 @@
 import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
+import AppDatePicker from '@/components/app/AppDatePicker'
 import {
   useEffect,
   useMemo,
@@ -1525,13 +1526,13 @@ export default function StudentsPage() {
           <div className="relative overflow-visible z-20 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] p-4 sm:p-5 mb-6 shadow-md shadow-emerald-500/10">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-700/80 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-sm shrink-0">
-                  <Building2 className="size-5" />
+                <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm shrink-0">
+                  <Building2 className="size-5 text-white" />
                 </div>
                 <div>
-                  <p className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                  <p className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
                     Cakupan Data & KPI Unit Pendidikan
-                    <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-black text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-2 border-emerald-300 dark:border-emerald-800">
+                    <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-black text-white shadow-2xs">
                       {isGlobalUser ? (selectedUnitName ? `Unit: ${selectedUnitName}` : 'Semua Unit') : 'Unit Terkunci'}
                     </span>
                   </p>
@@ -1807,6 +1808,21 @@ export default function StudentsPage() {
                       icon={ShieldCheck}
                     />
                   </div>
+                  {(searchInput || kelasFilter || statusFilter || (isGlobalUser && unitFilter)) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchInput('')
+                        setUnitFilter(!isGlobalUser && userUnitId ? String(userUnitId) : '')
+                        setKelasFilter('')
+                        setStatusFilter('')
+                        setCurrentPage(1)
+                      }}
+                      className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border-2 border-emerald-200 bg-white hover:bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-slate-900 dark:text-emerald-300 text-xs font-bold transition-all cursor-pointer shrink-0"
+                    >
+                      <FaTimes className="h-3 w-3" /> Reset Filter
+                    </button>
+                  )}
                 </>
               }
               onResetFilters={() => {
@@ -1839,7 +1855,7 @@ export default function StudentsPage() {
               }}
               serverControlled
               renderTable={() => (
-                <TableRoot className="w-full table-fixed text-left text-sm text-slate-600" aria-label="Daftar siswa">
+                <TableRoot className="min-w-[820px] w-full table-fixed text-left text-sm text-slate-600" aria-label="Daftar siswa">
                   <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/60 dark:text-emerald-100 font-bold text-xs uppercase tracking-wider">
                     <TableRow className="border-b border-emerald-200/90 dark:border-emerald-800/60 bg-transparent text-emerald-950 dark:text-emerald-200">
                       <TableHead className="w-[34%] bg-transparent px-4 py-3.5 font-extrabold text-xs uppercase tracking-wider text-emerald-950 dark:text-emerald-200" sortKey="nama" activeSortKey={studentSortKey} sortDir={studentSortDir} onSort={handleStudentSort}>Identitas Siswa</TableHead>
@@ -1863,6 +1879,8 @@ export default function StudentsPage() {
                             <PersonIdentityCell
                               src={item.foto}
                               name={item.nama}
+                              gender={item.gender || item.jenis_kelamin || item.raw?.jenis_kelamin}
+                              category="student"
                               subtitle={`NIS ${item.nis} · NISN ${item.nisn || '-'}${item.raw?.sipdei_payment_id ? ` · SIPDEI ${item.raw.sipdei_payment_id}` : ''}`}
                             />
                             {item.orangTua && (
@@ -1881,8 +1899,8 @@ export default function StudentsPage() {
                           />
                         </TableCell>
                         <TableCell className="px-3 py-3">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200/80 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-800/60">
-                            <GraduationCap className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-600 text-white shadow-2xs">
+                            <GraduationCap className="w-3.5 h-3.5 text-white shrink-0" />
                             <span>Kelas {item.kelas || '-'}</span>
                           </span>
                         </TableCell>
@@ -1892,7 +1910,7 @@ export default function StudentsPage() {
                             {item.raw?.portal_gate_manual_partial_unlock ? (
                               <span
                                 title={item.raw?.portal_gate_reason || 'Sebagian menu portal dibuka manual oleh admin'}
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/60"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-600 text-white shadow-2xs"
                               >
                                 <Unlock className="w-2.5 h-2.5" />
                                 <span>Terbuka Sebagian (Manual)</span>
@@ -1900,7 +1918,7 @@ export default function StudentsPage() {
                             ) : item.raw?.portal_gate_payment_status === 'PENDING_VERIFICATION' && !item.raw?.portal_gate_manual_override ? (
                               <span
                                 title={item.raw?.portal_gate_reason || 'Menunggu verifikasi sinkronisasi SIPDEI'}
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/60"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white shadow-2xs"
                               >
                                 <Lock className="w-2.5 h-2.5" />
                                 <span>Menunggu Verifikasi SIPDEI</span>
@@ -1912,7 +1930,7 @@ export default function StudentsPage() {
                                     ? (item.raw?.portal_gate_unlock_reason || 'Akses portal dibuka manual oleh admin')
                                     : (item.raw?.portal_gate_reason || 'Portal terbuka (SPP terverifikasi / sesuai aturan akses)')
                                 }
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white shadow-2xs"
                               >
                                 <Unlock className="w-2.5 h-2.5" />
                                 <span>{item.raw?.portal_gate_manual_override ? 'Portal Terbuka (Manual)' : 'Portal Terbuka'}</span>
@@ -1925,7 +1943,7 @@ export default function StudentsPage() {
                                     ? 'Portal siswa terkunci (NIS belum ditemukan di SIPDEI)'
                                     : 'Portal siswa terkunci (Menunggu pelunasan atau buka kunci manual)')
                                 }
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/60"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white shadow-2xs"
                               >
                                 <Lock className="w-2.5 h-2.5" />
                                 <span>Portal Terkunci</span>
@@ -2021,7 +2039,14 @@ export default function StudentsPage() {
                   <div className="lg:col-span-4 rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-5 shadow-xs space-y-4 text-xs">
                     {/* Photo + Name + Status */}
                     <div className="flex items-start gap-3">
-                      <PersonAvatar src={selectedStudent.foto} name={selectedStudent.nama} size="detail" className="border border-emerald-200/80 dark:border-emerald-800/60 shadow" />
+                      <PersonAvatar
+                        src={selectedStudent.foto}
+                        name={selectedStudent.nama}
+                        gender={selectedStudent.gender || selectedStudent.jenis_kelamin || selectedStudent.raw?.jenis_kelamin}
+                        category="student"
+                        size="detail"
+                        className="border border-emerald-200/80 dark:border-emerald-800/60 shadow"
+                      />
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <h3 className="text-sm font-extrabold text-slate-900 leading-tight">{selectedStudent.nama}</h3>
@@ -2370,8 +2395,8 @@ export default function StudentsPage() {
                   hideCloseButton
                   bodyClassName="flex flex-col items-center justify-center gap-4 p-8 text-center"
                 >
-                  <div className="flex size-14 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
-                    <Sparkles className="size-7 text-emerald-600 dark:text-emerald-400 animate-spin" />
+                  <div className="flex size-14 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
+                    <Sparkles className="size-7 text-white animate-spin" />
                   </div>
                   <div className="space-y-1.5 text-center">
                     <h4 className="text-sm font-extrabold text-slate-800 dark:text-white">
@@ -2500,7 +2525,7 @@ export default function StudentsPage() {
                   <div className="flex items-center justify-between">
                     <p className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                       <span>Preview Data yang Siap Diimpor</span>
-                      <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                      <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                         {importPreviewData.length} baris
                       </span>
                     </p>
@@ -2528,14 +2553,14 @@ export default function StudentsPage() {
                           <TableRow key={idx} className="hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30 transition-colors">
                             <TableCell className="py-2 px-3 font-mono font-medium text-slate-700 dark:text-slate-300">{row.nis}</TableCell>
                             <TableCell className="py-2 px-3 font-mono text-slate-500 dark:text-slate-400">{row.nisn}</TableCell>
-                            <TableCell className="py-2 px-3 font-bold text-slate-900 dark:text-emerald-600">{row.nama}</TableCell>
+                            <TableCell className="py-2 px-3 font-bold text-slate-900 dark:text-slate-100">{row.nama}</TableCell>
                             <TableCell className="py-2 px-3 text-slate-600 dark:text-slate-300">{row.gender}</TableCell>
                             <TableCell className="py-2 px-3 text-slate-600 dark:text-slate-300">{row.unit}</TableCell>
                             <TableCell className="py-2 px-3 font-semibold text-emerald-700 dark:text-emerald-400">{row.kelas}</TableCell>
                             <TableCell className="py-2 px-3 text-slate-600 dark:text-slate-300">{row.namaAyah}</TableCell>
                             <TableCell className="py-2 px-3 font-mono text-slate-600 dark:text-slate-300">{row.hpAyah}</TableCell>
                             <TableCell className="py-2 px-3 text-center">
-                              <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-[#059669] border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60">
+                              <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                                 {row.status}
                               </span>
                             </TableCell>
@@ -2569,7 +2594,7 @@ export default function StudentsPage() {
                           Mode Timpa Aktif
                         </span>
                       ) : (
-                        <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                        <span className="rounded-full bg-sky-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs">
                           Lewati Duplikat
                         </span>
                       )}
@@ -2662,7 +2687,7 @@ export default function StudentsPage() {
                             <TableRow key={idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
                               <TableCell className="px-3 py-2 font-mono text-slate-500">{item.baris}</TableCell>
                               <TableCell className="px-3 py-2 font-mono font-bold text-slate-800 dark:text-slate-200">{item.kode || '-'}</TableCell>
-                              <TableCell className="px-3 py-2 font-semibold text-slate-900 dark:text-emerald-600">{item.nama}</TableCell>
+                              <TableCell className="px-3 py-2 font-semibold text-slate-900 dark:text-slate-100">{item.nama}</TableCell>
                               <TableCell className="px-3 py-2">
                                 <span className={cn(
                                   "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold",
@@ -2861,7 +2886,13 @@ export default function StudentsPage() {
                           <TableRow key={std.id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
                             <TableCell className="p-3">
                               <div className="flex items-center gap-3">
-                                <PersonAvatar src={std.foto} name={std.nama} size="sm" />
+                                <PersonAvatar
+                                  src={std.foto}
+                                  name={std.nama}
+                                  gender={std.gender || std.jenis_kelamin || std.raw?.jenis_kelamin}
+                                  category="student"
+                                  size="sm"
+                                />
                                 <div>
                                   <p className="font-bold text-slate-900 dark:text-white">{std.nama}</p>
                                   <p className="font-mono text-[10px] text-slate-400">NIS: {std.nis} | NISN: {std.nisn}</p>
@@ -2952,7 +2983,7 @@ export default function StudentsPage() {
                     onClick={() => handleDirectChatPortal(chatTargetModal)}
                     className="flex items-center gap-3 w-full p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] hover:border-emerald-300 dark:hover:border-emerald-200/80 text-emerald-950 dark:bg-emerald-950/30 dark:border-emerald-800/60 dark:text-emerald-200 transition cursor-pointer text-left shadow-2xs hover:shadow-xs group"
                   >
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 font-black shadow-xs group-hover:scale-105 transition-transform">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white font-black shadow-xs group-hover:scale-105 transition-transform">
                       <MessageSquare className="size-5" />
                     </div>
                     <div className="min-w-0">
@@ -2966,7 +2997,7 @@ export default function StudentsPage() {
                     onClick={() => handleDirectWhatsApp(chatTargetModal.noHp, chatTargetModal)}
                     className="flex items-center gap-3 w-full p-3 rounded-xl border-2 border-emerald-200/80 bg-white hover:border-emerald-400 text-slate-800 dark:bg-[#1B2433] dark:border-emerald-800/60 dark:text-slate-200 transition cursor-pointer text-left shadow-2xs hover:shadow-xs group"
                   >
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 font-black shadow-xs group-hover:scale-105 transition-transform">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white font-black shadow-xs group-hover:scale-105 transition-transform">
                       <Phone className="size-5" />
                     </div>
                     <div className="min-w-0">
@@ -3114,7 +3145,9 @@ export default function StudentsPage() {
                 <div className="flex items-center gap-3.5 rounded-xl bg-slate-50 p-3.5 border border-emerald-200/80 dark:bg-slate-900/60 dark:border-emerald-800/60">
                   <PersonAvatar
                     name={studentToMutate.name || studentToMutate.full_name}
-                    avatarUrl={resolveAvatarUrl(studentToMutate.foto_url || studentToMutate.avatar)}
+                    src={resolveAvatarUrl(studentToMutate.foto_url || studentToMutate.avatar)}
+                    gender={studentToMutate.gender || studentToMutate.jenis_kelamin || studentToMutate.raw?.jenis_kelamin}
+                    category="student"
                     size="md"
                     className="rounded-xl border border-emerald-200/80 shadow-sm"
                   />
@@ -3182,10 +3215,10 @@ export default function StudentsPage() {
                 </div>
 
                 {/* Notice Card */}
-                <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 p-3.5 dark:border-emerald-300 dark:border-emerald-800 dark:bg-emerald-50/70">
+                <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/80 dark:bg-emerald-950/40 p-3.5">
                   <div className="flex gap-2.5">
-                    <Info className="h-4 w-4 text-emerald-700 dark:text-emerald-300  dark:text-emerald-700 dark:text-emerald-300  shrink-0 mt-0.5" />
-                    <p className="text-xs leading-relaxed text-emerald-700 dark:text-emerald-300  dark:text-emerald-700 dark:text-emerald-300  font-medium">
+                    <Info className="h-4 w-4 text-emerald-700 dark:text-emerald-300 shrink-0 mt-0.5" />
+                    <p className="text-xs leading-relaxed text-emerald-800 dark:text-emerald-200 font-medium">
                       <strong>Alur Dua Arah (Handshake):</strong> Status siswa akan menjadi <em>Proses Mutasi</em>. Data otomatis masuk ke antrean TU Unit Tujuan untuk diverifikasi dan ditentukan kelas tujuannya.
                     </p>
                   </div>
@@ -3233,7 +3266,9 @@ export default function StudentsPage() {
                       <div className="flex items-start gap-3 min-w-0">
                         <PersonAvatar
                           name={student.nama_lengkap || student.nama || student.full_name || 'Siswa'}
-                          avatarUrl={resolveAvatarUrl(student.foto_url || student.avatar)}
+                          src={resolveAvatarUrl(student.foto_url || student.avatar)}
+                          gender={student.gender || student.jenis_kelamin}
+                          category="student"
                           size="md"
                           className="rounded-xl border border-emerald-200/80 shadow-sm shrink-0"
                         />
@@ -3446,6 +3481,8 @@ export default function StudentsPage() {
                     <PersonAvatar
                       src={deleteTarget.foto || deleteTarget.foto_url}
                       name={deleteTarget.nama || deleteTarget.full_name}
+                      gender={deleteTarget.gender || deleteTarget.jenis_kelamin || deleteTarget.raw?.jenis_kelamin}
+                      category="student"
                       size="sm"
                       className="border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm"
                     />
@@ -3473,8 +3510,8 @@ export default function StudentsPage() {
 
                 {/* Danger Notice Box */}
                 <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/70 p-3.5 text-xs font-semibold text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300 leading-relaxed flex items-start gap-2.5">
-                  <div className="flex size-5 shrink-0 items-center justify-center rounded-lg  bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 mt-0.5">
-                    <AlertTriangle className="size-3 text-rose-600" />
+                  <div className="flex size-5 shrink-0 items-center justify-center rounded-lg bg-rose-600 text-white mt-0.5">
+                    <AlertTriangle className="size-3 text-white" />
                   </div>
                   <div className="flex-1">
                     Data siswa <strong>"{deleteTarget.nama || deleteTarget.full_name}"</strong> beserta seluruh riwayat absensi, nilai, dan relasi terkait akan dihapus secara permanen dari server.
@@ -3811,11 +3848,10 @@ export default function StudentsPage() {
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                   Berlaku Sampai Tanggal (Opsional)
                 </label>
-                <IconInput
-                  type="date"
+                <AppDatePicker
                   value={portalGateUntil}
                   onChange={(e) => setPortalGateUntil(e.target.value)}
-                  className="w-full h-10 px-3 border-2 border-[#b6f6d9] dark:border-emerald-700/80 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
+                  placeholder="Pilih tanggal berlaku..."
                 />
                 <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                   Kosongkan jika ingin terbuka hingga dikunci kembali secara manual.

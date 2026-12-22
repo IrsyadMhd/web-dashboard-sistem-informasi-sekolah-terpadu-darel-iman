@@ -732,7 +732,7 @@ export default function DivisiPendidikanDashboardPage() {
  subtext={selectedUnitFilter ? (allUnits.find((u) => String(u.id) === String(selectedUnitFilter))?.name || '1 Unit Terpilih') : `${formatNumber(kpis.unit_monitored?.total)} Unit Pendidikan Aktif`}
  icon={Building2}
  tone="emerald"
- tag={selectedUnitFilter ? '1 UNIT' : `${kpis.unit_monitored?.total || 15} UNIT`}
+ tag={selectedUnitFilter ? '1 UNIT' : `${kpis.unit_monitored?.total ?? 0} UNIT`}
  onClick={() => handleKpiCardClick('unit_monitored')}
  />
  <ModernKpiCard
@@ -801,7 +801,7 @@ export default function DivisiPendidikanDashboardPage() {
  {/* Detail Chips (Tahun Ajaran, Semester, Scope, Unit) */}
  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
  <AppBadge variant="success" size="sm">
- {context.tahun_ajaran ? `Tahun Ajaran ${context.tahun_ajaran.nama}` : 'Tahun Ajaran 2026/2027'}
+ {context.tahun_ajaran ? `Tahun Ajaran ${context.tahun_ajaran.nama}` : 'Tahun Ajaran Aktif'}
  </AppBadge>
  <AppBadge variant="info" size="sm">
  {context.semester?.nama ? (/^semester\b/i.test(context.semester.nama) ? context.semester.nama : `Semester ${context.semester.nama}`) : 'Semester Ganjil'}

@@ -24,12 +24,20 @@ export function Breadcrumbs({
  const homeLabel = useLabel('navigation.dashboard', 'Beranda')
 
  const activeDivider = dividerType || storeDivider
+ const currentPath = typeof window !== 'undefined' ? window.location.pathname : ''
+ const defaultHomePath = currentPath.startsWith('/portal-orangtua') || currentPath.startsWith('/portal/orang-tua')
+ ? '/portal-orangtua'
+ : currentPath.startsWith('/portal-siswa') || currentPath.startsWith('/portal/siswa')
+ ? '/portal-siswa'
+ : currentPath.startsWith('/portal-guru')
+ ? '/portal-guru'
+ : '/dashboard'
  const effectiveHomeTo =
  homeTo === null || homeTo === false || !storeShowHome
  ? null
- : typeof homeTo === 'string'
+ : typeof homeTo === 'string' && homeTo !== '/dashboard'
  ? homeTo
- : '/dashboard'
+ : defaultHomePath
 
  let rawItems = []
  if (items && Array.isArray(items) && items.length > 0) {
@@ -45,7 +53,7 @@ export function Breadcrumbs({
  rawItems.push({ label: pageTitle })
  }
 
- // Prepend Home if enabled
+ // Prepend Home if enabled (and deduplicate leading "Dashboard" / "Beranda" items)
  const finalItems = []
  if (effectiveHomeTo) {
  finalItems.push({
@@ -57,7 +65,20 @@ export function Breadcrumbs({
  })
  }
 
- rawItems.forEach((it) => {
+ rawItems.forEach((it, idx) => {
+ const itemLabel = String(it?.label || it?.name || it?.title || '').trim().toLowerCase()
+ const itemHref = it?.href || it?.to || it?.path || it?.url
+ const isDuplicateHome =
+ effectiveHomeTo &&
+ idx === 0 &&
+ (itemLabel === String(homeLabel || '').trim().toLowerCase() ||
+ itemLabel === 'dashboard' ||
+ itemLabel === 'dashboard utama' ||
+ itemLabel === 'beranda' ||
+ (itemHref && itemHref === effectiveHomeTo))
+ if (isDuplicateHome && rawItems.length > 1) {
+ return
+ }
  finalItems.push(it)
  })
 

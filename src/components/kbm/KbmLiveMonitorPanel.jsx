@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Clock,
   RefreshCw,
+  Search,
   UserCheck,
   UserX,
   Users,
@@ -14,8 +15,10 @@ import {
 import { lmsPresensiService } from '../../services/lmsPresensiService'
 import { api } from '../../services/api'
 import { Dialog } from '../ui/dialog'
-import { IconTextarea, IconSelect } from '@/components/ui/IconField'
+import { IconTextarea } from '@/components/ui/IconField'
+import CustomSelect from '@/components/ui/CustomSelect'
 import AppModal from '@/components/app/AppModal'
+import AppEmptyState from '@/components/app/AppEmptyState'
 
 export default function KbmLiveMonitorPanel({
   unitId = '',
@@ -26,6 +29,7 @@ export default function KbmLiveMonitorPanel({
 }) {
   const queryClient = useQueryClient()
   const [statusFilter, setStatusFilter] = useState('all')
+  const [searchQuery, setSearchQuery] = useState('')
   const [modalTarget, setModalTarget] = useState(null)
   const [actionType, setActionType] = useState('substitute')
   const [substituteEmployeeId, setSubstituteEmployeeId] = useState('')
@@ -84,21 +88,31 @@ export default function KbmLiveMonitorPanel({
     missed: 0,
     substituted: 0,
     excused: 0,
-    kbm_compliance_rate: 100,
+    kbm_compliance_rate: 0,
   }
   const sessions = Array.isArray(livePayload?.sessions) ? livePayload.sessions : []
 
   const filteredSessions = useMemo(() => {
-    if (statusFilter === 'all') return sessions
+    let list = sessions
     if (statusFilter === 'late_no_show') {
-      return sessions.filter((s) => s.status === 'late_no_show' || s.is_late_no_show)
+      list = list.filter((s) => s.status === 'late_no_show' || s.is_late_no_show)
+    } else if (statusFilter === 'ongoing') {
+      list = list.filter((s) => s.is_ongoing)
+    } else if (statusFilter === 'missed') {
+      list = list.filter((s) => s.status === 'missed')
+    } else if (statusFilter === 'completed') {
+      list = list.filter((s) => s.status === 'completed')
+    } else if (statusFilter === 'substituted') {
+      list = list.filter((s) => s.kbm_status === 'substituted' || s.status === 'excused')
     }
-    if (statusFilter === 'ongoing') return sessions.filter((s) => s.is_ongoing)
-    if (statusFilter === 'missed') return sessions.filter((s) => s.status === 'missed')
-    if (statusFilter === 'completed') return sessions.filter((s) => s.status === 'completed')
-    if (statusFilter === 'substituted') return sessions.filter((s) => s.kbm_status === 'substituted' || s.status === 'excused')
-    return sessions
-  }, [sessions, statusFilter])
+    const q = searchQuery.trim().toLowerCase()
+    if (!q) return list
+    const tokens = q.split(/\s+/).filter(Boolean)
+    return list.filter((s) => {
+      const hay = `${s.teacher_name || ''} ${s.class_name || ''} ${s.subject_name || ''} ${s.unit_name || ''}`.toLowerCase()
+      return tokens.every((tok) => hay.includes(tok))
+    })
+  }, [sessions, statusFilter, searchQuery])
 
   const openManageModal = (sess, defaultAction = 'substitute') => {
     setModalTarget(sess)
@@ -123,7 +137,7 @@ export default function KbmLiveMonitorPanel({
           </div>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-1 rounded-full text-[11px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300">
-              Kepatuhan KBM: {summary.kbm_compliance_rate ?? 100}%
+              Kepatuhan KBM: {summary.kbm_compliance_rate ?? 0}%
             </span>
             <button
               type="button"
@@ -168,13 +182,38 @@ export default function KbmLiveMonitorPanel({
           })}
         </div>
 
+        {/* Searchbox Live KBM */}
+        <div className="relative max-w-md">
+          <Search className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Cari guru, kelas, atau mata pelajaran..."
+            className="w-full h-9.5 pl-9 pr-8 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label="Hapus pencarian jadwal KBM"
+              className="absolute right-2 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full bg-slate-200 hover:bg-rose-500 text-slate-600 hover:text-white dark:bg-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+            >
+              <X className="size-3" />
+            </button>
+          )}
+        </div>
+
         {/* List */}
         {isLoading && sessions.length === 0 ? (
           <div className="py-8 text-center text-xs font-bold text-slate-400">Memuat status KBM hari ini...</div>
         ) : filteredSessions.length === 0 ? (
-          <div className="py-8 text-center text-xs font-bold text-slate-400">
-            Tidak ada jadwal KBM pada kategori ini.
-          </div>
+          <AppEmptyState
+            title="Tidak Ada Jadwal KBM"
+            description="Tidak ada jadwal KBM pada kategori atau kata kunci pencarian ini."
+            actionLabel={searchQuery || statusFilter !== 'all' ? 'Reset Filter' : undefined}
+            onAction={searchQuery || statusFilter !== 'all' ? () => { setSearchQuery(''); setStatusFilter('all') } : undefined}
+          />
         ) : (
           <div className="max-h-[340px] overflow-y-auto pr-1 space-y-2.5">
             {filteredSessions.map((sess) => {
@@ -206,7 +245,7 @@ export default function KbmLiveMonitorPanel({
                         </span>
                       )}
                       {(isLateNoShow || isMissed) && (
-                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-black ${sess.gate_checked_in ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}`}>
+                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-black ${sess.gate_checked_in ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-200 border border-amber-300 dark:border-amber-700/70' : 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-200 border border-rose-300 dark:border-rose-700/70'}`}>
                           {sess.gate_checked_in ? 'Sudah di Sekolah (Belum ke Kelas)' : 'Belum Absen Gerbang'}
                         </span>
                       )}
@@ -232,27 +271,27 @@ export default function KbmLiveMonitorPanel({
                         <AlertTriangle className="size-3" /> Belum Masuk ({sess.elapsed_minutes || 15}m)
                       </span>
                     ) : isMissed ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-rose-100 text-rose-800 border border-rose-300">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-rose-100 text-rose-800 border border-rose-300 dark:bg-rose-950/80 dark:text-rose-200 dark:border-rose-700/70">
                         <UserX className="size-3" /> Jam Kosong
                       </span>
                     ) : isExcused ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-amber-100 text-amber-800 border border-amber-300">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-950/80 dark:text-amber-200 dark:border-amber-700/70">
                         Guru Izin
                       </span>
                     ) : isSubstituted ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-violet-100 text-violet-800 border border-violet-300">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-violet-100 text-violet-800 border border-violet-300 dark:bg-violet-950/80 dark:text-violet-200 dark:border-violet-700/70">
                         <Users className="size-3" /> Digantikan
                       </span>
                     ) : sess.status === 'completed' ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-200 dark:border-emerald-700/70">
                         <CheckCircle2 className="size-3" /> Selesai
                       </span>
                     ) : sess.is_ongoing ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-sky-100 text-sky-800 border border-sky-300">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-sky-100 text-sky-800 border border-sky-300 dark:bg-sky-950/80 dark:text-sky-200 dark:border-sky-700/70">
                         <UserCheck className="size-3" /> {sess.late_minutes >= 15 ? `KBM (Telat +${sess.late_minutes}m)` : 'Sedang KBM'}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700">
                         {sess.status === 'waiting_checkin' ? 'Menunggu Check-in' : 'Terjadwal'}
                       </span>
                     )}
@@ -300,8 +339,9 @@ export default function KbmLiveMonitorPanel({
               </div>
               <button
                 type="button"
+                aria-label="Tutup modal penanganan KBM"
                 onClick={() => setModalTarget(null)}
-                className="size-9 rounded-xl bg-white/20 hover:bg-rose-500 hover:text-white border border-white/25 flex items-center justify-center transition-all"
+                className="size-9 rounded-xl bg-white/20 hover:bg-rose-500 hover:text-white border border-white/25 flex items-center justify-center transition-all cursor-pointer"
               >
                 <X className="size-4" />
               </button>
@@ -330,18 +370,18 @@ export default function KbmLiveMonitorPanel({
                   <label className="text-xs font-black text-slate-700 dark:text-slate-200">
                     Pilih Guru Pengganti / Piket
                   </label>
-                  <IconSelect
+                  <CustomSelect
                     value={substituteEmployeeId}
                     onChange={(e) => setSubstituteEmployeeId(e.target.value)}
-                    className="w-full h-10 px-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
-                  >
-                    <option value="">-- Pilih Guru Pengganti --</option>
-                    {teacherOptions.map((emp) => (
-                      <option key={emp.id} value={emp.id}>
-                        {emp.nama_lengkap || emp.name || 'Pegawai'}
-                      </option>
-                    ))}
-                  </IconSelect>
+                    options={[
+                      { value: '', label: '-- Pilih Guru Pengganti --' },
+                      ...teacherOptions.map((emp) => ({
+                        value: String(emp.id),
+                        label: emp.nama_lengkap || emp.name || 'Pegawai',
+                      })),
+                    ]}
+                    placeholder="-- Pilih Guru Pengganti --"
+                  />
                 </div>
               )}
 

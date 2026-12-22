@@ -26,7 +26,8 @@ import {
   AppBreadcrumb,
   PageContainer,
   AppDataTable,
-  KpiStatCard
+  KpiStatCard,
+  globalToast,
 } from '../components/app'
 import PageToolbarActions from '../components/app/PageToolbarActions'
 import { SquircleActionButton } from '../components/master-data'
@@ -293,13 +294,16 @@ export default function WakaKurikulumDashboardPage() {
    }
  }
 
- const fetchDashboard = async () => {
+ const fetchDashboard = async (showNotice = false) => {
  setLoading(true)
  setError(null)
  try {
  const res = await managementDashboardService.getWakaKurikulum()
  if (res && res.data) {
  setData(res.data)
+ if (showNotice) {
+ globalToast.success('Data Kurikulum Diperbarui', 'Seluruh metrik dan tabel kurikulum telah disegarkan.')
+ }
  } else {
  setError('Format respon server tidak valid.')
  }
@@ -316,9 +320,57 @@ export default function WakaKurikulumDashboardPage() {
  }, [])
 
  const kpis = data?.kpis || {}
+ const context = data?.context || {}
  const tables = data?.tables || {}
 
  const formatNumber = (num) => (num !== undefined && num !== null ? Number(num).toLocaleString('id-ID') : '0')
+
+ const formatStatusLabel = (raw, fallback = 'Draf') => {
+   if (typeof raw === 'boolean') return raw ? 'Terbit' : 'Draf'
+   const s = String(raw ?? '').trim().toLowerCase()
+   const map = {
+     published: 'Terbit',
+     terbit: 'Terbit',
+     active: 'Aktif',
+     aktif: 'Aktif',
+     true: 'Terbit',
+     '1': 'Terbit',
+     draft: 'Draf',
+     draf: 'Draf',
+     false: 'Draf',
+     '0': 'Draf',
+     inactive: 'Nonaktif',
+     nonaktif: 'Nonaktif',
+     scheduled: 'Terjadwal',
+     terjadwal: 'Terjadwal',
+     completed: 'Selesai',
+     selesai: 'Selesai',
+   }
+   if (!s) return fallback
+   return map[s] || String(raw)
+ }
+
+ const formatQuestionType = (raw) => {
+   const s = String(raw ?? '').trim().toLowerCase()
+   const map = {
+     pg: 'Pilihan Ganda',
+     pilihan_ganda: 'Pilihan Ganda',
+     pilihan_ganda_kompleks: 'Pilihan Ganda Kompleks',
+     isian_singkat: 'Isian Singkat',
+     esai: 'Esai / Uraian',
+     essay: 'Esai / Uraian',
+     uraian: 'Esai / Uraian',
+     benar_salah: 'Benar / Salah',
+     menjodohkan: 'Menjodohkan',
+   }
+   return map[s] || (s ? s.replace(/_/g, ' ') : '-')
+ }
+
+ const formatDifficulty = (raw) => {
+   const s = String(raw ?? '').trim().toLowerCase()
+   const map = { mudah: 'Mudah', easy: 'Mudah', sedang: 'Sedang', medium: 'Sedang', sulit: 'Sulit', hard: 'Sulit', hots: 'HOTS' }
+   return map[s] || (s ? s.charAt(0).toUpperCase() + s.slice(1) : '-')
+ }
 
  const TAB_CONFIGS = useMemo(() => ({
    subjects: {
@@ -404,7 +456,7 @@ export default function WakaKurikulumDashboardPage() {
        { key: 'kelas', label: 'Kelas', sortable: true },
        { key: 'guru', label: 'Penyusun', sortable: true },
        { key: 'jp', label: 'JP', sortable: true },
-       { key: 'status', label: 'Status', sortable: true, render: (r) => <Badge color={String(r.status).toLowerCase() === 'published' || String(r.status).toLowerCase() === 'aktif' ? 'success' : 'warning'} size="sm">{r.status}</Badge> },
+       { key: 'status', label: 'Status', sortable: true, render: (r) => { const lbl = formatStatusLabel(r.status); return <Badge color={lbl === 'Terbit' || lbl === 'Aktif' ? 'success' : 'warning'} size="sm">{lbl}</Badge> } },
      ],
    },
    kisi_kisi: {
@@ -421,7 +473,7 @@ export default function WakaKurikulumDashboardPage() {
        { key: 'mapel', label: 'Mata Pelajaran', sortable: true },
        { key: 'kelas', label: 'Kelas', sortable: true },
        { key: 'jumlah_soal', label: 'Jumlah Soal', sortable: true },
-       { key: 'status', label: 'Status', sortable: true, render: (r) => <Badge color={String(r.status).toLowerCase() === 'published' || String(r.status).toLowerCase() === 'aktif' ? 'success' : 'warning'} size="sm">{r.status}</Badge> },
+       { key: 'status', label: 'Status', sortable: true, render: (r) => { const lbl = formatStatusLabel(r.status); return <Badge color={lbl === 'Terbit' || lbl === 'Aktif' ? 'success' : 'warning'} size="sm">{lbl}</Badge> } },
      ],
    },
    bank_soal: {
@@ -436,8 +488,8 @@ export default function WakaKurikulumDashboardPage() {
        { key: 'kode', label: 'Kode', sortable: true, render: (r) => <span className="font-mono font-bold text-sky-700 dark:text-sky-300">{r.kode}</span> },
        { key: 'pertanyaan', label: 'Cuplikan Pertanyaan', sortable: true, render: (r) => <span className="font-medium text-slate-800 dark:text-slate-200 line-clamp-2 max-w-md">{r.pertanyaan}</span> },
        { key: 'mapel', label: 'Mata Pelajaran', sortable: true },
-       { key: 'tipe', label: 'Tipe', sortable: true, render: (r) => <Badge color="blue" size="sm">{r.tipe}</Badge> },
-       { key: 'kesulitan', label: 'Kesulitan', sortable: true },
+       { key: 'tipe', label: 'Tipe', sortable: true, render: (r) => <Badge color="blue" size="sm">{formatQuestionType(r.tipe)}</Badge> },
+       { key: 'kesulitan', label: 'Kesulitan', sortable: true, render: (r) => { const d = formatDifficulty(r.kesulitan); return <Badge color={d === 'Mudah' ? 'success' : d === 'Sulit' || d === 'HOTS' ? 'danger' : 'warning'} size="sm">{d}</Badge> } },
        { key: 'poin', label: 'Poin', sortable: true },
      ],
    },
@@ -455,7 +507,7 @@ export default function WakaKurikulumDashboardPage() {
        { key: 'guru', label: 'Pengampu', sortable: true },
        { key: 'durasi', label: 'Durasi', sortable: true },
        { key: 'kkm', label: 'KKM', sortable: true, render: (r) => <Badge color="success" size="sm">{r.kkm}</Badge> },
-       { key: 'status', label: 'Status', sortable: true, render: (r) => <Badge color={String(r.status).toLowerCase() === 'aktif' || String(r.status).toLowerCase() === 'published' ? 'success' : 'warning'} size="sm">{r.status}</Badge> },
+       { key: 'status', label: 'Status', sortable: true, render: (r) => { const lbl = formatStatusLabel(r.status); return <Badge color={lbl === 'Terbit' || lbl === 'Aktif' ? 'success' : 'warning'} size="sm">{lbl}</Badge> } },
      ],
    },
  }), [kpis, tables])
@@ -488,9 +540,14 @@ export default function WakaKurikulumDashboardPage() {
 
  {/* ── Modern Hero Card ── */}
         <HeroUiHeader
-          title="Dashboard Waka Kurikulum"
+          title={context?.unit?.nama ? `Dashboard Waka Kurikulum — ${context.unit.nama}` : 'Dashboard Waka Kurikulum'}
           subtitle="Monitoring ketercapaian kurikulum, distribusi guru & mapel, jadwal pembelajaran, dan analisis beban ajar."
-          badge="Waka Kurikulum"
+          roleBadge={{ text: context?.unit?.code ? `Waka Kurikulum ${context.unit.code}` : 'Waka Kurikulum', icon: BookOpen }}
+          chips={[
+            context?.unit?.nama ? { label: context.unit.nama, color: 'emerald' } : null,
+            context?.tahun_ajaran?.nama ? `TA ${context.tahun_ajaran.nama}` : null,
+            context?.semester?.nama ? (/^semester\b/i.test(String(context.semester.nama)) ? context.semester.nama : `Semester ${context.semester.nama}`) : null,
+          ].filter(Boolean)}
           icon={BookOpen}
           className="mb-6"
         />
@@ -500,8 +557,8 @@ export default function WakaKurikulumDashboardPage() {
         <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
           <div className="flex items-center justify-between px-5 py-4 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
             <div className="flex items-center gap-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-2xs">
-                <BookOpen className="size-5 text-emerald-600 dark:text-emerald-400" />
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+                <BookOpen className="size-5 text-white" />
               </div>
               <div>
                 <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">
@@ -569,8 +626,8 @@ export default function WakaKurikulumDashboardPage() {
         <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
           <div className="flex items-center justify-between px-5 py-4 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
             <div className="flex items-center gap-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-2xs">
-                <Layers className="size-5 text-emerald-600 dark:text-emerald-400" />
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+                <Layers className="size-5 text-white" />
               </div>
               <div>
                 <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">
@@ -718,8 +775,8 @@ export default function WakaKurikulumDashboardPage() {
                 <span
                   className={`shrink-0 px-1.5 py-0.5 rounded-md text-[10px] font-black tabular-nums ${
                     isTabActive
-                      ? 'bg-white text-emerald-800'
-                      : 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
+                      ? 'bg-white/25 text-white border border-white/40'
+                      : 'bg-emerald-600 text-white'
                   }`}
                 >
                   {formatNumber(tab.count)}
@@ -748,7 +805,7 @@ export default function WakaKurikulumDashboardPage() {
           emptyMessage={`Data ${currentTabConfig.label.toLowerCase()} belum tersedia atau tidak cocok dengan pencarian.`}
           actions={
             <PageToolbarActions
-              onRefresh={fetchDashboard}
+              onRefresh={() => fetchDashboard(true)}
               refreshLabel="Segarkan Data Kurikulum"
               refreshing={loading}
             >

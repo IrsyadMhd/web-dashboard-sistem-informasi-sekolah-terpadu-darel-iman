@@ -3,29 +3,29 @@ import { Badge } from '../ui/badge'
 import { cn } from '../../lib/utils'
 
 const badgeVariants = {
-	primary: 'bg-emerald-50 text-emerald-800 border-emerald-300 font-bold dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
-	secondary: 'bg-emerald-50/60 text-emerald-900 border-emerald-200/80 font-bold dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60',
-	gray: 'bg-slate-100 text-slate-700 border-emerald-200/80 font-semibold dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-700/80',
-	success: 'bg-emerald-50 text-emerald-800 border-emerald-300 font-bold dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
-	warning: 'bg-amber-50 text-amber-800 border-amber-300 font-bold dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
-	danger: 'bg-rose-50 text-rose-800 border-rose-300 font-bold dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800',
-	info: 'bg-sky-50 text-sky-800 border-sky-300 font-bold dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800',
-	purple: 'bg-violet-50 text-violet-800 border-violet-300 font-bold dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800',
-	neutral: 'bg-emerald-50/50 text-emerald-800 border-emerald-200/80 font-bold dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-800/50',
-	outline: 'bg-transparent text-emerald-800 border-emerald-300 font-bold dark:text-emerald-300 dark:border-emerald-700',
+	primary: 'bg-emerald-600 text-white border-emerald-700 font-extrabold shadow-2xs dark:bg-emerald-600 dark:text-white dark:border-emerald-500',
+	secondary: 'bg-teal-600 text-white border-teal-700 font-extrabold shadow-2xs dark:bg-teal-600 dark:text-white dark:border-teal-500',
+	gray: 'bg-slate-600 text-white border-slate-700 font-bold shadow-2xs dark:bg-slate-700 dark:text-white dark:border-slate-600',
+	success: 'bg-emerald-600 text-white border-emerald-700 font-extrabold shadow-2xs dark:bg-emerald-600 dark:text-white dark:border-emerald-500',
+	warning: 'bg-amber-500 text-white border-amber-600 font-extrabold shadow-2xs dark:bg-amber-500 dark:text-white dark:border-amber-400',
+	danger: 'bg-rose-600 text-white border-rose-700 font-extrabold shadow-2xs dark:bg-rose-600 dark:text-white dark:border-rose-500',
+	info: 'bg-sky-600 text-white border-sky-700 font-extrabold shadow-2xs dark:bg-sky-600 dark:text-white dark:border-sky-500',
+	purple: 'bg-violet-600 text-white border-violet-700 font-extrabold shadow-2xs dark:bg-violet-600 dark:text-white dark:border-violet-500',
+	neutral: 'bg-slate-700 text-white border-slate-800 font-bold shadow-2xs dark:bg-slate-700 dark:text-white dark:border-slate-600',
+	outline: 'bg-white text-emerald-800 border-emerald-400 font-extrabold dark:bg-slate-900 dark:text-emerald-300 dark:border-emerald-600',
 }
 
 const dotColors = {
- primary: 'bg-[#059669] dark:bg-[#10B981]',
- secondary: 'bg-slate-400',
- gray: 'bg-slate-400',
- success: 'bg-emerald-500',
- warning: 'bg-amber-500',
- danger: 'bg-rose-500',
- info: 'bg-sky-500',
- purple: 'bg-violet-500',
- neutral: 'bg-slate-400',
- outline: 'bg-slate-400',
+ primary: 'bg-white',
+ secondary: 'bg-white',
+ gray: 'bg-white',
+ success: 'bg-white',
+ warning: 'bg-white',
+ danger: 'bg-white',
+ info: 'bg-white',
+ purple: 'bg-white',
+ neutral: 'bg-white',
+ outline: 'bg-emerald-600 dark:bg-emerald-400',
 }
 
 export function getStatusVariant(status) {
