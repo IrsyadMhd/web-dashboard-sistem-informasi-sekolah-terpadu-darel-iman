@@ -610,7 +610,7 @@ export default function InteractiveMapPicker({
  {/* Mode Sinkronisasi Teks Alamat vs Pin */}
  <div
  onClick={() => setSyncAddressWithPin(p => !p)}
- className="flex items-center gap-2 cursor-pointer select-none text-xs font-semibold text-slate-700 dark:text-slate-300 bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/60 px-3 py-2 rounded-xl"
+ className="flex items-center gap-2 cursor-pointer select-none text-xs font-semibold text-slate-700 dark:text-slate-300 bg-[#F2FBF7] dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/60 px-3 py-2 rounded-xl"
  >
  {syncAddressWithPin ? (
  <CheckSquare className="size-4 text-emerald-600 shrink-0" />
@@ -627,10 +627,10 @@ export default function InteractiveMapPicker({
  <div
  className={`flex items-start gap-2 rounded-xl p-2.5 text-xs font-medium border ${
  searchFeedback.type === 'success'
- ? 'bg-emerald-50 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60'
+ ? 'bg-[#F2FBF7] text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60'
  : searchFeedback.type === 'info'
- ? 'bg-teal-50 text-teal-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/40 dark:text-teal-300 dark:border-emerald-800/60'
- : 'bg-amber-50 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 dark:border-emerald-800/60'
+ ? 'bg-[#F2FBF7] text-teal-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/40 dark:text-teal-300 dark:border-emerald-800/60'
+ : 'bg-[#F2FBF7] text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 dark:border-emerald-800/60'
  }`}
  >
  {searchFeedback.type === 'success' ? (
@@ -652,7 +652,7 @@ export default function InteractiveMapPicker({
  )}
 
  {/* Interactive Map Canvas Container */}
- <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 shadow-inner dark:border-emerald-800/60 dark:bg-emerald-950/40">
+ <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] shadow-inner dark:border-emerald-800/60 dark:bg-emerald-950/40">
  {!isLoaded && (
  <div className="flex h-64 items-center justify-center">
  <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">

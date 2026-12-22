@@ -399,7 +399,7 @@ function LegacyMutabaahPage() {
  <section className="info-card"><h3>Informasi Siswa</h3><div className="student-profile"><div className="avatar">{selectedStudent?.name?.split(' ').map((v) => v[0]).slice(0, 2).join('')}</div><div><b>{selectedStudent?.name || '-'}</b><span>NIS: {selectedStudent?.nis || '-'}</span><span>Kelas: {selectedStudent?.class_name || '-'}</span><span>Rombel: {selectedStudent?.rombel_name || selectedStudent?.class_name || '-'}</span><em>Wali Kelas: {selectedStudent?.homeroom_teacher || '-'}</em></div></div></section>
  <section className="info-card"><h3>Ringkasan Hari Ini</h3><div className="summary-grid">{Object.entries(statusMeta).map(([key, meta]) => <div className={`summary-pill ${meta.className}`} key={key}><span>{meta.label}</span><b>{summary[key]}</b><small>{daily?.agendas?.length ? Math.round((summary[key] / daily.agendas.length) * 100) : 0}%</small></div>)}</div></section>
  <section className="info-card"><h3>Catatan Hari Ini</h3><IconTextarea className="daily-note" maxLength={255} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Tulis evaluasi dan tindak lanjut untuk siswa..." /><small>{note.length} / 255</small></section>
- <section className="info-card quick-actions"><h3>Aksi Cepat</h3><button onClick={() => Swal.fire({ icon: 'info', title: 'Salin data', text: 'Pilih hari sebelumnya lalu gunakan status sebagai acuan.' })}><Copy /> Salin dari Hari Sebelumnya</button><button onClick={() => setAll('baik')}><CalendarDays /> Isi Mingguan</button><button onClick={handlePrintMutabaahSheet}><Printer /> Cetak Lembar Mutaba’ah</button><button onClick={handlePrintMutabaahSheet}><FileDown /> Export PDF</button><button onClick={() => Swal.fire({ icon: 'info', title: 'Export Excel', text: 'Data mingguan siap diekspor dari menu laporan.' })}><FileSpreadsheet /> Export Excel</button></section>
+ <section className="info-card quick-actions"><h3>Aksi Cepat</h3><button onClick={() => Swal.fire({ icon: 'info', title: 'Salin data', text: 'Pilih hari sebelumnya lalu gunakan status sebagai acuan.' })}><Copy /> Salin dari Hari Sebelumnya</button><button onClick={() => setAll('baik')}><CalendarDays /> Isi Mingguan</button><button onClick={handlePrintMutabaahSheet}><Printer /> Cetak Lembar Mutaba’ah</button><button onClick={handlePrintMutabaahSheet}><FileDown /> Ekspor PDF</button><button onClick={() => Swal.fire({ icon: 'info', title: 'Ekspor Excel', text: 'Data mingguan siap diekspor dari menu laporan.' })}><FileSpreadsheet /> Ekspor Excel</button></section>
  </aside>
  </div>
  </>
@@ -627,7 +627,7 @@ function MutabaahOverviewPage({ view }) {
  </td>
  <td className="px-3 py-3">
  <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
- isAchieved ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+ isAchieved ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300'
  }`}>
  {isAchieved ? 'Tercapai' : 'Perlu Bimbingan'}
  </span>
@@ -652,7 +652,7 @@ function MutabaahOverviewPage({ view }) {
  })
  setTargetModal({ mode: 'edit', row })
  }}
- className="rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 hover:bg-amber-100 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300"
+ className="rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-2.5 py-1 text-xs font-bold text-amber-700 hover:bg-amber-100 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300"
  >
  Edit Target
  </button>
@@ -967,7 +967,7 @@ function MutabaahOverviewPage({ view }) {
  <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 99999 }}>
  <div style={{ background: '#ffffff', padding: '2rem', borderRadius: '18px', maxWidth: '500px', width: '90%', maxHeight: '90vh', overflowY: 'auto' }}>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
- <h3 style={{ margin: 0, color: '#059669' }}>Detail Paraf & Audit Metadata</h3>
+ <h3 style={{ margin: 0, color: '#059669' }}>Detail Paraf & Riwayat Verifikasi</h3>
  <button onClick={() => setSelectedItem(null)} style={{ background: 'none', border: 'none', cursor: 'pointer' }}><X /></button>
  </div>
  <p><b>Siswa:</b> {selectedItem.full_name || selectedItem.nama_siswa}</p>
@@ -975,7 +975,7 @@ function MutabaahOverviewPage({ view }) {
  <p><b>Status Paraf:</b> {(selectedItem.parent_signature_status === 'signed' || selectedItem.paraf_orang_tua === 'Sudah') ? 'Tanda Tangan Digital Sah' : 'Belum Ditandatangani'}</p>
  <p><b>Waktu Tanda Tangan:</b> {selectedItem.signed_at || 'Hari ini'}</p>
  <p><b>Catatan Orang Tua:</b> {selectedItem.notes_parent || selectedItem.catatan_orang_tua || '-'}</p>
- <p style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: '1rem' }}>Audit Security: Verified Parent User Link & IP Metadata Recorded.</p>
+ <p style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: '1rem' }}>Terverifikasi: Paraf resmi orang tua tercatat secara aman oleh sistem.</p>
  <div style={{ marginTop: '1.5rem', textAlign: 'right' }}>
  <button onClick={() => setSelectedItem(null)} style={{ padding: '0.5rem 1.25rem', background: '#059669', color: '#fff', border: 'none', borderRadius: '10px', cursor: 'pointer' }}>Tutup</button>
  </div>

@@ -128,7 +128,7 @@ export default function SelectAcademicYearCard({ onNavigate, disabled = false })
  </div>
 
  {/* Summary Card */}
- <div className="bg-emerald-50/50 dark:bg-emerald-950/20 rounded-xl p-5 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs space-y-4">
+ <div className="bg-[#F2FBF7] dark:bg-emerald-950/20 rounded-xl p-5 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs space-y-4">
  <h3 className="text-xs font-bold text-emerald-900 dark:text-emerald-400 uppercase tracking-wider flex items-center gap-2">
  <FiCalendar className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
  <span>Informasi Tahun Ajaran Aktif</span>

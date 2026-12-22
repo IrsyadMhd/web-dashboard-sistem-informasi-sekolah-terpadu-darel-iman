@@ -233,8 +233,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -249,8 +249,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -265,8 +265,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -281,8 +281,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -297,8 +297,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -313,8 +313,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -329,8 +329,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -345,8 +345,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -361,8 +361,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -377,8 +377,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -393,8 +393,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -455,7 +455,7 @@ function HarmonizedDeleteModal({ isOpen, onClose, onConfirm, item, isSubmitting 
       onClose={() => !isSubmitting && onClose()}
       title="Hapus Jadwal Sholat?"
       badge="Hapus Permanen"
-      description="Apakah Anda yakin ingin menghapus data jadwal sholat ini dari database? Tindakan ini tidak dapat dibatalkan."
+      description="Apakah Anda yakin ingin menghapus data jadwal sholat ini? Tindakan ini tidak dapat dibatalkan."
       icon={Trash2}
       variant="danger"
       maxWidth="max-w-md"
@@ -489,9 +489,9 @@ function HarmonizedDeleteModal({ isOpen, onClose, onConfirm, item, isSubmitting 
       {item && (
         <>
           <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            Apakah Anda yakin ingin menghapus data jadwal sholat ini dari database? Tindakan ini tidak dapat dibatalkan.
+            Apakah Anda yakin ingin menghapus data jadwal sholat ini? Tindakan ini tidak dapat dibatalkan.
           </p>
-          <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-rose-50/50 p-3.5 dark:bg-rose-950/20">
+          <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-3.5 dark:bg-rose-950/20">
             <p className="text-xs font-black text-rose-950 dark:text-rose-100">
               {item?.kabkota_name || 'Kab/Kota'} ({item?.provinsi || 'Provinsi'})
             </p>
@@ -511,8 +511,8 @@ function HarmonizedSaveConfirmModal({ isOpen, onClose, onConfirm, payload, isSub
       isOpen={isOpen}
       onClose={() => !isSubmitting && onClose()}
       title="Simpan Jadwal Sholat Bulanan?"
-      badge="Simpan Database"
-      description="Sinkronisasi jadwal sholat bulanan ke database master aplikasi."
+      badge="Simpan Jadwal"
+      description="Perbarui jadwal sholat bulanan ke daftar jadwal sekolah."
       icon={Database}
       maxWidth="max-w-md"
       zIndex={70}
@@ -545,7 +545,7 @@ function HarmonizedSaveConfirmModal({ isOpen, onClose, onConfirm, payload, isSub
       <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
         Data jadwal sholat bulanan untuk wilayah ini akan disimpan ke database master aplikasi untuk sinkronisasi otomatis absensi dan ibadah harian santri/siswa.
       </p>
-      <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/50 p-3.5 dark:bg-emerald-950/20">
+      <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-3.5 dark:bg-emerald-950/20">
         <p className="text-xs font-black text-emerald-950 dark:text-emerald-100">
           {payload?.kabkota || 'Kota'} ({payload?.provinsi || 'Provinsi'})
         </p>
@@ -967,7 +967,7 @@ export default function MasterJadwalSholatPage() {
           icon={RefreshCw}
           onClick={loadMasterFromDb}
           disabled={loadingMaster}
-          title="Muat Ulang Data dari Database"
+          title="Muat Ulang Jadwal Sholat"
         />
       </div>
     ),
@@ -1039,7 +1039,7 @@ export default function MasterJadwalSholatPage() {
         <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
           <div className="p-5 border-b border-emerald-200/80 dark:border-emerald-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-50/50 dark:bg-slate-900/50">
             <div className="flex items-center gap-3">
-              <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
+              <div className="flex size-10 items-center justify-center rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
                 <FileCode className="w-5 h-5 text-slate-600" />
               </div>
               <div>
@@ -1049,7 +1049,7 @@ export default function MasterJadwalSholatPage() {
             </div>
 
             {/* Endpoint Selector Tabs */}
-            <div className="flex items-center gap-1 bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 p-1 rounded-xl text-xs font-bold shadow-2xs">
+            <div className="flex items-center gap-1 bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 p-1 rounded-xl text-xs font-bold shadow-2xs">
               <button
                 type="button"
                 onClick={() => setActiveEndpoint('GET_PROVINSI')}
@@ -1191,7 +1191,7 @@ export default function MasterJadwalSholatPage() {
                     </span>
                   </div>
                   {apiResponse && (
-                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 font-semibold">
+                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-600 text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 font-semibold">
                       {apiResponse.message || '200 OK'}
                     </span>
                   )}
@@ -1233,7 +1233,7 @@ export default function MasterJadwalSholatPage() {
                             Jadwal Shalat Bulanan: {apiResponse.data.bulan_nama || `Bulan ${apiResponse.data.bulan}`} {apiResponse.data.tahun}
                           </p>
                         </div>
-                        <span className="text-xs bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 font-semibold">
+                        <span className="text-xs bg-emerald-600 text-emerald-300 px-2.5 py-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 font-semibold">
                           {apiResponse.data.jadwal.length} Hari
                         </span>
                       </div>
@@ -1326,7 +1326,7 @@ export default function MasterJadwalSholatPage() {
                     className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-emerald-700 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 transition-colors cursor-pointer"
                   >
                     <RotateCcw className="size-3 text-emerald-600" />
-                    <span>Reset Filter</span>
+                    <span>Atur Ulang Filter</span>
                   </button>
                 )}
               </div>

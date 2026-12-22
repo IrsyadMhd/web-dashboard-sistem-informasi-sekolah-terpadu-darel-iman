@@ -95,21 +95,21 @@ export default function SetoranStatusModal({
  const l = (label || '').toLowerCase()
  if (l.includes('lancar') || l.includes('mumtaz')) {
  return (
- <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
- <Check className="size-3 text-emerald-600 dark:text-emerald-400" />
+ <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <Check className="size-3 text-white dark:text-emerald-400" />
  {label || 'Lancar'}
  </span>
  )
  }
  if (l.includes('cukup') || l.includes('jayyid')) {
  return (
- <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-600 text-white dark:bg-blue-950/80 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60">
  {label || 'Cukup'}
  </span>
  )
  }
  return (
- <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-white dark:bg-amber-950/80 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60">
  {label || 'Perlu Bimbingan'}
  </span>
  )
@@ -126,8 +126,8 @@ export default function SetoranStatusModal({
       maxWidth="max-w-3xl"
       zIndex={70}
       subHeader={
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50/80 dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 px-6 py-3">
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 w-fit shadow-2xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F2FBF7] dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 px-6 py-3">
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 w-fit shadow-2xs">
             <button
               type="button"
               onClick={() => setActiveTab('sudah')}
@@ -213,7 +213,7 @@ export default function SetoranStatusModal({
  /* TAB SUDAH SETOR */
  filteredSudah.length === 0 ? (
  <div className="py-12 text-center">
- <div className="mx-auto flex size-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400 mb-3 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="mx-auto flex size-12 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400 mb-3 border border-emerald-200/80 dark:border-emerald-800/60">
  <BookOpen className="size-6" />
  </div>
  <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200">
@@ -243,7 +243,7 @@ export default function SetoranStatusModal({
  >
  {/* Santri Info */}
  <div className="flex items-start gap-3 min-w-0">
- <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 font-black text-xs shadow-sm">
+ <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 font-black text-xs shadow-sm">
  {item.student_name ? item.student_name.slice(0, 2).toUpperCase() : 'SN'}
  </div>
  <div className="min-w-0">
@@ -254,7 +254,7 @@ export default function SetoranStatusModal({
  <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300">
  NIS: {item.nis}
  </span>
- <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
  {item.class_name} • {item.unit_name}
  </span>
  </div>
@@ -293,7 +293,7 @@ export default function SetoranStatusModal({
  {getKelancaranBadge(item.kelancaran)}
 
  {item.time && (
- <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40">
+ <span className="inline-flex items-center gap-1 text-xs font-semibold text-white dark:text-emerald-300 px-2 py-1 rounded-lg bg-emerald-600 dark:bg-emerald-950/40">
  <Clock className="size-3 text-emerald-600 dark:text-emerald-400" />
  {item.time} WIB
  </span>
@@ -308,7 +308,7 @@ export default function SetoranStatusModal({
  `Assalamu'alaikum Warahmatullahi Wabarakatuh, Alhamdulillah ananda ${item.student_name} telah menyelesaikan setoran hafalan Al-Qur'an hari ini: Surah ${item.surah_name} (Ayat ${item.ayah_start}-${item.ayah_end}) dengan kelancaran "${item.kelancaran || 'Lancar'}". Jazakumullah khair.`
  )
  }
- className="inline-flex items-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900 px-2.5 py-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-200 transition-colors cursor-pointer shadow-xs"
+ className="inline-flex items-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900 px-2.5 py-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-200 transition-colors cursor-pointer shadow-xs"
  title="Kirim Laporan via WhatsApp ke Orang Tua"
  >
  <MessageCircle className="size-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -324,7 +324,7 @@ export default function SetoranStatusModal({
  /* TAB BELUM SETOR */
  filteredBelum.length === 0 ? (
  <div className="py-12 text-center">
- <div className="mx-auto flex size-12 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 mb-3 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="mx-auto flex size-12 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 mb-3 border border-emerald-200/80 dark:border-emerald-800/60">
  <Sparkles className="size-6 text-amber-500" />
  </div>
  <h3 className="text-sm font-black text-slate-800 dark:text-slate-200">
@@ -365,7 +365,7 @@ export default function SetoranStatusModal({
  <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300">
  NIS: {item.nis}
  </span>
- <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500 text-white dark:bg-amber-950/80 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60">
  {item.class_name} • {item.unit_name}
  </span>
  </div>
@@ -395,7 +395,7 @@ export default function SetoranStatusModal({
  `Assalamu'alaikum Warahmatullahi Wabarakatuh Ayah/Bunda dari ananda ${item.student_name} (${item.class_name}), kami mengingatkan bahwa ananda belum melakukan setoran hafalan Al-Qur'an hari ini di halaqah. Mohon kiranya dapat dimotivasi dan dipersiapkan hafalannya. Jazakumullah khair.`
  )
  }
- className="inline-flex items-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900 px-3 py-1.5 text-xs font-bold text-amber-800 dark:text-amber-200 transition-colors cursor-pointer shadow-xs"
+ className="inline-flex items-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900 px-3 py-1.5 text-xs font-bold text-amber-800 dark:text-amber-200 transition-colors cursor-pointer shadow-xs"
  title="Kirim pesan pengingat WA ke orang tua"
  >
  <MessageCircle className="size-3.5 text-amber-600 dark:text-amber-400" />

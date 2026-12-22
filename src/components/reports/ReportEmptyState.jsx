@@ -4,7 +4,7 @@ import { FileX, RotateCcw } from 'lucide-react'
 export function ReportEmptyState({ onReset }) {
  return (
  <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-emerald-300 bg-white p-12 text-center dark:border-emerald-800/60 dark:bg-[#1B2433] space-y-4">
- <div className="rounded-full bg-emerald-50 p-4 text-slate-400 dark:bg-emerald-950/40">
+ <div className="rounded-full bg-[#F2FBF7] p-4 text-slate-400 dark:bg-emerald-950/40">
  <FileX className="h-10 w-10" />
  </div>
  <div>

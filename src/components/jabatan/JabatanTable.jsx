@@ -37,7 +37,7 @@ export default function JabatanTable({
               {/* Kode & Nama Jabatan */}
               <td className="px-3 py-3.5">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-200 dark:border-emerald-800 bg-[#F2FBF7] text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
                     <FaSitemap className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
@@ -56,7 +56,7 @@ export default function JabatanTable({
               {/* Level & Unit Sekolah */}
               <td className="px-3 py-3.5">
                 <div className="space-y-1">
-                  <span className="inline-block px-2.5 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80">
+                  <span className="inline-block px-2.5 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-600 dark:bg-emerald-950/40 text-white dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80">
                     Level {item.level_jabatan}: {item.level_label}
                   </span>
                   <p className="text-xs font-bold text-emerald-800 dark:text-emerald-300">{item.satuan_kerja || 'Belum ditentukan'}</p>
@@ -117,7 +117,7 @@ export default function JabatanTable({
                     <button
                       type="button"
                       onClick={() => onRestore && onRestore(item)}
-                      className="p-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-xl border border-emerald-200 bg-[#F2FBF7] text-emerald-600 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 transition-colors cursor-pointer"
                       title="Pulihkan Data"
                     >
                       <FaRedo className="h-4 w-4" />

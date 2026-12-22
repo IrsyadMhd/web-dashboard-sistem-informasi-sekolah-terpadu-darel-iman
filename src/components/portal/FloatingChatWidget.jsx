@@ -280,7 +280,7 @@ export default function FloatingChatWidget() {
 
  {/* Mode Switcher Tabs inside Sub-header Strip */}
  {!isMinimized && (isTeacher || isSuperAdmin || isEmployee || isParent) && (
- <div className="flex items-center gap-1.5 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/90 dark:bg-emerald-950/40 px-3.5 py-2 text-xs font-black shrink-0">
+ <div className="flex items-center gap-1.5 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/40 px-3.5 py-2 text-xs font-black shrink-0">
  <button
  type="button"
  onClick={() => setWidgetMode('employee')}

@@ -24,37 +24,37 @@ const CONFIGS = {
  title: 'Detail Peningkatan & Kinerja Unit Pendidikan',
  subtitle: 'Analisis pertumbuhan jumlah siswa, pegawai, dan rombel per unit',
  icon: TrendingUp,
- badgeColor: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300',
+ badgeColor: 'bg-[#F2FBF7] text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300',
  },
  pegawai_kpi: {
  title: 'Detail KPI & Kinerja Pegawai/Guru',
  subtitle: 'Rekapitulasi SDM, rasio pendidik, dan status kepegawaian seluruh unit',
  icon: UserCheck,
- badgeColor: 'bg-blue-50 text-blue-800 dark:bg-blue-950/50 dark:text-blue-300',
+ badgeColor: 'bg-[#F2FBF7] text-blue-800 dark:bg-blue-950/50 dark:text-blue-300',
  },
  siswa_mobility: {
  title: 'Detail Pergerakan Siswa (Masuk vs Keluar)',
  subtitle: 'Rekapitulasi pendaftaran baru, mutasi masuk, mutasi keluar, dan kelulusan',
  icon: UsersRound,
- badgeColor: 'bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300',
+ badgeColor: 'bg-[#F2FBF7] text-amber-800 dark:bg-amber-950/50 dark:text-amber-300',
  },
  siswa_berprestasi: {
  title: 'Detail & Rekapitulasi Siswa Berprestasi',
  subtitle: 'Daftar capaian prestasi akademik, tahfizh, olahraga, dan seni peserta didik',
  icon: Award,
- badgeColor: 'bg-purple-50 text-purple-800 dark:bg-purple-950/50 dark:text-purple-300',
+ badgeColor: 'bg-[#F2FBF7] text-purple-800 dark:bg-purple-950/50 dark:text-purple-300',
  },
  alumni: {
  title: 'Detail & Rekapitulasi Data Alumni',
  subtitle: 'Rekapitulasi lulusan, status alumni, dan rekam jejak lulusan lintas unit',
  icon: Award,
- badgeColor: 'bg-purple-50 text-purple-800 dark:bg-purple-950/50 dark:text-purple-300',
+ badgeColor: 'bg-[#F2FBF7] text-purple-800 dark:bg-purple-950/50 dark:text-purple-300',
  },
  kelulusan: {
  title: 'Detail & Rekapitulasi Kelulusan Siswa',
  subtitle: 'Daftar kelulusan siswa lintas unit pendidikan terpadu',
  icon: GraduationCap,
- badgeColor: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300',
+ badgeColor: 'bg-[#F2FBF7] text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300',
  },
 }
 
@@ -401,7 +401,7 @@ export function FoundationUnitKpiModal({ type, isOpen, onClose, units = [] }) {
  maxWidth="max-w-4xl"
  title={
  <div className="flex items-center gap-3">
- <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+ <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
  <IconComponent className="h-5 w-5" />
  </div>
  <div>
@@ -422,7 +422,7 @@ export function FoundationUnitKpiModal({ type, isOpen, onClose, units = [] }) {
  <div className="flex items-center gap-2.5">
  <SquircleActionButton
  variant="export"
- label="Export Excel"
+ label="Ekspor Excel"
  onClick={() => setShowExport(true)}
  />
 
@@ -437,7 +437,7 @@ export function FoundationUnitKpiModal({ type, isOpen, onClose, units = [] }) {
  appearance="fill"
  size="sm"
  onClick={onClose}
- className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 px-4 transition-colors duration-200 cursor-pointer ml-1"
+ className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 px-4 transition-colors duration-200 cursor-pointer ml-1"
  >
  Tutup
  </Button>
@@ -447,7 +447,7 @@ export function FoundationUnitKpiModal({ type, isOpen, onClose, units = [] }) {
  >
  <div className="space-y-4">
  {/* Search & Filter Bar */}
- <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-3 dark:border-emerald-800/60 dark:bg-emerald-950/30">
+ <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-emerald-950/30">
  <div className="relative flex-1">
  <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-600 dark:text-emerald-400 z-10" />
  <HeroInput
@@ -499,7 +499,7 @@ export function FoundationUnitKpiModal({ type, isOpen, onClose, units = [] }) {
  type="button"
  onClick={fetchData}
  title="Muat Ulang Data"
- className="inline-flex h-9 w-9 items-center justify-center rounded-xl border-2 border-sky-200 dark:border-sky-800 bg-sky-100 hover:bg-sky-200 text-sky-800 transition dark:bg-sky-950/60 dark:text-sky-200 cursor-pointer"
+ className="inline-flex h-9 w-9 items-center justify-center rounded-xl border-2 border-sky-200 dark:border-sky-800 bg-sky-600 hover:bg-sky-200 text-white transition dark:bg-sky-950/60 dark:text-sky-200 cursor-pointer"
  >
  <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
  </button>
@@ -515,7 +515,7 @@ export function FoundationUnitKpiModal({ type, isOpen, onClose, units = [] }) {
  className={`px-3 py-1 rounded-full text-xs font-extrabold transition-all cursor-pointer ${
  mobilityFilter === 'all'
  ? 'bg-emerald-600 text-white shadow-xs'
- : 'bg-emerald-50 text-slate-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'bg-[#F2FBF7] text-slate-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300'
  }`}
  >
  Semua ({dataList.length})
@@ -526,7 +526,7 @@ export function FoundationUnitKpiModal({ type, isOpen, onClose, units = [] }) {
  className={`px-3 py-1 rounded-full text-xs font-extrabold transition-all cursor-pointer ${
  mobilityFilter === 'masuk'
  ? 'bg-emerald-600 text-white shadow-xs'
- : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'bg-[#F2FBF7] text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300'
  }`}
  >
  🟢 Siswa Masuk ({dataList.filter((i) => getMobilityStatus(i).key === 'masuk').length})
@@ -537,7 +537,7 @@ export function FoundationUnitKpiModal({ type, isOpen, onClose, units = [] }) {
  className={`px-3 py-1 rounded-full text-xs font-extrabold transition-all cursor-pointer ${
  mobilityFilter === 'keluar'
  ? 'bg-red-600 text-white shadow-xs'
- : 'bg-red-50 text-red-700 hover:bg-red-100 dark:bg-red-950/60 dark:text-red-300'
+ : 'bg-[#F2FBF7] text-red-700 hover:bg-red-100 dark:bg-red-950/60 dark:text-red-300'
  }`}
  >
  🔴 Siswa Keluar ({dataList.filter((i) => getMobilityStatus(i).key === 'keluar').length})
@@ -548,7 +548,7 @@ export function FoundationUnitKpiModal({ type, isOpen, onClose, units = [] }) {
  className={`px-3 py-1 rounded-full text-xs font-extrabold transition-all cursor-pointer ${
  mobilityFilter === 'proses'
  ? 'bg-amber-500 text-white shadow-xs'
- : 'bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-950/60 dark:text-amber-300'
+ : 'bg-[#F2FBF7] text-amber-700 hover:bg-amber-100 dark:bg-amber-950/60 dark:text-amber-300'
  }`}
  >
  🟡 Diproses ({dataList.filter((i) => getMobilityStatus(i).key === 'proses').length})
@@ -633,7 +633,7 @@ export function FoundationUnitKpiModal({ type, isOpen, onClose, units = [] }) {
  key={item.id || idx}
  className={
  isKeluar
- ? 'bg-red-50/50 hover:bg-red-100/60 dark:bg-red-950/30 dark:hover:bg-red-950/50 transition-colors'
+ ? 'bg-[#F2FBF7] hover:bg-red-100/60 dark:bg-red-950/30 dark:hover:bg-red-950/50 transition-colors'
  : 'hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors'
  }
  >
@@ -720,7 +720,7 @@ export function FoundationUnitKpiModal({ type, isOpen, onClose, units = [] }) {
  </td>
  <td className="px-4 py-3 text-center font-bold text-slate-700 dark:text-slate-200">{item.tingkat || 'Kota'}</td>
  <td className="px-4 py-3 text-center">
- <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+ <span className="rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white dark:bg-emerald-950/60 dark:text-emerald-300">
  {item.peringkat || item.rank || 'Juara 1'}
  </span>
  </td>

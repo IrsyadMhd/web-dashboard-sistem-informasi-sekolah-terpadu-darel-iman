@@ -44,13 +44,13 @@ const tabs = [
 ]
 
 const tabPastelColors = {
- all: 'bg-emerald-100/90 text-emerald-800 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/70 dark:text-emerald-300 dark:hover:bg-emerald-600',
- announcement: 'bg-blue-100/90 text-blue-800 hover:bg-blue-600 hover:text-white dark:bg-blue-950/70 dark:text-blue-300 dark:hover:bg-blue-600',
- event: 'bg-purple-100/90 text-purple-800 hover:bg-purple-600 hover:text-white dark:bg-purple-950/70 dark:text-purple-300 dark:hover:bg-purple-600',
- news: 'bg-sky-100/90 text-sky-800 hover:bg-sky-500 hover:text-white dark:bg-sky-950/70 dark:text-sky-300 dark:hover:bg-sky-500',
- circular: 'bg-amber-100/90 text-amber-800 hover:bg-amber-500 hover:text-white dark:bg-amber-950/70 dark:text-amber-300 dark:hover:bg-amber-500',
- calendar: 'bg-teal-100/90 text-teal-800 hover:bg-teal-600 hover:text-white dark:bg-teal-950/70 dark:text-teal-300 dark:hover:bg-teal-600',
- gallery: 'bg-rose-100/90 text-rose-800 hover:bg-rose-600 hover:text-white dark:bg-rose-950/70 dark:text-rose-300 dark:hover:bg-rose-600',
+ all: 'bg-[#F2FBF7] text-emerald-800 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/70 dark:text-emerald-300 dark:hover:bg-emerald-600',
+ announcement: 'bg-[#F2FBF7] text-blue-800 hover:bg-blue-600 hover:text-white dark:bg-blue-950/70 dark:text-blue-300 dark:hover:bg-blue-600',
+ event: 'bg-[#F2FBF7] text-purple-800 hover:bg-purple-600 hover:text-white dark:bg-purple-950/70 dark:text-purple-300 dark:hover:bg-purple-600',
+ news: 'bg-[#F2FBF7] text-sky-800 hover:bg-sky-500 hover:text-white dark:bg-sky-950/70 dark:text-sky-300 dark:hover:bg-sky-500',
+ circular: 'bg-[#F2FBF7] text-amber-800 hover:bg-amber-500 hover:text-white dark:bg-amber-950/70 dark:text-amber-300 dark:hover:bg-amber-500',
+ calendar: 'bg-[#F2FBF7] text-teal-800 hover:bg-teal-600 hover:text-white dark:bg-teal-950/70 dark:text-teal-300 dark:hover:bg-teal-600',
+ gallery: 'bg-[#F2FBF7] text-rose-800 hover:bg-rose-600 hover:text-white dark:bg-rose-950/70 dark:text-rose-300 dark:hover:bg-rose-600',
 }
 
 const typeLabels = Object.fromEntries(tabs.map(([id, label]) => [id, label]))
@@ -58,49 +58,49 @@ const typeLabels = Object.fromEntries(tabs.map(([id, label]) => [id, label]))
 const categoryThemes = {
  ppdb: {
  borderLeft: 'border-l-4 border-l-emerald-500',
- badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60',
+ badge: 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sm',
  glowHover: 'hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-sm',
  titleHover: 'group-hover:text-emerald-700 dark:group-hover:text-emerald-400',
  },
  kegiatan: {
  borderLeft: 'border-l-4 border-l-purple-500',
- badge: 'bg-purple-100 text-purple-800 dark:bg-purple-950/80 dark:text-purple-300 border-emerald-200/80 dark:border-emerald-800/60',
+ badge: 'bg-purple-600 text-white dark:bg-purple-950/80 dark:text-purple-300 border-emerald-200/80 dark:border-emerald-800/60',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sm',
  glowHover: 'hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-sm',
  titleHover: 'group-hover:text-purple-700 dark:group-hover:text-purple-400',
  },
  akademik: {
  borderLeft: 'border-l-4 border-l-sky-500',
- badge: 'bg-sky-100 text-sky-800 dark:bg-sky-950/80 dark:text-sky-300 border-emerald-200/80 dark:border-emerald-800/60',
+ badge: 'bg-sky-600 text-white dark:bg-sky-950/80 dark:text-sky-300 border-emerald-200/80 dark:border-emerald-800/60',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sky-500/20',
  glowHover: 'hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-sky-500/10',
  titleHover: 'group-hover:text-sky-700 dark:group-hover:text-sky-400',
  },
  prestasi: {
  borderLeft: 'border-l-4 border-l-amber-500',
- badge: 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border-emerald-200/80 dark:border-emerald-800/60',
+ badge: 'bg-amber-500 text-white dark:bg-amber-950/80 dark:text-amber-300 border-emerald-200/80 dark:border-emerald-800/60',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sm',
  glowHover: 'hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-sm',
  titleHover: 'group-hover:text-amber-700 dark:group-hover:text-amber-400',
  },
  ujian: {
  borderLeft: 'border-l-4 border-l-indigo-500',
- badge: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/80 dark:text-indigo-300 border-emerald-200/80 dark:border-emerald-800/60',
+ badge: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border-emerald-200/80 dark:border-emerald-800/60',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sm',
  glowHover: 'hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-sm',
  titleHover: 'group-hover:text-indigo-700 dark:group-hover:text-indigo-400',
  },
  libur: {
  borderLeft: 'border-l-4 border-l-rose-500',
- badge: 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 border-emerald-200/80 dark:border-emerald-800/60',
+ badge: 'bg-rose-600 text-white dark:bg-rose-950/80 dark:text-rose-300 border-emerald-200/80 dark:border-emerald-800/60',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sm',
  glowHover: 'hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-sm',
  titleHover: 'group-hover:text-rose-700 dark:group-hover:text-rose-400',
  },
  umum: {
  borderLeft: 'border-l-4 border-l-teal-500',
- badge: 'bg-teal-100 text-teal-800 dark:bg-teal-950/80 dark:text-teal-300 border-emerald-200/80 dark:border-emerald-800/60',
+ badge: 'bg-teal-600 text-white dark:bg-teal-950/80 dark:text-teal-300 border-emerald-200/80 dark:border-emerald-800/60',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sm',
  glowHover: 'hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-sm',
  titleHover: 'group-hover:text-teal-700 dark:group-hover:text-teal-400',
@@ -120,22 +120,22 @@ const getCategoryTheme = (item) => {
 
 const priorityThemes = {
  mendesak: {
- badge: 'bg-rose-100 text-rose-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:text-rose-300 dark:border-emerald-800/60',
+ badge: 'bg-rose-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:text-rose-300 dark:border-emerald-800/60',
  cardGlow: 'border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:from-rose-950/40 dark:via-slate-900 dark:to-slate-900 shadow-sm hover:border-emerald-300 dark:hover:border-emerald-700',
  topBar: 'bg-white dark:bg-[#1B2433]',
  },
  penting: {
- badge: 'bg-amber-100 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/80 dark:text-amber-300 dark:border-emerald-800/60',
+ badge: 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/80 dark:text-amber-300 dark:border-emerald-800/60',
  cardGlow: 'border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:from-amber-950/40 dark:via-slate-900 dark:to-slate-900 shadow-sm hover:border-emerald-300 dark:hover:border-emerald-700',
  topBar: 'bg-white dark:bg-[#1B2433]',
  },
  akademik: {
- badge: 'bg-blue-100 text-blue-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/80 dark:text-blue-300 dark:border-emerald-800/60',
+ badge: 'bg-blue-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/80 dark:text-blue-300 dark:border-emerald-800/60',
  cardGlow: 'border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:from-sky-950/40 dark:via-slate-900 dark:to-slate-900 shadow-md shadow-sky-500/10 hover:border-emerald-300 dark:hover:border-emerald-700',
  topBar: 'bg-white dark:bg-[#1B2433]',
  },
  umum: {
- badge: 'bg-emerald-100 text-emerald-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60',
+ badge: 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60',
  cardGlow: 'border border-emerald-200/80 dark:border-emerald-800/80 bg-white dark:bg-[#1B2433] dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-900 shadow-sm hover:border-emerald-300 dark:hover:border-emerald-700',
  topBar: 'bg-white dark:bg-[#1B2433]',
  },
@@ -148,7 +148,7 @@ function Skeletons() {
  return (
  <div className="grid gap-3.5">
  {[1, 2, 3].map((item) => (
- <div key={item} className="h-40 animate-pulse rounded-xl bg-emerald-50 dark:bg-emerald-950/40" />
+ <div key={item} className="h-40 animate-pulse rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40" />
  ))}
  </div>
  )
@@ -156,8 +156,8 @@ function Skeletons() {
 
 function Empty({ label }) {
  return (
- <div className="rounded-xl border-2 border-dashed border-emerald-300 dark:border-emerald-700 bg-emerald-50/20 px-5 py-14 text-center dark:border-emerald-800/60 dark:bg-slate-900/40">
- <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-100/80 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ <div className="rounded-xl border-2 border-dashed border-emerald-300 dark:border-emerald-700 bg-[#F2FBF7] px-5 py-14 text-center dark:border-emerald-800/60 dark:bg-slate-900/40">
+ <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
  <FileText className="h-7 w-7" />
  </div>
  <p className="mt-4 text-sm font-bold text-slate-700 dark:text-slate-200">{label}</p>
@@ -434,8 +434,8 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
  Informasi & Pengumuman Sekolah
  </h2>
  {student?.unit_name && (
- <span className="inline-flex items-center gap-1 rounded-full border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-black text-emerald-800 dark:text-emerald-300">
- <School className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+ <span className="inline-flex items-center gap-1 rounded-full border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-600 px-2.5 py-0.5 text-xs font-black text-white dark:text-emerald-300">
+ <School className="h-3 w-3 text-white dark:text-emerald-400" />
  {student.unit_name}
  </span>
  )}
@@ -454,7 +454,7 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
  prefixIcon={<Bookmark className="h-3.5 w-3.5" />}
  className={`font-black rounded-xl transition-all ${
  savedOnly
- ? 'bg-amber-100 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-200'
+ ? 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-200'
  : 'bg-white text-slate-700 border-emerald-200/80 hover:bg-amber-50 hover:text-amber-700 dark:bg-slate-800 dark:text-slate-200 dark:border-emerald-700/80'
  }`}
  >
@@ -503,8 +503,8 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
  {!!importantItems.length && (
  <section aria-labelledby="important-title" className="space-y-3">
  <div className="flex items-center gap-2">
- <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-400">
- <Star className="h-4 w-4 fill-amber-500 text-amber-500" />
+ <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-400">
+ <Star className="h-4 w-4 fill-amber-500 text-white" />
  </span>
  <h2 id="important-title" className="text-base font-black text-slate-900 dark:text-white">
  Informasi Penting Unit ({student?.unit_name || 'Sekolah Terpadu'})
@@ -533,7 +533,7 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
  </span>
  </div>
  {!item.is_read && (
- <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-black text-rose-700 dark:bg-rose-950 dark:text-rose-300">
+ <span className="inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-black text-white dark:bg-rose-950 dark:text-rose-300">
  <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-pulse" />
  Baru
  </span>
@@ -639,7 +639,7 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
       <nav
         role="tablist"
         aria-label="Kategori informasi"
-        className="flex w-full items-center gap-1.5 overflow-x-auto no-scrollbar p-1.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs"
+        className="flex w-full items-center gap-1.5 overflow-x-auto no-scrollbar p-1.5 rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/30 border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs"
       >
         {activeTabs.map(([id, label, Icon]) => {
           const isActive = tab === id
@@ -690,7 +690,7 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
  {listing.isLoading ? (
  <Skeletons />
  ) : listing.isError ? (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/70 p-6 text-center dark:border-emerald-800/60 dark:bg-rose-950/30">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-6 text-center dark:border-emerald-800/60 dark:bg-rose-950/30">
  <AlertCircle className="mx-auto h-8 w-8 text-rose-500" />
  <h3 className="mt-3 font-black text-slate-900 dark:text-white">Informasi Tidak Dapat Dimuat</h3>
  <p className="mt-1 text-xs text-slate-500">Terjadi kesalahan saat memuat informasi sekolah.</p>
@@ -732,7 +732,7 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
  {item.priority}
  </span>
  {!item.is_read && (
- <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 px-2.5 py-0.5 text-[10px] font-black text-rose-700 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300">
+ <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-600 px-2.5 py-0.5 text-[10px] font-black text-white dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300">
  <span className="h-2 w-2 rounded-full bg-rose-500 animate-pulse" />
  Belum dibaca
  </span>
@@ -747,7 +747,7 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
  }}
  className={`flex h-8 w-8 items-center justify-center rounded-xl transition-all ${
  item.is_bookmarked
- ? 'bg-amber-100 text-amber-700 hover:bg-amber-200 dark:bg-amber-950 dark:text-amber-300'
+ ? 'bg-amber-500 text-white hover:bg-amber-200 dark:bg-amber-950 dark:text-amber-300'
  : 'text-slate-400 hover:bg-emerald-50 hover:text-emerald-700 hover:text-slate-600 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300'
  }`}
  title={item.is_bookmarked ? 'Hapus simpan' : 'Simpan informasi'}
@@ -769,21 +769,21 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
 
  {/* Metadata Badges */}
  <div className="mt-3.5 flex flex-wrap items-center gap-2 text-xs font-bold">
- <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-700/80">
- <School className="h-3 w-3 text-emerald-600" />
+ <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-white dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-700/80">
+ <School className="h-3 w-3 text-white" />
  {item.education_unit}
  </span>
- <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-700/80">
+ <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-white dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-700/80">
  <Users className="h-3 w-3 text-slate-500" />
  {item.audience}
  </span>
- <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-700/80">
+ <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-white dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-700/80">
  <CalendarDays className="h-3 w-3 text-teal-600" />
  {formatDate(item.published_at)}
  </span>
  {item.attachments?.length > 0 && (
- <span className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2.5 py-1 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60">
- <Paperclip className="h-3 w-3 text-blue-600" />
+ <span className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1 text-white dark:bg-blue-950 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <Paperclip className="h-3 w-3 text-white" />
  {item.attachments.length} lampiran
  </span>
  )}
@@ -828,7 +828,7 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
  {/* AGENDA MENDATANG */}
  <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-5 shadow-sm dark:border-emerald-800/60 dark:bg-slate-900">
  <div className="flex items-center gap-2.5 mb-3.5 pb-3 border-b border-emerald-200/80 dark:border-emerald-800/60">
- <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 shadow-xs dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 shadow-sm">
+ <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2FBF7] border border-emerald-200/80 text-emerald-700 shadow-xs dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 shadow-sm">
  <CalendarDays className="h-4 w-4" />
  </span>
  <div>
@@ -962,11 +962,11 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
  <AlertCircle className="h-3 w-3" />
  {detail.priority}
  </span>
- <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:border-emerald-700/80 dark:bg-emerald-950/40 dark:text-emerald-300">
- <School className="h-3 w-3 text-emerald-600" />
+ <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white dark:border-emerald-700/80 dark:bg-emerald-950/40 dark:text-emerald-300">
+ <School className="h-3 w-3 text-white" />
  {detail.education_unit}
  </span>
- <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:border-emerald-700/80 dark:bg-emerald-950/40 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white dark:border-emerald-700/80 dark:bg-emerald-950/40 dark:text-emerald-300">
  <Users className="h-3 w-3 text-teal-600" />
  {detail.audience}
  </span>
@@ -997,7 +997,7 @@ export default function SchoolInformationWorkspace({ studentId, student, embedde
  href={file.url}
  target="_blank"
  rel="noreferrer"
- className="flex min-h-11 items-center gap-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/30 px-4 text-xs font-bold hover:bg-emerald-50 dark:border-emerald-700/80 dark:bg-slate-800 transition-all"
+ className="flex min-h-11 items-center gap-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] px-4 text-xs font-bold hover:bg-emerald-50 dark:border-emerald-700/80 dark:bg-slate-800 transition-all"
  >
  <Download className="h-4 w-4 text-emerald-600" />
  {file.name || `Lampiran ${index + 1}`}

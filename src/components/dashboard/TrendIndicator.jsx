@@ -8,10 +8,10 @@ export default function TrendIndicator({ value, type = 'neutral', text = '' }) {
  let Icon = Minus
 
  if (type === 'up') {
- badgeStyle = 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/60'
+ badgeStyle = 'bg-[#F2FBF7] text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/60'
  Icon = TrendingUp
  } else if (type === 'down') {
- badgeStyle = 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-400 border border-emerald-200/80 dark:border-emerald-800/60'
+ badgeStyle = 'bg-[#F2FBF7] text-rose-700 dark:bg-rose-950/50 dark:text-rose-400 border border-emerald-200/80 dark:border-emerald-800/60'
  Icon = TrendingDown
  }
 

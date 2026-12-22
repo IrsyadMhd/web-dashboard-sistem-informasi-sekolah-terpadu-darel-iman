@@ -159,9 +159,9 @@ export default function ParentWorshipInputWorkspace({ studentId }) {
  <div>
  <div className="flex flex-wrap items-center gap-2">
  <span
- className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10.5px] bg-purple-500/20 border border-emerald-200/80 dark:border-emerald-800/60 text-purple-800 dark:text-purple-300"
+ className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10.5px] bg-purple-600 border border-emerald-200/80 dark:border-emerald-800/60 text-white dark:text-purple-300"
  >
- <Sparkles className="h-3 w-3 text-purple-600 mr-1 inline" />
+ <Sparkles className="h-3 w-3 text-white mr-1 inline" />
  Ibadah Rumah
  </span>
  {periodLabel && (
@@ -173,7 +173,7 @@ export default function ParentWorshipInputWorkspace({ studentId }) {
  )}
  {programLabel && (
  <span
- className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-black text-[10px] bg-violet-100 text-violet-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950 dark:text-violet-300 dark:border-emerald-800/60"
+ className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-black text-[10px] bg-violet-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950 dark:text-violet-300 dark:border-emerald-800/60"
  >
  {programLabel}
  </span>
@@ -213,8 +213,8 @@ export default function ParentWorshipInputWorkspace({ studentId }) {
  className={cn(
  'flex items-start gap-2.5 rounded-xl p-3.5 text-xs font-semibold',
  submitFeedback.type === 'success'
- ? 'bg-emerald-50 text-emerald-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-200 dark:border-emerald-800/60'
- : 'bg-rose-50 text-rose-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:text-rose-200 dark:border-emerald-800/60'
+ ? 'bg-[#F2FBF7] text-emerald-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-200 dark:border-emerald-800/60'
+ : 'bg-[#F2FBF7] text-rose-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:text-rose-200 dark:border-emerald-800/60'
  )}
  >
  {submitFeedback.type === 'success' ? (
@@ -237,7 +237,7 @@ export default function ParentWorshipInputWorkspace({ studentId }) {
 
  {/* Non-Editable Notice */}
  {!isEditable && (
- <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/60 p-3.5 text-xs text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-200">
+ <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 text-xs text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-200">
  <Info className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
  <span>
  {context?.header_status && context.header_status !== 'draft'
@@ -277,10 +277,10 @@ export default function ParentWorshipInputWorkspace({ studentId }) {
  {item.verification_status && (
  <span
  className={cn(
- 'shrink-0 font-extrabold text-[9px]',
+ 'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 shrink-0 font-extrabold text-[9px]',
  item.verification_status === 'verified'
- ? 'bg-emerald-100 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
- : 'bg-amber-100 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+ : 'bg-amber-500 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
  )}
  >
  {item.verification_status === 'verified'

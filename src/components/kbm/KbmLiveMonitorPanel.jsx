@@ -136,7 +136,7 @@ export default function KbmLiveMonitorPanel({
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-full text-[11px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300">
+            <span className="px-2.5 py-1 rounded-full text-[11px] font-black bg-emerald-600 text-white border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300">
               Kepatuhan KBM: {summary.kbm_compliance_rate ?? 0}%
             </span>
             <button
@@ -151,7 +151,7 @@ export default function KbmLiveMonitorPanel({
         </div>
 
         {/* Summary Chips + Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
           {[
             { key: 'all', label: `Semua (${sessions.length})` },
             { key: 'late_no_show', label: `Belum >15m (${summary.late_no_show || 0})`, danger: true },
@@ -211,7 +211,7 @@ export default function KbmLiveMonitorPanel({
           <AppEmptyState
             title="Tidak Ada Jadwal KBM"
             description="Tidak ada jadwal KBM pada kategori atau kata kunci pencarian ini."
-            actionLabel={searchQuery || statusFilter !== 'all' ? 'Reset Filter' : undefined}
+            actionLabel={searchQuery || statusFilter !== 'all' ? 'Atur Ulang Filter' : undefined}
             onAction={searchQuery || statusFilter !== 'all' ? () => { setSearchQuery(''); setStatusFilter('all') } : undefined}
           />
         ) : (
@@ -226,7 +226,7 @@ export default function KbmLiveMonitorPanel({
                   key={sess.id}
                   className={`rounded-2xl border-2 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all ${
                     isLateNoShow || isMissed
-                      ? 'border-rose-300 bg-rose-50/50 dark:border-rose-700/70 dark:bg-rose-950/20'
+                      ? 'border-rose-300 bg-[#F2FBF7] dark:border-rose-700/70 dark:bg-rose-950/20'
                       : 'border-[#b6f6d9] bg-white dark:border-emerald-800/70 dark:bg-slate-900/50'
                   }`}
                 >
@@ -240,12 +240,12 @@ export default function KbmLiveMonitorPanel({
                         {sess.class_name}
                       </span>
                       {sess.unit_name && (
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300">
                           {sess.unit_name}
                         </span>
                       )}
                       {(isLateNoShow || isMissed) && (
-                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-black ${sess.gate_checked_in ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-200 border border-amber-300 dark:border-amber-700/70' : 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-200 border border-rose-300 dark:border-rose-700/70'}`}>
+                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-black ${sess.gate_checked_in ? 'bg-amber-500 text-white dark:bg-amber-950/70 dark:text-amber-200 border border-amber-300 dark:border-amber-700/70' : 'bg-rose-600 text-white dark:bg-rose-950/80 dark:text-rose-200 border border-rose-300 dark:border-rose-700/70'}`}>
                           {sess.gate_checked_in ? 'Sudah di Sekolah (Belum ke Kelas)' : 'Belum Absen Gerbang'}
                         </span>
                       )}
@@ -271,23 +271,23 @@ export default function KbmLiveMonitorPanel({
                         <AlertTriangle className="size-3" /> Belum Masuk ({sess.elapsed_minutes || 15}m)
                       </span>
                     ) : isMissed ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-rose-100 text-rose-800 border border-rose-300 dark:bg-rose-950/80 dark:text-rose-200 dark:border-rose-700/70">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-rose-600 text-white border border-rose-300 dark:bg-rose-950/80 dark:text-rose-200 dark:border-rose-700/70">
                         <UserX className="size-3" /> Jam Kosong
                       </span>
                     ) : isExcused ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-950/80 dark:text-amber-200 dark:border-amber-700/70">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-amber-500 text-white border border-amber-300 dark:bg-amber-950/80 dark:text-amber-200 dark:border-amber-700/70">
                         Guru Izin
                       </span>
                     ) : isSubstituted ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-violet-100 text-violet-800 border border-violet-300 dark:bg-violet-950/80 dark:text-violet-200 dark:border-violet-700/70">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-violet-600 text-white border border-violet-300 dark:bg-violet-950/80 dark:text-violet-200 dark:border-violet-700/70">
                         <Users className="size-3" /> Digantikan
                       </span>
                     ) : sess.status === 'completed' ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-200 dark:border-emerald-700/70">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-600 text-white border border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-200 dark:border-emerald-700/70">
                         <CheckCircle2 className="size-3" /> Selesai
                       </span>
                     ) : sess.is_ongoing ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-sky-100 text-sky-800 border border-sky-300 dark:bg-sky-950/80 dark:text-sky-200 dark:border-sky-700/70">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-sky-600 text-white border border-sky-300 dark:bg-sky-950/80 dark:text-sky-200 dark:border-sky-700/70">
                         <UserCheck className="size-3" /> {sess.late_minutes >= 15 ? `KBM (Telat +${sess.late_minutes}m)` : 'Sedang KBM'}
                       </span>
                     ) : (
@@ -348,7 +348,7 @@ export default function KbmLiveMonitorPanel({
             </div>
 
             <div className="p-5 space-y-4">
-              <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80">
+              <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80">
                 <button
                   type="button"
                   onClick={() => setActionType('substitute')}

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "audit:ui": "node scripts/audit-ui-gate.mjs",
     "lint": "oxlint",
     "test": "playwright test",
     "preview": "vite preview"

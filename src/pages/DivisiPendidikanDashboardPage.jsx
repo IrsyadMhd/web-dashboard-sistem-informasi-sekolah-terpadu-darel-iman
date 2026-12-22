@@ -155,9 +155,9 @@ const WORKSPACE_MODULES = [
  },
  {
  key: 'revisi-laporan',
- label: 'Review Laporan',
- fullTitle: 'Review Laporan Bulanan Kepala Sekolah',
- tag: 'AUDIT',
+ label: 'Tinjauan Laporan',
+ fullTitle: 'Tinjauan Laporan Bulanan Kepala Sekolah',
+ tag: 'TINJAUAN',
  icon: FileCheck,
  tone: 'rose',
  subtext: 'Verifikasi, catatan perbaikan, dan persetujuan laporan bulanan kepsek',
@@ -174,81 +174,81 @@ const WORKSPACE_MODULES = [
  {
  key: 'supervisi-disiplin',
  label: 'Supervisi Disiplin',
- fullTitle: 'Supervisi Kepatuhan Tata Tertib & Benchmarking Lintas Unit',
+ fullTitle: 'Supervisi Kepatuhan Tata Tertib & Pembandingan Lintas Unit',
  tag: 'DISIPLIN',
  icon: Scale,
  tone: 'emerald',
- subtext: 'Benchmarking rasio kepatuhan adab santri, audit penanganan SP, dan 4 kluster tata tertib TU',
+ subtext: 'Pembandingan rasio kepatuhan adab santri, audit penanganan SP, dan 4 kluster tata tertib TU',
  },
 ]
 
 const MODULE_THEMES = {
  emerald: {
- inactive: 'bg-emerald-50/90 hover:bg-emerald-100/90 text-emerald-950 border-emerald-300/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/60 shadow-xs shadow-sm',
+ inactive: 'bg-[#F2FBF7] hover:bg-emerald-100/90 text-emerald-950 border-emerald-300/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/60 shadow-xs shadow-sm',
  iconInactive: 'text-emerald-600 dark:text-emerald-400',
- iconBgInactive: 'bg-emerald-100/80 dark:bg-emerald-900/60',
+ iconBgInactive: 'bg-[#F2FBF7] dark:bg-emerald-900/60',
  active: 'bg-[#059669] hover:bg-[#047857] text-white dark:bg-[#18A972] dark:hover:bg-[#059669] dark:text-white ring-2 ring-emerald-400 shadow-sm scale-[1.02]',
- badgeInactive: 'bg-emerald-200/70 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800/60',
+ badgeInactive: 'bg-emerald-600 text-white dark:bg-emerald-900/80 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800/60',
  badgeActive: 'bg-white/25 border border-emerald-200/30',
  topStripe: 'from-emerald-500 via-teal-400 to-emerald-600',
  heroIcon: 'from-emerald-500 via-emerald-600 to-teal-700 shadow-sm',
  },
  purple: {
- inactive: 'bg-purple-50/90 hover:bg-purple-100/90 text-purple-950 border-purple-300/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-purple-950/40 dark:text-purple-200 dark:border-emerald-800/60 dark:hover:bg-purple-900/60 shadow-xs shadow-sm',
+ inactive: 'bg-[#F2FBF7] hover:bg-purple-100/90 text-purple-950 border-purple-300/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-purple-950/40 dark:text-purple-200 dark:border-emerald-800/60 dark:hover:bg-purple-900/60 shadow-xs shadow-sm',
  iconInactive: 'text-purple-600 dark:text-purple-400',
- iconBgInactive: 'bg-purple-100/80 dark:bg-purple-900/60',
+ iconBgInactive: 'bg-[#F2FBF7] dark:bg-purple-900/60',
  active: 'bg-purple-600 hover:bg-purple-700 text-white ring-2 ring-purple-400 shadow-sm scale-[1.02]',
- badgeInactive: 'bg-purple-200/70 text-purple-900 dark:bg-purple-900/80 dark:text-purple-200 border border-emerald-200/80 dark:border-emerald-800/60',
+ badgeInactive: 'bg-purple-600 text-white dark:bg-purple-900/80 dark:text-purple-200 border border-emerald-200/80 dark:border-emerald-800/60',
  badgeActive: 'bg-white/25 border border-emerald-200/30',
  topStripe: 'from-purple-500 via-violet-400 to-indigo-600',
  heroIcon: 'from-purple-500 via-violet-600 to-indigo-700 shadow-sm',
  },
  amber: {
- inactive: 'bg-amber-50/90 hover:bg-amber-100/90 text-amber-950 border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-amber-950/40 dark:text-amber-200 dark:border-emerald-800/60 dark:hover:bg-amber-900/60 shadow-xs shadow-sm',
+ inactive: 'bg-[#F2FBF7] hover:bg-amber-100/90 text-amber-950 border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-amber-950/40 dark:text-amber-200 dark:border-emerald-800/60 dark:hover:bg-amber-900/60 shadow-xs shadow-sm',
  iconInactive: 'text-amber-600 dark:text-amber-400',
- iconBgInactive: 'bg-amber-100/80 dark:bg-amber-900/60',
+ iconBgInactive: 'bg-[#F2FBF7] dark:bg-amber-900/60',
  active: 'bg-white dark:bg-card-dark ring-2 ring-amber-400 shadow-sm scale-[1.02]',
- badgeInactive: 'bg-amber-200/70 text-amber-900 dark:bg-amber-900/80 dark:text-amber-200 border border-emerald-200/80 dark:border-emerald-800/60',
+ badgeInactive: 'bg-amber-500 text-white dark:bg-amber-900/80 dark:text-amber-200 border border-emerald-200/80 dark:border-emerald-800/60',
  badgeActive: 'bg-white/25 border border-emerald-200/30',
  topStripe: 'from-amber-500 via-orange-400 to-amber-600',
  heroIcon: 'from-amber-500 via-orange-600 to-amber-700 shadow-sm',
  },
  sky: {
- inactive: 'bg-sky-50/90 hover:bg-sky-100/90 text-sky-950 border-sky-300/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-sky-950/40 dark:text-sky-200 dark:border-emerald-800/60 dark:hover:bg-sky-900/60 shadow-xs shadow-sky-500/5',
+ inactive: 'bg-[#F2FBF7] hover:bg-sky-100/90 text-sky-950 border-sky-300/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-sky-950/40 dark:text-sky-200 dark:border-emerald-800/60 dark:hover:bg-sky-900/60 shadow-xs shadow-sky-500/5',
  iconInactive: 'text-sky-600 dark:text-sky-400',
- iconBgInactive: 'bg-sky-100/80 dark:bg-sky-900/60',
+ iconBgInactive: 'bg-[#F2FBF7] dark:bg-sky-900/60',
  active: 'bg-white dark:bg-card-dark ring-2 ring-sky-400 shadow-md shadow-sky-500/35 scale-[1.02]',
- badgeInactive: 'bg-sky-200/70 text-sky-900 dark:bg-sky-900/80 dark:text-sky-200 border border-emerald-200/80 dark:border-emerald-800/60',
+ badgeInactive: 'bg-sky-600 text-white dark:bg-sky-900/80 dark:text-sky-200 border border-emerald-200/80 dark:border-emerald-800/60',
  badgeActive: 'bg-white/25 border border-emerald-200/30',
  topStripe: 'from-sky-500 via-blue-400 to-indigo-600',
  heroIcon: 'from-sky-500 via-blue-600 to-indigo-700 shadow-sky-600/30',
  },
  pink: {
- inactive: 'bg-pink-50/90 hover:bg-pink-100/90 text-pink-950 border-pink-300/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-pink-950/40 dark:text-pink-200 dark:border-emerald-800/60 dark:hover:bg-pink-900/60 shadow-xs shadow-pink-500/5',
+ inactive: 'bg-[#F2FBF7] hover:bg-pink-100/90 text-pink-950 border-pink-300/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-pink-950/40 dark:text-pink-200 dark:border-emerald-800/60 dark:hover:bg-pink-900/60 shadow-xs shadow-pink-500/5',
  iconInactive: 'text-pink-600 dark:text-pink-400',
- iconBgInactive: 'bg-pink-100/80 dark:bg-pink-900/60',
+ iconBgInactive: 'bg-[#F2FBF7] dark:bg-pink-900/60',
  active: 'bg-white dark:bg-card-dark ring-2 ring-pink-400 shadow-md shadow-pink-500/35 scale-[1.02]',
- badgeInactive: 'bg-pink-200/70 text-pink-900 dark:bg-pink-900/80 dark:text-pink-200 border border-emerald-200/80 dark:border-emerald-800/60',
+ badgeInactive: 'bg-pink-600 text-white dark:bg-pink-900/80 dark:text-pink-200 border border-emerald-200/80 dark:border-emerald-800/60',
  badgeActive: 'bg-white/25 border border-emerald-200/30',
  topStripe: 'from-pink-500 via-rose-400 to-red-500',
  heroIcon: 'from-pink-500 via-rose-600 to-red-600 shadow-pink-600/30',
  },
  rose: {
- inactive: 'bg-rose-50/90 hover:bg-rose-100/90 text-rose-950 border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-rose-950/40 dark:text-rose-200 dark:border-emerald-800/60 dark:hover:bg-rose-900/60 shadow-xs shadow-sm',
+ inactive: 'bg-[#F2FBF7] hover:bg-rose-100/90 text-rose-950 border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-rose-950/40 dark:text-rose-200 dark:border-emerald-800/60 dark:hover:bg-rose-900/60 shadow-xs shadow-sm',
  iconInactive: 'text-rose-600 dark:text-rose-400',
- iconBgInactive: 'bg-rose-100/80 dark:bg-rose-900/60',
+ iconBgInactive: 'bg-[#F2FBF7] dark:bg-rose-900/60',
  active: 'bg-white dark:bg-card-dark ring-2 ring-rose-400 shadow-sm scale-[1.02]',
- badgeInactive: 'bg-rose-200/70 text-rose-900 dark:bg-rose-900/80 dark:text-rose-200 border border-emerald-200/80 dark:border-emerald-800/60',
+ badgeInactive: 'bg-rose-600 text-white dark:bg-rose-900/80 dark:text-rose-200 border border-emerald-200/80 dark:border-emerald-800/60',
  badgeActive: 'bg-white/25 border border-emerald-200/30',
  topStripe: 'from-rose-500 via-red-400 to-rose-600',
  heroIcon: 'from-rose-500 via-rose-600 to-red-700 shadow-sm',
  },
  cyan: {
- inactive: 'bg-cyan-50/90 hover:bg-cyan-100/90 text-cyan-950 border-cyan-300/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-cyan-950/40 dark:text-cyan-200 dark:border-emerald-800/60 dark:hover:bg-cyan-900/60 shadow-xs shadow-cyan-500/5',
+ inactive: 'bg-[#F2FBF7] hover:bg-cyan-100/90 text-cyan-950 border-cyan-300/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 dark:bg-cyan-950/40 dark:text-cyan-200 dark:border-emerald-800/60 dark:hover:bg-cyan-900/60 shadow-xs shadow-cyan-500/5',
  iconInactive: 'text-cyan-600 dark:text-cyan-400',
- iconBgInactive: 'bg-cyan-100/80 dark:bg-cyan-900/60',
+ iconBgInactive: 'bg-[#F2FBF7] dark:bg-cyan-900/60',
  active: 'bg-white dark:bg-card-dark ring-2 ring-cyan-400 shadow-md shadow-cyan-500/35 scale-[1.02]',
- badgeInactive: 'bg-cyan-200/70 text-cyan-900 dark:bg-cyan-900/80 dark:text-cyan-200 border border-emerald-200/80 dark:border-emerald-800/60',
+ badgeInactive: 'bg-cyan-600 text-white dark:bg-cyan-900/80 dark:text-cyan-200 border border-emerald-200/80 dark:border-emerald-800/60',
  badgeActive: 'bg-white/25 border border-emerald-200/30',
  topStripe: 'from-teal-500 via-cyan-400 to-blue-500',
  heroIcon: 'from-teal-500 via-cyan-600 to-blue-700 shadow-cyan-600/30',
@@ -261,8 +261,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -277,8 +277,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -293,8 +293,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -309,8 +309,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -325,8 +325,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -341,8 +341,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -357,8 +357,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -373,8 +373,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -389,8 +389,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -405,8 +405,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -421,8 +421,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -573,7 +573,7 @@ export default function DivisiPendidikanDashboardPage() {
  const moduleOptions = useMemo(() => [
  {
  value: '',
- label: 'Ringkasan Dashboard Saja (Tutup Workspace)',
+ label: 'Ringkasan Dashboard Saja (Tutup Panel Kerja)',
  subtext: 'Tutup panel modul dan kembali ke ringkasan KPI utama',
  },
  ...WORKSPACE_MODULES.map((m) => ({
@@ -634,7 +634,7 @@ export default function DivisiPendidikanDashboardPage() {
           <HeroUiHeader
             icon={GraduationCap}
             title="Dashboard Divisi Pendidikan"
-            tag={{ text: 'Pengawasan Akademik SIT', icon: ShieldCheck }}
+            tag={{ text: 'Pengawasan Akademik Sekolah', icon: ShieldCheck }}
             description="Pusat analisis kinerja kurikulum, pemantauan unit pendidikan, rasio SDM/Siswa, dan pengawasan pelaporan akademik terpadu."
             actions={
               <div className="flex items-center gap-2">
@@ -644,7 +644,7 @@ export default function DivisiPendidikanDashboardPage() {
                     onClick={() => fetchDashboard(selectedUnit)}
                     disabled={loading}
                     aria-label="Segarkan Data Monitoring"
-                    className="size-9 flex items-center justify-center p-0 rounded-xl border border-emerald-300 dark:border-emerald-700/80 bg-emerald-100/80 hover:bg-emerald-200/80 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 shadow-xs transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+                    className="size-9 flex items-center justify-center p-0 rounded-xl border border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] hover:bg-emerald-200/80 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 shadow-xs transition-all active:scale-95 cursor-pointer disabled:opacity-50"
                   >
                     <RefreshCw className={loading ? "size-4 animate-spin text-emerald-700 dark:text-emerald-300" : "size-4 text-emerald-700 dark:text-emerald-300"} />
                   </button>
@@ -661,7 +661,7 @@ export default function DivisiPendidikanDashboardPage() {
  >
  <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
  <div className="flex items-center gap-2.5">
- <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-700 dark:bg-emerald-950/60 dark:border-emerald-700/80 dark:text-emerald-300 shadow-sm">
+ <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 text-emerald-700 dark:bg-emerald-950/60 dark:border-emerald-700/80 dark:text-emerald-300 shadow-sm">
  <Building2 className="h-4.5 w-4.5" />
  </div>
  <div>
@@ -671,8 +671,8 @@ export default function DivisiPendidikanDashboardPage() {
  </h3>
  <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-extrabold border ${
  selectedUnitFilter
- ? 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
- : 'bg-teal-100 text-teal-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950 dark:text-teal-300 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+ : 'bg-teal-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950 dark:text-teal-300 dark:border-emerald-800/60'
  }`}>
  {selectedUnitFilter
  ? (allUnits.find((u) => String(u.id) === String(selectedUnitFilter))?.name || 'Unit Terpilih')
@@ -681,7 +681,7 @@ export default function DivisiPendidikanDashboardPage() {
  </div>
  <p className="text-xs text-slate-500 dark:text-slate-400">
  {canSelectUnit
- ? 'Pilih unit pendidikan spesifik atau tampilkan rekap agregat seluruh unit SIT.'
+ ? 'Pilih unit pendidikan spesifik atau tampilkan rekap agregat seluruh unit pendidikan.'
  : 'Akses terbatas sesuai wewenang unit pendidikan Anda.'}
  </p>
  </div>
@@ -700,7 +700,7 @@ export default function DivisiPendidikanDashboardPage() {
  }}
  disabled={!canSelectUnit}
  options={[
- { value: '', label: 'Semua Unit Pendidikan', subtext: 'Agregat seluruh unit pendidikan SIT' },
+ { value: '', label: 'Semua Unit Pendidikan', subtext: 'Agregat seluruh unit pendidikan' },
  ...allUnits.map((u) => ({
  value: String(u.id),
  label: u.name || u.nama,
@@ -747,7 +747,7 @@ export default function DivisiPendidikanDashboardPage() {
  <ModernKpiCard
  title="Total Guru Pengajar"
  value={formatNumber(kpis.total_guru?.total)}
- subtext="Tenaga pendidik SIT"
+ subtext="Tenaga pendidik aktif"
  icon={GraduationCap}
  tone="purple"
  tag="GURU"
@@ -765,10 +765,10 @@ export default function DivisiPendidikanDashboardPage() {
  <ModernKpiCard
  title="Laporan Belum Masuk"
  value={formatNumber(kpis.laporan_bulanan_belum?.total)}
- subtext="Menunggu submission unit"
+ subtext="Menunggu pengajuan unit"
  icon={AlertCircle}
  tone="rose"
- tag="PENDING"
+ tag="MENUNGGU"
  onClick={() => handleKpiCardClick('laporan_bulanan_belum')}
  />
  <ModernKpiCard
@@ -807,7 +807,7 @@ export default function DivisiPendidikanDashboardPage() {
  {context.semester?.nama ? (/^semester\b/i.test(context.semester.nama) ? context.semester.nama : `Semester ${context.semester.nama}`) : 'Semester Ganjil'}
  </AppBadge>
  <AppBadge variant="purple" size="sm">
- Scope: Pengawasan Akademik
+ Cakupan: Pengawasan Akademik
  </AppBadge>
  <AppBadge variant={selectedUnitFilter ? 'emerald' : 'sky'} size="sm">
  {selectedUnitFilter
@@ -826,7 +826,7 @@ export default function DivisiPendidikanDashboardPage() {
  value={activeWorkspaceTab || ''}
  onChange={(val) => handleSelectTab(val)}
  options={moduleOptions}
- placeholder="Pilih Modul Workspace..."
+ placeholder="Pilih Modul Kerja..."
  icon={LayoutGrid}
  searchable={true}
  allowClear={true}
@@ -849,7 +849,7 @@ export default function DivisiPendidikanDashboardPage() {
  className="inline-flex items-center gap-1 text-xs font-extrabold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
  >
  <X className="size-3" />
- Tutup Panel Workspace
+ Tutup Panel Kerja
  </button>
  )}
  </div>
@@ -868,13 +868,13 @@ export default function DivisiPendidikanDashboardPage() {
  cyan: 'bg-cyan-600 shadow-sm',
  }
  const badgeByTone = {
- emerald: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
- purple: 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300',
- amber: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
- sky: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
- pink: 'bg-pink-100 text-pink-800 dark:bg-pink-950 dark:text-pink-300',
- rose: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
- cyan: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300',
+ emerald: 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300',
+ purple: 'bg-violet-600 text-white dark:bg-purple-950 dark:text-purple-300',
+ amber: 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300',
+ sky: 'bg-sky-600 text-white dark:bg-sky-950 dark:text-sky-300',
+ pink: 'bg-rose-600 text-white dark:bg-pink-950 dark:text-pink-300',
+ rose: 'bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300',
+ cyan: 'bg-cyan-600 text-white dark:bg-cyan-950 dark:text-cyan-300',
  }
  return (
  <motion.button
@@ -994,7 +994,7 @@ export default function DivisiPendidikanDashboardPage() {
  <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">Rasio SDM (Pegawai & Guru) - Gender</h4>
  <p className="text-xs text-slate-500 dark:text-slate-400">Perbandingan jumlah pegawai Laki-laki dan Perempuan per unit</p>
  </div>
- <span className="rounded-lg bg-emerald-50 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="rounded-lg bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white dark:bg-emerald-950 dark:text-emerald-300">
  SDM
  </span>
  </div>
@@ -1021,7 +1021,7 @@ export default function DivisiPendidikanDashboardPage() {
  <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">Rasio Kesiswaan (Siswa) - Gender</h4>
  <p className="text-xs text-slate-500 dark:text-slate-400">Perbandingan jumlah siswa Laki-laki dan Perempuan per unit</p>
  </div>
- <span className="rounded-lg bg-sky-50 px-2.5 py-0.5 text-[10px] font-extrabold text-sky-700 dark:bg-sky-950 dark:text-sky-300">
+ <span className="rounded-lg bg-sky-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white dark:bg-sky-950 dark:text-sky-300">
  Siswa
  </span>
  </div>

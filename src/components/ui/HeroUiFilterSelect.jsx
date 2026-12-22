@@ -188,7 +188,7 @@ export default function HeroUiFilterSelect({
             {selectedOption ? selectedOption.label : placeholder}
           </span>
           {selectedOption?.badge && (
-            <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-100/90 text-emerald-800 dark:bg-emerald-900/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+            <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-600 text-white dark:bg-emerald-900/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
               {selectedOption.badge}
             </span>
           )}
@@ -256,7 +256,7 @@ export default function HeroUiFilterSelect({
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Ketik untuk mencari..."
-                        className="w-full rounded-xl border border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/30 dark:bg-slate-800 pl-8 pr-2.5 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600 shadow-2xs"
+                        className="w-full rounded-xl border border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-slate-800 pl-8 pr-2.5 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600 shadow-2xs"
                         autoFocus
                       />
                     </div>
@@ -287,7 +287,7 @@ export default function HeroUiFilterSelect({
                             opt.disabled
                               ? 'opacity-40 cursor-not-allowed text-slate-400 dark:text-slate-600'
                               : isSelected
-                                ? 'bg-emerald-100/90 text-emerald-950 font-bold dark:bg-emerald-950/80 dark:text-emerald-200 cursor-pointer'
+                                ? 'bg-[#F2FBF7] text-emerald-950 font-bold dark:bg-emerald-950/80 dark:text-emerald-200 cursor-pointer'
                                 : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-900 dark:text-slate-200 dark:hover:bg-emerald-950/50 dark:hover:text-emerald-200 cursor-pointer'
                           }`}
                         >
@@ -295,7 +295,7 @@ export default function HeroUiFilterSelect({
                             <div className="truncate flex items-center gap-1.5">
                               <span className="truncate">{opt.label}</span>
                               {opt.badge && (
-                                <span className="shrink-0 text-[9.5px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-100/80 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                                <span className="shrink-0 text-[9.5px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
                                   {opt.badge}
                                 </span>
                               )}

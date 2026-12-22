@@ -299,7 +299,7 @@ const PROJECT_DEFAULT_ROLES = [
 const KPI_THEMES = {
   emerald: {
     border: 'border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
-    bg: '!bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70',
+    bg: 'bg-white hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70',
     glow: 'from-emerald-500/20 via-teal-400/15 to-transparent',
     iconBox: '!bg-emerald-600 !text-white shadow-sm dark:!bg-emerald-600 dark:!text-white',
     tag: 'bg-white/90 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-emerald-900/80 dark:text-emerald-200',
@@ -309,7 +309,7 @@ const KPI_THEMES = {
   },
   teal: {
     border: 'border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
-    bg: '!bg-teal-100/90 hover:!bg-teal-200/70 dark:!bg-teal-950/50 dark:hover:!bg-teal-950/70',
+    bg: 'bg-white hover:!bg-teal-200/70 dark:!bg-teal-950/50 dark:hover:!bg-teal-950/70',
     glow: 'from-teal-500/20 via-cyan-400/15 to-transparent',
     iconBox: '!bg-teal-600 !text-white shadow-sm dark:!bg-teal-600 dark:!text-white',
     tag: 'bg-white/90 text-teal-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-teal-900/80 dark:text-teal-200',
@@ -319,7 +319,7 @@ const KPI_THEMES = {
   },
   blue: {
     border: 'border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
-    bg: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70',
+    bg: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70',
     glow: 'from-blue-500/20 via-indigo-400/15 to-transparent',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     tag: 'bg-white/90 text-sky-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-sky-900/80 dark:text-sky-200',
@@ -329,7 +329,7 @@ const KPI_THEMES = {
   },
   amber: {
     border: 'border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
-    bg: '!bg-amber-100/90 hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70',
+    bg: 'bg-white hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70',
     glow: 'from-amber-500/20 via-orange-400/15 to-transparent',
     iconBox: '!bg-amber-600 !text-white shadow-sm dark:!bg-amber-600 dark:!text-white',
     tag: 'bg-white/90 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-amber-900/80 dark:text-amber-200',
@@ -887,7 +887,7 @@ export default function MasterHakAksesPage() {
     if (isPdf) {
       downloadPdfTable({
         title: printTitle,
-        subtitle: `Dareliman Edu - ${foundationName}`,
+        subtitle: `${pengaturan?.application_name || 'Sistem Manajemen Sekolah'} - ${foundationName}`,
         columns,
         rows,
         filename: `rekap_hak_akses_${activeTab}.pdf`,
@@ -895,7 +895,7 @@ export default function MasterHakAksesPage() {
     } else {
       printCleanTable({
         title: printTitle,
-        subtitle: `Dareliman Edu - ${foundationName}`,
+        subtitle: `${pengaturan?.application_name || 'Sistem Manajemen Sekolah'} - ${foundationName}`,
         columns,
         rows,
       })
@@ -1166,10 +1166,10 @@ export default function MasterHakAksesPage() {
                               className={cn(
                                 'inline-flex items-center gap-1.5 rounded-xl px-3 py-1 text-xs font-black border shadow-2xs',
                                 isProtected
-                                  ? 'bg-amber-50 border-emerald-200/80 dark:border-emerald-800/60 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200 dark:border-emerald-800/60'
+                                  ? 'bg-[#F2FBF7] border-emerald-200/80 dark:border-emerald-800/60 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200 dark:border-emerald-800/60'
                                   : isDefault
-                                    ? 'bg-sky-50 border-emerald-200/80 dark:border-emerald-800/60 text-sky-900 dark:bg-sky-950/60 dark:text-sky-200 dark:border-emerald-800/60'
-                                    : 'bg-emerald-50 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/60'
+                                    ? 'bg-[#F2FBF7] border-emerald-200/80 dark:border-emerald-800/60 text-sky-900 dark:bg-sky-950/60 dark:text-sky-200 dark:border-emerald-800/60'
+                                    : 'bg-[#F2FBF7] border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/60'
                               )}
                             >
                               {isProtected ? (
@@ -1401,7 +1401,7 @@ export default function MasterHakAksesPage() {
                                 {(role.permissions || []).slice(0, 3).map((p) => (
                                   <span
                                     key={p}
-                                    className="rounded-full bg-emerald-50 dark:bg-emerald-950/60 border-2 border-emerald-300 dark:border-emerald-800/80 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:text-emerald-300"
+                                    className="rounded-full bg-emerald-600 dark:bg-emerald-950/60 border-2 border-emerald-300 dark:border-emerald-800/80 px-2 py-0.5 text-[10px] font-bold text-white dark:text-emerald-300"
                                     title={p}
                                   >
                                     {getPermissionLabel(p)}
@@ -1473,7 +1473,7 @@ export default function MasterHakAksesPage() {
             isLoading={isLoadingPerms}
             isEmpty={!isLoadingPerms && permissionsGrouped.length === 0}
             emptyTitle="Izin Akses Tidak Ditemukan"
-            emptyDescription="Sesuaikan kata kunci pencarian modul atau nama permission."
+            emptyDescription="Sesuaikan kata kunci pencarian menu atau hak akses."
             page={1}
             totalPages={1}
             totalItems={allPerms.length}
@@ -1496,7 +1496,7 @@ export default function MasterHakAksesPage() {
                             {getModulLabel(modulName)}
                           </h2>
                         </div>
-                        <span className="rounded-full bg-emerald-100 dark:bg-emerald-950/80 px-2 py-0.5 text-[10px] font-black text-emerald-800 dark:text-emerald-300">
+                        <span className="rounded-full bg-emerald-600 dark:bg-emerald-950/80 px-2 py-0.5 text-[10px] font-black text-white dark:text-emerald-300">
                           {perms.length}
                         </span>
                       </div>
@@ -1667,7 +1667,7 @@ export default function MasterHakAksesPage() {
           </p>
         </div>
 
-        <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/40 flex items-start gap-2.5 text-xs text-emerald-900 dark:text-emerald-200">
+        <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/40 flex items-start gap-2.5 text-xs text-emerald-900 dark:text-emerald-200">
           <Info className="size-4 text-emerald-700 shrink-0 mt-0.5" />
           <p className="leading-relaxed">
             Perubahan izin pada role ini akan langsung berlaku pada seluruh akun pengguna yang memegang role tersebut saat sesi login berikutnya.
@@ -1714,12 +1714,12 @@ export default function MasterHakAksesPage() {
       >
         {deleteTargetRole && (
           <>
-            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/60 p-3.5 dark:border-emerald-800/60 dark:bg-rose-950/30 text-xs">
+            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-rose-950/30 text-xs">
               <p className="text-rose-600 font-bold">Role yang Akan Dihapus:</p>
               <p className="text-sm font-black text-rose-950 dark:text-rose-100 mt-0.5">{deleteTargetRole?.name}</p>
               <p className="text-slate-500 mt-1">Peran kustom ini akan dihapus dari sistem dan dicabut dari seluruh penugasan.</p>
             </div>
-            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/70 p-3.5 dark:border-emerald-800/60 dark:bg-amber-950/40 flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-200">
+            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-amber-950/40 flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-200">
               <AlertTriangle className="size-4 text-amber-700 shrink-0 mt-0.5" />
               <p className="leading-relaxed">
                 Pastikan tidak ada pengguna aktif yang masih menggunakan role ini sebelum melakukan penghapusan.
@@ -1768,7 +1768,7 @@ export default function MasterHakAksesPage() {
       >
         {deleteTargetPerm && (
           <>
-            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/60 p-3.5 dark:border-emerald-800/60 dark:bg-rose-950/30 text-xs">
+            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-rose-950/30 text-xs">
               <p className="text-rose-600 font-bold">Izin yang Akan Dihapus:</p>
               <p className="text-sm font-black text-rose-950 dark:text-rose-100 mt-0.5">
                 {deleteTargetPerm?.name || deleteTargetPerm}
@@ -1979,13 +1979,13 @@ function RoleFormModal({
       onClose={() => !isSubmitting && onClose()}
       title={isEdit ? 'Ubah Matriks & Kebijakan Role' : 'Tambah Role Akses Dinamis'}
       badge={isEdit ? 'Edit Dinamis' : 'Role Dinamis'}
-      description="Atur cakupan data, halaman awal, izin modul, serta daftar menu sidebar langsung dari database."
+      description="Atur cakupan data, halaman utama, izin menu, serta daftar navigasi secara langsung."
       icon={Shield}
       maxWidth="max-w-4xl"
       disableBackdropClose={isSubmitting}
       hideCloseButton={isSubmitting}
       subHeader={
-        <div className="flex items-center gap-1.5 border-b border-emerald-200/80 bg-emerald-50/80 px-6 py-2.5 dark:border-emerald-700/80 dark:bg-emerald-950/40 overflow-x-auto shadow-md shadow-emerald-500/10">
+        <div className="flex items-center gap-1.5 border-b border-emerald-200/80 bg-[#F2FBF7] px-6 py-2.5 dark:border-emerald-700/80 dark:bg-emerald-950/40 overflow-x-auto shadow-md shadow-emerald-500/10">
           {[
             { id: 'policy', label: '1. Kebijakan & Scope' },
             { id: 'permissions', label: `2. Izin Modul (${selectedPerms.length})` },
@@ -2196,7 +2196,7 @@ function RoleFormModal({
                   />
                   <label htmlFor="role-can-manage-global-access" className="cursor-pointer select-none">
                     <span className="block text-xs font-black text-slate-800 dark:text-slate-100">Pengelola Hak Akses Global</span>
-                    <span className="block text-xs text-slate-500 dark:text-slate-400">Izinkan peran ini mengelola role & permission seluruh sistem.</span>
+                    <span className="block text-xs text-slate-500 dark:text-slate-400">Izinkan peran ini mengatur peran dan hak akses seluruh pengguna.</span>
                   </label>
                 </div>
               )}
@@ -2210,7 +2210,7 @@ function RoleFormModal({
               <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                 <Key className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>Daftar Izin Modul Terpilih:</span>
-                <span className="rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300 px-2 py-0.2 text-[10px] font-black">
+                <span className="rounded-full bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 px-2 py-0.2 text-[10px] font-black">
                   {selectedPerms.length} dari {allPermissions.length}
                 </span>
               </label>
@@ -2276,7 +2276,7 @@ function RoleFormModal({
                       >
                         {isExpanded ? <ChevronDown className="size-3.5 text-slate-500" /> : <ChevronRight className="size-3.5 text-slate-500" />}
                         <span>{getModulLabel(modul)}</span>
-                        <span className="rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 px-1.5 py-0.2 text-[10px] font-extrabold">
+                        <span className="rounded-full bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 px-1.5 py-0.2 text-[10px] font-extrabold">
                           {selectedCountInModul} / {filteredModulPerms.length}
                         </span>
                       </button>
@@ -2300,7 +2300,7 @@ function RoleFormModal({
                               className={cn(
                                 'flex items-start gap-2 rounded-xl p-2 border transition-all cursor-pointer text-xs',
                                 checked
-                                  ? 'bg-emerald-50/70 border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-100'
+                                  ? 'bg-[#F2FBF7] border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-100'
                                   : 'bg-white border-emerald-200/80 text-slate-700 hover:bg-slate-50 dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300'
                               )}
                             >
@@ -2333,7 +2333,7 @@ function RoleFormModal({
 
         {modalTab === 'menus' && (
           <div className="space-y-3">
-            <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30">
+            <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30">
               <div className="flex items-start gap-2.5">
                 <AppCheckbox
                   id="role-use-custom-menu-access"
@@ -2412,7 +2412,7 @@ function RoleFormModal({
                       >
                         {isExpanded ? <ChevronDown className="size-3.5 text-slate-500" /> : <ChevronRight className="size-3.5 text-slate-500" />}
                         <span>{mod.name}</span>
-                        <span className="rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 px-1.5 py-0.2 text-[10px] font-extrabold">
+                        <span className="rounded-full bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 px-1.5 py-0.2 text-[10px] font-extrabold">
                           {selectedCount} / {menus.length}
                         </span>
                       </button>
@@ -2439,7 +2439,7 @@ function RoleFormModal({
                               className={cn(
                                 'flex items-start gap-2 rounded-xl p-2 border transition-all cursor-pointer text-xs',
                                 checked
-                                  ? 'bg-emerald-50/70 border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-100'
+                                  ? 'bg-[#F2FBF7] border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-100'
                                   : 'bg-white border-emerald-200/80 text-slate-700 hover:bg-slate-50 dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300'
                               )}
                             >
@@ -2512,7 +2512,7 @@ function PermissionFormModal({ isOpen, onClose, onSubmit, isSubmitting = false }
       onClose={() => !isSubmitting && onClose()}
       title="Tambah Izin Akses Granular"
       badge="Izin Baru"
-      description="Daftarkan permission baru ke sistem"
+      description="Daftarkan hak akses baru ke sistem"
       icon={Key}
       maxWidth="max-w-md"
       disableBackdropClose={isSubmitting}
@@ -2740,7 +2740,7 @@ function PegawaiRoleModal({
     >
       <form id="pegawai-role-form" onSubmit={handleSubmit} className="space-y-4 text-slate-800 dark:text-slate-100">
         {/* Employee Summary Card */}
-        <div className="flex items-center gap-3.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30">
+        <div className="flex items-center gap-3.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30">
           <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white font-black text-sm shadow-xs">
             {initials}
           </div>
@@ -2762,8 +2762,8 @@ function PegawaiRoleModal({
           className={cn(
             'flex items-center gap-3 rounded-xl border p-3.5',
             employee.has_user
-              ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 text-emerald-950 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200'
-              : 'border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/70 text-amber-950 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-200'
+              ? 'border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] text-emerald-950 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200'
+              : 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-amber-950 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-200'
           )}
         >
           <div
@@ -2843,7 +2843,7 @@ function PegawaiRoleModal({
               Status Role Utama Pegawai <span className="text-rose-500">*</span>
             </span>
             {isProtectedEmployee && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-black text-amber-800">
+              <span className="inline-flex items-center gap-1 rounded-md bg-amber-500 px-2 py-0.5 text-[10px] font-black text-white">
                 <Lock className="size-3" /> Terkunci (Role Sistem)
               </span>
             )}
@@ -2881,7 +2881,7 @@ function PegawaiRoleModal({
           </AppSelect>
 
           {/* Status Role Information */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/50 px-3 py-2 text-xs dark:border-emerald-800/60 dark:bg-emerald-950/30">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200/80 bg-[#F2FBF7] px-3 py-2 text-xs dark:border-emerald-800/60 dark:bg-emerald-950/30">
             <div className="flex items-center gap-2">
               <Shield className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span className="font-bold text-emerald-950 dark:text-emerald-100">
@@ -2895,8 +2895,8 @@ function PegawaiRoleModal({
         </div>
 
         {/* ── 2. KUSTOMISASI HAK AKSES TAMBAHAN (PILIH SATU PER SATU) ── */}
-        <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20 overflow-hidden">
-          <div className="flex items-center justify-between p-3.5 border-b border-emerald-300 dark:border-emerald-800/80 dark:border-emerald-800/60 bg-emerald-100/50 dark:bg-emerald-900/40">
+        <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] dark:bg-emerald-950/20 overflow-hidden">
+          <div className="flex items-center justify-between p-3.5 border-b border-emerald-300 dark:border-emerald-800/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-900/40">
             <div className="flex items-center gap-2.5">
               <div className="p-1.5 rounded-lg bg-emerald-600 text-white shadow-2xs">
                 <SlidersHorizontal className="size-4" />
@@ -2983,7 +2983,7 @@ function PegawaiRoleModal({
                         >
                           {isExpanded ? <ChevronDown className="size-3.5 text-slate-500" /> : <ChevronRight className="size-3.5 text-slate-500" />}
                           <span>{getModulLabel(modul)}</span>
-                          <span className="rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 px-1.5 py-0.2 text-[10px] font-extrabold">
+                          <span className="rounded-full bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 px-1.5 py-0.2 text-[10px] font-extrabold">
                             {selectedCount} / {filteredPerms.length}
                           </span>
                         </button>
@@ -3006,7 +3006,7 @@ function PegawaiRoleModal({
                                 className={cn(
                                   'flex items-start gap-2 rounded-xl p-2 border transition-all cursor-pointer text-xs select-none',
                                   checked
-                                    ? 'bg-emerald-50/80 border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-100 font-bold'
+                                    ? 'bg-[#F2FBF7] border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-100 font-bold'
                                     : 'bg-white border-emerald-200/80 text-slate-700 hover:bg-slate-50 dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300 font-medium'
                                 )}
                               >
@@ -3039,7 +3039,7 @@ function PegawaiRoleModal({
 
         {/* ── 3. PILIHAN TUGAS / PERAN TAMBAHAN (MODULAR MULTI-ROLE) ── */}
         {!isProtectedEmployee && optionalRoles.length > 0 && (
-          <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+          <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
             <div className="flex items-center justify-between mb-2">
               <label className="block text-xs font-bold text-emerald-950 dark:text-emerald-200">
                 Tugas / Peran Tambahan (Bisa Dipilih Satu-Satu)
@@ -3061,7 +3061,7 @@ function PegawaiRoleModal({
                     className={cn(
                       'flex items-center gap-2.5 p-2.5 rounded-xl border text-xs font-bold cursor-pointer transition-all select-none',
                       isChecked
-                        ? 'border-emerald-500 bg-emerald-100/80 text-emerald-950 shadow-xs dark:border-emerald-600 dark:bg-emerald-900/50 dark:text-emerald-100'
+                        ? 'border-emerald-500 bg-[#F2FBF7] text-emerald-950 shadow-xs dark:border-emerald-600 dark:bg-emerald-900/50 dark:text-emerald-100'
                         : 'border-emerald-200/80 bg-white text-emerald-900 hover:bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200'
                     )}
                   >

@@ -337,7 +337,7 @@ export default function PrincipalReportEscalationSection({ unitId = null, unitNa
         onDelete={handleDelete}
         canDelete={(row) => ['draf', 'menunggu', 'revisi'].includes(String(row.status_validasi || '').toLowerCase())}
         actions={
-          <div className="flex items-center gap-2.5 flex-nowrap shrink-0 py-1">
+          <div className="flex items-center gap-2.5 flex-wrap shrink-0 py-1">
             <IconButton
               icon={RefreshCcw}
               variant="view"
@@ -359,7 +359,7 @@ export default function PrincipalReportEscalationSection({ unitId = null, unitNa
         }
         filters={
           <div className="flex flex-wrap items-center gap-2.5 w-full">
-            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs flex-wrap">
+            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs flex-wrap">
               {[
                 { id: 'all', label: 'Semua', count: statusCounts.all },
                 { id: 'menunggu', label: 'Menunggu', count: statusCounts.menunggu },
@@ -375,7 +375,7 @@ export default function PrincipalReportEscalationSection({ unitId = null, unitNa
                     className={`rounded-lg px-3 py-1.5 text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${
                       isActive
                         ? 'bg-emerald-600 text-white shadow-xs active:scale-95'
-                        : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
+                        : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-500/10 dark:text-slate-300 dark:hover:bg-slate-800'
                     }`}
                   >
                     <span>{tab.label}</span>
@@ -383,7 +383,7 @@ export default function PrincipalReportEscalationSection({ unitId = null, unitNa
                       className={`px-1.5 py-0.2 rounded-md text-[10px] font-black ${
                         isActive
                           ? 'bg-white text-emerald-800'
-                          : 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
+                          : 'bg-emerald-600 text-white'
                       }`}
                     >
                       {tab.count}
@@ -591,17 +591,17 @@ export default function PrincipalReportEscalationSection({ unitId = null, unitNa
         {detailItem && (
           <div className="space-y-4 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 p-3 bg-emerald-50/40 dark:bg-emerald-950/20">
+              <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 p-3 bg-[#F2FBF7] dark:bg-emerald-950/20">
                 <p className="text-[10px] font-bold uppercase text-slate-500">Tujuan</p>
                 <p className="mt-1 font-extrabold text-slate-800 dark:text-white">
                   {resolveTargetLabel(detailItem.data_tambahan?.target_penerima)}
                 </p>
               </div>
-              <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 p-3 bg-emerald-50/40 dark:bg-emerald-950/20">
+              <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 p-3 bg-[#F2FBF7] dark:bg-emerald-950/20">
                 <p className="text-[10px] font-bold uppercase text-slate-500">Kategori</p>
                 <p className="mt-1 font-extrabold text-slate-800 dark:text-white">{detailItem.kategori_laporan}</p>
               </div>
-              <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 p-3 bg-emerald-50/40 dark:bg-emerald-950/20">
+              <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 p-3 bg-[#F2FBF7] dark:bg-emerald-950/20">
                 <p className="text-[10px] font-bold uppercase text-slate-500">Status</p>
                 <div className="mt-1">{resolveStatusBadge(detailItem.status_validasi)}</div>
               </div>
@@ -624,7 +624,7 @@ export default function PrincipalReportEscalationSection({ unitId = null, unitNa
               )}
             </div>
 
-            <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 p-4 bg-slate-50 dark:bg-slate-900/70">
+            <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 p-4 bg-[#F2FBF7] dark:bg-slate-900/70">
               <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
                 Catatan Tanggapan Divisi Pendidikan / Yayasan {detailItem.pemeriksa ? `(${detailItem.pemeriksa})` : ''}
               </p>

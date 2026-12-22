@@ -165,15 +165,13 @@ export default function PersonAvatar({
             <span
                 className={wrapperClass}
                 title={name}
-                data-avatar-variant={islamicAvatar?.variant || (name ? 'initials' : 'generic')}
+                data-avatar-variant={islamicAvatar?.variant || 'generic'}
             >
                 <span className={fallbackClass}>
                     {islamicAvatar ? (
                         <IslamicAvatarIcon variant={islamicAvatar.variant} className="h-[78%] w-[78%] text-white" />
-                    ) : name ? (
-                        getInitials(name)
                     ) : (
-                        <UserRound className="h-1/2 w-1/2 text-white" />
+                        <UserRound className="h-[58%] w-[58%] text-white" />
                     )}
                 </span>
             </span>

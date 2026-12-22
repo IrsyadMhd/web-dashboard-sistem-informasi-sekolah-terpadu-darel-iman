@@ -462,7 +462,7 @@ export default function MasterDataDinamisPage() {
           onClick={() => handleToggleOptionStatus(r)}
           className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
             r?.is_active
-              ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200 dark:bg-emerald-900/60 dark:text-emerald-300'
+              ? 'bg-emerald-600 text-white hover:bg-emerald-200 dark:bg-emerald-900/60 dark:text-emerald-300'
               : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-sky-950/60 dark:text-sky-300'
           }`}
         >
@@ -482,7 +482,7 @@ export default function MasterDataDinamisPage() {
         <span
           className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${
             r?.is_active
-              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300'
+              ? 'bg-emerald-600 text-white dark:bg-emerald-900/60 dark:text-emerald-300'
               : 'bg-slate-100 text-slate-600 dark:bg-sky-950/60 dark:text-sky-300'
           }`}
         >
@@ -581,7 +581,7 @@ export default function MasterDataDinamisPage() {
   {/* ── Canonical HeroUiHeader ── */}
   <HeroUiHeader
     title="Master Opsi Bisnis & Generator Kode"
-    subtitle="Pusat pengelolaan pilihan dropdown dinamis, kategori bisnis terkelola, dan engine penomoran resmi Dareliman Edu."
+    subtitle="Pusat pengelolaan daftar pilihan, kategori data, dan format penomoran otomatis sekolah."
     icon={Sliders}
     roleTag="Sistem & Master Data"
     badge="Opsi Bisnis"
@@ -765,7 +765,7 @@ export default function MasterDataDinamisPage() {
  </div>
 
  {livePreviewCode ? (
- <div className="mt-4 p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between">
+ <div className="mt-4 p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between">
  <div>
  <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider block">
  Hasil Preview Kode Resmi Backend:
@@ -774,7 +774,7 @@ export default function MasterDataDinamisPage() {
  {livePreviewCode}
  </span>
  </div>
- <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-200/60 dark:bg-emerald-800/60 text-emerald-800 dark:text-emerald-200">
+ <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 dark:bg-emerald-800/60 text-white dark:text-emerald-200">
  <Check className="w-3.5 h-3.5" />
  <span>Preview Valid</span>
  </div>
@@ -787,7 +787,7 @@ export default function MasterDataDinamisPage() {
         <AppDataTable
           id="tabel-konfigurasi-generator"
           title="Aturan & Pola Format Generator Kode"
-          subtitle="Pola format mendukung token: {PREFIX}, {SEPARATOR}, {YEAR}, {UNIT_CODE}, {EXTRA}, {SEQUENCE}."
+          subtitle="Pola format mendukung kode otomatis: {PREFIX}, {SEPARATOR}, {YEAR}, {UNIT_CODE}, {EXTRA}, {SEQUENCE}."
           icon={Settings2}
           countLabel="aturan"
           columns={generatorColumns}
@@ -903,7 +903,7 @@ export default function MasterDataDinamisPage() {
  </label>
  <IconInput
  type="text"
- placeholder="AUTO-SLUG"
+ placeholder="KODE OTOMATIS"
  value={optionForm.code}
  onChange={(e) => setOptionForm(prev => ({ ...prev, code: e.target.value }))}
  className="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-mono"
@@ -995,7 +995,7 @@ export default function MasterDataDinamisPage() {
  type="text"
  value={ENTITY_TYPE_LABELS[configForm.entity_type] || configForm.entity_type}
  disabled
- className="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-bold"
+ className="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-bold"
  />
  </div>
 

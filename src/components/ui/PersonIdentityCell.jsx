@@ -4,6 +4,7 @@ import PersonAvatar from './PersonAvatar'
 
 export const PersonIdentityCell = React.forwardRef(function PersonIdentityCell({
 	src,
+	avatarUrl,
 	name,
 	subtitle,
 	size = 'table',
@@ -17,7 +18,7 @@ export const PersonIdentityCell = React.forwardRef(function PersonIdentityCell({
 	return (
 		<div ref={ref} className={`flex items-center gap-3 ${className}`} {...props}>
 			<PersonAvatar
-				src={src}
+				src={src || avatarUrl}
 				name={name}
 				size={size}
 				shape={avatarShape}

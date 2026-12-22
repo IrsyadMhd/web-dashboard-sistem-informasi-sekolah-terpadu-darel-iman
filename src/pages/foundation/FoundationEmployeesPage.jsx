@@ -1,3 +1,4 @@
+import PersonAvatar from '@/components/ui/PersonAvatar'
 import { HeroUiHeader } from "../../components/ui/HeroUiHeader"
 import {
   useCallback,
@@ -286,12 +287,13 @@ export function FoundationEmployeesPage() {
               <HoverCardContent side="right" align="start" className="w-72 p-4 bg-white dark:bg-[#1B2433] border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xl rounded-xl z-50">
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">
-                    <Avatar className="size-12 border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm">
-                      <AvatarImage src={emp.foto || emp.photo} />
-                      <AvatarFallback className="bg-emerald-600 text-white font-black">
-                        {(emp.nama_lengkap || emp.nama || 'SDM').slice(0, 2).toUpperCase()}
-                      </AvatarFallback>
-                    </Avatar>
+                    <PersonAvatar
+                      src={emp.foto || emp.photo || emp.photo_url || emp.avatar_url}
+                      name={emp.nama_lengkap || emp.nama || 'Pegawai'}
+                      gender={emp.jenis_kelamin || emp.gender}
+                      category="employee"
+                      size="lg"
+                    />
                     <div className="min-w-0 flex-1">
                       <h4 className="font-extrabold text-sm text-slate-900 dark:text-white ">
                         {emp.nama_lengkap || emp.nama}
@@ -396,12 +398,13 @@ export function FoundationEmployeesPage() {
         className="p-3.5 bg-white dark:bg-[#1B2433] rounded-xl border border-emerald-500/20 shadow-xs space-y-2 cursor-pointer hover:border-emerald-500/40 transition"
       >
         <div className="flex items-center gap-3">
-          <Avatar className="size-10 border border-emerald-200/60 shadow-xs">
-            <AvatarImage src={emp.foto || emp.photo} />
-            <AvatarFallback className="bg-emerald-600 text-white font-bold text-xs">
-              {(emp.nama_lengkap || emp.nama || 'SDM').slice(0, 2).toUpperCase()}
-            </AvatarFallback>
-          </Avatar>
+          <PersonAvatar
+            src={emp.foto || emp.photo || emp.photo_url || emp.avatar_url}
+            name={emp.nama_lengkap || emp.nama || 'Pegawai'}
+            gender={emp.jenis_kelamin || emp.gender}
+            category="employee"
+            size="md"
+          />
           <div className="min-w-0 flex-1">
             <p className="font-extrabold text-sm text-slate-900 dark:text-white truncate">
               {emp.nama_lengkap || emp.nama}
@@ -536,7 +539,7 @@ export function FoundationEmployeesPage() {
             badge="SDM Yayasan"
             icon={UserCheck}
             actions={
-              <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-100 px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
+              <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
                 <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>SDM Terkini</span>
               </div>
@@ -594,7 +597,7 @@ export function FoundationEmployeesPage() {
  <motion.section variants={itemVariants} className={`${masterStyles.card} p-5 sm:p-6 mb-6`}>
  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-emerald-200/80 pb-4 dark:border-emerald-800/60">
  <div className="flex items-center gap-3">
- <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300">
+ <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2FBF7] text-blue-800 dark:bg-blue-950/60 dark:text-blue-300">
  <LineChartIcon className="h-5 w-5" />
  </span>
  <div>
@@ -625,10 +628,10 @@ export function FoundationEmployeesPage() {
  </div>
 
  {/* Badges */}
- <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white dark:bg-emerald-950/50 dark:text-emerald-300">
  <span className="h-2 w-2 rounded-full bg-emerald-600" /> Guru ({totalGuru})
  </span>
- <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 dark:bg-amber-950/50 dark:text-amber-300">
+ <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-white dark:bg-amber-950/50 dark:text-amber-300">
  <span className="h-2 w-2 rounded-full bg-amber-500" /> Tendik ({totalTendik})
  </span>
  </div>
@@ -696,7 +699,7 @@ export function FoundationEmployeesPage() {
                 <button
                   type="button"
                   onClick={() => setShowExport(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50 px-3.5 py-1.5 text-xs font-bold text-sky-700 shadow-xs transition-all duration-200 hover:scale-105 hover:bg-sky-100 hover:shadow-md dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3.5 py-1.5 text-xs font-bold text-sky-700 shadow-xs transition-all duration-200 hover:scale-105 hover:bg-sky-100 hover:shadow-md dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 cursor-pointer"
                 >
                   <FileSpreadsheet className="h-3.5 w-3.5 text-sky-600" />
                   <span>Export Data</span>
@@ -752,7 +755,7 @@ export function FoundationEmployeesPage() {
                       setPerPage(10)
                       setPage(1)
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 transition cursor-pointer"
                   >Atur Ulang Filter</button>
                 )}
               </div>

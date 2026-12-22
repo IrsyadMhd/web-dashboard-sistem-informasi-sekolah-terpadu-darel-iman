@@ -142,221 +142,6 @@ const STATUS_MAP = {
   belum_tercapai: { label: 'Belum Tercapai', color: 'error' },
 }
 
-const MODERN_CARD_TONES = {
-  emerald: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-[#E6F8F3] via-[#E6F8F3]/30 to-white dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-emerald-400',
-    glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
-    iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-emerald-800 dark:text-emerald-300',
-    title: 'text-emerald-800 dark:text-emerald-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-emerald-700 dark:text-emerald-400 font-bold',
-    subtext: 'text-emerald-700 dark:text-emerald-400 font-bold',
-    cta: 'text-emerald-700 dark:text-emerald-400 font-bold',
-    divider: 'border-emerald-100 dark:border-emerald-900/60',
-  },
-  blue: {
-    card: 'rounded-[22px] border-2 border-sky-300 dark:border-sky-700/80 bg-gradient-to-b from-[#E0F2FE]/70 via-[#E0F2FE]/20 to-white dark:from-sky-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-sky-400',
-    glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
-    iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-sky-800 dark:text-sky-300',
-    title: 'text-sky-800 dark:text-sky-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-sky-700 dark:text-sky-400 font-bold',
-    subtext: 'text-sky-700 dark:text-sky-400 font-bold',
-    cta: 'text-sky-700 dark:text-sky-400 font-bold',
-    divider: 'border-sky-100 dark:border-sky-900/60',
-  },
-  sky: {
-    card: 'rounded-[22px] border-2 border-sky-300 dark:border-sky-700/80 bg-gradient-to-b from-[#E0F2FE]/70 via-[#E0F2FE]/20 to-white dark:from-sky-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-sky-400',
-    glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
-    iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-sky-800 dark:text-sky-300',
-    title: 'text-sky-800 dark:text-sky-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-sky-700 dark:text-sky-400 font-bold',
-    subtext: 'text-sky-700 dark:text-sky-400 font-bold',
-    cta: 'text-sky-700 dark:text-sky-400 font-bold',
-    divider: 'border-sky-100 dark:border-sky-900/60',
-  },
-  cyan: {
-    card: 'rounded-[22px] border-2 border-teal-300 dark:border-teal-700/80 bg-gradient-to-b from-[#CCFBF1]/70 via-[#CCFBF1]/20 to-white dark:from-teal-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-teal-400',
-    glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
-    iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-teal-800 dark:text-teal-300',
-    title: 'text-teal-800 dark:text-teal-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-teal-700 dark:text-teal-400 font-bold',
-    subtext: 'text-teal-700 dark:text-teal-400 font-bold',
-    cta: 'text-teal-700 dark:text-teal-400 font-bold',
-    divider: 'border-teal-100 dark:border-teal-900/60',
-  },
-  indigo: {
-    card: 'rounded-[22px] border-2 border-indigo-300 dark:border-indigo-700/80 bg-gradient-to-b from-[#E0E7FF]/70 via-[#E0E7FF]/20 to-white dark:from-indigo-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-indigo-400',
-    glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
-    iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-indigo-800 dark:text-indigo-300',
-    title: 'text-indigo-800 dark:text-indigo-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-indigo-700 dark:text-indigo-400 font-bold',
-    subtext: 'text-indigo-700 dark:text-indigo-400 font-bold',
-    cta: 'text-indigo-700 dark:text-indigo-400 font-bold',
-    divider: 'border-indigo-100 dark:border-indigo-900/60',
-  },
-  rose: {
-    card: 'rounded-[22px] border-2 border-rose-300 dark:border-rose-700/80 bg-gradient-to-b from-[#FFE4E6]/70 via-[#FFE4E6]/20 to-white dark:from-rose-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-rose-400',
-    glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
-    iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-rose-800 dark:text-rose-300',
-    title: 'text-rose-800 dark:text-rose-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-rose-700 dark:text-rose-400 font-bold',
-    subtext: 'text-rose-700 dark:text-rose-400 font-bold',
-    cta: 'text-rose-700 dark:text-rose-400 font-bold',
-    divider: 'border-rose-100 dark:border-rose-900/60',
-  },
-  amber: {
-    card: 'rounded-[22px] border-2 border-amber-300 dark:border-amber-700/80 bg-gradient-to-b from-[#FEF3C7]/70 via-[#FEF3C7]/20 to-white dark:from-amber-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-amber-400',
-    glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
-    iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-amber-800 dark:text-amber-300',
-    title: 'text-amber-800 dark:text-amber-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-amber-700 dark:text-amber-400 font-bold',
-    subtext: 'text-amber-700 dark:text-amber-400 font-bold',
-    cta: 'text-amber-700 dark:text-amber-400 font-bold',
-    divider: 'border-amber-100 dark:border-amber-900/60',
-  },
-  violet: {
-    card: 'rounded-[22px] border-2 border-purple-300 dark:border-purple-700/80 bg-gradient-to-b from-[#F3E8FF]/70 via-[#F3E8FF]/20 to-white dark:from-purple-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-purple-400',
-    glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
-    iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-purple-800 dark:text-purple-300',
-    title: 'text-purple-800 dark:text-purple-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-purple-700 dark:text-purple-400 font-bold',
-    subtext: 'text-purple-700 dark:text-purple-400 font-bold',
-    cta: 'text-purple-700 dark:text-purple-400 font-bold',
-    divider: 'border-purple-100 dark:border-purple-900/60',
-  },
-  purple: {
-    card: 'rounded-[22px] border-2 border-purple-300 dark:border-purple-700/80 bg-gradient-to-b from-[#F3E8FF]/70 via-[#F3E8FF]/20 to-white dark:from-purple-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-purple-400',
-    glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
-    iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-purple-800 dark:text-purple-300',
-    title: 'text-purple-800 dark:text-purple-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-purple-700 dark:text-purple-400 font-bold',
-    subtext: 'text-purple-700 dark:text-purple-400 font-bold',
-    cta: 'text-purple-700 dark:text-purple-400 font-bold',
-    divider: 'border-purple-100 dark:border-purple-900/60',
-  },
-  teal: {
-    card: 'rounded-[22px] border-2 border-teal-300 dark:border-teal-700/80 bg-gradient-to-b from-[#CCFBF1]/70 via-[#CCFBF1]/20 to-white dark:from-teal-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-teal-400',
-    glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
-    iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-teal-800 dark:text-teal-300',
-    title: 'text-teal-800 dark:text-teal-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-teal-700 dark:text-teal-400 font-bold',
-    subtext: 'text-teal-700 dark:text-teal-400 font-bold',
-    cta: 'text-teal-700 dark:text-teal-400 font-bold',
-    divider: 'border-teal-100 dark:border-teal-900/60',
-  },
-  slate: {
-    card: 'rounded-[22px] border-2 border-emerald-300 dark:border-emerald-800/80 bg-gradient-to-b from-slate-100/70 via-slate-50/30 to-white dark:from-slate-900/60 dark:via-slate-900 dark:to-slate-950 hover:border-emerald-200/80',
-    glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
-    iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    tagHeader: 'text-slate-800 dark:text-slate-300',
-    title: 'text-slate-800 dark:text-slate-300',
-    val: 'text-slate-900 dark:text-white',
-    value: 'text-slate-900 dark:text-white',
-    sub: 'text-slate-700 dark:text-slate-400 font-bold',
-    subtext: 'text-slate-700 dark:text-slate-400 font-bold',
-    cta: 'text-slate-700 dark:text-slate-400 font-bold',
-    divider: 'border-emerald-100/80 dark:border-emerald-900/40',
-  },
-}
-
-function KpiTintedCard({
-  icon: Icon,
-  label,
-  title,
-  subtext,
-  subtitle,
-  value,
-  tag,
-  badge,
-  tone = 'emerald',
-  variant,
-  ctaText,
-  onClick,
-  active = false,
-  isActive = false,
-  isLoading = false,
-  className = '',
-  ...props
-}) {
-  return (
-    <KpiStatCard
-      icon={Icon}
-      title={title || label}
-      value={isLoading ? '...' : (typeof value === 'number' ? value.toLocaleString('id-ID') : (value ?? 0))}
-      description={subtitle || subtext}
-      badge={badge || tag}
-      tone={variant || tone || 'emerald'}
-      ctaText={ctaText || (onClick ? 'Lihat Rincian' : 'Statistik')}
-      onClick={onClick}
-      className={className}
-      active={active || isActive}
-      {...props}
-    />
-  )
-}
-
 export default function MonitoringDivisiPage() {
   const [page, setPage] = useState(1)
   const [perPage, setPerPage] = useState(10)
@@ -414,18 +199,15 @@ export default function MonitoringDivisiPage() {
   const isDivisi = useMemo(() => {
     if (!user) return false
     if (isSuperAdminOrYayasan) return false
-    return (
-      userLevel === ROLE_LEVELS.DIVISI_PENDIDIKAN ||
-      userRoles.some((r) => /divisi|bidang[\s_]*pendidikan|pengawasan[\s_]*akademik/i.test(r))
-    )
-  }, [user, userLevel, userRoles, isSuperAdminOrYayasan])
+    return userRoles.some((r) => /divisi|bidang[\s_]*pendidikan|pengawasan[\s_]*akademik/i.test(r))
+  }, [user, userRoles, isSuperAdminOrYayasan])
 
   const isKepalaSekolah = useMemo(() => {
     if (!user) return false
     if (isSuperAdminOrYayasan || isDivisi) return false
     return (
-      userLevel === ROLE_LEVELS.KEPALA_SEKOLAH ||
-      userRoles.some((r) => /kepala[\s_]*sekolah|kepsek/i.test(r))
+      userRoles.some((r) => /kepala[\s_]*sekolah|kepsek/i.test(r)) ||
+      userLevel === ROLE_LEVELS.KEPALA_SEKOLAH
     )
   }, [user, userLevel, userRoles, isSuperAdminOrYayasan, isDivisi])
 
@@ -449,9 +231,12 @@ export default function MonitoringDivisiPage() {
   }, [unitsData])
 
   const currentUserUnit =
-    user?.education_unit ||
+    user?.education_unit_name ||
+    user?.education_unit?.name ||
+    user?.employee?.unit?.name ||
+    (typeof user?.education_unit === 'string' ? user.education_unit : '') ||
     user?.unit_name ||
-    user?.unit ||
+    (typeof user?.unit === 'string' ? user.unit : user?.unit?.name) ||
     activeUnitFromStore ||
     educationUnits[0]?.name ||
     educationUnits[0]?.code ||
@@ -565,7 +350,7 @@ export default function MonitoringDivisiPage() {
     setPage(1)
   }
 
-  // Export CSV Handler with UTF-8 BOM & Blob
+  // Ekspor CSV Handler with UTF-8 BOM & Blob
   const handleExportCsv = () => {
     if (!filteredItems || filteredItems.length === 0) {
       toast.warning('Tidak ada data pemantauan untuk diekspor')
@@ -776,7 +561,7 @@ export default function MonitoringDivisiPage() {
       className: 'w-64 sm:w-72',
       render: (row) => (
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-9 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 font-extrabold shadow-xs">
+          <div className="flex h-9 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white font-extrabold shadow-xs">
             {row.nama_divisi?.includes('Al-Qur\'an') ? (
               <BookOpen className="h-5 w-5" />
             ) : row.nama_divisi?.includes('Kesiswaan') ? (
@@ -800,8 +585,8 @@ export default function MonitoringDivisiPage() {
               >
                 {row.nama_divisi || '-'}
               </HoverCardTrigger>
-              <HoverCardContent className="w-80 p-4 bg-white dark:bg-[#1B2433] border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl shadow-xl space-y-2 z-50">
-                <div className="flex items-center justify-between p-4 -mx-4 -mt-4 mb-3 border-b border-emerald-200/70 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
+              <HoverCardContent className="w-80 overflow-hidden p-0 bg-white dark:bg-card-dark border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl shadow-xl z-50">
+                <div className="flex items-center justify-between p-4 border-b border-emerald-200/70 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/50 dark:via-teal-950/20 dark:to-transparent">
                   <span className="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
                     <Building2 className="h-3.5 w-3.5 text-emerald-600" />
                     {row.nama_divisi}
@@ -810,7 +595,7 @@ export default function MonitoringDivisiPage() {
                     {STATUS_MAP[row.status_pemantauan]?.label || row.status_pemantauan}
                   </Badge>
                 </div>
-                <div className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                <div className="p-4 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                   <p>
                     <strong className="text-slate-900 dark:text-white">Unit Pendidikan:</strong>{' '}
                     <span className="font-extrabold text-emerald-600 dark:text-emerald-400">{row.unit_pendidikan || '-'}</span>
@@ -851,7 +636,7 @@ export default function MonitoringDivisiPage() {
               </HoverCardContent>
             </HoverCard>
             <div className="flex items-center gap-1.5">
-              <span className="inline-flex items-center rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+              <span className="inline-flex items-center rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold text-white whitespace-nowrap">
                 {row.unit_pendidikan || '-'}
               </span>
             </div>
@@ -870,12 +655,12 @@ export default function MonitoringDivisiPage() {
           </p>
           <div className="flex items-center gap-1.5 flex-wrap">
             {row.kategori_laporan && (
-              <span className="inline-block text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-md border border-emerald-200/80 dark:border-emerald-800/60">
+              <span className="inline-block text-[10px] font-bold text-white bg-emerald-600 px-2 py-0.5 rounded-md">
                 {row.kategori_laporan}
               </span>
             )}
             {row.indikator_riil && (
-              <span className="inline-block text-[10px] font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 px-2 py-0.5 rounded-md border border-emerald-200/80 dark:border-emerald-800/60">
+              <span className="inline-block text-[10px] font-bold text-white bg-sky-600 px-2 py-0.5 rounded-md">
                 {row.indikator_riil}
               </span>
             )}
@@ -897,7 +682,7 @@ export default function MonitoringDivisiPage() {
               <span>{val}%</span>
               <span className="text-[10px] text-slate-400 font-semibold">{val >= 100 ? 'Selesai' : 'Target'}</span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-emerald-50 dark:bg-emerald-950/40">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-emerald-950/40">
               <div
                 className={`h-full rounded-full transition-all duration-500 ${barColor}`}
                 style={{ width: `${Math.min(val, 100)}%` }}
@@ -916,10 +701,20 @@ export default function MonitoringDivisiPage() {
           label: row.status_pemantauan || 'proses',
           color: 'gray',
         }
+        const badgeVariant =
+          conf.color === 'success'
+            ? 'success'
+            : conf.color === 'error'
+              ? 'danger'
+              : conf.color === 'warning'
+                ? 'warning'
+                : conf.color === 'sky'
+                  ? 'info'
+                  : 'neutral'
         return (
-          <Badge color={conf.color} size="sm">
+          <AppBadge variant={badgeVariant} className="whitespace-nowrap">
             {conf.label}
-          </Badge>
+          </AppBadge>
         )
       },
     },
@@ -1050,8 +845,8 @@ export default function MonitoringDivisiPage() {
       <div className="group relative inline-flex">
         <button
           type="button"
-          title="Cetak Data Laporan (Print/PDF)"
-          aria-label="Cetak Data Laporan (Print/PDF)"
+          title="Cetak Data Laporan (PDF)"
+          aria-label="Cetak Data Laporan (PDF)"
           onClick={handleOpenPrintModal}
           className="flex size-10 items-center justify-center rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 dark:bg-indigo-600 dark:text-white dark:hover:bg-indigo-500 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-sm border border-indigo-500"
         >
@@ -1059,7 +854,7 @@ export default function MonitoringDivisiPage() {
         </button>
         <div className="pointer-events-none absolute top-full left-1/2 mt-2 -translate-x-1/2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 ease-out z-50 whitespace-nowrap rounded-lg bg-emerald-950/95 border border-emerald-700/60 px-2.5 py-1 text-xs font-bold shadow-xl text-emerald-100 dark:bg-emerald-900/90 dark:text-emerald-100">
           <div className="absolute bottom-full left-1/2 -mb-1 -translate-x-1/2 border-4 border-transparent border-b-slate-900 dark:border-b-slate-100" />
-          Cetak Data (Print/PDF)
+          Cetak Data (PDF)
         </div>
       </div>
     </div>
@@ -1094,7 +889,7 @@ export default function MonitoringDivisiPage() {
           </Select>
         </div>
       ) : (
-        <div className="h-9 px-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/90 text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-200 flex items-center gap-1.5 text-xs font-extrabold">
+        <div className="h-9 px-3.5 rounded-xl border border-amber-300 dark:border-amber-700/80 bg-[#F2FBF7] text-amber-900 dark:bg-amber-950/40 dark:text-amber-200 flex items-center gap-1.5 text-xs font-extrabold">
           <Lock className="h-3.5 w-3.5 text-amber-600" />
           <span>Unit: {currentUserUnit}</span>
         </div>
@@ -1175,10 +970,10 @@ export default function MonitoringDivisiPage() {
         <div className="group relative inline-flex">
           <button
             type="button"
-            title="Reset Filter"
-            aria-label="Reset Filter"
+            title="Atur Ulang Filter"
+            aria-label="Atur Ulang Filter"
             onClick={resetFilters}
-            className="flex size-10 items-center justify-center rounded-xl bg-[#FFE4E6] text-[#E11D48] hover:bg-[#FECDD3] dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-900/80 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+            className="flex size-10 items-center justify-center rounded-xl bg-rose-600 text-white hover:bg-rose-700 dark:bg-rose-600 dark:text-white dark:hover:bg-rose-500 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
           >
             <RefreshCcw className="size-5" />
           </button>
@@ -1194,13 +989,13 @@ export default function MonitoringDivisiPage() {
     <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-4 shadow-xs dark:border-emerald-700/80 dark:bg-slate-900 space-y-3">
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 font-bold">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white font-bold shadow-xs">
             <Building2 className="h-4 w-4" />
           </div>
           <div>
             <h4 className="font-extrabold text-slate-900 dark:text-white text-sm">{row.nama_divisi || '-'}</h4>
             <div className="flex items-center gap-2 mt-0.5">
-              <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-1.5 py-0.5 rounded">
+              <span className="text-[10px] font-bold text-white bg-emerald-600 px-1.5 py-0.5 rounded">
                 {row.unit_pendidikan || '-'}
               </span>
               <span className="text-xs text-slate-400 line-clamp-1">{row.aspek_pemantauan || '-'}</span>
@@ -1217,7 +1012,7 @@ export default function MonitoringDivisiPage() {
           <span>Capaian Kinerja Target</span>
           <span>{row.persentase_capaian || 0}%</span>
         </div>
-        <div className="h-2 w-full overflow-hidden rounded-full bg-emerald-50 dark:bg-emerald-950/40">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-emerald-950/40">
           <div
             className={`h-full rounded-full transition-all duration-300 ${Number(row.persentase_capaian) >= 80
               ? 'bg-emerald-500'
@@ -1231,7 +1026,7 @@ export default function MonitoringDivisiPage() {
       </div>
 
       {row.catatan && (
-        <p className="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl italic">
+        <p className="text-xs text-slate-500 dark:text-slate-400 bg-[#F2FBF7] dark:bg-slate-800/60 p-2.5 rounded-xl italic">
           "{row.catatan}"
         </p>
       )}
@@ -1298,9 +1093,11 @@ export default function MonitoringDivisiPage() {
           variants={itemVariants}
           title="Monitoring Divisi Sekolah"
           description={
-            isDivisi
-              ? 'Supervisi dan pemantauan kinerja Kepala Sekolah serta Pegawai & Guru di seluruh unit pendidikan (SD IT, SMP IT, SMA IT, Ponpes).'
-              : 'Pemantauan terpadu ketercapaian target divisi operasional di seluruh unit pendidikan.'
+            isKepalaSekolah
+              ? `Pemantauan terpadu ketercapaian target dan supervisi divisi operasional di lingkungan ${currentUserUnit || 'unit sekolah Anda'}.`
+              : isDivisi
+                ? 'Supervisi dan pemantauan kinerja Kepala Sekolah serta Pegawai & Guru di seluruh unit pendidikan aktif.'
+                : 'Pemantauan terpadu ketercapaian target divisi operasional di seluruh unit pendidikan.'
           }
           icon={Layers}
           roleBadge={{
@@ -1314,42 +1111,13 @@ export default function MonitoringDivisiPage() {
           actionBadge={{ text: 'Supervisi Divisi', icon: Zap }}
         />
 
-        {/* Role Access Scope Info Alert */}
-        {/* <motion.div variants={itemVariants} className="print:hidden">
- {!isUnitRestricted ? (
- // <Alert status="info" className="rounded-xl border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/90 dark:border-emerald-800/60 dark:bg-sky-950/40">
- // <ShieldCheck className="h-5 w-5 text-sky-600 dark:text-sky-400 shrink-0" />
- // <AlertContent>
- // <AlertTitle className="text-xs font-extrabold text-sky-900 dark:text-sky-200">
- // Akses Hak Akses: Superadmin / Admin / Pengurus Yayasan
- // </AlertTitle>
- // <AlertDescription className="text-xs text-sky-700 dark:text-sky-300">
- // Anda dapat melakukan manajemen data monitoring divisi di <strong>seluruh unit pendidikan</strong> (SD IT, SMP IT, SMA IT, Pondok Pesantren). Gunakan filter unit di bawah untuk memilah data secara spesifik.
- // </AlertDescription>
- // </AlertContent>
- // </Alert>
- ) : (
- <Alert status="warning" className="rounded-xl border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/90 dark:border-emerald-800/60 dark:bg-amber-950/40">
- <Lock className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0" />
- <AlertContent>
- <AlertTitle className="text-xs font-extrabold text-amber-900 dark:text-amber-200">
- Akses Terkunci Khusus Unit: {currentUserUnit}
- </AlertTitle>
- <AlertDescription className="text-xs text-amber-700 dark:text-amber-300">
- Sebagai Kepala Sekolah / Divisi Pendidikan, halaman ini secara otomatis terkunci untuk menampilkan dan menginput data monitoring khusus <strong>{currentUserUnit}</strong>.
- </AlertDescription>
- </AlertContent>
- </Alert>
- )}
- </motion.div> */}
-
-        {/* Quick Filter Divisi Dropdown Selector (Menggantikan deretan pill panjang agar tampilan rapi & proporsional) */}
+        {/* Quick Filter Divisi Dropdown Selector */}
         <motion.div
           variants={itemVariants}
-          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-900/50 p-3.5 shadow-2xs dark:border-emerald-800/60 dark:bg-slate-900/60 print:hidden"
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-slate-900/60 p-3.5 shadow-2xs print:hidden"
         >
           <div className="flex items-center gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs shadow-sm">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
               <Layers className="size-5" />
             </div>
             <div>
@@ -1357,7 +1125,7 @@ export default function MonitoringDivisiPage() {
                 <span className="text-xs font-black uppercase tracking-wider text-emerald-950 dark:text-emerald-300">
                   Filter Cepat Divisi
                 </span>
-                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+                <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold text-white">
                   {divisionOptions.length} Divisi Tersedia
                 </span>
               </div>
@@ -1412,7 +1180,7 @@ export default function MonitoringDivisiPage() {
                   setFilterDivisi('')
                   setPage(1)
                 }}
-                className="h-9 px-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-bold transition-all duration-150 cursor-pointer shadow-2xs shrink-0 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300"
+                className="h-9 px-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-all duration-150 cursor-pointer shadow-xs shrink-0"
                 title="Reset filter divisi"
               >
                 Atur Ulang
@@ -1423,31 +1191,31 @@ export default function MonitoringDivisiPage() {
 
         {/* KPI Stats Grid Complying with HEROUI_CARD_COMPONENT */}
         <motion.div variants={itemVariants} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 print:hidden">
-          <KpiTintedCard
-            label="Total Laporan Monitoring"
+          <KpiStatCard
+            title="Total Laporan Monitoring"
             value={totalCount}
-            subtext="Supervisi aktif SIT"
+            description="Supervisi aktif berjalan"
             icon={Layers}
             tone="emerald"
           />
-          <KpiTintedCard
-            label="Capaian Rata-Rata"
+          <KpiStatCard
+            title="Capaian Rata-Rata"
             value={`${avgCapaian}%`}
-            subtext="Akumulasi target"
+            description="Akumulasi target"
             icon={TrendingUp}
-            tone="blue"
+            tone="sky"
           />
-          <KpiTintedCard
-            label="Target Sesuai / Tercapai"
+          <KpiStatCard
+            title="Target Sesuai / Tercapai"
             value={tercapaiCount}
-            subtext="Indikator tuntas SOP"
+            description="Indikator tuntas SOP"
             icon={CheckCircle2}
             tone="amber"
           />
-          <KpiTintedCard
-            label="Perlu Perhatian / Tindak Lanjut"
+          <KpiStatCard
+            title="Perlu Perhatian / Tindak Lanjut"
             value={perluPerhatianCount}
-            subtext="Evaluasi pimpinan"
+            description="Evaluasi pimpinan"
             icon={AlertTriangle}
             tone="rose"
           />
@@ -1568,7 +1336,7 @@ export default function MonitoringDivisiPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 text-xs bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
+              <div className="grid grid-cols-2 gap-3 text-xs bg-[#F2FBF7] dark:bg-slate-900/60 p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60">
                 <div>
                   <span className="text-slate-500 block font-medium">Unit Pendidikan</span>
                   <span className="font-extrabold text-slate-800 dark:text-slate-200">{selectedRecord.unit_pendidikan || '-'}</span>

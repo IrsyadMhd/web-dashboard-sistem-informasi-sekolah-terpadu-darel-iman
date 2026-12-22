@@ -53,7 +53,7 @@ export function FoundationReportsPage() {
  cardStyle: 'bg-white dark:bg-[#1B2433] border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 hover:shadow-lg hover:shadow-sm dark:from-emerald-950/30 dark:via-[#1B2433] dark:to-emerald-900/10 dark:border-emerald-800/60 dark:hover:border-emerald-200/80',
  accentColor: 'bg-emerald-500',
  textColor: 'text-emerald-700 dark:text-emerald-400',
- badgeColor: 'bg-emerald-100/80 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
+ badgeColor: 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300',
  },
  {
  id: 'siswa',
@@ -66,7 +66,7 @@ export function FoundationReportsPage() {
  cardStyle: 'bg-white dark:bg-[#1B2433] border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 hover:shadow-lg hover:shadow-sm dark:from-blue-950/30 dark:via-[#1B2433] dark:to-blue-900/10 dark:border-emerald-800/60 dark:hover:border-emerald-200/80',
  accentColor: 'bg-blue-500',
  textColor: 'text-blue-700 dark:text-blue-400',
- badgeColor: 'bg-blue-100/80 text-blue-800 dark:bg-blue-950 dark:text-blue-300',
+ badgeColor: 'bg-sky-600 text-white dark:bg-blue-950 dark:text-blue-300',
  },
  {
  id: 'tahfizh',
@@ -79,7 +79,7 @@ export function FoundationReportsPage() {
  cardStyle: 'bg-white dark:bg-[#1B2433] border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 hover:shadow-lg hover:shadow-sm dark:from-emerald-950/30 dark:via-[#1B2433] dark:to-emerald-900/10 dark:border-emerald-800/60 dark:hover:border-emerald-200/80',
  accentColor: 'bg-emerald-500',
  textColor: 'text-emerald-700 dark:text-emerald-400',
- badgeColor: 'bg-emerald-100/80 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
+ badgeColor: 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300',
  },
  {
  id: 'mutasi',
@@ -92,7 +92,7 @@ export function FoundationReportsPage() {
  cardStyle: 'bg-white dark:bg-[#1B2433] border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 hover:shadow-lg hover:shadow-sm dark:from-indigo-950/30 dark:via-[#1B2433] dark:to-indigo-900/10 dark:border-emerald-800/60 dark:hover:border-emerald-200/80',
  accentColor: 'bg-indigo-500',
  textColor: 'text-indigo-700 dark:text-indigo-400',
- badgeColor: 'bg-indigo-100/80 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300',
+ badgeColor: 'bg-indigo-600 text-white dark:bg-indigo-950 dark:text-indigo-300',
  },
  {
  id: 'kelulusan',
@@ -105,7 +105,7 @@ export function FoundationReportsPage() {
  cardStyle: 'bg-white dark:bg-[#1B2433] border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 hover:shadow-lg hover:shadow-sm dark:from-amber-950/30 dark:via-[#1B2433] dark:to-amber-900/10 dark:border-emerald-800/60 dark:hover:border-emerald-200/80',
  accentColor: 'bg-amber-500',
  textColor: 'text-amber-700 dark:text-amber-400',
- badgeColor: 'bg-amber-100/80 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
+ badgeColor: 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300',
  },
  {
  id: 'alumni',
@@ -118,7 +118,7 @@ export function FoundationReportsPage() {
  cardStyle: 'bg-white dark:bg-[#1B2433] border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 hover:shadow-lg hover:shadow-pink-900/5 dark:from-pink-950/30 dark:via-[#1B2433] dark:to-pink-900/10 dark:border-emerald-800/60 dark:hover:border-emerald-200/80',
  accentColor: 'bg-pink-500',
  textColor: 'text-pink-700 dark:text-pink-400',
- badgeColor: 'bg-pink-100/80 text-pink-800 dark:bg-pink-950 dark:text-pink-300',
+ badgeColor: 'bg-rose-600 text-white dark:bg-pink-950 dark:text-pink-300',
  },
  {
  id: 'prestasi',
@@ -131,7 +131,7 @@ export function FoundationReportsPage() {
  cardStyle: 'bg-white dark:bg-[#1B2433] border-emerald-200/80 hover:border-emerald-300 hover:shadow-lg hover:shadow-yellow-900/5 dark:from-yellow-950/30 dark:via-[#1B2433] dark:to-yellow-900/10 dark:border-emerald-800/60 dark:hover:border-emerald-200/80',
  accentColor: 'bg-yellow-500',
  textColor: 'text-yellow-700 dark:text-yellow-400',
- badgeColor: 'bg-yellow-100/80 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-300',
+ badgeColor: 'bg-amber-500 text-white dark:bg-yellow-950 dark:text-yellow-300',
  },
  {
  id: 'lintas-unit',
@@ -144,7 +144,7 @@ export function FoundationReportsPage() {
  cardStyle: 'bg-white dark:bg-[#1B2433] border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-200/80 hover:shadow-lg hover:shadow-sm dark:from-teal-950/30 dark:via-[#1B2433] dark:to-teal-900/10 dark:border-emerald-800/60 dark:hover:border-emerald-200/80',
  accentColor: 'bg-teal-500',
  textColor: 'text-teal-700 dark:text-teal-400',
- badgeColor: 'bg-teal-100/80 text-teal-800 dark:bg-teal-950 dark:text-teal-300',
+ badgeColor: 'bg-teal-600 text-white dark:bg-teal-950 dark:text-teal-300',
  },
  ]
 
@@ -164,7 +164,7 @@ export function FoundationReportsPage() {
             badge="Laporan Yayasan"
             icon={FileText}
             actions={
-              <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-100 px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
+              <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
                 <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>Analitik Terkini</span>
               </div>

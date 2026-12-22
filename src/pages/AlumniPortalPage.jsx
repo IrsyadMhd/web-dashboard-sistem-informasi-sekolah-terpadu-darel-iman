@@ -132,7 +132,7 @@ export default function AlumniPortalPage() {
  <div className="space-y-6 pb-12">
  <AppBreadcrumb items={[{ label: 'Portal Alumni' }]} />
  <div className="rounded-[22px] border-2 border-emerald-300 bg-white p-12 text-center shadow-xs dark:border-emerald-700/80 dark:bg-[#1B2433]">
- <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
+ <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
  <GraduationCap className="h-8 w-8" />
  </div>
  <h3 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">
@@ -195,7 +195,7 @@ export default function AlumniPortalPage() {
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
  <KpiStatCard
  title="Tahun Lulus"
- value={kpis.tahun_lulus || profile.tahun_lulus || '-'}
+ value={String(kpis.tahun_lulus || profile.tahun_lulus || '-')}
  icon={GraduationCap}
  tone="emerald"
  badge="KELULUSAN"
@@ -247,19 +247,19 @@ export default function AlumniPortalPage() {
  </div>
 
  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5">
- <div className="p-3.5 rounded-xl bg-emerald-50/40 border-2 border-[#b6f6d9] dark:bg-slate-800/60 dark:border-emerald-800/60">
+ <div className="p-3.5 rounded-xl bg-[#F2FBF7] border-2 border-[#b6f6d9] dark:bg-slate-800/60 dark:border-emerald-800/60">
  <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">Nama Lengkap</span>
  <span className="font-black text-slate-900 dark:text-white text-xs sm:text-sm leading-snug block">{profile.full_name || '-'}</span>
  </div>
- <div className="p-3.5 rounded-xl bg-emerald-50/40 border-2 border-[#b6f6d9] dark:bg-slate-800/60 dark:border-emerald-800/60">
+ <div className="p-3.5 rounded-xl bg-[#F2FBF7] border-2 border-[#b6f6d9] dark:bg-slate-800/60 dark:border-emerald-800/60">
  <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">NIS / NISN</span>
  <span className="font-black text-slate-900 dark:text-white text-xs sm:text-sm tabular-nums block">{profile.nis || '-'} / {profile.nisn || '-'}</span>
  </div>
- <div className="p-3.5 rounded-xl bg-emerald-50/40 border-2 border-[#b6f6d9] dark:bg-slate-800/60 dark:border-emerald-800/60">
+ <div className="p-3.5 rounded-xl bg-[#F2FBF7] border-2 border-[#b6f6d9] dark:bg-slate-800/60 dark:border-emerald-800/60">
  <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">Tahun Lulus</span>
  <span className="font-black text-slate-900 dark:text-white text-xs sm:text-sm tabular-nums block">{profile.tahun_lulus || '-'}</span>
  </div>
- <div className="p-3.5 rounded-xl bg-emerald-50/40 border-2 border-[#b6f6d9] dark:bg-slate-800/60 dark:border-emerald-800/60">
+ <div className="p-3.5 rounded-xl bg-[#F2FBF7] border-2 border-[#b6f6d9] dark:bg-slate-800/60 dark:border-emerald-800/60">
  <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">Status Kelulusan</span>
  <span className="inline-flex items-center gap-1 font-black text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm">
  <CheckCircle2 className="w-4 h-4 shrink-0" />

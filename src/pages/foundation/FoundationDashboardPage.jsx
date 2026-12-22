@@ -91,7 +91,7 @@ const PASTEL_PALETTES = [
     card: 'border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-b from-[#E6F8F3] via-[#E6F8F3]/30 to-white dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-emerald-500',
     iconBox: 'bg-emerald-600 text-white shadow-xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60',
+    tag: 'bg-emerald-600 text-white border border-emerald-700',
     divider: 'border-emerald-100 dark:border-emerald-900/60',
     cta: 'text-emerald-700 dark:text-emerald-400',
   },
@@ -99,7 +99,7 @@ const PASTEL_PALETTES = [
     card: 'border-amber-300 dark:border-amber-700/80 bg-gradient-to-b from-[#FEF3C7]/70 via-[#FEF3C7]/20 to-white dark:from-amber-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-amber-500',
     iconBox: 'bg-amber-500 text-white shadow-xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60',
+    tag: 'bg-amber-500 text-white border border-amber-600',
     divider: 'border-amber-100 dark:border-amber-900/60',
     cta: 'text-amber-700 dark:text-amber-400',
   },
@@ -107,7 +107,7 @@ const PASTEL_PALETTES = [
     card: 'border-sky-300 dark:border-sky-700/80 bg-gradient-to-b from-[#E0F2FE]/70 via-[#E0F2FE]/20 to-white dark:from-sky-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-sky-500',
     iconBox: 'bg-sky-600 text-white shadow-xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60',
+    tag: 'bg-sky-600 text-white border border-sky-700',
     divider: 'border-sky-100 dark:border-sky-900/60',
     cta: 'text-sky-700 dark:text-sky-400',
   },
@@ -115,7 +115,7 @@ const PASTEL_PALETTES = [
     card: 'border-teal-300 dark:border-teal-700/80 bg-gradient-to-b from-[#CCFBF1]/70 via-[#CCFBF1]/20 to-white dark:from-teal-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-teal-500',
     iconBox: 'bg-teal-600 text-white shadow-xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60',
+    tag: 'bg-teal-600 text-white border border-teal-700',
     divider: 'border-teal-100 dark:border-teal-900/60',
     cta: 'text-teal-700 dark:text-teal-400',
   },
@@ -123,7 +123,7 @@ const PASTEL_PALETTES = [
     card: 'border-purple-300 dark:border-purple-700/80 bg-gradient-to-b from-[#F3E8FF]/70 via-[#F3E8FF]/20 to-white dark:from-purple-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-purple-500',
     iconBox: 'bg-purple-600 text-white shadow-xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60',
+    tag: 'bg-violet-600 text-white border border-violet-700',
     divider: 'border-purple-100 dark:border-purple-900/60',
     cta: 'text-purple-700 dark:text-purple-400',
   },
@@ -131,7 +131,7 @@ const PASTEL_PALETTES = [
     card: 'border-rose-300 dark:border-rose-700/80 bg-gradient-to-b from-[#FFE4E6]/70 via-[#FFE4E6]/20 to-white dark:from-rose-950/40 dark:via-slate-900 dark:to-slate-950 hover:border-rose-500',
     iconBox: 'bg-rose-500 text-white shadow-xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60',
+    tag: 'bg-rose-600 text-white border border-rose-700',
     divider: 'border-rose-100 dark:border-rose-900/60',
     cta: 'text-rose-700 dark:text-rose-400',
   },
@@ -140,43 +140,43 @@ const PASTEL_PALETTES = [
 const CATEGORY_COLOR_MAP = {
   all: {
     active: 'bg-emerald-600 text-white shadow-xs',
-    inactive: 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200/90 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60',
+    inactive: 'bg-[#F2FBF7] text-emerald-800 hover:bg-emerald-100 border border-emerald-200/90 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60',
     countActive: 'bg-white/25 text-white',
     countInactive: 'bg-emerald-200/70 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200',
   },
   TK: {
     active: 'bg-sky-600 text-white shadow-xs',
-    inactive: 'bg-sky-50 text-sky-800 hover:bg-sky-100 border border-sky-200/90 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/60',
+    inactive: 'bg-[#F2FBF7] text-sky-800 hover:bg-sky-100 border border-sky-200/90 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/60',
     countActive: 'bg-white/25 text-white',
     countInactive: 'bg-sky-200/70 text-sky-900 dark:bg-sky-900/60 dark:text-sky-200',
   },
   SD: {
     active: 'bg-amber-600 text-white shadow-xs',
-    inactive: 'bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200/90 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60',
+    inactive: 'bg-[#F2FBF7] text-amber-800 hover:bg-amber-100 border border-amber-200/90 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60',
     countActive: 'bg-white/25 text-white',
     countInactive: 'bg-amber-200/70 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200',
   },
   SMP: {
     active: 'bg-purple-600 text-white shadow-xs',
-    inactive: 'bg-purple-50 text-purple-800 hover:bg-purple-100 border border-purple-200/90 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800/60',
+    inactive: 'bg-[#F2FBF7] text-purple-800 hover:bg-purple-100 border border-purple-200/90 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800/60',
     countActive: 'bg-white/25 text-white',
     countInactive: 'bg-purple-200/70 text-purple-900 dark:bg-purple-900/60 dark:text-purple-200',
   },
   SMA: {
     active: 'bg-rose-600 text-white shadow-xs',
-    inactive: 'bg-rose-50 text-rose-800 hover:bg-rose-100 border border-rose-200/90 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60',
+    inactive: 'bg-[#F2FBF7] text-rose-800 hover:bg-rose-100 border border-rose-200/90 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60',
     countActive: 'bg-white/25 text-white',
     countInactive: 'bg-rose-200/70 text-rose-900 dark:bg-rose-900/60 dark:text-rose-200',
   },
   PON: {
     active: 'bg-emerald-600 text-white shadow-xs shadow-emerald-600/20',
-    inactive: 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200/90 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60',
+    inactive: 'bg-[#F2FBF7] text-emerald-800 hover:bg-emerald-100 border border-emerald-200/90 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60',
     countActive: 'bg-white/25 text-white',
     countInactive: 'bg-emerald-200/70 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200',
   },
   MAH: {
     active: 'bg-teal-600 text-white shadow-xs',
-    inactive: 'bg-teal-50 text-teal-800 hover:bg-teal-100 border border-teal-200/90 dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-800/60',
+    inactive: 'bg-[#F2FBF7] text-teal-800 hover:bg-teal-100 border border-teal-200/90 dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-800/60',
     countActive: 'bg-white/25 text-white',
     countInactive: 'bg-teal-200/70 text-teal-900 dark:bg-teal-900/60 dark:text-teal-200',
   },
@@ -606,7 +606,7 @@ export function FoundationDashboardPage() {
                       <h4 className="text-xs font-extrabold text-slate-900 group-hover:text-sky-600 dark:text-white dark:group-hover:text-sky-400 transition line-clamp-1">
                         {info.judul}
                       </h4>
-                      <span className="shrink-0 rounded-md bg-sky-100 px-2 py-0.5 text-[10px] font-extrabold text-sky-700 dark:bg-sky-900/80 dark:text-sky-300">
+                      <span className="shrink-0 rounded-md bg-sky-600 px-2 py-0.5 text-[10px] font-extrabold text-white dark:bg-sky-900/80 dark:text-sky-300">
                         {info.tanggal}
                       </span>
                     </div>
@@ -633,10 +633,10 @@ export function FoundationDashboardPage() {
                 </div>
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-black text-white shadow-xs">
                   <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-200 opacity-75" />
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-600 opacity-75" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
                   </span>
-                  <span>Live Feed</span>
+                  <span>Siaran Langsung</span>
                 </div>
               </div>
 
@@ -654,7 +654,7 @@ export function FoundationDashboardPage() {
                         {act.subtitle}
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-lg bg-emerald-100 px-2.5 py-1 text-[10px] font-black text-emerald-800 dark:bg-emerald-900/90 dark:text-emerald-200">
+                    <span className="shrink-0 rounded-lg bg-emerald-600 px-2.5 py-1 text-[10px] font-black text-white dark:bg-emerald-900/90 dark:text-emerald-200">
                       {act.time}
                     </span>
                   </div>
@@ -699,7 +699,7 @@ export function FoundationDashboardPage() {
                   size="sm"
                   onClick={handleResetFilter}
                   prefixIcon={<RefreshCw className="size-3.5" />}
-                  className="rounded-xl font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/90 dark:bg-rose-950/40 dark:border-rose-900/60 dark:text-rose-300 shadow-xs transition cursor-pointer text-xs h-8 px-3.5"
+                  className="rounded-xl font-bold bg-[#F2FBF7] hover:bg-rose-100 text-rose-700 border border-rose-200/90 dark:bg-rose-950/40 dark:border-rose-900/60 dark:text-rose-300 shadow-xs transition cursor-pointer text-xs h-8 px-3.5"
                 >Atur Ulang Filter</Button>
               )}
             </div>
@@ -903,7 +903,7 @@ export function FoundationDashboardPage() {
               icon: ShieldCheck,
               tone: 'emerald',
               badgeText: 'Terkendali',
-              subtext: 'Zero Public Escalation',
+              subtext: 'Nihil Eskalasi Publik',
               ctaText: 'Status Integritas',
               onClick: () => {
                 const el = document.getElementById('tata-kelola-disiplin')
@@ -1205,7 +1205,7 @@ export function FoundationDashboardPage() {
                     detail: monitoringIbadah.shalat_detail,
                     icon: Clock3,
                     iconBg: 'bg-emerald-600 text-white',
-                    cardStyle: 'border-emerald-200/90 dark:border-emerald-800/60 bg-emerald-50/70 hover:bg-emerald-100/70 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/60',
+                    cardStyle: 'border-emerald-200/90 dark:border-emerald-800/60 bg-[#F2FBF7] hover:bg-emerald-100/70 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/60',
                     titleColor: 'text-emerald-900 dark:text-emerald-200',
                     valueColor: 'text-emerald-700 dark:text-emerald-400',
                     gradient: 'from-emerald-500 to-teal-500',
@@ -1216,7 +1216,7 @@ export function FoundationDashboardPage() {
                     detail: monitoringIbadah.tilawah_detail,
                     icon: BookOpen,
                     iconBg: 'bg-sky-600 text-white',
-                    cardStyle: 'border-sky-200/90 dark:border-sky-800/60 bg-sky-50/70 hover:bg-sky-100/70 dark:bg-sky-950/40 dark:hover:bg-sky-950/60',
+                    cardStyle: 'border-sky-200/90 dark:border-sky-800/60 bg-[#F2FBF7] hover:bg-sky-100/70 dark:bg-sky-950/40 dark:hover:bg-sky-950/60',
                     titleColor: 'text-sky-900 dark:text-sky-200',
                     valueColor: 'text-sky-700 dark:text-sky-400',
                     gradient: 'from-sky-500 to-blue-500',
@@ -1227,7 +1227,7 @@ export function FoundationDashboardPage() {
                     detail: monitoringIbadah.murajaah_detail,
                     icon: Award,
                     iconBg: 'bg-purple-600 text-white',
-                    cardStyle: 'border-purple-200/90 dark:border-purple-800/60 bg-purple-50/70 hover:bg-purple-100/70 dark:bg-purple-950/40 dark:hover:bg-purple-950/60',
+                    cardStyle: 'border-purple-200/90 dark:border-purple-800/60 bg-[#F2FBF7] hover:bg-purple-100/70 dark:bg-purple-950/40 dark:hover:bg-purple-950/60',
                     titleColor: 'text-purple-900 dark:text-purple-200',
                     valueColor: 'text-purple-700 dark:text-purple-400',
                     gradient: 'from-purple-500 to-violet-500',
@@ -1238,7 +1238,7 @@ export function FoundationDashboardPage() {
                     detail: monitoringIbadah.mutabaah_detail,
                     icon: ShieldCheck,
                     iconBg: 'bg-amber-600 text-white',
-                    cardStyle: 'border-amber-200/90 dark:border-amber-800/60 bg-amber-50/70 hover:bg-amber-100/70 dark:bg-amber-950/40 dark:hover:bg-amber-950/60',
+                    cardStyle: 'border-amber-200/90 dark:border-amber-800/60 bg-[#F2FBF7] hover:bg-amber-100/70 dark:bg-amber-950/40 dark:hover:bg-amber-950/60',
                     titleColor: 'text-amber-900 dark:text-amber-200',
                     valueColor: 'text-amber-700 dark:text-amber-400',
                     gradient: 'from-amber-500 to-orange-500',
@@ -1267,7 +1267,7 @@ export function FoundationDashboardPage() {
                           {item.value != null ? `${item.value}%` : '—'}
                         </span>
                       </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-emerald-50 dark:bg-emerald-950/40 my-1.5">
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#F2FBF7] dark:bg-emerald-950/40 my-1.5">
                         <div
                           className={`h-full rounded-full bg-gradient-to-r ${item.gradient} transition-all duration-500`}
                           style={{ width: `${Math.min(100, Math.max(0, Number(item.value) || 0))}%` }}
@@ -1364,7 +1364,7 @@ export function FoundationDashboardPage() {
                       {prestasiDistribution.map((entry, index) => (
                         <span
                           key={entry.name}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/40 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-600 dark:bg-emerald-950/40 text-[10px] font-semibold text-white dark:text-emerald-300"
                         >
                           <span
                             className="size-2 rounded-full shrink-0"
@@ -1507,7 +1507,7 @@ export function FoundationDashboardPage() {
               )
             })}
             {!filteredUnitSummaries.length && (
-              <div className="col-span-full py-12 text-center rounded-xl border-2 border-dashed border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/30 dark:bg-emerald-950/20">
+              <div className="col-span-full py-12 text-center rounded-xl border-2 border-dashed border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/20">
                 <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">Tidak ada unit pendidikan pada jenis unit ini.</p>
                 <button
                   type="button"

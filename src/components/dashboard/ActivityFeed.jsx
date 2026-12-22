@@ -7,19 +7,19 @@ import PersonAvatar from '../ui/PersonAvatar'
 const getRoleBadgeProps = (roleStr) => {
   const r = (roleStr || '').toLowerCase()
   if (r.includes('super') || r.includes('admin')) {
-    return 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300 border-purple-200/60 dark:border-purple-800/40'
+    return 'bg-purple-600 text-white dark:bg-purple-900/40 dark:text-purple-300 border-purple-200/60 dark:border-purple-800/40'
   }
   if (r.includes('guru') || r.includes('pengajar') || r.includes('teacher') || r.includes('kepala') || r.includes('kepsek')) {
-    return 'bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300 border-sky-200/60 dark:border-sky-800/40'
+    return 'bg-sky-600 text-white dark:bg-sky-900/40 dark:text-sky-300 border-sky-200/60 dark:border-sky-800/40'
   }
   if (r.includes('musyrif') || r.includes('pembina') || r.includes('asrama')) {
-    return 'bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300 border-teal-200/60 dark:border-teal-800/40'
+    return 'bg-teal-600 text-white dark:bg-teal-900/40 dark:text-teal-300 border-teal-200/60 dark:border-teal-800/40'
   }
   if (r.includes('ortu') || r.includes('orang tua') || r.includes('wali')) {
-    return 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border-amber-200/60 dark:border-amber-800/40'
+    return 'bg-amber-500 text-white dark:bg-amber-900/40 dark:text-amber-300 border-amber-200/60 dark:border-amber-800/40'
   }
   if (r.includes('siswa') || r.includes('santri')) {
-    return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border-emerald-200/60 dark:border-emerald-800/40'
+    return 'bg-emerald-600 text-white dark:bg-emerald-900/40 dark:text-emerald-300 border-emerald-200/60 dark:border-emerald-800/40'
   }
   return 'bg-slate-100 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200/60 dark:border-emerald-700/80'
 }

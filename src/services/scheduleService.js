@@ -37,5 +37,12 @@ export const scheduleService = {
     const { data } = await api.get('/schedules/matrix', { params })
     return data?.data || {}
   },
+  prosesImport: async (payloadOrFormData) => {
+    const isFormData = typeof FormData !== 'undefined' && payloadOrFormData instanceof FormData
+    const { data } = await api.post('/schedules/import', payloadOrFormData, isFormData
+      ? { headers: { 'Content-Type': 'multipart/form-data' } }
+      : undefined)
+    return data
+  },
 }
 

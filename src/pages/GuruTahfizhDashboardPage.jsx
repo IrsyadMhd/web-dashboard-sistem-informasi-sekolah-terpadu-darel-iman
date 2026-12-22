@@ -61,8 +61,8 @@ const MODERN_CARD_TONES = {
  emerald: {
  card: 'border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-[#1B2433] hover:border-emerald-500 shadow-md shadow-emerald-500/5-400 dark:border-emerald-700/50 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900',
  glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
- iconBox: 'bg-emerald-50 border border-emerald-200 text-emerald-600',
- tag: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300',
+ iconBox: 'bg-[#F2FBF7] border border-emerald-200 text-emerald-600',
+ tag: 'bg-emerald-600 text-white dark:bg-emerald-900/60 dark:text-emerald-300',
  title: 'text-emerald-700 dark:text-emerald-400',
  val: 'text-emerald-700 dark:text-emerald-300',
  sub: 'text-emerald-600/80 dark:text-emerald-400/80',
@@ -71,8 +71,8 @@ const MODERN_CARD_TONES = {
  blue: {
  card: 'border-2 border-blue-300 dark:border-blue-700/80 bg-white dark:bg-[#1B2433] hover:border-blue-500 shadow-md shadow-emerald-500/5-400 dark:border-blue-700/50 dark:from-blue-950/40 dark:via-cyan-950/20 dark:to-slate-900',
  glow: 'bg-blue-400/20 group-hover:bg-blue-400/30',
- iconBox: 'bg-emerald-50 border border-emerald-200 text-emerald-600',
- tag: 'bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300',
+ iconBox: 'bg-[#F2FBF7] border border-emerald-200 text-emerald-600',
+ tag: 'bg-sky-600 text-white dark:bg-blue-900/60 dark:text-blue-300',
  title: 'text-blue-700 dark:text-blue-400',
  val: 'text-blue-700 dark:text-blue-300',
  sub: 'text-blue-600/80 dark:text-blue-400/80',
@@ -81,8 +81,8 @@ const MODERN_CARD_TONES = {
  purple: {
  card: 'border-2 border-purple-300 dark:border-purple-700/80 bg-white dark:bg-[#1B2433] hover:border-purple-500 shadow-md shadow-emerald-500/5-400 dark:border-purple-700/50 dark:from-purple-950/40 dark:via-indigo-950/20 dark:to-slate-900',
  glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
- iconBox: 'bg-emerald-50 border border-emerald-200 text-emerald-600',
- tag: 'bg-purple-100 text-purple-700 dark:bg-purple-900/60 dark:text-purple-300',
+ iconBox: 'bg-[#F2FBF7] border border-emerald-200 text-emerald-600',
+ tag: 'bg-violet-600 text-white dark:bg-purple-900/60 dark:text-purple-300',
  title: 'text-purple-700 dark:text-purple-400',
  val: 'text-purple-700 dark:text-purple-300',
  sub: 'text-purple-600/80 dark:text-purple-400/80',
@@ -91,8 +91,8 @@ const MODERN_CARD_TONES = {
  rose: {
  card: 'border-2 border-rose-300 dark:border-rose-700/80 bg-white dark:bg-[#1B2433] hover:border-rose-500 shadow-md shadow-emerald-500/5-400 dark:border-rose-700/50 dark:from-rose-950/40 dark:via-pink-950/20 dark:to-slate-900',
  glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
- iconBox: 'bg-emerald-50 border border-emerald-200 text-emerald-600',
- tag: 'bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300',
+ iconBox: 'bg-[#F2FBF7] border border-emerald-200 text-emerald-600',
+ tag: 'bg-rose-600 text-white dark:bg-rose-900/60 dark:text-rose-300',
  title: 'text-rose-700 dark:text-rose-400',
  val: 'text-rose-700 dark:text-rose-300',
  sub: 'text-rose-600/80 dark:text-rose-400/80',
@@ -101,8 +101,8 @@ const MODERN_CARD_TONES = {
  amber: {
  card: 'border-2 border-amber-300 dark:border-amber-700/80 bg-white dark:bg-[#1B2433] hover:border-amber-500 shadow-md shadow-emerald-500/5-400 dark:border-amber-700/50 dark:from-amber-950/40 dark:via-orange-950/20 dark:to-slate-900',
  glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
- iconBox: 'bg-emerald-50 border border-emerald-200 text-emerald-600',
- tag: 'bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300',
+ iconBox: 'bg-[#F2FBF7] border border-emerald-200 text-emerald-600',
+ tag: 'bg-amber-500 text-white dark:bg-amber-900/60 dark:text-amber-300',
  title: 'text-amber-700 dark:text-amber-400',
  val: 'text-amber-700 dark:text-amber-300',
  sub: 'text-amber-600/80 dark:text-amber-400/80',
@@ -234,7 +234,7 @@ export default function GuruTahfizhDashboardPage() {
  key: 'murajaah',
  label: 'Murajaah', sortable: true,
  render: (row) => (
- <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60 max-w-[150px] truncate" title={row.murajaah_text || `${row.murajaah_lembar || 0} Lembar`}>
+ <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-600 text-white border border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60 max-w-[150px] truncate" title={row.murajaah_text || `${row.murajaah_lembar || 0} Lembar`}>
  {row.murajaah_text || `${row.murajaah_lembar || 0} Lembar`}
  </span>
  ),
@@ -263,7 +263,7 @@ export default function GuruTahfizhDashboardPage() {
  <HeroUiHeader
  icon={BookOpen}
  title="Dashboard Guru Tahfizh / Musyrif"
- tag={{ text: 'Workspace Guru Tahfizh', icon: Sparkles }}
+ tag={{ text: 'Ruang Kerja Guru Tahfizh', icon: Sparkles }}
  badge={context.tahun_ajaran ? `TA ${context.tahun_ajaran.nama}` : 'Halaqah Tahfizh'}
  description="Monitor setoran hafalan Al-Qur'an, murajaah harian, dan capaian target santri/siswa binaan secara terpadu."
  actions={
@@ -333,7 +333,7 @@ export default function GuruTahfizhDashboardPage() {
  description="Perlu ditindaklanjuti & dimotivasi"
  icon={UserX}
  tone="rose"
- tag="Follow Up"
+ tag="Tindak Lanjut"
  />
  </div>
  </section>
@@ -416,7 +416,7 @@ export default function GuruTahfizhDashboardPage() {
  </p>
  </div>
  </div>
- <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300/80 dark:border-emerald-700/80 px-2.5 py-0.5 text-xs font-extrabold shrink-0">
+ <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 dark:bg-emerald-950/80 text-white dark:text-emerald-300 border border-emerald-300/80 dark:border-emerald-700/80 px-2.5 py-0.5 text-xs font-extrabold shrink-0">
  <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
  {persentaseSelesai}% Tuntas
  </span>
@@ -424,7 +424,7 @@ export default function GuruTahfizhDashboardPage() {
 
  <div className="p-5 space-y-4">
  {/* Progress Bar Capaian */}
- <div className="p-3 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
  <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
  <span className="flex items-center gap-1.5 text-slate-800 dark:text-slate-200">
  <Sparkles className="size-3 text-amber-500" />
@@ -434,7 +434,7 @@ export default function GuruTahfizhDashboardPage() {
  {sudahCount} / {totalBinaan} Santri ({persentaseSelesai}%)
  </span>
  </div>
- <div className="w-full bg-emerald-100 dark:bg-emerald-950/60 rounded-full h-2.5 overflow-hidden p-0.5">
+ <div className="w-full bg-[#F2FBF7] dark:bg-emerald-950/60 rounded-full h-2.5 overflow-hidden p-0.5">
  <div
  className="bg-gradient-to-r from-emerald-500 to-teal-500 h-full rounded-full transition-all duration-500"
  style={{ width: `${Math.min(100, Math.max(0, persentaseSelesai))}%` }}
@@ -531,7 +531,7 @@ export default function GuruTahfizhDashboardPage() {
  <div
  key={item.id || idx}
  onClick={() => handleOpenSetoranModal('sudah')}
- className="flex items-center justify-between p-2 rounded-xl bg-emerald-50/50 hover:bg-emerald-100/60 dark:bg-emerald-950/30 dark:hover:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-900/50 transition-colors cursor-pointer text-xs"
+ className="flex items-center justify-between p-2 rounded-xl bg-[#F2FBF7] hover:bg-emerald-100/60 dark:bg-emerald-950/30 dark:hover:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-900/50 transition-colors cursor-pointer text-xs"
  >
  <div className="flex items-center gap-2 min-w-0">
  <span className="flex size-6.5 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-[10px] font-black text-white shadow-xs">
@@ -552,7 +552,7 @@ export default function GuruTahfizhDashboardPage() {
  {item.time} WIB
  </span>
  )}
- <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+ <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300">
  {item.kelancaran || 'Lancar'}
  </span>
  </div>

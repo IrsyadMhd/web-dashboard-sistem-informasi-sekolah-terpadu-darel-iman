@@ -519,7 +519,7 @@ export default function TahfizhSetoranModal({
         }
       >
               {/* 1. PEMILIHAN SISWA (GABUNGAN MUSYRIF & GURU) */}
-              <div className="rounded-xl border border-emerald-500/25 bg-emerald-50/50 p-3.5 sm:p-4 dark:border-emerald-800/50 dark:bg-emerald-950/20 space-y-3">
+              <div className="rounded-xl border border-emerald-500/25 bg-[#F2FBF7] p-3.5 sm:p-4 dark:border-emerald-800/50 dark:bg-emerald-950/20 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <label htmlFor="unified-select-student" className="text-xs font-black uppercase tracking-wider text-emerald-900 dark:text-emerald-300 flex items-center gap-1.5">
                     <Users className="w-4 h-4 text-emerald-600" />
@@ -546,7 +546,7 @@ export default function TahfizhSetoranModal({
                 <div className="rounded-2xl border border-emerald-200/90 bg-white p-4 shadow-sm dark:border-emerald-800/60 dark:bg-slate-900/60 space-y-3">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-11 h-10 rounded-xl bg-emerald-100 border border-emerald-200 text-emerald-800 dark:bg-emerald-950/70 dark:border-emerald-700/80 dark:text-emerald-300 font-extrabold flex items-center justify-center text-sm shrink-0">
+                      <div className="w-11 h-10 rounded-xl bg-emerald-600 border border-emerald-200 text-white dark:bg-emerald-950/70 dark:border-emerald-700/80 dark:text-emerald-300 font-extrabold flex items-center justify-center text-sm shrink-0">
                         {studentName.slice(0, 2).toUpperCase()}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -554,7 +554,7 @@ export default function TahfizhSetoranModal({
                         <p className="text-xs text-slate-500 font-mono mt-0.5">NIS: {studentNis}</p>
                       </div>
                     </div>
-                    <span className="inline-flex items-center rounded-lg bg-emerald-100 px-2.5 py-1 text-[10px] font-black text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-300 shrink-0">
+                    <span className="inline-flex items-center rounded-lg bg-emerald-600 px-2.5 py-1 text-[10px] font-black text-white dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-300 shrink-0">
                       {studentSubLabel}
                     </span>
                   </div>
@@ -563,8 +563,8 @@ export default function TahfizhSetoranModal({
                   {pendingMurajaah && (
                     <div className={`rounded-xl border-2 p-3.5 text-xs space-y-2.5 ${
                       pendingMurajaah.status === 'submitted_by_parent'
-                        ? 'border-sky-300 bg-sky-50/80 dark:border-sky-700 dark:bg-sky-950/30'
-                        : 'border-amber-300 bg-amber-50/80 dark:border-amber-700 dark:bg-amber-950/30'
+                        ? 'border-sky-300 bg-[#F2FBF7] dark:border-sky-700 dark:bg-sky-950/30'
+                        : 'border-amber-300 bg-[#F2FBF7] dark:border-amber-700 dark:bg-amber-950/30'
                     }`}>
                       <div className="flex items-start justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-2 font-black text-slate-900 dark:text-white">
@@ -631,7 +631,7 @@ export default function TahfizhSetoranModal({
                       Memuat rekomendasi hafalan terakhir santri...
                     </div>
                   ) : lastStudentLog ? (
-                    <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 dark:bg-[#1B2433] p-3 dark:border-emerald-800 text-xs space-y-1.5">
+                    <div className="rounded-xl border border-emerald-200 bg-[#F2FBF7] dark:bg-[#1B2433] p-3 dark:border-emerald-800 text-xs space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5 font-black text-emerald-900 dark:text-emerald-200">
                           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -649,13 +649,13 @@ export default function TahfizhSetoranModal({
                         <span className="font-extrabold text-emerald-950 dark:text-emerald-100">
                           Surah {lastStudentLog.hafalan_surah_name || `Surah ke-${lastStudentLog.hafalan_surah_number}`} (Ayat {lastStudentLog.hafalan_ayah_start || 1}–{lastStudentLog.hafalan_ayah_end || 1})
                         </span>
-                        <span className="inline-flex items-center rounded-md bg-emerald-200/80 px-2 py-0.5 text-[10px] font-bold text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200">
+                        <span className="inline-flex items-center rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-emerald-900/60 dark:text-emerald-200">
                           Juz {lastStudentLog.metadata?.juz || getQuranJuzBySurahAyah(lastStudentLog.hafalan_surah_number, lastStudentLog.hafalan_ayah_start)}
                         </span>
                       </div>
                     </div>
                   ) : (
-                    <div className="rounded-xl border border-dashed border-amber-300 bg-amber-50/50 p-3 dark:border-amber-700/60 dark:bg-amber-950/20 text-xs">
+                    <div className="rounded-xl border border-dashed border-amber-300 bg-[#F2FBF7] p-3 dark:border-amber-700/60 dark:bg-amber-950/20 text-xs">
                       <div className="flex items-center gap-1.5 font-bold text-amber-800 dark:text-amber-300">
                         <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
                         <span>Setoran Awal (Belum Ada Catatan Riwayat)</span>
@@ -693,7 +693,7 @@ export default function TahfizhSetoranModal({
                       <label className="font-bold block mb-1 text-slate-700 dark:text-slate-200">
                         Juz Al-Qur&apos;an <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">(Otomatis)</span>
                       </label>
-                      <div className="h-10 rounded-xl border-2 border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 dark:bg-emerald-950/30 px-3 flex items-center justify-between text-xs font-extrabold text-emerald-900 dark:text-emerald-200">
+                      <div className="h-10 rounded-xl border-2 border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/30 px-3 flex items-center justify-between text-xs font-extrabold text-emerald-900 dark:text-emerald-200">
                         <span>Juz {computedJuz}</span>
                         <span className="text-[10px] font-semibold text-emerald-700/80 dark:text-emerald-400">Sesuai Surah &amp; Ayat</span>
                       </div>
@@ -706,7 +706,7 @@ export default function TahfizhSetoranModal({
                       <label className="font-bold text-slate-700 dark:text-slate-200">
                         Surah dari Master Al-Qur&apos;an <span className="text-rose-500">*</span>
                       </label>
-                      <div className="flex items-center gap-1 bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 p-1 rounded-xl">
+                      <div className="flex items-center gap-1 bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 p-1 rounded-xl">
                         <button
                           type="button"
                           onClick={() => setQuranInputMode('interactive')}
@@ -809,7 +809,7 @@ export default function TahfizhSetoranModal({
                   </div>
 
                   {/* Rentang Ayat, Baris & Tombol Cepat */}
-                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20 p-3 space-y-2.5">
+                  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/20 p-3 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-extrabold text-emerald-900 dark:text-emerald-200">
                         {currentSurah ? `${currentSurah.nama_latin} (${maxAyats} Ayat)` : 'Rentang Ayat'}
@@ -951,7 +951,7 @@ export default function TahfizhSetoranModal({
                   </div>
 
                   {/* Toggle Wajib Murajaah bersama Orang Tua */}
-                  <label className="flex items-start gap-2.5 rounded-xl border border-amber-200/90 bg-amber-50/60 dark:border-amber-800/60 dark:bg-amber-950/20 p-3 cursor-pointer">
+                  <label className="flex items-start gap-2.5 rounded-xl border border-amber-200/90 bg-[#F2FBF7] dark:border-amber-800/60 dark:bg-amber-950/20 p-3 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={Boolean(form.murajaah_required)}
@@ -987,7 +987,7 @@ export default function TahfizhSetoranModal({
                 {/* KOLOM KANAN: PRATINJAU MUSHAF AL-QUR'AN */}
                 <div className="flex flex-col h-full">
                   <div className="flex flex-col h-full bg-white dark:bg-[#1B2433] rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 shadow-sm overflow-hidden">
-                    <div className="px-4 py-3 bg-emerald-50/80 dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 text-center shrink-0">
+                    <div className="px-4 py-3 bg-[#F2FBF7] dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 text-center shrink-0">
                       {currentSurah ? (
                         <>
                           <div className="text-2xl font-extrabold text-emerald-800 dark:text-emerald-200 leading-none" style={{ fontFamily: "'Amiri','Scheherazade New',serif", direction: 'rtl' }}>
@@ -1008,7 +1008,7 @@ export default function TahfizhSetoranModal({
                     </div>
 
                     {Number(form.surah_number) !== 9 && Number(form.ayat_start) === 1 && (
-                      <div className="text-center py-2 px-4 bg-emerald-50/40 dark:bg-emerald-950/20 border-b border-emerald-200/80 shrink-0">
+                      <div className="text-center py-2 px-4 bg-[#F2FBF7] dark:bg-emerald-950/20 border-b border-emerald-200/80 shrink-0">
                         <span className="text-lg font-extrabold text-emerald-900 dark:text-amber-300" style={{ fontFamily: "'Amiri','Scheherazade New',serif", direction: 'rtl' }}>
                           بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
                         </span>
@@ -1033,7 +1033,7 @@ export default function TahfizhSetoranModal({
                           return (
                             <motion.div key={ayatNum} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} className="text-right" style={{ direction: 'rtl' }}>
                               <div className="flex items-start gap-2.5 justify-end">
-                                <div className="shrink-0 w-7 h-7 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 dark:bg-emerald-900/80 dark:border-emerald-700/60 dark:text-emerald-300 text-[10px] font-extrabold flex items-center justify-center mt-1" style={{ direction: 'ltr' }}>
+                                <div className="shrink-0 w-7 h-7 rounded-full bg-emerald-600 border border-emerald-300 text-white dark:bg-emerald-900/80 dark:border-emerald-700/60 dark:text-emerald-300 text-[10px] font-extrabold flex items-center justify-center mt-1" style={{ direction: 'ltr' }}>
                                   {ayatNum}
                                 </div>
                                 <p className="flex-1 font-extrabold text-slate-900 dark:text-slate-100" style={{ fontFamily: "'Amiri','Scheherazade New','Noto Naskh Arabic',serif", direction: 'rtl', fontSize: '1.25rem', lineHeight: '2.4' }}>
@@ -1099,7 +1099,7 @@ export default function TahfizhSetoranModal({
         <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
           Setoran <strong>{form.type}</strong> <strong>Surah {currentSurah?.nama_latin || form.surah_number}</strong> (Ayat {form.ayat_start}–{form.ayat_end}, Juz {computedJuz}) untuk <strong>{studentName}</strong>.
         </p>
-        <div className="rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 p-3 text-xs space-y-1 text-slate-700 dark:text-slate-200">
+        <div className="rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 p-3 text-xs space-y-1 text-slate-700 dark:text-slate-200">
           <div><strong>Kelancaran:</strong> {form.kelancaran} · <strong>Tajwid:</strong> {form.tajwid} · <strong>Makhraj:</strong> {form.makhraj}</div>
           {form.murajaah_required && (
             <div className="text-amber-700 dark:text-amber-400 font-bold pt-1">

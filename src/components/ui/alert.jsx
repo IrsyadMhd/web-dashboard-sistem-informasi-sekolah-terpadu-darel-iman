@@ -64,10 +64,10 @@ export function Alert({
  status={resolvedStatus}
  className={cn(
  'relative flex w-full items-start gap-3 rounded-xl p-4 text-sm transition-all duration-150',
- resolvedStatus === 'success' && 'border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 text-emerald-950 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200',
- resolvedStatus === 'warning' && 'border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/70 text-amber-950 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-200',
- resolvedStatus === 'danger' && 'border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/70 text-rose-950 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-200',
- resolvedStatus === 'accent' && 'border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/70 text-sky-950 dark:border-emerald-800/60 dark:bg-sky-950/30 dark:text-sky-200',
+ resolvedStatus === 'success' && 'border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-emerald-950 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200',
+ resolvedStatus === 'warning' && 'border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-amber-950 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-200',
+ resolvedStatus === 'danger' && 'border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-rose-950 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-200',
+ resolvedStatus === 'accent' && 'border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-sky-950 dark:border-emerald-800/60 dark:bg-sky-950/30 dark:text-sky-200',
  resolvedStatus === 'default' && 'border border-emerald-200/80 bg-slate-50/70 text-slate-900 dark:border-emerald-800/60 dark:bg-slate-900/40 dark:text-slate-100',
  className
  )}

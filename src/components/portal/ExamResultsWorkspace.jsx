@@ -303,9 +303,9 @@ export default function ExamResultsWorkspace({
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10.5px] bg-emerald-500/20 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-300"
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10.5px] bg-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 text-white dark:text-emerald-300"
                 >
-                  <Sparkles className="h-3 w-3 text-emerald-600 mr-1 inline" />
+                  <Sparkles className="h-3 w-3 text-white mr-1 inline" />
                   Rekapitulasi Nilai & Hasil Belajar
                 </span>
 
@@ -313,8 +313,8 @@ export default function ExamResultsWorkspace({
                   className={cn(
                     'inline-flex items-center rounded-full px-2.5 py-0.5 font-black text-[10px]',
                     isBoarding
-                      ? 'bg-indigo-100 text-indigo-800 border border-indigo-200/80 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800/60'
-                      : 'bg-emerald-100 text-emerald-800 border border-emerald-200/80 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+                      ? 'bg-indigo-600 text-white border border-indigo-200/80 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800/60'
+                      : 'bg-emerald-600 text-white border border-emerald-200/80 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
                   )}
                 >
                   {isBoarding ? 'Boarding / Pesantren' : 'Full Day'}
@@ -410,7 +410,7 @@ export default function ExamResultsWorkspace({
         <div className="flex flex-col gap-4 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-5 dark:border-emerald-800/60">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300">
                 <Layers className="h-5 w-5" />
               </div>
               <div>
@@ -434,7 +434,7 @@ export default function ExamResultsWorkspace({
           </div>
 
           {/* Segmented Tab Navigation Bar (Stabil, zero layout shift) */}
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-700/80 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-700/80 overflow-x-auto no-scrollbar">
             {[
               { id: 'all', label: 'Semua Hasil', count: allList.length },
               { id: 'ujian', label: 'Ujian CBT', count: cbtResults.length },
@@ -478,7 +478,7 @@ export default function ExamResultsWorkspace({
 
           {/* FILTER & SEARCH TOOLBAR (Untuk tab non-evaluasi) */}
           {activeTab !== 'evaluasi' && (
-            <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/30 p-3.5 sm:p-4 dark:border-emerald-800/60 dark:bg-slate-800/40 space-y-3.5">
+            <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3.5 sm:p-4 dark:border-emerald-800/60 dark:bg-slate-800/40 space-y-3.5">
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-12 items-center">
                 {/* Search Box */}
                 <div className="relative lg:col-span-5">
@@ -534,8 +534,8 @@ export default function ExamResultsWorkspace({
                     <button
                       type="button"
                       onClick={handleResetFilters}
-                      className="inline-flex items-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 p-2 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300 cursor-pointer shrink-0"
-                      title="Reset Filter"
+                      className="inline-flex items-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-2 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300 cursor-pointer shrink-0"
+                      title="Atur Ulang Filter"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                     </button>
@@ -556,7 +556,7 @@ export default function ExamResultsWorkspace({
           /* TAB LEMBAR EVALUASI BERKALA (DENGAN TEMA TERSINKRONISASI) */
           <div className="mt-6 space-y-6">
             {/* Header Action Bar Lembar Evaluasi */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/80 rounded-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/80 rounded-xl">
               <div>
                 <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                   Laporan Perkembangan {isBoarding ? 'Santri' : 'Siswa'} Terpadu
@@ -637,7 +637,7 @@ export default function ExamResultsWorkspace({
             </div>
 
             {/* Pesan Kemitraan Sinergi Sekolah & Orang Tua */}
-            <div className="p-5 rounded-xl bg-emerald-50/50 dark:bg-slate-800/50 border border-emerald-200/80 dark:border-emerald-800/60 text-xs space-y-3">
+            <div className="p-5 rounded-xl bg-[#F2FBF7] dark:bg-slate-800/50 border border-emerald-200/80 dark:border-emerald-800/60 text-xs space-y-3">
               <p className="font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
                 🤝 <strong>Kemitraan Pendidikan:</strong> Kami meyakini bahwa keberhasilan pendidikan Ananda merupakan hasil sinergi harmonis antara pihak sekolah dan keluarga. Mari bersama mendampingi, mengarahkan, serta mendoakan Ananda agar terus bertumbuh menjadi pribadi yang berilmu amaliah dan berakhlak mulia.
               </p>
@@ -663,7 +663,7 @@ export default function ExamResultsWorkspace({
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-100 px-2.5 py-0.5 text-[10px] font-black uppercase text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                        <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-0.5 text-[10px] font-black uppercase text-white dark:bg-emerald-950 dark:text-emerald-300">
                           <FileSpreadsheet className="h-3 w-3" />
                           Buku Rapor Resmi
                         </span>
@@ -727,7 +727,7 @@ export default function ExamResultsWorkspace({
                         <div>
                           {/* Top Tag & Status Chip */}
                           <div className="flex items-start justify-between gap-2">
-                            <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-black uppercase tracking-wide text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 truncate max-w-[200px]">
+                            <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-black uppercase tracking-wide text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 truncate max-w-[200px]">
                               <BookOpen className="h-3 w-3 shrink-0" />
                               <span className="truncate">
                                 {item.subject || item.mata_pelajaran || 'Mata Pelajaran'}
@@ -738,10 +738,10 @@ export default function ExamResultsWorkspace({
                               className={cn(
                                 'font-black text-[10px] border px-2 py-0.5',
                                 isUjian
-                                  ? 'bg-sky-100 text-sky-900 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 dark:border-emerald-800/60'
+                                  ? 'bg-sky-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 dark:border-emerald-800/60'
                                   : isTugas
-                                    ? 'bg-amber-100 text-amber-900 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
-                                    : 'bg-indigo-100 text-indigo-900 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950 dark:text-indigo-300 dark:border-emerald-800/60'
+                                    ? 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
+                                    : 'bg-indigo-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950 dark:text-indigo-300 dark:border-emerald-800/60'
                               )}
                             >
                               {isUjian ? 'Ujian CBT' : isTugas ? 'Tugas KBM' : 'Komponen Rapor'}
@@ -789,8 +789,8 @@ export default function ExamResultsWorkspace({
                                   className={cn(
                                     'inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black border shrink-0',
                                     isTuntas
-                                      ? 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
-                                      : 'bg-amber-100 text-amber-900 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
+                                      ? 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+                                      : 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
                                   )}
                                 >
                                   {isTuntas ? (
@@ -810,7 +810,7 @@ export default function ExamResultsWorkspace({
                                 </span>
                               </div>
                             ) : (
-                              <span className="inline-flex items-center gap-1 rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                              <span className="inline-flex items-center gap-1 rounded-lg bg-amber-500 px-2.5 py-1 text-xs font-bold text-white dark:bg-amber-950 dark:text-amber-300">
                                 <Lock className="h-3.5 w-3.5" /> Menunggu Rilis
                               </span>
                             )}
@@ -838,7 +838,7 @@ export default function ExamResultsWorkspace({
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="mt-2 inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 cursor-pointer"
+                    className="mt-2 inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] px-3.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 cursor-pointer"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     Reset Filter Pencarian

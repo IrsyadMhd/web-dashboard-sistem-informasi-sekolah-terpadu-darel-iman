@@ -153,7 +153,7 @@ export function DialogClose({
         onPress={handleClose}
         aria-label="Tutup dialog"
         className={cn(
-          'rounded-xl size-9 flex items-center justify-center bg-emerald-50 hover:bg-rose-50 hover:text-rose-600 text-slate-400 hover:border-rose-200 dark:bg-emerald-950/40 dark:hover:bg-rose-950/40 dark:hover:text-rose-400 transition-all cursor-pointer active:scale-95 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+          'rounded-xl size-9 flex items-center justify-center bg-[#F2FBF7] hover:bg-rose-50 hover:text-rose-600 text-slate-400 hover:border-rose-200 dark:bg-emerald-950/40 dark:hover:bg-rose-950/40 dark:hover:text-rose-400 transition-all cursor-pointer active:scale-95 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
           className
         )}
         {...props}

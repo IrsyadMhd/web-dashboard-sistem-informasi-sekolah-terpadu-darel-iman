@@ -145,7 +145,7 @@ export function PenugasanQuestionsPreview({ deskripsi, compact = false }) {
           Daftar Soal ({questions.length} Butir)
         </span>
         {totalPoin > 0 && (
-          <span className="rounded-lg bg-emerald-100 dark:bg-emerald-950/80 px-2.5 py-0.5 text-[11px] font-black text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          <span className="rounded-lg bg-emerald-600 dark:bg-emerald-950/80 px-2.5 py-0.5 text-[11px] font-black text-white dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
             Total {totalPoin} Poin
           </span>
         )}
@@ -176,7 +176,7 @@ export function PenugasanQuestionsPreview({ deskripsi, compact = false }) {
                   <span className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white">
                     Soal {idx + 1}
                   </span>
-                  <span className="rounded-lg bg-teal-50 dark:bg-teal-950/60 px-2 py-0.5 text-[10px] font-bold text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800/60">
+                  <span className="rounded-lg bg-teal-600 dark:bg-teal-950/60 px-2 py-0.5 text-[10px] font-bold text-white dark:text-teal-300 border border-teal-200 dark:border-teal-800/60">
                     {formatQuestionTypeLabel(q.tipe)}
                   </span>
                   {q.tingkat_kesulitan && (
@@ -205,7 +205,7 @@ export function PenugasanQuestionsPreview({ deskripsi, compact = false }) {
                         key={opt.key}
                         className={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs border ${
                           isKey
-                            ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-400 dark:border-emerald-600 text-emerald-900 dark:text-emerald-200 font-bold'
+                            ? 'bg-[#F2FBF7] dark:bg-emerald-950/60 border-emerald-400 dark:border-emerald-600 text-emerald-900 dark:text-emerald-200 font-bold'
                             : 'bg-slate-50/70 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                         }`}
                       >
@@ -225,7 +225,7 @@ export function PenugasanQuestionsPreview({ deskripsi, compact = false }) {
               )}
 
               {!compact && options.length === 0 && q.kunci_jawaban && (
-                <div className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                <div className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 px-2.5 py-1 text-xs font-bold text-white dark:text-emerald-300">
                   <CheckCircle2 className="size-3.5" />
                   <span>Kunci Jawaban: {q.kunci_jawaban}</span>
                 </div>
@@ -236,7 +236,7 @@ export function PenugasanQuestionsPreview({ deskripsi, compact = false }) {
                   {matchingPairs.map((pair, pIdx) => (
                     <span
                       key={pIdx}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 px-2.5 py-1 text-xs font-bold text-emerald-900 dark:text-emerald-200"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 px-2.5 py-1 text-xs font-bold text-white dark:text-emerald-200"
                     >
                       <span>{pair.kiri}</span>
                       <span className="text-emerald-600 dark:text-emerald-400">→</span>
@@ -293,12 +293,12 @@ export function StudentAnswersPreview({ jawabanTeks, deskripsiSoal }) {
                 {isNumeric ? `Soal ${numericIdx + 1}` : key}
               </span>
               {isCorrect === true && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 dark:bg-emerald-950/80 px-1.5 py-0.5 text-[10px] font-black text-emerald-800 dark:text-emerald-300">
+                <span className="inline-flex items-center gap-1 rounded-md bg-emerald-600 dark:bg-emerald-950/80 px-1.5 py-0.5 text-[10px] font-black text-white dark:text-emerald-300">
                   <CheckCircle2 className="size-3" /> Benar
                 </span>
               )}
               {isCorrect === false && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-rose-100 dark:bg-rose-950/80 px-1.5 py-0.5 text-[10px] font-black text-rose-700 dark:text-rose-300">
+                <span className="inline-flex items-center gap-1 rounded-md bg-rose-600 dark:bg-rose-950/80 px-1.5 py-0.5 text-[10px] font-black text-white dark:text-rose-300">
                   <XCircle className="size-3" /> Salah
                 </span>
               )}
@@ -337,7 +337,7 @@ export function PenugasanQuestionsEditor({ value, onChange }) {
   }
 
   return (
-    <div className="space-y-3 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/40 dark:bg-emerald-950/20 p-3.5">
+    <div className="space-y-3 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/20 p-3.5">
       <div className="flex items-center justify-between">
         <span className="text-xs font-black text-emerald-800 dark:text-emerald-300">
           Daftar Soal Terstruktur ({questions.length} Butir)
@@ -363,7 +363,7 @@ export function PenugasanQuestionsEditor({ value, onChange }) {
                   <span className="rounded-lg bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white">
                     Soal {idx + 1}
                   </span>
-                  <span className="rounded-lg bg-teal-50 dark:bg-teal-950/60 px-2 py-0.5 text-[10px] font-bold text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+                  <span className="rounded-lg bg-teal-600 dark:bg-teal-950/60 px-2 py-0.5 text-[10px] font-bold text-white dark:text-teal-300 border border-teal-200 dark:border-teal-800">
                     {formatQuestionTypeLabel(q.tipe)}
                   </span>
                 </div>
@@ -395,7 +395,7 @@ export function PenugasanQuestionsEditor({ value, onChange }) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {['a', 'b', 'c', 'd', 'e'].map((letter) => (
                     <div key={letter} className="flex items-center gap-1.5">
-                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-emerald-100 dark:bg-emerald-900/70 text-[10px] font-black text-emerald-800 dark:text-emerald-200 uppercase">
+                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-emerald-600 dark:bg-emerald-900/70 text-[10px] font-black text-white dark:text-emerald-200 uppercase">
                         {letter}
                       </span>
                       <IconInput
@@ -413,7 +413,7 @@ export function PenugasanQuestionsEditor({ value, onChange }) {
                       type="text"
                       value={q.kunci_jawaban || ''}
                       onChange={(e) => updateQuestion(idx, { kunci_jawaban: e.target.value.toUpperCase() })}
-                      className="w-20 h-8 px-2.5 text-xs font-black rounded-lg border-2 border-emerald-400 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 uppercase"
+                      className="w-20 h-8 px-2.5 text-xs font-black rounded-lg border-2 border-emerald-400 dark:border-emerald-700 bg-[#F2FBF7] dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 uppercase"
                     />
                   </div>
                 </div>

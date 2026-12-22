@@ -62,7 +62,7 @@ const MODERN_CARD_TONES = {
     card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-emerald-400 dark:border-emerald-700/50 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900',
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: 'bg-slate-100 border border-emerald-200/70 text-slate-700 shadow-xs dark:bg-slate-800 dark:border-emerald-800/60 dark:text-slate-300',
-    tag: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300',
+    tag: 'bg-emerald-600 text-white dark:bg-emerald-900/60 dark:text-emerald-300',
     title: 'text-emerald-700 dark:text-emerald-400',
     val: 'text-emerald-700 dark:text-emerald-300',
     sub: 'text-emerald-600/80 dark:text-emerald-400/80',
@@ -72,7 +72,7 @@ const MODERN_CARD_TONES = {
     card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-teal-400 dark:border-teal-700/50 dark:from-teal-950/40 dark:via-emerald-950/20 dark:to-slate-900',
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: 'bg-white dark:bg-[#1B2433] shadow-sm',
-    tag: 'bg-teal-100 text-teal-700 dark:bg-teal-900/60 dark:text-teal-300',
+    tag: 'bg-teal-600 text-white dark:bg-teal-900/60 dark:text-teal-300',
     title: 'text-teal-700 dark:text-teal-400',
     val: 'text-teal-700 dark:text-teal-300',
     sub: 'text-teal-600/80 dark:text-teal-400/80',
@@ -82,7 +82,7 @@ const MODERN_CARD_TONES = {
     card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-amber-400 dark:border-amber-700/50 dark:from-amber-950/40 dark:via-orange-950/20 dark:to-slate-900',
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: 'bg-white dark:bg-[#1B2433] shadow-sm',
-    tag: 'bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300',
+    tag: 'bg-amber-500 text-white dark:bg-amber-900/60 dark:text-amber-300',
     title: 'text-amber-700 dark:text-amber-400',
     val: 'text-amber-700 dark:text-amber-300',
     sub: 'text-amber-600/80 dark:text-amber-400/80',
@@ -309,7 +309,7 @@ export default function MasterTahunAjaranPage({
             'flex size-9 shrink-0 items-center justify-center rounded-xl text-xs font-black',
             item.is_active
               ? 'bg-emerald-600 text-white shadow-xs'
-              : 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60'
+              : 'bg-[#F2FBF7] text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60'
           )}>
             {Number(item.sequence) === 2 ? 'S2' : 'S1'}
           </div>
@@ -514,7 +514,7 @@ export default function MasterTahunAjaranPage({
         headers,
         rows,
       })
-      notify('Export Berhasil', 'Dokumen PDF tahun ajaran siap diunduh.', 'success')
+      notify('Ekspor Berhasil', 'Dokumen PDF tahun ajaran siap diunduh.', 'success')
       return
     }
 
@@ -559,9 +559,9 @@ export default function MasterTahunAjaranPage({
               className={cn(
                 'size-11 shrink-0 rounded-xl flex items-center justify-center shadow-md border transition-transform group-hover:scale-105',
                 deleted
-                  ? 'bg-rose-50 border-rose-200 text-rose-600 dark:bg-rose-950/60 dark:border-rose-900/60 dark:text-rose-400'
+                  ? 'bg-[#F2FBF7] border-rose-200 text-rose-600 dark:bg-rose-950/60 dark:border-rose-900/60 dark:text-rose-400'
                   : isActive
-                    ? 'bg-emerald-50 border-emerald-300/40 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300'
+                    ? 'bg-[#F2FBF7] border-emerald-300/40 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300'
                     : 'bg-white dark:bg-[#1B2433] shadow-slate-500/20 border-emerald-300/30'
               )}
             >
@@ -770,7 +770,7 @@ export default function MasterTahunAjaranPage({
 
       {/* ── SEGMENTED TAB SWITCHER (TAHUN AJARAN & SEMESTER RESMI) ───────────── */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 bg-emerald-50/80 p-1 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/40">
+        <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-1 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/40">
           <button
             type="button"
             onClick={() => setActiveSection('tahun-ajaran')}
@@ -1159,19 +1159,19 @@ export default function MasterTahunAjaranPage({
           <>
             {/* KPI Summary Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div className="p-3 rounded-xl border border-emerald-200/80 bg-emerald-50/50 dark:border-emerald-900/40 dark:bg-emerald-950/30 text-center">
+              <div className="p-3 rounded-xl border border-emerald-200/80 bg-[#F2FBF7] dark:border-emerald-900/40 dark:bg-emerald-950/30 text-center">
                 <p className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase">Baru Ditambah</p>
                 <p className="text-xl font-black text-emerald-700 dark:text-emerald-400 mt-0.5">{duplicateModalData.berhasil || 0}</p>
               </div>
-              <div className="p-3 rounded-xl border border-amber-200/80 bg-amber-50/50 dark:border-amber-900/40 dark:bg-amber-950/30 text-center">
+              <div className="p-3 rounded-xl border border-amber-200/80 bg-[#F2FBF7] dark:border-amber-900/40 dark:bg-amber-950/30 text-center">
                 <p className="text-[10px] font-bold text-amber-800 dark:text-amber-300 uppercase">Ditimpa / Diupdate</p>
                 <p className="text-xl font-black text-amber-700 dark:text-amber-400 mt-0.5">{duplicateModalData.diperbarui || 0}</p>
               </div>
-              <div className="p-3 rounded-xl border border-sky-200/80 bg-sky-50/50 dark:border-sky-900/40 dark:bg-sky-950/30 text-center">
+              <div className="p-3 rounded-xl border border-sky-200/80 bg-[#F2FBF7] dark:border-sky-900/40 dark:bg-sky-950/30 text-center">
                 <p className="text-[10px] font-bold text-sky-800 dark:text-sky-300 uppercase">Duplikat Dilewati</p>
                 <p className="text-xl font-black text-sky-700 dark:text-sky-400 mt-0.5">{duplicateModalData.duplikat || 0}</p>
               </div>
-              <div className="p-3 rounded-xl border border-rose-200/80 bg-rose-50/50 dark:border-rose-900/40 dark:bg-rose-950/30 text-center">
+              <div className="p-3 rounded-xl border border-rose-200/80 bg-[#F2FBF7] dark:border-rose-900/40 dark:bg-rose-950/30 text-center">
                 <p className="text-[10px] font-bold text-rose-800 dark:text-rose-300 uppercase">Gagal Diproses</p>
                 <p className="text-xl font-black text-rose-700 dark:text-rose-400 mt-0.5">{duplicateModalData.gagal || 0}</p>
               </div>
@@ -1184,7 +1184,7 @@ export default function MasterTahunAjaranPage({
                   <p className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                     <AlertTriangle className="size-3.5 text-amber-600 dark:text-amber-400" />
                     <span>Daftar Data yang Sama (Nama Tahun Ajaran Cocok)</span>
-                    <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                    <span className="inline-flex items-center rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-amber-950 dark:text-amber-300">
                       {duplicateModalData.duplicates.length} baris
                     </span>
                   </p>
@@ -1208,8 +1208,8 @@ export default function MasterTahunAjaranPage({
                             <span className={cn(
                               "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold",
                               item.status === 'Ditimpa'
-                                ? "bg-amber-100 text-amber-800 border border-amber-300/80 dark:bg-amber-950 dark:text-amber-300"
-                                : "bg-sky-100 text-sky-800 border border-sky-300/80 dark:bg-sky-950 dark:text-sky-300"
+                                ? "bg-amber-500 text-white border border-amber-300/80 dark:bg-amber-950 dark:text-amber-300"
+                                : "bg-sky-600 text-white border border-sky-300/80 dark:bg-sky-950 dark:text-sky-300"
                             )}>
                               {item.status}
                             </span>
@@ -1225,7 +1225,7 @@ export default function MasterTahunAjaranPage({
 
             {/* Error List if exists */}
             {duplicateModalData.errors && duplicateModalData.errors.length > 0 && (
-              <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-3.5 dark:border-rose-900/50 dark:bg-rose-950/30 text-xs">
+              <div className="rounded-xl border border-rose-200 bg-[#F2FBF7] p-3.5 dark:border-rose-900/50 dark:bg-rose-950/30 text-xs">
                 <p className="font-bold text-rose-800 dark:text-rose-300 flex items-center gap-1.5 mb-1.5">
                   <XCircle className="size-3.5" />
                   <span>Catatan Kesalahan Baris Data:</span>
@@ -1285,7 +1285,7 @@ export default function MasterTahunAjaranPage({
             className={cn(
               'flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 transition-all',
               exportFormat === opt.value
-                ? 'border-emerald-500 bg-emerald-50/60 shadow-2xs dark:border-emerald-600 dark:bg-emerald-950/40'
+                ? 'border-emerald-500 bg-[#F2FBF7] shadow-2xs dark:border-emerald-600 dark:bg-emerald-950/40'
                 : 'border-emerald-200/80 hover:border-emerald-300 hover:bg-slate-50/50 dark:border-emerald-800/60 dark:hover:border-emerald-200/80 dark:hover:bg-slate-800/40'
             )}
           >
@@ -1360,7 +1360,7 @@ export default function MasterTahunAjaranPage({
         }
       >
         {/* Target Info Summary Card */}
-        <div className="rounded-xl border border-emerald-100/90 bg-emerald-50/40 p-4 dark:border-emerald-900/40 dark:bg-emerald-950/20 space-y-2.5">
+        <div className="rounded-xl border border-emerald-100/90 bg-[#F2FBF7] p-4 dark:border-emerald-900/40 dark:bg-emerald-950/20 space-y-2.5">
           <div className="flex items-center justify-between">
             <span className="font-semibold text-slate-500 dark:text-slate-400">
               Nama Periode
@@ -1388,7 +1388,7 @@ export default function MasterTahunAjaranPage({
         </div>
 
         {/* Semantic Notice Callout Box */}
-        <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-3.5 text-xs font-semibold text-emerald-900 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-300 leading-relaxed flex items-start gap-2.5">
+        <div className="rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-3.5 text-xs font-semibold text-emerald-900 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-300 leading-relaxed flex items-start gap-2.5">
           <div className="size-6 shrink-0 rounded-lg bg-emerald-600 flex items-center justify-center text-white mt-0.5">
             <AlertTriangle className="size-3.5" />
           </div>
@@ -1437,7 +1437,7 @@ export default function MasterTahunAjaranPage({
         {deleteTarget && (
           <>
             {/* Target Info Summary Card */}
-            <div className="rounded-xl border border-rose-100/90 bg-rose-50/40 p-4 dark:border-rose-900/40 dark:bg-rose-950/20 space-y-2.5">
+            <div className="rounded-xl border border-rose-100/90 bg-[#F2FBF7] p-4 dark:border-rose-900/40 dark:bg-rose-950/20 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-slate-500 dark:text-slate-400">
                   Nama Tahun Ajaran
@@ -1465,7 +1465,7 @@ export default function MasterTahunAjaranPage({
             </div>
 
             {/* Danger Notice Box */}
-            <div className="rounded-xl border border-rose-200/80 bg-rose-50/70 p-3.5 text-xs font-semibold text-rose-900 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-300 leading-relaxed flex items-start gap-2.5">
+            <div className="rounded-xl border border-rose-200/80 bg-[#F2FBF7] p-3.5 text-xs font-semibold text-rose-900 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-300 leading-relaxed flex items-start gap-2.5">
               <div className="size-6 shrink-0 rounded-lg bg-rose-600 flex items-center justify-center text-white mt-0.5">
                 <AlertTriangle className="size-3.5" />
               </div>
@@ -1542,7 +1542,7 @@ export default function MasterTahunAjaranPage({
                             {item.start_date || '-'} s/d {item.end_date || '-'}
                           </td>
                           <td className="p-3 text-center">
-                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${item.is_active ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}`}>
+                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${item.is_active ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}`}>
                               {item.is_active ? 'Aktif Utama' : 'Nonaktif'}
                             </span>
                           </td>

@@ -31,7 +31,7 @@ export default function HeroUiPageFallback({
           <div className="p-6 sm:p-7 flex flex-col items-center text-center">
             {/* 3D Squircle Icon Badge with Vivid Emerald Spinner */}
             <div className="relative mb-4 flex items-center justify-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 shadow-lg border border-emerald-300 dark:border-emerald-700/60">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/40 shadow-lg border border-emerald-300 dark:border-emerald-700/60">
                 <div className="relative flex items-center justify-center">
                   <div className="h-8 w-8 animate-spin rounded-full border-3 border-emerald-200 border-t-emerald-600 dark:border-emerald-900/80 dark:border-t-emerald-400" />
                 </div>
@@ -55,7 +55,7 @@ export default function HeroUiPageFallback({
             </p>
 
             {/* Shimmer Placeholder Lines */}
-            <div className="mt-6 w-full space-y-2.5 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 p-3.5 border border-emerald-100/80 dark:border-emerald-900/40">
+            <div className="mt-6 w-full space-y-2.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/20 p-3.5 border border-emerald-100/80 dark:border-emerald-900/40">
               <div className="flex items-center gap-2">
                 <div className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                 <div className="h-2.5 w-4/5 rounded-md bg-emerald-200/60 dark:bg-emerald-800/40 animate-pulse" />

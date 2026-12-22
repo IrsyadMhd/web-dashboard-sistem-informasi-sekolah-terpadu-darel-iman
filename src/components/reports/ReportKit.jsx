@@ -43,7 +43,7 @@ export function ReportHeader({ title, description, onRefresh, onExport, eyebrow 
  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 px-3.5 py-2 text-xs font-bold text-slate-700 shadow-2xs transition dark:border-emerald-700/80 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-700"
  onClick={onExport}
  >
- <Download size={15} /> Export Excel
+ <Download size={15} /> Ekspor Excel
  </button>
  )}
  <button
@@ -68,7 +68,7 @@ export function ReportHeader({ title, description, onRefresh, onExport, eyebrow 
  </div>
  <div className="panel-aksi-laporan">
  <button type="button" className="laporan-button" onClick={onRefresh}><RefreshCw size={16} /> Muat Ulang</button>
- {onExport && <button type="button" className="laporan-button" onClick={onExport}><Download size={16} /> Export Excel</button>}
+ {onExport && <button type="button" className="laporan-button" onClick={onExport}><Download size={16} /> Ekspor Excel</button>}
  <button type="button" className="laporan-button laporan-button--primary" onClick={() => window.print()}><Printer size={16} /> Cetak / PDF</button>
  </div>
  <div className="laporan-hero-art" aria-hidden="true"><BarChart3 /></div>

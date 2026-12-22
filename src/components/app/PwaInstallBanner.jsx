@@ -136,7 +136,7 @@ export default function PwaInstallBanner({ forceShow = false, onClose }) {
 
           <div className="space-y-1">
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-black text-amber-300 uppercase tracking-widest bg-amber-400/20 px-2 py-0.5 rounded-full border border-amber-300/30">
+              <span className="text-[10px] font-black text-amber-300 uppercase tracking-widest bg-amber-500 px-2 py-0.5 rounded-full border border-amber-300/30">
                 Aplikasi Resmi Sekolah
               </span>
             </div>

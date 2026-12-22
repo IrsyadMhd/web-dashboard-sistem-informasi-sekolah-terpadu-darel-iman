@@ -1,3 +1,4 @@
+import PersonAvatar from '@/components/ui/PersonAvatar'
 import AppPagination from '../components/app/AppPagination'
 import { getActiveAcademicYear } from '../utils/documentIdentity'
 import { HeroUiHeader } from '../components/ui/HeroUiHeader'
@@ -97,7 +98,7 @@ const MODAL_PAGE_SIZE = 6
 
 const toneStyles = {
   emerald: {
-    card: '!bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-sm dark:!bg-emerald-600 dark:!text-white',
     iconBg: '!bg-emerald-600 !text-white shadow-sm dark:!bg-emerald-600 dark:!text-white',
@@ -109,7 +110,7 @@ const toneStyles = {
     cta: 'text-emerald-700 dark:text-emerald-400',
   },
   violet: {
-    card: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
     iconBg: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
@@ -121,7 +122,7 @@ const toneStyles = {
     cta: 'text-purple-700 dark:text-purple-400',
   },
   purple: {
-    card: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
     iconBg: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
@@ -133,7 +134,7 @@ const toneStyles = {
     cta: 'text-purple-700 dark:text-purple-400',
   },
   sky: {
-    card: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconBg: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
@@ -145,7 +146,7 @@ const toneStyles = {
     cta: 'text-sky-700 dark:text-sky-400',
   },
   blue: {
-    card: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconBg: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
@@ -157,7 +158,7 @@ const toneStyles = {
     cta: 'text-sky-700 dark:text-sky-400',
   },
   rose: {
-    card: '!bg-rose-100/90 hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-600 !text-white shadow-sm dark:!bg-rose-600 dark:!text-white',
     iconBg: '!bg-rose-600 !text-white shadow-sm dark:!bg-rose-600 dark:!text-white',
@@ -169,7 +170,7 @@ const toneStyles = {
     cta: 'text-rose-700 dark:text-rose-400',
   },
   amber: {
-    card: '!bg-amber-100/90 hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-600 !text-white shadow-sm dark:!bg-amber-600 dark:!text-white',
     iconBg: '!bg-amber-600 !text-white shadow-sm dark:!bg-amber-600 dark:!text-white',
@@ -421,7 +422,7 @@ export default function LaporanTahfizhPage() {
  return reportData.summary?.total_siswa || 0
  }, [reportData])
 
- // Export CSV
+ // Ekspor CSV
  const handleExportCsv = () => {
  if (filteredRows.length === 0) {
  Swal.fire('Data Kosong', 'Tidak ada data untuk diexport.', 'warning')
@@ -478,7 +479,7 @@ export default function LaporanTahfizhPage() {
  document.body.removeChild(link)
  Swal.fire({
  icon: 'success',
- title: 'Export Berhasil',
+ title: 'Ekspor Berhasil',
  text: 'Data rekap Tahfizh berhasil diexport ke CSV.',
  timer: 1500,
  showConfirmButton: false,
@@ -488,7 +489,7 @@ export default function LaporanTahfizhPage() {
  // Import Handler Placeholder
  const handleImport = () => {
  Swal.fire({
- title: 'Import Data Tahfizh',
+ title: 'Impor Data Tahfizh',
  text: 'Pilih berkas Excel (.xlsx / .csv) untuk mengimpor log setoran hafalan.',
  input: 'file',
  inputAttributes: {
@@ -725,7 +726,7 @@ export default function LaporanTahfizhPage() {
  <div>
  <div className="flex items-center gap-2 flex-wrap">
  <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">Rincian Data Log Setoran Tahfizh</h3>
- <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+ <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-extrabold text-white dark:bg-emerald-900/60 dark:text-emerald-300">
  {filteredRows.length} Data
  </span>
  </div>
@@ -740,15 +741,15 @@ export default function LaporanTahfizhPage() {
  onPrint={() => setIsPrintModalOpen(true)}
  printLabel="Cetak / PDF"
  onImport={handleImport}
- importLabel="Import Data (Excel/CSV)"
+ importLabel="Impor Data (Excel/CSV)"
  onExport={handleExportCsv}
- exportLabel="Export Data (Excel/CSV)"
+ exportLabel="Ekspor Data (Excel/CSV)"
  />
  </div>
  </div>
 
  {/* BARIS 2: FILTER DATA SECTION (§7.9 + field §J.3) */}
- <div className="px-4 py-3 sm:px-6 md:px-8 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/20">
+ <div className="px-4 py-3 sm:px-6 md:px-8 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/20">
  <div className="flex items-center gap-1.5 mb-2.5">
  <Filter className="h-3.5 w-3.5 text-[#059669] dark:text-emerald-400" />
  <h4 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -802,7 +803,7 @@ export default function LaporanTahfizhPage() {
  type="button"
  onClick={handleResetFilter}
  title="Reset semua filter"
- className="w-full sm:w-auto sm:ml-auto inline-flex items-center justify-center gap-1.5 h-9 rounded-xl border-2 border-emerald-300 bg-emerald-100/90 hover:bg-emerald-200 px-3.5 text-xs font-extrabold text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 transition-colors cursor-pointer"
+ className="w-full sm:w-auto sm:ml-auto inline-flex items-center justify-center gap-1.5 h-9 rounded-xl border-2 border-emerald-300 bg-[#F2FBF7] hover:bg-emerald-200 px-3.5 text-xs font-extrabold text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 transition-colors cursor-pointer"
  >
  <RotateCcw className="h-3.5 w-3.5 shrink-0" />
  <span>Atur Ulang</span>
@@ -848,7 +849,7 @@ export default function LaporanTahfizhPage() {
  <AppEmptyState
  title="Tidak ada data log setoran"
  description="Tidak ada data log setoran yang ditemukan untuk filter ini."
- actionLabel={search || startDate || endDate ? 'Reset Filter' : undefined}
+ actionLabel={search || startDate || endDate ? 'Atur Ulang Filter' : undefined}
  onAction={search || startDate || endDate ? handleResetFilter : undefined}
  />
  </TableCell>
@@ -878,9 +879,14 @@ export default function LaporanTahfizhPage() {
  >
                   <TableCell className="py-3 px-4 align-top sm:align-middle">
                     <div className="flex items-center gap-2.5">
-                      <Avatar size="sm" className="bg-emerald-600 text-white font-bold shrink-0">
-                        <AvatarFallback>{nameStr.slice(0, 2).toUpperCase()}</AvatarFallback>
-                      </Avatar>
+                      <PersonAvatar
+                        src={row.student?.photo_url || row.student?.avatar_url || row.photo_url}
+                        name={nameStr}
+                        gender={row.student?.jenis_kelamin || row.student?.gender || row.gender}
+                        category="student"
+                        size="sm"
+                        className="shrink-0"
+                      />
                       <div className="min-w-0">
                         <p className="font-extrabold text-slate-900 dark:text-white text-xs truncate line-clamp-2">
                           {nameStr}
@@ -1119,7 +1125,7 @@ export default function LaporanTahfizhPage() {
  <button
  type="button"
  onClick={closeCardModal}
- className="inline-flex items-center gap-1.5 rounded-xl bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 px-4 py-2 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 transition-all duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer"
+ className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 px-4 py-2 text-xs font-extrabold border border-emerald-200/80 dark:border-emerald-800/60 transition-all duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer"
  >
  <X className="size-4 text-rose-600" strokeWidth={2.2} />
  <span>Tutup</span>

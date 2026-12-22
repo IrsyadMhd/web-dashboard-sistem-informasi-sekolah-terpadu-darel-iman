@@ -81,25 +81,26 @@ export default function TahunAjaranImportModal({
  }
 
  const handleDownloadTemplate = (type = 'xlsx') => {
+ const yr = new Date().getFullYear()
  const sampleData = [
  {
- name: '2025/2026',
- start_date: '2025-07-01',
- end_date: '2026-06-30',
+ name: `${yr - 1}/${yr}`,
+ start_date: `${yr - 1}-07-01`,
+ end_date: `${yr}-06-30`,
  is_active: 'false',
  keterangan: 'Tahun ajaran lampau',
  },
  {
- name: '2026/2027',
- start_date: '2026-07-01',
- end_date: '2027-06-30',
+ name: `${yr}/${yr + 1}`,
+ start_date: `${yr}-07-01`,
+ end_date: `${yr + 1}-06-30`,
  is_active: 'true',
  keterangan: 'Tahun ajaran aktif utama',
  },
  {
- name: '2027/2028',
- start_date: '2027-07-01',
- end_date: '2028-06-30',
+ name: `${yr + 1}/${yr + 2}`,
+ start_date: `${yr + 1}-07-01`,
+ end_date: `${yr + 2}-06-30`,
  is_active: 'false',
  keterangan: 'Tahun ajaran mendatang',
  },
@@ -131,7 +132,7 @@ export default function TahunAjaranImportModal({
       isOpen={isOpen}
       onClose={() => !isSubmitting && handleClose()}
       title="Impor Data Tahun Ajaran"
-      badge="Batch Import"
+      badge="Impor Massal"
       description="Unggah berkas CSV/Excel untuk memproses data tahun ajaran secara massal."
       icon={Upload}
       maxWidth="max-w-2xl"
@@ -162,7 +163,7 @@ export default function TahunAjaranImportModal({
       }
     >
  {/* Template Download Card */}
- <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+ <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
  <div className="flex items-center gap-3">
  <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm shrink-0">
  <FileSpreadsheet className="size-5" />
@@ -207,8 +208,8 @@ export default function TahunAjaranImportModal({
  className={cn(
  'flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center cursor-pointer transition-all duration-200',
  fileName
- ? 'border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/30 dark:bg-emerald-950/20'
- : 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/15 hover:bg-emerald-50/30 hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-800/60 dark:bg-slate-800/40'
+ ? 'border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/20'
+ : 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] hover:bg-emerald-50/30 hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-800/60 dark:bg-slate-800/40'
  )}
  >
  <input
@@ -218,7 +219,7 @@ export default function TahunAjaranImportModal({
  className="hidden"
  onChange={handleFileUpload}
  />
- <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm mb-3">
+ <div className="flex size-12 items-center justify-center rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm mb-3">
  <Upload className="size-6" />
  </div>
  <p className="text-xs font-bold text-slate-900 dark:text-white">
@@ -232,7 +233,7 @@ export default function TahunAjaranImportModal({
 
  {/* Error Notice */}
  {errorMsg && (
- <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/70 p-3.5 text-xs font-semibold text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300">
+ <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 text-xs font-semibold text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300">
  <AlertTriangle className="size-4 text-rose-600 shrink-0 mt-0.5" />
  <span>{errorMsg}</span>
  </div>
@@ -242,7 +243,7 @@ export default function TahunAjaranImportModal({
  <div className={cn(
  "rounded-xl border p-4 transition-all duration-200",
  overwriteExisting
- ? "border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/70 dark:border-emerald-800/60 dark:bg-amber-950/25"
+ ? "border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-amber-950/25"
  : "border-emerald-200/80 bg-slate-50/50 dark:border-emerald-800/60 dark:bg-slate-900/30"
  )}>
  <label className="flex items-start gap-3 cursor-pointer select-none">
@@ -256,11 +257,11 @@ export default function TahunAjaranImportModal({
  <span className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
  <span>Timpa data jika nama tahun ajaran sudah terdaftar</span>
  {overwriteExisting ? (
- <span className="rounded-full bg-amber-200/80 px-2 py-0.5 text-[10px] font-extrabold text-amber-900 dark:bg-amber-900/80 dark:text-amber-200">
+ <span className="rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold text-white dark:bg-amber-900/80 dark:text-amber-200">
  Mode Timpa Aktif
  </span>
  ) : (
- <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800 border border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60">
+ <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white border border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60">
  Lewati Duplikat
  </span>
  )}
@@ -304,7 +305,7 @@ export default function TahunAjaranImportModal({
  <span className={cn(
  'inline-block px-1.5 py-0.2 rounded font-bold text-[10px]',
  row.is_active === 'true' || row.is_active === true
- ? 'bg-emerald-100 text-emerald-800'
+ ? 'bg-emerald-600 text-white'
  : 'bg-slate-100 text-slate-600'
  )}>
  {row.is_active === 'true' || row.is_active === true ? 'Aktif' : 'Tidak'}

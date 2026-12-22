@@ -52,7 +52,7 @@ export function ReportRecapTable({
  ))}
 
  {totalRow && (
- <TableRow className="bg-emerald-50/80 font-bold text-slate-900 dark:bg-emerald-950/40 dark:text-emerald-600 border-t-2 border-slate-600">
+ <TableRow className="bg-[#F2FBF7] font-bold text-slate-900 dark:bg-emerald-950/40 dark:text-emerald-600 border-t-2 border-slate-600">
  {columns.map((col, cIdx) => {
  const rawVal = totalRow[col.accessor]
  const formatted = col.format ? col.format(rawVal, totalRow) : (typeof rawVal === 'number' ? rawVal.toLocaleString('id-ID') : rawVal)

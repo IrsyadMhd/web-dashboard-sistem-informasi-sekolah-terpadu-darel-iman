@@ -591,18 +591,18 @@ export default function AttendanceWorkspace({
                         <div>
                             <div className="flex flex-wrap items-center gap-2">
                                 <span
-                                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10.5px] bg-sky-500/20 border border-emerald-200/80 dark:border-emerald-800/60 text-sky-900 dark:text-sky-300"
+                                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-extrabold text-[10.5px] bg-sky-600 border border-emerald-200/80 dark:border-emerald-800/60 text-white dark:text-sky-300"
                                 >
-                                    <Sparkles className="h-3 w-3 text-sky-600 mr-1 inline" />
+                                    <Sparkles className="h-3 w-3 text-white mr-1 inline" />
                                     Presensi KBM & Perizinan
                                 </span>
 
                                 <span
                                     className={cn(
-                                        'font-black text-[10px]',
+                                        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-black text-[10px]',
                                         isBoarding
-                                            ? 'bg-indigo-100 text-indigo-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950 dark:text-indigo-300 dark:border-emerald-800/60'
-                                            : 'bg-emerald-100 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+                                            ? 'bg-indigo-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950 dark:text-indigo-300 dark:border-emerald-800/60'
+                                            : 'bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
                                     )}
                                 >
                                     {isBoarding ? 'Boarding / Pesantren' : 'Full Day'}
@@ -697,7 +697,7 @@ export default function AttendanceWorkspace({
                 {/* Navigation Tabs & Header Toolbar */}
                 <div className="flex flex-col gap-4 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-5 dark:border-emerald-800/60 lg:flex-row lg:items-center lg:justify-between">
                     {/* Segmented Tab Buttons */}
-                    <div className="inline-flex items-center gap-1.5 p-1 rounded-2xl overflow-x-auto no-scrollbar max-w-full whitespace-nowrap bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
+                    <div className="inline-flex items-center gap-1.5 p-1 rounded-2xl overflow-x-auto no-scrollbar max-w-full whitespace-nowrap bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
                         <button
                             type="button"
                             onClick={() => setActiveTab('school')}
@@ -705,7 +705,7 @@ export default function AttendanceWorkspace({
                                 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition-all cursor-pointer active:scale-95 border',
                                 activeTab === 'school'
                                     ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                                    : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+                                    : 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                             )}
                         >
                             <CalendarCheck className="h-4 w-4" />
@@ -719,7 +719,7 @@ export default function AttendanceWorkspace({
                                 'inline-flex items-center justify-center text-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition-all cursor-pointer active:scale-95 border',
                                 activeTab === 'permissions'
                                     ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                                    : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+                                    : 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
                             )}
                         >
                             <FileText className="h-4 w-4" />
@@ -740,7 +740,7 @@ export default function AttendanceWorkspace({
 
                 {/* FILTER TOOLBAR TERPADU (PRESENSI) */}
                 {activeTab === 'school' && (
-                    <div className="mt-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/30 p-3.5 sm:p-4 dark:border-emerald-800/60 dark:bg-slate-800/40 space-y-3.5">
+                    <div className="mt-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 sm:p-4 dark:border-emerald-800/60 dark:bg-slate-800/40 space-y-3.5">
                         {/* Baris 0: Pilihan Periode Waktu (Semua, Harian, Mingguan, Bulanan, Semester) */}
                         <div className="flex flex-col gap-2.5 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3.5 dark:border-emerald-800/60">
                             {/* Header Info & Badge Rentang Tanggal (Selalu Ada & Stabil) */}
@@ -754,7 +754,7 @@ export default function AttendanceWorkspace({
                                         className={cn(
                                             'inline-flex items-center rounded-lg px-2.5 py-1 text-xs font-bold border transition-all',
                                             activePeriodRange
-                                                ? 'bg-sky-100/90 dark:bg-sky-950/80 border-emerald-200/80 dark:border-emerald-800/60 text-sky-800 dark:text-sky-300 font-extrabold shadow-2xs'
+                                                ? 'bg-[#F2FBF7] dark:bg-sky-950/80 border-emerald-200/80 dark:border-emerald-800/60 text-sky-800 dark:text-sky-300 font-extrabold shadow-2xs'
                                                 : 'bg-slate-100 dark:bg-slate-800/80 border-emerald-200/80 dark:border-emerald-700/80 text-slate-600 dark:text-slate-400'
                                         )}
                                     >
@@ -778,7 +778,7 @@ export default function AttendanceWorkspace({
                             </div>
 
                             {/* Segmented Period Tabs Bar (Responsif, teks utuh tidak terpotong, tidak bergeser saat diklik) */}
-                            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar">
+                            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar">
                                 {ATTENDANCE_PERIOD_OPTIONS.map(({ id, label, icon: Icon }) => {
                                     const isActive = selectedPeriod === id
                                     return (
@@ -911,7 +911,7 @@ export default function AttendanceWorkspace({
                                                     'rounded-full px-1.5 py-0.2 text-[10px] font-extrabold',
                                                     isActive
                                                         ? 'bg-white/25 text-white'
-                                                        : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                                        : 'bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300'
                                                 )}
                                             >
                                                 {item.count}
@@ -931,7 +931,7 @@ export default function AttendanceWorkspace({
 
                                             {/* FILTER TOOLBAR TERPADU (PERIZINAN) */}
                                             {activeTab === 'permissions' && (
-                                                <div className="mt-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/30 p-3.5 sm:p-4 dark:border-emerald-800/60 dark:bg-slate-800/40 space-y-3.5">
+                                                <div className="mt-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 sm:p-4 dark:border-emerald-800/60 dark:bg-slate-800/40 space-y-3.5">
                                                     {/* Baris 0: Pilihan Periode Waktu (Semua, Harian, Mingguan, Bulanan, Semester) */}
                                                     <div className="flex flex-col gap-2.5 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-3.5 dark:border-emerald-800/60">
                                                         {/* Header Info & Badge Rentang Tanggal (Selalu Ada & Stabil) */}
@@ -945,7 +945,7 @@ export default function AttendanceWorkspace({
                                                                     className={cn(
                                                                         'inline-flex items-center rounded-lg px-2.5 py-1 text-xs font-bold border transition-all',
                                                                         activePeriodRange
-                                                                            ? 'bg-sky-100/90 dark:bg-sky-950/80 border-emerald-200/80 dark:border-emerald-800/60 text-sky-800 dark:text-sky-300 font-extrabold shadow-2xs'
+                                                                            ? 'bg-[#F2FBF7] dark:bg-sky-950/80 border-emerald-200/80 dark:border-emerald-800/60 text-sky-800 dark:text-sky-300 font-extrabold shadow-2xs'
                                                                             : 'bg-slate-100 dark:bg-slate-800/80 border-emerald-200/80 dark:border-emerald-700/80 text-slate-600 dark:text-slate-400'
                                                                     )}
                                                                 >
@@ -969,7 +969,7 @@ export default function AttendanceWorkspace({
                                                         </div>
 
                                                         {/* Segmented Period Tabs Bar (Responsif, teks utuh tidak terpotong, tidak bergeser saat diklik) */}
-                                                        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar">
+                                                        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar">
                                                             {ATTENDANCE_PERIOD_OPTIONS.map(({ id, label, icon: Icon }) => {
                                                                 const isActive = selectedPeriod === id
                                                                 return (
@@ -1045,7 +1045,7 @@ export default function AttendanceWorkspace({
                                                                     type="button"
                                                                     onClick={handleResetPermissionFilters}
                                                                     title="Reset filter perizinan"
-                                                                    className="inline-flex items-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 px-2.5 py-2 text-xs font-black text-rose-700 transition-all hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 cursor-pointer"
+                                                                    className="inline-flex items-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-2.5 py-2 text-xs font-black text-rose-700 transition-all hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 cursor-pointer"
                                                                 >
                                                                     <RotateCcw className="h-3.5 w-3.5" />
                                                                     <span>Atur Ulang</span>
@@ -1100,10 +1100,10 @@ export default function AttendanceWorkspace({
                                                                     isHadir
                                                                         ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-white hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-800/60 dark:bg-slate-800/40'
                                                                         : isLate
-                                                                            ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/20 hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-800/60 dark:bg-amber-950/20'
+                                                                            ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-800/60 dark:bg-amber-950/20'
                                                                             : isIzin || isSakit
-                                                                                ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50/20 hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-800/60 dark:bg-sky-950/20'
-                                                                                : 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/20 hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-800/60 dark:bg-rose-950/20'
+                                                                                ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-800/60 dark:bg-sky-950/20'
+                                                                                : 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-800/60 dark:bg-rose-950/20'
                                                                 )}
                                                             >
                                                                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -1113,7 +1113,7 @@ export default function AttendanceWorkspace({
                                                                                 {subjectName}
                                                                             </h4>
                                                                             {item.pertemuan_ke && (
-                                                                                <span className="text-[10px] font-bold text-sky-700 bg-sky-100 dark:bg-sky-950/80 dark:text-sky-300 px-2 py-0.5 rounded-md">
+                                                                                <span className="text-[10px] font-bold text-white bg-sky-600 dark:bg-sky-950/80 dark:text-sky-300 px-2 py-0.5 rounded-md">
                                                                                     Pertemuan {item.pertemuan_ke}
                                                                                 </span>
                                                                             )}
@@ -1139,14 +1139,14 @@ export default function AttendanceWorkspace({
                                                                             className={cn(
                                                                                 'font-extrabold text-[10px] border px-2.5 py-1',
                                                                                 isHadir
-                                                                                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+                                                                                    ? 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
                                                                                     : isLate
-                                                                                        ? 'bg-amber-100 text-amber-900 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
+                                                                                        ? 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
                                                                                         : isIzin
-                                                                                            ? 'bg-sky-100 text-sky-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 dark:border-emerald-800/60'
+                                                                                            ? 'bg-sky-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 dark:border-emerald-800/60'
                                                                                             : isSakit
-                                                                                                ? 'bg-violet-100 text-violet-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950 dark:text-violet-300 dark:border-emerald-800/60'
-                                                                                                : 'bg-rose-100 text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60'
+                                                                                                ? 'bg-violet-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950 dark:text-violet-300 dark:border-emerald-800/60'
+                                                                                                : 'bg-rose-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60'
                                                                             )}
                                                                         >
                                                                             {isHadir ? (
@@ -1180,9 +1180,9 @@ export default function AttendanceWorkspace({
                                                                         className={cn(
                                                                             'mt-3 flex items-start gap-2.5 rounded-xl p-3 text-xs font-semibold leading-relaxed',
                                                                             isLate
-                                                                                ? 'border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 text-amber-950 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-200'
+                                                                                ? 'border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-amber-950 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-200'
                                                                                 : isAlpa
-                                                                                    ? 'border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 text-rose-950 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-200'
+                                                                                    ? 'border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-rose-950 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-200'
                                                                                     : 'border border-emerald-200/80 bg-slate-50 text-slate-800 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-slate-200'
                                                                         )}
                                                                     >
@@ -1201,7 +1201,7 @@ export default function AttendanceWorkspace({
                                                                         </div>
                                                                     </div>
                                                                 ) : isLate ? (
-                                                                    <div className="mt-2.5 flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/60 p-2 text-xs font-semibold text-amber-800 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-300">
+                                                                    <div className="mt-2.5 flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-2 text-xs font-semibold text-amber-800 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-300">
                                                                         <Clock className="h-3.5 w-3.5 shrink-0 text-amber-600" />
                                                                         <span className="italic">{isBoarding ? 'Santri' : 'Siswa'} tercatat terlambat saat jam pembelajaran KBM berlangsung.</span>
                                                                     </div>
@@ -1263,7 +1263,7 @@ export default function AttendanceWorkspace({
                                                                                     href={`/storage/${item.attachment_path}`}
                                                                                     target="_blank"
                                                                                     rel="noreferrer"
-                                                                                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-800 transition-all hover:bg-sky-100 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 cursor-pointer"
+                                                                                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3 py-1.5 text-xs font-bold text-sky-800 transition-all hover:bg-sky-100 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 cursor-pointer"
                                                                                 >
                                                                                     <Paperclip className="h-3.5 w-3.5" />
                                                                                     Lihat Dokumen / Bukti Lampiran
@@ -1279,10 +1279,10 @@ export default function AttendanceWorkspace({
                                                                             className={cn(
                                                                                 'font-extrabold text-[10px] border px-2.5 py-1',
                                                                                 isApproved
-                                                                                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+                                                                                    ? 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
                                                                                     : isRejected
-                                                                                        ? 'bg-rose-100 text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60'
-                                                                                        : 'bg-amber-100 text-amber-900 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
+                                                                                        ? 'bg-rose-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60'
+                                                                                        : 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
                                                                             )}
                                                                         >
                                                                             {isApproved ? (
@@ -1368,8 +1368,8 @@ export default function AttendanceWorkspace({
                                                         className={cn(
                                                             'flex items-start gap-2.5 rounded-xl p-3.5 text-xs font-semibold',
                                                             feedback.type === 'success'
-                                                                ? 'border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50 text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-200'
-                                                                : 'border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:text-rose-200'
+                                                                ? 'border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-200'
+                                                                : 'border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:text-rose-200'
                                                         )}
                                                     >
                                                         {feedback.type === 'success' ? (
@@ -1444,7 +1444,7 @@ export default function AttendanceWorkspace({
                                                     <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">
                                                         Lampiran Bukti (Surat Dokter / Foto Surat / Pendukung)
                                                     </label>
-                                                    <div className="relative rounded-xl border-2 border-dashed border-emerald-300/80 dark:border-emerald-700 bg-emerald-50/50 p-4 text-center transition-all hover:bg-emerald-50 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+                                                    <div className="relative rounded-xl border-2 border-dashed border-emerald-300/80 dark:border-emerald-700 bg-[#F2FBF7] p-4 text-center transition-all hover:bg-emerald-50 dark:border-emerald-800/60 dark:bg-emerald-950/20">
                                                         <input
                                                             type="file"
                                                             accept=".pdf,.jpg,.jpeg,.png"

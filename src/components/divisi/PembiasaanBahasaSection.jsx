@@ -200,14 +200,14 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  </Card>
 
  {/* Tabs (HeroUI Segmented Button Style — Kompak, Solid Squircle, Rata Tengah) */}
- <div className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar max-w-full whitespace-nowrap">
+ <div className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar max-w-full whitespace-nowrap">
  <button
  type="button"
  onClick={() => setActiveTab('mufradat')}
  className={`rounded-xl px-3.5 py-2 text-xs font-black transition-all flex items-center justify-center text-center gap-1.5 cursor-pointer active:scale-95 border ${
  activeTab === 'mufradat'
  ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
- : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+ : 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
  }`}
  >
  <span>Bank Kosakata & Verifikasi Bertingkat</span>
@@ -223,7 +223,7 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  className={`rounded-xl px-3.5 py-2 text-xs font-black transition-all flex items-center justify-center text-center gap-1.5 cursor-pointer active:scale-95 border ${
  activeTab === 'setoran'
  ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
- : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+ : 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
  }`}
  >
  <span>Log Setoran Santri</span>
@@ -239,7 +239,7 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  className={`rounded-xl px-3.5 py-2 text-xs font-black transition-all flex items-center justify-center text-center gap-1.5 cursor-pointer active:scale-95 border ${
  activeTab === 'yaumul_lughah'
  ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
- : 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+ : 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
  }`}
  >
  <span>Radar Kepatuhan Yaumul Lughah</span>
@@ -277,10 +277,10 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  <span
  className={`inline-flex items-center shrink-0 ml-2 px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase ${
  item.status === 'approved'
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
  : item.status === 'pending_divisi'
- ? 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60'
- : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ ? 'bg-sky-600 text-white dark:bg-sky-950/60 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ : 'bg-amber-500 text-white dark:bg-amber-950/60 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60'
  }`}
  >
  {item.status === 'approved'
@@ -302,7 +302,7 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  </p>
  </div>
 
- <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-xs text-emerald-700 dark:text-emerald-300 italic">
+ <div className="p-2 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 text-xs text-emerald-700 dark:text-emerald-300 italic">
  "{item.contoh_kalimat}"
  </div>
 
@@ -332,12 +332,12 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  Sahkan Kosakata (Approval Divisi)
  </Button>
  ) : item.status === 'approved' ? (
- <div className="w-full flex items-center justify-center gap-1.5 py-1 px-2 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-black">
- <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+ <div className="w-full flex items-center justify-center gap-1.5 py-1 px-2 rounded-xl bg-emerald-600 text-white text-xs font-black">
+ <CheckCircle2 className="w-3.5 h-3.5 text-white" />
  Aktif Bahan Setoran Santri
  </div>
  ) : (
- <div className="w-full flex items-center justify-center gap-1.5 py-1 px-2 rounded-xl bg-amber-50 text-amber-800 text-xs font-bold">
+ <div className="w-full flex items-center justify-center gap-1.5 py-1 px-2 rounded-xl bg-[#F2FBF7] text-amber-800 text-xs font-bold">
  <Clock className="w-3.5 h-3.5 text-amber-600" />
  Menunggu Verifikasi Kepala Sekolah
  </div>
@@ -416,10 +416,10 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  <span
  className={`inline-flex px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${
  sub.fluency_rating === 'mutqin'
- ? 'bg-emerald-100 text-emerald-800'
+ ? 'bg-emerald-600 text-white'
  : sub.fluency_rating === 'lancar'
- ? 'bg-sky-100 text-sky-800'
- : 'bg-amber-100 text-amber-800'
+ ? 'bg-sky-600 text-white'
+ : 'bg-amber-500 text-white'
  }`}
  >
  {sub.fluency_rating}
@@ -456,11 +456,11 @@ export default function PembiasaanBahasaSection({ onDataMutate }) {
  Jadwal Wajib Bahasa & Radar Kepatuhan
  </h4>
  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
- <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
  <span className="text-xs font-black text-emerald-800 uppercase block">Yaum Al-Lughah Al-Arabiyyah</span>
  <p className="text-xs text-emerald-700 mt-1">Setiap hari Selasa & Rabu di seluruh unit madrasah & pondok pesantren.</p>
  </div>
- <div className="p-4 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-sky-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
  <span className="text-xs font-black text-sky-800 uppercase block">English Speaking Days</span>
  <p className="text-xs text-sky-700 mt-1">Setiap hari Kamis & Sabtu di seluruh unit madrasah & pondok pesantren.</p>
  </div>

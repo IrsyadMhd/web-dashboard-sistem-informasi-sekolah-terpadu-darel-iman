@@ -154,8 +154,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
         iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-        tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-emerald-800 dark:text-emerald-300',
         title: 'text-emerald-800 dark:text-emerald-300',
         val: 'text-slate-900 dark:text-white',
@@ -170,8 +170,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
         iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
         iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-        tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-sky-800 dark:text-sky-300',
         title: 'text-sky-800 dark:text-sky-300',
         val: 'text-slate-900 dark:text-white',
@@ -186,8 +186,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
         iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
         iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-        tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-sky-800 dark:text-sky-300',
         title: 'text-sky-800 dark:text-sky-300',
         val: 'text-slate-900 dark:text-white',
@@ -202,8 +202,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
         iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-        tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-teal-800 dark:text-teal-300',
         title: 'text-teal-800 dark:text-teal-300',
         val: 'text-slate-900 dark:text-white',
@@ -218,8 +218,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
         iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-        tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-indigo-800 dark:text-indigo-300',
         title: 'text-indigo-800 dark:text-indigo-300',
         val: 'text-slate-900 dark:text-white',
@@ -234,8 +234,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
         iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-        tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-rose-800 dark:text-rose-300',
         title: 'text-rose-800 dark:text-rose-300',
         val: 'text-slate-900 dark:text-white',
@@ -250,8 +250,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
         iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-        tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-amber-800 dark:text-amber-300',
         title: 'text-amber-800 dark:text-amber-300',
         val: 'text-slate-900 dark:text-white',
@@ -266,8 +266,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
         iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-        tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-purple-800 dark:text-purple-300',
         title: 'text-purple-800 dark:text-purple-300',
         val: 'text-slate-900 dark:text-white',
@@ -282,8 +282,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
         iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-        tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-purple-800 dark:text-purple-300',
         title: 'text-purple-800 dark:text-purple-300',
         val: 'text-slate-900 dark:text-white',
@@ -298,8 +298,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
         iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-        tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-teal-800 dark:text-teal-300',
         title: 'text-teal-800 dark:text-teal-300',
         val: 'text-slate-900 dark:text-white',
@@ -314,8 +314,8 @@ const MODERN_CARD_TONES = {
         glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
         iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
         iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-        tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-        badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+        badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
         tagHeader: 'text-slate-800 dark:text-slate-300',
         title: 'text-slate-800 dark:text-slate-300',
         val: 'text-slate-900 dark:text-white',
@@ -776,7 +776,7 @@ export default function MutabaahAnalyticsPage({ view }) {
         document.body.removeChild(link)
         Swal.fire({
             icon: 'success',
-            title: 'Export Berhasil',
+            title: 'Ekspor Berhasil',
             text: `${students.length} data Mutabaah berhasil di-export ke CSV/Excel!`,
             timer: 1800,
             showConfirmButton: false,
@@ -785,7 +785,7 @@ export default function MutabaahAnalyticsPage({ view }) {
 
     const handleImportData = async () => {
         const { value: file } = await Swal.fire({
-            title: 'Import Data Mutabaah',
+            title: 'Impor Data Mutabaah',
             text: 'Pilih file Excel (.xlsx) atau CSV (.csv) data Mutabaah santri',
             input: 'file',
             inputAttributes: {
@@ -800,7 +800,7 @@ export default function MutabaahAnalyticsPage({ view }) {
         if (file) {
             Swal.fire({
                 icon: 'success',
-                title: 'Import Berhasil',
+                title: 'Impor Berhasil',
                 text: `File "${file.name}" berhasil di-import ke sistem!`,
                 timer: 2000,
                 showConfirmButton: false,
@@ -1062,20 +1062,22 @@ export default function MutabaahAnalyticsPage({ view }) {
         return students.filter((s) => s.dorm === filters.dorm_id)
     }, [students, filters.dorm_id])
 
+    const isUnitLocked = !isGlobalUser && (isTeacher || (options.data?.units || []).length === 1)
+
     useEffect(() => {
-        if (isTeacher && !isGlobalUser) {
+        if (isUnitLocked) {
             const unitsList = options.data?.units || []
             const matchedUnit = unitsList.find((u) =>
                 u.id === teacherUnitId ||
                 String(u.id) === String(teacherUnitId) ||
                 (teacherUnitName && String(u.name || '').toLowerCase().includes(String(teacherUnitName).toLowerCase()))
             )
-            const targetUnitId = matchedUnit ? matchedUnit.id : teacherUnitId || (unitsList[0]?.id ?? '')
-            if (targetUnitId && filters.education_unit_id !== targetUnitId) {
+            const targetUnitId = matchedUnit ? String(matchedUnit.id) : (unitsList.length === 1 ? String(unitsList[0].id) : String(teacherUnitId || ''))
+            if (targetUnitId && String(filters.education_unit_id || '') !== targetUnitId) {
                 setFilters((prev) => ({ ...prev, education_unit_id: targetUnitId }))
             }
         }
-    }, [isTeacher, isGlobalUser, teacherUnitId, teacherUnitName, options.data?.units, filters.education_unit_id])
+    }, [isUnitLocked, teacherUnitId, teacherUnitName, options.data?.units, filters.education_unit_id])
 
     const analytics = useQuery({
         queryKey: ['mutabaah-analytics', view, activeFilters],
@@ -1442,7 +1444,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                         <div>
                             <div className="flex items-center justify-between mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
                                 <div className="flex items-center gap-3">
-                                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs">
+                                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs">
                                         <TrendingUp className="size-5" />
                                     </div>
                                     <div>
@@ -1597,7 +1599,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                         <div>
                             <div className="flex items-center justify-between mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
                                 <div className="flex items-center gap-3">
-                                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs">
+                                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs">
                                         <ListChecks className="size-5" />
                                     </div>
                                     <div>
@@ -1651,7 +1653,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                         <div>
                             <div className="flex items-center justify-between mb-4 pb-3.5 border-b border-emerald-200/80 dark:border-emerald-800/60">
                                 <div className="flex items-center gap-3">
-                                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs">
+                                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-xs">
                                         <HeartHandshake className="size-5" />
                                     </div>
                                     <div>
@@ -1728,7 +1730,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                 {/* Header Baris 1: Title & Standard PageToolbarActions */}
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between px-4 py-3.5 sm:px-6 md:px-8 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border-b border-emerald-200/90 dark:border-emerald-800/60">
                     <div className="flex min-w-0 flex-1 items-center gap-3">
-                        <div className="flex size-10 sm:size-11 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-600 dark:bg-emerald-950/50 dark:border-emerald-800/60 dark:text-emerald-400 shrink-0 shadow-xs">
+                        <div className="flex size-10 sm:size-11 items-center justify-center rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 text-emerald-600 dark:bg-emerald-950/50 dark:border-emerald-800/60 dark:text-emerald-400 shrink-0 shadow-xs">
                             <BookMarked className="size-5" />
                         </div>
                         <div className="min-w-0 flex-1">
@@ -1736,7 +1738,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                 <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
                                     {view === 'evaluasi' ? 'Target & Evaluasi Mutabaah' : 'Data Mutabaah Santri'}
                                 </h3>
-                                <span className="inline-flex items-center rounded-full bg-emerald-100/90 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
+                                <span className="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-extrabold text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
                                     {displayedStudents.length} Santri
                                 </span>
                             </div>
@@ -1751,9 +1753,9 @@ export default function MutabaahAnalyticsPage({ view }) {
                             onPrint={() => setPrintOptionModalOpen(true)}
                             printLabel="Cetak Laporan"
                             onImport={handleImportData}
-                            importLabel="Import Data (Excel/CSV)"
+                            importLabel="Impor Data (Excel/CSV)"
                             onExport={handleExportCsv}
-                            exportLabel="Export Data (Excel/CSV)"
+                            exportLabel="Ekspor Data (Excel/CSV)"
                             onAdd={handleAddNewMutabaah}
                             addLabel="Tambah Mutabaah Santri"
                             secondaryActions={[
@@ -1793,7 +1795,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                 </div>
 
                 {/* Filter Baris 2: Filter Global Mutabaah (§7.9 flex-wrap + field §J.3) */}
-                <div className="px-4 py-3 sm:px-6 md:px-8 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/20">
+                <div className="px-4 py-3 sm:px-6 md:px-8 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/20">
                     <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-2.5 w-full">
                         <span className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 shrink-0 inline-flex items-center gap-1.5">
                             <Filter className="h-3.5 w-3.5 text-[#059669] dark:text-emerald-400" />
@@ -1866,7 +1868,9 @@ export default function MutabaahAnalyticsPage({ view }) {
                         </div>
                         <HeroUiFilterSelect
                             value={filters.education_unit_id || ''}
+                            disabled={isUnitLocked}
                             onChange={(nextUnit) => {
+                                if (isUnitLocked) return
                                 setFilters((prev) => ({
                                     ...prev,
                                     education_unit_id: nextUnit,
@@ -1878,10 +1882,10 @@ export default function MutabaahAnalyticsPage({ view }) {
                                     page: 1,
                                 }))
                             }}
-                            options={unitFilterOptions}
+                            options={isUnitLocked ? unitFilterOptions.filter((o) => o.value !== '') : unitFilterOptions}
                             placeholder="Semua Unit"
                             icon={Building2}
-                            searchable={true}
+                            searchable={!isUnitLocked}
                             popoverWidth="min-w-[200px]"
                         />
 
@@ -1967,7 +1971,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                         <button
                             type="button"
                             onClick={handleResetFilters}
-                            className="w-full sm:w-auto sm:ml-auto inline-flex items-center justify-center gap-1.5 h-10 rounded-xl border-2 border-emerald-300 bg-emerald-100/90 hover:bg-emerald-200 px-3.5 text-xs font-extrabold text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60 transition-all cursor-pointer"
+                            className="w-full sm:w-auto sm:ml-auto inline-flex items-center justify-center gap-1.5 h-10 rounded-xl border-2 border-emerald-300 bg-[#F2FBF7] hover:bg-emerald-200 px-3.5 text-xs font-extrabold text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60 transition-all cursor-pointer"
                         >
                             <RotateCcw className="h-3.5 w-3.5" />
                             <span>Atur Ulang</span>
@@ -2018,7 +2022,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                         <AppEmptyState
                                             title="Tidak ada data Mutabaah Santri"
                                             description="Coba ubah filter atau kata kunci pencarian Anda."
-                                            actionLabel="Reset Filter"
+                                            actionLabel="Atur Ulang Filter"
                                             onAction={handleResetFilters}
                                         />
                                     </TableCell>
@@ -2045,7 +2049,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                 {st.photo ? (
                                                     <img src={st.photo} alt={st.name} className="h-8 w-8 rounded-full object-cover border border-emerald-200/80 dark:border-emerald-800/60 shrink-0" />
                                                 ) : (
-                                                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-emerald-100 text-[10px] font-black text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                                                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#F2FBF7] text-[10px] font-black text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                                                         {st.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}
                                                     </span>
                                                 )}
@@ -2063,7 +2067,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                         <TableCell className="px-4 py-3 align-middle">
                                             <div className="flex flex-col gap-1">
                                                 <div className="flex items-center gap-2">
-                                                    <div className="h-2 w-24 rounded-full bg-emerald-100 dark:bg-slate-700 overflow-hidden">
+                                                    <div className="h-2 w-24 rounded-full bg-[#F2FBF7] dark:bg-slate-700 overflow-hidden">
                                                         <div className="h-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all" style={{ width: `${st.progressToday}%` }} />
                                                     </div>
                                                     <span className="font-bold text-emerald-600 dark:text-emerald-400 text-xs tabular-nums">{st.progressToday}% (Hari Ini)</span>
@@ -2236,7 +2240,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                     >
                         <div className="space-y-4">
                             {/* Filter 3 Kolom Sejajar: Unit Pendidikan -> Kelas -> Tanggal */}
-                            <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/40 dark:bg-emerald-950/20 p-4">
+                            <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/20 p-4">
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
                                     <div className="w-full min-w-0">
                                         <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1.5">
@@ -2302,7 +2306,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                 }}
                                                 className={`h-10 shrink-0 rounded-xl px-3 text-xs font-black transition-all cursor-pointer ${matrixDate === today
                                                     ? 'bg-emerald-600 text-white'
-                                                    : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                                                    : 'bg-emerald-600 text-white hover:bg-emerald-200'
                                                     }`}
                                             >
                                                 Hari Ini
@@ -2313,7 +2317,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                             </div>
 
                             {(!matrixUnitId || !matrixKelasId) ? (
-                                <div className="rounded-2xl border-2 border-dashed border-[#b6f6d9] dark:border-emerald-800/70 bg-emerald-50/30 dark:bg-emerald-950/20 p-8 text-center">
+                                <div className="rounded-2xl border-2 border-dashed border-[#b6f6d9] dark:border-emerald-800/70 bg-[#F2FBF7] dark:bg-emerald-950/20 p-8 text-center">
                                     <p className="text-xs font-extrabold text-emerald-800 dark:text-emerald-300">
                                         Pilih Unit Pendidikan dan Kelas / Rombel terlebih dahulu
                                     </p>
@@ -2328,16 +2332,16 @@ export default function MutabaahAnalyticsPage({ view }) {
                             ) : (
                                 <>
                                     {matrixIsHoliday && (
-                                        <div className="rounded-xl border-2 border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-900 dark:border-amber-700/70 dark:bg-amber-950/40 dark:text-amber-200">
+                                        <div className="rounded-xl border-2 border-amber-300 bg-[#F2FBF7] px-3.5 py-2.5 text-xs font-bold text-amber-900 dark:border-amber-700/70 dark:bg-amber-950/40 dark:text-amber-200">
                                             {matrixCalCtx?.reason || 'Hari Libur Fullday'} ({matrixDate}) — Unit Fullday sedang libur / di rumah. Pengisian oleh guru/sekolah dinonaktifkan untuk tanggal ini.
                                         </div>
                                     )}
 
-                                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/50 dark:bg-emerald-950/20 px-3.5 py-2.5">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/20 px-3.5 py-2.5">
                                         <div className="flex flex-wrap items-center gap-2 text-xs">
                                             <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-black uppercase ${matrixIsBoarding
-                                                ? 'bg-indigo-100 text-indigo-800'
-                                                : 'bg-emerald-100 text-emerald-800'
+                                                ? 'bg-indigo-600 text-white'
+                                                : 'bg-emerald-600 text-white'
                                                 }`}>
                                                 {matrixIsBoarding ? 'Boarding' : 'Fullday'}
                                             </span>
@@ -2359,7 +2363,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                 type="button"
                                                 disabled={matrixIsHoliday || matrixStudents.length === 0}
                                                 onClick={() => setMatrixBulk(matrixStudents, matrixItems, 'not_done')}
-                                                className="inline-flex items-center gap-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 px-3 py-1.5 text-[11px] font-extrabold transition-all active:scale-95 disabled:opacity-40 cursor-pointer"
+                                                className="inline-flex items-center gap-1 rounded-lg bg-[#F2FBF7] hover:bg-rose-200 text-rose-700 px-3 py-1.5 text-[11px] font-extrabold transition-all active:scale-95 disabled:opacity-40 cursor-pointer"
                                             >
                                                 <X className="size-3.5" strokeWidth={2.5} />
                                                 <span>Kosongkan</span>
@@ -2376,7 +2380,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                             <table className="w-full text-xs text-left border-collapse">
                                                 <thead className="sticky top-0 z-20 bg-gradient-to-r from-emerald-100/95 via-teal-50/90 to-emerald-100/95 border-b-2 border-emerald-200/90 text-[10px] font-extrabold uppercase tracking-wider text-emerald-950 dark:from-emerald-950 dark:via-teal-950 dark:to-emerald-950 dark:text-emerald-200">
                                                     <tr>
-                                                        <th className="sticky left-0 z-30 bg-emerald-100/95 dark:bg-emerald-950 p-2.5 min-w-[200px] border-r border-emerald-200/80">
+                                                        <th className="sticky left-0 z-30 bg-[#F2FBF7] dark:bg-emerald-950 p-2.5 min-w-[200px] border-r border-emerald-200/80">
                                                             Santri ({matrixStudents.length})
                                                         </th>
                                                         {matrixItems.map((it) => {
@@ -2421,7 +2425,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                                                 onClick={() => setMatrixBulk([st], matrixItems, rowAllGood ? 'not_done' : 'good')}
                                                                                 className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-black cursor-pointer ${rowAllGood
                                                                                     ? 'bg-emerald-600 text-white'
-                                                                                    : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                                                                                    : 'bg-emerald-600 text-white hover:bg-emerald-200'
                                                                                     }`}
                                                                             >
                                                                                 ✓
@@ -2443,7 +2447,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                                                 }))}
                                                                                 className={`inline-flex items-center justify-center size-7 rounded-lg font-black text-xs transition-all active:scale-90 disabled:opacity-40 cursor-pointer ${isGood
                                                                                     ? 'bg-emerald-600 text-white shadow-xs hover:bg-emerald-700'
-                                                                                    : 'bg-rose-100 text-rose-700 hover:bg-rose-200 dark:bg-rose-950/60 dark:text-rose-300'
+                                                                                    : 'bg-rose-600 text-white hover:bg-rose-200 dark:bg-rose-950/60 dark:text-rose-300'
                                                                                     }`}
                                                                             >
                                                                                 {isGood ? '✓' : '✕'}
@@ -2499,7 +2503,7 @@ export default function MutabaahAnalyticsPage({ view }) {
             >
                 <form id="mutabaah-add-student-form" onSubmit={handleSaveNewStudent} className="space-y-4">
                     {/* Pilih Unit & Santri dari Master Data (Cascading: Santri muncul setelah Unit dipilih) */}
-                    <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/40 dark:bg-emerald-950/20 p-4">
+                    <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/20 p-4">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
                             <div className="w-full min-w-0">
                                 <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-1.5">
@@ -2569,7 +2573,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                             ? addSheetQuery.data.student.is_boarding
                             : isBoardingStudent({ dorm: studentForm.dorm, unitName: chosenUnitObj?.name || studentForm.unitName }, chosenUnitObj)
                         return (
-                            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/50 dark:bg-emerald-950/30 p-3 text-xs">
+                            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/30 p-3 text-xs">
                                 <div>
                                     <span className="text-[10px] font-bold uppercase text-slate-400 block">Nama Santri</span>
                                     <span className="font-extrabold text-slate-900 dark:text-white">{studentForm.name || '-'}</span>
@@ -2589,8 +2593,8 @@ export default function MutabaahAnalyticsPage({ view }) {
                                 <div>
                                     <span className="text-[10px] font-bold uppercase text-slate-400 block">Program</span>
                                     <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-black uppercase ${infoBoarding
-                                        ? 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200'
-                                        : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200'
+                                        ? 'bg-indigo-600 text-white dark:bg-indigo-900/60 dark:text-indigo-200'
+                                        : 'bg-emerald-600 text-white dark:bg-emerald-900/60 dark:text-emerald-200'
                                         }`}>
                                         {infoBoarding ? 'Boarding' : 'Fullday'}
                                     </span>
@@ -2601,7 +2605,7 @@ export default function MutabaahAnalyticsPage({ view }) {
 
                     {/* Pengisian Agenda & Rincian Agenda (Baru tampil setelah Unit & Santri dipilih) */}
                     {(!addUnitId || !addSelectedStudentId) ? (
-                        <div className="rounded-2xl border-2 border-dashed border-[#b6f6d9] dark:border-emerald-800/70 bg-emerald-50/30 dark:bg-emerald-950/20 p-6 text-center">
+                        <div className="rounded-2xl border-2 border-dashed border-[#b6f6d9] dark:border-emerald-800/70 bg-[#F2FBF7] dark:bg-emerald-950/20 p-6 text-center">
                             <p className="text-xs font-extrabold text-emerald-800 dark:text-emerald-300">
                                 Pilih Unit Pendidikan dan Santri / Siswa terlebih dahulu
                             </p>
@@ -2714,7 +2718,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                         )}
 
                                         {/* Segmented Mode Switcher: Per Hari vs Pekanan */}
-                                        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
+                                        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
                                             <button
                                                 type="button"
                                                 onClick={() => setAddInputMode('daily')}
@@ -2740,7 +2744,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                 </div>
 
                                 {/* Toolbar Aksi Cepat (Checklist Semua / Per Kategori / Reset) */}
-                                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/50 dark:bg-emerald-950/20 px-3 py-2">
+                                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/20 px-3 py-2">
                                     <div className="flex flex-wrap items-center gap-1.5">
                                         <button
                                             type="button"
@@ -2753,14 +2757,14 @@ export default function MutabaahAnalyticsPage({ view }) {
                                         <button
                                             type="button"
                                             onClick={() => applyBulkCheck(addSholat, scopeDays, true)}
-                                            className="inline-flex items-center gap-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200 px-2.5 py-1 text-[11px] font-extrabold transition-all active:scale-95 cursor-pointer"
+                                            className="inline-flex items-center gap-1 rounded-lg bg-[#F2FBF7] hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200 px-2.5 py-1 text-[11px] font-extrabold transition-all active:scale-95 cursor-pointer"
                                         >
                                             <span>✓ Semua Sholat</span>
                                         </button>
                                         <button
                                             type="button"
                                             onClick={() => applyBulkCheck(addYaumiyyah, scopeDays, true)}
-                                            className="inline-flex items-center gap-1 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-800 dark:bg-teal-900/60 dark:text-teal-200 px-2.5 py-1 text-[11px] font-extrabold transition-all active:scale-95 cursor-pointer"
+                                            className="inline-flex items-center gap-1 rounded-lg bg-[#F2FBF7] hover:bg-teal-200 text-teal-800 dark:bg-teal-900/60 dark:text-teal-200 px-2.5 py-1 text-[11px] font-extrabold transition-all active:scale-95 cursor-pointer"
                                         >
                                             <span>✓ Semua Yaumiyyah</span>
                                         </button>
@@ -2768,7 +2772,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                     <button
                                         type="button"
                                         onClick={() => applyBulkCheck(allAddItems, scopeDays, false)}
-                                        className="inline-flex items-center gap-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 px-2.5 py-1 text-[11px] font-extrabold transition-all active:scale-95 cursor-pointer"
+                                        className="inline-flex items-center gap-1 rounded-lg bg-[#F2FBF7] hover:bg-rose-200 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 px-2.5 py-1 text-[11px] font-extrabold transition-all active:scale-95 cursor-pointer"
                                     >
                                         <X className="size-3" strokeWidth={2.5} />
                                         <span>Kosongkan</span>
@@ -2802,7 +2806,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                     }}
                                                     className={`rounded-lg px-2.5 py-1 text-[11px] font-black transition-all cursor-pointer ${addActiveDate === today
                                                         ? 'bg-emerald-600 text-white shadow-2xs'
-                                                        : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                                                        : 'bg-emerald-600 text-white hover:bg-emerald-200'
                                                         }`}
                                                 >
                                                     Hari Ini
@@ -2812,7 +2816,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                 <button
                                                     type="button"
                                                     onClick={() => shiftAddWeek(-7)}
-                                                    className="rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
+                                                    className="rounded-lg border border-emerald-200 bg-[#F2FBF7] px-2 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
                                                 >
                                                     ‹ Pekan Lalu
                                                 </button>
@@ -2820,7 +2824,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                     type="button"
                                                     disabled={addWeekToStr >= today}
                                                     onClick={() => shiftAddWeek(7)}
-                                                    className="rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 disabled:opacity-40 cursor-pointer"
+                                                    className="rounded-lg border border-emerald-200 bg-[#F2FBF7] px-2 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 disabled:opacity-40 cursor-pointer"
                                                 >
                                                     Pekan Depan ›
                                                 </button>
@@ -2853,7 +2857,7 @@ export default function MutabaahAnalyticsPage({ view }) {
 
                                         {/* Tabel Per Hari (Fokus 1 Tanggal) */}
                                         {activeDayHolidayCtx && (
-                                            <div className="rounded-xl border-2 border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-900 dark:border-amber-700/70 dark:bg-amber-950/40 dark:text-amber-200">
+                                            <div className="rounded-xl border-2 border-amber-300 bg-[#F2FBF7] px-3.5 py-2.5 text-xs font-bold text-amber-900 dark:border-amber-700/70 dark:bg-amber-950/40 dark:text-amber-200">
                                                 {activeDayHolidayCtx.reason || 'Hari Libur Fullday'} ({activeDayObj?.fullDate}) — Unit Fullday sedang libur / di rumah. Pengisian oleh guru/sekolah dinonaktifkan untuk tanggal ini.
                                             </div>
                                         )}
@@ -2884,10 +2888,10 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                                     <div className="flex items-center gap-2 flex-wrap">
                                                                         <span>{item.displayName}</span>
                                                                         <span className={`inline-flex items-center rounded px-1.5 py-0.5 text-[9px] font-black uppercase ${item.scope === 'home'
-                                                                            ? 'bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300'
+                                                                            ? 'bg-sky-600 text-white dark:bg-sky-900/50 dark:text-sky-300'
                                                                             : item.scope === 'dorm'
-                                                                                ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300'
-                                                                                : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300'
+                                                                                ? 'bg-indigo-600 text-white dark:bg-indigo-900/50 dark:text-indigo-300'
+                                                                                : 'bg-emerald-600 text-white dark:bg-emerald-900/50 dark:text-emerald-300'
                                                                             }`}>
                                                                             {item.scope === 'home' ? 'Rumah' : item.scope === 'dorm' ? 'Asrama' : 'Sekolah'}
                                                                         </span>
@@ -2895,7 +2899,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                                 </td>
                                                                 <td className="py-1.5 px-3 text-center">
                                                                     {isHolidayDay ? (
-                                                                        <span className="inline-flex items-center rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-black text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">
+                                                                        <span className="inline-flex items-center rounded-md bg-amber-500 px-2 py-0.5 text-[10px] font-black text-white dark:bg-amber-900/50 dark:text-amber-200">
                                                                             Libur Fullday
                                                                         </span>
                                                                     ) : isNA ? (
@@ -2906,7 +2910,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                                             onClick={() => setAddAgendaDraft((prev) => ({ ...prev, [key]: !checked }))}
                                                                             className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1 font-black text-[11px] transition-all active:scale-95 cursor-pointer ${checked
                                                                                 ? 'bg-emerald-600 text-white shadow-xs hover:bg-emerald-700'
-                                                                                : 'bg-rose-100 text-rose-700 hover:bg-rose-200 dark:bg-rose-950/60 dark:text-rose-300'
+                                                                                : 'bg-rose-600 text-white hover:bg-rose-200 dark:bg-rose-950/60 dark:text-rose-300'
                                                                                 }`}
                                                                         >
                                                                             <span>{checked ? '✓ Baik' : '✕ Belum'}</span>
@@ -2930,7 +2934,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                 <button
                                                     type="button"
                                                     onClick={() => shiftAddWeek(-7)}
-                                                    className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
+                                                    className="rounded-lg border border-emerald-200 bg-[#F2FBF7] px-2.5 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
                                                 >
                                                     ‹ Pekan Lalu
                                                 </button>
@@ -2948,7 +2952,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                     type="button"
                                                     disabled={addWeekToStr >= today}
                                                     onClick={() => shiftAddWeek(7)}
-                                                    className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 disabled:opacity-40 cursor-pointer"
+                                                    className="rounded-lg border border-emerald-200 bg-[#F2FBF7] px-2.5 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 disabled:opacity-40 cursor-pointer"
                                                 >
                                                     Pekan Depan ›
                                                 </button>
@@ -3004,7 +3008,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                                             onClick={() => applyBulkCheck([item], activeDaysForItem, !allCheckedItem)}
                                                                             className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-black transition-all cursor-pointer ${allCheckedItem
                                                                                 ? 'bg-emerald-600 text-white'
-                                                                                : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200 dark:bg-emerald-900/50 dark:text-emerald-200'
+                                                                                : 'bg-emerald-600 text-white hover:bg-emerald-200 dark:bg-emerald-900/50 dark:text-emerald-200'
                                                                                 }`}
                                                                         >
                                                                             {allCheckedItem ? '✓ Pekan' : '+ Pekan'}
@@ -3029,7 +3033,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                                                     onClick={() => setAddAgendaDraft((prev) => ({ ...prev, [key]: !isChecked }))}
                                                                                     className={`inline-flex items-center justify-center size-6 rounded-lg font-black text-xs transition-all active:scale-90 cursor-pointer ${isChecked
                                                                                         ? 'bg-emerald-600 text-white shadow-xs hover:bg-emerald-700'
-                                                                                        : 'bg-rose-100 text-rose-700 hover:bg-rose-200 dark:bg-rose-950/60 dark:text-rose-300'
+                                                                                        : 'bg-rose-600 text-white hover:bg-rose-200 dark:bg-rose-950/60 dark:text-rose-300'
                                                                                         }`}
                                                                                 >
                                                                                     {isChecked ? '✓' : '✕'}
@@ -3086,7 +3090,7 @@ export default function MutabaahAnalyticsPage({ view }) {
             >
                 <form id="mutabaah-edit-student-form" onSubmit={handleSaveEditStudent} className="space-y-4">
                     {/* Identitas Bawaan Santri (Read-Only) */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/50 dark:bg-emerald-950/30 p-3.5 text-xs">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/30 p-3.5 text-xs">
                         <div>
                             <span className="text-[10px] font-bold uppercase text-slate-400 block">Nama Santri</span>
                             <span className="font-extrabold text-slate-900 dark:text-white">{editStudent?.name || '-'}</span>
@@ -3154,7 +3158,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                                     onClick={() => setEditAgendaDraft((prev) => ({ ...prev, [key]: !isChecked }))}
                                                                     className={`inline-flex items-center justify-center size-6 rounded-lg font-black text-xs transition-all active:scale-90 cursor-pointer ${isChecked
                                                                         ? 'bg-emerald-600 text-white shadow-xs hover:bg-emerald-700'
-                                                                        : 'bg-rose-100 text-rose-700 hover:bg-rose-200 dark:bg-rose-950/60 dark:text-rose-300'
+                                                                        : 'bg-rose-600 text-white hover:bg-rose-200 dark:bg-rose-950/60 dark:text-rose-300'
                                                                         }`}
                                                                 >
                                                                     {isChecked ? '✓' : '✕'}
@@ -3190,11 +3194,11 @@ export default function MutabaahAnalyticsPage({ view }) {
                 bodyClassName="space-y-4 text-xs"
                 subHeader={
                     selectedStudent ? (
-                        <div className="bg-emerald-50/90 dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 px-5 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+                        <div className="bg-[#F2FBF7] dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 px-5 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
                             <div className="flex items-center gap-2 flex-wrap">
                                 <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Kurikulum Unit:</span>
                                 <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-xl text-xs font-black border ${isSelectedBoarding
-                                    ? 'bg-purple-50 text-purple-800 border-purple-200/80 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800/60'
+                                    ? 'bg-[#F2FBF7] text-purple-800 border-purple-200/80 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800/60'
                                     : 'bg-white text-emerald-800 border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60'
                                     }`}>
                                     <span className={`size-2 rounded-full ${isSelectedBoarding ? 'bg-purple-600 animate-pulse' : 'bg-emerald-600'}`} />
@@ -3226,7 +3230,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                 footer={
                     <div className="w-full flex flex-wrap items-center justify-between gap-2.5">
                         <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                            Formulir Mutaba&apos;ah Mingguan Dareliman Edu • {isSelectedBoarding ? 'Pesantren / Boarding' : 'Fullday School'}
+                            Formulir Mutaba&apos;ah Mingguan • {isSelectedBoarding ? 'Pesantren / Asrama' : 'Sekolah Fullday'}
                         </span>
                         <div className="flex items-center gap-2">
                             <button
@@ -3254,8 +3258,8 @@ export default function MutabaahAnalyticsPage({ view }) {
 
                         {/* Notifikasi Karakteristik Format */}
                         <div className={`p-3 rounded-xl border text-xs flex items-center justify-between gap-3 ${isSelectedBoarding
-                            ? 'bg-purple-50/70 border-emerald-200/80 dark:border-emerald-800/60 text-purple-900 dark:bg-purple-950/30 dark:border-emerald-800/60 dark:text-purple-200'
-                            : 'bg-emerald-50/70 border-emerald-200/80 dark:border-emerald-800/60 text-emerald-900 dark:bg-emerald-950/30 dark:border-emerald-800/60 dark:text-emerald-200'
+                            ? 'bg-[#F2FBF7] border-emerald-200/80 dark:border-emerald-800/60 text-purple-900 dark:bg-purple-950/30 dark:border-emerald-800/60 dark:text-purple-200'
+                            : 'bg-[#F2FBF7] border-emerald-200/80 dark:border-emerald-800/60 text-emerald-900 dark:bg-emerald-950/30 dark:border-emerald-800/60 dark:text-emerald-200'
                             }`}>
                             <div className="flex items-center gap-2">
                                 <Sparkles className="size-4 shrink-0" />
@@ -3293,7 +3297,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                         <tr key={`sholat-${item.no}`} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
                                             <td className="py-2 px-2 text-center font-bold text-slate-600 dark:text-slate-400 border border-emerald-200/80 dark:border-emerald-800/60">{item.no}</td>
                                             {idx === 0 && (
-                                                <td rowSpan={detailSholat.length} className="py-2 px-3 font-black text-emerald-800 dark:text-emerald-300 bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/60 align-middle text-center uppercase tracking-wider text-xs">
+                                                <td rowSpan={detailSholat.length} className="py-2 px-3 font-black text-emerald-800 dark:text-emerald-300 bg-[#F2FBF7] dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/60 align-middle text-center uppercase tracking-wider text-xs">
                                                     Sholat
                                                 </td>
                                             )}
@@ -3307,13 +3311,13 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                         {cell.isFuture ? (
                                                             <span className="text-xs font-mono text-slate-300 dark:text-slate-600 select-none">—</span>
                                                         ) : cell.checked ? (
-                                                            <span className="inline-flex items-center justify-center size-5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-black text-xs">
+                                                            <span className="inline-flex items-center justify-center size-5 rounded-md bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 font-black text-xs">
                                                                 ✓
                                                             </span>
                                                         ) : cell.isNA ? (
                                                             <span className="text-[10px] font-mono text-slate-300 dark:text-slate-600 select-none">—</span>
                                                         ) : (
-                                                            <span className="inline-flex items-center justify-center size-5 rounded-md bg-emerald-50 text-slate-400 dark:bg-emerald-950/40 dark:text-emerald-700 font-bold text-[10px]">
+                                                            <span className="inline-flex items-center justify-center size-5 rounded-md bg-[#F2FBF7] text-slate-400 dark:bg-emerald-950/40 dark:text-emerald-700 font-bold text-[10px]">
                                                                 ✕
                                                             </span>
                                                         )}
@@ -3328,7 +3332,7 @@ export default function MutabaahAnalyticsPage({ view }) {
                                         <tr key={`yaumiyyah-${item.no}`} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors">
                                             <td className="py-2 px-2 text-center font-bold text-slate-600 dark:text-slate-400 border border-emerald-200/80 dark:border-emerald-800/60">{item.no}</td>
                                             {idx === 0 && (
-                                                <td rowSpan={detailYaumiyyah.length} className="py-2 px-3 font-black text-teal-800 dark:text-teal-300 bg-teal-50/50 dark:bg-teal-950/20 border border-emerald-200/80 dark:border-emerald-800/60 align-middle text-center uppercase tracking-wider text-xs">
+                                                <td rowSpan={detailYaumiyyah.length} className="py-2 px-3 font-black text-teal-800 dark:text-teal-300 bg-[#F2FBF7] dark:bg-teal-950/20 border border-emerald-200/80 dark:border-emerald-800/60 align-middle text-center uppercase tracking-wider text-xs">
                                                     Mutaba'ah Yaumiyyah
                                                 </td>
                                             )}
@@ -3336,10 +3340,10 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                 <div className="flex items-center justify-between gap-1.5">
                                                     <span>{item.displayName}</span>
                                                     <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${item.role === 'Ortu'
-                                                        ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                                                        ? 'bg-amber-500 text-white dark:bg-amber-950/60 dark:text-amber-300'
                                                         : item.role === 'Musyrif'
-                                                            ? 'bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300'
-                                                            : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                                            ? 'bg-violet-600 text-white dark:bg-purple-950/60 dark:text-purple-300'
+                                                            : 'bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300'
                                                         }`}>
                                                         {item.role}
                                                     </span>
@@ -3352,13 +3356,13 @@ export default function MutabaahAnalyticsPage({ view }) {
                                                         {cell.isFuture ? (
                                                             <span className="text-xs font-mono text-slate-300 dark:text-slate-600 select-none">—</span>
                                                         ) : cell.checked ? (
-                                                            <span className="inline-flex items-center justify-center size-5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-black text-xs">
+                                                            <span className="inline-flex items-center justify-center size-5 rounded-md bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 font-black text-xs">
                                                                 ✓
                                                             </span>
                                                         ) : cell.isNA ? (
                                                             <span className="text-[10px] font-mono text-slate-300 dark:text-slate-600 select-none">—</span>
                                                         ) : (
-                                                            <span className="inline-flex items-center justify-center size-5 rounded-md bg-emerald-50 text-slate-400 dark:bg-emerald-950/40 dark:text-emerald-700 font-bold text-[10px]">
+                                                            <span className="inline-flex items-center justify-center size-5 rounded-md bg-[#F2FBF7] text-slate-400 dark:bg-emerald-950/40 dark:text-emerald-700 font-bold text-[10px]">
                                                                 ✕
                                                             </span>
                                                         )}
@@ -3607,9 +3611,9 @@ export default function MutabaahAnalyticsPage({ view }) {
                                 header: 'Status',
                                 align: 'center',
                                 render: (s) => (
-                                    <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${s.status === 'Finalized' ? 'bg-emerald-100 text-emerald-800'
-                                        : s.status === 'Draft' ? 'bg-amber-100 text-amber-800'
-                                            : 'bg-rose-100 text-rose-800'
+                                    <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${s.status === 'Finalized' ? 'bg-emerald-600 text-white'
+                                        : s.status === 'Draft' ? 'bg-amber-500 text-white'
+                                            : 'bg-rose-600 text-white'
                                         }`}>
                                         {s.status || 'Belum Diisi'}
                                     </span>

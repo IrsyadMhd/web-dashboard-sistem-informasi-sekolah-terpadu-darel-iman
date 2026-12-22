@@ -75,24 +75,24 @@ const statusOptions = [
  label: 'Baik (Berjamaah/Lengkap)',
  short: 'B',
  activeClass: 'bg-emerald-600 text-white shadow-xs ring-2 ring-emerald-400',
- idleClass: 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60',
- badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60',
+ idleClass: 'bg-[#F2FBF7] text-emerald-800 hover:bg-emerald-100 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60',
+ badgeClass: 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  value: 'less',
  label: 'Kurang (Munfarid/Terlambat)',
  short: 'K',
  activeClass: 'bg-amber-500 text-white shadow-xs ring-2 ring-amber-300',
- idleClass: 'bg-amber-50 text-amber-800 hover:bg-amber-100 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 dark:border-emerald-800/60',
- badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60',
+ idleClass: 'bg-[#F2FBF7] text-amber-800 hover:bg-amber-100 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 dark:border-emerald-800/60',
+ badgeClass: 'bg-amber-500 text-white dark:bg-amber-950/80 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  value: 'not_done',
  label: 'Belum / Tidak Dikerjakan',
  short: 'X',
  activeClass: 'bg-rose-600 text-white shadow-xs ring-2 ring-rose-400',
- idleClass: 'bg-rose-50 text-rose-800 hover:bg-rose-100 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 dark:border-emerald-800/60',
- badgeClass: 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60',
+ idleClass: 'bg-[#F2FBF7] text-rose-800 hover:bg-rose-100 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 dark:border-emerald-800/60',
+ badgeClass: 'bg-rose-600 text-white dark:bg-rose-950/80 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60',
  },
  {
  value: 'na',
@@ -487,16 +487,16 @@ export default function TeacherMutabaahWeekly({
  const realNotDone = Math.max(0, targetDays - realGood - realLess)
  const pct = Math.min(100, Math.round(((realGood + realLess * 0.5) / targetDays) * 100))
  let predikat = 'Mumtaz (A)'
- let predikatBadge = 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ let predikatBadge = 'bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300'
  if (pct < 70) {
  predikat = 'Maqbul (C)'
- predikatBadge = 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
+ predikatBadge = 'bg-rose-600 text-white dark:bg-rose-950/60 dark:text-rose-300'
  } else if (pct < 80) {
  predikat = 'Jayyid (B)'
- predikatBadge = 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
+ predikatBadge = 'bg-blue-600 text-white dark:bg-blue-950/60 dark:text-blue-300'
  } else if (pct < 90) {
  predikat = 'Jayyid Jiddan (B+)'
- predikatBadge = 'bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300'
+ predikatBadge = 'bg-teal-600 text-white dark:bg-teal-950/60 dark:text-teal-300'
  }
  return { targetDays, realGood, realLess, realNotDone, pct, predikat, predikatBadge }
  }
@@ -511,15 +511,15 @@ export default function TeacherMutabaahWeekly({
  const avgPct = Math.round(pcts.reduce((a, b) => a + b, 0) / (pcts.length || 1))
  const score = Math.min(99, Math.round(avgPct * 0.95 + 4))
  let predikat = 'Sangat Baik (A)'
- let predikatBadge = 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ let predikatBadge = 'bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300'
  let deskripsi = `Ananda sangat istiqamah dalam menjalankan ${cat.toLowerCase()} dengan kesadaran mandiri dan adab yang luhur.`
  if (avgPct < 70) {
  predikat = 'Cukup (C)'
- predikatBadge = 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
+ predikatBadge = 'bg-rose-600 text-white dark:bg-rose-950/60 dark:text-rose-300'
  deskripsi = `Perlu dorongan dan pembiasaan lebih intensif dalam ${cat.toLowerCase()} bersama pendampingan keluarga.`
  } else if (avgPct < 85) {
  predikat = 'Baik (B)'
- predikatBadge = 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
+ predikatBadge = 'bg-blue-600 text-white dark:bg-blue-950/60 dark:text-blue-300'
  deskripsi = `Ananda tertib dan konsisten dalam ${cat.toLowerCase()}, terus pertahankan semangat keistiqamahannya.`
  }
 
@@ -611,17 +611,17 @@ export default function TeacherMutabaahWeekly({
  <Sparkles className="size-3 text-white animate-pulse" />
  Jurnal Mutaba'ah Yaumiyyah
  </span>
- <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/90 dark:bg-emerald-950/80 px-3 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
+ <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 dark:bg-emerald-950/80 px-3 py-1 text-xs font-bold text-white dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
  Tahun Ajaran {activeAcademicYear}
  </span>
- <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-100/90 dark:bg-teal-950/80 px-3 py-1 text-xs font-bold text-teal-800 dark:text-teal-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-600 dark:bg-teal-950/80 px-3 py-1 text-xs font-bold text-white dark:text-teal-300 border border-emerald-200/80 dark:border-emerald-800/60">
  Semester {activeSemesterLabel}
  </span>
  <span
  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold border ${
  isBoarding
- ? 'bg-indigo-100/90 text-indigo-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-emerald-800/60'
- : 'bg-emerald-100/90 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60'
+ ? 'bg-[#F2FBF7] text-indigo-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-emerald-800/60'
+ : 'bg-[#F2FBF7] text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60'
  }`}
  >
  {isBoarding ? 'Boarding 24 Jam' : 'Fullday School'}
@@ -638,25 +638,25 @@ export default function TeacherMutabaahWeekly({
 
  {/* Summary Metric Badges */}
  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:min-w-[420px]">
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-emerald-100/90 dark:border-emerald-800/60 dark:!bg-emerald-950/60 px-3 py-2 text-center shadow-xs">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-[#F2FBF7] dark:border-emerald-800/60 dark:!bg-emerald-950/60 px-3 py-2 text-center shadow-xs">
  <strong className="block text-lg sm:text-xl font-black text-emerald-800 dark:text-emerald-200">
  {totalStudents}
  </strong>
  <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300">Total Siswa</span>
  </div>
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-teal-100/90 dark:border-emerald-800/60 dark:!bg-teal-950/60 px-3 py-2 text-center shadow-xs">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-[#F2FBF7] dark:border-emerald-800/60 dark:!bg-teal-950/60 px-3 py-2 text-center shadow-xs">
  <strong className="block text-lg sm:text-xl font-black text-teal-800 dark:text-teal-200">
  {completedStudentsCount}
  </strong>
  <span className="text-[10px] font-bold text-teal-800 dark:text-teal-300">Lengkap (100%)</span>
  </div>
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-amber-100/90 dark:border-emerald-800/60 dark:!bg-amber-950/60 px-3 py-2 text-center shadow-xs">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-[#F2FBF7] dark:border-emerald-800/60 dark:!bg-amber-950/60 px-3 py-2 text-center shadow-xs">
  <strong className="block text-lg sm:text-xl font-black text-amber-800 dark:text-amber-200">
  {partialStudentsCount}
  </strong>
  <span className="text-[10px] font-bold text-amber-800 dark:text-amber-300">Sebagian</span>
  </div>
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-rose-100/90 dark:border-emerald-800/60 dark:!bg-rose-950/60 px-3 py-2 text-center shadow-xs">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 !bg-[#F2FBF7] dark:border-emerald-800/60 dark:!bg-rose-950/60 px-3 py-2 text-center shadow-xs">
  <strong className="block text-lg sm:text-xl font-black text-rose-800 dark:text-rose-200">
  {emptyStudentsCount}
  </strong>
@@ -722,8 +722,8 @@ export default function TeacherMutabaahWeekly({
  <span
  className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${
  isBoarding
- ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-emerald-200/80 dark:border-emerald-800/60'
- : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ ? 'bg-indigo-600 text-white dark:bg-indigo-950/70 dark:text-indigo-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ : 'bg-emerald-600 text-white dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60'
  }`}
  >
  {isBoarding ? 'Boarding 24 Jam' : 'Fullday School'}
@@ -788,7 +788,7 @@ export default function TeacherMutabaahWeekly({
  </div>
 
  {error && (
- <div className="mx-5 mt-4 flex items-center gap-2 rounded-xl bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:border-emerald-800/60 dark:text-rose-300">
+ <div className="mx-5 mt-4 flex items-center gap-2 rounded-xl bg-[#F2FBF7] px-4 py-3 text-xs font-semibold text-rose-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:border-emerald-800/60 dark:text-rose-300">
  <AlertCircle className="size-4 shrink-0" />
  <span>{error}</span>
  </div>
@@ -813,7 +813,7 @@ export default function TeacherMutabaahWeekly({
  title="Lengkap Terisi"
  value={completedStudentsCount}
  description={totalStudents > 0 ? `${Math.round((completedStudentsCount / totalStudents) * 100)}% Tuntas` : '0% Tuntas'}
- badge="100% Agenda Terekam"
+ badge="Agenda Lengkap"
  icon={CheckCircle2}
  tone="teal"
  ctaText="Filter"
@@ -846,7 +846,7 @@ export default function TeacherMutabaahWeekly({
 
  {/* Program Notice Box */}
  {!isBoarding ? (
- <div className="mb-5 flex items-start gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 text-xs text-emerald-950 dark:border-emerald-800/60 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-transparent dark:text-emerald-200 shadow-xs">
+ <div className="mb-5 flex items-start gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/30 p-4 text-xs text-emerald-950 dark:border-emerald-800/60 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-transparent dark:text-emerald-200 shadow-xs">
  <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
  <School className="size-4.5" />
  </div>
@@ -876,7 +876,7 @@ export default function TeacherMutabaahWeekly({
  )}
 
  {/* Toolbar Search & Status Filter */}
- <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-emerald-50/50 dark:bg-emerald-950/30 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-emerald-950/40 p-3">
+ <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-[#F2FBF7] dark:bg-emerald-950/30 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-emerald-950/40 p-3">
  <div className="relative flex-1 max-w-md">
  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-emerald-600 dark:text-emerald-400" />
  <input
@@ -1000,7 +1000,7 @@ export default function TeacherMutabaahWeekly({
  <td className="p-3 text-center font-mono font-bold text-slate-500">{rowIndex}</td>
  <td className="p-3">
  <div className="flex items-center gap-3">
- <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 font-black text-xs shadow-xs">
+ <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border border-emerald-200/80 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-700/80 dark:text-emerald-300 font-black text-xs shadow-xs">
  {initials}
  </div>
  <div>
@@ -1018,20 +1018,20 @@ export default function TeacherMutabaahWeekly({
  {currentAssignment?.kelas_name || currentAssignment?.rombel_name || 'Rombel'}
  </span>
  <span className="block text-xs text-slate-500">
- {currentAssignment?.unit_name || 'Unit SIT'}
+ {currentAssignment?.unit_name || 'Unit Pendidikan'}
  </span>
  </td>
  <td className="p-3 text-center">
  {isDone ? (
- <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-extrabold text-white dark:bg-emerald-950/80 dark:text-emerald-300">
  <CheckCircle2 className="size-3" /> Lengkap
  </span>
  ) : isDraft ? (
- <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold text-amber-800 dark:bg-amber-950/80 dark:text-amber-300">
+ <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-0.5 text-xs font-extrabold text-white dark:bg-amber-950/80 dark:text-amber-300">
  <Clock className="size-3" /> Sebagian
  </span>
  ) : (
- <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-bold text-white dark:bg-emerald-950/40 dark:text-emerald-300">
  Belum Dimulai
  </span>
  )}
@@ -1041,7 +1041,7 @@ export default function TeacherMutabaahWeekly({
  <span className="text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
  {isDone ? '100%' : isDraft ? 'Aktif Mengisi' : '0%'}
  </span>
- <div className="w-24 h-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 overflow-hidden">
+ <div className="w-24 h-1.5 rounded-full bg-[#F2FBF7] dark:bg-emerald-950/40 overflow-hidden">
  <div
  className={`h-full ${isDone ? 'bg-emerald-600' : isDraft ? 'bg-amber-500' : 'bg-slate-300'}`}
  style={{ width: isDone ? '100%' : isDraft ? '50%' : '0%' }}
@@ -1062,7 +1062,7 @@ export default function TeacherMutabaahWeekly({
  <button
  type="button"
  onClick={() => handleOpenPrintPreview(student)}
- className="inline-flex items-center gap-1 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 dark:bg-sky-950/50 dark:hover:bg-sky-900/50 dark:text-sky-300 border-2 border-sky-200 dark:border-sky-800/60 px-2.5 py-1.5 text-xs font-bold shadow-xs transition cursor-pointer active:scale-95"
+ className="inline-flex items-center gap-1 rounded-xl bg-[#F2FBF7] hover:bg-sky-100 text-sky-700 dark:bg-sky-950/50 dark:hover:bg-sky-900/50 dark:text-sky-300 border-2 border-sky-200 dark:border-sky-800/60 px-2.5 py-1.5 text-xs font-bold shadow-xs transition cursor-pointer active:scale-95"
  title="Preview Cetak Pekanan"
  >
  <Printer className="size-3.5" />
@@ -1145,7 +1145,7 @@ export default function TeacherMutabaahWeekly({
               <button
                 type="button"
                 onClick={() => handleOpenPrintPreview(inputStudent)}
-                className="h-9.5 px-4 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 text-xs font-black inline-flex items-center gap-1.5 transition cursor-pointer"
+                className="h-9.5 px-4 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 text-xs font-black inline-flex items-center gap-1.5 transition cursor-pointer"
               >
                 <Printer className="size-3.5" />
                 <span>Pratinjau Cetak</span>
@@ -1192,11 +1192,11 @@ export default function TeacherMutabaahWeekly({
  <span className="text-xs font-extrabold text-slate-900 dark:text-white">
  {item.name}
  </span>
- <span className="rounded-md bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.2 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+ <span className="rounded-md bg-[#F2FBF7] dark:bg-emerald-950/60 px-1.5 py-0.2 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
  {item.category}
  </span>
  {isParentScope && !isBoarding && (
- <span className="rounded-md bg-sky-50 dark:bg-sky-950/60 px-1.5 py-0.2 text-[10px] font-bold text-sky-700 dark:text-sky-300">
+ <span className="rounded-md bg-[#F2FBF7] dark:bg-sky-950/60 px-1.5 py-0.2 text-[10px] font-bold text-sky-700 dark:text-sky-300">
  Diisi Orang Tua
  </span>
  )}
@@ -1429,7 +1429,7 @@ export default function TeacherMutabaahWeekly({
  <>
  <table className="w-full text-left text-[10px] border border-emerald-200/80 dark:border-emerald-800/60 border-collapse mb-3">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
- <tr className="bg-emerald-50 text-emerald-950 font-bold border-b border-emerald-300">
+ <tr className="bg-[#F2FBF7] text-emerald-950 font-bold border-b border-emerald-300">
  <th className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 text-center w-8">No</th>
  <th className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 w-24">Kategori</th>
  <th className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60">Rincian Agenda Mutaba'ah</th>
@@ -1452,7 +1452,7 @@ export default function TeacherMutabaahWeekly({
  <td className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60">
  <span>{item.name}</span>
  {item.is_parent_item && (
- <span className="ml-1 text-[8px] bg-sky-100 text-sky-800 px-1 py-0.2 rounded font-semibold">
+ <span className="ml-1 text-[8px] bg-sky-600 text-white px-1 py-0.2 rounded font-semibold">
  Pantauan Ortu
  </span>
  )}
@@ -1466,7 +1466,7 @@ export default function TeacherMutabaahWeekly({
  <td key={d.date} className="p-1 border border-emerald-200/80 dark:border-emerald-800/60 text-center font-black">
  {opt ? (
  <span
- className={`inline-block px-1 rounded ${val === 'good' ? 'bg-emerald-100 text-emerald-800' : val === 'less' ? 'bg-amber-100 text-amber-800' : val === 'not_done' ? 'bg-rose-100 text-rose-800' : 'text-slate-400'}`}
+ className={`inline-block px-1 rounded ${val === 'good' ? 'bg-emerald-600 text-white' : val === 'less' ? 'bg-amber-500 text-white' : val === 'not_done' ? 'bg-rose-600 text-white' : 'text-slate-400'}`}
  >
  {opt.short}
  </span>
@@ -1497,7 +1497,7 @@ export default function TeacherMutabaahWeekly({
  <>
  <table className="w-full text-left text-[10px] border border-emerald-200/80 dark:border-emerald-800/60 border-collapse mb-3">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
- <tr className="bg-emerald-50 text-emerald-950 font-bold border-b border-emerald-300">
+ <tr className="bg-[#F2FBF7] text-emerald-950 font-bold border-b border-emerald-300">
  <th className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 text-center w-8">No</th>
  <th className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 w-24">Kategori</th>
  <th className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60">Rincian Agenda Mutaba'ah</th>
@@ -1519,7 +1519,7 @@ export default function TeacherMutabaahWeekly({
  <td className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60">
  <span>{item.name}</span>
  {item.is_parent_item && (
- <span className="ml-1 text-[8px] bg-sky-100 text-sky-800 px-1 py-0.2 rounded font-semibold">
+ <span className="ml-1 text-[8px] bg-sky-600 text-white px-1 py-0.2 rounded font-semibold">
  Pantauan Ortu
  </span>
  )}
@@ -1527,13 +1527,13 @@ export default function TeacherMutabaahWeekly({
  <td className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 text-center font-semibold text-slate-600">
  {stats.targetDays} Hari
  </td>
- <td className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 text-center font-bold text-emerald-700 bg-emerald-50/50">
+ <td className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 text-center font-bold text-emerald-700 bg-[#F2FBF7]">
  {stats.realGood}x
  </td>
- <td className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 text-center font-bold text-amber-700 bg-amber-50/50">
+ <td className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 text-center font-bold text-amber-700 bg-[#F2FBF7]">
  {stats.realLess}x
  </td>
- <td className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 text-center font-bold text-rose-700 bg-rose-50/50">
+ <td className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 text-center font-bold text-rose-700 bg-[#F2FBF7]">
  {stats.realNotDone}x
  </td>
  <td className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 text-center font-black text-slate-800">
@@ -1562,7 +1562,7 @@ export default function TeacherMutabaahWeekly({
  <>
  <table className="w-full text-left text-[10px] border border-emerald-200/80 dark:border-emerald-800/60 border-collapse mb-3">
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
- <tr className="bg-emerald-50 text-emerald-950 font-bold border-b border-emerald-300">
+ <tr className="bg-[#F2FBF7] text-emerald-950 font-bold border-b border-emerald-300">
  <th className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 text-center w-8">No</th>
  <th className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 w-32">Dimensi Karakter & Ibadah</th>
  <th className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60">Rincian Target Pembiasaan (18 Pekan)</th>
@@ -1587,7 +1587,7 @@ export default function TeacherMutabaahWeekly({
  <td className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 text-center font-black text-slate-800">
  {dim.avgPct}%
  </td>
- <td className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 text-center font-black text-emerald-700 bg-emerald-50/50">
+ <td className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 text-center font-black text-emerald-700 bg-[#F2FBF7]">
  {dim.score}
  </td>
  <td className="p-1.5 border border-emerald-200/80 dark:border-emerald-800/60 text-center font-bold">
@@ -1611,7 +1611,7 @@ export default function TeacherMutabaahWeekly({
  )}
 
  {/* KOTAK CATATAN PEMBIMBING */}
- <div className="text-[9.5px] text-slate-700 bg-amber-50/60 p-2.5 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 mb-4">
+ <div className="text-[9.5px] text-slate-700 bg-[#F2FBF7] p-2.5 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 mb-4">
  <strong>Catatan Pembimbing / Evaluasi {printRangeMode === 'bulanan' ? 'Bulanan' : printRangeMode === 'semester' ? 'Semester' : 'Pekanan'}:</strong>
  <p className="italic text-slate-600 mt-0.5">
  {printRangeMode === 'semester'

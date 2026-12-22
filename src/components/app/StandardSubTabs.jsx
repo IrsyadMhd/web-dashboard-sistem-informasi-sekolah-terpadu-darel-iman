@@ -22,8 +22,8 @@ export function StandardSubTabs({
 			aria-label="Navigasi Sub-Tab"
 			className={cn(
 				isButtonMode
-					? 'inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar max-w-full shrink-0'
-					: 'flex w-full items-center gap-1.5 p-1.5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar max-w-full',
+					? 'inline-flex items-center gap-1.5 p-1 rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar max-w-full shrink-0'
+					: 'flex w-full items-center gap-1.5 p-1.5 rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar max-w-full',
 				className
 			)}
 			{...props}
@@ -49,7 +49,7 @@ export function StandardSubTabs({
 							isActive
 								? 'bg-emerald-600 text-white shadow-sm border-emerald-700'
 								: isButtonMode
-									? 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
+									? 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40'
 									: 'text-slate-600 hover:text-emerald-800 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
 						)}
 					>

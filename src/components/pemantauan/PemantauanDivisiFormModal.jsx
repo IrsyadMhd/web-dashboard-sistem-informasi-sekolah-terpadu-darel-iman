@@ -245,7 +245,7 @@ export default function PemantauanDivisiFormModal({
  <div>
  <p className="text-xs font-black text-slate-900 dark:text-white flex items-center gap-1.5">
  <span>Divisi: {formData.nama_divisi || 'Pilih Divisi'}</span>
- <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-100/80 dark:bg-emerald-950/70 px-1.5 py-0.5 rounded">
+ <span className="text-[10px] font-bold text-white dark:text-emerald-400 bg-emerald-600 dark:bg-emerald-950/70 px-1.5 py-0.5 rounded">
  {formData.unit_pendidikan || 'Unit'}
  </span>
  </p>
@@ -271,18 +271,18 @@ export default function PemantauanDivisiFormModal({
  Unit Pendidikan <span className="text-rose-500">*</span>
  </FieldLabel>
  {isUnitRestricted ? (
- <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md dark:bg-amber-950/60 dark:text-amber-300">
+ <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-white bg-amber-500 px-2 py-0.5 rounded-md dark:bg-amber-950/60 dark:text-amber-300">
  <Lock className="size-3" /> Unit Terkunci
  </span>
  ) : (
- <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md dark:bg-emerald-950/60 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-white bg-emerald-600 px-2 py-0.5 rounded-md dark:bg-emerald-950/60 dark:text-emerald-300">
  <ShieldCheck className="size-3" /> Seluruh Unit
  </span>
  )}
  </div>
 
  {isUnitRestricted ? (
- <div className="h-10 px-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 dark:border-emerald-800/60 dark:bg-emerald-950/40 flex items-center justify-between text-xs font-extrabold text-slate-800 dark:text-white">
+ <div className="h-10 px-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/40 flex items-center justify-between text-xs font-extrabold text-slate-800 dark:text-white">
  <span>{formData.unit_pendidikan}</span>
  <Lock className="size-4 text-amber-500" />
  </div>
@@ -403,7 +403,7 @@ export default function PemantauanDivisiFormModal({
  className="h-10 rounded-xl text-xs font-black border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs"
  />
  {/* Live Gradient Progress Bar */}
- <div className="h-2 w-full bg-emerald-50 dark:bg-emerald-950/40 rounded-full overflow-hidden mt-1.5">
+ <div className="h-2 w-full bg-[#F2FBF7] dark:bg-emerald-950/40 rounded-full overflow-hidden mt-1.5">
  <div
  className={`h-full rounded-full transition-all duration-300 ${progressBgClass}`}
  style={{ width: `${Math.min(Math.max(capVal, 0), 100)}%` }}
@@ -446,7 +446,7 @@ export default function PemantauanDivisiFormModal({
  <Input
  id="petugas_supervisi"
  type="text"
- placeholder="Contoh: Ustadz Hamzah, S.Pd.I / Tim Penjamin Mutu SIT"
+ placeholder="Contoh: Ustadz Hamzah, S.Pd.I / Tim Penjamin Mutu"
  value={formData.petugas_supervisi}
  onChange={(e) => setFormData({ ...formData, petugas_supervisi: e.target.value })}
  className="h-10 rounded-xl text-xs font-bold border-emerald-200/80 bg-slate-50/60 dark:border-emerald-800/60 dark:bg-slate-900 shadow-2xs"

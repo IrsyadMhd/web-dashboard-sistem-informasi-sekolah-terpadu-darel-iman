@@ -54,7 +54,7 @@ export default function FoundationDisciplineExecutiveSection() {
 
  if (error || !data) {
  return (
- <div className="p-6 rounded-xl bg-rose-50/50 border border-rose-200 text-rose-800 dark:bg-rose-950/20 dark:border-rose-800/60 dark:text-rose-300 text-center">
+ <div className="p-6 rounded-xl bg-[#F2FBF7] border border-rose-200 text-rose-800 dark:bg-rose-950/20 dark:border-rose-800/60 dark:text-rose-300 text-center">
  <AlertCircle className="w-8 h-8 mx-auto text-rose-600 mb-2" />
  <p className="font-bold text-sm">{error || 'Data ringkasan eksekutif tidak tersedia.'}</p>
  <HeroButton size="sm" color="danger" variant="flat" className="mt-3 font-bold" onPress={fetchOverview}>
@@ -80,7 +80,7 @@ export default function FoundationDisciplineExecutiveSection() {
                 <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-xs">
                   <Sparkles className="size-3" /> Ringkasan Eksekutif Yayasan
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-[10px] font-black bg-emerald-50 text-emerald-800 border border-emerald-200/90 dark:bg-emerald-950/80 dark:border-emerald-800/60 dark:text-emerald-300">
+                <span className="inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-[10px] font-black bg-emerald-600 text-white border border-emerald-200/90 dark:bg-emerald-950/80 dark:border-emerald-800/60 dark:text-emerald-300">
                   Pengurus & Pembina Yayasan
                 </span>
               </div>
@@ -117,7 +117,7 @@ export default function FoundationDisciplineExecutiveSection() {
               <div className="flex size-10 items-center justify-center rounded-full bg-emerald-600 text-white shadow-xs">
                 <ShieldCheck className="size-5 text-white" />
               </div>
-              <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 shadow-2xs">
+              <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 shadow-2xs">
                 0 Pelanggaran
               </span>
             </div>
@@ -148,7 +148,7 @@ export default function FoundationDisciplineExecutiveSection() {
               <div className="flex size-10 items-center justify-center rounded-full bg-amber-500 text-white shadow-xs">
                 <FileText className="size-5 text-white" />
               </div>
-              <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 shadow-2xs">
+              <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold bg-amber-500 text-white dark:bg-amber-950/80 dark:text-amber-300 shadow-2xs">
                 Level 4 - 6
               </span>
             </div>
@@ -179,7 +179,7 @@ export default function FoundationDisciplineExecutiveSection() {
               <div className="flex size-10 items-center justify-center rounded-full bg-rose-500 text-white shadow-xs">
                 <AlertTriangle className="size-5 text-white" />
               </div>
-              <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 shadow-2xs">
+              <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold bg-rose-600 text-white dark:bg-rose-950/80 dark:text-rose-300 shadow-2xs">
                 Mitigasi Hukum
               </span>
             </div>
@@ -210,7 +210,7 @@ export default function FoundationDisciplineExecutiveSection() {
               <div className="flex size-10 items-center justify-center rounded-full bg-teal-600 text-white shadow-xs">
                 <Scale className="size-5 text-white" />
               </div>
-              <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 shadow-2xs">
+              <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold bg-teal-600 text-white dark:bg-teal-950/80 dark:text-teal-300 shadow-2xs">
                 Aman
               </span>
             </div>
@@ -272,7 +272,7 @@ export default function FoundationDisciplineExecutiveSection() {
                       <span className="font-black text-xs text-slate-900 dark:text-white">
                         {tr.student?.full_name || 'Santri'}
                       </span>
-                      <span className="inline-flex items-center rounded-md bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 px-2 py-0.5 text-[9px] font-black">
+                      <span className="inline-flex items-center rounded-md bg-rose-600 dark:bg-rose-950/80 text-white dark:text-rose-300 px-2 py-0.5 text-[9px] font-black">
                         {tr.category?.level?.toUpperCase() || 'BERAT'}
                       </span>
                     </div>
@@ -324,7 +324,7 @@ export default function FoundationDisciplineExecutiveSection() {
             {unit_ranking.map((u, idx) => (
               <div key={u.id} className="py-3 flex items-center justify-between gap-3 first:pt-0 last:pb-0">
                 <div className="flex items-center gap-3">
-                  <span className={`flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-black ${idx === 0 ? 'bg-amber-500 text-white shadow-xs' : idx === 1 ? 'bg-slate-400 text-white shadow-xs' : idx === 2 ? 'bg-amber-700 text-white shadow-xs' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200'}`}>
+                  <span className={`flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-black ${idx === 0 ? 'bg-amber-500 text-white shadow-xs' : idx === 1 ? 'bg-slate-400 text-white shadow-xs' : idx === 2 ? 'bg-amber-700 text-white shadow-xs' : 'bg-emerald-600 text-white dark:bg-emerald-900/60 dark:text-emerald-200'}`}>
                     {idx + 1}
                   </span>
                   <div>
@@ -334,7 +334,7 @@ export default function FoundationDisciplineExecutiveSection() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-24 h-2 rounded-full bg-emerald-50 dark:bg-emerald-950/40 overflow-hidden hidden sm:block">
+                  <div className="w-24 h-2 rounded-full bg-[#F2FBF7] dark:bg-emerald-950/40 overflow-hidden hidden sm:block">
                     <div
                       className="h-full rounded-full bg-emerald-600 dark:bg-emerald-500"
                       style={{ width: `${u.compliance_rate}%` }}

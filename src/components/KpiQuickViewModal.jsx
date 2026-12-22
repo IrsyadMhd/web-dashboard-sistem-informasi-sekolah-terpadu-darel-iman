@@ -22,20 +22,19 @@ import {
  UserX,
  FileSpreadsheet,
  FileText,
- CheckCircle2,
- Calculator,
- ArrowUpDown,
- ArrowUp,
- ArrowDown,
+  CheckCircle2,
+  Calculator,
 } from 'lucide-react'
 import { globalToast } from './app/ToastProvider'
 import api from '../services/api'
 import { useAuthStore } from '../stores/authStore'
 import { useDebounce } from '../hooks/useDebounce'
 import AppModal from './app/AppModal'
+import AppBadge from './app/AppBadge'
+import AppDataTable from './app/AppDataTable'
 import AppEmptyState from './app/AppEmptyState'
+import PersonIdentityCell from './ui/PersonIdentityCell'
 import { Button } from './ui/button'
-import { Badge } from './ui/badge'
 import { Skeleton } from './ui/skeleton'
 import KpiDetailDrawer from './KpiDetailDrawer'
 import HeroUiFilterSelect from './ui/HeroUiFilterSelect'
@@ -566,10 +565,10 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
 
   const IconComponent = config.icon || Building2
 
-  const handleSort = (key) => {
+  const handleSort = (key, direction) => {
     setSortConfig((prev) => ({
       key,
-      direction: prev.key === key && prev.direction === 'asc' ? 'desc' : 'asc',
+      direction: direction || (prev.key === key && prev.direction === 'asc' ? 'desc' : 'asc'),
     }))
   }
 
@@ -702,7 +701,7 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
           </div>
 
           {/* 2. SEARCH & FILTER BAR */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border-2 border-emerald-200/80 dark:bg-slate-900/60 dark:border-emerald-800/60">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:bg-slate-900/60 dark:border-emerald-800/60">
             <div className="relative flex-1 min-w-0">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               <input
@@ -793,16 +792,14 @@ export default function KpiQuickViewModal({ type, isOpen, onClose, initialUnitId
               description={`Tidak ada ${config.title.toLowerCase()} yang sesuai dengan filter pencarian.`}
             />
           ) : (
-            <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-card-dark shadow-md shadow-emerald-500/10">
-              <RenderKpiTable
-                type={resolvedType}
-                items={displayItems}
-                fromIndex={effectivePaginationMeta.from || 1}
-                onViewDetail={handleOpenRowDetail}
-                sortConfig={sortConfig}
-                onSort={handleSort}
-              />
-            </div>
+            <RenderKpiTable
+              type={resolvedType}
+              items={displayItems}
+              fromIndex={effectivePaginationMeta.from || 1}
+              onViewDetail={handleOpenRowDetail}
+              sortConfig={sortConfig}
+              onSort={handleSort}
+            />
           )}
         </div>
       </AppModal>
@@ -884,7 +881,7 @@ RenderKpiFormulaBanner.propTypes = {
 function RenderStatsOverview({ type, items, stats, loading }) {
  if (loading) {
  return [1, 2, 3, 4].map((i) => (
- <div key={i} className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-700/80 space-y-2">
+ <div key={i} className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-700/80 space-y-2">
  <Skeleton className="h-3 w-20" />
  <Skeleton className="h-6 w-12" />
  </div>
@@ -1115,381 +1112,329 @@ function SortTh({ label, sortKey, sortConfig, onSort, className = '' }) {
 }
 
 function RenderKpiTable({ type, items, fromIndex = 1, onViewDetail, sortConfig, onSort }) {
- switch (type) {
- case 'unit_pendidikan':
- return (
- <table className="w-full text-xs text-left text-slate-700 dark:text-slate-200">
- <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
- <tr>
- <th className="px-3.5 py-3 text-center w-12">No</th>
- <th className="px-4 py-3">Kode</th>
- <th className="px-4 py-3">Nama Unit</th>
- <th className="px-4 py-3">Jenjang</th>
- <th className="px-4 py-3">Kepala Sekolah</th>
- <th className="px-4 py-3 text-center">Guru</th>
- <th className="px-4 py-3 text-center">Pegawai</th>
- <th className="px-4 py-3 text-center">Siswa</th>
- <th className="px-4 py-3 text-center">Status</th>
- <th className="px-4 py-3 text-center"></th>
- </tr>
- </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
- {items.map((row, i) => (
- <tr key={row.id || i} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
- <td className="px-3.5 py-3 text-center font-bold text-slate-400">{(fromIndex || 1) + i}</td>
- <td className="px-4 py-3 font-mono font-bold text-slate-900 dark:text-white">{row.code || row.kode || '-'}</td>
- <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">{row.name}</td>
- <td className="px-4 py-3 font-medium">{row.jenis_unit || row.level || '-'}</td>
- <td className="px-4 py-3 font-medium">{row.kepala_sekolah || 'Belum Ditentukan'}</td>
- <td className="px-4 py-3 text-center font-bold">{row.guru_count || 0}</td>
- <td className="px-4 py-3 text-center font-bold">{row.pegawai_count || 0}</td>
- <td className="px-4 py-3 text-center font-bold">{row.siswa_aktif_count || 0}</td>
- <td className="px-4 py-3 text-center">
- <Badge variant={row.is_active ? 'success' : 'secondary'}>
- {row.is_active ? 'Aktif' : 'Nonaktif'}
- </Badge>
- </td>
- <td className="px-4 py-3 text-center">
- <ActionButton rowId={row.id || row.uuid} onViewDetail={onViewDetail} />
- </td>
- </tr>
- ))}
- </tbody>
- </table>
- )
+  const noCol = {
+    key: '_no',
+    label: 'No',
+    align: 'center',
+    className: 'w-12',
+    render: (_row, idx) => (
+      <span className="font-bold text-slate-400">{(fromIndex || 1) + idx}</span>
+    ),
+  }
 
- case 'guru':
- case 'total_teachers':
- case 'kehadiran_guru':
- return (
- <table className="w-full text-xs text-left text-slate-700 dark:text-slate-200">
- <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
- <tr>
- <th className="px-3.5 py-3 text-center w-12">No</th>
- <th className="px-4 py-3">NIY</th>
- <th className="px-4 py-3">Nama Guru</th>
- <th className="px-4 py-3">Unit</th>
- <th className="px-4 py-3">Jabatan</th>
- <th className="px-4 py-3">Status Pegawai</th>
- <th className="px-4 py-3 text-center">Status</th>
- <th className="px-4 py-3 text-center"></th>
- </tr>
- </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
- {items.map((row, i) => (
- <tr key={row.id || i} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
- <td className="px-3.5 py-3 text-center font-bold text-slate-400">{(fromIndex || 1) + i}</td>
- <td className="px-4 py-3 font-mono font-bold">{row.niy || row.nik || '-'}</td>
- <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">{row.nama_lengkap}</td>
- <td className="px-4 py-3">{row.unit?.name || row.unit?.code || '-'}</td>
- <td className="px-4 py-3 font-medium">{row.position?.nama_jabatan || row.jabatan || 'Guru'}</td>
- <td className="px-4 py-3 font-medium">{row.status_pegawai || 'Tetap'}</td>
- <td className="px-4 py-3 text-center">
- <Badge variant="success">Aktif</Badge>
- </td>
- <td className="px-4 py-3 text-center">
- <ActionButton rowId={row.id || row.uuid} onViewDetail={onViewDetail} />
- </td>
- </tr>
- ))}
- </tbody>
- </table>
- )
+  const actionCol = {
+    key: '_aksi',
+    label: 'Aksi',
+    align: 'center',
+    className: 'w-16',
+    render: (row) => <ActionButton rowId={row.id || row.uuid} onViewDetail={onViewDetail} />,
+  }
 
- case 'pegawai':
- return (
- <table className="w-full text-xs text-left text-slate-700 dark:text-slate-200">
- <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
- <tr>
- <th className="px-3.5 py-3 text-center w-12">No</th>
- <SortTh label="NIY" sortKey="niy" sortConfig={sortConfig} onSort={onSort} />
- <SortTh label="Nama Pegawai" sortKey="nama_lengkap" sortConfig={sortConfig} onSort={onSort} />
- <SortTh label="Jabatan" sortKey="jabatan" sortConfig={sortConfig} onSort={onSort} />
- <SortTh label="Unit" sortKey="unit" sortConfig={sortConfig} onSort={onSort} />
- <SortTh label="Status" sortKey="status" sortConfig={sortConfig} onSort={onSort} className="text-center" />
- <th className="px-4 py-3 text-center"></th>
- </tr>
- </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
- {items.map((row, i) => (
- <tr key={row.id || i} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
- <td className="px-3.5 py-3 text-center font-bold text-slate-400">{(fromIndex || 1) + i}</td>
- <td className="px-4 py-3 font-mono font-bold">{row.niy || row.nik || '-'}</td>
- <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">{row.nama_lengkap}</td>
- <td className="px-4 py-3 font-medium">{row.position?.nama_jabatan || row.jabatan || 'Staf'}</td>
- <td className="px-4 py-3">{row.unit?.name || row.unit?.code || '-'}</td>
- <td className="px-4 py-3 text-center">
- <Badge variant="success">{row.status || 'Aktif'}</Badge>
- </td>
- <td className="px-4 py-3 text-center">
- <ActionButton rowId={row.id || row.uuid} onViewDetail={onViewDetail} />
- </td>
- </tr>
- ))}
- </tbody>
- </table>
- )
+  let columns = []
+  switch (type) {
+    case 'unit_pendidikan':
+      columns = [
+        noCol,
+        { key: 'code', label: 'Kode', render: (r) => <span className="font-mono font-bold text-slate-900 dark:text-white">{r.code || r.kode || '-'}</span> },
+        { key: 'name', label: 'Nama Unit', render: (r) => <span className="font-bold text-slate-900 dark:text-white">{r.name}</span> },
+        { key: 'jenis_unit', label: 'Jenjang', render: (r) => <span>{r.jenis_unit || r.level || '-'}</span> },
+        { key: 'kepala_sekolah', label: 'Kepala Sekolah', render: (r) => <span>{r.kepala_sekolah || 'Belum Ditentukan'}</span> },
+        { key: 'guru_count', label: 'Guru', align: 'center', render: (r) => <span className="font-bold">{r.guru_count || 0}</span> },
+        { key: 'pegawai_count', label: 'Pegawai', align: 'center', render: (r) => <span className="font-bold">{r.pegawai_count || 0}</span> },
+        { key: 'siswa_aktif_count', label: 'Siswa', align: 'center', render: (r) => <span className="font-bold">{r.siswa_aktif_count || 0}</span> },
+        {
+          key: 'is_active',
+          label: 'Status',
+          align: 'center',
+          render: (r) => (
+            <AppBadge variant={r.is_active ? 'success' : 'secondary'}>
+              {r.is_active ? 'Aktif' : 'Nonaktif'}
+            </AppBadge>
+          ),
+        },
+        actionCol,
+      ]
+      break
 
- case 'siswa':
- case 'kehadiran_siswa':
- case 'monitoring_ibadah':
- case 'input_tahfiz':
- case 'input_mutabaah':
- return (
- <table className="w-full text-xs text-left text-slate-700 dark:text-slate-200">
- <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
- <tr>
- <th className="px-3.5 py-3 text-center w-12">No</th>
- <SortTh label="NIS" sortKey="nis" sortConfig={sortConfig} onSort={onSort} />
- <SortTh label="Nama Siswa" sortKey="full_name" sortConfig={sortConfig} onSort={onSort} />
- <SortTh label="Gender" sortKey="gender" sortConfig={sortConfig} onSort={onSort} />
- <SortTh label="Unit" sortKey="unit" sortConfig={sortConfig} onSort={onSort} />
- <SortTh label="Kelas" sortKey="kelas" sortConfig={sortConfig} onSort={onSort} />
- <SortTh label="Status" sortKey="is_active" sortConfig={sortConfig} onSort={onSort} className="text-center" />
- <th className="px-4 py-3 text-center"></th>
- </tr>
- </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
- {items.map((row, i) => (
- <tr key={row.id || i} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
- <td className="px-3.5 py-3 text-center font-bold text-slate-400">{(fromIndex || 1) + i}</td>
- <td className="px-4 py-3 font-mono font-bold">{row.nis || row.nisn || '-'}</td>
- <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">{row.full_name}</td>
- <td className="px-4 py-3 font-medium">{row.gender === 'male' || row.gender === 'L' ? 'Laki-laki' : 'Perempuan'}</td>
- <td className="px-4 py-3">{row.education_unit?.name || row.unit?.name || '-'}</td>
- <td className="px-4 py-3 font-medium">{row.kelas?.nama_kelas || row.school_class?.name || '-'}</td>
- <td className="px-4 py-3 text-center">
- <Badge variant={row.is_active ? 'success' : 'secondary'}>
- {row.is_active ? 'Aktif' : 'Nonaktif'}
- </Badge>
- </td>
- <td className="px-4 py-3 text-center">
- <ActionButton rowId={row.id || row.uuid} onViewDetail={onViewDetail} />
- </td>
- </tr>
- ))}
- </tbody>
- </table>
- )
+    case 'guru':
+    case 'total_teachers':
+    case 'kehadiran_guru':
+      columns = [
+        noCol,
+        {
+          key: 'nama_lengkap',
+          label: 'Nama Guru',
+          sortable: true,
+          render: (r) => (
+            <PersonIdentityCell
+              name={r.nama_lengkap || r.name || 'Guru'}
+              subtitle={r.niy || r.nik || '-'}
+              avatarUrl={r.photo_url || r.avatar_url || r.foto}
+              gender={r.jenis_kelamin || r.gender}
+              size="sm"
+            />
+          ),
+        },
+        { key: 'unit', label: 'Unit', render: (r) => <span>{r.unit?.name || r.unit?.code || '-'}</span> },
+        { key: 'jabatan', label: 'Jabatan', render: (r) => <span>{r.position?.nama_jabatan || r.jabatan || 'Guru'}</span> },
+        { key: 'status_pegawai', label: 'Status Pegawai', render: (r) => <span>{r.status_pegawai || 'Tetap'}</span> },
+        { key: 'status', label: 'Status', align: 'center', render: () => <AppBadge variant="success">Aktif</AppBadge> },
+        actionCol,
+      ]
+      break
 
- case 'orang_tua':
- return (
- <table className="w-full text-xs text-left text-slate-700 dark:text-slate-200">
- <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
- <tr>
- <th className="px-3.5 py-3 text-center w-12">No</th>
- <th className="px-4 py-3">Nama Orang Tua / Wali</th>
- <th className="px-4 py-3">NIK</th>
- <th className="px-4 py-3">Kontak</th>
- <th className="px-4 py-3">Anak Terdaftar</th>
- <th className="px-4 py-3">Unit Sekolah</th>
- <th className="px-4 py-3 text-center"></th>
- </tr>
- </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
- {items.map((row, i) => {
- const children = row.students || []
- const firstChild = children[0]
- return (
- <tr key={row.id || i} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
- <td className="px-3.5 py-3 text-center font-bold text-slate-400">{(fromIndex || 1) + i}</td>
- <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">
- {row.full_name || 'Orang Tua / Wali'}
- </td>
- <td className="px-4 py-3 font-mono font-medium">{row.nik || '-'}</td>
- <td className="px-4 py-3 font-medium">{row.phone || row.email || '-'}</td>
- <td className="px-4 py-3 font-medium">
- {children.length > 0
- ? children.map((c) => c.full_name).join(', ')
- : 'Belum terhubung'}
- </td>
- <td className="px-4 py-3 font-medium">
- {firstChild?.education_unit?.name || '-'}
- </td>
- <td className="px-4 py-3 text-center">
- <ActionButton rowId={row.id || row.uuid} onViewDetail={onViewDetail} />
- </td>
- </tr>
- )
- })}
- </tbody>
- </table>
- )
+    case 'pegawai':
+    case 'tendik':
+      columns = [
+        noCol,
+        {
+          key: 'nama_lengkap',
+          label: 'Nama Pegawai',
+          sortable: true,
+          render: (r) => (
+            <PersonIdentityCell
+              name={r.nama_lengkap || r.name || 'Pegawai'}
+              subtitle={r.niy || r.nik || '-'}
+              avatarUrl={r.photo_url || r.avatar_url || r.foto}
+              gender={r.jenis_kelamin || r.gender}
+              size="sm"
+            />
+          ),
+        },
+        { key: 'jabatan', label: 'Jabatan', sortable: true, render: (r) => <span>{r.position?.nama_jabatan || r.jabatan || 'Staf'}</span> },
+        { key: 'unit', label: 'Unit', sortable: true, render: (r) => <span>{r.unit?.name || r.unit?.code || '-'}</span> },
+        {
+          key: 'status',
+          label: 'Status',
+          sortable: true,
+          align: 'center',
+          render: (r) => <AppBadge variant="success">{r.status || 'Aktif'}</AppBadge>,
+        },
+        actionCol,
+      ]
+      break
 
- case 'alumni':
- return (
- <table className="w-full text-xs text-left text-slate-700 dark:text-slate-200">
- <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
- <tr>
- <th className="px-3.5 py-3 text-center w-12">No</th>
- <th className="px-4 py-3">NIS</th>
- <th className="px-4 py-3">Nama Alumni</th>
- <th className="px-4 py-3">Unit Terakhir</th>
- <th className="px-4 py-3">Tahun Lulus</th>
- <th className="px-4 py-3 text-center">Status</th>
- <th className="px-4 py-3 text-center"></th>
- </tr>
- </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
- {items.map((row, i) => (
- <tr key={row.id || i} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
- <td className="px-3.5 py-3 text-center font-bold text-slate-400">{(fromIndex || 1) + i}</td>
- <td className="px-4 py-3 font-mono font-bold">{row.nis || '-'}</td>
- <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">{row.full_name}</td>
- <td className="px-4 py-3">{row.education_unit?.name || row.unit?.name || '-'}</td>
- <td className="px-4 py-3 font-medium">{row.tahun_masuk ? (Number(row.tahun_masuk) + 3) : new Date().getFullYear() - 1}</td>
- <td className="px-4 py-3 text-center">
- <Badge variant="purple">Alumni</Badge>
- </td>
- <td className="px-4 py-3 text-center">
- <ActionButton rowId={row.id || row.uuid} onViewDetail={onViewDetail} />
- </td>
- </tr>
- ))}
- </tbody>
- </table>
- )
+    case 'siswa':
+    case 'kehadiran_siswa':
+    case 'monitoring_ibadah':
+    case 'input_tahfiz':
+    case 'input_mutabaah':
+      columns = [
+        noCol,
+        {
+          key: 'full_name',
+          label: 'Nama Siswa',
+          sortable: true,
+          render: (r) => (
+            <PersonIdentityCell
+              name={r.full_name || r.name || 'Siswa'}
+              subtitle={r.nis || r.nisn || '-'}
+              avatarUrl={r.photo_url || r.avatar_url || r.foto}
+              gender={r.gender || r.jenis_kelamin}
+              category="student"
+              size="sm"
+            />
+          ),
+        },
+        {
+          key: 'gender',
+          label: 'Gender',
+          sortable: true,
+          render: (r) => <span>{r.gender === 'male' || r.gender === 'L' ? 'Laki-laki' : r.gender ? 'Perempuan' : '-'}</span>,
+        },
+        { key: 'unit', label: 'Unit', sortable: true, render: (r) => <span>{r.education_unit?.name || r.unit?.name || '-'}</span> },
+        { key: 'kelas', label: 'Kelas', sortable: true, render: (r) => <span>{r.kelas?.nama_kelas || r.school_class?.name || '-'}</span> },
+        {
+          key: 'is_active',
+          label: 'Status',
+          sortable: true,
+          align: 'center',
+          render: (r) => (
+            <AppBadge variant={r.is_active ? 'success' : 'secondary'}>
+              {r.is_active ? 'Aktif' : 'Nonaktif'}
+            </AppBadge>
+          ),
+        },
+        actionCol,
+      ]
+      break
 
- case 'kelas':
- case 'rombel':
- case 'input_nilai':
- return (
- <table className="w-full text-xs text-left text-slate-700 dark:text-slate-200">
- <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
- <tr>
- <th className="px-3.5 py-3 text-center w-12">No</th>
- <th className="px-4 py-3">Kode / Nama Kelas</th>
- <th className="px-4 py-3">Tingkat</th>
- <th className="px-4 py-3">Unit Pendidikan</th>
- <th className="px-4 py-3">Wali Kelas</th>
- <th className="px-4 py-3 text-center">Jumlah Siswa</th>
- <th className="px-4 py-3 text-center">Kapasitas</th>
- <th className="px-4 py-3 text-center"></th>
- </tr>
- </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
- {items.map((row, i) => (
- <tr key={row.id || i} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
- <td className="px-3.5 py-3 text-center font-bold text-slate-400">{(fromIndex || 1) + i}</td>
- <td className="px-4 py-3 font-mono font-bold text-slate-900 dark:text-white">
- {row.nama_kelas || row.kode_kelas || '-'}
- </td>
- <td className="px-4 py-3 font-medium">{row.tingkat || row.jenjang || '-'}</td>
- <td className="px-4 py-3 font-medium">{row.unit_pendidikan?.name || '-'}</td>
- <td className="px-4 py-3 font-medium">{row.wali_kelas?.nama_lengkap || 'Belum Ditentukan'}</td>
- <td className="px-4 py-3 text-center font-bold">{row.students_count || 0}</td>
- <td className="px-4 py-3 text-center font-medium">{row.kapasitas || 30}</td>
- <td className="px-4 py-3 text-center">
- <ActionButton rowId={row.id || row.uuid} onViewDetail={onViewDetail} />
- </td>
- </tr>
- ))}
- </tbody>
- </table>
- )
+    case 'orang_tua':
+      columns = [
+        noCol,
+        {
+          key: 'full_name',
+          label: 'Nama Orang Tua / Wali',
+          render: (r) => (
+            <PersonIdentityCell
+              name={r.full_name || 'Orang Tua / Wali'}
+              subtitle={r.nik || '-'}
+              avatarUrl={r.avatar_url || r.photo_url}
+              gender={r.gender || r.jenis_kelamin}
+              size="sm"
+            />
+          ),
+        },
+        { key: 'phone', label: 'Kontak', render: (r) => <span>{r.phone || r.email || '-'}</span> },
+        {
+          key: 'students',
+          label: 'Anak Terdaftar',
+          render: (r) => {
+            const children = r.students || []
+            return <span>{children.length > 0 ? children.map((c) => c.full_name).join(', ') : 'Belum terhubung'}</span>
+          },
+        },
+        {
+          key: 'unit',
+          label: 'Unit Sekolah',
+          render: (r) => <span>{(r.students || [])[0]?.education_unit?.name || '-'}</span>,
+        },
+        actionCol,
+      ]
+      break
 
- case 'pengguna':
- case 'pengguna_tanpa_role':
- return (
- <table className="w-full text-xs text-left text-slate-700 dark:text-slate-200">
- <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
- <tr>
- <th className="px-3.5 py-3 text-center w-12">No</th>
- <SortTh label="Nama Pengguna" sortKey="name" sortConfig={sortConfig} onSort={onSort} />
- <SortTh label="Email" sortKey="email" sortConfig={sortConfig} onSort={onSort} />
- <SortTh label="Role" sortKey="roles" sortConfig={sortConfig} onSort={onSort} />
- <SortTh label="Status" sortKey="is_active" sortConfig={sortConfig} onSort={onSort} className="text-center" />
- <SortTh label="Dibuat" sortKey="created_at" sortConfig={sortConfig} onSort={onSort} />
- </tr>
- </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
- {items.map((row, i) => (
- <tr key={row.id || i} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
- <td className="px-3.5 py-3 text-center font-bold text-slate-400">{(fromIndex || 1) + i}</td>
- <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">{row.name || '-'}</td>
- <td className="px-4 py-3">{row.email || '-'}</td>
- <td className="px-4 py-3">{(row.roles || []).map((r) => (typeof r === 'string' ? r : r?.name)).filter(Boolean).join(', ') || 'Belum Ada Role'}</td>
- <td className="px-4 py-3 text-center">
- <Badge variant={row.is_active ? 'success' : 'secondary'}>{row.is_active ? 'Aktif' : 'Nonaktif'}</Badge>
- </td>
- <td className="px-4 py-3">{row.created_at ? new Date(row.created_at).toLocaleDateString('id-ID') : '-'}</td>
- </tr>
- ))}
- </tbody>
- </table>
- )
+    case 'alumni':
+      columns = [
+        noCol,
+        {
+          key: 'full_name',
+          label: 'Nama Alumni',
+          render: (r) => (
+            <PersonIdentityCell
+              name={r.full_name || 'Alumni'}
+              subtitle={r.nis || '-'}
+              avatarUrl={r.photo_url || r.avatar_url || r.foto}
+              gender={r.gender || r.jenis_kelamin}
+              category="student"
+              size="sm"
+            />
+          ),
+        },
+        { key: 'unit', label: 'Unit Terakhir', render: (r) => <span>{r.education_unit?.name || r.unit?.name || '-'}</span> },
+        { key: 'tahun_lulus', label: 'Tahun Lulus', render: (r) => <span>{r.tahun_masuk ? (Number(r.tahun_masuk) + 3) : new Date().getFullYear() - 1}</span> },
+        { key: 'status', label: 'Status', align: 'center', render: () => <AppBadge variant="purple">Alumni</AppBadge> },
+        actionCol,
+      ]
+      break
 
- case 'role':
- return (
- <table className="w-full text-xs text-left text-slate-700 dark:text-slate-200">
- <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
- <tr>
- <th className="px-3.5 py-3 text-center w-12">No</th>
- <th className="px-4 py-3">Nama Role</th>
- <th className="px-4 py-3">Guard</th>
- <th className="px-4 py-3 text-center">Jumlah Izin</th>
- <th className="px-4 py-3 text-center">Jumlah Pengguna</th>
- <th className="px-4 py-3">Diperbarui</th>
- </tr>
- </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
- {items.map((row, i) => (
- <tr key={row.id || i} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
- <td className="px-3.5 py-3 text-center font-bold text-slate-400">{(fromIndex || 1) + i}</td>
- <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">{row.name || '-'}</td>
- <td className="px-4 py-3 font-mono">{row.guard_name || 'web'}</td>
- <td className="px-4 py-3 text-center font-bold">{row.jumlah_izin || 0}</td>
- <td className="px-4 py-3 text-center font-bold">{row.jumlah_pengguna || 0}</td>
- <td className="px-4 py-3">{row.updated_at ? new Date(row.updated_at).toLocaleDateString('id-ID') : '-'}</td>
- </tr>
- ))}
- </tbody>
- </table>
- )
+    case 'kelas':
+    case 'rombel':
+    case 'input_nilai':
+      columns = [
+        noCol,
+        { key: 'nama_kelas', label: 'Kode / Nama Kelas', render: (r) => <span className="font-mono font-bold text-slate-900 dark:text-white">{r.nama_kelas || r.kode_kelas || '-'}</span> },
+        { key: 'tingkat', label: 'Tingkat', render: (r) => <span>{r.tingkat || r.jenjang || '-'}</span> },
+        { key: 'unit_pendidikan', label: 'Unit Pendidikan', render: (r) => <span>{r.unit_pendidikan?.name || '-'}</span> },
+        { key: 'wali_kelas', label: 'Wali Kelas', render: (r) => <span>{r.wali_kelas?.nama_lengkap || 'Belum Ditentukan'}</span> },
+        { key: 'students_count', label: 'Jumlah Siswa', align: 'center', render: (r) => <span className="font-bold">{r.students_count || 0}</span> },
+        { key: 'kapasitas', label: 'Kapasitas', align: 'center', render: (r) => <span>{r.kapasitas || 30}</span> },
+        actionCol,
+      ]
+      break
 
- case 'total_konseling':
- return (
- <table className="w-full text-xs text-left text-slate-700 dark:text-slate-200">
- <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
- <tr>
- <th className="px-3.5 py-3 text-center w-12">No</th>
- <th className="px-4 py-3">Tanggal</th>
- <th className="px-4 py-3">Nama Siswa</th>
- <th className="px-4 py-3">Kategori</th>
- <th className="px-4 py-3">Judul Catatan</th>
- <th className="px-4 py-3 text-center">Prioritas</th>
- <th className="px-4 py-3">Tindak Lanjut</th>
- </tr>
- </thead>
- <tbody className="divide-y divide-emerald-100/80 dark:divide-emerald-900/40">
- {items.map((row, i) => (
- <tr key={row.id || i} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30">
- <td className="px-3.5 py-3 text-center font-bold text-slate-400">{(fromIndex || 1) + i}</td>
- <td className="px-4 py-3 font-medium text-slate-600 dark:text-slate-300">{row.date || '-'}</td>
- <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">{row.student?.full_name || 'Siswa'}</td>
- <td className="px-4 py-3 font-medium">
- <Badge variant="info">{row.category || 'Konseling'}</Badge>
- </td>
- <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-100">{row.title || '-'}</td>
- <td className="px-4 py-3 text-center">
- <Badge variant={['tinggi', 'high', 'urgent'].includes(String(row.priority || '').toLowerCase()) ? 'danger' : 'warning'}>
- {row.priority || 'Normal'}
- </Badge>
- </td>
- <td className="px-4 py-3 text-slate-600 dark:text-slate-300 truncate max-w-md">{row.follow_up || '-'}</td>
- </tr>
- ))}
- </tbody>
- </table>
- )
+    case 'pengguna':
+    case 'pengguna_tanpa_role':
+      columns = [
+        noCol,
+        {
+          key: 'name',
+          label: 'Nama Pengguna',
+          sortable: true,
+          render: (r) => (
+            <PersonIdentityCell
+              name={r.name || '-'}
+              subtitle={r.email || '-'}
+              avatarUrl={r.avatar_url || r.employee?.foto || r.employee?.avatar_url}
+              gender={r.gender || r.employee?.jenis_kelamin}
+              size="sm"
+            />
+          ),
+        },
+        {
+          key: 'roles',
+          label: 'Role',
+          sortable: true,
+          render: (r) => <span>{(r.roles || []).map((role) => (typeof role === 'string' ? role : role?.name)).filter(Boolean).join(', ') || 'Belum Ada Role'}</span>,
+        },
+        {
+          key: 'is_active',
+          label: 'Status',
+          sortable: true,
+          align: 'center',
+          render: (r) => <AppBadge variant={r.is_active ? 'success' : 'secondary'}>{r.is_active ? 'Aktif' : 'Nonaktif'}</AppBadge>,
+        },
+        { key: 'created_at', label: 'Dibuat', sortable: true, render: (r) => <span>{r.created_at ? new Date(r.created_at).toLocaleDateString('id-ID') : '-'}</span> },
+      ]
+      break
 
- default:
- return null
- }
+    case 'role':
+      columns = [
+        noCol,
+        { key: 'name', label: 'Nama Role', render: (r) => <span className="font-bold text-slate-900 dark:text-white">{r.name || '-'}</span> },
+        { key: 'guard_name', label: 'Guard', render: (r) => <span className="font-mono">{r.guard_name || 'web'}</span> },
+        { key: 'jumlah_izin', label: 'Jumlah Izin', align: 'center', render: (r) => <span className="font-bold">{r.jumlah_izin || 0}</span> },
+        { key: 'jumlah_pengguna', label: 'Jumlah Pengguna', align: 'center', render: (r) => <span className="font-bold">{r.jumlah_pengguna || 0}</span> },
+        { key: 'updated_at', label: 'Diperbarui', render: (r) => <span>{r.updated_at ? new Date(r.updated_at).toLocaleDateString('id-ID') : '-'}</span> },
+      ]
+      break
+
+    case 'total_konseling':
+      columns = [
+        noCol,
+        { key: 'date', label: 'Tanggal', render: (r) => <span>{r.date || '-'}</span> },
+        {
+          key: 'student',
+          label: 'Nama Siswa',
+          render: (r) => (
+            <PersonIdentityCell
+              name={r.student?.full_name || 'Siswa'}
+              avatarUrl={r.student?.photo_url || r.student?.avatar_url}
+              gender={r.student?.gender || r.student?.jenis_kelamin}
+              category="student"
+              size="sm"
+            />
+          ),
+        },
+        { key: 'category', label: 'Kategori', render: (r) => <AppBadge variant="info">{r.category || 'Konseling'}</AppBadge> },
+        { key: 'title', label: 'Judul Catatan', render: (r) => <span className="font-semibold text-slate-900 dark:text-white">{r.title || '-'}</span> },
+        {
+          key: 'priority',
+          label: 'Prioritas',
+          align: 'center',
+          render: (r) => (
+            <AppBadge variant={['tinggi', 'high', 'urgent'].includes(String(r.priority || '').toLowerCase()) ? 'danger' : 'warning'}>
+              {r.priority || 'Normal'}
+            </AppBadge>
+          ),
+        },
+        { key: 'follow_up', label: 'Tindak Lanjut', render: (r) => <span className="truncate max-w-md inline-block">{r.follow_up || '-'}</span> },
+      ]
+      break
+
+    default:
+      return null
+  }
+
+  return (
+    <AppDataTable
+      data={items}
+      columns={columns}
+      keyField="id"
+      showToolbar={false}
+      showPagination={false}
+      clientPagination={false}
+      sortKey={sortConfig?.key}
+      sortDir={sortConfig?.direction}
+      onSortChange={(nextKey, nextDir) => onSort?.(nextKey, nextDir)}
+    />
+  )
 }
 
 RenderKpiTable.propTypes = {
- type: PropTypes.string.isRequired,
- items: PropTypes.array.isRequired,
- onViewDetail: PropTypes.func.isRequired,
+  type: PropTypes.string.isRequired,
+  items: PropTypes.array.isRequired,
+  fromIndex: PropTypes.number,
+  onViewDetail: PropTypes.func.isRequired,
+  sortConfig: PropTypes.object,
+  onSort: PropTypes.func,
 }

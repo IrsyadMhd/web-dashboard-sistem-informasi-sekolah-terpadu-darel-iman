@@ -327,7 +327,7 @@ export default function UserProfileCard() {
  <form onSubmit={handleSubmit}>
  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
  {/* Left Avatar Card */}
- <div className="lg:col-span-4 bg-emerald-50/40 dark:bg-slate-800/40 p-6 rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60 flex flex-col items-center text-center">
+ <div className="lg:col-span-4 bg-[#F2FBF7] dark:bg-slate-800/40 p-6 rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 dark:border-emerald-800/60 flex flex-col items-center text-center">
  <div className="relative mb-4">
  <PersonAvatar
  src={profile.avatar}
@@ -405,7 +405,7 @@ export default function UserProfileCard() {
  type="text"
  value={profile.nip}
  onChange={(e) => setProfile({ ...profile, nip: e.target.value })}
- className="w-full px-3.5 py-2.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-sm rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 cursor-not-allowed"
+ className="w-full px-3.5 py-2.5 bg-[#F2FBF7] dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-sm rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 cursor-not-allowed"
  disabled
  />
  </div>

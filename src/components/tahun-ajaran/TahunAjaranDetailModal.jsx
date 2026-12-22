@@ -56,7 +56,7 @@ export default function TahunAjaranDetailModal({ isOpen, onClose, data }) {
 
  <div>
  {isDeleted ? (
- <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-100 dark:bg-rose-900/60 px-3.5 py-1.5 text-xs font-black text-rose-700 dark:text-rose-300 border-2 border-[#b6f6d9] dark:border-emerald-800/60">
+ <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 dark:bg-rose-900/60 px-3.5 py-1.5 text-xs font-black text-white dark:text-rose-300 border-2 border-[#b6f6d9] dark:border-emerald-800/60">
  Terhapus
  </span>
  ) : isActive ? (

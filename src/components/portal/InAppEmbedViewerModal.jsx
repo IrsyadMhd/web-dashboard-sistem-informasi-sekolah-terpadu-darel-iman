@@ -185,7 +185,7 @@ export default function InAppEmbedViewerModal({
                     </div>
                 ) : resource.type === 'audio' ? (
                     <div className="w-full max-w-xl p-8 rounded-xl bg-slate-900/90 border border-emerald-200/80 dark:border-emerald-800/60 text-center shadow-2xl space-y-4">
-                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-lg">
+                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-lg">
                             <Music className="h-8 w-8" />
                         </div>
                         <div>

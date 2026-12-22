@@ -5,10 +5,10 @@ export default function SkeletonDashboard() {
  return (
  <div className="space-y-6">
  {/* Header skeleton */}
- <AppSkeleton variant="line" rows={4} className="h-40 rounded-xl bg-emerald-50 p-6 dark:bg-emerald-950/40" />
+ <AppSkeleton variant="line" rows={4} className="h-40 rounded-xl bg-[#F2FBF7] p-6 dark:bg-emerald-950/40" />
 
  {/* Filter skeleton */}
- <AppSkeleton variant="line" rows={2} className="h-14 rounded-xl bg-emerald-50 p-4 dark:bg-emerald-950/40" />
+ <AppSkeleton variant="line" rows={2} className="h-14 rounded-xl bg-[#F2FBF7] p-4 dark:bg-emerald-950/40" />
 
  {/* KPI grid skeleton */}
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

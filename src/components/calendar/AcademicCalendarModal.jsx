@@ -1066,7 +1066,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
             className="h-[92vh] max-h-[92vh] print:w-full print:max-w-none print:h-auto print:max-h-none print:shadow-none print:border-none print:rounded-none print:bg-white print:p-0 print:m-0 print:overflow-visible"
             bodyClassName="p-0 space-y-0 max-h-none flex flex-col overflow-hidden print:block print:overflow-visible"
             subHeader={
-                <div className="flex flex-col xl:grid xl:grid-cols-[330px_auto_1fr] items-start xl:items-center gap-2.5 border-b border-emerald-200/90 bg-emerald-50/70 px-4 py-2 dark:border-emerald-800/60 dark:bg-emerald-950/30 shrink-0 print:hidden">
+                <div className="flex flex-col xl:grid xl:grid-cols-[330px_auto_1fr] items-start xl:items-center gap-2.5 border-b border-emerald-200/90 bg-[#F2FBF7] px-4 py-2 dark:border-emerald-800/60 dark:bg-emerald-950/30 shrink-0 print:hidden">
                     {/* LEFT SECTION: DATE SWITCHER (FIXED WIDTH ON XL+ SO TABS NEVER SHIFT) */}
                     <div className="flex items-center gap-2 w-full xl:w-[330px] min-w-0">
                         {/* HARI INI BUTTON */}
@@ -1201,7 +1201,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                 }}
                                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-1.5 text-xs font-black transition-all cursor-pointer whitespace-nowrap ${activeTab === 'manage'
                                         ? 'bg-emerald-600 text-white shadow-md'
-                                        : 'bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-950/60 dark:text-blue-300'
+                                        : 'bg-[#F2FBF7] text-blue-700 hover:bg-blue-100 dark:bg-blue-950/60 dark:text-blue-300'
                                     }`}
                             >
                                 <Plus className="h-4 w-4 stroke-[2.5]" />
@@ -1236,7 +1236,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                             >
                                 <div className="flex items-center justify-between border-b border-emerald-100/80 pb-4 dark:border-emerald-800/60">
                                     <div className="flex items-center gap-3">
-                                        <div className="h-10 w-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center dark:bg-blue-950 dark:text-blue-300">
+                                        <div className="h-10 w-10 rounded-xl bg-blue-600 text-white flex items-center justify-center dark:bg-blue-950 dark:text-blue-300">
                                             <Plus className="h-5 w-5 stroke-[2.5]" />
                                         </div>
                                         <div>
@@ -1251,7 +1251,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                     <button
                                         type="button"
                                         onClick={handleClearAllUserEvents}
-                                        className="inline-flex items-center gap-1.5 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 px-3 py-1.5 text-xs font-bold transition-colors dark:bg-rose-950/50 dark:text-rose-300 cursor-pointer"
+                                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2FBF7] text-rose-700 hover:bg-rose-100 px-3 py-1.5 text-xs font-bold transition-colors dark:bg-rose-950/50 dark:text-rose-300 cursor-pointer"
                                     >
                                         <RefreshCw className="h-3.5 w-3.5" />
                                         <span>Muat Ulang Data</span>
@@ -1473,7 +1473,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                     </div>
 
                                     {formData.isRuleChange && canProposeOperationalRule && (
-                                        <div className="sm:col-span-2 rounded-xl border-2 border-emerald-200 bg-emerald-50/50 dark:border-emerald-800/60 dark:bg-emerald-950/30 p-3 space-y-2">
+                                        <div className="sm:col-span-2 rounded-xl border-2 border-emerald-200 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/30 p-3 space-y-2">
                                             <span className="block text-xs font-black text-emerald-900 dark:text-emerald-200">
                                                 4 Dimensi Operasional Hari (Terpisah)
                                             </span>
@@ -1543,7 +1543,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                             <button
                                                 type="button"
                                                 onClick={() => resetForm()}
-                                                className="rounded-xl bg-emerald-50 border border-emerald-200/80 px-4 py-2 text-xs font-bold text-emerald-700 hover:bg-slate-200 dark:bg-emerald-950/60 dark:text-emerald-300 transition-colors cursor-pointer"
+                                                className="rounded-xl bg-[#F2FBF7] border border-emerald-200/80 px-4 py-2 text-xs font-bold text-emerald-700 hover:bg-slate-200 dark:bg-emerald-950/60 dark:text-emerald-300 transition-colors cursor-pointer"
                                             >
                                                 Batal Edit
                                             </button>
@@ -1769,9 +1769,9 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                                         className={`relative flex flex-col items-start justify-between min-h-[85px] rounded-xl p-2 text-xs transition-all cursor-pointer border select-none ${isStart || isEnd
                                                                 ? 'border-blue-600 bg-blue-600 text-white font-black shadow-md'
                                                                 : isInRange
-                                                                    ? 'border-blue-300 bg-blue-50 text-blue-950 font-bold dark:border-blue-800 dark:bg-blue-950/70 dark:text-blue-200'
+                                                                    ? 'border-blue-300 bg-[#F2FBF7] text-blue-950 font-bold dark:border-blue-800 dark:bg-blue-950/70 dark:text-blue-200'
                                                                     : isToday
-                                                                        ? 'border-2 border-blue-500 bg-blue-50/80 font-bold text-blue-950 shadow-md shadow-sm ring-2 ring-blue-400/30 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
+                                                                        ? 'border-2 border-blue-500 bg-[#F2FBF7] font-bold text-blue-950 shadow-md shadow-sm ring-2 ring-blue-400/30 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
                                                                         : isOutside
                                                                             ? 'border-transparent text-slate-300 dark:text-slate-700 opacity-40'
                                                                             : 'border-emerald-100/80 bg-slate-50/50 hover:bg-slate-100 text-slate-800 dark:border-emerald-800/60 dark:bg-slate-900/40 dark:text-slate-200'
@@ -1870,7 +1870,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                                                 setCurrentMonthDate(new Date(sem.startYear, sem.startMonth, 1))
                                                                 setMainViewMode('semester')
                                                             }}
-                                                            className="rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 p-4 hover:border-emerald-500 hover:shadow-md transition-all cursor-pointer space-y-3 dark:border-emerald-800/60 dark:bg-emerald-950/20"
+                                                            className="rounded-2xl border-2 border-emerald-200 bg-[#F2FBF7] p-4 hover:border-emerald-500 hover:shadow-md transition-all cursor-pointer space-y-3 dark:border-emerald-800/60 dark:bg-emerald-950/20"
                                                         >
                                                             <div className="flex items-center justify-between gap-2">
                                                                 <div>
@@ -1942,7 +1942,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                                                 setMainViewMode('bulan')
                                                             }}
                                                             className={`rounded-xl border-2 p-3.5 transition-all cursor-pointer space-y-2 hover:border-emerald-500 hover:shadow-md ${isCurMonth
-                                                                    ? 'border-emerald-400 bg-emerald-50/50 dark:border-emerald-700 dark:bg-emerald-950/30'
+                                                                    ? 'border-emerald-400 bg-[#F2FBF7] dark:border-emerald-700 dark:bg-emerald-950/30'
                                                                     : 'border-emerald-200/80 bg-slate-50/60 dark:border-emerald-800/50 dark:bg-[#182232]'
                                                                 }`}
                                                         >
@@ -2139,9 +2139,9 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                                             <div
                                                                 key={cIdx}
                                                                 className={`border-l min-h-[48px] p-1 relative min-w-0 space-y-1 ${col.isToday
-                                                                        ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-blue-50/30 dark:border-emerald-800/60 dark:bg-blue-950/20'
+                                                                        ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-blue-950/20'
                                                                         : cIdx === displayedDays.length - 1 && displayedDays.length > 1
-                                                                            ? 'border-emerald-100/80 dark:border-emerald-800/60 bg-rose-50/40 dark:bg-rose-950/20'
+                                                                            ? 'border-emerald-100/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-rose-950/20'
                                                                             : 'border-emerald-100/80 dark:border-emerald-800/60'
                                                                     }`}
                                                             >
@@ -2262,7 +2262,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                                         type="button"
                                                         onClick={() => setSelectedEventDetail(evt)}
                                                         className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer space-y-1 ${isActive
-                                                                ? 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/50 shadow-xs'
+                                                                ? 'border-emerald-500 bg-[#F2FBF7] dark:bg-emerald-950/50 shadow-xs'
                                                                 : 'border-emerald-200/70 bg-white hover:border-emerald-400 dark:border-emerald-800/50 dark:bg-[#1B2433]'
                                                             }`}
                                                     >
@@ -2310,7 +2310,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                     {/* DETAIL HEADER */}
                                     <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white px-4 py-3.5 shrink-0">
                                         <div className="flex items-center gap-2.5 min-w-0">
-                                            <span className="h-2.5 w-2.5 rounded-full bg-emerald-200 shrink-0" />
+                                            <span className="h-2.5 w-2.5 rounded-full bg-emerald-600 shrink-0" />
                                             <h3 className="text-sm font-black text-white leading-tight truncate">
                                                 {currentDetailEvent.title}
                                             </h3>
@@ -2439,8 +2439,8 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                                                     <div
                                                                         key={dim.key}
                                                                         className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${val
-                                                                                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                                                                                : 'bg-rose-50 text-rose-800 border-rose-200'
+                                                                                ? 'bg-[#F2FBF7] text-emerald-800 border-emerald-200'
+                                                                                : 'bg-[#F2FBF7] text-rose-800 border-rose-200'
                                                                             }`}
                                                                     >
                                                                         {dim.label}: {val ? 'Ya' : 'Tidak'}
@@ -2453,7 +2453,7 @@ export default function AcademicCalendarModal({ isOpen, onClose, lockedUnit = nu
                                         )}
 
                                         {/* DETAIL TABS (DETAIL, SASARAN, LAMPIRAN) */}
-                                        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs w-fit">
+                                        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs w-fit">
                                             <button
                                                 type="button"
                                                 onClick={() => setActiveDetailTab('detail')}

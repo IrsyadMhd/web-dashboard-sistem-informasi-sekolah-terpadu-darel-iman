@@ -145,7 +145,7 @@ export default function EmployeeCardHorizontal({
  }}
  />
  ) : null}
- <b style={{ display: logoUrl ? 'none' : 'inline-block' }}>{pengaturan.logo_text || 'YDE'}</b>
+ <b style={{ display: logoUrl ? 'none' : 'inline-block' }}>{pengaturan.logo_text || 'SIT'}</b>
  </span>
  <strong>{schoolName}</strong>
  <small>{appName}</small>
@@ -253,7 +253,7 @@ export default function EmployeeCardHorizontal({
  marginSize={4}
  bgColor="#ffffff"
  fgColor="#0f172a"
- title={`QR akses Dareliman Edu ${namaLengkap}`}
+ title={`QR akses ${namaLengkap}`}
  />
  </div>
 

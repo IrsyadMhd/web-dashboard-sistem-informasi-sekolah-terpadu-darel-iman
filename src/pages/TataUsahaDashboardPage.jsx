@@ -131,7 +131,7 @@ const CHART_CARD_TONES = {
     headerBg: 'bg-emerald-500/10 dark:bg-emerald-950/40 border-b border-emerald-500/20',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 shadow-md text-white',
     glow: 'bg-emerald-400/20 dark:bg-emerald-400/25',
-    badge: 'bg-emerald-100/90 text-emerald-800 border-emerald-300/70 dark:bg-emerald-950/80 dark:text-emerald-300',
+    badge: 'bg-emerald-600 text-white border-emerald-300/70 dark:bg-emerald-950/80 dark:text-emerald-300',
   },
   blue: {
     border: 'border-2 border-blue-300/90 dark:border-blue-700/80',
@@ -139,7 +139,7 @@ const CHART_CARD_TONES = {
     headerBg: 'bg-blue-500/10 dark:bg-blue-950/40 border-b border-blue-500/20',
     iconBox: 'bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-700 shadow-md text-white',
     glow: 'bg-blue-400/20 dark:bg-blue-400/25',
-    badge: 'bg-blue-100/90 text-blue-800 border-blue-300/70 dark:bg-blue-950/80 dark:text-blue-300',
+    badge: 'bg-sky-600 text-white border-blue-300/70 dark:bg-blue-950/80 dark:text-blue-300',
   },
   teal: {
     border: 'border-2 border-teal-300/90 dark:border-teal-700/80',
@@ -147,7 +147,7 @@ const CHART_CARD_TONES = {
     headerBg: 'bg-teal-500/10 dark:bg-teal-950/40 border-b border-teal-500/20',
     iconBox: 'bg-gradient-to-br from-teal-500 via-teal-600 to-emerald-700 shadow-md text-white',
     glow: 'bg-teal-400/20 dark:bg-teal-400/25',
-    badge: 'bg-teal-100/90 text-teal-800 border-teal-300/70 dark:bg-teal-950/80 dark:text-teal-300',
+    badge: 'bg-teal-600 text-white border-teal-300/70 dark:bg-teal-950/80 dark:text-teal-300',
   },
   amber: {
     border: 'border-2 border-amber-300/90 dark:border-amber-700/80',
@@ -155,7 +155,7 @@ const CHART_CARD_TONES = {
     headerBg: 'bg-amber-500/10 dark:bg-amber-950/40 border-b border-amber-500/20',
     iconBox: 'bg-gradient-to-br from-amber-500 via-orange-600 to-amber-700 shadow-md text-white',
     glow: 'bg-amber-400/20 dark:bg-amber-400/25',
-    badge: 'bg-amber-100/90 text-amber-800 border-amber-300/70 dark:bg-amber-950/80 dark:text-amber-300',
+    badge: 'bg-amber-500 text-white border-amber-300/70 dark:bg-amber-950/80 dark:text-amber-300',
   },
   rose: {
     border: 'border-2 border-rose-300/90 dark:border-rose-700/80',
@@ -163,7 +163,7 @@ const CHART_CARD_TONES = {
     headerBg: 'bg-rose-500/10 dark:bg-rose-950/40 border-b border-rose-500/20',
     iconBox: 'bg-gradient-to-br from-rose-500 via-rose-600 to-red-700 shadow-md text-white',
     glow: 'bg-rose-400/20 dark:bg-rose-400/25',
-    badge: 'bg-rose-100/90 text-rose-800 border-rose-300/70 dark:bg-rose-950/80 dark:text-rose-300',
+    badge: 'bg-rose-600 text-white border-rose-300/70 dark:bg-rose-950/80 dark:text-rose-300',
   },
 }
 
@@ -277,7 +277,7 @@ function GenderDonutChart({ data }) {
           return (
             <div
               key={item.name}
-              className="flex items-center gap-2 p-2 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60"
+              className="flex items-center gap-2 p-2 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60"
             >
               <span
                 className="size-2.5 rounded-full shrink-0 shadow-xs"
@@ -331,7 +331,7 @@ function EnhancedComparisonBarChart({ data }) {
         {data.map((item) => (
           <div
             key={item.name}
-            className="flex items-center gap-2 p-1.5 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60"
+            className="flex items-center gap-2 p-1.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60"
           >
             <span
               className="size-2.5 rounded-full shrink-0 shadow-xs"
@@ -397,7 +397,7 @@ function KelengkapanDonutChart({ data }) {
           return (
             <div
               key={item.name}
-              className="flex items-center gap-2 p-2 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60"
+              className="flex items-center gap-2 p-2 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60"
             >
               <span
                 className="size-2.5 rounded-full shrink-0 shadow-xs"

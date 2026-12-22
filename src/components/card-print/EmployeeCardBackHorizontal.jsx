@@ -41,7 +41,7 @@ export default function EmployeeCardBackHorizontal({
  pengaturan?.institution_name ||
  'Yayasan'
 
- const appName = unitLabel || employee?.unit_name || employee?.unit?.name || pengaturan?.application_name || pengaturan?.app_name || 'Dareliman Edu'
+ const appName = unitLabel || employee?.unit_name || employee?.unit?.name || pengaturan?.application_name || pengaturan?.app_name || schoolName
  const logoUrl = customLogo || '/logo.png'
 
  const defaultBackRules = `1. Kartu ini adalah milik resmi ${schoolName}.\n2. Wajib dibawa & dikenakan selama jam kerja.\n3. Apabila menemukan kartu ini, harap mengembalikan ke kantor yayasan.\n4. QR Code digunakan untuk absensi & verifikasi ${appName}.`
@@ -87,7 +87,7 @@ export default function EmployeeCardBackHorizontal({
  }}
  />
  ) : null}
- <b style={{ display: logoUrl ? 'none' : 'inline-block' }}>{pengaturan?.logo_text || 'YDE'}</b>
+ <b style={{ display: logoUrl ? 'none' : 'inline-block' }}>{pengaturan?.logo_text || 'SIT'}</b>
  </span>
  <strong>{schoolName}</strong>
  <small>{appName}</small>

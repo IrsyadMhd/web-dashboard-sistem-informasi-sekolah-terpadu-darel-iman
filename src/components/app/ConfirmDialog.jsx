@@ -118,10 +118,10 @@ export default function ConfirmDialog({
                 className={cn(
                   'rounded-2xl p-4 text-xs sm:text-sm font-medium leading-relaxed border',
                   accentColor === 'rose'
-                    ? 'border-rose-200 dark:border-rose-900/60 bg-rose-50/70 text-rose-950 dark:bg-rose-950/30 dark:text-rose-200'
+                    ? 'border-rose-200 dark:border-rose-900/60 bg-[#F2FBF7] text-rose-950 dark:bg-rose-950/30 dark:text-rose-200'
                     : accentColor === 'amber'
-                    ? 'border-amber-200 dark:border-amber-900/60 bg-amber-50/70 text-amber-950 dark:bg-amber-950/30 dark:text-amber-200'
-                    : 'border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/70 text-emerald-950 dark:bg-emerald-950/30 dark:text-emerald-200'
+                    ? 'border-amber-200 dark:border-amber-900/60 bg-[#F2FBF7] text-amber-950 dark:bg-amber-950/30 dark:text-amber-200'
+                    : 'border-emerald-200/80 dark:border-emerald-900/60 bg-[#F2FBF7] text-emerald-950 dark:bg-emerald-950/30 dark:text-emerald-200'
                 )}
               >
                 {question}

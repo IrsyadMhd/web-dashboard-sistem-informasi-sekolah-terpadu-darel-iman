@@ -100,8 +100,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -116,8 +116,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -132,8 +132,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -148,8 +148,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -164,8 +164,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white border border-indigo-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white border border-indigo-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -180,8 +180,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -196,8 +196,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -212,8 +212,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -228,8 +228,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -244,8 +244,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -260,8 +260,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -325,7 +325,7 @@ function SoalProgressBar({ current, target }) {
  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">{current}/{target} soal</span>
  <span className={`text-[10px] font-black ${textColor}`}>{pct}%</span>
  </div>
- <div className="h-1.5 w-full rounded-full bg-emerald-50 dark:bg-slate-700 overflow-hidden">
+ <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
  <div className={`h-full rounded-full transition-all duration-500 ${color}`} style={{ width: `${pct}%` }} />
  </div>
  </div>
@@ -336,11 +336,11 @@ const normalizeArray = (v) => { if (Array.isArray(v)) return v; if (Array.isArra
 const getSubjectLabel = (s) => s?.label || s?.nama_mapel || s?.nama || s?.name || s?.kode_mapel || 'Mata Pelajaran'
 const getJenisBadgeColor = (j) => {
  switch (j) {
- case 'UH': return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-300'
- case 'PTS': case 'UTS': return 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300 border-blue-300'
- case 'PAS': case 'UAS': return 'bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300 border-purple-300'
- case 'CBT': return 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-300'
- default: return 'bg-slate-100 text-slate-800 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700/80'
+ case 'UH': return 'bg-emerald-600 text-white border-emerald-700'
+ case 'PTS': case 'UTS': case 'STS': return 'bg-sky-600 text-white border-sky-700'
+ case 'PAS': case 'UAS': case 'SAS': return 'bg-violet-600 text-white border-violet-700'
+ case 'CBT': return 'bg-amber-500 text-white border-amber-600'
+ default: return 'bg-slate-600 text-white border-slate-700'
  }
 }
 function HarmonizedDeleteModal({ isOpen, onClose, onConfirm, item, isSubmitting }) {
@@ -384,7 +384,7 @@ function HarmonizedDeleteModal({ isOpen, onClose, onConfirm, item, isSubmitting 
  Apakah Anda yakin ingin menghapus kisi-kisi <strong className="text-slate-900 dark:text-white">"{item.judul_kisi || 'ini'}"</strong>?
  </p>
  {cnt > 0 && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/50 p-3 dark:border-emerald-800/60 dark:bg-rose-950/20">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-rose-950/20">
  <div className="flex items-start gap-2">
  <AlertTriangle className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
  <p className="text-xs text-rose-800 dark:text-rose-300">
@@ -806,7 +806,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
               </div>
             )}
             {ujianCount > 0 && (
-              <div className="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-amber-50 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/30">
+              <div className="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/30">
                 <ShieldAlert className="w-2.5 h-2.5 text-amber-500" />
                 <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400">Dipakai di {ujianCount} ujian</span>
               </div>
@@ -822,7 +822,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
       render: (item) => (
         <div>
           {item?.cp ? (
-            <div className="inline-block px-2 py-0.5 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 rounded-md text-xs font-medium mb-1 border border-emerald-200/80 dark:border-emerald-800/60">
+            <div className="inline-block px-2 py-0.5 bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300 rounded-md text-xs font-medium mb-1 border border-emerald-200/80 dark:border-emerald-800/60">
               {item.cp.kode_cp ? `CP: ${item.cp.kode_cp}` : item.cp.nama_cp}
             </div>
           ) : <div className="text-xs text-slate-400 italic">CP belum ditentukan</div>}
@@ -885,7 +885,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
       align: 'center',
       render: (item) => (
         item?.status
-          ? <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 rounded-full text-xs font-medium"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />Aktif</span>
+          ? <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300 rounded-full text-xs font-medium"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />Aktif</span>
           : <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 text-slate-500 dark:bg-sky-950/60 dark:text-sky-300 rounded-full text-xs font-medium"><span className="w-1.5 h-1.5 rounded-full bg-slate-400" />Nonaktif</span>
       ),
     },
@@ -911,7 +911,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
         {!embedded && !hidePageHeader && (
           <div className="mb-6">
             <HeroUiHeader
-              title="Kisi-kisi Ujian (Exam Blueprint)"
+              title="Kisi-kisi Ujian"
               subtitle="Cetak biru penyelarasan CP, TP, dan Taksonomi Bloom — fondasi utama sebelum menyusun Bank Soal & CBT."
               badge="Evaluasi & Penilaian LMS"
               icon={FileText}
@@ -1004,9 +1004,9 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
               ) : (
                 <div
                   title="Terkunci: Menampilkan data khusus unit wewenang Anda"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 text-xs font-bold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-200"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-600 text-xs font-bold text-white dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-200"
                 >
-                  <School className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <School className="size-3.5 text-white dark:text-emerald-400" />
                   <span>{userUnitName}</span>
                   <Lock className="size-3 text-emerald-500 ml-0.5 opacity-80" />
                 </div>
@@ -1161,11 +1161,11 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
  <button
  type="button"
  onClick={() => { setShowRowDetailModal(false); handleGoToBankSoal(rowDetailItem) }}
- className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-semibold hover:bg-blue-100 transition-colors cursor-pointer">
+ className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F2FBF7] dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-semibold hover:bg-blue-100 transition-colors cursor-pointer">
  <Plus className="w-3.5 h-3.5" />Buat Soal
  </button>
  <button type="button" onClick={() => { setShowRowDetailModal(false); handleDelete(rowDetailItem.id, rowDetailItem) }}
- className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-semibold hover:bg-rose-100 transition-colors">
+ className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F2FBF7] dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-semibold hover:bg-rose-100 transition-colors">
  <Trash2 className="w-3.5 h-3.5" />Hapus
  </button>
  <button type="button" onClick={() => { setShowRowDetailModal(false); handleOpenModal(rowDetailItem) }}
@@ -1184,20 +1184,20 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
  {getJenisFullName(rowDetailItem.jenis_ujian)}
  </span>
  {rowDetailItem.status
- ? <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/60"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />Aktif</span>
+ ? <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-600 text-white dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/60"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />Aktif</span>
  : <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-sky-950/60 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60"><span className="w-1.5 h-1.5 rounded-full bg-slate-400" />Nonaktif</span>
  }
  {(rowDetailItem.ujian_count || 0) > 0 && (
- <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-emerald-200/80 dark:border-emerald-800/60"><ShieldAlert className="w-3 h-3" />Dipakai di {rowDetailItem.ujian_count} ujian</span>
+ <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500 text-white border border-emerald-200/80 dark:border-emerald-800/60"><ShieldAlert className="w-3 h-3" />Dipakai di {rowDetailItem.ujian_count} ujian</span>
  )}
  </div>
  <div className="grid grid-cols-2 gap-3">
- <div className="bg-purple-50 dark:bg-purple-950/30 rounded-xl p-3"><p className="text-[10px] font-semibold text-purple-400 uppercase tracking-wider">Target Soal</p><p className="text-sm font-bold text-purple-700 dark:text-purple-400 mt-0.5">{rowDetailItem.jumlah_soal} Soal</p></div>
- <div className="bg-blue-50 dark:bg-blue-950/30 rounded-xl p-3"><p className="text-[10px] font-semibold text-blue-400 uppercase tracking-wider">Soal Tersedia</p><p className="text-sm font-bold text-blue-700 dark:text-blue-400 mt-0.5">{rowDetailItem.bank_soal_count ?? 0} Soal</p></div>
+ <div className="bg-[#F2FBF7] dark:bg-purple-950/30 rounded-xl p-3"><p className="text-[10px] font-semibold text-purple-400 uppercase tracking-wider">Target Soal</p><p className="text-sm font-bold text-purple-700 dark:text-purple-400 mt-0.5">{rowDetailItem.jumlah_soal} Soal</p></div>
+ <div className="bg-[#F2FBF7] dark:bg-blue-950/30 rounded-xl p-3"><p className="text-[10px] font-semibold text-blue-400 uppercase tracking-wider">Soal Tersedia</p><p className="text-sm font-bold text-blue-700 dark:text-blue-400 mt-0.5">{rowDetailItem.bank_soal_count ?? 0} Soal</p></div>
  <div className="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3"><p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Waktu</p><p className="text-sm font-semibold text-slate-800 dark:text-white mt-0.5">{rowDetailItem.alokasi_waktu_menit} Menit</p></div>
  <div className="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3"><p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Level Kognitif</p><p className="text-xs font-semibold text-slate-800 dark:text-white mt-0.5">{getKognitifLabel(rowDetailItem.level_kognitif) || '-'}</p></div>
  </div>
- <div className="bg-emerald-50/50 dark:bg-emerald-950/20 rounded-xl p-3 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="bg-[#F2FBF7] dark:bg-emerald-950/20 rounded-xl p-3 border border-emerald-200/80 dark:border-emerald-800/60">
  <p className="text-[10px] font-semibold text-emerald-600 uppercase tracking-wider mb-2">Kelengkapan Bank Soal</p>
  <SoalProgressBar current={rowDetailItem.bank_soal_count ?? 0} target={rowDetailItem.jumlah_soal || 0} />
  </div>
@@ -1212,13 +1212,13 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
  </div>
  )}
  {rowDetailItem.cp && (
- <div className="bg-emerald-50 dark:bg-emerald-950/30 rounded-xl p-3 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="bg-[#F2FBF7] dark:bg-emerald-950/30 rounded-xl p-3 border border-emerald-200/80 dark:border-emerald-800/60">
  <p className="text-[10px] font-semibold text-emerald-600 uppercase tracking-wider mb-1">Capaian Pembelajaran (CP)</p>
  <p className="text-xs text-slate-700 dark:text-slate-300">{rowDetailItem.cp.kode_cp ? `[${rowDetailItem.cp.kode_cp}] ` : ''}{rowDetailItem.cp.nama_cp}</p>
  </div>
  )}
  {rowDetailItem.tp && (
- <div className="bg-blue-50 dark:bg-blue-950/30 rounded-xl p-3 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="bg-[#F2FBF7] dark:bg-blue-950/30 rounded-xl p-3 border border-emerald-200/80 dark:border-emerald-800/60">
  <p className="text-[10px] font-semibold text-blue-600 uppercase tracking-wider mb-1">Tujuan Pembelajaran (TP)</p>
  <p className="text-xs text-slate-700 dark:text-slate-300">{rowDetailItem.tp.kode_tp ? `[${rowDetailItem.tp.kode_tp}] ` : ''}{rowDetailItem.tp.nama_tp || rowDetailItem.tp.deskripsi}</p>
  </div>
@@ -1404,7 +1404,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
  ) : (
  <div>
  <label className={labelCls}>Guru Penyusun</label>
- <div className="flex items-center gap-2 px-4 py-2.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 rounded-xl text-sm font-semibold text-emerald-700 dark:text-slate-200">
+ <div className="flex items-center gap-2 px-4 py-2.5 bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 rounded-xl text-sm font-semibold text-emerald-700 dark:text-slate-200">
  <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
  <span className="truncate">{currentTeacherName} (Akun Anda)</span>
  </div>
@@ -1425,10 +1425,10 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
  </AppModal>
 
  <PrintOptionModal isOpen={isPrintModalOpen} onClose={() => setIsPrintModalOpen(false)}
- title="Opsi Cetak Data Kisi-kisi Ujian" subtitle="Pilih metode pencetakan atau unduh cetak biru kisi-kisi"
- onPrintClean={() => { printCleanTable({ title: 'Laporan Kisi-kisi Ujian', data: dataList, columns: [{ header: 'Judul', accessor: (r) => r.judul_kisi || '-' }, { header: 'Mapel', accessor: (r) => getSubjectLabel(r.mata_pelajaran) }, { header: 'Jenis Ujian', accessor: (r) => r.jenis_ujian || '-' }, { header: 'Target Soal', accessor: (r) => r.jumlah_soal || 0 }, { header: 'Soal Tersedia', accessor: (r) => r.bank_soal_count ?? 0 }, { header: 'Status', accessor: (r) => r.status ? 'Aktif' : 'Nonaktif' }] }); setIsPrintModalOpen(false) }}
+ title="Kisi-kisi Ujian" subtitle="Dokumen kisi-kisi dan cetak biru soal ujian"
+ onPrint={() => { printCleanTable({ title: 'Laporan Kisi-kisi Ujian', data: dataList, columns: [{ header: 'Judul', accessor: (r) => r.judul_kisi || '-' }, { header: 'Mapel', accessor: (r) => getSubjectLabel(r.mata_pelajaran) }, { header: 'Jenis Ujian', accessor: (r) => r.jenis_ujian || '-' }, { header: 'Target Soal', accessor: (r) => r.jumlah_soal || 0 }, { header: 'Soal Tersedia', accessor: (r) => r.bank_soal_count ?? 0 }, { header: 'Status', accessor: (r) => r.status ? 'Aktif' : 'Nonaktif' }] }); setIsPrintModalOpen(false) }}
  onDownloadPdf={() => { downloadPdfTable({ title: 'Laporan Kisi-kisi Ujian', data: dataList, columns: [{ header: 'Judul', accessor: (r) => r.judul_kisi || '-' }, { header: 'Mapel', accessor: (r) => getSubjectLabel(r.mata_pelajaran) }, { header: 'Jenis Ujian', accessor: (r) => r.jenis_ujian || '-' }, { header: 'Target Soal', accessor: (r) => r.jumlah_soal || 0 }, { header: 'Soal Tersedia', accessor: (r) => r.bank_soal_count ?? 0 }, { header: 'Status', accessor: (r) => r.status ? 'Aktif' : 'Nonaktif' }], filename: `laporan_kisi_kisi_ujian_${new Date().toISOString().slice(0, 10)}.pdf` }); setIsPrintModalOpen(false) }} />
- <CsvImportModal isOpen={importOpen} onClose={() => setImportOpen(false)} title="Import Data Kisi-kisi Ujian" onImport={(file) => showNotification(`File ${file.name} berhasil diproses.`)} templateFields={['judul_kisi', 'mata_pelajaran_id', 'jenis_ujian', 'jumlah_soal', 'alokasi_waktu_menit', 'status']} />
+ <CsvImportModal isOpen={importOpen} onClose={() => setImportOpen(false)} title="Impor Data Kisi-kisi Ujian" onImport={(file) => showNotification(`File ${file.name} berhasil diproses.`)} templateFields={['judul_kisi', 'mata_pelajaran_id', 'jenis_ujian', 'jumlah_soal', 'alokasi_waktu_menit', 'status']} />
 
  <HarmonizedDeleteModal
  isOpen={deleteModal.isOpen}
@@ -1444,7 +1444,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
    const filterByKpi = (list) => {
      if (kpiModalKey === 'target_soal') return [...list].sort((a, b) => Number(b.jumlah_soal || 0) - Number(a.jumlah_soal || 0))
      if (kpiModalKey === 'uh') return list.filter((r) => String(r.jenis_ujian || '').toUpperCase() === 'UH')
-     if (kpiModalKey === 'pts_pas') return list.filter((r) => ['PTS', 'PAS'].includes(String(r.jenis_ujian || '').toUpperCase()))
+     if (kpiModalKey === 'pts_pas') return list.filter((r) => ['PTS', 'PAS', 'UTS', 'UAS', 'STS', 'SAS'].includes(String(r.jenis_ujian || '').toUpperCase()))
      return list
    }
    const metaMap = {
@@ -1488,7 +1488,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
          {
            header: 'Jenis',
            align: 'center',
-           render: (r) => <span className="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[10px] font-extrabold">{r.jenis_ujian || '-'}</span>,
+           render: (r) => <span className="px-2 py-0.5 rounded-md bg-violet-600 text-white text-[10px] font-extrabold">{r.jenis_ujian || '-'}</span>,
          },
          {
            header: 'Target Soal',
@@ -1499,7 +1499,7 @@ export default function LmsKisiKisiPage({ embedded, hidePageHeader, tabNav, onNa
            header: 'Status',
            align: 'center',
            render: (r) => (
-             <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${r.status ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}>
+             <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${r.status ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}`}>
                {r.status ? 'Aktif' : 'Nonaktif'}
              </span>
            ),

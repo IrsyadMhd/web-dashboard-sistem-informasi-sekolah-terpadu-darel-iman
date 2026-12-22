@@ -187,7 +187,7 @@ export function FoundationNotificationsPage() {
               variant="ghost"
               onClick={fetchNotifications}
               disabled={loading}
-              className="rounded-xl border border-sky-200 bg-sky-100 text-sky-800 hover:bg-sky-200 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-200 font-bold shadow-xs"
+              className="rounded-xl border border-sky-200 bg-sky-600 text-white hover:bg-sky-200 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-200 font-bold shadow-xs"
             >
               <RefreshCw className={loading ? "w-4 h-4 mr-2 animate-spin" : "w-4 h-4 mr-2"} />
               Muat Ulang
@@ -302,7 +302,7 @@ export function FoundationNotificationsPage() {
  <p className="text-xs text-slate-500 mt-0.5">Menampilkan {filteredNotifications.length} dari {notifications.length} notifikasi</p>
  </div>
  {unreadCount > 0 && (
- <Badge variant="warning" className="bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-emerald-200/80">
+ <Badge variant="warning" className="bg-[#F2FBF7] dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-emerald-200/80">
  {unreadCount} Notifikasi Baru
  </Badge>
  )}
@@ -339,11 +339,11 @@ export function FoundationNotificationsPage() {
  <div
  key={notif.id}
  className={`p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 ${
- isUnread ? 'bg-emerald-50/40 dark:bg-emerald-950/20' : ''
+ isUnread ? 'bg-[#F2FBF7] dark:bg-emerald-950/20' : ''
  }`}
  >
  <div className="flex items-start gap-4">
- <div className="w-10 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center shrink-0 mt-0.5">
+ <div className="w-10 h-9 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 flex items-center justify-center shrink-0 mt-0.5">
  {getTypeIcon(notif.type)}
  </div>
 
@@ -358,7 +358,7 @@ export function FoundationNotificationsPage() {
  </span>
  )}
  {notif.type && (
- <span className="px-2 py-0.5 text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 rounded-md">
+ <span className="px-2 py-0.5 text-[10px] font-semibold bg-emerald-600 dark:bg-emerald-950/40 text-white dark:text-emerald-300 rounded-md">
  {notif.type}
  </span>
  )}

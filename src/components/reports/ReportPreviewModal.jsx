@@ -151,7 +151,7 @@ export function ReportPreviewModal({ isOpen, onClose, reportData, onPrint, onExp
 
                     {/* Footer Notes */}
                     <div className="border-t border-emerald-200/80 pt-4 text-[10px] text-slate-400 flex justify-between">
-                        <span>Dareliman Edu • Dokumentasi Pengurus Yayasan</span>
+                        <span>Dokumentasi Pengurus Yayasan</span>
                         <span>Halaman 1 / 1</span>
                     </div>
                 </>

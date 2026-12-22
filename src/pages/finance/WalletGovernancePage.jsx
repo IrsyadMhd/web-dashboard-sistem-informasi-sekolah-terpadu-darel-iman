@@ -139,6 +139,16 @@ export default function WalletGovernancePage() {
     onError: (err) => toast.error(err?.response?.data?.message || 'Gagal menyimpan aturan unit.'),
   });
 
+  const resetPinMutation = useMutation({
+    mutationFn: async ({ studentId }) =>
+      (await api.post(`/wallet-governance/students/${studentId}/reset-pin`, {})).data,
+    onSuccess: (res) => {
+      toast.success(res?.message || 'PIN belanja siswa berhasil direset & kunci dibuka.');
+      queryClient.invalidateQueries({ queryKey: ['wallet-governance'] });
+    },
+    onError: (err) => toast.error(err?.response?.data?.message || 'Gagal mereset PIN belanja siswa.'),
+  });
+
   const openEditStudent = (row) => {
     setEditingStudent(row);
     setStudentDailyLimit(
@@ -162,6 +172,10 @@ export default function WalletGovernancePage() {
       default_daily_limit: unit.default_daily_limit ?? 25000,
       default_per_tx_limit: unit.default_per_tx_limit ?? '',
       allow_parent_limit_request: Boolean(unit.allow_parent_limit_request),
+      require_pin: unit.require_pin !== undefined ? Boolean(unit.require_pin) : true,
+      pin_free_max_amount: unit.pin_free_max_amount ?? 0,
+      max_pin_attempts: unit.max_pin_attempts ?? 5,
+      pin_lock_minutes: unit.pin_lock_minutes ?? 15,
     });
   };
 
@@ -385,7 +399,7 @@ export default function WalletGovernancePage() {
       </KpiStatGrid>
 
       {/* 4. SEGMENTED TABS */}
-      <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-emerald-200/80 bg-emerald-50/80 p-1 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/40">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-1 shadow-2xs dark:border-emerald-800/60 dark:bg-emerald-950/40">
         {[
           { id: 'requests', label: 'Verifikasi Pengajuan Ortu', icon: ShieldCheck, count: pendingCount },
           { id: 'students', label: 'Batas Per Siswa', icon: Users },
@@ -412,7 +426,7 @@ export default function WalletGovernancePage() {
                   className={
                     active
                       ? 'rounded-md bg-white px-1.5 py-0.5 text-[10px] font-black text-emerald-800'
-                      : 'rounded-md bg-emerald-200/80 px-1.5 py-0.5 text-[10px] font-black text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
+                      : 'rounded-md bg-emerald-600 px-1.5 py-0.5 text-[10px] font-black text-white dark:bg-emerald-900/80 dark:text-emerald-200'
                   }
                 >
                   {tab.count}
@@ -491,7 +505,7 @@ export default function WalletGovernancePage() {
                   </Badge>
                 </div>
 
-                <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-emerald-200/70 bg-emerald-50/70 p-3.5 text-xs dark:border-emerald-800/40 dark:bg-emerald-950/30">
+                <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-emerald-200/70 bg-[#F2FBF7] p-3.5 text-xs dark:border-emerald-800/40 dark:bg-emerald-950/30">
                   <div>
                     <div className="text-[10px] font-bold uppercase text-slate-500">Default Limit Harian</div>
                     <div className="mt-0.5 text-sm font-black text-emerald-700 dark:text-emerald-400">
@@ -506,10 +520,14 @@ export default function WalletGovernancePage() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-slate-500">
-                    Pengajuan Ortu: {u.allow_parent_limit_request ? 'Diizinkan' : 'Ditutup'}
-                  </span>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-500">
+                    <span>Pengajuan Ortu: {u.allow_parent_limit_request ? 'Diizinkan' : 'Ditutup'}</span>
+                    <span>•</span>
+                    <span>
+                      PIN Koperasi: {u.require_pin === false ? 'Opsional' : u.pin_free_max_amount > 0 ? `Wajib > ${formatRupiah(u.pin_free_max_amount)}` : 'Wajib 6 Digit'}
+                    </span>
+                  </div>
                   <Button size="sm" variant="primary" onClick={() => openEditUnit(u)}>
                     Ubah Aturan Unit
                   </Button>
@@ -524,7 +542,7 @@ export default function WalletGovernancePage() {
       {activeTab === 'transactions' && (
         <AppDataTable
           title="Riwayat Top Up & Belanja Koperasi"
-          description="Log mutasi saldo siswa dari top up SIPDEI dan transaksi belanja QR/RFID di Koperasi Dar el-Iman."
+          description="Log mutasi saldo siswa dari top up SIPDEI dan transaksi belanja QR/RFID di Koperasi Sekolah."
           icon={History}
           countLabel={`${transactions.length} Transaksi`}
           columns={txColumns}
@@ -566,7 +584,7 @@ export default function WalletGovernancePage() {
             </button>
           </DialogHeader>
           <DialogBody className="space-y-4 p-5 text-xs">
-            <div className="rounded-2xl border-2 border-[#b6f6d9] bg-emerald-50/50 p-4 dark:border-emerald-700/80 dark:bg-emerald-950/30">
+            <div className="rounded-2xl border-2 border-[#b6f6d9] bg-[#F2FBF7] p-4 dark:border-emerald-700/80 dark:bg-emerald-950/30">
               <div className="text-[11px] font-bold uppercase text-slate-500">Usulan Limit Harian dari Orang Tua</div>
               <div className="mt-1 text-xl font-black text-emerald-700 dark:text-emerald-400">
                 {formatRupiah(reviewingReq?.requested_daily_limit)}
@@ -693,6 +711,28 @@ export default function WalletGovernancePage() {
                 className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-white px-3 text-xs font-bold text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
               />
             )}
+            <div className="flex items-center justify-between gap-3 rounded-xl border-2 border-[#b6f6d9] bg-[#F2FBF7] p-3 dark:border-emerald-700/80 dark:bg-slate-900/60">
+              <div>
+                <div className="font-bold text-slate-800 dark:text-slate-100">Keamanan PIN Belanja</div>
+                <div className="text-[11px] text-slate-500">
+                  Status:{' '}
+                  {editingStudent?.pin_security?.is_pin_locked
+                    ? 'Terkunci (Salah PIN)'
+                    : editingStudent?.pin_security?.has_pin
+                      ? 'PIN 6 Digit Aktif'
+                      : 'Belum Diatur'}
+                </div>
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                disabled={resetPinMutation.isPending}
+                className="rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold px-3 py-1.5 text-xs"
+                onClick={() => resetPinMutation.mutate({ studentId: editingStudent.student_id })}
+              >
+                {resetPinMutation.isPending ? 'Mereset...' : 'Reset / Buka Kunci PIN'}
+              </Button>
+            </div>
           </DialogBody>
           <DialogFooter className="flex items-center justify-end gap-2 border-t border-emerald-200/80 bg-slate-100/90 p-4 dark:border-emerald-800/60 dark:bg-slate-900/80">
             <Button
@@ -789,6 +829,52 @@ export default function WalletGovernancePage() {
               />
               <span>Izinkan orang tua mengajukan batas maksimal (verifikasi sekolah)</span>
             </label>
+            <label className="flex items-center gap-2.5 rounded-xl border-2 border-[#b6f6d9] p-3 font-bold text-slate-700 dark:border-emerald-700/80 dark:text-slate-200">
+              <input
+                type="checkbox"
+                checked={Boolean(unitForm.require_pin)}
+                onChange={(e) => setUnitForm((s) => ({ ...s, require_pin: e.target.checked }))}
+                className="size-4 accent-emerald-600"
+              />
+              <span>Wajibkan PIN 6 digit siswa saat transaksi belanja koperasi</span>
+            </label>
+            {unitForm.require_pin && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="mb-1 block font-bold text-slate-700 dark:text-slate-200">Bebas PIN s/d (Rp)</label>
+                  <IconInput
+                    type="number"
+                    min={0}
+                    value={unitForm.pin_free_max_amount ?? 0}
+                    onChange={(e) => setUnitForm((s) => ({ ...s, pin_free_max_amount: Number(e.target.value) }))}
+                    placeholder="0 = semua wajib"
+                    className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-white px-3 text-xs font-bold text-slate-800 focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block font-bold text-slate-700 dark:text-slate-200">Maks. Salah PIN</label>
+                  <IconInput
+                    type="number"
+                    min={3}
+                    max={10}
+                    value={unitForm.max_pin_attempts ?? 5}
+                    onChange={(e) => setUnitForm((s) => ({ ...s, max_pin_attempts: Number(e.target.value) }))}
+                    className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-white px-3 text-xs font-bold text-slate-800 focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block font-bold text-slate-700 dark:text-slate-200">Kunci (Menit)</label>
+                  <IconInput
+                    type="number"
+                    min={5}
+                    max={1440}
+                    value={unitForm.pin_lock_minutes ?? 15}
+                    onChange={(e) => setUnitForm((s) => ({ ...s, pin_lock_minutes: Number(e.target.value) }))}
+                    className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-white px-3 text-xs font-bold text-slate-800 focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
+                  />
+                </div>
+              </div>
+            )}
           </DialogBody>
           <DialogFooter className="flex items-center justify-end gap-2 border-t border-emerald-200/80 bg-slate-100/90 p-4 dark:border-emerald-800/60 dark:bg-slate-900/80">
             <Button

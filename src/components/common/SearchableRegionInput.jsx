@@ -128,14 +128,14 @@ export function SearchableRegionInput({
  onClick={() => handleSelect(item)}
  className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-semibold transition ${
  isSelected
- ? 'bg-emerald-50 text-[#059669] dark:bg-emerald-950/60 dark:text-emerald-300'
+ ? 'bg-[#F2FBF7] text-[#059669] dark:bg-emerald-950/60 dark:text-emerald-300'
  : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-200 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300'
  }`}
  >
  <span className="truncate">{displayLabel}</span>
  <div className="flex items-center gap-1.5 shrink-0 ml-2">
  {postalBadge && (
- <span className="rounded-md bg-emerald-50 text-[#059669] border border-emerald-200/80 dark:border-emerald-800/60 px-1.5 py-0.5 text-[10px] font-mono font-bold dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60">
+ <span className="rounded-md bg-[#F2FBF7] text-[#059669] border border-emerald-200/80 dark:border-emerald-800/60 px-1.5 py-0.5 text-[10px] font-mono font-bold dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60">
  {postalBadge}
  </span>
  )}

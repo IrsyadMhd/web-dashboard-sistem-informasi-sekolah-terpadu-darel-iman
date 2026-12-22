@@ -45,9 +45,9 @@ export default function TahunAjaranTable({
  title={onDetail && !deleted ? 'Klik baris untuk melihat detail tahun ajaran' : undefined}
  className={`transition-colors duration-150 ${onDetail && !deleted ? 'cursor-pointer' : ''} ${
  deleted
- ? 'bg-rose-50/40 hover:bg-rose-50/60 dark:bg-rose-950/15 dark:hover:bg-rose-950/25'
+ ? 'bg-[#F2FBF7] hover:bg-rose-50/60 dark:bg-rose-950/15 dark:hover:bg-rose-950/25'
  : isActive
- ? 'bg-emerald-50/35 hover:bg-emerald-50/60 dark:bg-emerald-950/20 dark:hover:bg-emerald-950/30'
+ ? 'bg-[#F2FBF7] hover:bg-emerald-50/60 dark:bg-emerald-950/20 dark:hover:bg-emerald-950/30'
  : 'hover:bg-emerald-50/30 dark:hover:bg-emerald-950/10'
  }`}
  >
@@ -62,9 +62,9 @@ export default function TahunAjaranTable({
  <div
  className={`h-11 w-11 shrink-0 rounded-xl flex items-center justify-center shadow-md border transition-transform group-hover:scale-105 ${
  deleted
- ? 'bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 shadow-sm border-emerald-200/80 dark:border-emerald-800/60'
+ ? 'bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 shadow-sm border-emerald-200/80 dark:border-emerald-800/60'
  : isActive
- ? 'bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm border-emerald-300'
+ ? 'bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm border-emerald-300'
  : 'bg-white dark:bg-[#1B2433] shadow-slate-500/20 border-emerald-300'
  }`}
  >
@@ -76,13 +76,13 @@ export default function TahunAjaranTable({
  {item.name}
  </strong>
  {isActive && (
- <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 dark:bg-emerald-900/60 px-2 py-0.5 text-[10px] font-extrabold text-white dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
  <Star className="size-2.5 text-amber-500 fill-amber-400" />
  Aktif
  </span>
  )}
  {deleted && (
- <span className="inline-flex items-center rounded-full bg-rose-100 dark:bg-rose-900/60 px-2 py-0.5 text-[10px] font-extrabold text-rose-700 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="inline-flex items-center rounded-full bg-rose-600 dark:bg-rose-900/60 px-2 py-0.5 text-[10px] font-extrabold text-white dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60">
  Terhapus
  </span>
  )}
@@ -118,17 +118,17 @@ export default function TahunAjaranTable({
  {/* Kolom Status Periode */}
  <td className="px-4 py-3.5 text-center">
  {deleted ? (
- <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black bg-rose-50 text-rose-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-400 dark:border-emerald-800/60 shadow-2xs">
+ <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black bg-rose-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-400 dark:border-emerald-800/60 shadow-2xs">
  <span className="size-1.5 rounded-full bg-rose-500 animate-pulse" />
  Terhapus
  </span>
  ) : isActive ? (
- <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black bg-emerald-50 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60 shadow-2xs">
+ <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60 shadow-2xs">
  <Star className="size-3 text-amber-500 fill-amber-400 shrink-0" />
  Aktif Utama
  </span>
  ) : (
- <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-700/80">
+ <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-700/80">
  <span className="size-1.5 rounded-full bg-slate-400" />
  Nonaktif
  </span>

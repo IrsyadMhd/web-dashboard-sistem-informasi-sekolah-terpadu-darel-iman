@@ -293,7 +293,7 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
 
  {currentUnit && (
  <div className="flex items-center gap-2">
- <span className="text-xs font-mono font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 px-2.5 py-1 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="text-xs font-mono font-bold text-white dark:text-indigo-300 bg-indigo-600 dark:bg-indigo-950/60 px-2.5 py-1 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60">
  {currentUnit.kode_audit}
  </span>
  <Button
@@ -320,7 +320,7 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
  ) : items.length === 0 ? (
  <div className="py-16 text-center text-slate-400">
  <div className="space-y-3 max-w-md mx-auto px-4">
- <div className="w-14 h-14 mx-auto rounded-xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shadow-inner">
+ <div className="w-14 h-14 mx-auto rounded-xl bg-indigo-600 dark:bg-indigo-950/60 text-white dark:text-indigo-300 flex items-center justify-center shadow-inner">
  <Sparkles className="w-7 h-7" />
  </div>
  <h4 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
@@ -355,7 +355,7 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
  {currentUnit.unit_name}
  </h4>
  <div className="pt-1">
- <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-black uppercase bg-emerald-100 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-black uppercase bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300">
  <Award className="w-3.5 h-3.5" />
  {currentUnit.peringkat_saat_ini}
  </span>
@@ -376,7 +376,7 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
  <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-400">
  Sisa Masa Aktif
  </span>
- <span className="px-2.5 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-black text-xs border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="px-2.5 py-0.5 rounded-lg bg-indigo-600 dark:bg-indigo-950/60 text-white dark:text-indigo-300 font-black text-xs border border-emerald-200/80 dark:border-emerald-800/60">
  {currentUnit.sisa_waktu}
  </span>
  </div>
@@ -391,7 +391,7 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
  {currentUnit.kesiapan_total}%
  </span>
  </div>
- <div className="w-full bg-emerald-50 dark:bg-emerald-950/40 h-2.5 rounded-full overflow-hidden">
+ <div className="w-full bg-[#F2FBF7] dark:bg-emerald-950/40 h-2.5 rounded-full overflow-hidden">
  <div
  className="bg-indigo-600 h-full rounded-full transition-all duration-300"
  style={{ width: `${currentUnit.kesiapan_total}%` }}
@@ -407,7 +407,7 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
  </div>
 
  {currentUnit.rekomendasi_divisi && (
- <div className="p-3 bg-amber-50 dark:bg-amber-950/40 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-xs space-y-1">
+ <div className="p-3 bg-[#F2FBF7] dark:bg-amber-950/40 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 text-xs space-y-1">
  <span className="font-extrabold text-amber-800 dark:text-amber-300 flex items-center gap-1">
  <AlertTriangle className="w-3.5 h-3.5" />
  Rekomendasi Divisi:
@@ -445,7 +445,7 @@ export default function RadarAkreditasiSection({ onDataMutate }) {
  {s.skor}%
  </span>
  </div>
- <div className="w-full bg-emerald-50 dark:bg-emerald-950/40 h-1.5 rounded-full overflow-hidden">
+ <div className="w-full bg-[#F2FBF7] dark:bg-emerald-950/40 h-1.5 rounded-full overflow-hidden">
  <div
  className="bg-indigo-600 h-full rounded-full transition-all duration-300"
  style={{ width: `${s.skor}%` }}

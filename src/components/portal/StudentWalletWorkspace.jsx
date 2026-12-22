@@ -14,6 +14,8 @@ import {
   ArrowDownLeft,
   Sliders,
   Loader2,
+  Lock,
+  KeyRound,
 } from 'lucide-react'
 import api from '../../services/api'
 import { KpiStatCard } from '../app'
@@ -76,6 +78,12 @@ export default function StudentWalletWorkspace({ studentId, student }) {
   const [reqDailyLimit, setReqDailyLimit] = useState('')
   const [reqReason, setReqReason] = useState('')
   const [submittingLimit, setSubmittingLimit] = useState(false)
+
+  // PIN Belanja state
+  const [currentPin, setCurrentPin] = useState('')
+  const [newPin, setNewPin] = useState('')
+  const [confirmPin, setConfirmPin] = useState('')
+  const [submittingPin, setSubmittingPin] = useState(false)
 
   const loadWalletData = useCallback(async (silent = false) => {
     if (!studentId) return
@@ -275,6 +283,43 @@ export default function StudentWalletWorkspace({ studentId, student }) {
     }
   }
 
+  const handleSavePin = async (e) => {
+    e.preventDefault()
+    if (!/^\d{6}$/.test(newPin)) {
+      setFeedback({ type: 'error', message: 'PIN baru wajib terdiri dari tepat 6 digit angka.' })
+      return
+    }
+    if (newPin !== confirmPin) {
+      setFeedback({ type: 'error', message: 'Konfirmasi PIN tidak cocok dengan PIN baru.' })
+      return
+    }
+    try {
+      setSubmittingPin(true)
+      setFeedback(null)
+      const res = await api.post('/portal/wallet/pin', {
+        student_id: studentId,
+        current_pin: currentPin || undefined,
+        new_pin: newPin,
+        confirm_pin: confirmPin,
+      })
+      setFeedback({
+        type: 'success',
+        message: res?.data?.message || 'PIN transaksi belanja koperasi berhasil disimpan.',
+      })
+      setCurrentPin('')
+      setNewPin('')
+      setConfirmPin('')
+      await loadWalletData(true)
+    } catch (err) {
+      setFeedback({
+        type: 'error',
+        message: err?.response?.data?.message || 'Gagal menyimpan PIN belanja.',
+      })
+    } finally {
+      setSubmittingPin(false)
+    }
+  }
+
   if (loading && !summary) {
     return (
       <div className="flex min-h-64 items-center justify-center rounded-[22px] border-2 border-emerald-200/80 bg-white p-8 dark:border-emerald-800/60 dark:bg-[#1B2433]">
@@ -353,7 +398,7 @@ export default function StudentWalletWorkspace({ studentId, student }) {
       </div>
 
       {error && (
-        <div className="flex items-center gap-3 rounded-xl border-2 border-rose-300 bg-rose-50 p-4 text-xs font-bold text-rose-800 dark:border-rose-800/80 dark:bg-rose-950/30 dark:text-rose-200">
+        <div className="flex items-center gap-3 rounded-xl border-2 border-rose-300 bg-[#F2FBF7] p-4 text-xs font-bold text-rose-800 dark:border-rose-800/80 dark:bg-rose-950/30 dark:text-rose-200">
           <AlertCircle className="h-5 w-5 shrink-0 text-rose-600" />
           <span>{error}</span>
         </div>
@@ -363,10 +408,10 @@ export default function StudentWalletWorkspace({ studentId, student }) {
         <div
           className={`flex items-center justify-between gap-3 rounded-xl border-2 p-3.5 text-xs font-bold ${
             feedback.type === 'success'
-              ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200'
+              ? 'border-emerald-300 bg-[#F2FBF7] text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200'
               : feedback.type === 'info'
-                ? 'border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-200'
-                : 'border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200'
+                ? 'border-sky-300 bg-[#F2FBF7] text-sky-800 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-200'
+                : 'border-rose-300 bg-[#F2FBF7] text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200'
           }`}
         >
           <span>{feedback.message}</span>
@@ -377,11 +422,12 @@ export default function StudentWalletWorkspace({ studentId, student }) {
       )}
 
       {/* Segmented Tabs */}
-      <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 w-fit">
+      <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 w-fit">
         {[
           { id: 'topup', label: 'Top Up VA', icon: PlusCircle },
           { id: 'mutasi', label: 'Riwayat & Mutasi', icon: History },
           { id: 'limit', label: 'Limit Harian', icon: Sliders },
+          { id: 'pin', label: 'PIN Belanja', icon: Lock },
         ].map(({ id, label, icon: Icon }) => {
           const isActive = activeTab === id
           return (
@@ -407,7 +453,7 @@ export default function StudentWalletWorkspace({ studentId, student }) {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Active VA Card (if any) */}
           {activeTopup && String(activeTopup.status).toUpperCase() === 'MENUNGGU' && (
-            <div className="rounded-[22px] border-2 border-amber-300 bg-amber-50/50 p-5 sm:p-6 shadow-sm dark:border-amber-800/80 dark:bg-amber-950/20 space-y-4">
+            <div className="rounded-[22px] border-2 border-amber-300 bg-[#F2FBF7] p-5 sm:p-6 shadow-sm dark:border-amber-800/80 dark:bg-amber-950/20 space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <Badge color="warning" size="md">Menunggu Pembayaran</Badge>
                 <span className="text-xs font-bold text-slate-500">
@@ -424,7 +470,7 @@ export default function StudentWalletWorkspace({ studentId, student }) {
                   <button
                     type="button"
                     onClick={() => handleCopyVa(activeTopup.nomor_va)}
-                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 px-2.5 py-1.5 text-xs font-black text-emerald-800 transition cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-200 px-2.5 py-1.5 text-xs font-black text-white transition cursor-pointer"
                   >
                     {copiedVa ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                     <span>{copiedVa ? 'Tersalin' : 'Salin'}</span>
@@ -485,7 +531,7 @@ export default function StudentWalletWorkspace({ studentId, student }) {
                       onClick={() => setSelectedBank(b.id)}
                       className={`rounded-xl border-2 p-3 text-left transition cursor-pointer ${
                         active
-                          ? 'border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/50'
+                          ? 'border-emerald-600 bg-[#F2FBF7] dark:bg-emerald-950/50'
                           : 'border-[#b6f6d9] bg-white hover:bg-emerald-50/40 dark:border-emerald-800/60 dark:bg-slate-900'
                       }`}
                     >
@@ -513,7 +559,7 @@ export default function StudentWalletWorkspace({ studentId, student }) {
                       className={`rounded-xl border-2 px-3 py-2.5 text-xs font-black transition cursor-pointer ${
                         active
                           ? 'border-emerald-600 bg-emerald-600 text-white'
-                          : 'border-[#b6f6d9] bg-emerald-50/40 text-slate-800 hover:bg-emerald-100/60 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200'
+                          : 'border-[#b6f6d9] bg-[#F2FBF7] text-slate-800 hover:bg-emerald-100/60 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200'
                       }`}
                     >
                       {formatRupiah(nom)}
@@ -526,7 +572,7 @@ export default function StudentWalletWorkspace({ studentId, student }) {
                   className={`rounded-xl border-2 px-3 py-2.5 text-xs font-black transition cursor-pointer ${
                     isCustomNominal
                       ? 'border-emerald-600 bg-emerald-600 text-white'
-                      : 'border-[#b6f6d9] bg-emerald-50/40 text-slate-800 hover:bg-emerald-100/60 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200'
+                      : 'border-[#b6f6d9] bg-[#F2FBF7] text-slate-800 hover:bg-emerald-100/60 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-200'
                   }`}
                 >
                   Nominal Lain
@@ -575,7 +621,7 @@ export default function StudentWalletWorkspace({ studentId, student }) {
                 className={`rounded-xl px-3.5 py-1.5 text-xs font-black transition cursor-pointer ${
                   txFilter === f.id
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-emerald-50 text-slate-700 border border-emerald-200 hover:bg-emerald-100 dark:bg-slate-800 dark:text-slate-300'
+                    : 'bg-[#F2FBF7] text-slate-700 border border-emerald-200 hover:bg-emerald-100 dark:bg-slate-800 dark:text-slate-300'
                 }`}
               >
                 {f.label}
@@ -595,7 +641,7 @@ export default function StudentWalletWorkspace({ studentId, student }) {
                   return (
                     <div
                       key={tp.id}
-                      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200/80 bg-emerald-50/30 p-3.5 dark:border-emerald-800/60 dark:bg-slate-900/60"
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-slate-900/60"
                     >
                       <div>
                         <p className="text-xs font-black text-slate-900 dark:text-white">
@@ -644,7 +690,7 @@ export default function StudentWalletWorkspace({ studentId, student }) {
                   return (
                     <div key={tx.id} className="flex items-start justify-between gap-3 py-3">
                       <div className="flex items-start gap-3 min-w-0">
-                        <div className={`mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl ${isCredit ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
+                        <div className={`mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl ${isCredit ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}`}>
                           {isCredit ? <ArrowDownLeft className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
                         </div>
                         <div className="min-w-0">
@@ -656,7 +702,7 @@ export default function StudentWalletWorkspace({ studentId, student }) {
                             {tx.cashier_name ? ` • Kasir: ${tx.cashier_name}` : ''}
                           </p>
                           {txItems.length > 0 && (
-                            <div className="mt-1.5 rounded-lg border border-emerald-200/70 bg-emerald-50/40 px-2.5 py-1.5 text-[11px] text-slate-700 dark:border-emerald-800/50 dark:bg-slate-900/60 dark:text-slate-300 space-y-0.5">
+                            <div className="mt-1.5 rounded-lg border border-emerald-200/70 bg-[#F2FBF7] px-2.5 py-1.5 text-[11px] text-slate-700 dark:border-emerald-800/50 dark:bg-slate-900/60 dark:text-slate-300 space-y-0.5">
                               {txItems.map((it, idx) => (
                                 <div key={`${tx.id}-item-${idx}`} className="flex items-center justify-between gap-3">
                                   <span className="truncate">
@@ -736,7 +782,7 @@ export default function StudentWalletWorkspace({ studentId, student }) {
                 {limitRequests.map((lr) => {
                   const st = String(lr.status || 'PENDING').toUpperCase()
                   return (
-                    <div key={lr.id} className="rounded-xl border border-emerald-200/80 bg-emerald-50/30 p-3.5 dark:border-emerald-800/60 dark:bg-slate-900/60 space-y-1">
+                    <div key={lr.id} className="rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-slate-900/60 space-y-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-black text-slate-900 dark:text-white">
                           {formatRupiah(lr.requested_daily_limit)} / hari
@@ -754,6 +800,136 @@ export default function StudentWalletWorkspace({ studentId, student }) {
                 })}
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 4: PIN BELANJA KOPERASI */}
+      {activeTab === 'pin' && (
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <form
+            onSubmit={handleSavePin}
+            className="rounded-[22px] border-2 border-emerald-200/80 bg-white p-5 sm:p-6 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433] space-y-4"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
+                  <KeyRound className="h-4 w-4" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-black text-slate-900 dark:text-white">
+                    {summary?.pin_security?.has_pin ? 'Ubah PIN Belanja Koperasi' : 'Atur PIN Belanja Koperasi (6 Digit)'}
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    PIN digunakan siswa saat bertransaksi di kasir koperasi.
+                  </p>
+                </div>
+              </div>
+              <Badge
+                color={
+                  summary?.pin_security?.is_pin_locked
+                    ? 'danger'
+                    : summary?.pin_security?.has_pin
+                      ? 'success'
+                      : 'warning'
+                }
+                size="sm"
+              >
+                {summary?.pin_security?.is_pin_locked
+                  ? 'PIN Terkunci'
+                  : summary?.pin_security?.has_pin
+                    ? 'PIN Aktif'
+                    : 'Belum Diatur'}
+              </Badge>
+            </div>
+
+            {summary?.pin_security?.has_pin && mode === 'student' && (
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                  PIN Lama (6 Digit)
+                </label>
+                <IconInput
+                  type="password"
+                  inputMode="numeric"
+                  maxLength={6}
+                  value={currentPin}
+                  onChange={(e) => setCurrentPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  placeholder="Masukkan 6 digit PIN lama"
+                  className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-white px-3 text-xs font-bold tracking-widest text-slate-800 focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
+                />
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                  PIN Baru (6 Digit Angka)
+                </label>
+                <IconInput
+                  type="password"
+                  inputMode="numeric"
+                  maxLength={6}
+                  required
+                  value={newPin}
+                  onChange={(e) => setNewPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  placeholder="••••••"
+                  className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-white px-3 text-xs font-bold tracking-widest text-slate-800 focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
+                />
+              </div>
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                  Konfirmasi PIN Baru
+                </label>
+                <IconInput
+                  type="password"
+                  inputMode="numeric"
+                  maxLength={6}
+                  required
+                  value={confirmPin}
+                  onChange={(e) => setConfirmPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  placeholder="••••••"
+                  className="h-10 w-full rounded-xl border-2 border-[#b6f6d9] bg-white px-3 text-xs font-bold tracking-widest text-slate-800 focus:border-emerald-500 focus:outline-none dark:border-emerald-700/80 dark:bg-slate-900 dark:text-slate-100"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={submittingPin}
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 text-xs font-black text-white shadow-md shadow-emerald-600/20 transition cursor-pointer disabled:opacity-60"
+            >
+              {submittingPin ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
+              <span>{submittingPin ? 'Menyimpan...' : 'Simpan PIN Belanja'}</span>
+            </button>
+          </form>
+
+          <div className="rounded-[22px] border-2 border-emerald-200/80 bg-white p-5 sm:p-6 shadow-sm dark:border-emerald-800/60 dark:bg-[#1B2433] space-y-3">
+            <h3 className="text-sm font-black text-slate-900 dark:text-white">Kebijakan Keamanan PIN Unit</h3>
+            <div className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
+              <div className="flex items-center justify-between rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-slate-900/60">
+                <span className="font-semibold">Status Kebijakan Unit</span>
+                <Badge color={summary?.pin_security?.require_pin ? 'success' : 'secondary'} size="sm">
+                  {summary?.pin_security?.require_pin ? 'Wajib PIN' : 'Opsional'}
+                </Badge>
+              </div>
+              <div className="flex items-center justify-between rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-slate-900/60">
+                <span className="font-semibold">Transaksi Bebas PIN</span>
+                <span className="font-black text-slate-900 dark:text-white">
+                  {summary?.pin_security?.pin_free_max_amount > 0
+                    ? `s/d ${formatRupiah(summary.pin_security.pin_free_max_amount)}`
+                    : 'Semua Nominal Wajib PIN'}
+                </span>
+              </div>
+              <div className="flex items-center justify-between rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-slate-900/60">
+                <span className="font-semibold">Batas Salah PIN</span>
+                <span className="font-black text-slate-900 dark:text-white">
+                  {summary?.pin_security?.max_pin_attempts || 5}× (kunci {summary?.pin_security?.pin_lock_minutes || 15} menit)
+                </span>
+              </div>
+            </div>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              Orang tua dapat mengatur ulang PIN anak kapan saja dari halaman ini jika anak lupa PIN atau PIN terkunci di kasir.
+            </p>
           </div>
         </div>
       )}

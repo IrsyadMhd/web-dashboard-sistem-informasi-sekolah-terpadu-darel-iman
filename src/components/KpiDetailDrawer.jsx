@@ -226,7 +226,7 @@ function RenderDetailContent({ type, data }) {
       return (
         <div className="space-y-5">
           {/* Header Profile */}
-          <div className="p-4 rounded-xl bg-emerald-50/70 border-2 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 flex items-center justify-between gap-3 shadow-xs">
+          <div className="p-4 rounded-xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/40 flex items-center justify-between gap-3 shadow-xs">
             <div className="flex items-center gap-3">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white font-extrabold text-lg shadow-sm">
                 {(data.kode || data.code || 'UN').substring(0, 3).toUpperCase()}
@@ -242,7 +242,7 @@ function RenderDetailContent({ type, data }) {
           </div>
 
           {/* 1. Identitas Unit */}
-          <div className="p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60 space-y-3">
+          <div className="p-4 rounded-xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60 space-y-3">
             <h5 className="font-extrabold text-emerald-950 dark:text-emerald-100 text-xs border-b border-emerald-200/80 dark:border-emerald-800/60 pb-2">Identitas Unit Pendidikan</h5>
             <div className="grid grid-cols-2 gap-4">
               <Field label="Kode Unit" value={data.kode || data.code} />
@@ -261,7 +261,7 @@ function RenderDetailContent({ type, data }) {
           </div>
 
           {/* 2. Informasi Pimpinan */}
-          <div className="p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60 space-y-3">
+          <div className="p-4 rounded-xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60 space-y-3">
             <h5 className="font-extrabold text-emerald-950 dark:text-emerald-100 text-xs border-b border-emerald-200/80 dark:border-emerald-800/60 pb-2">Informasi Kepala Sekolah</h5>
             <div className="grid grid-cols-2 gap-4">
               <Field label="Nama Kepala Sekolah" value={headmaster?.nama || 'Belum Ditentukan'} icon={User} />
@@ -273,7 +273,7 @@ function RenderDetailContent({ type, data }) {
           </div>
 
           {/* 3. Kontak & Lokasi */}
-          <div className="p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60 space-y-3">
+          <div className="p-4 rounded-xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60 space-y-3">
             <h5 className="font-extrabold text-emerald-950 dark:text-emerald-100 text-xs border-b border-emerald-200/80 dark:border-emerald-800/60 pb-2">Kontak & Lokasi</h5>
             <div className="grid grid-cols-2 gap-4">
               <div className="col-span-2">
@@ -294,23 +294,23 @@ function RenderDetailContent({ type, data }) {
           <div className="space-y-2">
             <h5 className="font-extrabold text-emerald-950 dark:text-emerald-100 text-xs">Statistik Terkini Unit</h5>
             <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 text-center">
-              <div className="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 border-2 border-blue-200 dark:border-blue-800">
+              <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-blue-950/40 border-2 border-blue-200 dark:border-blue-800">
                 <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400">Guru</span>
                 <p className="text-base font-black text-blue-700 dark:text-white">{stats.guru ?? data.guru_count ?? 0}</p>
               </div>
-              <div className="p-3 rounded-xl bg-purple-50 dark:bg-purple-950/40 border-2 border-purple-200 dark:border-purple-800">
+              <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-purple-950/40 border-2 border-purple-200 dark:border-purple-800">
                 <span className="text-[10px] font-bold text-purple-600 dark:text-purple-400">Pegawai</span>
                 <p className="text-base font-black text-purple-700 dark:text-white">{stats.pegawai ?? data.pegawai_count ?? 0}</p>
               </div>
-              <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-200 dark:border-emerald-800">
+              <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-emerald-200 dark:border-emerald-800">
                 <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">Siswa</span>
                 <p className="text-base font-black text-emerald-700 dark:text-white">{stats.siswa ?? data.siswa_aktif_count ?? 0}</p>
               </div>
-              <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-200 dark:border-amber-800">
+              <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-amber-950/40 border-2 border-amber-200 dark:border-amber-800">
                 <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400">Kelas</span>
                 <p className="text-base font-black text-amber-700 dark:text-white">{stats.kelas ?? data.kelas_count ?? 0}</p>
               </div>
-              <div className="p-3 rounded-xl bg-teal-50 dark:bg-teal-950/40 border-2 border-teal-200 dark:border-teal-800 col-span-2 sm:col-span-1">
+              <div className="p-3 rounded-xl bg-[#F2FBF7] dark:bg-teal-950/40 border-2 border-teal-200 dark:border-teal-800 col-span-2 sm:col-span-1">
                 <span className="text-[10px] font-bold text-teal-600 dark:text-teal-400">Rombel</span>
                 <p className="text-base font-black text-teal-700 dark:text-white">{stats.rombel ?? data.rombel_count ?? 0}</p>
               </div>
@@ -318,7 +318,7 @@ function RenderDetailContent({ type, data }) {
           </div>
 
           {/* 5. Informasi Akademik */}
-          <div className="p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60 space-y-3">
+          <div className="p-4 rounded-xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60 space-y-3">
             <h5 className="font-extrabold text-emerald-950 dark:text-emerald-100 text-xs border-b border-emerald-200/80 dark:border-emerald-800/60 pb-2">Informasi Akademik Aktif</h5>
             <div className="grid grid-cols-2 gap-4">
               <Field label="Tahun Ajaran Aktif" value={academic.tahun_ajaran} />
@@ -333,7 +333,7 @@ function RenderDetailContent({ type, data }) {
     case 'pegawai':
       return (
         <div className="space-y-5">
-          <div className="p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60 flex items-center gap-3">
+          <div className="p-4 rounded-xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60 flex items-center gap-3">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white font-black text-xl shadow-xs">
               {data.nama_lengkap?.substring(0, 2).toUpperCase() || 'PG'}
             </div>
@@ -344,7 +344,7 @@ function RenderDetailContent({ type, data }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60">
+          <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60">
             <Field label="NIY / NIK" value={data.niy || data.nik} />
             <Field label="Jenis Kelamin" value={data.jenis_kelamin === 'L' ? 'Laki-laki' : data.jenis_kelamin === 'P' ? 'Perempuan' : '-'} />
             <Field label="Unit Kerja" value={data.unit?.name || '-'} />
@@ -353,7 +353,7 @@ function RenderDetailContent({ type, data }) {
             <Field label="Status Keaktifan" value={<AppBadge variant="success" className="rounded-xl font-bold">{data.status || 'Aktif'}</AppBadge>} />
           </div>
 
-          <div className="p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60 space-y-3">
+          <div className="p-4 rounded-xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60 space-y-3">
             <h5 className="font-extrabold text-emerald-950 dark:text-emerald-100 text-xs border-b border-emerald-200/80 dark:border-emerald-800/60 pb-2">Kontak & Informasi Tambahan</h5>
             <Field label="Nomor Handphone / WA" value={data.no_hp || data.phone} icon={Phone} />
             <Field label="Email" value={data.email} icon={Mail} />
@@ -366,7 +366,7 @@ function RenderDetailContent({ type, data }) {
     case 'siswa':
       return (
         <div className="space-y-5">
-          <div className="p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-center gap-3">
+          <div className="p-4 rounded-xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-center gap-3">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white font-black text-xl shadow-xs">
               {data.full_name?.substring(0, 2).toUpperCase() || 'SW'}
             </div>
@@ -379,7 +379,7 @@ function RenderDetailContent({ type, data }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60">
+          <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60">
             <Field label="NIS" value={data.nis} />
             <Field label="NISN" value={data.nisn} />
             <Field label="Jenis Kelamin" value={data.gender === 'male' || data.gender === 'L' ? 'Laki-laki' : 'Perempuan'} />
@@ -397,7 +397,7 @@ function RenderDetailContent({ type, data }) {
             <Field label="Status Siswa" value={data.is_active ? 'Aktif Terdaftar' : 'Telah Lulus / Keluar'} />
           </div>
 
-          <div className="p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60 space-y-3">
+          <div className="p-4 rounded-xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60 space-y-3">
             <h5 className="font-extrabold text-emerald-950 dark:text-emerald-100 text-xs border-b border-emerald-200/80 dark:border-emerald-800/60 pb-2">Informasi Orang Tua / Wali</h5>
             <Field label="Nama Ayah / Wali" value={data.parent?.father_name || data.parent?.guardian_name || 'Terdaftar'} icon={User} />
             <Field label="Nama Ibu" value={data.parent?.mother_name} icon={User} />
@@ -410,7 +410,7 @@ function RenderDetailContent({ type, data }) {
       const childrenList = data.students || []
       return (
         <div className="space-y-5">
-          <div className="p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-center gap-3">
+          <div className="p-4 rounded-xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-center gap-3">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white font-black text-xl shadow-xs">
               {(data.full_name || 'OT').substring(0, 2).toUpperCase()}
             </div>
@@ -421,7 +421,7 @@ function RenderDetailContent({ type, data }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60">
+          <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60">
             <Field label="Nama Orang Tua / Wali" value={data.full_name} />
             <Field label="NIK Utama" value={data.nik} />
             <Field label="NIK Ayah" value={data.father_nik} />
@@ -473,7 +473,7 @@ function RenderDetailContent({ type, data }) {
     case 'alumni':
       return (
         <div className="space-y-5">
-          <div className="p-4 rounded-xl bg-purple-50/70 border-2 border-purple-200 dark:border-purple-800 dark:bg-purple-950/40 flex items-center gap-3">
+          <div className="p-4 rounded-xl bg-[#F2FBF7] border-2 border-purple-200 dark:border-purple-800 dark:bg-purple-950/40 flex items-center gap-3">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-purple-600 text-white font-black text-xl shadow-xs">
               {data.full_name?.substring(0, 2).toUpperCase() || 'AL'}
             </div>
@@ -484,7 +484,7 @@ function RenderDetailContent({ type, data }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60">
+          <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60">
             <Field label="NIS" value={data.nis} />
             <Field label="NISN" value={data.nisn} />
             <Field label="Unit Pendidikan Asal" value={data.education_unit?.name || data.unit?.name} />
@@ -500,7 +500,7 @@ function RenderDetailContent({ type, data }) {
       const enrolledStudents = data.students || []
       return (
         <div className="space-y-5">
-          <div className="p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-center gap-3">
+          <div className="p-4 rounded-xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-center gap-3">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white font-black text-xl shadow-xs">
               {(data.nama_kelas || data.kode_kelas || 'KL').substring(0, 2).toUpperCase()}
             </div>
@@ -511,7 +511,7 @@ function RenderDetailContent({ type, data }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-emerald-50/40 border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60">
+          <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-[#F2FBF7] border-2 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-800/60">
             <Field label="Kode Kelas / Rombel" value={data.kode_kelas || data.nama_kelas} />
             <Field label="Tingkat" value={data.tingkat || data.jenjang} />
             <Field label="Unit Pendidikan" value={data.unit_pendidikan?.name} />

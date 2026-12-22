@@ -85,7 +85,7 @@ export default function DeleteRequestModal({
       }
     >
       <form id="delete-request-modal-form" onSubmit={handleSubmit} className="space-y-4">
- <div className="bg-amber-50 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl p-3.5 text-xs text-amber-900 leading-relaxed">
+ <div className="bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl p-3.5 text-xs text-amber-900 leading-relaxed">
  <p className="font-bold mb-1">Ketentuan Penghapusan Data (Role Admin):</p>
  <p>
  Sebagai Admin, Anda tidak dapat menghapus data secara langsung. Form ini akan mengirimkan permintaan persetujuan kepada <span className="font-semibold text-amber-950">Superadmin</span>. Data target tetap aktif hingga disetujui.
@@ -98,7 +98,7 @@ export default function DeleteRequestModal({
  </div>
 
  {error && (
- <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs font-medium">
+ <div className="p-3 bg-[#F2FBF7] border border-red-200 text-red-700 rounded-xl text-xs font-medium">
  {error}
  </div>
  )}

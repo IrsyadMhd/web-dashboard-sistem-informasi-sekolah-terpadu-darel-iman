@@ -408,8 +408,8 @@ export default function KurikulumFormModal({
  <AppInput type="text" size="sm" name="kode_kurikulum"
  value={formData.kode_kurikulum}
  onChange={handleChange}
- placeholder="Misal: KUR-SD-SIT-2026"
- className={`font-mono ${errors.kode_kurikulum ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/30' : ''}`}
+ placeholder="Contoh: KUR-SD-2026"
+ className={`font-mono ${errors.kode_kurikulum ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7]' : ''}`}
  />
  {errors.kode_kurikulum && (
  <p className="text-rose-500 text-xs font-semibold mt-1 flex items-center gap-1">
@@ -427,7 +427,7 @@ export default function KurikulumFormModal({
  value={formData.nama_kurikulum}
  onChange={handleChange}
  placeholder="Misal: Kurikulum Merdeka Terpadu SD"
- className={errors.nama_kurikulum ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/30' : ''}
+ className={errors.nama_kurikulum ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7]' : ''}
  />
  {errors.nama_kurikulum && (
  <p className="text-rose-500 text-xs font-semibold mt-1 flex items-center gap-1">
@@ -610,7 +610,7 @@ export default function KurikulumFormModal({
  <AppDatePicker name="tanggal_mulai"
  value={formData.tanggal_mulai}
  onChange={handleChange}
- inputClassName={`py-2.5 font-semibold ${errors.tanggal_mulai ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/30' : ''
+ inputClassName={`py-2.5 font-semibold ${errors.tanggal_mulai ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7]' : ''
  }`}
  placeholder="Pilih tanggal mulai..."
  />
@@ -634,7 +634,7 @@ export default function KurikulumFormModal({
  </div>
 
  {/* Rincian Mata Pelajaran Kurikulum */}
- <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/30 dark:bg-slate-900/50 p-4 space-y-3">
+ <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-slate-900/50 p-4 space-y-3">
  <div className="flex flex-wrap items-center justify-between gap-2">
  <div className="flex items-center gap-2">
  <span className="flex size-7 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
@@ -670,7 +670,7 @@ export default function KurikulumFormModal({
  <button
  type="button"
  onClick={handleSelectAllFiltered}
- className="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/70 dark:text-emerald-200 text-[11px] font-bold border border-emerald-300 dark:border-emerald-700 transition cursor-pointer"
+ className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-200 text-white dark:bg-emerald-950/60 dark:hover:bg-emerald-900/70 dark:text-emerald-200 text-[11px] font-bold border border-emerald-300 dark:border-emerald-700 transition cursor-pointer"
  >
  Pilih Semua
  </button>
@@ -738,7 +738,7 @@ export default function KurikulumFormModal({
  options={[
  { value: 'Pelajaran Wajib', label: 'Kelompok: Pelajaran Wajib' },
  { value: 'Pelajaran Pendukung', label: 'Kelompok: Pelajaran Pendukung' },
- { value: 'Kekhasan SIT', label: 'Kelompok: Kekhasan SIT' },
+ { value: 'Kekhasan Sekolah', label: 'Kelompok: Kekhasan Sekolah' },
  { value: 'Muatan Lokal', label: 'Kelompok: Muatan Lokal' },
  { value: "Al-Qur'an/Tahfizh", label: "Kelompok: Al-Qur'an/Tahfizh" },
  { value: 'Lainnya', label: 'Kelompok: Lainnya' },
@@ -803,7 +803,7 @@ export default function KurikulumFormModal({
  {formData.new_subjects.map((ns, idx) => (
  <div
  key={`${ns.kode_mapel}-${idx}`}
- className="flex items-center justify-between gap-2 p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/50"
+ className="flex items-center justify-between gap-2 p-2.5 rounded-xl border-2 border-emerald-500 bg-[#F2FBF7] dark:bg-emerald-950/50"
  >
  <div className="min-w-0">
  <p className="text-xs font-extrabold text-slate-900 dark:text-white truncate">{ns.nama_mapel}</p>
@@ -814,7 +814,7 @@ export default function KurikulumFormModal({
  <button
  type="button"
  onClick={() => handleRemoveInlineSubject(idx)}
- className="size-6 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 flex items-center justify-center shrink-0 cursor-pointer"
+ className="size-6 rounded-lg bg-rose-600 hover:bg-rose-200 text-white flex items-center justify-center shrink-0 cursor-pointer"
  title="Hapus dari daftar"
  >
  <X className="size-3.5" />
@@ -873,7 +873,7 @@ export default function KurikulumFormModal({
  onClick={() => toggleSubject(idStr)}
  className={`flex items-start gap-2.5 p-2.5 rounded-xl border-2 text-left transition-all cursor-pointer ${
  isSelected
- ? 'border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50 shadow-2xs'
+ ? 'border-emerald-500 bg-[#F2FBF7] dark:bg-emerald-950/50 shadow-2xs'
  : 'border-[#b6f6d9] dark:border-emerald-700/60 bg-white dark:bg-slate-900 hover:border-emerald-400'
  }`}
  >
@@ -902,7 +902,7 @@ export default function KurikulumFormModal({
  </span>
  )}
  {otherCurriculumName && (
- <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 text-[9px] font-bold">
+ <span className="px-1.5 py-0.5 rounded bg-amber-500 text-white dark:bg-amber-950/60 dark:text-amber-300 text-[9px] font-bold">
  Saat ini: {otherCurriculumName}
  </span>
  )}

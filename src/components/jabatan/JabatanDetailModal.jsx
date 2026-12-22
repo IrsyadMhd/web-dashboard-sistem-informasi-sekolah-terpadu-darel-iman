@@ -49,7 +49,7 @@ export default function JabatanDetailModal({ isOpen, onClose, jabatan = null, on
  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Status</span>
  <span className={`inline-block mt-1 px-3 py-0.5 rounded-full text-xs font-extrabold ${
  jabatan.status === 'Aktif' || jabatan.is_active
- ? 'bg-emerald-100 text-emerald-800 border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white border-2 border-[#b6f6d9] dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60'
  : 'bg-slate-200 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300'
  }`}>
  {jabatan.status || (jabatan.is_active ? 'Aktif' : 'Nonaktif')}

@@ -8,17 +8,17 @@ const ICONS = {
  success: {
  Icon: CheckCircle2,
  gradient: 'from-emerald-500 via-teal-400 to-emerald-600',
- iconBg: 'bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm',
+ iconBg: 'bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm',
  border: 'border-emerald-200/80 dark:border-emerald-800/60 shadow-sm dark:border-emerald-800/60 dark:shadow-black/50',
- badge: 'bg-emerald-50 text-[#059669] border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60',
+ badge: 'bg-[#F2FBF7] text-[#059669] border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60',
  label: 'Sukses',
  },
  error: {
  Icon: XCircle,
  gradient: 'from-rose-500 via-rose-600 to-red-700',
- iconBg: 'bg-rose-50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 shadow-sm',
+ iconBg: 'bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-rose-600 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-400 shadow-sm',
  border: 'border-emerald-200/80 dark:border-emerald-800/60 shadow-sm dark:border-emerald-800/60 dark:shadow-black/50',
- badge: 'bg-rose-50 text-rose-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-emerald-800/60',
+ badge: 'bg-[#F2FBF7] text-rose-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-emerald-800/60',
  label: 'Gagal',
  },
  warning: {
@@ -26,7 +26,7 @@ const ICONS = {
  gradient: 'from-amber-400 via-amber-500 to-orange-600',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sm',
  border: 'border-emerald-200/80 dark:border-emerald-800/60 shadow-sm dark:border-emerald-800/60 dark:shadow-black/50',
- badge: 'bg-amber-50 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/60 dark:text-amber-300 dark:border-emerald-800/60',
+ badge: 'bg-[#F2FBF7] text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/60 dark:text-amber-300 dark:border-emerald-800/60',
  label: 'Perhatian',
  },
  info: {
@@ -34,7 +34,7 @@ const ICONS = {
  gradient: 'from-sky-400 via-blue-500 to-indigo-600',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sky-500/30',
  border: 'border-emerald-200/80 dark:border-emerald-800/60 shadow-sky-950/15 dark:border-emerald-800/60 dark:shadow-black/50',
- badge: 'bg-sky-50 text-sky-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 dark:border-emerald-800/60',
+ badge: 'bg-[#F2FBF7] text-sky-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 dark:border-emerald-800/60',
  label: 'Info',
  },
 }

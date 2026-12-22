@@ -22,7 +22,7 @@ export default function AcademicModuleContainer({ title, description, tabs, hide
  const renderNav = (extraActions = null) => (
  <nav
  aria-label={`Tab ${title}`}
- className="rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/50 p-3 shadow-xs dark:bg-[#13221f] flex flex-col gap-3 w-full"
+ className="rounded-2xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] p-3 shadow-xs dark:bg-[#13221f] flex flex-col gap-3 w-full"
  >
  <div className="w-full">
  <div
@@ -47,7 +47,7 @@ export default function AcademicModuleContainer({ title, description, tabs, hide
  >
  {Icon && (
  <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg shadow-xs ${
- isSelected ? 'bg-white/20' : (tab.squircleStyle || 'bg-emerald-100 text-emerald-600')
+ isSelected ? 'bg-white/20' : (tab.squircleStyle || 'bg-emerald-600 text-white')
  }`}>
  <Icon className="h-4 w-4" />
  </div>

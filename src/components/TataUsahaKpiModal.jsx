@@ -349,7 +349,7 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
 	<div
 	role="tablist"
 	aria-label="Filter kategori absensi"
-	className="inline-flex items-center gap-1.5 rounded-2xl border-2 border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/80 p-1 dark:bg-emerald-950/40 overflow-x-auto no-scrollbar max-w-full shadow-2xs"
+	className="inline-flex items-center gap-1.5 rounded-2xl border-2 border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-1 dark:bg-emerald-950/40 overflow-x-auto no-scrollbar max-w-full shadow-2xs"
 	>
 	{config.tabs.map((tab) => {
 	const isActive = activeTab === tab.id
@@ -375,7 +375,7 @@ export default function TataUsahaKpiModal({ type, isOpen, onClose, initialTab = 
 
  {/* TOTAL SISWA: Dropdown Filter Bar (Kelas & Orang Tua) */}
  {type === 'total_siswa' && (
- <div className="space-y-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-emerald-50/40 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+ <div className="space-y-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
  {/* 1. Dropdown Kelas / Rombel */}
  <div>

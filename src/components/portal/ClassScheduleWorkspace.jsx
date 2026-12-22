@@ -86,7 +86,7 @@ const getSubjectStyleMeta = (subjectName = '', index = 0) => {
  return {
  category: "Al-Qur'an & Tahfizh",
  color: 'success',
- badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60',
+ badgeBg: 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60',
  pillColor: 'text-emerald-700 dark:text-emerald-300',
  accentColor: '#059669',
  borderLeft: 'border-l-emerald-600',
@@ -96,7 +96,7 @@ const getSubjectStyleMeta = (subjectName = '', index = 0) => {
  return {
  category: 'Bahasa & Sastra',
  color: 'danger',
- badgeBg: 'bg-rose-50 text-rose-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-emerald-800/60',
+ badgeBg: 'bg-rose-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-emerald-800/60',
  pillColor: 'text-rose-700 dark:text-rose-300',
  accentColor: '#E11D48',
  borderLeft: 'border-l-rose-600',
@@ -106,7 +106,7 @@ const getSubjectStyleMeta = (subjectName = '', index = 0) => {
  return {
  category: 'Sains & Matematika',
  color: 'primary',
- badgeBg: 'bg-sky-50 text-sky-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 dark:border-emerald-800/60',
+ badgeBg: 'bg-sky-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 dark:border-emerald-800/60',
  pillColor: 'text-sky-700 dark:text-sky-300',
  accentColor: '#0284C7',
  borderLeft: 'border-l-sky-600',
@@ -116,7 +116,7 @@ const getSubjectStyleMeta = (subjectName = '', index = 0) => {
  return {
  category: 'Dirasah Islamiyah & Sosial',
  color: 'secondary',
- badgeBg: 'bg-indigo-50 text-indigo-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-emerald-800/60',
+ badgeBg: 'bg-indigo-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-emerald-800/60',
  pillColor: 'text-indigo-700 dark:text-indigo-300',
  accentColor: '#4F46E5',
  borderLeft: 'border-l-indigo-600',
@@ -126,7 +126,7 @@ const getSubjectStyleMeta = (subjectName = '', index = 0) => {
  return {
  category: 'Kegiatan & Istirahat',
  color: 'warning',
- badgeBg: 'bg-amber-50 text-amber-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/60 dark:text-amber-300 dark:border-emerald-800/60',
+ badgeBg: 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/60 dark:text-amber-300 dark:border-emerald-800/60',
  pillColor: 'text-amber-700 dark:text-amber-300',
  accentColor: '#D97706',
  borderLeft: 'border-l-amber-500',
@@ -134,9 +134,9 @@ const getSubjectStyleMeta = (subjectName = '', index = 0) => {
  }
 
  const defaultPalettes = [
- { category: 'Umum', color: 'success', badgeBg: 'bg-teal-50 text-teal-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/60 dark:text-teal-300 dark:border-emerald-800/60', accentColor: '#0D9488', borderLeft: 'border-l-teal-600' },
- { category: 'Akademik', color: 'primary', badgeBg: 'bg-blue-50 text-blue-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/60 dark:text-blue-300 dark:border-emerald-800/60', accentColor: '#2563EB', borderLeft: 'border-l-blue-600' },
- { category: 'Pengembangan', color: 'secondary', badgeBg: 'bg-purple-50 text-purple-700 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/60 dark:text-purple-300 dark:border-emerald-800/60', accentColor: '#7C3AED', borderLeft: 'border-l-purple-600' },
+ { category: 'Umum', color: 'success', badgeBg: 'bg-teal-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/60 dark:text-teal-300 dark:border-emerald-800/60', accentColor: '#0D9488', borderLeft: 'border-l-teal-600' },
+ { category: 'Akademik', color: 'primary', badgeBg: 'bg-blue-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/60 dark:text-blue-300 dark:border-emerald-800/60', accentColor: '#2563EB', borderLeft: 'border-l-blue-600' },
+ { category: 'Pengembangan', color: 'secondary', badgeBg: 'bg-purple-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/60 dark:text-purple-300 dark:border-emerald-800/60', accentColor: '#7C3AED', borderLeft: 'border-l-purple-600' },
  ]
  return defaultPalettes[index % defaultPalettes.length]
 }
@@ -440,7 +440,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  Pusat Jadwal Pelajaran & KBM
  </h2>
  <span
- className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]"
+ className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]"
  >
  {activeChild?.academic_year?.name || activeChild?.tahun_ajaran || 'Tahun Ajaran Aktif'}
  </span>
@@ -454,7 +454,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  </div>
 
  {/* 4 Tombol Segmentasi HeroUI Style */}
- <div className="flex items-center gap-1.5 p-1.5 rounded-[22px] bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-300 dark:border-emerald-700/80 overflow-x-auto no-scrollbar shadow-md shadow-emerald-500/10">
+ <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-[22px] bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
  {[
  { id: 'kbm', label: 'Jadwal Harian', icon: CalendarDays, desc: 'Per Hari & Terkini' },
  { id: 'semua', label: 'Semua Jadwal', icon: LayoutGrid, desc: 'Tabel Matriks Mingguan' },
@@ -468,7 +468,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  key={tab.id}
  type="button"
  onClick={() => setActiveWorkspaceMode(tab.id)}
- className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
+ className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
  isSel
  ? 'bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-600 dark:text-white shadow-sm ring-2 ring-emerald-500/25 scale-[1.01]'
  : 'text-slate-600 hover:text-slate-900 hover:bg-white/80 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-700/60 font-bold'
@@ -533,7 +533,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  {/* Row 1: Sub-mode (Hari Ini vs Mingguan) + Quick Today Button */}
  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4">
  <div className="flex items-center gap-2">
- <div className="flex items-center gap-1 p-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-700/80">
+ <div className="flex items-center gap-1 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-700/80">
  <button
  type="button"
  onClick={() => {
@@ -624,7 +624,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  isSel
  ? 'bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-600 dark:text-white border-emerald-200/80 dark:border-emerald-800/60 shadow-sm scale-[1.02]'
  : isToday
- ? 'bg-emerald-50/80 border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-300'
+ ? 'bg-[#F2FBF7] border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-300'
  : 'bg-slate-50 border-emerald-200/80 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-800 dark:border-emerald-700/80 dark:text-slate-300'
  }`}
  >
@@ -655,7 +655,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs transition-all border cursor-pointer font-bold ${
  selectedSubject === 'all'
  ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
- : 'bg-emerald-50 text-emerald-800 border-emerald-200/80 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80'
+ : 'bg-[#F2FBF7] text-emerald-800 border-emerald-200/80 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80'
  }`}
  onClick={() => setSelectedSubject('all')}
  >
@@ -671,7 +671,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs transition-all border cursor-pointer font-bold ${
  isSel
  ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
- : 'bg-emerald-50 text-emerald-800 border-emerald-200/80 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80'
+ : 'bg-[#F2FBF7] text-emerald-800 border-emerald-200/80 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/80'
  }`}
  onClick={() => setSelectedSubject(sub)}
  >
@@ -737,7 +737,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  </div>
 
  <div className="flex items-center gap-2">
- <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-black text-xs">
+ <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-black text-xs">
  Pemantauan Langsung
  </span>
  </div>
@@ -785,9 +785,11 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
 
  {/* Kartu Sesi HeroUI Style */}
  <div
- isPressable
- onPress={() => openSessionDetail(item)}
- className={`w-full border-2 transition-all duration-200 rounded-xl overflow-hidden text-left ${
+ role="button"
+ tabIndex={0}
+ onClick={() => openSessionDetail(item)}
+ onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSessionDetail(item) } }}
+ className={`w-full cursor-pointer border-2 transition-all duration-200 rounded-xl overflow-hidden text-left ${
  isCurrent
  ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] dark:border-emerald-800/60 dark:from-emerald-950/60 dark:to-slate-900 shadow-sm ring-2 ring-emerald-500/20'
  : isPast
@@ -800,13 +802,13 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  <div className="min-w-0 space-y-1">
  {/* Waktu & Status Badge */}
  <div className="flex flex-wrap items-center gap-2">
- <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/40 text-xs font-black text-emerald-700 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80">
- <Clock className="h-3 w-3 text-emerald-600" />
+ <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-600 dark:bg-emerald-950/40 text-xs font-black text-white dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80">
+ <Clock className="h-3 w-3 text-white" />
  <span>{timeStart} - {timeEnd} WIB</span>
  </span>
 
  {isCurrent && (
- <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-black text-[10px] animate-pulse">
+ <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-black text-[10px] animate-pulse">
  <span className="flex items-center gap-1">
  <Radio className="h-3 w-3" />
  <span>SEDANG BERLANGSUNG (LIVE)</span>
@@ -814,12 +816,12 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  </span>
  )}
  {isPast && (
- <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-bold text-[10px]">
+ <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-bold text-[10px]">
  Selesai
  </span>
  )}
  {!isCurrent && !isPast && (
- <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-bold text-[10px]">
+ <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-bold text-[10px]">
  Akan Datang
  </span>
  )}
@@ -868,21 +870,21 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  {att ? (
  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg font-black text-xs ${
  att.status === 'hadir'
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
  : att.status === 'sakit'
- ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'
+ ? 'bg-sky-600 text-white dark:bg-sky-950 dark:text-sky-300'
  : att.status === 'izin'
- ? 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300'
+ ? 'bg-indigo-600 text-white dark:bg-indigo-950 dark:text-indigo-300'
  : att.status === 'terlambat'
- ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
- : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
+ ? 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300'
+ : 'bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300'
  }`}>
  <CheckCircle2 className="h-3.5 w-3.5" />
  <span>{att.status_label || att.status?.toUpperCase()}</span>
  {att.arrival_time ? ` (${att.arrival_time} WIB)` : ''}
  </span>
  ) : (
- <span className="text-slate-400 font-semibold text-xs bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-md">
+ <span className="text-slate-400 font-semibold text-xs bg-[#F2FBF7] dark:bg-emerald-950/40 px-2 py-0.5 rounded-md">
  Belum Dicatat Guru
  </span>
  )}
@@ -890,7 +892,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
 
  {/* Section Catatan Jurnal Pembelajaran Guru */}
  {journal && (journal.topic || journal.learning_material || journal.meeting_notes) && (
- <div className="mt-2.5 rounded-xl bg-teal-50/70 p-3 text-xs border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/30 dark:border-emerald-800/60">
+ <div className="mt-2.5 rounded-xl bg-[#F2FBF7] p-3 text-xs border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/30 dark:border-emerald-800/60">
  <div className="flex items-center justify-between gap-2 mb-1">
  <span className="text-[10px] font-black uppercase text-teal-800 dark:text-teal-300 flex items-center gap-1">
  <BookMarked className="h-3 w-3" />
@@ -922,7 +924,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  <div className="py-14 px-4 text-center max-w-lg mx-auto space-y-4">
  {(kbmViewMode === 'today' ? (todayDayIndex === 0 || todayDayIndex === 6) : (Number(selectedDay) === 0 || Number(selectedDay) === 6)) && !search && selectedSubject === 'all' ? (
  <>
- <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-[#F2FBF7] text-amber-600 dark:bg-amber-950/40 dark:text-amber-400 border border-emerald-200/80 dark:border-emerald-800/60">
  <CalendarDays className="h-7 w-7" />
  </div>
  <div className="space-y-1">
@@ -964,7 +966,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  </>
  ) : (
  <>
- <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-slate-400 dark:bg-emerald-950/40">
+ <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#F2FBF7] text-slate-400 dark:bg-emerald-950/40">
  <CalendarDays className="h-6 w-6" />
  </div>
  <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
@@ -1017,7 +1019,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
  Matriks Semua Jadwal Pelajaran
  </h3>
- <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]">
+ <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]">
  Senin – Ahad
  </span>
  </div>
@@ -1053,7 +1055,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
           variant="outline"
           onClick={handlePrintAllSchedule}
           isPending={isPrintingMatrix}
-          className="inline-flex items-center gap-1.5 font-bold text-xs border border-emerald-200/80 dark:border-emerald-800/60 bg-indigo-50 text-indigo-700 hover:bg-indigo-100/90 dark:border-emerald-800/60 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 shadow-xs shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-1.5 font-bold text-xs border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-indigo-700 hover:bg-indigo-100/90 dark:border-emerald-800/60 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 shadow-xs shrink-0 cursor-pointer"
  >
  <Printer className="h-4 w-4 shrink-0" />
  <span>Cetak Semua Jadwal</span>
@@ -1069,7 +1071,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  {/* Table Header */}
  <thead className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 border-b-2 border-emerald-200/90 text-xs font-bold uppercase tracking-wider text-emerald-950 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 dark:border-emerald-800/80 dark:text-emerald-300">
  <tr className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 border-b-2 border-emerald-200/90">
- <th className="sticky left-0 z-20 bg-emerald-100/95 dark:bg-emerald-950/95 px-3 py-3 text-center text-xs font-black text-emerald-950 dark:text-emerald-200 w-28 border-r border-emerald-200/80 dark:border-emerald-800/80">
+ <th className="sticky left-0 z-20 bg-[#F2FBF7] dark:bg-emerald-950/95 px-3 py-3 text-center text-xs font-black text-emerald-950 dark:text-emerald-200 w-28 border-r border-emerald-200/80 dark:border-emerald-800/80">
  Waktu Sesi
  </th>
  {DAYS.map((day) => (
@@ -1105,10 +1107,10 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  key={slot.key || sIdx}
  className={`transition-colors ${
  isBreakSlot
- ? 'bg-amber-50/40 dark:bg-amber-950/20'
+ ? 'bg-[#F2FBF7] dark:bg-amber-950/20'
  : sIdx % 2 === 0
  ? 'bg-white dark:bg-[#1B2433]'
- : 'bg-emerald-50/20 dark:bg-slate-800/30'
+ : 'bg-[#F2FBF7] dark:bg-slate-800/30'
  } hover:bg-emerald-50/50 dark:hover:bg-emerald-950/30`}
  >
  {/* Kolom Slot Waktu (Sticky Left) */}
@@ -1142,7 +1144,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  key={day.id}
  className="px-2 py-2 text-center border-r border-emerald-100/70 dark:border-emerald-800/60 last:border-r-0"
  >
- <span className="inline-block px-2 py-0.5 rounded-md bg-amber-100/70 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 text-[10px] font-black">
+ <span className="inline-block px-2 py-0.5 rounded-md bg-amber-500 text-white dark:bg-amber-950/60 dark:text-amber-300 text-[10px] font-black">
  {slot.start === '11:30' ? 'Ishoma' : 'Istirahat'}
  </span>
  </td>
@@ -1179,7 +1181,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  onClick={() => openSessionDetail(session)}
  className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer group hover:scale-[1.02] hover:shadow-sm ${
  isMatchHighlight
- ? 'ring-2 ring-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 border-slate-400'
+ ? 'ring-2 ring-emerald-500 bg-[#F2FBF7] dark:bg-emerald-950/60 border-slate-400'
  : `${style.bg} ${style.border}`
  }`}
  >
@@ -1291,7 +1293,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  className="border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-800/40 rounded-xl p-4 shadow-2xs hover:border-emerald-300 dark:hover:border-emerald-700 transition-all"
  >
  <div className="flex items-center justify-between gap-2">
- <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-black uppercase">
+ <span className="px-2 py-0.5 rounded-md bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-black uppercase">
  {exam.exam_category?.name || exam.category || '-'}
  </span>
  <span className="text-xs font-bold text-slate-500">
@@ -1343,7 +1345,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  <div className="p-5 space-y-4">
  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4">
  <div className="flex items-center gap-2">
- <span className="p-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 inline-flex">
+ <span className="p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 inline-flex">
  {[
  { id: 'monthly', label: 'Bulanan (4 Pekan)' },
  { id: 'semester', label: 'Semester (20 Pekan)' },
@@ -1390,7 +1392,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  <td className="py-3 px-4 text-center font-bold text-slate-700 dark:text-slate-300">{item.monthly} JP</td>
  <td className="py-3 px-4 text-center font-black text-emerald-600 dark:text-emerald-400">{item.semester} JP</td>
  <td className="py-3 px-4 text-center">
- <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]">
+ <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80 font-extrabold text-[10px]">
  Aktif
  </span>
  </td>
@@ -1446,7 +1448,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  </div>
 
  {/* Section Presensi Siswa */}
- <div className="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2">
+ <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2">
  <div className="flex items-center justify-between">
  <span className="font-black text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5">
  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
@@ -1472,7 +1474,7 @@ export default function ClassScheduleWorkspace({ schedules = [], loading = false
  </div>
 
  {/* Section Jurnal KBM Guru */}
- <div className="p-4 rounded-xl bg-teal-50/60 dark:bg-teal-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2">
+ <div className="p-4 rounded-xl bg-[#F2FBF7] dark:bg-teal-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2">
  <div className="flex items-center justify-between">
  <span className="font-black text-teal-900 dark:text-teal-200 flex items-center gap-1.5">
  <BookMarked className="h-4 w-4 text-teal-600" />

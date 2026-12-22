@@ -75,7 +75,7 @@ const MODERN_CARD_TONES = {
     card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-emerald-400 dark:border-emerald-700/50 dark:from-emerald-950/40 dark:via-teal-950/20 dark:to-slate-900',
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: 'bg-slate-100 border border-emerald-200/70 text-slate-700 shadow-xs dark:bg-slate-800 dark:border-emerald-800/60 dark:text-slate-300',
-    tag: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300',
+    tag: 'bg-emerald-600 text-white dark:bg-emerald-900/60 dark:text-emerald-300',
     title: 'text-emerald-700 dark:text-emerald-400',
     val: 'text-emerald-700 dark:text-emerald-300',
     sub: 'text-emerald-600/80 dark:text-emerald-400/80',
@@ -85,7 +85,7 @@ const MODERN_CARD_TONES = {
     card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-sky-400 dark:border-sky-700/50 dark:from-sky-950/40 dark:via-cyan-950/20 dark:to-slate-900',
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-white dark:bg-[#1B2433] shadow-sky-500/30',
-    tag: 'bg-sky-100 text-sky-700 dark:bg-sky-900/60 dark:text-sky-300',
+    tag: 'bg-sky-600 text-white dark:bg-sky-900/60 dark:text-sky-300',
     title: 'text-sky-700 dark:text-sky-400',
     val: 'text-sky-700 dark:text-sky-300',
     sub: 'text-sky-600/80 dark:text-sky-400/80',
@@ -95,7 +95,7 @@ const MODERN_CARD_TONES = {
     card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-blue-400 dark:border-blue-700/50 dark:from-blue-950/40 dark:via-indigo-950/20 dark:to-slate-900',
     glow: 'bg-blue-400/20 group-hover:bg-blue-400/30',
     iconBox: 'bg-slate-100 border border-emerald-200/70 text-slate-700 dark:bg-slate-800 dark:border-emerald-800/60 dark:text-slate-300 shadow-sm',
-    tag: 'bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300',
+    tag: 'bg-sky-600 text-white dark:bg-blue-900/60 dark:text-blue-300',
     title: 'text-blue-700 dark:text-blue-400',
     val: 'text-blue-700 dark:text-blue-300',
     sub: 'text-blue-600/80 dark:text-blue-400/80',
@@ -105,7 +105,7 @@ const MODERN_CARD_TONES = {
     card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-purple-400 dark:border-purple-700/50 dark:from-purple-950/40 dark:via-fuchsia-950/20 dark:to-slate-900',
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: 'bg-white dark:bg-[#1B2433] shadow-sm',
-    tag: 'bg-purple-100 text-purple-700 dark:bg-purple-900/60 dark:text-purple-300',
+    tag: 'bg-violet-600 text-white dark:bg-purple-900/60 dark:text-purple-300',
     title: 'text-purple-700 dark:text-purple-400',
     val: 'text-purple-700 dark:text-purple-300',
     sub: 'text-purple-600/80 dark:text-purple-400/80',
@@ -115,7 +115,7 @@ const MODERN_CARD_TONES = {
     card: 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433] hover:border-amber-400 dark:border-amber-700/50 dark:from-amber-950/40 dark:via-orange-950/20 dark:to-slate-900',
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: 'bg-white dark:bg-[#1B2433] shadow-sm',
-    tag: 'bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300',
+    tag: 'bg-amber-500 text-white dark:bg-amber-900/60 dark:text-amber-300',
     title: 'text-amber-700 dark:text-amber-400',
     val: 'text-amber-700 dark:text-amber-300',
     sub: 'text-amber-600/80 dark:text-amber-400/80',
@@ -284,7 +284,7 @@ function HeroUiModalSelect({
                         setIsOpen(false)
                       }}
                       className={`w-full flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition-colors text-left cursor-pointer ${isSelected
-                        ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-bold'
+                        ? 'bg-[#F2FBF7] text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-bold'
                         : 'text-slate-700 hover:bg-slate-100/80 dark:text-slate-200 dark:hover:bg-slate-800/70'
                         }`}
                     >
@@ -443,7 +443,7 @@ function HarmonizedBatchImportModal({ isOpen, onClose, onImportSuccess, notify }
       }
     >
       {/* Download Template Card */}
-      <div className="flex items-center justify-between rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-4 dark:border-emerald-900/60 dark:bg-emerald-950/20">
+      <div className="flex items-center justify-between rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-4 dark:border-emerald-900/60 dark:bg-emerald-950/20">
         <div className="flex items-center gap-3">
           <FileSpreadsheet className="h-8 w-8 text-emerald-600 dark:text-emerald-400 shrink-0" />
           <div>
@@ -468,7 +468,7 @@ function HarmonizedBatchImportModal({ isOpen, onClose, onImportSuccess, notify }
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
         className={`cursor-pointer rounded-xl border-2 border-dashed p-7 text-center transition-all ${dragActive
-          ? 'border-emerald-500 bg-emerald-50/60 dark:border-emerald-400 dark:bg-emerald-950/30'
+          ? 'border-emerald-500 bg-[#F2FBF7] dark:border-emerald-400 dark:bg-emerald-950/30'
           : 'border-emerald-300/80 bg-slate-50/50 hover:bg-emerald-50/30 dark:border-emerald-800/70 dark:bg-slate-900/40'
           }`}
       >
@@ -479,7 +479,7 @@ function HarmonizedBatchImportModal({ isOpen, onClose, onImportSuccess, notify }
           onChange={(e) => e.target.files?.[0] && handleProcessFile(e.target.files[0])}
           className="hidden"
         />
-        <div className="mx-auto flex h-9 w-12 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 mb-3">
+        <div className="mx-auto flex h-9 w-12 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-900/50 dark:text-emerald-300 mb-3">
           <Upload className="h-6 w-6" />
         </div>
         <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
@@ -496,7 +496,7 @@ function HarmonizedBatchImportModal({ isOpen, onClose, onImportSuccess, notify }
           </p>
           <div className="overflow-x-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-md shadow-emerald-500/10">
             <TableRoot className="w-full text-left text-xs">
-              <TableHeader className="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-bold border-b border-emerald-200/80">
+              <TableHeader className="bg-[#F2FBF7] dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-bold border-b border-emerald-200/80">
                 <TableRow>
                   <TableHead className="py-2 px-3">No</TableHead>
                   <TableHead className="py-2 px-3">Kode</TableHead>
@@ -566,7 +566,7 @@ function HarmonizedSaveModal({ isOpen, onClose, onConfirm, isEdit, title, isSubm
         Apakah Anda yakin ingin {isEdit ? 'memperbarui butir pertanyaan' : 'menyimpan butir soal baru'} berikut ke bank soal:
       </p>
 
-      <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+      <div className="rounded-xl border border-emerald-200/80 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/20">
         <p className="text-xs font-black text-emerald-950 dark:text-emerald-100 line-clamp-2">{title || 'Butir Pertanyaan Soal'}</p>
       </div>
     </AppModal>
@@ -590,7 +590,7 @@ function HarmonizedBatchExportModal({
     <AppModal
       isOpen={isOpen}
       onClose={onClose}
-      title={`Export Data ${moduleTitle}`}
+      title={`Ekspor Data ${moduleTitle}`}
       badge="Unduh Data"
       description="Pilih format berkas untuk mengekspor data sesuai filter aktif."
       icon={Download}
@@ -629,7 +629,7 @@ function HarmonizedBatchExportModal({
             type="button"
             onClick={() => setExportFormat(value)}
             className={`rounded-xl border p-4 text-left transition-all duration-200 cursor-pointer ${exportFormat === value
-              ? 'border-emerald-500 bg-emerald-50/70 shadow-sm dark:border-emerald-700 dark:bg-emerald-950/40'
+              ? 'border-emerald-500 bg-[#F2FBF7] shadow-sm dark:border-emerald-700 dark:bg-emerald-950/40'
               : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:border-emerald-800/60 dark:bg-slate-900/40'
               }`}
           >
@@ -645,7 +645,7 @@ function HarmonizedBatchExportModal({
         ))}
       </div>
 
-      <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 dark:bg-amber-950/30 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-300 leading-relaxed">
+      <div className="p-3.5 rounded-xl bg-[#F2FBF7] border border-amber-200/80 dark:bg-amber-950/30 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-300 leading-relaxed">
         <p className="font-bold flex items-center gap-1.5 mb-0.5">
           <Sparkles className="size-3.5 text-amber-600 dark:text-amber-400" />
           Filter Ekspor Aktif
@@ -697,7 +697,7 @@ function HarmonizedDeleteModal({ isOpen, onClose, onConfirm, title, isSubmitting
         Apakah Anda yakin ingin menghapus butir soal berikut dari bank soal? Soal yang dihapus tidak akan muncul pada paket ujian berikutnya.
       </p>
 
-      <div className="rounded-xl border border-rose-200/80 bg-rose-50/50 p-3.5 dark:border-rose-800/60 dark:bg-rose-950/20">
+      <div className="rounded-xl border border-rose-200/80 bg-[#F2FBF7] p-3.5 dark:border-rose-800/60 dark:bg-rose-950/20">
         <p className="text-xs font-black text-rose-950 dark:text-rose-100 line-clamp-2">{title || 'Butir Pertanyaan Soal'}</p>
       </div>
     </AppModal>
@@ -1507,9 +1507,9 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
         'Bank Soal'
       )
       setIsExportModalOpen(false)
-      notify('Export Berhasil', `Berkas Bank Soal .${format.toUpperCase()} berhasil diunduh.`, 'success')
+      notify('Ekspor Berhasil', `Berkas Bank Soal .${format.toUpperCase()} berhasil diunduh.`, 'success')
     } catch (err) {
-      notify('Gagal Export', err?.message || 'Terjadi kesalahan saat menyiapkan berkas ekspor.', 'error')
+      notify('Gagal Ekspor', err?.message || 'Terjadi kesalahan saat menyiapkan berkas ekspor.', 'error')
     } finally {
       setIsExporting(false)
     }
@@ -1535,19 +1535,19 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
       case 'pg':
       case 'pilihan_ganda':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shadow-2xs">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shadow-2xs">
             <CheckSquare className="w-3.5 h-3.5" /> Pilihan Ganda
           </span>
         )
       case 'pilihan_ganda_kompleks':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300 border border-teal-200 dark:border-teal-800 shadow-2xs">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-teal-600 text-white dark:bg-teal-950/60 dark:text-teal-300 border border-teal-200 dark:border-teal-800 shadow-2xs">
             <CheckSquare className="w-3.5 h-3.5" /> PG Kompleks
           </span>
         )
       case 'isian_singkat':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-100 text-cyan-800 dark:bg-cyan-950/60 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800 shadow-2xs">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-600 text-white dark:bg-cyan-950/60 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800 shadow-2xs">
             <FileText className="w-3.5 h-3.5" /> Isian Singkat
           </span>
         )
@@ -1555,19 +1555,19 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
       case 'essay':
       case 'uraian':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200 dark:border-purple-800 shadow-2xs">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-violet-600 text-white dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200 dark:border-purple-800 shadow-2xs">
             <FileText className="w-3.5 h-3.5" /> Esai / Uraian
           </span>
         )
       case 'benar_salah':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800 shadow-2xs">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-sky-600 text-white dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800 shadow-2xs">
             <ToggleLeft className="w-3.5 h-3.5" /> Benar / Salah
           </span>
         )
       case 'menjodohkan':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800 shadow-2xs">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500 text-white dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800 shadow-2xs">
             <GitCommit className="w-3.5 h-3.5" /> Menjodohkan
           </span>
         )
@@ -1583,11 +1583,11 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
   const getKesulitanBadge = (level) => {
     switch (String(level || '').toLowerCase()) {
       case 'mudah':
-        return <span className="px-2 py-0.5 text-xs rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-bold">Mudah</span>
+        return <span className="px-2 py-0.5 text-xs rounded-md bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300 font-bold">Mudah</span>
       case 'sedang':
-        return <span className="px-2 py-0.5 text-xs rounded-md bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300 font-bold">Sedang</span>
+        return <span className="px-2 py-0.5 text-xs rounded-md bg-amber-500 text-white dark:bg-amber-950/50 dark:text-amber-300 font-bold">Sedang</span>
       case 'sulit':
-        return <span className="px-2 py-0.5 text-xs rounded-md bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300 font-bold">Sulit</span>
+        return <span className="px-2 py-0.5 text-xs rounded-md bg-rose-600 text-white dark:bg-rose-950/50 dark:text-rose-300 font-bold">Sulit</span>
       default:
         return <span className="px-2 py-0.5 text-xs rounded-md bg-slate-100 text-slate-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-semibold">{level || '-'}</span>
     }
@@ -1658,7 +1658,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
           <div className="font-bold text-xs text-slate-800 dark:text-slate-200 truncate max-w-xs flex items-center gap-1.5">
             <span className="truncate">{item?.kisi_kisi?.judul_kisi || 'Umum'}</span>
             {item?.kisi_kisi?.kelas && (
-              <span className="inline-flex shrink-0 items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+              <span className="inline-flex shrink-0 items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
                 {item.kisi_kisi.kelas}
               </span>
             )}
@@ -1696,7 +1696,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
             handleToggleStatus(item)
           }}
           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold transition-all shadow-2xs ${item?.status
-            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+            ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
             : 'bg-slate-100 text-slate-600 dark:bg-sky-950/60 dark:text-sky-300'
             }`}
         >
@@ -1758,7 +1758,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
           />
           <ModernKpiCard
             icon={FileText}
-            label="Essay / Esai"
+            label="Esai / Uraian"
             value={stats.total_esai}
             tag="Esai Uraian"
             subtext="Rubrik & Penskoran"
@@ -1780,7 +1780,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
             icon={GitCommit}
             label="Menjodohkan"
             value={stats.total_menjodohkan}
-            tag="Matching"
+            tag="Pasangan"
             subtext="Pasangan Item"
             tone="amber"
             active={filters.tipe_soal === 'menjodohkan'}
@@ -1833,9 +1833,9 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                 onPrint={() => setIsPrintModalOpen(true)}
                 printLabel="Cetak & PDF"
                 onImport={() => setImportOpen(true)}
-                importLabel="Import Data"
+                importLabel="Impor Data"
                 onExport={() => setIsExportModalOpen(true)}
-                exportLabel="Export Data"
+                exportLabel="Ekspor Data"
                 onAdd={() => handleOpenModal()}
                 addLabel="Tambah Soal Baru"
               />
@@ -1945,7 +1945,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                   options={[
                     { value: '', label: 'Semua Tipe Soal' },
                     { value: 'pg', label: 'Pilihan Ganda' },
-                    { value: 'esai', label: 'Essay / Esai' },
+                    { value: 'esai', label: 'Esai / Uraian' },
                     { value: 'benar_salah', label: 'Benar / Salah' },
                     { value: 'menjodohkan', label: 'Menjodohkan' },
                   ]}
@@ -1978,11 +1978,11 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                     setFilters({ mata_pelajaran_id: '', kisi_kisi_id: '', kelas_id: '', tipe_soal: '', tingkat_kesulitan: '', status: '' })
                     setPage(1)
                   }}
-                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50/90 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/60 dark:hover:bg-rose-900/80 px-3.5 text-xs font-bold text-rose-700 dark:text-rose-300 transition-all cursor-pointer shrink-0 shadow-2xs hover:scale-102 active:scale-98 self-end xl:self-center"
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-rose-300 bg-[#F2FBF7] hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/60 dark:hover:bg-rose-900/80 px-3.5 text-xs font-bold text-rose-700 dark:text-rose-300 transition-all cursor-pointer shrink-0 shadow-2xs hover:scale-102 active:scale-98 self-end xl:self-center"
                   title="Reset Semua Filter"
                 >
                   <RotateCcw className="size-3.5 text-rose-600 dark:text-rose-400" />
-                  <span>Reset Filter</span>
+                  <span>Atur Ulang Filter</span>
                 </button>
               )}
             </div>
@@ -2055,7 +2055,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                   <span className="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100">
                     Paket Soal per Kisi-kisi &amp; Mapel
                   </span>
-                  <span className="rounded-full bg-emerald-200/70 dark:bg-emerald-900/60 px-2 py-0.5 text-xs font-black text-emerald-800 dark:text-emerald-300">
+                  <span className="rounded-full bg-emerald-600 dark:bg-emerald-900/60 px-2 py-0.5 text-xs font-black text-white dark:text-emerald-300">
                     {groupedData.length} Paket
                   </span>
                 </div>
@@ -2086,8 +2086,8 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                   <p className="text-xs font-semibold">Memuat paket kisi-kisi dan butir soal...</p>
                 </div>
               ) : groupedData.length === 0 ? (
-                <div className="py-16 text-center text-slate-400 rounded-xl border-2 border-dashed border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/20 dark:bg-emerald-950/10">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 mb-3">
+                <div className="py-16 text-center text-slate-400 rounded-xl border-2 border-dashed border-emerald-200 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/10">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 text-emerald-600 mb-3">
                     <HelpCircle className="h-7 w-7" />
                   </div>
                   <p className="text-sm font-bold text-slate-700 dark:text-slate-200">Belum Ada Paket Kisi-kisi &amp; Soal</p>
@@ -2139,7 +2139,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                                   </span>
                                 )}
                                 {group.jenis_ujian && (
-                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-extrabold uppercase bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300">
                                     {group.jenis_ujian}
                                   </span>
                                 )}
@@ -2209,7 +2209,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                                 e.stopPropagation()
                                 toggleGroup(groupKey)
                               }}
-                              className="size-8 rounded-xl bg-emerald-100/70 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 flex items-center justify-center hover:bg-emerald-200/80 dark:hover:bg-emerald-900 transition-colors"
+                              className="size-8 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 flex items-center justify-center hover:bg-emerald-200/80 dark:hover:bg-emerald-900 transition-colors"
                               title={isExpanded ? 'Tutup Detail Soal' : 'Lihat Butir Soal'}
                             >
                               {isExpanded ? <ChevronUp className="h-4.5 w-4.5" /> : <ChevronDown className="h-4.5 w-4.5" />}
@@ -2222,8 +2222,8 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                       {isExpanded && (
                         <div>
                           {group.items.length === 0 ? (
-                            <div className="p-8 text-center bg-emerald-50/20 dark:bg-emerald-950/10">
-                              <div className="mx-auto flex h-9 w-11 items-center justify-center rounded-xl bg-emerald-100/70 dark:bg-emerald-900/40 text-emerald-700 mb-2">
+                            <div className="p-8 text-center bg-[#F2FBF7] dark:bg-emerald-950/10">
+                              <div className="mx-auto flex h-9 w-11 items-center justify-center rounded-xl bg-[#F2FBF7] dark:bg-emerald-900/40 text-emerald-700 mb-2">
                                 <FileText className="h-5 w-5" />
                               </div>
                               <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
@@ -2311,7 +2311,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                                           type="button"
                                           onClick={() => handleToggleStatus(item)}
                                           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold transition-all shadow-2xs ${item.status
-                                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                                            ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
                                             : 'bg-slate-100 text-slate-600 dark:bg-sky-950/60 dark:text-sky-300'
                                             }`}
                                         >
@@ -2423,7 +2423,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
           }}
         />
 
-        {/* Harmonized Batch Import Modal */}
+        {/* Harmonized Impor Massal Modal */}
         <HarmonizedBatchImportModal
           isOpen={importOpen}
           onClose={() => setImportOpen(false)}
@@ -2477,7 +2477,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                     setShowRowDetailModal(false)
                     handleDeletePrompt(rowDetailItem)
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800 text-xs font-bold hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F2FBF7] dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800 text-xs font-bold hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   Hapus
@@ -2501,7 +2501,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
               <div className="flex flex-wrap gap-2">
                 {getTipeBadge(rowDetailItem.tipe_soal)}
                 {getKesulitanBadge(rowDetailItem.tingkat_kesulitan)}
-                <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${rowDetailItem.status ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800' : 'bg-slate-100 text-slate-600 dark:bg-sky-950/60 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60'
+                <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${rowDetailItem.status ? 'bg-emerald-600 text-white dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800' : 'bg-slate-100 text-slate-600 dark:bg-sky-950/60 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60'
                   }`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${rowDetailItem.status ? 'bg-emerald-500' : 'bg-slate-400'}`} />
                   {rowDetailItem.status ? 'Aktif' : 'Non-Aktif'}
@@ -2509,7 +2509,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
-                <div className="bg-emerald-50/80 dark:bg-emerald-950/30 rounded-xl p-3 border border-emerald-100 dark:border-emerald-900/40">
+                <div className="bg-[#F2FBF7] dark:bg-emerald-950/30 rounded-xl p-3 border border-emerald-100 dark:border-emerald-900/40">
                   <p className="text-[10px] font-black text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">Poin Bobot</p>
                   <p className="text-base font-black text-emerald-800 dark:text-emerald-300 mt-0.5 tabular-nums">{rowDetailItem.poin} Poin</p>
                 </div>
@@ -2518,7 +2518,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                   <p className="text-xs font-bold text-slate-800 dark:text-white mt-0.5 line-clamp-1">{rowDetailItem.kisi_kisi?.judul_kisi || 'Umum'}</p>
                 </div>
                 {rowDetailItem.kunci_jawaban && (
-                  <div className="bg-blue-50/80 dark:bg-blue-950/30 rounded-xl p-3 col-span-2 border border-blue-100 dark:border-blue-900/40">
+                  <div className="bg-[#F2FBF7] dark:bg-blue-950/30 rounded-xl p-3 col-span-2 border border-blue-100 dark:border-blue-900/40">
                     <p className="text-[10px] font-black text-blue-700 dark:text-blue-400 uppercase tracking-wider">Kunci Jawaban</p>
                     <p className="text-xs font-bold text-blue-900 dark:text-blue-200 mt-0.5">{rowDetailItem.kunci_jawaban}</p>
                   </div>
@@ -2533,7 +2533,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
               )}
 
               {rowDetailItem.pembahasan && (
-                <div className="bg-purple-50/80 dark:bg-purple-950/30 rounded-xl p-3 border border-purple-100 dark:border-purple-900/40">
+                <div className="bg-[#F2FBF7] dark:bg-purple-950/30 rounded-xl p-3 border border-purple-100 dark:border-purple-900/40">
                   <p className="text-[10px] font-black text-purple-700 dark:text-purple-400 uppercase tracking-wider mb-1">Pembahasan &amp; Keterangan</p>
                   <p className="text-xs font-medium text-slate-700 dark:text-slate-300 leading-relaxed line-clamp-4">{rowDetailItem.pembahasan}</p>
                 </div>
@@ -2580,7 +2580,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                     <h4 className="text-xs font-black text-slate-800 dark:text-white uppercase tracking-wider">
                       {editingModalQuestionId ? 'Mengubah Soal Terpilih' : `Mengisi Butir Soal #${modalSessionQuestions.length + 1}`}
                     </h4>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
                       {formData.tipe_soal.toUpperCase()}
                     </span>
                   </div>
@@ -2612,7 +2612,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
 
             {/* Notification Banner when in Edit Mode */}
             {editingModalQuestionId && (
-              <div className="p-3 bg-amber-50 border border-amber-200 dark:bg-amber-950/40 dark:border-amber-800 rounded-xl flex items-center justify-between text-xs text-amber-800 dark:text-amber-300 font-bold">
+              <div className="p-3 bg-[#F2FBF7] border border-amber-200 dark:bg-amber-950/40 dark:border-amber-800 rounded-xl flex items-center justify-between text-xs text-amber-800 dark:text-amber-300 font-bold">
                 <span>Anda sedang mengubah butir pertanyaan terpilih dari tabel di bawah.</span>
                 <button
                   type="button"
@@ -2664,7 +2664,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
                 {[
                   { id: 'pg', label: 'Pilihan Ganda', icon: CheckSquare },
-                  { id: 'esai', label: 'Essay / Esai', icon: FileText },
+                  { id: 'esai', label: 'Esai / Uraian', icon: FileText },
                   { id: 'benar_salah', label: 'Benar / Salah', icon: ToggleLeft },
                   { id: 'menjodohkan', label: 'Menjodohkan', icon: GitCommit },
                 ].map((t) => {
@@ -2676,7 +2676,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                       type="button"
                       onClick={() => handleTypeChange(t.id)}
                       className={`flex items-center gap-2 p-3 rounded-xl border text-left text-xs font-bold transition-all ${isSelected
-                        ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 ring-2 ring-emerald-500'
+                        ? 'border-emerald-500 bg-[#F2FBF7] dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 ring-2 ring-emerald-500'
                         : 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
                         }`}
                     >
@@ -2706,7 +2706,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
             {/* DYNAMIC FORM SECTION BASED ON TIPE_SOAL */}
             {/* 1. PILIHAN GANDA */}
             {formData.tipe_soal === 'pg' && (
-              <div className="bg-emerald-50/60 dark:bg-emerald-950/20 p-4.5 rounded-xl border border-emerald-200/80 dark:border-emerald-900/50 space-y-3">
+              <div className="bg-[#F2FBF7] dark:bg-emerald-950/20 p-4.5 rounded-xl border border-emerald-200/80 dark:border-emerald-900/50 space-y-3">
                 <h4 className="text-xs font-black text-[#0E5C44] dark:text-emerald-300 uppercase tracking-wider">
                   Opsi Jawaban &amp; Kunci Pilihan Ganda
                 </h4>
@@ -2751,7 +2751,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
 
             {/* 2. ESSAY */}
             {formData.tipe_soal === 'esai' && (
-              <div className="bg-purple-50/60 dark:bg-purple-950/20 p-4.5 rounded-xl border border-purple-200/80 dark:border-purple-900/50 space-y-2">
+              <div className="bg-[#F2FBF7] dark:bg-purple-950/20 p-4.5 rounded-xl border border-purple-200/80 dark:border-purple-900/50 space-y-2">
                 <h4 className="text-xs font-black text-purple-800 dark:text-purple-300 uppercase tracking-wider">
                   Kunci Jawaban / Rubrik Penskoran Essay
                 </h4>
@@ -2767,7 +2767,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
 
             {/* 3. BENAR SALAH */}
             {formData.tipe_soal === 'benar_salah' && (
-              <div className="bg-blue-50/60 dark:bg-blue-950/20 p-4.5 rounded-xl border border-blue-200/80 dark:border-blue-900/50 space-y-3">
+              <div className="bg-[#F2FBF7] dark:bg-blue-950/20 p-4.5 rounded-xl border border-blue-200/80 dark:border-blue-900/50 space-y-3">
                 <h4 className="text-xs font-black text-blue-800 dark:text-blue-300 uppercase tracking-wider">
                   Pernyataan Kunci Jawaban
                 </h4>
@@ -2797,7 +2797,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
 
             {/* 4. MENJODOHKAN */}
             {formData.tipe_soal === 'menjodohkan' && (
-              <div className="bg-amber-50/60 dark:bg-amber-950/20 p-4.5 rounded-xl border border-amber-200/80 dark:border-amber-900/50 space-y-3">
+              <div className="bg-[#F2FBF7] dark:bg-amber-950/20 p-4.5 rounded-xl border border-amber-200/80 dark:border-amber-900/50 space-y-3">
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-black text-amber-800 dark:text-amber-300 uppercase tracking-wider">
                     Daftar Pasangan Menjodohkan
@@ -2942,7 +2942,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                       type="button"
                       onClick={() => handleSaveQuestion(true)}
                       disabled={isSubmittingForm}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700 bg-emerald-50/60 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-100 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700 bg-[#F2FBF7] dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-100 transition-all cursor-pointer"
                       title="Simpan butir soal ini dan tutup form modal"
                     >
                       <CheckCircle2 className="w-4 h-4" />
@@ -2999,15 +2999,15 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                   <div className="flex items-center gap-2 flex-wrap">
                     {selectedKisiObj?.jumlah_soal > 0 && (
                       <span className={`text-xs font-extrabold px-2.5 py-1 rounded-full ${modalSessionQuestions.length >= selectedKisiObj.jumlah_soal
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-2 border-emerald-300'
-                        : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-300'
+                        ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 border-2 border-emerald-300'
+                        : 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300 border border-amber-300'
                         }`}>
                         {modalSessionQuestions.length >= selectedKisiObj.jumlah_soal
                           ? 'Target Terpenuhi (100%)'
                           : `Sisa ${selectedKisiObj.jumlah_soal - modalSessionQuestions.length} Soal Lagi`}
                       </span>
                     )}
-                    <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-1 rounded-full border border-emerald-200/60">
+                    <span className="text-xs font-bold text-white dark:text-emerald-400 bg-emerald-600 dark:bg-emerald-950 px-2.5 py-1 rounded-full border border-emerald-200/60">
                       {modalSessionQuestions.length} Tersimpan
                     </span>
                     <button
@@ -3026,7 +3026,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
               {loadingModalQuestions ? (
                 <div className="p-8 text-center rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-800/30">
                   <RefreshCw className="w-5 h-5 animate-spin text-emerald-600 mx-auto mb-2" />
-                  <p className="text-xs text-slate-500 font-medium">Memuat butir soal yang tersimpan dari database...</p>
+                  <p className="text-xs text-slate-500 font-medium">Memuat daftar butir soal...</p>
                 </div>
               ) : modalSessionQuestions.length === 0 ? (
                 <div className="p-6 text-center rounded-xl border border-dashed border-emerald-300 dark:border-emerald-800/60 text-slate-400 text-xs font-medium">
@@ -3049,7 +3049,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                       {modalSessionQuestions.map((q, idx) => (
                         <TableRow
                           key={q.id || idx}
-                          className={`hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors ${editingModalQuestionId === q.id ? 'bg-amber-50/80 dark:bg-amber-950/30' : ''
+                          className={`hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors ${editingModalQuestionId === q.id ? 'bg-[#F2FBF7] dark:bg-amber-950/30' : ''
                             }`}
                         >
                           <TableCell className="py-2.5 px-3 text-center font-bold text-slate-500">{idx + 1}</TableCell>
@@ -3075,7 +3075,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                               <button
                                 type="button"
                                 onClick={() => handleEditModalQuestionRow(q)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-950 dark:text-blue-300 transition cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg bg-[#F2FBF7] text-blue-700 hover:bg-blue-100 dark:bg-blue-950 dark:text-blue-300 transition cursor-pointer"
                                 title="Ubah Pertanyaan Ini"
                               >
                                 <Edit3 className="w-3.5 h-3.5" />
@@ -3084,7 +3084,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                               <button
                                 type="button"
                                 onClick={() => handleDeleteModalQuestionRow(q.id)}
-                                className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-950 dark:text-rose-300 transition cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold rounded-lg bg-[#F2FBF7] text-rose-700 hover:bg-rose-100 dark:bg-rose-950 dark:text-rose-300 transition cursor-pointer"
                                 title="Hapus Pertanyaan Ini"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -3149,7 +3149,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                         <div
                           key={optKey}
                           className={`flex items-center gap-3 p-3 rounded-xl border text-xs ${isKey
-                            ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200 font-bold'
+                            ? 'bg-[#F2FBF7] dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200 font-bold'
                             : 'bg-white dark:bg-slate-900 border-emerald-200/80 dark:border-emerald-800/60 text-slate-700 dark:text-slate-300'
                             }`}
                         >
@@ -3168,14 +3168,14 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                 )}
 
                 {viewingItem.tipe_soal === 'benar_salah' && (
-                  <div className="p-3 bg-emerald-50 dark:bg-emerald-950/30 rounded-xl border border-emerald-200 dark:border-emerald-800 flex items-center justify-between text-xs">
+                  <div className="p-3 bg-[#F2FBF7] dark:bg-emerald-950/30 rounded-xl border border-emerald-200 dark:border-emerald-800 flex items-center justify-between text-xs">
                     <span className="font-bold text-emerald-900 dark:text-emerald-200">Kunci Jawaban Benar/Salah:</span>
                     <span className="px-3 py-1 bg-emerald-600 text-white rounded-xl font-bold">{viewingItem.kunci_jawaban}</span>
                   </div>
                 )}
 
                 {viewingItem.tipe_soal === 'esai' && (
-                  <div className="p-3.5 bg-purple-50 dark:bg-purple-950/30 rounded-xl border border-purple-200 dark:border-purple-800 space-y-1 text-xs">
+                  <div className="p-3.5 bg-[#F2FBF7] dark:bg-purple-950/30 rounded-xl border border-purple-200 dark:border-purple-800 space-y-1 text-xs">
                     <span className="font-bold text-purple-900 dark:text-purple-200 block">Kunci / Rubrik Jawaban:</span>
                     <p className="text-purple-950 dark:text-purple-300 leading-relaxed font-medium">
                       {viewingItem.kunci_jawaban || 'Penilaian manual oleh guru.'}
@@ -3188,7 +3188,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                     <h4 className="text-xs font-black text-amber-700 dark:text-amber-400 uppercase tracking-wider">Pasangan Menjodohkan:</h4>
                     <div className="space-y-1.5">
                       {(viewingItem.pasangan_menjodohkan || []).map((p, idx) => (
-                        <div key={idx} className="flex items-center gap-2 p-2.5 bg-amber-50/60 dark:bg-amber-950/30 rounded-xl border border-amber-200 dark:border-amber-900 text-xs">
+                        <div key={idx} className="flex items-center gap-2 p-2.5 bg-[#F2FBF7] dark:bg-amber-950/30 rounded-xl border border-amber-200 dark:border-amber-900 text-xs">
                           <span className="font-semibold text-slate-800 dark:text-slate-200 w-1/2">{p.kiri}</span>
                           <ArrowRight className="w-4 h-4 text-amber-600 shrink-0" />
                           <span className="font-bold text-emerald-700 dark:text-emerald-400 w-1/2">{p.kanan}</span>
@@ -3199,7 +3199,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                 )}
 
                 {viewingItem.pembahasan && (
-                  <div className="bg-amber-50/40 dark:bg-amber-950/20 p-3.5 rounded-xl border border-amber-200/70 dark:border-amber-900/40 space-y-1 text-xs">
+                  <div className="bg-[#F2FBF7] dark:bg-amber-950/20 p-3.5 rounded-xl border border-amber-200/70 dark:border-amber-900/40 space-y-1 text-xs">
                     <span className="font-black text-amber-800 dark:text-amber-300 block">Pembahasan:</span>
                     <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{viewingItem.pembahasan}</p>
                   </div>
@@ -3209,7 +3209,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
           )}
         </AppModal>
 
-        {/* Harmonized Batch Export Modal */}
+        {/* Harmonized Ekspor Massal Modal */}
         <HarmonizedBatchExportModal
           isOpen={isExportModalOpen}
           onClose={() => setIsExportModalOpen(false)}
@@ -3229,7 +3229,7 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
           const metaMap = {
             all: { title: 'Rincian Total Butir Soal', badge: `${stats.total_soal || allRows.length} Soal` },
             pg: { title: 'Rincian Soal Pilihan Ganda', badge: `${stats.total_pg || 0} Soal` },
-            esai: { title: 'Rincian Soal Essay / Esai', badge: `${stats.total_esai || 0} Soal` },
+            esai: { title: 'Rincian Soal Esai / Uraian', badge: `${stats.total_esai || 0} Soal` },
             benar_salah: { title: 'Rincian Soal Benar / Salah', badge: `${stats.total_benar_salah || 0} Soal` },
             menjodohkan: { title: 'Rincian Soal Menjodohkan', badge: `${stats.total_menjodohkan || 0} Soal` },
           }
@@ -3275,13 +3275,13 @@ export default function LmsBankSoalPage({ embedded = false, hideBreadcrumb = fal
                 {
                   header: 'Tipe',
                   align: 'center',
-                  render: (s) => <span className="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[10px] font-extrabold">{formatTipeLabel(s.tipe_soal)}</span>,
+                  render: (s) => <span className="px-2 py-0.5 rounded-md bg-sky-600 text-white text-[10px] font-extrabold">{formatTipeLabel(s.tipe_soal)}</span>,
                 },
                 {
                   header: 'Status',
                   align: 'center',
                   render: (s) => (
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${s.is_active !== false ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}>
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${s.is_active !== false ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}`}>
                       {s.is_active !== false ? 'Aktif' : 'Nonaktif'}
                     </span>
                   ),

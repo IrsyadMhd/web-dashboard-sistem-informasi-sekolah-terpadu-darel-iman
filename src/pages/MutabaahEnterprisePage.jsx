@@ -369,8 +369,8 @@ const MODERN_KPI_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -385,8 +385,8 @@ const MODERN_KPI_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -401,8 +401,8 @@ const MODERN_KPI_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -417,8 +417,8 @@ const MODERN_KPI_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -433,8 +433,8 @@ const MODERN_KPI_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -449,8 +449,8 @@ const MODERN_KPI_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -465,8 +465,8 @@ const MODERN_KPI_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -481,8 +481,8 @@ const MODERN_KPI_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -497,8 +497,8 @@ const MODERN_KPI_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -513,8 +513,8 @@ const MODERN_KPI_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -529,8 +529,8 @@ const MODERN_KPI_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -816,9 +816,9 @@ function EnterpriseWorkspace({ resource }) {
  <input ref={importRef} hidden type="file" accept=".xlsx,.xls,.csv" onChange={(e) => importData(e.target.files?.[0])} />
  <PageToolbarActions
  onImport={() => importRef.current?.click()}
- importLabel="Import Data (Excel/CSV)"
+ importLabel="Impor Data (Excel/CSV)"
  onExport={() => exportData('xlsx')}
- exportLabel="Export Data (Excel/CSV)"
+ exportLabel="Ekspor Data (Excel/CSV)"
  onPrint={() => setPrintOptionModalOpen(true)}
  primaryAction={{
  label: `Tambah ${config.title}`,
@@ -915,7 +915,7 @@ function EnterpriseWorkspace({ resource }) {
  <button
  type="button"
  onClick={resetFilters}
- className="w-full h-10 flex items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-300 bg-emerald-50/80 hover:bg-emerald-100 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/60 text-xs font-extrabold cursor-pointer transition-colors"
+ className="w-full h-10 flex items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-300 bg-[#F2FBF7] hover:bg-emerald-100 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/60 text-xs font-extrabold cursor-pointer transition-colors"
  >
  <RotateCcw className="h-3.5 w-3.5" /> Atur Ulang Filter
  </button>
@@ -1037,7 +1037,7 @@ function CrudDrawer({ config, state, resource, options, close, onSwitchEdit, sav
  Swal.fire({
  icon: 'warning',
  title: 'Lengkapi Data Wajib',
- html: `<div class="text-left text-xs space-y-1"><p class="font-semibold mb-2">Field berikut wajib diisi atau dipilih sebelum menyimpan:</p><ul class="list-disc pl-4 space-y-1 text-rose-700 font-semibold">${messages.map((m) => `<li>${m}</li>`).join('')}</ul></div>`,
+ html: `<div class="text-left text-xs space-y-1"><p class="font-semibold mb-2">Kolom berikut wajib diisi atau dipilih sebelum menyimpan:</p><ul class="list-disc pl-4 space-y-1 text-rose-700 font-semibold">${messages.map((m) => `<li>${m}</li>`).join('')}</ul></div>`,
  confirmButtonText: 'Periksa Form',
  confirmButtonColor: '#059669',
  })
@@ -1117,7 +1117,7 @@ function CrudDrawer({ config, state, resource, options, close, onSwitchEdit, sav
  {isEditMode ? <Pencil className="size-5" /> : <Plus className="size-5" />}
  </div>
  <div className="min-w-0 flex-1">
- <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider mb-1.5 ${isEditMode ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'}`}>
+ <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider mb-1.5 ${isEditMode ? 'bg-amber-500 text-white dark:bg-amber-950/70 dark:text-amber-300' : 'bg-emerald-600 text-white dark:bg-emerald-950/70 dark:text-emerald-300'}`}>
  <Sparkles className="size-3" /> {isEditMode ? 'Update Data' : 'Data Baru'}
  </span>
  <h3 className="text-base font-black text-slate-900 dark:text-white">
@@ -1129,7 +1129,7 @@ function CrudDrawer({ config, state, resource, options, close, onSwitchEdit, sav
  </div>
  </div>
 
- <div className="mt-4 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/50 dark:bg-emerald-950/30 px-4 py-3 text-xs">
+ <div className="mt-4 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/30 px-4 py-3 text-xs">
  <div className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Target Data</div>
  <div className="mt-0.5 font-black text-slate-900 dark:text-white truncate">
  {confirmPayload.name || confirmPayload.code || config.title}
@@ -1191,7 +1191,7 @@ function DetailView({ config, row = {}, resource, options = {} }) {
 
  return (
  <div className="space-y-4">
- <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/50 dark:bg-emerald-950/30 p-4">
+ <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/30 p-4">
  <div className="flex items-center gap-3.5 min-w-0">
  <div
  className="flex size-12 shrink-0 items-center justify-center rounded-2xl border shadow-xs"
@@ -1217,7 +1217,7 @@ function DetailView({ config, row = {}, resource, options = {} }) {
  )}
  {(row.is_active !== undefined || row.status !== undefined) && (
  <span className={`inline-flex items-center rounded-full px-3 py-1 text-[11px] font-extrabold ${
- isActive ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+ isActive ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
  }`}>
  {isActive ? 'Aktif' : 'Nonaktif'}
  </span>
@@ -1241,8 +1241,8 @@ function DetailView({ config, row = {}, resource, options = {} }) {
  {unitObjs.length > 0 ? (
  <div className="flex flex-wrap gap-1.5">
  {unitObjs.map((u) => (
- <span key={u.id} className="inline-flex items-center gap-1 rounded-xl border border-emerald-200 dark:border-emerald-700 bg-emerald-50/70 dark:bg-emerald-950/40 px-2.5 py-1 text-xs font-bold text-emerald-900 dark:text-emerald-200">
- <School className="size-3 text-emerald-600" /> {u.name}
+ <span key={u.id} className="inline-flex items-center gap-1 rounded-xl border border-emerald-200 dark:border-emerald-700 bg-emerald-600 dark:bg-emerald-950/40 px-2.5 py-1 text-xs font-bold text-white dark:text-emerald-200">
+ <School className="size-3 text-white" /> {u.name}
  </span>
  ))}
  </div>
@@ -1320,7 +1320,7 @@ function FormField({ field, register, setValue, watch, error, options, disabled 
  setValue?.(field.name, next, { shouldValidate: true, shouldDirty: true })
  }
  return (
- <div className="md:col-span-2 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/35 dark:bg-emerald-950/20 p-3.5">
+ <div className="md:col-span-2 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/20 p-3.5">
  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
  <label className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
  <School className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -1369,7 +1369,7 @@ function FormField({ field, register, setValue, watch, error, options, disabled 
 
  if (field.type === 'boolean') {
  return (
- <div className="md:col-span-2 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/40 dark:bg-emerald-950/20 px-3.5 py-2.5">
+ <div className="md:col-span-2 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/20 px-3.5 py-2.5">
  <label className="flex items-center gap-2.5 text-xs font-extrabold text-slate-800 dark:text-slate-200 cursor-pointer">
  <input disabled={disabled} type="checkbox" className="size-4 rounded border-emerald-400 accent-emerald-600 focus:ring-emerald-500" {...register(field.name)} />
  <FieldIcon className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -1425,7 +1425,7 @@ function FormField({ field, register, setValue, watch, error, options, disabled 
  >
  <span className="flex items-center gap-2.5 truncate">
  <span
- className="flex size-6 items-center justify-center rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 dark:bg-emerald-950/40 shrink-0"
+ className="flex size-6 items-center justify-center rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/40 shrink-0"
  style={selectedIconOpt ? { color: previewColor, borderColor: `${previewColor}40`, backgroundColor: `${previewColor}14` } : undefined}
  >
  <SelectedIcon className="size-3.5" />
@@ -1452,7 +1452,7 @@ function FormField({ field, register, setValue, watch, error, options, disabled 
  value={iconSearch}
  onChange={(e) => setIconSearch(e.target.value)}
  placeholder={`Cari ${MUTABAAH_ICON_OPTIONS.length} ikon...`}
- className="w-full h-8 pl-8 pr-3 rounded-lg border border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/40 dark:bg-slate-900 text-[11px] font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:outline-none"
+ className="w-full h-8 pl-8 pr-3 rounded-lg border border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-slate-900 text-[11px] font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-emerald-500 focus:outline-none"
  />
  </div>
  <div className="grid grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-0.5">
@@ -1539,7 +1539,7 @@ function FormField({ field, register, setValue, watch, error, options, disabled 
  <div className="flex items-center gap-1.5 shrink-0">
  <label
  title="Pilih warna hexa custom"
- className={`relative flex size-7 items-center justify-center rounded-lg border border-emerald-200 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/50 overflow-hidden ${disabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer hover:border-emerald-500'}`}
+ className={`relative flex size-7 items-center justify-center rounded-lg border border-emerald-200 dark:border-emerald-700 bg-[#F2FBF7] dark:bg-emerald-950/50 overflow-hidden ${disabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer hover:border-emerald-500'}`}
  >
  <Palette className="size-3.5 text-emerald-700 dark:text-emerald-300 pointer-events-none" />
  <input
@@ -1661,7 +1661,7 @@ function FormField({ field, register, setValue, watch, error, options, disabled 
  step={field.type === 'number' ? '0.01' : undefined}
  className={`w-full h-10 pl-9 pr-3.5 rounded-xl border-2 text-xs font-bold placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none shadow-xs transition-all ${
  error
- ? 'border-rose-400 bg-rose-50/50 text-rose-900 dark:border-rose-700 dark:bg-rose-950/30 dark:text-rose-100 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
+ ? 'border-rose-400 bg-[#F2FBF7] text-rose-900 dark:border-rose-700 dark:bg-rose-950/30 dark:text-rose-100 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
  : field.name === 'education_level'
  ? 'border-[#b6f6d9] dark:border-emerald-700/80 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-not-allowed'
  : 'border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20'
@@ -1730,7 +1730,7 @@ function FormField({ field, register, setValue, watch, error, options, disabled 
  >
  {template && (
  <div className="space-y-3">
- <div className={`rounded-xl border px-3.5 py-2.5 text-xs font-bold ${isBoardingUnit ? 'border-purple-200 bg-purple-50/80 text-purple-900 dark:border-purple-800/60 dark:bg-purple-950/30 dark:text-purple-200' : 'border-emerald-200 bg-emerald-50/80 text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200'}`}>
+ <div className={`rounded-xl border px-3.5 py-2.5 text-xs font-bold ${isBoardingUnit ? 'border-purple-200 bg-[#F2FBF7] text-purple-900 dark:border-purple-800/60 dark:bg-purple-950/30 dark:text-purple-200' : 'border-emerald-200 bg-[#F2FBF7] text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200'}`}>
    Unit: <span className="font-black">{unitObj?.name || 'Semua Unit'}</span> —{' '}
    {isBoardingUnit
      ? 'Mode Boarding / Ponpes (seluruh agenda otomatis berlingkup Di Asrama / Ponpes)'
@@ -1765,9 +1765,9 @@ function FormField({ field, register, setValue, watch, error, options, disabled 
  <IconInput type="number" defaultValue={item.weight} onBlur={(e) => update(item, { weight: Number(e.target.value) })} className="w-14 ml-1 rounded border-2 border-[#b6f6d9] dark:border-emerald-800/60 p-1 text-center font-bold text-slate-800 dark:border-emerald-700/80 dark:bg-slate-800 dark:text-white" />
  </label>
  <div className="flex items-center gap-1">
- <button disabled={!index} onClick={() => move(index, -1)} className="p-1 rounded border border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 disabled:opacity-30 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer"><ArrowUp className="size-3" /></button>
- <button disabled={index === items.length - 1} onClick={() => move(index, 1)} className="p-1 rounded border border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 disabled:opacity-30 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer"><ArrowDown className="size-3" /></button>
- <button onClick={async () => { await mutabaahService.templateItemDelete(item.id); setItems(items.filter((x) => x.id !== item.id)) }} className="p-1 rounded border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 text-rose-600 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 cursor-pointer"><Trash2 className="size-3" /></button>
+ <button disabled={!index} onClick={() => move(index, -1)} className="p-1 rounded border border-emerald-300 bg-[#F2FBF7] text-emerald-700 hover:bg-emerald-100 disabled:opacity-30 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer"><ArrowUp className="size-3" /></button>
+ <button disabled={index === items.length - 1} onClick={() => move(index, 1)} className="p-1 rounded border border-emerald-300 bg-[#F2FBF7] text-emerald-700 hover:bg-emerald-100 disabled:opacity-30 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer"><ArrowDown className="size-3" /></button>
+ <button onClick={async () => { await mutabaahService.templateItemDelete(item.id); setItems(items.filter((x) => x.id !== item.id)) }} className="p-1 rounded border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-rose-600 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 cursor-pointer"><Trash2 className="size-3" /></button>
  </div>
  </article>
  ))}
@@ -1780,9 +1780,9 @@ function FormField({ field, register, setValue, watch, error, options, disabled 
 }
 
 const SCOPE_BADGES = {
- school: { label: 'Di Sekolah', cls: 'bg-sky-100 text-sky-800 dark:bg-sky-950/70 dark:text-sky-300' },
- home: { label: 'Di Rumah', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300' },
- boarding: { label: 'Di Asrama', cls: 'bg-violet-100 text-violet-800 dark:bg-violet-950/70 dark:text-violet-300' },
+ school: { label: 'Di Sekolah', cls: 'bg-sky-600 text-white dark:bg-sky-950/70 dark:text-sky-300' },
+ home: { label: 'Di Rumah', cls: 'bg-amber-500 text-white dark:bg-amber-950/70 dark:text-amber-300' },
+ boarding: { label: 'Di Asrama', cls: 'bg-violet-600 text-white dark:bg-violet-950/70 dark:text-violet-300' },
 }
 
 const INPUT_TYPE_LABELS = {
@@ -1839,7 +1839,7 @@ function Cell({ row, path, resource }) {
  <div className="flex flex-wrap gap-1">
  {unitList.length > 0 ? (
  unitList.slice(0, 2).map((u) => (
- <span key={u.id} className="inline-flex items-center rounded-md bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:text-emerald-300">
+ <span key={u.id} className="inline-flex items-center rounded-md bg-emerald-600 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 px-1.5 py-0.5 text-[10px] font-bold text-white dark:text-emerald-300">
  {u.code || u.name}
  </span>
  ))
@@ -1936,7 +1936,7 @@ function Cell({ row, path, resource }) {
  const active = path === 'is_active' ? Boolean(value) : value === 'active'
  return (
  <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
- active ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 dark:bg-sky-950/60 dark:text-sky-300'
+ active ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 dark:bg-sky-950/60 dark:text-sky-300'
  }`}>
  {active ? 'Aktif' : 'Nonaktif'}
  </span>
@@ -1965,7 +1965,7 @@ function ErrorState({ retry }) {
  <div className="flex flex-col items-center justify-center p-8 text-center text-rose-500">
  <X className="size-8 mb-2 text-rose-400" />
  <h3 className="text-xs font-bold">Data gagal dimuat</h3>
- <p className="text-xs text-slate-400 mt-0.5">Periksa koneksi atau permission, kemudian coba kembali.</p>
+ <p className="text-xs text-slate-400 mt-0.5">Periksa koneksi internet atau hak akses Anda, lalu coba kembali.</p>
  <Button variant="primary" size="sm" className="mt-3 cursor-pointer" onClick={retry}>Coba Lagi</Button>
  </div>
  )

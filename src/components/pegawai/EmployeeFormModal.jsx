@@ -134,7 +134,7 @@ export default function EmployeeFormModal({
         ) : null
       }
       subHeader={
- <div className="border-b border-emerald-200/80 bg-emerald-50/90 px-4 py-2.5 dark:border-emerald-800/60 dark:bg-emerald-950/40 overflow-x-auto no-scrollbar">
+ <div className="border-b border-emerald-200/80 bg-[#F2FBF7] px-4 py-2.5 dark:border-emerald-800/60 dark:bg-emerald-950/40 overflow-x-auto no-scrollbar">
  <div className="grid grid-cols-4 gap-1.5 min-w-[280px]">
  {[
  { step: 1, label: 'Identitas & Foto', shortLabel: 'Identitas', icon: UserCheck },
@@ -153,7 +153,7 @@ export default function EmployeeFormModal({
  isActive
  ? 'bg-emerald-600 text-white shadow-xs'
  : isDone
- ? 'bg-emerald-100/80 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200 hover:bg-emerald-200/70'
+ ? 'bg-[#F2FBF7] text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200 hover:bg-emerald-200/70'
  : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800'
  }`}
  >
@@ -220,13 +220,13 @@ export default function EmployeeFormModal({
  {isEditMode && (
  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-white dark:bg-[#1B2433] p-4 dark:border-emerald-800/60 dark:from-emerald-950/40 dark:to-teal-950/20">
  <div className="flex items-center gap-3">
- <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 border-2 border-[#b6f6d9] dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 font-black text-xs">
+ <div className="flex size-10 items-center justify-center rounded-xl bg-[#F2FBF7] border-2 border-[#b6f6d9] dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 font-black text-xs">
  {formData.niy ? formData.niy.slice(-3) : 'NIY'}
  </div>
  <div>
  <div className="flex items-center gap-2">
  <span className="text-xs font-black text-slate-900 dark:text-white">{formData.nama_lengkap}</span>
- <span className="rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10px] font-extrabold dark:bg-emerald-900/60 dark:text-emerald-300">
+ <span className="rounded-full bg-emerald-600 text-white px-2 py-0.5 text-[10px] font-extrabold dark:bg-emerald-900/60 dark:text-emerald-300">
  {formData.status || 'Aktif'}
  </span>
  </div>
@@ -240,7 +240,7 @@ export default function EmployeeFormModal({
  <button
  type="button"
  onClick={() => toggleEmployeeStatus(formData)}
- className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-700 hover:bg-amber-100 transition-colors cursor-pointer"
+ className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-[#F2FBF7] px-3 py-1.5 text-xs font-bold text-amber-700 hover:bg-amber-100 transition-colors cursor-pointer"
  >
  {formData.status === 'Aktif' ? 'Nonaktifkan Pegawai' : 'Aktifkan Pegawai'}
  </button>
@@ -252,7 +252,7 @@ export default function EmployeeFormModal({
  onDeleteTarget(formData)
  onClose()
  }}
- className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer"
+ className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-[#F2FBF7] px-3 py-1.5 text-xs font-bold text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer"
  >
  Hapus Pegawai
  </button>
@@ -272,7 +272,7 @@ export default function EmployeeFormModal({
  <div>
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Foto Pegawai</label>
  {formData.foto ? (
- <div className="flex items-center gap-4 p-3.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-emerald-50/60 dark:bg-emerald-950/40 dark:border-emerald-800/60">
+ <div className="flex items-center gap-4 p-3.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/40 dark:border-emerald-800/60">
  <PersonAvatar
  src={formData.foto}
  name={formData.nama_lengkap}
@@ -293,7 +293,7 @@ export default function EmployeeFormModal({
  </div>
  </div>
  ) : (
- <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/20 p-5 text-center hover:bg-emerald-50/35 hover:border-emerald-300 dark:hover:border-emerald-700 cursor-pointer transition-all dark:border-emerald-800/60 dark:bg-slate-900/30">
+ <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-5 text-center hover:bg-emerald-50/35 hover:border-emerald-300 dark:hover:border-emerald-700 cursor-pointer transition-all dark:border-emerald-800/60 dark:bg-slate-900/30">
  <div className="mb-2 flex size-10 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] border-2 border-[#b6f6d9] dark:border-emerald-800/60 text-[#059669] dark:from-emerald-950/60 dark:to-teal-950/40 dark:border-emerald-800/60 dark:text-[#10B981]">
  <Upload className="size-5" strokeWidth={2.2} />
  </div>

@@ -96,7 +96,7 @@ export function ReportExportModal({ isOpen, onClose, onConfirmExport, defaultFor
  <button
  type="button"
  onClick={() => setFormat('excel')}
- className={`flex items-center justify-center gap-2 rounded-xl p-3 border transition ${format === 'excel' ? 'border-slate-600 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 font-bold' : 'border-emerald-200/80 dark:border-emerald-800/60'}`}
+ className={`flex items-center justify-center gap-2 rounded-xl p-3 border transition ${format === 'excel' ? 'border-slate-600 bg-[#F2FBF7] text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 font-bold' : 'border-emerald-200/80 dark:border-emerald-800/60'}`}
  >
  <FileSpreadsheet className="h-4 w-4 text-emerald-600" />
  Excel (.xlsx)
@@ -104,7 +104,7 @@ export function ReportExportModal({ isOpen, onClose, onConfirmExport, defaultFor
  <button
  type="button"
  onClick={() => setFormat('pdf')}
- className={`flex items-center justify-center gap-2 rounded-xl p-3 border transition ${format === 'pdf' ? 'border-rose-600 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 font-bold' : 'border-emerald-200/80 dark:border-emerald-800/60'}`}
+ className={`flex items-center justify-center gap-2 rounded-xl p-3 border transition ${format === 'pdf' ? 'border-rose-600 bg-[#F2FBF7] text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 font-bold' : 'border-emerald-200/80 dark:border-emerald-800/60'}`}
  >
  <FileText className="h-4 w-4 text-rose-600" />
  PDF (.pdf)
@@ -120,14 +120,14 @@ export function ReportExportModal({ isOpen, onClose, onConfirmExport, defaultFor
  <button
  type="button"
  onClick={() => setOrientation('portrait')}
- className={`rounded-xl p-2.5 border text-center transition ${orientation === 'portrait' ? 'border-slate-600 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 font-bold' : 'border-emerald-200/80 dark:border-emerald-800/60'}`}
+ className={`rounded-xl p-2.5 border text-center transition ${orientation === 'portrait' ? 'border-slate-600 bg-[#F2FBF7] text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 font-bold' : 'border-emerald-200/80 dark:border-emerald-800/60'}`}
  >
  Portrait (Tegak)
  </button>
  <button
  type="button"
  onClick={() => setOrientation('landscape')}
- className={`rounded-xl p-2.5 border text-center transition ${orientation === 'landscape' ? 'border-slate-600 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 font-bold' : 'border-emerald-200/80 dark:border-emerald-800/60'}`}
+ className={`rounded-xl p-2.5 border text-center transition ${orientation === 'landscape' ? 'border-slate-600 bg-[#F2FBF7] text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 font-bold' : 'border-emerald-200/80 dark:border-emerald-800/60'}`}
  >
  Landscape (Mendatar)
  </button>

@@ -1,4 +1,5 @@
 import { HeroUiHeader } from "../../components/ui/HeroUiHeader"
+import UnitLogoAvatar from "../../components/ui/UnitLogoAvatar"
 import {
   useCallback,
   useEffect,
@@ -83,8 +84,6 @@ import {
 import {
   ArrowRightLeft as ArrowBothDirectionHorizontal2
 } from 'lucide-react'
-
-const LEVEL_OPTIONS = ['TKIT', 'TAUD', 'SDIT', 'MIT', 'SMPIT', 'SMAIT', 'PONPES', 'Mahad']
 
 const containerVariants = {
  hidden: { opacity: 0, y: 15 },
@@ -305,17 +304,7 @@ export function FoundationUnitsPage() {
         className: 'w-[28%] min-w-[200px]',
         render: (row) => (
           <div className="flex items-center gap-3">
-            {row.logo_url ? (
-              <img
-                src={row.logo_url}
-                alt=""
-                className="size-9 rounded-xl object-cover border border-emerald-200/60 shadow-2xs shrink-0"
-              />
-            ) : (
-              <div className="flex h-9 w-10 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-[#1B2433] border border-emerald-200/60 text-emerald-800 font-black text-xs dark:from-emerald-950/60 dark:to-teal-950/40 dark:border-emerald-800/60 dark:text-emerald-300 shadow-2xs">
-                {(row.code || row.name || 'UN').substring(0, 3).toUpperCase()}
-              </div>
-            )}
+            <UnitLogoAvatar unit={row} size="sm" className="shrink-0" />
             <div className="min-w-0 flex-1 overflow-hidden">
               <p className="font-extrabold text-slate-900 dark:text-white truncate text-xs">
                 {row.name || row.nama}
@@ -335,7 +324,7 @@ export function FoundationUnitsPage() {
         render: (row) => (
           <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
             <MapPin className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-            <span className="truncate">{row.location || row.description || 'Padang'}</span>
+            <span className="truncate">{row.location || row.description || '—'}</span>
           </span>
         ),
       },
@@ -419,7 +408,7 @@ export function FoundationUnitsPage() {
             badge="Unit Yayasan"
             icon={Building2}
             actions={
-              <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-100 px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
+              <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3.5 py-1.5 text-xs font-black text-emerald-900 dark:border-emerald-800/60 dark:bg-gradient-to-r dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-200 shadow-2xs">
                 <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>Supervisi Eksekutif</span>
               </div>
@@ -508,10 +497,10 @@ export function FoundationUnitsPage() {
  </div>
 
  {/* Badges Masuk & Keluar */}
- <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] px-3.5 py-1.5 text-xs font-bold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300">
  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" /> Masuk (+{totalSiswaMasuk})
  </span>
- <span className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 px-3.5 py-1.5 text-xs font-bold text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/50 dark:text-rose-300">
+ <span className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3.5 py-1.5 text-xs font-bold text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/50 dark:text-rose-300">
  <span className="h-2 w-2 rounded-full bg-rose-500" /> Keluar (-{totalSiswaKeluar})
  </span>
  </div>
@@ -588,7 +577,7 @@ export function FoundationUnitsPage() {
             actions={
               <PageToolbarActions
                 onExport={() => setShowExport(true)}
-                exportLabel="Export Data"
+                exportLabel="Ekspor Data"
               />
             }
             filters={
@@ -611,8 +600,8 @@ export function FoundationUnitsPage() {
                             ? 'bg-rose-600 text-white shadow-xs'
                             : 'bg-emerald-700 text-white shadow-xs')
                           : (st.id === 'nonaktif'
-                            ? 'bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200/90 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60'
-                            : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60')
+                            ? 'bg-[#F2FBF7] text-rose-700 hover:bg-rose-100 border border-rose-200/90 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60'
+                            : 'bg-[#F2FBF7] text-emerald-800 hover:bg-emerald-100 border border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60')
                       }`}
                     >
                       {st.label}
@@ -631,7 +620,7 @@ export function FoundationUnitsPage() {
                     className="min-w-[140px]"
                     options={[
                       { value: 'all', label: 'Semua Jenjang' },
-                      ...(levelOptions.length ? levelOptions : LEVEL_OPTIONS).map((lvl) => ({
+                      ...levelOptions.map((lvl) => ({
                         value: lvl,
                         label: lvl,
                       })),
@@ -661,7 +650,7 @@ export function FoundationUnitsPage() {
                 {(selectedLevel !== 'all' || selectedStatus !== 'all' || search) && (
                   <SquircleActionButton
                     variant="restore"
-                    label="Reset Filter"
+                    label="Atur Ulang Filter"
                     showLabel
                     onClick={() => {
                       setSelectedLevel('all')

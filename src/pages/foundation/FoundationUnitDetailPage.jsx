@@ -89,7 +89,7 @@ export function FoundationUnitDetailPage() {
  icon={School}
  actions={(
  <>
- <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-2 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-2 text-[10px] font-bold text-white dark:bg-emerald-950/50 dark:text-emerald-300">
  <ShieldAlert className="h-3 w-3" />
  Mode Monitoring • Read-Only
  </span>
@@ -109,7 +109,7 @@ export function FoundationUnitDetailPage() {
  ) : loading ? (
  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
  {[1, 2, 3, 4].map((i) => (
- <div key={i} className={`${masterStyles.card} animate-pulse p-6`}><div className="h-9 w-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40" /><div className="mt-4 h-4 w-24 rounded-xl bg-emerald-50 dark:bg-emerald-950/40" /><div className="mt-2 h-6 w-16 rounded-xl bg-emerald-50 dark:bg-emerald-950/40" /></div>
+ <div key={i} className={`${masterStyles.card} animate-pulse p-6`}><div className="h-9 w-12 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40" /><div className="mt-4 h-4 w-24 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40" /><div className="mt-2 h-6 w-16 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40" /></div>
  ))}
  </div>
  ) : (
@@ -162,7 +162,7 @@ export function FoundationUnitDetailPage() {
  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
  {quickLinks.map(({ to, label, icon: Icon }) => (
  <Link key={to} to={to} className="flex min-h-9 items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 px-3 text-xs font-semibold text-slate-700 transition hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/60 dark:border-emerald-700/80 dark:text-slate-200 dark:hover:bg-emerald-950/40">
- <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300"><Icon className="h-4 w-4" /></span>
+ <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F2FBF7] text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300"><Icon className="h-4 w-4" /></span>
  {label}
  <ChevronRight className="ml-auto h-4 w-4 text-slate-400" />
  </Link>

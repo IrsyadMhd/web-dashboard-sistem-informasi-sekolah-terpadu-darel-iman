@@ -81,7 +81,7 @@ export default function DisciplineSummaryWorkspace({ childId }) {
  if (loading) {
  return (
  <div className="flex min-h-[360px] flex-col items-center justify-center gap-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white p-8 dark:border-emerald-800/60 dark:bg-[#1B2433]">
- <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm animate-pulse">
+ <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm animate-pulse">
  <ShieldAlert className="h-6 w-6" />
  </div>
  <div className="text-center">
@@ -95,8 +95,8 @@ export default function DisciplineSummaryWorkspace({ childId }) {
 
  if (error) {
  return (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/70 p-6 text-center shadow-md dark:border-emerald-800/60 dark:bg-rose-950/30">
- <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-900/60 dark:text-rose-300">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-6 text-center shadow-md dark:border-emerald-800/60 dark:bg-rose-950/30">
+ <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-rose-600 text-white dark:bg-rose-900/60 dark:text-rose-300">
  <AlertTriangle className="h-6 w-6" />
  </div>
  <h4 className="mt-3 text-sm font-extrabold text-rose-900 dark:text-rose-200">{error}</h4>
@@ -147,12 +147,12 @@ export default function DisciplineSummaryWorkspace({ childId }) {
  <span
  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-[10px] font-black border ${
  isClean
- ? 'bg-emerald-50 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:border-emerald-800/60 dark:text-emerald-300'
+ ? 'bg-[#F2FBF7] text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:border-emerald-800/60 dark:text-emerald-300'
  : isHealthy
- ? 'bg-teal-50 text-teal-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/80 dark:border-emerald-800/60 dark:text-teal-300'
+ ? 'bg-[#F2FBF7] text-teal-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/80 dark:border-emerald-800/60 dark:text-teal-300'
  : isWarning
- ? 'bg-amber-50 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/80 dark:border-emerald-800/60 dark:text-amber-300'
- : 'bg-rose-50 text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:border-emerald-800/60 dark:text-rose-300'
+ ? 'bg-[#F2FBF7] text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/80 dark:border-emerald-800/60 dark:text-amber-300'
+ : 'bg-[#F2FBF7] text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:border-emerald-800/60 dark:text-rose-300'
  }`}
  >
  Status: {isClean ? 'Sangat Baik (Nihil Catatan)' : isHealthy ? 'Baik (Sanksi Ringan)' : isWarning ? 'Waspada (Sanksi Sedang)' : 'Perhatian Khusus (ST/SP)'}
@@ -198,15 +198,15 @@ export default function DisciplineSummaryWorkspace({ childId }) {
  <div className="h-10 w-px bg-slate-200 dark:bg-slate-800" />
  <div className="flex items-center justify-center">
  {isClean ? (
- <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300">
+ <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300">
  <ShieldCheck className="h-6 w-6" />
  </div>
  ) : isHealthy ? (
- <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-100 text-teal-700 dark:bg-teal-950/80 dark:text-teal-300">
+ <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-600 text-white dark:bg-teal-950/80 dark:text-teal-300">
  <ShieldCheck className="h-6 w-6" />
  </div>
  ) : (
- <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-100 text-rose-700 dark:bg-rose-950/80 dark:text-rose-300">
+ <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-600 text-white dark:bg-rose-950/80 dark:text-rose-300">
  <AlertTriangle className="h-6 w-6" />
  </div>
  )}
@@ -224,7 +224,7 @@ export default function DisciplineSummaryWorkspace({ childId }) {
  {cumulativePoints === 0 ? '0 Poin (100% Bersih & Tertib)' : `${cumulativePoints} Poin (${riskPercentage}% Risiko Sanksi)`}
  </span>
  </div>
- <div className="h-3 w-full overflow-hidden rounded-full bg-emerald-50 dark:bg-emerald-950/40">
+ <div className="h-3 w-full overflow-hidden rounded-full bg-[#F2FBF7] dark:bg-emerald-950/40">
  <motion.div
  initial={{ width: 0 }}
  animate={{ width: `${Math.min(100, Math.max(0, (cumulativePoints / maxStandardPoints) * 100))}%` }}
@@ -295,7 +295,7 @@ export default function DisciplineSummaryWorkspace({ childId }) {
  className="flex w-full items-center justify-between p-4 sm:p-5 text-left transition hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 cursor-pointer"
  >
  <div className="flex items-center gap-3">
- <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400">
+ <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] text-rose-600 dark:bg-rose-950/60 dark:text-rose-400">
  <Info className="h-5 w-5" />
  </div>
  <div>
@@ -340,7 +340,7 @@ export default function DisciplineSummaryWorkspace({ childId }) {
  key={th.id}
  className={`rounded-xl border-2 p-3.5 transition-all ${
  isReached
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/90 shadow-xs dark:border-emerald-800/60 dark:bg-rose-950/50'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] shadow-xs dark:border-emerald-800/60 dark:bg-rose-950/50'
  : 'border-emerald-200/80 bg-white dark:border-emerald-800/60 dark:bg-[#1B2433]'
  }`}
  >
@@ -354,8 +354,8 @@ export default function DisciplineSummaryWorkspace({ childId }) {
  </span>
  <span className={`rounded-lg px-2 py-0.5 text-xs font-black ${
  isReached
- ? 'bg-rose-100 text-rose-800 dark:bg-rose-900 dark:text-rose-200'
- : 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ ? 'bg-rose-600 text-white dark:bg-rose-900 dark:text-rose-200'
+ : 'bg-[#F2FBF7] text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
  }`}>
  {pointRange}
  </span>
@@ -403,7 +403,7 @@ export default function DisciplineSummaryWorkspace({ childId }) {
  </div>
 
  <div className="flex items-center gap-2">
- <span className="inline-flex items-center rounded-lg bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 px-2.5 py-1 text-xs font-black text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300">
+ <span className="inline-flex items-center rounded-lg bg-emerald-600 border-2 border-emerald-300 dark:border-emerald-800 px-2.5 py-1 text-xs font-black text-white dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300">
  {filteredTransactions.length} dari {data?.transactions?.length || 0} catatan
  </span>
  </div>
@@ -465,7 +465,7 @@ export default function DisciplineSummaryWorkspace({ childId }) {
  {/* Content Table / List */}
  {filteredTransactions.length === 0 ? (
  <div className="p-10 text-center">
- <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
  <ShieldCheck className="h-8 w-8" />
  </div>
  <h4 className="mt-3 text-base font-black text-slate-800 dark:text-white">
@@ -494,8 +494,8 @@ export default function DisciplineSummaryWorkspace({ childId }) {
  <div
  className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-xs ${
  isViolation
- ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/80 dark:text-rose-300'
- : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300'
+ ? 'bg-rose-600 text-white dark:bg-rose-950/80 dark:text-rose-300'
+ : 'bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300'
  }`}
  >
  {isViolation ? <AlertTriangle className="h-5 w-5" /> : <Award className="h-5 w-5" />}
@@ -506,15 +506,15 @@ export default function DisciplineSummaryWorkspace({ childId }) {
  <span
  className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-black ${
  isViolation
- ? 'bg-rose-50 text-rose-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-300'
- : 'bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300'
+ ? 'bg-[#F2FBF7] text-rose-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/60 dark:border-emerald-800/60 dark:text-rose-300'
+ : 'bg-[#F2FBF7] text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300'
  }`}
  >
  {isViolation ? 'Pelanggaran' : 'Prestasi'}
  </span>
  {item.category?.cluster && (
- <span className="inline-flex items-center rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80">
- Klaster: {item.category.cluster}
+ <span className="inline-flex items-center rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80">
+ Klaster: {String(item.category.cluster).replace(/_/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase())}
  </span>
  )}
  <span className="text-xs font-semibold text-slate-400">
@@ -560,8 +560,8 @@ export default function DisciplineSummaryWorkspace({ childId }) {
  <span
  className={`inline-flex items-center rounded-xl px-3 py-1.5 text-xs font-black shadow-xs ${
  isViolation
- ? 'bg-rose-100 text-rose-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:border-emerald-800/60 dark:text-rose-300'
- : 'bg-emerald-100 text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:border-emerald-800/60 dark:text-emerald-300'
+ ? 'bg-rose-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:border-emerald-800/60 dark:text-rose-300'
+ : 'bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:border-emerald-800/60 dark:text-emerald-300'
  }`}
  >
  {pts > 0 ? `+${pts}` : pts} Poin

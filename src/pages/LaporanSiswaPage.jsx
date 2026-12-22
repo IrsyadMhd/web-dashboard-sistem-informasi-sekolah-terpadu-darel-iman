@@ -166,8 +166,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -182,8 +182,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -198,8 +198,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -214,8 +214,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -230,8 +230,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -246,8 +246,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -262,8 +262,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -278,8 +278,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -294,8 +294,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -310,8 +310,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -326,8 +326,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-700/80 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -428,7 +428,7 @@ export default function LaporanSiswaPage() {
  tingkat_prestasi: item.tingkat_prestasi || item.tingkat || 'Internal Sekolah',
  jenis_prestasi: item.jenis_prestasi || item.bidang || item.kategori || 'santri',
  peringkat: item.peringkat || item.juara || (item.nilai_prestasi ? `Skor: ${item.nilai_prestasi}` : 'Juara'),
- tahun: item.tahun || (item.tanggal_prestasi ? new Date(item.tanggal_prestasi).getFullYear() : '2026'),
+ tahun: item.tahun || (item.tanggal_prestasi ? new Date(item.tanggal_prestasi).getFullYear() : String(new Date().getFullYear())),
  avatar_url: student.avatar_url || null,
  }
  }
@@ -652,9 +652,8 @@ export default function LaporanSiswaPage() {
  if (yr) years.add(String(yr))
  })
  if (years.size === 0) {
- years.add('2026')
- years.add('2025')
- years.add('2024')
+ const currentYr = new Date().getFullYear()
+ for (let i = 0; i < 3; i += 1) years.add(String(currentYr - i))
  }
  return Array.from(years).sort().reverse()
  }, [alumniList])
@@ -713,7 +712,7 @@ export default function LaporanSiswaPage() {
  yearMap[y] = 0
  })
  alumniList.forEach((a) => {
- const yr = String(a.metadata?.tahun_lulus || a.tahun_lulus || '2026')
+ const yr = String(a.metadata?.tahun_lulus || a.tahun_lulus || new Date().getFullYear())
  if (yearMap[yr] !== undefined) {
  yearMap[yr]++
  } else {
@@ -920,11 +919,18 @@ export default function LaporanSiswaPage() {
  })
  }
 
+ const formatGenderLabel = (val) => {
+ const norm = String(val || '').trim().toLowerCase()
+ if (norm === 'male' || norm === 'l' || norm === 'laki-laki' || norm === 'laki') return 'Laki-laki'
+ if (norm === 'female' || norm === 'p' || norm === 'perempuan') return 'Perempuan'
+ return val || '-'
+ }
+
  const handlePrintClean = (orientation = 'portrait') => {
  const listToPrint = printTargetStudent ? [printTargetStudent] : hasilFilter
  const activeUnitTarget = printTargetStudent
  ? printTargetStudent.unit
- : (unit !== 'semua' ? unit : (daftarUnit.length === 1 ? daftarUnit[0] : (siswa[0]?.unit || null)))
+ : (unit !== 'semua' ? unit : (daftarUnit.length === 1 ? daftarUnit[0] : null))
 
  const title = printTargetStudent
  ? `Laporan Detail Siswa: ${printTargetStudent.nama || ''}`
@@ -947,7 +953,7 @@ export default function LaporanSiswaPage() {
  item.nama || '-',
  item.unit || '-',
  item.kelas || '-',
- item.jenis_kelamin || item.jk || '-',
+ formatGenderLabel(item.jenis_kelamin || item.jk || item.gender),
  itemStatus,
  ]
  }),
@@ -958,7 +964,7 @@ export default function LaporanSiswaPage() {
  const listToPrint = printTargetStudent ? [printTargetStudent] : hasilFilter
  const activeUnitTarget = printTargetStudent
  ? printTargetStudent.unit
- : (unit !== 'semua' ? unit : (daftarUnit.length === 1 ? daftarUnit[0] : (siswa[0]?.unit || null)))
+ : (unit !== 'semua' ? unit : (daftarUnit.length === 1 ? daftarUnit[0] : null))
 
  const title = printTargetStudent
  ? `Laporan Detail Siswa: ${printTargetStudent.nama || ''}`
@@ -981,7 +987,7 @@ export default function LaporanSiswaPage() {
  item.nama || '-',
  item.unit || '-',
  item.kelas || '-',
- item.jenis_kelamin || item.jk || '-',
+ formatGenderLabel(item.jenis_kelamin || item.jk || item.gender),
  itemStatus,
  ]
  }),
@@ -1013,7 +1019,7 @@ export default function LaporanSiswaPage() {
  guruWali: {
  name: st?.guru_wali || 'Guru Wali',
  },
- schoolCity: eduUnit?.metadata?.city || 'Padang',
+ schoolCity: eduUnit?.metadata?.city || '',
  })
  }
 
@@ -1093,7 +1099,7 @@ export default function LaporanSiswaPage() {
  ? `NIS: ${printTargetStudent.nis || '-'} | Unit: ${printTargetStudent.unit || '-'} | Kelas: ${printTargetStudent.kelas || '-'}`
  : `Filter Terpasang: [ ${getFilterRingkasan()} ] — Total: ${hasilFilter.length} Siswa`
  }
- activeUnit={printTargetStudent ? printTargetStudent.unit : (unit !== 'semua' ? unit : (daftarUnit.length === 1 ? daftarUnit[0] : (siswa[0]?.unit || null)))}
+ activeUnit={printTargetStudent ? printTargetStudent.unit : (unit !== 'semua' ? unit : (daftarUnit.length === 1 ? daftarUnit[0] : null))}
  onPrint={handlePrintClean}
  onDownloadPdf={handleDownloadPdf}
  defaultPreview={printModalDefaultPreview}
@@ -1104,7 +1110,7 @@ export default function LaporanSiswaPage() {
  item.nama || '-',
  item.unit || '-',
  item.kelas || '-',
- item.jenis_kelamin || item.jk || '-',
+ formatGenderLabel(item.jenis_kelamin || item.jk || item.gender),
  item.status || (item.aktif ? 'Aktif' : 'Non-aktif'),
  ])}
  />
@@ -1246,7 +1252,7 @@ export default function LaporanSiswaPage() {
  )}
 
  {/* ── Sub-Tabs Navigasi Kesiswaan Terpadu ──────────────────────────────── */}
-        <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-700/80 shadow-xs">
+        <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-700/80 shadow-xs">
           {[
             { key: "demografi", label: "Demografi & Buku Induk", icon: Users, count: total },
             { key: "prestasi", label: "Rekap Prestasi Siswa", icon: Trophy, count: displayedPrestasiCount },
@@ -1725,7 +1731,7 @@ export default function LaporanSiswaPage() {
                             name={item.nama}
                             gender={item.jenis_kelamin || item.jk || item.gender}
                             category="student"
-                            subtitle={item.nis ? `NIS: ${item.nis} • ${item.jenis_kelamin || item.jk || '-'}` : null}
+                            subtitle={item.nis ? `NIS: ${item.nis} • ${formatGenderLabel(item.jenis_kelamin || item.jk || item.gender)}` : null}
                           />
                         </HoverCardTrigger>
 
@@ -1991,7 +1997,7 @@ export default function LaporanSiswaPage() {
  Daftar siswa & santri berprestasi tingkat Kota, Provinsi, hingga Nasional.
  </p>
  </div>
- <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
  {hasilFilterPrestasi.length} Prestasi Terdaftar
  </span>
  </div>
@@ -2022,29 +2028,29 @@ export default function LaporanSiswaPage() {
  : 'SW'
  const tingkatRaw = String(item.tingkat_prestasi || item.tingkat || '').toLowerCase()
  const badgeTingkat = tingkatRaw.includes('nasional')
- ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
+ ? 'bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300'
  : tingkatRaw.includes('provinsi')
- ? 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300'
+ ? 'bg-violet-600 text-white dark:bg-purple-950 dark:text-purple-300'
  : tingkatRaw.includes('kota') || tingkatRaw.includes('kab')
- ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'
- : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ ? 'bg-sky-600 text-white dark:bg-sky-950 dark:text-sky-300'
+ : 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
 
  const bidangRaw = String(item.jenis_prestasi || item.bidang || item.kategori || '').toLowerCase()
  const badgeBidang = bidangRaw.includes('tahfizh')
- ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300'
+ ? 'bg-[#F2FBF7] text-emerald-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300'
  : bidangRaw.includes('santri')
- ? 'bg-cyan-50 text-cyan-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-cyan-950/60 dark:text-cyan-300'
+ ? 'bg-[#F2FBF7] text-cyan-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-cyan-950/60 dark:text-cyan-300'
  : bidangRaw.includes('olahraga')
- ? 'bg-amber-50 text-amber-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/60 dark:text-amber-300'
+ ? 'bg-[#F2FBF7] text-amber-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/60 dark:text-amber-300'
  : bidangRaw.includes('lomba')
- ? 'bg-purple-50 text-purple-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/60 dark:text-purple-300'
- : 'bg-pink-50 text-pink-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-pink-950/60 dark:text-pink-300'
+ ? 'bg-[#F2FBF7] text-purple-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/60 dark:text-purple-300'
+ : 'bg-[#F2FBF7] text-pink-700 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-pink-950/60 dark:text-pink-300'
 
  return (
  <TableRow key={item.id || idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20">
  <TableCell>
  <div className="flex items-center gap-2.5">
- <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-emerald-100 font-extrabold text-xs text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 shadow-2xs">
+ <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] font-extrabold text-xs text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 shadow-2xs">
  {initials}
  </div>
  <div className="min-w-0">
@@ -2074,7 +2080,7 @@ export default function LaporanSiswaPage() {
  {item.peringkat || (item.nilai_prestasi ? `Skor: ${item.nilai_prestasi}` : 'Juara')}
  </TableCell>
  <TableCell className="text-center font-mono text-slate-500">
- {item.tahun || (item.tanggal_prestasi ? new Date(item.tanggal_prestasi).getFullYear() : '2026')}
+ {item.tahun || (item.tanggal_prestasi ? new Date(item.tanggal_prestasi).getFullYear() : String(new Date().getFullYear()))}
  </TableCell>
  </TableRow>
  )
@@ -2266,13 +2272,13 @@ export default function LaporanSiswaPage() {
  </p>
  </div>
  <div className="flex items-center gap-2">
- <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
  {hasilFilterAlumni.length} Santri Lulus
  </span>
  <Button
  size="sm"
  variant="ghost"
- className="bg-emerald-100/90 text-emerald-700 hover:bg-emerald-600 hover:text-white font-bold"
+ className="bg-emerald-600 text-white hover:bg-emerald-600 hover:text-white font-bold"
  onClick={() =>
  exportCsv(
  `rekap-kelulusan-alumni-${new Date().toISOString().slice(0, 10)}.csv`,
@@ -2287,7 +2293,7 @@ export default function LaporanSiswaPage() {
  full_name: a.full_name || a.name || a.nama,
  nis: a.nis || a.nisn || '-',
  unit: a.education_unit?.name || a.unit || '-',
- tahun_lulus: a.metadata?.tahun_lulus || a.tahun_lulus || '2026',
+ tahun_lulus: a.metadata?.tahun_lulus || a.tahun_lulus || String(new Date().getFullYear()),
  tujuan: a.metadata?.tujuan_kelulusan || a.metadata?.perguruan_tinggi || a.metadata?.status_lanjutan || '-',
  }))
  )
@@ -2323,7 +2329,7 @@ export default function LaporanSiswaPage() {
                           const nis = item.nis || item.nisn || '-'
                           const unitName = item.education_unit?.name || item.unit || 'Unit Asal'
                           const meta = item.metadata || {}
-                          const tahunLulus = meta.tahun_lulus || item.tahun_lulus || '2026'
+                          const tahunLulus = meta.tahun_lulus || item.tahun_lulus || String(new Date().getFullYear())
                           const tujuanLanjutan = meta.tujuan_kelulusan || meta.perguruan_tinggi || meta.status_lanjutan || "Perguruan Tinggi Negeri / Ma'had Lanjutan"
                           const kategoriTujuan = meta.kategori_tujuan || meta.status_lanjutan || 'Studi Lanjut'
 
@@ -2332,7 +2338,7 @@ export default function LaporanSiswaPage() {
                               <TableCell className="text-center font-bold text-slate-600">{idx + 1}</TableCell>
                               <TableCell>
                                 <div className="flex items-center gap-3">
-                                  <div className="size-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-black text-xs shrink-0 border border-emerald-200/80 dark:border-emerald-800/60">
+                                  <div className="size-9 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-black text-xs shrink-0 border border-emerald-200/80 dark:border-emerald-800/60">
                                     {nama.slice(0, 2).toUpperCase()}
                                   </div>
                                   <div className="min-w-0 flex flex-col gap-0.5">
@@ -2346,7 +2352,7 @@ export default function LaporanSiswaPage() {
                                 </div>
                               </TableCell>
                               <TableCell className="text-center">
-                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500 text-white dark:bg-amber-950/80 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60">
                                   Lulus {tahunLulus}
                                 </span>
                               </TableCell>
@@ -2363,7 +2369,7 @@ export default function LaporanSiswaPage() {
                                 </div>
                               </TableCell>
                               <TableCell className="text-center">
-                                <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                                <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
                                   Alumni Resmi
                                 </span>
                               </TableCell>
@@ -2421,7 +2427,7 @@ export default function LaporanSiswaPage() {
  Arus perpindahan siswa baik pindah unit internal maupun ke luar yayasan.
  </p>
  </div>
- <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
  {hasilFilterMutasi.length} Santri Mutasi
  </span>
  </div>
@@ -2450,7 +2456,7 @@ export default function LaporanSiswaPage() {
  const isUnit = Boolean(item.to_unit_id || item.metadata?.unit_tujuan)
  const tujuan = item.metadata?.sekolah_tujuan || item.metadata?.unit_tujuan || item.to_unit?.name || 'Sekolah Lain'
  const alasan = item.metadata?.alasan || item.alasan || 'Pindah domisili orang tua'
- const tgl = item.metadata?.tgl_mutasi || (item.created_at ? new Date(item.created_at).toLocaleDateString('id-ID') : '2026')
+ const tgl = item.metadata?.tgl_mutasi || (item.created_at ? new Date(item.created_at).toLocaleDateString('id-ID') : String(new Date().getFullYear()))
 
  return (
  <TableRow key={item.id || idx} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20">
@@ -2461,8 +2467,8 @@ export default function LaporanSiswaPage() {
  <span
  className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
  isUnit
- ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
- : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
+ ? 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300'
+ : 'bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300'
  }`}
  >
  {isUnit ? 'Pindah Unit' : 'Pindah Keluar'}

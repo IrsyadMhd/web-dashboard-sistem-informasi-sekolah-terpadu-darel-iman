@@ -186,7 +186,7 @@ export default function StudentCardVertical({
  {showPhoto && (
  <div className="absolute top-[94px] left-1/2 -translate-x-1/2 w-[100px] h-[108px] z-20 bg-white p-1 rounded-xl border-2 border-emerald-200/80 shadow-md flex items-center justify-center">
  <div
- className={`w-full h-full overflow-hidden ${photoShapeClass} bg-emerald-50 flex items-center justify-center`}
+ className={`w-full h-full overflow-hidden ${photoShapeClass} bg-[#F2FBF7] flex items-center justify-center`}
  style={{ backgroundColor: data.foto ? undefined : primaryColor }}
  >
  <PersonAvatar
@@ -242,7 +242,7 @@ export default function StudentCardVertical({
  <div className={`absolute left-5 right-5 z-10 space-y-1 text-slate-800 ${showPhoto ? 'top-[274px]' : 'top-[218px]'}`}>
  {showNis && (
  <div className="grid grid-cols-[18px_72px_6px_1fr] items-center text-[9px]">
- <span className="w-4 h-4 rounded bg-emerald-50 flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
+ <span className="w-4 h-4 rounded bg-[#F2FBF7] flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
  <IdCard className="h-2.5 w-2.5" strokeWidth={2.2} />
  </span>
  <span className="font-extrabold text-slate-700 text-[9px] text-left">NIS</span>
@@ -253,7 +253,7 @@ export default function StudentCardVertical({
 
  {showNisn && (
  <div className="grid grid-cols-[18px_72px_6px_1fr] items-center text-[9px]">
- <span className="w-4 h-4 rounded bg-emerald-50 flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
+ <span className="w-4 h-4 rounded bg-[#F2FBF7] flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
  <ShieldCheck className="h-2.5 w-2.5" strokeWidth={2.2} />
  </span>
  <span className="font-extrabold text-slate-700 text-[9px] text-left">NISN</span>
@@ -264,7 +264,7 @@ export default function StudentCardVertical({
 
  {showClass && (
  <div className="grid grid-cols-[18px_72px_6px_1fr] items-center text-[9px]">
- <span className="w-4 h-4 rounded bg-emerald-50 flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
+ <span className="w-4 h-4 rounded bg-[#F2FBF7] flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
  <UserRound className="h-2.5 w-2.5" strokeWidth={2.2} />
  </span>
  <span className="font-extrabold text-slate-700 text-[9px] text-left">Kelas</span>
@@ -284,7 +284,7 @@ export default function StudentCardVertical({
  )}
 
  <div className="grid grid-cols-[18px_72px_6px_1fr] items-center text-[9px]">
- <span className="w-4 h-4 rounded bg-emerald-50 flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
+ <span className="w-4 h-4 rounded bg-[#F2FBF7] flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
  <CalendarDays className="h-2.5 w-2.5" strokeWidth={2.2} />
  </span>
  <span className="font-extrabold text-slate-700 text-[9px] text-left">Tanggal Lahir</span>
@@ -293,7 +293,7 @@ export default function StudentCardVertical({
  </div>
 
  <div className="grid grid-cols-[18px_72px_6px_1fr] items-center text-[9px]">
- <span className="w-4 h-4 rounded bg-emerald-50 flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
+ <span className="w-4 h-4 rounded bg-[#F2FBF7] flex items-center justify-center shrink-0" style={{ color: primaryColor }}>
  <Droplets className="h-2.5 w-2.5" strokeWidth={2.2} />
  </span>
  <span className="font-extrabold text-slate-700 text-[9px] text-left">Gol. Darah</span>

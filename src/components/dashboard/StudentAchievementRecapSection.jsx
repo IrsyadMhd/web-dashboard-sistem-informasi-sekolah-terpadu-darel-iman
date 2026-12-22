@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useCallback } from 'react'
-import CustomSelect from '@/components/ui/CustomSelect'
+import HeroUiFilterSelect from '@/components/ui/HeroUiFilterSelect'
 import {
  Award,
  BookOpen,
@@ -18,11 +18,8 @@ import {
 
 import PersonAvatar from '@/components/ui/PersonAvatar'
 
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { AppPagination, AppEmptyState } from '../app'
+import { AppBadge, AppPagination, AppEmptyState, globalToast } from '../app'
 import AppModal from '../app/AppModal'
-import { globalToast } from '@/components/app'
 
 import {
  TableRoot,
@@ -344,7 +341,7 @@ export default function StudentAchievementRecapSection({
      ) : (
       <>
        {card.students.slice(0, 2).map((st, i) => (
-        <div key={i} className="flex items-center gap-2 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-800 p-2">
+        <div key={i} className="flex items-center gap-2 rounded-xl bg-[#F2FBF7] dark:bg-slate-900/70 border border-emerald-200/80 dark:border-slate-800 p-2">
          <PersonAvatar
           src={st.avatar_url || st.photo_url || st.foto}
           name={st.nama_siswa}
@@ -373,21 +370,21 @@ export default function StudentAchievementRecapSection({
  </div>
 
  {/* 2. HeroUI Master Data Table Container */}
- <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
+ <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-card-dark">
  {/* Toolbar Baris 1: Title + Action Buttons */}
  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-emerald-200/80 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent p-4 sm:p-6">
  <div>
  <div className="flex items-center gap-2">
  <h3 className="text-base font-extrabold text-slate-900 dark:text-white">{title}</h3>
- <Badge color="primary" size="sm">
- Database Riil ({filteredAchievements.length})
- </Badge>
+ <AppBadge variant="primary">
+ Data Riil ({filteredAchievements.length})
+ </AppBadge>
  </div>
  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{subtitle}</p>
  </div>
 
  <div className="flex items-center gap-2">
- {/* Soft Pastel Squircle Button Export CSV */}
+ {/* Soft Pastel Squircle Button Ekspor CSV */}
  <button
   type="button"
   onClick={handleExportCSV}
@@ -413,11 +410,11 @@ export default function StudentAchievementRecapSection({
  </div>
  </div>
 
- 	{/* Toolbar Baris 2: Search + Filter Dropdowns + perPage (Pasti 1 Baris Sejajar) */}
-	<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-emerald-50/50 via-teal-50/30 to-emerald-50/50 dark:from-emerald-950/20 dark:to-teal-950/10 p-3.5 sm:p-4 border-b border-emerald-200/80 dark:border-emerald-800/60">
+ 	{/* Toolbar Baris 2: Search + Filter Dropdowns + perPage */}
+	<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F2FBF7] dark:bg-emerald-950/20 p-3.5 sm:p-4 border-b border-emerald-200/80 dark:border-emerald-800/60">
 		{/* Search Input */}
 		<div className="relative min-w-[200px] max-w-md flex-1">
-			<Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
+			<Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
 			<input
 				type="text"
 				placeholder="Cari nama siswa, NIS, atau prestasi..."
@@ -426,64 +423,82 @@ export default function StudentAchievementRecapSection({
 					setSearchTerm(e.target.value)
 					setCurrentPage(1)
 				}}
-				className="w-full rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white py-2 pl-9 pr-3 text-xs text-slate-800 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-white dark:placeholder-slate-500"
+				className="h-10 w-full rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white pl-10 pr-8 text-xs font-semibold text-slate-800 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:bg-slate-900 dark:text-white dark:placeholder-slate-500"
 			/>
+			{searchTerm && (
+				<button
+					type="button"
+					onClick={() => {
+						setSearchTerm('')
+						setCurrentPage(1)
+					}}
+					aria-label="Hapus kata kunci pencarian"
+					className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+				>
+					✕
+				</button>
+			)}
 		</div>
 
-		{/* Filter Kategori & Tampilkan: 10 dalam 1 Baris Sejajar (flex-nowrap) */}
-		<div className="flex items-center gap-2.5 shrink-0 flex-nowrap overflow-x-auto">
-			{/* Filter Kategori */}
-			<CustomSelect
-				value={categoryFilter}
-				onChange={(e) => {
-					setCategoryFilter(e.target.value)
-					setCurrentPage(1)
-				}}
-				className="rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white py-2 px-3 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none dark:bg-slate-900 dark:text-slate-200 cursor-pointer shrink-0 min-w-[155px]"
-			>
-				<option value="all">Semua Kategori</option>
-				<option value="tahfizh">Tahfizh Al-Qur'an</option>
-				<option value="santri">Santri Pesantren</option>
-				<option value="olahraga">Sepakbola / Ekstrakurikuler</option>
-				<option value="lomba">Lomba Pembelajaran</option>
-				<option value="akademik">Akademik Umum</option>
-			</CustomSelect>
-
-			{/* Filter Unit Pendidikan */}
-			{availableUnits.length > 1 && (
-				<CustomSelect
-					value={unitFilter}
-					onChange={(e) => {
-						setUnitFilter(e.target.value)
+		{/* Filter Kategori & Tampilkan */}
+		<div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+			<div className="min-w-[170px]">
+				<HeroUiFilterSelect
+					size="sm"
+					value={categoryFilter}
+					onChange={(val) => {
+						setCategoryFilter(val)
 						setCurrentPage(1)
 					}}
-					className="rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white py-2 px-3 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none dark:bg-slate-900 dark:text-slate-200 cursor-pointer shrink-0"
-				>
-					<option value="all">Semua Unit</option>
-					{availableUnits.map((u) => (
-						<option key={u} value={u}>
-							{u}
-						</option>
-					))}
-				</CustomSelect>
+					options={[
+						{ value: 'all', label: 'Semua Kategori' },
+						{ value: 'tahfizh', label: "Tahfizh Al-Qur'an" },
+						{ value: 'santri', label: 'Santri Pesantren' },
+						{ value: 'olahraga', label: 'Sepakbola / Ekstrakurikuler' },
+						{ value: 'lomba', label: 'Lomba Pembelajaran' },
+						{ value: 'akademik', label: 'Akademik Umum' },
+					]}
+					ariaLabel="Filter Kategori Prestasi"
+				/>
+			</div>
+
+			{availableUnits.length > 1 && (
+				<div className="min-w-[160px]">
+					<HeroUiFilterSelect
+						size="sm"
+						value={unitFilter}
+						onChange={(val) => {
+							setUnitFilter(val)
+							setCurrentPage(1)
+						}}
+						options={[
+							{ value: 'all', label: 'Semua Unit' },
+							...availableUnits.map((u) => ({ value: u, label: u })),
+						]}
+						ariaLabel="Filter Unit Pendidikan"
+					/>
+				</div>
 			)}
 
-			{/* perPage Select berdampingan dalam 1 baris */}
 			<div className="flex items-center gap-1.5 pl-2 border-l border-emerald-200/80 dark:border-emerald-800/60 shrink-0">
 				<span className="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap font-semibold">Tampilkan:</span>
-				<CustomSelect
-					value={perPage}
-					onChange={(e) => {
-						setPerPage(Number(e.target.value))
-						setCurrentPage(1)
-					}}
-					className="rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white py-2 px-2 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none dark:bg-slate-900 dark:text-slate-200 cursor-pointer shrink-0 w-16"
-				>
-					<option value={10}>10</option>
-					<option value={20}>20</option>
-					<option value={50}>50</option>
-					<option value={100}>100</option>
-				</CustomSelect>
+				<div className="w-20">
+					<HeroUiFilterSelect
+						size="sm"
+						value={String(perPage)}
+						onChange={(val) => {
+							setPerPage(Number(val) || 10)
+							setCurrentPage(1)
+						}}
+						options={[
+							{ value: '10', label: '10' },
+							{ value: '20', label: '20' },
+							{ value: '50', label: '50' },
+							{ value: '100', label: '100' },
+						]}
+						ariaLabel="Jumlah baris per halaman"
+					/>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -491,7 +506,7 @@ export default function StudentAchievementRecapSection({
 	{/* HeroUI Table */}
  <div className="overflow-x-auto">
  <TableRoot className="w-full text-left border-collapse text-xs min-w-[940px]">
- <TableHeader className="bg-gradient-to-r from-emerald-100/90 via-teal-50/70 to-emerald-100/90 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 border-b-2 border-emerald-200/90 dark:border-emerald-800/60 text-[10px] font-black uppercase tracking-[0.12em] text-slate-800 dark:text-slate-100">
+ <TableHeader className="bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-emerald-500/15 dark:from-emerald-950/90 dark:via-teal-950/70 dark:to-emerald-950/90 border-b-2 border-emerald-200/90 dark:border-emerald-800/60 text-[10px] font-black uppercase tracking-[0.12em] text-slate-800 dark:text-slate-100">
   <TableRow className="hover:bg-transparent">
   <TableHead className="w-12 text-center text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">#</TableHead>
   <TableHead className="w-16 text-center text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">Avatar</TableHead>
@@ -545,7 +560,7 @@ export default function StudentAchievementRecapSection({
  paginatedData.map((item, idx) => (
  <TableRow
  key={item.id || idx}
- className="transition-all duration-150 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 border-b border-emerald-100/80 dark:border-emerald-800/60 group"
+ className="transition-all duration-150 hover:bg-emerald-500/10 dark:hover:bg-emerald-950/20 border-b border-emerald-100/80 dark:border-emerald-800/60 group"
  >
  <TableCell className="text-center text-xs font-semibold text-slate-400">
  {(currentPage - 1) * perPage + idx + 1}
@@ -571,10 +586,14 @@ export default function StudentAchievementRecapSection({
  </p>
  <div className="flex items-center gap-1.5 flex-wrap">
  <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">NIS: {item.nis}</span>
+ {item.gender && (
+ <>
  <span className="inline-block h-1 w-1 rounded-full bg-slate-300 dark:bg-slate-700"></span>
  <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
  {item.gender === 'female' ? 'Akhwat (P)' : 'Ikhwan (L)'}
  </span>
+ </>
+ )}
  </div>
  </div>
  </TableCell>
@@ -606,9 +625,9 @@ export default function StudentAchievementRecapSection({
 
  {/* Tingkat */}
  <TableCell>
- <Badge color="gray" size="sm">
+ <AppBadge variant="neutral">
  {item.tingkat_prestasi || 'Internal'}
- </Badge>
+ </AppBadge>
  </TableCell>
 
  {/* Tanggal */}
@@ -687,7 +706,7 @@ export default function StudentAchievementRecapSection({
  {selectedDetail && (
  <>
  {/* Profil Siswa */}
- <div className="flex items-center gap-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 p-3 border border-emerald-200 dark:border-emerald-800/60">
+ <div className="flex items-center gap-3 rounded-xl bg-[#F2FBF7] dark:bg-slate-900/60 p-3 border border-emerald-200 dark:border-emerald-800/60">
  <PersonAvatar
  src={selectedDetail.avatar_url || selectedDetail.photo_url || selectedDetail.foto}
  name={selectedDetail.nama_siswa}

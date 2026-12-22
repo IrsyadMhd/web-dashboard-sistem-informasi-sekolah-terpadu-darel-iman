@@ -307,7 +307,7 @@ export default function SemesterFormModal({
               <span>2. Rentang Tanggal Semester</span>
             </h4>
             {selectedYear?.start_date && selectedYear?.end_date && (
-              <span className="rounded-lg bg-emerald-100/80 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+              <span className="rounded-lg bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white dark:bg-emerald-950/60 dark:text-emerald-300">
                 Batas TA: {toYmd(selectedYear.start_date)} s/d {toYmd(selectedYear.end_date)}
               </span>
             )}
@@ -382,7 +382,7 @@ export default function SemesterFormModal({
                 className={cn(
                   'flex size-10 shrink-0 items-center justify-center rounded-xl',
                   formData.is_active
-                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    ? 'bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300'
                     : 'bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-400'
                 )}
               >
@@ -397,7 +397,7 @@ export default function SemesterFormModal({
                     className={cn(
                       'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold border',
                       formData.is_active
-                        ? 'bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-900/60 dark:text-emerald-300'
+                        ? 'bg-emerald-600 text-white border-emerald-200 dark:bg-emerald-900/60 dark:text-emerald-300'
                         : 'bg-slate-200 text-slate-600 border-slate-300 dark:bg-slate-700 dark:text-slate-400'
                     )}
                   >
@@ -434,7 +434,7 @@ export default function SemesterFormModal({
             </button>
           </div>
           {!canActivate && (
-            <div className="mt-2.5 flex items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] font-bold text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
+            <div className="mt-2.5 flex items-center gap-2 rounded-lg bg-[#F2FBF7] px-3 py-2 text-[11px] font-bold text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
               <AlertTriangle className="size-3.5 shrink-0" />
               <span>Tahun Ajaran terpilih belum aktif. Aktifkan Tahun Ajaran terlebih dahulu untuk mengaktifkan semester ini.</span>
             </div>

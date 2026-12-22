@@ -110,7 +110,7 @@ export default function TwoFactorAuthCard() {
 	<div
 	role="tablist"
 	aria-label="Navigasi metode autentikasi dua faktor"
-	className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 overflow-x-auto no-scrollbar max-w-full shadow-2xs"
+	className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/40 border-2 border-emerald-200/80 dark:border-emerald-800/60 overflow-x-auto no-scrollbar max-w-full shadow-2xs"
 	>
 	{tabs.map((tab) => {
 	const isActive = activeTab === tab
@@ -124,7 +124,7 @@ export default function TwoFactorAuthCard() {
 	className={`inline-flex items-center justify-center text-center rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap transition-all duration-200 cursor-pointer select-none active:scale-95 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
 	isActive
 	? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700 shadow-sm'
-	: 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40 font-bold'
+	: 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40 font-bold'
 	}`}
 	>
  {tab}
@@ -189,13 +189,14 @@ export default function TwoFactorAuthCard() {
  <span className="text-xs font-bold text-slate-500">Secret Key Manual:</span>
  <div className="flex items-center justify-between">
  <code className="text-sm font-mono font-bold text-emerald-700 dark:text-emerald-400">
- {tfaData.secret_key || 'DARELIMAN-SEC-7X9B-4Q2M'}
+ {tfaData.secret_key || '—'}
  </code>
  <Button
  type="button"
  variant="ghost"
  size="xs"
- onClick={() => copyToClipboard(tfaData.secret_key || 'DARELIMAN-SEC-7X9B-4Q2M', 'Secret Key')}
+ disabled={!tfaData.secret_key}
+ onClick={() => tfaData.secret_key && copyToClipboard(tfaData.secret_key, 'Secret Key')}
  >
  Salin
  </Button>
@@ -244,8 +245,8 @@ export default function TwoFactorAuthCard() {
  <div
  className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto shadow-inner border ${
  tfaData.enabled
- ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60'
- : 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border-emerald-200/80 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 dark:bg-emerald-950 text-white dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60'
+ : 'bg-amber-500 dark:bg-amber-950 text-white dark:text-amber-300 border-emerald-200/80 dark:border-emerald-800/60'
  }`}
  >
  <BsShieldCheck className="w-10 h-10" />
@@ -360,7 +361,7 @@ export default function TwoFactorAuthCard() {
  </div>
 
  {/* Card 3: Informasi */}
- <div className="lg:col-span-4 bg-emerald-50/40 dark:bg-emerald-950/20 p-6 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs flex flex-col justify-between space-y-4">
+ <div className="lg:col-span-4 bg-[#F2FBF7] dark:bg-emerald-950/20 p-6 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs flex flex-col justify-between space-y-4">
  <div className="space-y-4">
  <h4 className="text-xs font-bold text-emerald-900 dark:text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
  <FiInfo className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />

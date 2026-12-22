@@ -164,10 +164,10 @@ export default function ImporDivisiModal({ isOpen, onClose, onImportSuccess }) {
 
       <DialogBody className="space-y-4 p-6">
         {/* Template Download Option */}
-        <div className="flex items-center justify-between rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/50 p-4 dark:bg-emerald-950/30">
+        <div className="flex items-center justify-between rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-4 dark:bg-emerald-950/30">
           <div className="flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 shrink-0">
-              <FileSpreadsheet className="size-5 text-emerald-600 dark:text-emerald-400" />
+            <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 dark:bg-emerald-900/60 text-white dark:text-emerald-300 shrink-0">
+              <FileSpreadsheet className="size-5 text-white dark:text-emerald-400" />
             </div>
             <div>
               <h4 className="text-xs font-black text-slate-800 dark:text-white">Format Template CSV</h4>
@@ -187,14 +187,14 @@ export default function ImporDivisiModal({ isOpen, onClose, onImportSuccess }) {
         </div>
 
         {/* Drag & Drop File Upload Container */}
-        <div className="relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/30 p-6 text-center hover:bg-emerald-50/60 transition-colors dark:bg-emerald-950/10 dark:hover:bg-emerald-950/20">
+        <div className="relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] p-6 text-center hover:bg-emerald-50/60 transition-colors dark:bg-emerald-950/10 dark:hover:bg-emerald-950/20">
           <input
             type="file"
             accept=".csv, .xlsx, .xls"
             onChange={handleFileChange}
             className="absolute inset-0 z-10 opacity-0 cursor-pointer"
           />
-          <div className="flex size-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-900/60 dark:text-emerald-300 mb-2 shadow-xs">
+          <div className="flex size-12 items-center justify-center rounded-2xl bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-900/60 dark:text-emerald-300 mb-2 shadow-xs">
             <Upload1 className="size-6" />
           </div>
           <p className="text-xs font-black text-slate-800 dark:text-white">
@@ -205,7 +205,7 @@ export default function ImporDivisiModal({ isOpen, onClose, onImportSuccess }) {
 
         {/* Parsed Summary Preview */}
         {parsedData.length > 0 && (
-          <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/70 p-3.5 dark:bg-emerald-950/30 space-y-1.5">
+          <div className="rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-3.5 dark:bg-emerald-950/30 space-y-1.5">
             <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 text-xs font-black">
               <CheckCircle2 className="size-4 text-emerald-600" />
               <span>Terdeteksi {parsedData.length} baris data siap diimpor</span>

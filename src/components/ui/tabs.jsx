@@ -63,9 +63,9 @@ export function Tabs({
 			aria-label={ariaLabel}
 			className={cn(
 				isButtonMode
-					? 'inline-flex items-center gap-1.5 p-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 max-w-full overflow-x-auto no-scrollbar shrink-0 shadow-2xs'
+					? 'inline-flex items-center gap-1.5 p-1 rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 max-w-full overflow-x-auto no-scrollbar shrink-0 shadow-2xs'
 					: isPill
-						? 'flex w-full items-center gap-1.5 p-1.5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 max-w-full overflow-x-auto no-scrollbar shadow-2xs'
+						? 'flex w-full items-center gap-1.5 p-1.5 rounded-2xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 max-w-full overflow-x-auto no-scrollbar shadow-2xs'
 						: cn(
 								'flex items-center gap-1.5 border-b border-emerald-200/80 dark:border-emerald-800/60 w-full',
 								wrap ? 'flex-wrap' : 'overflow-x-auto no-scrollbar'
@@ -109,7 +109,7 @@ export function Tabs({
 											'rounded-xl font-black border',
 											isActive
 												? 'bg-emerald-600 text-white shadow-sm border-emerald-700 dark:bg-emerald-600 dark:text-white dark:border-emerald-500'
-												: 'bg-emerald-100/50 text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40',
+												: 'bg-[#F2FBF7] text-slate-700 border-emerald-200/80 hover:bg-emerald-200/60 hover:text-emerald-900 dark:bg-slate-800/80 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-900/40',
 											isActive ? activeTabClassName : inactiveTabClassName
 										)
 									: isPill
@@ -123,7 +123,7 @@ export function Tabs({
 										: cn(
 												'border-b-2 font-bold rounded-t-xl',
 												isActive
-													? 'border-emerald-600 text-emerald-700 dark:border-emerald-500 dark:text-emerald-300 font-extrabold bg-emerald-50/60 dark:bg-emerald-950/40'
+													? 'border-emerald-600 text-emerald-700 dark:border-emerald-500 dark:text-emerald-300 font-extrabold bg-[#F2FBF7] dark:bg-emerald-950/40'
 													: 'border-transparent text-slate-500 hover:text-slate-800 hover:border-emerald-300 dark:text-slate-400 dark:hover:text-slate-200 opacity-70',
 												isActive ? activeTabClassName : inactiveTabClassName
 											),
@@ -150,7 +150,7 @@ export function Tabs({
 									? 'bg-white text-emerald-800'
 									: 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-900/80 dark:text-emerald-200'
 								: isActive
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300'
  : 'bg-slate-100 text-slate-600 dark:bg-sky-950/60 dark:text-sky-300'
  )}
  >

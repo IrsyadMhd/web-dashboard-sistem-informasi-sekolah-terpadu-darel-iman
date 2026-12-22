@@ -240,9 +240,9 @@ export default function TeacherTeachingSessionPanel({ onNotify, isModal = false 
 
  const panelBody = (
  <>
- {error && <div className="mb-4 flex items-start gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 p-3 text-xs font-semibold text-rose-700 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300"><XCircle className="mt-0.5 h-4 w-4 shrink-0" />{error}</div>}
+ {error && <div className="mb-4 flex items-start gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 text-xs font-semibold text-rose-700 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-300"><XCircle className="mt-0.5 h-4 w-4 shrink-0" />{error}</div>}
  {loading ? (
- <div className="h-32 animate-pulse rounded-xl bg-emerald-50 dark:bg-emerald-950/40" aria-label="Memuat presensi mengajar" />
+ <div className="h-32 animate-pulse rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40" aria-label="Memuat presensi mengajar" />
  ) : schedules.length === 0 ? (
  <div className="rounded-xl border border-dashed border-emerald-300 p-5 text-center text-sm text-slate-500 dark:border-emerald-700/80">Belum ada jadwal mengajar aktif pada hari ini.</div>
  ) : (
@@ -253,7 +253,7 @@ export default function TeacherTeachingSessionPanel({ onNotify, isModal = false 
  type="button"
  key={schedule.id}
  onClick={() => setSelectedScheduleId(schedule.id)}
- className={`rounded-xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-emerald-700/20 ${selectedSchedule?.id === schedule.id ? 'border-slate-700 bg-emerald-50 dark:border-emerald-800/60 dark:bg-emerald-950/30' : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-700/80 dark:bg-slate-900/40'}`}
+ className={`rounded-xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-emerald-700/20 ${selectedSchedule?.id === schedule.id ? 'border-slate-700 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/30' : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:hover:border-emerald-700 dark:border-emerald-700/80 dark:bg-slate-900/40'}`}
  >
  <div className="flex items-start justify-between gap-2"><span className="text-xs font-bold text-slate-900 dark:text-white">{schedule.subject?.name || schedule.subject?.nama_mapel || 'Mata Pelajaran'}</span><AppBadge dot variant={statusVariant[schedule.session?.teaching_session_status || schedule.attendance?.status || 'belum_presensi'] || 'neutral'}>{statusLabel[schedule.session?.teaching_session_status || schedule.attendance?.status || 'belum_presensi'] || 'Belum Presensi'}</AppBadge></div>
  <p className="mt-1 text-xs font-semibold text-slate-500">{schedule.class?.nama_kelas || schedule.class?.kode_kelas || 'Rombel'} · {schedule.time_start?.slice(0, 5)}–{schedule.time_end?.slice(0, 5)}</p>
@@ -261,7 +261,7 @@ export default function TeacherTeachingSessionPanel({ onNotify, isModal = false 
  ))}
  </div>
 
- <div className="flex flex-col gap-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20 sm:flex-row sm:items-center sm:justify-between">
+ <div className="flex flex-col gap-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20 sm:flex-row sm:items-center sm:justify-between">
  <div className="min-w-0">
  <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Jadwal Terpilih</p>
  <h3 className="mt-1 text-base font-extrabold text-slate-900 dark:text-white leading-tight">{selectedSchedule?.subject?.name || selectedSchedule?.subject?.nama_mapel || 'Mata Pelajaran'}</h3>
@@ -296,7 +296,7 @@ export default function TeacherTeachingSessionPanel({ onNotify, isModal = false 
  type="button"
  onClick={openScanner}
  disabled={processing}
- className="w-12 h-12 rounded-xl bg-purple-100/90 dark:bg-purple-950/60 text-purple-600 dark:text-purple-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm hover:scale-105 hover:bg-purple-200/90 active:scale-95 transition-all flex items-center justify-center disabled:opacity-50"
+ className="w-12 h-12 rounded-xl bg-[#F2FBF7] dark:bg-purple-950/60 text-purple-600 dark:text-purple-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm hover:scale-105 hover:bg-purple-200/90 active:scale-95 transition-all flex items-center justify-center disabled:opacity-50"
  aria-label="Scan ID Card & Mulai Sesi Mengajar"
  >
  <Play className="w-5 h-5 fill-current ml-0.5" />
@@ -312,7 +312,7 @@ export default function TeacherTeachingSessionPanel({ onNotify, isModal = false 
  type="button"
  onClick={() => setShowCompleteModal(true)}
  disabled={processing}
- className="w-12 h-12 rounded-xl bg-rose-100/90 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm hover:scale-105 hover:bg-rose-200/90 active:scale-95 transition-all flex items-center justify-center"
+ className="w-12 h-12 rounded-xl bg-[#F2FBF7] dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm hover:scale-105 hover:bg-rose-200/90 active:scale-95 transition-all flex items-center justify-center"
  aria-label="Akhiri Sesi Mengajar"
  >
  <Square className="w-5 h-5 fill-current" />
@@ -326,13 +326,13 @@ export default function TeacherTeachingSessionPanel({ onNotify, isModal = false 
 
  {/* Realtime Attendance Timestamps */}
  {attendance?.check_in_at && (
- <div className="ml-auto flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+ <div className="ml-auto flex items-center gap-2 px-3 py-2 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
  <Clock3 className="w-4 h-4 text-emerald-600" />
  <span>Presensi Masuk: <strong>{new Date(attendance.check_in_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB</strong></span>
  </div>
  )}
  {teachingStatus === 'active' && (
- <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-200/80 dark:border-emerald-800/60 animate-pulse">
+ <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-200/80 dark:border-emerald-800/60 animate-pulse">
  <Radio className="w-4 h-4" />
  <span>Sesi Belajar Aktif • {formatElapsed(elapsedSeconds)}</span>
  </div>
@@ -375,8 +375,8 @@ export default function TeacherTeachingSessionPanel({ onNotify, isModal = false 
  {cameraErrorInfo ? (
  <div className={`rounded-xl border p-4 text-xs ${
  cameraErrorInfo.actionType === 'notice'
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/80 text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-200'
- : 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/80 text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-200'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-200'
+ : 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-rose-900 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-200'
  }`}>
  <div className="flex items-start gap-3">
  <div className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg font-bold text-xs ${
@@ -414,7 +414,7 @@ export default function TeacherTeachingSessionPanel({ onNotify, isModal = false 
  </div>
  </div>
  ) : cameraError ? (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 p-3 text-xs font-semibold text-amber-700 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-300">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 text-xs font-semibold text-amber-700 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-300">
  {cameraError}
  </div>
  ) : null}

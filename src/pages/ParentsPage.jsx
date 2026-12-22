@@ -221,7 +221,7 @@ export default function ParentsPage() {
  Swal.fire('Berhasil', res?.message || `${rows.length} data orang tua berhasil diimpor.`, 'success')
  setIsImportOpen(false)
  } catch (err) {
- Swal.fire('Gagal Import', err.response?.data?.message || 'Terjadi kesalahan saat mengimpor data.', 'error')
+ Swal.fire('Gagal Impor', err.response?.data?.message || 'Terjadi kesalahan saat mengimpor data.', 'error')
  }
  }
 
@@ -297,9 +297,9 @@ export default function ParentsPage() {
  onPrint={() => setIsPrintModalOpen(true)}
  printLabel="Cetak Data Laporan (Print)"
  onImport={() => setIsImportOpen(true)}
- importLabel="Import Data Orang Tua"
+ importLabel="Impor Data Orang Tua"
  onExport={handleExport}
- exportLabel="Export Data Orang Tua"
+ exportLabel="Ekspor Data Orang Tua"
  onAdd={handleOpenCreate}
  addLabel="Tambah Orang Tua / Wali Baru"
  />
@@ -604,7 +604,7 @@ export default function ParentsPage() {
  isOpen={isImportOpen}
  onClose={() => setIsImportOpen(false)}
  onImport={handleImportRows}
- title="Import Data Orang Tua / Wali"
+ title="Impor Data Orang Tua / Wali"
  templateColumns={['nama', 'hubungan', 'nik', 'phone', 'email', 'pekerjaan', 'alamat']}
  sampleData={[
  {

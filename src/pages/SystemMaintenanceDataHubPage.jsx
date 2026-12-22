@@ -420,7 +420,7 @@ export default function SystemMaintenanceDataHubPage() {
         </motion.div>
 
         {/* 3. NAVIGATION TABS */}
-        <motion.div variants={itemVariants} className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar max-w-full whitespace-nowrap">
+        <motion.div variants={itemVariants} className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs overflow-x-auto no-scrollbar max-w-full whitespace-nowrap">
           <button
             type="button"
             onClick={() => setActiveTab('partial')}
@@ -496,7 +496,7 @@ export default function SystemMaintenanceDataHubPage() {
                   return (
                     <div key={t.id} className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 hover:bg-emerald-50/30 dark:hover:bg-emerald-950/20 transition">
                       <div className="flex items-start gap-3.5 min-w-0">
-                        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950/60 dark:text-emerald-300">
                           <Icon className="size-5" />
                         </div>
                         <div className="min-w-0">
@@ -504,7 +504,7 @@ export default function SystemMaintenanceDataHubPage() {
                             <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">
                               {t.name}
                             </h4>
-                            <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-black text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                            <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-black text-white dark:bg-emerald-950 dark:text-emerald-300">
                               {count} Data Terdaftar
                             </span>
                             {t.docUrl && (
@@ -535,7 +535,7 @@ export default function SystemMaintenanceDataHubPage() {
                           <span>Unduh Template</span>
                         </button>
 
-                        {/* Export Data */}
+                        {/* Ekspor Data */}
                         <button
                           type="button"
                           onClick={() => handleExport(t.id)}
@@ -545,7 +545,7 @@ export default function SystemMaintenanceDataHubPage() {
                           <span>Ekspor Excel</span>
                         </button>
 
-                        {/* Import Data */}
+                        {/* Impor Data */}
                         <button
                           type="button"
                           onClick={() => openImportModal(t.id, t.name)}
@@ -613,7 +613,7 @@ export default function SystemMaintenanceDataHubPage() {
                   Unggah berkas Excel (.xlsx) multi-sheet. Sistem akan memproses dan mengimpor setiap lembar kerja secara berurutan dan otomatis menautkan relasi kunci asing (Foreign Key).
                 </p>
 
-                <div className="mt-4 rounded-xl bg-emerald-50 p-3 text-xs text-emerald-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-800/60">
+                <div className="mt-4 rounded-xl bg-[#F2FBF7] p-3 text-xs text-emerald-900 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-800/60">
                   <span className="font-bold">Urutan Impor Otomatis:</span>
                   <div className="mt-1 font-mono text-xs text-emerald-800 dark:text-emerald-300">
                     Unit &rarr; Jabatan &rarr; Kelas &rarr; Mapel &rarr; Pegawai &rarr; Siswa
@@ -721,7 +721,7 @@ export default function SystemMaintenanceDataHubPage() {
                     Fitur ini digunakan oleh Super Admin untuk membersihkan data operasional dan data master (misal: saat perpindahan siklus pengujian atau inisialisasi awal tahun ajaran baru).
                   </p>
 
-                  <div className="mt-4 rounded-xl bg-rose-50 p-3.5 border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-rose-900 dark:bg-rose-950/40 dark:border-emerald-800/60 dark:text-rose-200 space-y-1.5">
+                  <div className="mt-4 rounded-xl bg-[#F2FBF7] p-3.5 border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-rose-900 dark:bg-rose-950/40 dark:border-emerald-800/60 dark:text-rose-200 space-y-1.5">
                     <p className="font-black flex items-center gap-1.5">
                       <ShieldAlert className="size-4 text-rose-600" />
                       Perlindungan Akun Super Admin:
@@ -783,7 +783,7 @@ export default function SystemMaintenanceDataHubPage() {
         >
           <div className="space-y-4">
             {/* Dropzone */}
-            <div className="rounded-xl border-2 border-dashed border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/30 dark:bg-emerald-950/20 p-6 text-center">
+            <div className="rounded-xl border-2 border-dashed border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/20 p-6 text-center">
               <FileSpreadsheet className="mx-auto size-10 text-emerald-500" />
               <p className="mt-2 text-xs font-bold text-slate-700 dark:text-slate-200">
                 {importModal.file ? importModal.file.name : 'Pilih berkas Excel (.xlsx) atau CSV dari komputer'}
@@ -831,19 +831,19 @@ export default function SystemMaintenanceDataHubPage() {
                   Hasil Pemrosesan Impor:
                 </p>
                 <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                  <div className="rounded-xl bg-emerald-100/70 dark:bg-emerald-950/60 p-2">
+                  <div className="rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/60 p-2">
                     <span className="text-[10px] text-emerald-800 dark:text-emerald-300 font-bold block">Berhasil Baru</span>
                     <span className="text-sm font-black text-emerald-900 dark:text-emerald-200">
                       {importModal.result.berhasil ?? 0}
                     </span>
                   </div>
-                  <div className="rounded-xl bg-teal-100/70 dark:bg-teal-950/60 p-2">
+                  <div className="rounded-xl bg-[#F2FBF7] dark:bg-teal-950/60 p-2">
                     <span className="text-[10px] text-teal-800 dark:text-teal-300 font-bold block">Diperbarui</span>
                     <span className="text-sm font-black text-teal-900 dark:text-teal-200">
                       {importModal.result.diperbarui ?? 0}
                     </span>
                   </div>
-                  <div className="rounded-xl bg-rose-100/70 dark:bg-rose-950/60 p-2">
+                  <div className="rounded-xl bg-[#F2FBF7] dark:bg-rose-950/60 p-2">
                     <span className="text-[10px] text-rose-800 dark:text-rose-300 font-bold block">Gagal / Skip</span>
                     <span className="text-sm font-black text-rose-900 dark:text-rose-200">
                       {importModal.result.gagal ?? 0}
@@ -856,7 +856,7 @@ export default function SystemMaintenanceDataHubPage() {
                     <span className="font-bold flex items-center justify-between">
                       <span>Catatan Data Dilewati / Duplikat ({importModal.result.errors.length}):</span>
                     </span>
-                    <div className="max-h-36 overflow-y-auto rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 p-2 bg-rose-50/60 dark:bg-rose-950/20">
+                    <div className="max-h-36 overflow-y-auto rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 p-2 bg-[#F2FBF7] dark:bg-rose-950/20">
                       <ul className="list-disc pl-4 space-y-1 text-slate-700 dark:text-rose-200">
                         {importModal.result.errors.map((err, idx) => (
                           <li key={idx} className="leading-snug">{err}</li>
@@ -906,7 +906,7 @@ export default function SystemMaintenanceDataHubPage() {
           }
         >
           <div className="space-y-4">
-            <div className="rounded-xl bg-rose-50 p-4 border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-rose-900 dark:bg-rose-950/30 dark:border-emerald-800/60 dark:text-rose-200 leading-relaxed">
+            <div className="rounded-xl bg-[#F2FBF7] p-4 border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-rose-900 dark:bg-rose-950/30 dark:border-emerald-800/60 dark:text-rose-200 leading-relaxed">
               <p className="font-bold">Peringatan Kritis:</p>
               <p className="mt-1">
                 Data siswa, orang tua, absensi, nilai, LMS, dan pegawai non-admin akan dibersihkan. Akun Super Admin Anda akan tetap dipertahankan agar dapat login dan mengimpor data kembali.

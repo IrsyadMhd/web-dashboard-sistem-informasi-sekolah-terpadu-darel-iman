@@ -260,7 +260,15 @@ export default function LaporanAlumniPage() {
     return [...new Set(list)]
   }, [rows])
 
-  const yearsOptions = ['2026', '2025', '2024', '2023', '2022', '2021']
+  const yearsOptions = useMemo(() => {
+    const currentYr = new Date().getFullYear()
+    const yrSet = new Set(Array.from({ length: 6 }, (_, i) => String(currentYr - i)))
+    rows.forEach((r) => {
+      const y = r.metadata?.tahun_lulus || r.tahun_lulus
+      if (y && String(y).length === 4) yrSet.add(String(y))
+    })
+    return Array.from(yrSet).sort((a, b) => b.localeCompare(a))
+  }, [rows])
 
   const hasilFilter = useMemo(() => {
     const filtered = rows.filter((row) => {
@@ -794,10 +802,10 @@ export default function LaporanAlumniPage() {
                         [selectedAlumniModal]
                       )
                     }
-                    className="inline-flex h-9.5 items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-100 px-3.5 text-xs font-black text-amber-800 hover:bg-amber-200 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300 transition-all cursor-pointer"
+                    className="inline-flex h-9.5 items-center gap-1.5 rounded-xl border border-amber-300 bg-[#F2FBF7] px-3.5 text-xs font-black text-amber-800 hover:bg-amber-200 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300 transition-all cursor-pointer"
                   >
                     <FileSpreadsheet className="size-3.5" />
-                    Export Excel
+                    Ekspor Excel
                   </button>
                   <button
                     type="button"
@@ -826,7 +834,7 @@ export default function LaporanAlumniPage() {
             <div className="space-y-4 text-xs">
               {/* Summary Profile Header */}
               <div className="flex items-center gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-emerald-100/80 dark:border-emerald-800/60">
-                <div className="size-14 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-extrabold flex items-center justify-center text-sm shrink-0 overflow-hidden shadow-2xs">
+                <div className="size-14 rounded-full bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 font-extrabold flex items-center justify-center text-sm shrink-0 overflow-hidden shadow-2xs">
                   {selectedAlumniModal.foto_url ? (
                     <img
                       src={selectedAlumniModal.foto_url}
@@ -983,7 +991,7 @@ export default function LaporanAlumniPage() {
               </div>
               {tujuanKelulusan !== 'semua' && (
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="rounded-lg bg-amber-100 dark:bg-amber-950/80 px-2.5 py-1 text-xs font-bold text-amber-800 dark:text-amber-300 border border-amber-300/80">
+                  <span className="rounded-lg bg-amber-500 dark:bg-amber-950/80 px-2.5 py-1 text-xs font-bold text-white dark:text-amber-300 border border-amber-300/80">
                     Filter: {tujuanKelulusan}
                   </span>
                   <button
@@ -992,7 +1000,7 @@ export default function LaporanAlumniPage() {
                       setTujuanKelulusan('semua')
                       setHalaman(1)
                     }}
-                    className="rounded-lg bg-emerald-50 border border-emerald-200/80 dark:bg-emerald-950/60 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer"
+                    className="rounded-lg bg-[#F2FBF7] border border-emerald-200/80 dark:bg-emerald-950/60 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer"
                   >Atur Ulang Filter</button>
                 </div>
               )}
@@ -1265,7 +1273,7 @@ export default function LaporanAlumniPage() {
 
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
                   {/* View Mode Selector Buttons */}
-                  <div className="flex items-center gap-1 p-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-xs font-semibold">
+                  <div className="flex items-center gap-1 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 text-xs font-semibold">
                     <button
                       type="button"
                       onClick={() => setViewModeTahunan('both')}
@@ -1300,7 +1308,7 @@ export default function LaporanAlumniPage() {
 
                   <SquircleActionButton
                     variant="export"
-                    label="Export CSV Tahunan"
+                    label="Ekspor CSV Tahunan"
                     onClick={() => exportCsv('rekap-kelulusan-per-tahun.csv', kolomCsvTahunan, rekapTahunan)}
                   />
                   <SquircleActionButton
@@ -1371,7 +1379,7 @@ export default function LaporanAlumniPage() {
                       return (
                         <TableRow
                           key={item.tahun}
-                          className={`hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors ${isSelected ? 'bg-emerald-50/60 dark:bg-emerald-950/30' : ''
+                          className={`hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors ${isSelected ? 'bg-[#F2FBF7] dark:bg-emerald-950/30' : ''
                             }`}
                         >
                           <TableCell className="text-center font-bold text-slate-400 text-xs">
@@ -1380,7 +1388,7 @@ export default function LaporanAlumniPage() {
 
                           <TableCell className="text-left font-extrabold text-slate-900 dark:text-slate-100 text-xs">
                             <div className="flex items-center gap-2">
-                              <span className="size-7 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 flex items-center justify-center text-xs font-black shadow-2xs">
+                              <span className="size-7 rounded-lg bg-emerald-600 text-white dark:bg-emerald-950/80 dark:text-emerald-300 flex items-center justify-center text-xs font-black shadow-2xs">
                                 {item.tahun.slice(-2)}
                               </span>
                               <span>Tahun {item.tahun}</span>
@@ -1413,7 +1421,7 @@ export default function LaporanAlumniPage() {
 
                           <TableCell className="text-center font-mono font-bold text-xs">
                             <div className="flex items-center justify-center gap-1.5">
-                              <div className="w-16 h-2 rounded-full bg-emerald-50 dark:bg-emerald-950/40 overflow-hidden">
+                              <div className="w-16 h-2 rounded-full bg-[#F2FBF7] dark:bg-emerald-950/40 overflow-hidden">
                                 <div
                                   className="h-full bg-emerald-500 rounded-full"
                                   style={{ width: `${Math.min(item.persentaseLanjut, 100)}%` }}
@@ -1447,7 +1455,7 @@ export default function LaporanAlumniPage() {
                                   : 'text-slate-600 dark:text-slate-300 hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 font-semibold'
                               }
                             >
-                              {isSelected ? 'Reset Filter' : 'Filter Tahun Ini'}
+                              {isSelected ? 'Atur Ulang Filter' : 'Filter Tahun Ini'}
                             </Button>
                           </TableCell>
                         </TableRow>
@@ -1520,7 +1528,7 @@ export default function LaporanAlumniPage() {
                 <div className="flex items-center gap-2 flex-wrap py-1">
                   <SquircleActionButton
                     variant="export"
-                    label="Export CSV"
+                    label="Ekspor CSV"
                     onClick={() => exportCsv('rekap-alumni-mutasi.csv', kolomCsv, hasilFilter)}
                   />
                   <SquircleActionButton
@@ -1677,7 +1685,7 @@ export default function LaporanAlumniPage() {
 
                           {/* Kolom 2: Unit Pendidikan */}
                           <TableCell className="py-3 px-4 text-center font-medium text-slate-700 dark:text-slate-300 text-xs">
-                            <span className="inline-flex items-center rounded-lg bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                            <span className="inline-flex items-center rounded-lg bg-emerald-600 dark:bg-emerald-950/50 px-2.5 py-1 text-xs font-semibold text-white dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
                               {unitName}
                             </span>
                           </TableCell>
@@ -1694,7 +1702,7 @@ export default function LaporanAlumniPage() {
 
                           {/* Kolom 4: Tujuan Kelulusan */}
                           <TableCell className="py-3 px-4 text-center text-xs">
-                            <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-200/60 dark:border-emerald-700/80">
+                            <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-emerald-950/40 px-2.5 py-1 text-white dark:text-emerald-300 font-semibold border border-emerald-200/60 dark:border-emerald-700/80">
                               {getTujuanText(item)}
                             </span>
                           </TableCell>
@@ -1713,7 +1721,7 @@ export default function LaporanAlumniPage() {
               )}
             </div>
 
-            <div className="w-full border-t border-emerald-200/80 bg-emerald-50/30 px-4 py-3 sm:px-6 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+            <div className="w-full border-t border-emerald-200/80 bg-[#F2FBF7] px-4 py-3 sm:px-6 dark:border-emerald-800/60 dark:bg-emerald-950/20">
               <AppPagination
                 currentPage={halaman}
                 totalItems={hasilFilter.length}

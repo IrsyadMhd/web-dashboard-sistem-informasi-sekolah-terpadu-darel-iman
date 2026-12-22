@@ -258,7 +258,7 @@ export default function BantuanPage() {
    title="Pusat Bantuan & Panduan Pengguna"
    description={`Dokumentasi terpadu, petunjuk penggunaan modul sekolah, solusi permasalahan umum, serta layanan pengajuan tiket support tim IT ${foundationName}.`}
    icon={LifeBuoy}
-   roleBadge={{ text: 'Dareliman Edu Support Hub', icon: Sparkles }}
+   roleBadge={{ text: `${settings.application_name || foundationName} Support Hub`, icon: Sparkles }}
    chips={[settings.school_name || foundationName]}
    actions={
      <div className="shrink-0 flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
@@ -271,16 +271,18 @@ export default function BantuanPage() {
          <span>Kirim Tiket Support</span>
        </button>
 
-       <a
-         href="https://wa.me/628116660000?text=Halo%20Helpdesk%20IT%20Dareliman%20Edu,%20saya%20butuh%20bantuan"
-         target="_blank"
-         rel="noopener noreferrer"
-         className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 px-4 py-2.5 text-xs sm:text-sm font-black text-slate-700 dark:text-slate-200 shadow-sm active:scale-[0.98] transition-all duration-200"
-       >
-         <PhoneCall className="h-4 w-4 stroke-[2.2] text-emerald-600 dark:text-emerald-400" />
-         <span>WhatsApp Helpdesk</span>
-         <ExternalLink className="h-3 w-3 opacity-60" />
-       </a>
+       {String(settings.whatsapp || settings.phone || '').replace(/\D/g, '') && (
+         <a
+           href={`https://wa.me/${String(settings.whatsapp || settings.phone || '').replace(/\D/g, '')}?text=${encodeURIComponent(`Halo Helpdesk IT ${settings.application_name || foundationName}, saya butuh bantuan`)}`}
+           target="_blank"
+           rel="noopener noreferrer"
+           className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 px-4 py-2.5 text-xs sm:text-sm font-black text-slate-700 dark:text-slate-200 shadow-sm active:scale-[0.98] transition-all duration-200"
+         >
+           <PhoneCall className="h-4 w-4 stroke-[2.2] text-emerald-600 dark:text-emerald-400" />
+           <span>WhatsApp Helpdesk</span>
+           <ExternalLink className="h-3 w-3 opacity-60" />
+         </a>
+       )}
      </div>
    }
  >
@@ -347,7 +349,7 @@ export default function BantuanPage() {
  type="button"
  onClick={() => setSelectedCategory(cat.id)}
  className={`group relative flex flex-col justify-between overflow-hidden rounded-xl border-2 p-4 text-left transition-all duration-200 cursor-pointer ${isSelected
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/80 shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/40'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/40'
  : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:hover:border-emerald-700/80 hover:bg-emerald-50/40 dark:border-emerald-800/60 dark:bg-slate-900/90 dark:hover:border-emerald-700/80 dark:hover:bg-emerald-950/30'
  }`}
  >
@@ -421,7 +423,7 @@ export default function BantuanPage() {
  {/* FAQ Items List */}
  {filteredFaqs.length === 0 ? (
  <div className="py-12 text-center space-y-3">
- <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400">
+ <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-amber-500 text-white dark:bg-amber-950/60 dark:text-amber-400">
  <AlertCircle className="h-7 w-7 stroke-[2]" />
  </div>
  <h3 className="text-base font-bold text-slate-800 dark:text-slate-200">
@@ -452,7 +454,7 @@ export default function BantuanPage() {
  <div
  key={faq.id}
  className={`rounded-xl border-2 transition-all duration-200 overflow-hidden ${isOpen
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/30 shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/20'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/20'
  : 'border-emerald-200/80 bg-white hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:border-emerald-800/60 dark:bg-slate-900/80 dark:hover:border-emerald-700/80'
  }`}
  >
@@ -465,14 +467,14 @@ export default function BantuanPage() {
  <div
  className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${isOpen
  ? 'bg-emerald-600 text-white'
- : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ : 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
  }`}
  >
  ?
  </div>
  <div>
  <div className="flex flex-wrap items-center gap-2 mb-1">
- <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+ <span className="rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-emerald-950/80 dark:text-emerald-300">
  {faq.category}
  </span>
  </div>
@@ -483,7 +485,7 @@ export default function BantuanPage() {
  </div>
 
  <div
- className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-transform duration-200 ${isOpen ? 'bg-emerald-500 rotate-180' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+ className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-transform duration-200 ${isOpen ? 'bg-emerald-500 rotate-180' : 'bg-emerald-600 text-white dark:bg-emerald-950/40 dark:text-emerald-300'
  }`}
  >
  <ChevronDown className="h-4 w-4 stroke-[2.5]" />
@@ -517,7 +519,7 @@ export default function BantuanPage() {
  type="button"
  onClick={() => handleVote(faq.id, 'up')}
  className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${helpfulVotes[faq.id] === 'up'
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-bold'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-bold'
  : 'border-emerald-200/80 hover:bg-emerald-50 hover:text-emerald-700 dark:border-emerald-700/80 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300'
  }`}
  >
@@ -528,7 +530,7 @@ export default function BantuanPage() {
  type="button"
  onClick={() => handleVote(faq.id, 'down')}
  className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${helpfulVotes[faq.id] === 'down'
- ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300 font-bold'
+ ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-amber-700 dark:bg-amber-950 dark:text-amber-300 font-bold'
  : 'border-emerald-200/80 hover:bg-emerald-50 hover:text-emerald-700 dark:border-emerald-700/80 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300'
  }`}
  >
@@ -554,7 +556,7 @@ export default function BantuanPage() {
  <span>Buku Panduan & PDF Manual Pengguna</span>
  </h2>
  <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
- Dokumen Resmi Dareliman Edu 2026
+ Dokumen Resmi {settings.application_name || foundationName} {new Date().getFullYear()}
  </span>
  </div>
 
@@ -566,7 +568,7 @@ export default function BantuanPage() {
  >
  <div className="space-y-2">
  <div className="flex items-center justify-between gap-2">
- <span className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2.5 py-0.5 text-[10px] font-extrabold text-red-700 dark:bg-red-950/80 dark:text-red-300">
+ <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white dark:bg-red-950/80 dark:text-red-300">
  <FileText className="h-3 w-3" /> {doc.format || 'PDF'} • {doc.size || '3.5 MB'}
  </span>
  <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">
@@ -610,11 +612,11 @@ export default function BantuanPage() {
  <div className="rounded-xl border border-emerald-200/80 bg-white dark:bg-[#1B2433] p-6 shadow-xl">
  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
  <div className="lg:col-span-2 space-y-3">
- <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
  <PhoneCall className="h-3.5 w-3.5" /> Layanan Bantuan Langsung Tim IT
  </span>
  <h2 className="text-xl sm:text-2xl font-black text-white">
- Masih Mengalami Kendala Operasional Dareliman Edu?
+ Masih Mengalami Kendala Operasional {settings.application_name || foundationName}?
  </h2>
  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed w-full">
  Tim Support & Helpdesk IT {foundationName} siap membantu kendala teknis, pengurusan akun, perbaikan data master, dan konsultasi modul sekolah.
@@ -642,8 +644,9 @@ export default function BantuanPage() {
  <span>Buat Tiket Support Baru</span>
  </button>
 
+ {String(settings.whatsapp || settings.phone || '').replace(/\D/g, '') && (
  <a
- href="https://wa.me/628116660000?text=Halo%20Helpdesk%20IT%20Dareliman%20Edu,%20saya%20butuh%20bantuan"
+ href={`https://wa.me/${String(settings.whatsapp || settings.phone || '').replace(/\D/g, '')}?text=${encodeURIComponent(`Halo Helpdesk IT ${settings.application_name || foundationName}, saya butuh bantuan`)}`}
  target="_blank"
  rel="noopener noreferrer"
  className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-700/80 bg-slate-800/80 px-5 py-3 text-sm font-bold text-emerald-300 hover:bg-slate-800 hover:text-emerald-200 transition-all"
@@ -651,6 +654,7 @@ export default function BantuanPage() {
  <PhoneCall className="h-4 w-4 text-emerald-400" />
  <span>Hubungi WA Helpdesk IT</span>
  </a>
+ )}
  </div>
  </div>
  </div>

@@ -142,7 +142,7 @@ export default function SelectUnitCard({ onNavigate, disabled = false }) {
  disabled ? 'cursor-not-allowed border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/80 dark:bg-slate-800/40' : 'cursor-pointer'
  } ${
  isSelected
- ? 'border-[#059669] dark:border-[#10B981] bg-emerald-50/40 dark:bg-emerald-950/30 shadow-xs ring-2 ring-emerald-600/20'
+ ? 'border-[#059669] dark:border-[#10B981] bg-[#F2FBF7] dark:bg-emerald-950/30 shadow-xs ring-2 ring-emerald-600/20'
  : 'border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-900 hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-emerald-50/40 shadow-xs'
  }`}
  >
@@ -151,7 +151,7 @@ export default function SelectUnitCard({ onNavigate, disabled = false }) {
  className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 transition-colors ${
  isSelected
  ? 'bg-[#059669] dark:bg-[#10B981] text-amber-300 dark:text-slate-900 shadow-sm'
- : 'bg-emerald-100/70 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300'
+ : 'bg-[#F2FBF7] dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300'
  }`}
  >
  <IconComp />

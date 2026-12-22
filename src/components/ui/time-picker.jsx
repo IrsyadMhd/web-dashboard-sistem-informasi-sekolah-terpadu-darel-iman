@@ -210,7 +210,7 @@ export const TimePicker = React.forwardRef(function TimePicker(
  >
  <ChevronUp className="h-4 w-4" />
  </button>
- <span className="my-1 rounded-xl bg-emerald-50 px-3 py-1.5 font-mono text-xl font-bold text-slate-900 dark:bg-emerald-950/40 dark:text-white">
+ <span className="my-1 rounded-xl bg-[#F2FBF7] px-3 py-1.5 font-mono text-xl font-bold text-slate-900 dark:bg-emerald-950/40 dark:text-white">
  {String(hour).padStart(2, '0')}
  </span>
  <button
@@ -234,7 +234,7 @@ export const TimePicker = React.forwardRef(function TimePicker(
  >
  <ChevronUp className="h-4 w-4" />
  </button>
- <span className="my-1 rounded-xl bg-emerald-50 px-3 py-1.5 font-mono text-xl font-bold text-slate-900 dark:bg-emerald-950/40 dark:text-white">
+ <span className="my-1 rounded-xl bg-[#F2FBF7] px-3 py-1.5 font-mono text-xl font-bold text-slate-900 dark:bg-emerald-950/40 dark:text-white">
  {String(minute).padStart(2, '0')}
  </span>
  <button

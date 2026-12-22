@@ -100,7 +100,7 @@ function Toggle({ checked, onChange, label }) {
  role="switch"
  aria-checked={checked}
  onClick={() => onChange(!checked)}
- className={`relative h-5 w-9 rounded-full transition ${checked ? 'bg-emerald-600' : 'bg-emerald-50 dark:bg-emerald-950/40'}`}
+ className={`relative h-5 w-9 rounded-full transition ${checked ? 'bg-emerald-600' : 'bg-[#F2FBF7] dark:bg-emerald-950/40'}`}
  >
  <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition ${checked ? 'left-[18px]' : 'left-0.5'}`} />
  </button>
@@ -477,7 +477,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  isOpen={true}
  onClose={onClose}
  title="Kartu Siswa (Pelajar)"
- description={showSettings ? 'Pratinjau kartu identitas, QR absensi Dareliman Edu, dan kustomisasi sisi belakang.' : 'Pratinjau kartu identitas resmi dan QR absensi Dareliman Edu.'}
+ description={showSettings ? 'Pratinjau kartu identitas, QR absensi sekolah, dan kustomisasi sisi belakang.' : 'Pratinjau kartu identitas resmi dan QR absensi sekolah.'}
  badge="CR80 ID Card"
  icon={FaIdCard}
  variant="emerald"
@@ -548,7 +548,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  />
  </div>
  {selectedStudent && (
- <div className="mt-2 flex items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 p-3">
+ <div className="mt-2 flex items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3">
  <PersonAvatar
  src={data.foto}
  name={data.nama}
@@ -566,7 +566,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  )}
  </section>
 
- <div className="flex items-center gap-1 rounded-xl bg-emerald-50 p-1">
+ <div className="flex items-center gap-1 rounded-xl bg-[#F2FBF7] p-1">
  <button
  type="button"
  onClick={() => setCardControlTab('style')}
@@ -624,7 +624,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  onClick={() => setFrameStyle(styleKey)}
  className={`rounded-lg border px-2.5 py-1 text-left text-xs font-medium transition-all cursor-pointer ${
  frameStyle === styleKey
- ? 'border-emerald-500 bg-emerald-50 text-emerald-700 font-bold'
+ ? 'border-emerald-500 bg-[#F2FBF7] text-emerald-700 font-bold'
  : 'border-emerald-200/80 hover:bg-emerald-50/40 text-slate-700'
  }`}
  >
@@ -639,7 +639,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  <div className="grid grid-cols-4 gap-1 text-center">
  {[
  ['circle', 'Bulat'],
- ['rounded', 'Membuat'],
+ ['rounded', 'Membulat'],
  ['square', 'Kotak'],
  ['shield', 'Perisai'],
  ].map(([shapeKey, shapeLabel]) => (
@@ -649,7 +649,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  onClick={() => setPhotoShape(shapeKey)}
  className={`rounded-lg border py-1 text-[10px] font-medium transition-all cursor-pointer ${
  photoShape === shapeKey
- ? 'border-emerald-500 bg-emerald-50 text-emerald-700 font-bold'
+ ? 'border-emerald-500 bg-[#F2FBF7] text-emerald-700 font-bold'
  : 'border-emerald-200/80 hover:bg-emerald-50/40 text-slate-700'
  }`}
  >
@@ -866,7 +866,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  onClick={() => updateConfig('orientation', value)}
  className={`relative flex h-12 items-center justify-center gap-2 rounded-xl border text-xs font-bold transition cursor-pointer ${
  orientation === value
- ? 'border-emerald-500 bg-emerald-50 text-emerald-800 ring-2 ring-emerald-100'
+ ? 'border-emerald-500 bg-[#F2FBF7] text-emerald-800 ring-2 ring-emerald-100'
  : 'border-emerald-200/80 bg-white text-slate-600 hover:border-emerald-300 dark:border-emerald-700/80 dark:hover:border-emerald-700'
  }`}
  >
@@ -892,7 +892,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  onClick={() => setPrintSides(val)}
  className={`rounded-lg border py-1.5 text-[10.5px] font-semibold transition-all cursor-pointer ${
  printSides === val
- ? 'border-emerald-500 bg-emerald-50 text-emerald-800 font-bold'
+ ? 'border-emerald-500 bg-[#F2FBF7] text-emerald-800 font-bold'
  : 'border-emerald-200/80 bg-white hover:bg-emerald-50/40 text-slate-700'
  }`}
  >
@@ -938,15 +938,15 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
  <div>
  <h3 className="text-sm font-bold text-slate-900">Preview Kartu Siswa (Pelajar)</h3>
- <p className="text-xs text-slate-500">QR hanya aktif untuk siswa yang sudah tersimpan dan memiliki token absensi.</p>
+ <p className="text-xs text-slate-500">QR hanya aktif untuk siswa yang sudah terdaftar dan memiliki kode absensi.</p>
  </div>
- <span className={`rounded-full px-3 py-1 text-[10px] font-bold ${qrToken ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
+ <span className={`rounded-full px-3 py-1 text-[10px] font-bold ${qrToken ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'}`}>
  {qrToken ? 'QR Absensi Aktif' : 'QR Belum Aktif'}
  </span>
  </div>
 
  <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
- <div className="flex items-center gap-1 rounded-xl bg-emerald-50 p-1 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
+ <div className="flex items-center gap-1 rounded-xl bg-[#F2FBF7] p-1 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
  <button
  type="button"
  onClick={() => updateConfig('orientation', 'horizontal')}
@@ -971,7 +971,7 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  </button>
  </div>
 
- <div className="flex items-center gap-1 rounded-xl bg-emerald-50 p-1 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
+ <div className="flex items-center gap-1 rounded-xl bg-[#F2FBF7] p-1 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs">
  <button
  type="button"
  onClick={() => setCardSide('front')}
@@ -1026,11 +1026,11 @@ export default function CetakKartuSiswaModal({ student, onClose, showSettings = 
  </div>
  </div>
 
- {showSettings && qrError && <p className="mt-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-800">{qrError}</p>}
+ {showSettings && qrError && <p className="mt-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-4 py-3 text-xs font-medium text-amber-800">{qrError}</p>}
 
  {showSettings && (
  <div className="mt-5 grid gap-3 sm:grid-cols-3">
- <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 p-3"><FaQrcode className="text-emerald-700" /><span className="text-[10px]"><b className="block text-slate-800">QR Aman</b><span className="text-slate-500">Token terenkripsi</span></span></div>
+ <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 p-3"><FaQrcode className="text-emerald-700" /><span className="text-[10px]"><b className="block text-slate-800">QR Aman</b><span className="text-slate-500">Kode QR terverifikasi</span></span></div>
  <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 p-3"><FaPrint className="text-emerald-700" /><span className="text-[10px]"><b className="block text-slate-800">Siap Cetak CR80</b><span className="text-slate-500">Ukuran standar 85.6 × 53.98 mm</span></span></div>
  <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 p-3"><FaMobileAlt className="text-emerald-700" /><span className="text-[10px]"><b className="block text-slate-800">Mobile Ready</b><span className="text-slate-500">Dapat dipindai Android & iOS</span></span></div>
  </div>

@@ -119,13 +119,20 @@ export function adaptUnitPrestasiResponse(rawResponse, user = null, filters = {}
 
   const firstItem = items[0]
   const resolvedUnitName =
+    user?.education_unit_name ||
+    user?.education_unit?.name ||
+    user?.employee?.unit?.name ||
     user?.unit?.name ||
     user?.unit_name ||
+    (typeof user?.unit === 'string' && user.unit.trim() ? user.unit : null) ||
     firstItem?.siswa?.education_unit?.name ||
     firstItem?.data_tambahan?.unit_name ||
     'Unit Pendidikan'
 
   const resolvedUnitCode =
+    user?.education_unit_code ||
+    user?.education_unit?.code ||
+    user?.employee?.unit?.code ||
     user?.unit?.code ||
     user?.unit_code ||
     firstItem?.siswa?.education_unit?.code ||
@@ -315,11 +322,11 @@ export function adaptUnitPrestasiResponse(rawResponse, user = null, filters = {}
     {
       type: 'success',
       title: 'Rekapitulasi Prestasi Siswa Terpadu',
-      description: `Tercatat ${totalCount} capaian prestasi siswa pada unit ${unitName}.`,
+      description: `Tercatat ${totalCount} capaian prestasi siswa di ${unitName}.`,
     },
   ]
 
-  const periodLabel = filters.period === 'month' ? 'Bulan Ini' : filters.period === 'all' ? 'Semua Periode' : 'Tahun 2026'
+  const periodLabel = filters.period === 'month' ? 'Bulan Ini' : filters.period === 'all' ? 'Semua Periode' : `Tahun ${new Date().getFullYear()}`
 
   return {
     summary,
@@ -340,6 +347,7 @@ export function adaptUnitPrestasiResponse(rawResponse, user = null, filters = {}
     report: {
       title: `Laporan Rekapitulasi Prestasi Siswa ${unitName}`,
       description: `Rekapitulasi capaian prestasi siswa unit ${unitName} terverifikasi sistem.`,
+      unit_name: unitName,
       period: {
         label: periodLabel,
       },

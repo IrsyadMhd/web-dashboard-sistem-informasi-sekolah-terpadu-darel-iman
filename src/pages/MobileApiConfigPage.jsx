@@ -204,7 +204,7 @@ function HarmonizedDeleteModal({ isOpen, onClose, onConfirm, item, isSubmitting 
         <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
           Asset khusus mobile akan dihapus dari server dan dikembalikan ke status fallback bawaan.
         </p>
-        <div className="rounded-xl border border-rose-200/80 bg-rose-50/70 p-3 dark:border-rose-800/60 dark:bg-rose-950/20">
+        <div className="rounded-xl border border-rose-200/80 bg-[#F2FBF7] p-3 dark:border-rose-800/60 dark:bg-rose-950/20">
           <div className="flex items-start gap-2">
             <AlertTriangle className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
             <p className="text-xs text-rose-800 dark:text-rose-300">
@@ -560,12 +560,12 @@ export default function MobileApiConfigPage() {
       {/* Main Container */}
       <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-200/80 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
         {/* 5-Section Tab Navigation */}
-        <nav aria-label="Navigasi Pengaturan Mobile API" className="flex overflow-x-auto no-scrollbar border-b border-emerald-200/80 dark:border-emerald-800/80 bg-emerald-50/30 p-3 dark:border-emerald-800/60 dark:bg-[#13221f]/50">
+        <nav aria-label="Navigasi Pengaturan Aplikasi Mobile" className="flex overflow-x-auto no-scrollbar border-b border-emerald-200/80 dark:border-emerald-800/80 bg-[#F2FBF7] p-3 dark:border-emerald-800/60 dark:bg-[#13221f]/50">
           <AppTabs
             tabs={tabs}
             activeTab={activeTab}
             onChange={setActiveTab}
-            ariaLabel="Navigasi Pengaturan Mobile API"
+            ariaLabel="Navigasi Pengaturan Aplikasi Mobile"
           />
         </nav>
 
@@ -594,7 +594,7 @@ export default function MobileApiConfigPage() {
                         className={inputClass}
                         value={config.branding?.app_name || ''}
                         onChange={(e) => updateBranding('app_name', e.target.value)}
-                        placeholder="Contoh: Dareliman Edu"
+                        placeholder="Contoh: Aplikasi Sekolah Terpadu"
                       />
                     </label>
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
@@ -734,9 +734,9 @@ export default function MobileApiConfigPage() {
                               </h3>
                               <span
                                 className={`rounded-full px-2 py-0.5 text-[9px] font-black ${asset.isDedicated
-                                  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                                  ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
                                   : asset.currentUrl
-                                    ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'
+                                    ? 'bg-sky-600 text-white dark:bg-sky-950 dark:text-sky-300'
                                     : 'bg-slate-200 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300'
                                   }`}
                               >
@@ -787,8 +787,8 @@ export default function MobileApiConfigPage() {
                                 type="button"
                                 onClick={() => handleDeleteMedia(asset.type, asset.title)}
                                 disabled={isUploading || loading}
-                                className="flex h-9 items-center justify-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 px-2.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300"
-                                title="Hapus asset dan kembalikan ke fallback"
+                                className="flex h-9 items-center justify-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-2.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300"
+                                title="Hapus gambar dan kembalikan ke bawaan"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -799,7 +799,7 @@ export default function MobileApiConfigPage() {
                     })}
                   </div>
 
-                  <div className="mt-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 p-3 text-xs text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+                  <div className="mt-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 text-xs text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
                     <span className="font-bold">Format Didukung:</span> PNG, JPG, JPEG, WEBP, SVG (maks. 2MB). Jika asset khusus dihapus, sistem otomatis memulihkan logo dari <code>SiteSetting</code> ({config.branding?.fallback_logo_url || 'Logo Situs Terdaftar'}).
                   </div>
                 </div>
@@ -842,7 +842,7 @@ export default function MobileApiConfigPage() {
                   </div>
 
                   {/* Gradient Section */}
-                  <div className="mt-5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/60 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+                  <div className="mt-5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
                     <label className="flex items-center justify-between gap-4 text-sm font-black text-slate-900 dark:text-white">
                       <span>
                         <span className="block">Gradient Background Android</span>
@@ -908,7 +908,7 @@ export default function MobileApiConfigPage() {
                   </div>
 
                   {/* Gradasi Kontainer Berita & Informasi (Warta) */}
-                  <div className="mt-5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-50/60 p-4 dark:border-emerald-800/60 dark:bg-teal-950/20">
+                  <div className="mt-5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-teal-950/20">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <span className="block text-sm font-black text-slate-900 dark:text-white">
@@ -1038,7 +1038,7 @@ export default function MobileApiConfigPage() {
                         className={inputClass}
                         value={config.theme?.welcome_text || ''}
                         onChange={(e) => updateTheme('welcome_text', e.target.value)}
-                        placeholder="Contoh: Ahlan wa Sahlan di Dareliman Edu"
+                        placeholder="Contoh: Ahlan wa Sahlan di Portal Sekolah"
                       />
                     </label>
                   </div>
@@ -1056,7 +1056,7 @@ export default function MobileApiConfigPage() {
                       </div>
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-[10px] font-black ${config.theme?.login_banner_url
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                          ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
                           : 'bg-slate-200 text-slate-700 dark:bg-emerald-950/60 dark:text-emerald-300'
                           }`}
                       >
@@ -1103,7 +1103,7 @@ export default function MobileApiConfigPage() {
                               type="button"
                               onClick={() => handleDeleteMedia('login_banner', 'Banner Login')}
                               disabled={uploadingAsset === 'login_banner' || loading}
-                              className="flex h-9 items-center justify-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 px-3 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300"
+                              className="flex h-9 items-center justify-center gap-1 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300"
                             >
                               <Trash2 className="h-3.5 w-3.5" /> Hapus Banner
                             </button>
@@ -1156,7 +1156,7 @@ export default function MobileApiConfigPage() {
                       <div
                         key={item.type}
                         className={`flex items-center gap-3 rounded-xl border p-3.5 transition-all ${item.enabled
-                          ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:border-emerald-800/60 dark:bg-emerald-950/20'
+                          ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:border-emerald-800/60 dark:bg-emerald-950/20'
                           : 'border-emerald-200/80 bg-slate-50/60 opacity-60 dark:border-emerald-800/60 dark:bg-slate-900/50'
                           }`}
                       >
@@ -1224,7 +1224,7 @@ export default function MobileApiConfigPage() {
                           key={feat.key}
                           onClick={() => updateFeature(feat.key, !isEnabled)}
                           className={`flex cursor-pointer items-start gap-3.5 rounded-xl border p-4 transition-all ${isEnabled
-                            ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 shadow-xs dark:border-emerald-800/60 dark:bg-emerald-950/20'
+                            ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] shadow-xs dark:border-emerald-800/60 dark:bg-emerald-950/20'
                             : 'border-emerald-200/80 bg-white opacity-70 hover:opacity-90 dark:border-emerald-800/60 dark:bg-slate-900/60'
                             }`}
                         >
@@ -1241,7 +1241,7 @@ export default function MobileApiConfigPage() {
                               </h3>
                               <span
                                 className={`rounded-full px-2 py-0.5 text-[10px] font-black ${isEnabled
-                                  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                                  ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
                                   : 'bg-slate-100 text-slate-600 dark:bg-sky-950/60 dark:text-sky-300'
                                   }`}
                               >
@@ -1266,7 +1266,7 @@ export default function MobileApiConfigPage() {
             {activeTab === 'sistem' && (
               <div className="space-y-5">
                 {/* Maintenance Mode Card */}
-                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/50 p-5 shadow-xs dark:border-emerald-800/60 dark:bg-amber-950/20">
+                <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-5 shadow-xs dark:border-emerald-800/60 dark:bg-amber-950/20">
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
                       <span className="grid h-9 w-11 place-items-center rounded-xl bg-amber-600 text-white">
@@ -1392,7 +1392,7 @@ export default function MobileApiConfigPage() {
                           <h2 className="text-base font-black text-slate-900 dark:text-white">
                             Layar Onboarding / Welcome Walkthrough
                           </h2>
-                          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                          <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold text-white dark:bg-emerald-950 dark:text-emerald-300">
                             Khusus Fresh Install
                           </span>
                         </div>
@@ -1418,7 +1418,7 @@ export default function MobileApiConfigPage() {
                   {/* Aesthetic Info Callout */}
                   <div className="mt-4 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-white/90 p-3.5 shadow-xs dark:border-emerald-800/60 dark:bg-slate-900/90">
                     <div className="flex items-start gap-3">
-                      <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                      <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
                         <Info className="h-4 w-4" />
                       </div>
                       <div className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -1477,7 +1477,7 @@ export default function MobileApiConfigPage() {
                             <button
                               type="button"
                               onClick={() => setPreviewSlideIndex(idx)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300"
+                              className="inline-flex items-center gap-1 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-2 py-1 text-xs font-bold text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300"
                             >
                               <Eye className="h-3 w-3" /> Preview Mockup
                             </button>
@@ -1489,7 +1489,7 @@ export default function MobileApiConfigPage() {
                           <div className="grid gap-5 md:grid-cols-[180px_1fr]">
                             {/* Left: Image Thumbnail & Upload Actions */}
                             <div className="space-y-3">
-                              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-emerald-200/80 bg-emerald-50 shadow-xs dark:bg-emerald-950/40">
+                              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-emerald-200/80 bg-[#F2FBF7] shadow-xs dark:bg-emerald-950/40">
                                 <img
                                   src={previewSrc}
                                   alt={`Preview Slide ${idx + 1}`}
@@ -1593,7 +1593,7 @@ export default function MobileApiConfigPage() {
                     <div className="flex items-center justify-between pb-2">
                       <div className="flex items-center gap-1.5 rounded-full bg-white/20 px-2 py-1 text-[9px] font-bold backdrop-blur-xs border border-emerald-200/30">
                         <img src="/logo.png" alt="logo" className="h-3.5 w-3.5 rounded" />
-                        <span>{config.branding?.app_name || 'Dareliman Edu'}</span>
+                        <span>{config.branding?.app_name || foundationName || 'Sistem Sekolah'}</span>
                       </div>
                       <span className="rounded-full bg-white/20 px-2 py-0.5 text-[9px] font-bold border border-emerald-200/30">
                         LEWATI »
@@ -1733,7 +1733,7 @@ export default function MobileApiConfigPage() {
                     className="mt-2 text-sm font-black"
                     style={{ color: config.theme?.text_color || '#0F172A' }}
                   >
-                    {config.branding?.app_name || 'Dareliman Edu Mobile'}
+                    {config.branding?.app_name || foundationName || 'Aplikasi Mobile Sekolah'}
                   </h3>
                   <p
                     className="text-xs"
@@ -1743,7 +1743,7 @@ export default function MobileApiConfigPage() {
                   </p>
                   {config.theme?.welcome_text ? (
                     <p
-                      className="mt-2 rounded-lg bg-emerald-50/70 p-1.5 text-[10px] font-medium text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300"
+                      className="mt-2 rounded-lg bg-[#F2FBF7] p-1.5 text-[10px] font-medium text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300"
                     >
                       {config.theme.welcome_text}
                     </p>
@@ -1806,7 +1806,7 @@ export default function MobileApiConfigPage() {
                       enabled ? (
                         <span
                           key={key}
-                          className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-[9px] font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+                          className="rounded-md bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold text-white dark:bg-emerald-950 dark:text-emerald-300"
                         >
                           {key.replace('_', ' ')}
                         </span>

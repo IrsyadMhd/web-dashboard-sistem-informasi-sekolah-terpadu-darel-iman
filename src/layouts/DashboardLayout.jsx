@@ -348,7 +348,7 @@ export default function DashboardLayout() {
   }, [muatPengaturanRef])
 
   useEffect(() => {
-    document.title = (pengaturan.application_name && !pengaturan.application_name.includes('Sistem Manajemen Sekolah')) ? pengaturan.application_name : 'Dareliman Edu - Yayasan Dar El-Iman'
+    document.title = pengaturan.application_name || pengaturan.school_name || 'Sistem Manajemen Sekolah'
     let favicon = document.querySelector("link[rel~='icon']")
     if (!favicon) {
       favicon = document.createElement('link')
@@ -834,39 +834,39 @@ export default function DashboardLayout() {
   }
 
   const sidebarIconStyles = {
-    'dashboard': 'bg-emerald-100/90 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'dashboard-yayasan': 'bg-emerald-100/90 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'dashboard-yayasan-menu': 'bg-emerald-100/90 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'master-data': 'bg-purple-100/90 text-purple-600 dark:bg-purple-950/70 dark:text-purple-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'akademik': 'bg-sky-100/90 text-sky-600 dark:bg-sky-950/70 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'lms': 'bg-indigo-100/90 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'portal-guru': 'bg-indigo-100/90 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'portal-ortu-siswa': 'bg-rose-100/90 text-rose-600 dark:bg-rose-950/70 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'portal-utama': 'bg-sky-100/90 text-sky-600 dark:bg-sky-950/70 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'portal-akademik': 'bg-violet-100/90 text-violet-600 dark:bg-violet-950/70 dark:text-violet-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'dashboard': 'bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'dashboard-yayasan': 'bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'dashboard-yayasan-menu': 'bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'master-data': 'bg-[#F2FBF7] text-purple-600 dark:bg-purple-950/70 dark:text-purple-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'akademik': 'bg-[#F2FBF7] text-sky-600 dark:bg-sky-950/70 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'lms': 'bg-[#F2FBF7] text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'portal-guru': 'bg-[#F2FBF7] text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'portal-ortu-siswa': 'bg-[#F2FBF7] text-rose-600 dark:bg-rose-950/70 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'portal-utama': 'bg-[#F2FBF7] text-sky-600 dark:bg-sky-950/70 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'portal-akademik': 'bg-[#F2FBF7] text-violet-600 dark:bg-violet-950/70 dark:text-violet-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
     'portal-ujian': 'bg-lime-100/90 text-lime-700 dark:bg-lime-950/70 dark:text-lime-300 border border-lime-200/70 dark:border-lime-800/60 shadow-2xs',
-    'portal-tahfizh': 'bg-emerald-100/90 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'portal-kehadiran': 'bg-orange-100/90 text-orange-600 dark:bg-orange-950/70 dark:text-orange-300 border border-emerald-200/70 dark:border-emerald-800/60 shadow-2xs',
-    'absensi': 'bg-teal-100/90 text-teal-600 dark:bg-teal-950/70 dark:text-teal-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'presensi': 'bg-teal-100/90 text-teal-600 dark:bg-teal-950/70 dark:text-teal-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'musyrif-asrama': 'bg-violet-100/90 text-violet-600 dark:bg-violet-950/70 dark:text-violet-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'mutabaah': 'bg-amber-100/90 text-amber-600 dark:bg-amber-950/70 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'tahfizh': 'bg-emerald-100/90 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'portal-tahfizh': 'bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'portal-kehadiran': 'bg-[#F2FBF7] text-orange-600 dark:bg-orange-950/70 dark:text-orange-300 border border-emerald-200/70 dark:border-emerald-800/60 shadow-2xs',
+    'absensi': 'bg-[#F2FBF7] text-teal-600 dark:bg-teal-950/70 dark:text-teal-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'presensi': 'bg-[#F2FBF7] text-teal-600 dark:bg-teal-950/70 dark:text-teal-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'musyrif-asrama': 'bg-[#F2FBF7] text-violet-600 dark:bg-violet-950/70 dark:text-violet-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'mutabaah': 'bg-[#F2FBF7] text-amber-600 dark:bg-amber-950/70 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'tahfizh': 'bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
     'rekap-data': 'bg-fuchsia-100/90 text-fuchsia-600 dark:bg-fuchsia-950/70 dark:text-fuchsia-300 border border-fuchsia-200/70 dark:border-fuchsia-800/60 shadow-2xs',
     'laporan': 'bg-fuchsia-100/90 text-fuchsia-600 dark:bg-fuchsia-950/70 dark:text-fuchsia-300 border border-fuchsia-200/70 dark:border-fuchsia-800/60 shadow-2xs',
     'pengaturan': 'bg-slate-100/90 text-slate-600 dark:bg-slate-800/90 dark:text-slate-300 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 shadow-2xs',
-    'yayasan-monitoring': 'bg-sky-100/90 text-sky-600 dark:bg-sky-950/70 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'yayasan-monitoring': 'bg-[#F2FBF7] text-sky-600 dark:bg-sky-950/70 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
     'yayasan-laporan': 'bg-fuchsia-100/90 text-fuchsia-600 dark:bg-fuchsia-950/70 dark:text-fuchsia-300 border border-fuchsia-200/70 dark:border-fuchsia-800/60 shadow-2xs',
     'yayasan-pengaturan': 'bg-slate-100/90 text-slate-600 dark:bg-slate-800/90 dark:text-slate-300 border border-emerald-200/80 dark:border-emerald-800/60 dark:border-emerald-700/80 shadow-2xs',
   }
 
   const pastelPaletteCycle = [
-    'bg-sky-100/90 text-sky-600 dark:bg-sky-950/70 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'bg-emerald-100/90 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'bg-purple-100/90 text-purple-600 dark:bg-purple-950/70 dark:text-purple-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'bg-amber-100/90 text-amber-600 dark:bg-amber-950/70 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'bg-[#F2FBF7] text-sky-600 dark:bg-sky-950/70 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'bg-[#F2FBF7] text-purple-600 dark:bg-purple-950/70 dark:text-purple-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'bg-[#F2FBF7] text-amber-600 dark:bg-amber-950/70 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
     'bg-fuchsia-100/90 text-fuchsia-600 dark:bg-fuchsia-950/70 dark:text-fuchsia-300 border border-fuchsia-200/70 dark:border-fuchsia-800/60 shadow-2xs',
-    'bg-rose-100/90 text-rose-600 dark:bg-rose-950/70 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'bg-[#F2FBF7] text-rose-600 dark:bg-rose-950/70 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
   ]
 
   const getSidebarIconBadgeClass = (key, idx) => {
@@ -874,25 +874,25 @@ export default function DashboardLayout() {
   }
 
   const SUBMENU_ICON_STYLES = {
-    ringkasan: 'bg-sky-100/90 text-sky-600 dark:bg-sky-950/70 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    profile: 'bg-blue-100/90 text-blue-600 dark:bg-blue-950/70 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    calendar: 'bg-cyan-100/90 text-cyan-600 dark:bg-cyan-950/70 dark:text-cyan-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    announcements: 'bg-indigo-100/90 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    schedules: 'bg-violet-100/90 text-violet-600 dark:bg-violet-950/70 dark:text-violet-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    materials: 'bg-purple-100/90 text-purple-600 dark:bg-purple-950/70 dark:text-purple-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    ringkasan: 'bg-[#F2FBF7] text-sky-600 dark:bg-sky-950/70 dark:text-sky-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    profile: 'bg-[#F2FBF7] text-blue-600 dark:bg-blue-950/70 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    calendar: 'bg-[#F2FBF7] text-cyan-600 dark:bg-cyan-950/70 dark:text-cyan-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    announcements: 'bg-[#F2FBF7] text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    schedules: 'bg-[#F2FBF7] text-violet-600 dark:bg-violet-950/70 dark:text-violet-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    materials: 'bg-[#F2FBF7] text-purple-600 dark:bg-purple-950/70 dark:text-purple-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
     assignments: 'bg-fuchsia-100/90 text-fuchsia-600 dark:bg-fuchsia-950/70 dark:text-fuchsia-300 border border-emerald-200/80 dark:border-fuchsia-800/60 shadow-2xs',
-    tahfizh: 'bg-emerald-100/90 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    grades: 'bg-teal-100/90 text-teal-600 dark:bg-teal-950/70 dark:text-teal-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    'student-notes': 'bg-cyan-100/90 text-cyan-600 dark:bg-cyan-950/70 dark:text-cyan-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    bills: 'bg-emerald-100/90 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    mutabaah: 'bg-amber-100/90 text-amber-600 dark:bg-amber-950/70 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    attendance: 'bg-orange-100/90 text-orange-600 dark:bg-orange-950/70 dark:text-orange-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    kisi: 'bg-yellow-100/90 text-yellow-700 dark:bg-yellow-950/70 dark:text-yellow-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    tahfizh: 'bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    grades: 'bg-[#F2FBF7] text-teal-600 dark:bg-teal-950/70 dark:text-teal-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    'student-notes': 'bg-[#F2FBF7] text-cyan-600 dark:bg-cyan-950/70 dark:text-cyan-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    bills: 'bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    mutabaah: 'bg-[#F2FBF7] text-amber-600 dark:bg-amber-950/70 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    attendance: 'bg-[#F2FBF7] text-orange-600 dark:bg-orange-950/70 dark:text-orange-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    kisi: 'bg-[#F2FBF7] text-yellow-700 dark:bg-yellow-950/70 dark:text-yellow-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
     ujian: 'bg-lime-100/90 text-lime-700 dark:bg-lime-950/70 dark:text-lime-300 border border-emerald-200/80 dark:border-lime-800/60 shadow-2xs',
-    hasil: 'bg-rose-100/90 text-rose-600 dark:bg-rose-950/70 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    chat: 'bg-pink-100/90 text-pink-600 dark:bg-pink-950/70 dark:text-pink-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    quran: 'bg-teal-100/90 text-teal-600 dark:bg-teal-950/70 dark:text-teal-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
-    doa: 'bg-amber-100/90 text-amber-600 dark:bg-amber-950/70 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    hasil: 'bg-[#F2FBF7] text-rose-600 dark:bg-rose-950/70 dark:text-rose-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    chat: 'bg-[#F2FBF7] text-pink-600 dark:bg-pink-950/70 dark:text-pink-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    quran: 'bg-[#F2FBF7] text-teal-600 dark:bg-teal-950/70 dark:text-teal-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
+    doa: 'bg-[#F2FBF7] text-amber-600 dark:bg-amber-950/70 dark:text-amber-300 border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs',
   }
 
   const getSubmenuIconBadgeClass = (sub, sIdx) => {
@@ -1328,7 +1328,7 @@ export default function DashboardLayout() {
                         <h1 className="text-xs font-black tracking-wider text-slate-900 dark:text-white uppercase font-sans">
                           {namaSekolah}
                         </h1>
-                        <p className="text-[10px] font-bold tracking-widest text-emerald-600 dark:text-emerald-400">{(pengaturan.application_name && !pengaturan.application_name.includes('Sistem Manajemen Sekolah')) ? pengaturan.application_name : 'Dareliman Edu'}</p>
+                        <p className="text-[10px] font-bold tracking-widest text-emerald-600 dark:text-emerald-400">{pengaturan.application_name || 'Sistem Manajemen Sekolah'}</p>
                       </div>
                     )}
                   </div>
@@ -1365,7 +1365,7 @@ export default function DashboardLayout() {
                 {/* Error State with Retry */}
                 {isNavError && sidebarMenu.length === 0 && (
                   <div className="p-3 text-center space-y-2">
-                    <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-rose-50 text-rose-500 dark:bg-rose-950/50 dark:text-rose-400 border border-emerald-200/80 dark:border-emerald-800/60">
+                    <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2FBF7] text-rose-500 dark:bg-rose-950/50 dark:text-rose-400 border border-emerald-200/80 dark:border-emerald-800/60">
                       <AlertTriangle className="h-4.5 w-4.5" />
                     </div>
                     {!isEffectiveCollapsed && (
@@ -1545,7 +1545,7 @@ export default function DashboardLayout() {
                                     onFocus={() => prefetchRoute(sub.to)}
                                     onClick={() => setMobileMenuOpen(false)}
                                     className={`block rounded-lg px-2.5 py-1.5 text-xs transition-colors ${active
-                                      ? 'bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60'
+                                      ? 'bg-[#F2FBF7] text-emerald-800 font-semibold border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60'
                                       : 'text-slate-600 hover:bg-emerald-50/50 hover:text-emerald-800 font-medium dark:text-slate-400 dark:hover:bg-slate-800'
                                       }`}
                                   >
@@ -1623,7 +1623,7 @@ export default function DashboardLayout() {
                                   onFocus={() => prefetchRoute(sub.to)}
                                   onClick={() => setMobileMenuOpen(false)}
                                   className={`block rounded-lg px-2.5 py-1.5 text-xs transition-all duration-150 ${active
-                                    ? 'bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60'
+                                    ? 'bg-[#F2FBF7] text-emerald-800 font-semibold border border-emerald-200/80 dark:border-emerald-800/60 shadow-2xs dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60'
                                     : 'text-slate-600 hover:bg-emerald-50/50 hover:text-emerald-800 font-medium dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200'
                                     }`}
                                 >
@@ -1685,14 +1685,16 @@ export default function DashboardLayout() {
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-xs font-bold text-slate-900 dark:text-white leading-tight">{namaTampil}</p>
                       <div className="flex items-center gap-1.5 mt-0.5">
-                        <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold">• Online</span>
+                        <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold">• Aktif</span>
                       </div>
                     </div>
                   )}
                 </div>
 
                 {!isEffectiveCollapsed && (
-                  <p className="truncate px-2 text-[9px] text-slate-400 dark:text-slate-500">{pengaturan.footer_text || `${namaSekolah} © ${new Date().getFullYear()}`}</p>
+                  <p className="truncate px-2 text-[9px] text-slate-400 dark:text-slate-500">
+                    {(pengaturan.footer_text || `${namaSekolah} © ${new Date().getFullYear()}`).replace(/All rights reserved\.?/i, 'Hak cipta dilindungi.')}
+                  </p>
                 )}
                 {!isEffectiveCollapsed && (
                   <button
@@ -1729,7 +1731,7 @@ export default function DashboardLayout() {
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(true)}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-sky-50 text-sky-700 hover:bg-sky-100 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 transition-all shadow-xs"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-sky-700 hover:bg-sky-100 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 transition-all shadow-xs"
                   aria-label="Buka Menu"
                 >
                   <Menu className="h-5 w-5" />
@@ -1743,7 +1745,7 @@ export default function DashboardLayout() {
 
               {/* 1. Active Unit Indicator (Static Badge for Unit-Scoped Staff/Teacher / Dropdown Switcher for Global Admin & Yayasan) */}
               {!canSwitchUnits ? (
-                <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/80 px-3.5 py-2 text-xs font-bold text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-xs shrink-0 select-none">
+                <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3.5 py-2 text-xs font-bold text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-xs shrink-0 select-none">
                   <Layers className="h-4 w-4 text-emerald-600 dark:text-emerald-400 stroke-[2.2]" />
                   <span className="hidden sm:inline text-emerald-700/80 dark:text-emerald-400/80 font-medium">Unit:</span>
                   <span className="font-extrabold text-emerald-900 dark:text-emerald-200 max-w-[120px] xs:max-w-[160px] sm:max-w-none truncate inline-block">
@@ -1755,7 +1757,7 @@ export default function DashboardLayout() {
                   <button
                     type="button"
                     onClick={() => setUnitDropdownOpen(!unitDropdownOpen)}
-                    className="flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800 bg-emerald-50/80 px-3.5 py-2 text-xs font-bold text-emerald-900 hover:bg-emerald-100/90 transition-all dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-xs cursor-pointer"
+                    className="flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800 bg-[#F2FBF7] px-3.5 py-2 text-xs font-bold text-emerald-900 hover:bg-emerald-100/90 transition-all dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-xs cursor-pointer"
                   >
                     <Layers className="h-4 w-4 text-emerald-600 dark:text-emerald-400 stroke-[2.2]" />
                     <span className="hidden sm:inline text-emerald-700/80 dark:text-emerald-400/80 font-medium">Unit:</span>
@@ -1786,7 +1788,7 @@ export default function DashboardLayout() {
                             setUnitDropdownOpen(false)
                           }}
                           className={`w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${activeUnit === unit.id
-                            ? 'bg-sky-100 text-sky-900 font-bold dark:bg-sky-950/80 dark:text-sky-300'
+                            ? 'bg-sky-600 text-white font-bold dark:bg-sky-950/80 dark:text-sky-300'
                             : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800/60'
                             }`}
                         >
@@ -1813,7 +1815,7 @@ export default function DashboardLayout() {
                 <button
                   type="button"
                   onClick={() => setIsSearchModalOpen(true)}
-                  className="flex w-full items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 px-3.5 py-2 text-xs font-semibold text-emerald-900 shadow-xs transition-all hover:bg-emerald-100/80 hover:border-emerald-300 dark:hover:border-emerald-700/80 active:scale-[0.99] dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60 focus:outline-none cursor-pointer"
+                  className="flex w-full items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3.5 py-2 text-xs font-semibold text-emerald-900 shadow-xs transition-all hover:bg-emerald-100/80 hover:border-emerald-300 dark:hover:border-emerald-700/80 active:scale-[0.99] dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60 focus:outline-none cursor-pointer"
                 >
                   <Search className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400 stroke-[2.2]" />
                   <span className="flex-1 text-left text-xs font-semibold truncate text-emerald-800 dark:text-emerald-300">Cari siswa, guru, modul...</span>
@@ -1838,11 +1840,11 @@ export default function DashboardLayout() {
                 <button
                   type="button"
                   onClick={() => setIsAcademicCalendarOpen(true)}
-                  className="shrink-0 flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800 bg-emerald-50/80 px-3 py-2 shadow-xs transition hover:scale-[1.02] hover:bg-emerald-100/90 active:scale-[0.98] dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 cursor-pointer"
+                  className="shrink-0 flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800 bg-[#F2FBF7] px-3 py-2 shadow-xs transition hover:scale-[1.02] hover:bg-emerald-100/90 active:scale-[0.98] dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 cursor-pointer"
                 >
                   <CalendarDays className="h-4 w-4 text-emerald-600 dark:text-emerald-400 stroke-[2.2]" />
                   <span className="text-xs font-extrabold text-emerald-900 dark:text-emerald-200 whitespace-nowrap">{tanggalTampil}</span>
-                  <span className="ml-1 inline-flex items-center rounded-lg bg-emerald-200/70 px-1.5 py-0.5 text-[10px] font-black text-emerald-900 dark:bg-emerald-900 dark:text-emerald-200">
+                  <span className="ml-1 inline-flex items-center rounded-lg bg-emerald-600 px-1.5 py-0.5 text-[10px] font-black text-white dark:bg-emerald-900 dark:text-emerald-200">
                     Kalender
                   </span>
                 </button>
@@ -1861,8 +1863,8 @@ export default function DashboardLayout() {
                     type="button"
                     onClick={() => setRoleAccessOpen(!roleAccessOpen)}
                     className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-extrabold transition-all hover:scale-[1.03] active:scale-[0.97] shadow-xs focus:outline-none cursor-pointer ${roleAccessOpen
-                      ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-purple-100 text-purple-900 dark:border-emerald-800/60 dark:bg-purple-950 dark:text-purple-200'
-                      : 'border-emerald-200/80 dark:border-emerald-800 bg-emerald-50/80 text-emerald-900 hover:bg-emerald-100/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300'
+                      ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-purple-600 text-white dark:border-emerald-800/60 dark:bg-purple-950 dark:text-purple-200'
+                      : 'border-emerald-200/80 dark:border-emerald-800 bg-[#F2FBF7] text-emerald-900 hover:bg-emerald-100/80 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300'
                       }`}
                   >
                     <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400 stroke-[2.2]" />
@@ -1906,7 +1908,7 @@ export default function DashboardLayout() {
               {/* 5. Notification Center Bell Icon (Soft Pastel Light Indigo/Blue) */}
               <div className="group relative">
                 <NotificationCenter
-                  bellClassName="border border-emerald-200/80 dark:border-emerald-800 bg-emerald-50/80 text-emerald-700 hover:bg-emerald-100/90 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-xs transition hover:scale-[1.03]"
+                  bellClassName="border border-emerald-200/80 dark:border-emerald-800 bg-[#F2FBF7] text-emerald-700 hover:bg-emerald-100/90 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-xs transition hover:scale-[1.03]"
                 />
                 {/* Instant Floating Tooltip */}
                 <div className="pointer-events-none absolute right-0 top-full mt-2.5 hidden group-hover:flex flex-col items-end z-50 animate-[masterDropdownSlide_0.15s_ease-out]">
@@ -1922,8 +1924,8 @@ export default function DashboardLayout() {
                   type="button"
                   onClick={handleResetCache}
                   disabled={isResettingCache}
-                  aria-label="Atur ulang cache aplikasi"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 dark:border-emerald-800 bg-emerald-50/80 text-emerald-800 shadow-xs transition-all hover:bg-emerald-100/90 hover:scale-[1.03] active:scale-[0.97] dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60 focus:outline-none cursor-pointer disabled:opacity-50"
+                  aria-label="Segarkan tampilan aplikasi"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 dark:border-emerald-800 bg-[#F2FBF7] text-emerald-800 shadow-xs transition-all hover:bg-emerald-100/90 hover:scale-[1.03] active:scale-[0.97] dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60 focus:outline-none cursor-pointer disabled:opacity-50"
                 >
                   <RefreshCw className={`h-4.5 w-4.5 stroke-[2] text-emerald-600 dark:text-emerald-400 ${isResettingCache ? 'animate-spin' : ''}`} />
                 </button>
@@ -1941,7 +1943,7 @@ export default function DashboardLayout() {
                   type="button"
                   onClick={() => setIsDarkMode(!isDarkMode)}
                   aria-label="Toggle mode tampilan"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 bg-emerald-50/80 text-emerald-800 shadow-xs transition-all hover:bg-emerald-100/90 hover:scale-[1.03] active:scale-[0.97] dark:border-emerald-800/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60 focus:outline-none cursor-pointer"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 bg-[#F2FBF7] text-emerald-800 shadow-xs transition-all hover:bg-emerald-100/90 hover:scale-[1.03] active:scale-[0.97] dark:border-emerald-800/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60 focus:outline-none cursor-pointer"
                 >
                   {isDarkMode ? <Sun className="h-4.5 w-4.5 stroke-[2] text-amber-500" /> : <Moon className="h-4.5 w-4.5 stroke-[2] text-fuchsia-600 dark:text-fuchsia-400" />}
                 </button>
@@ -1958,7 +1960,7 @@ export default function DashboardLayout() {
                 <button
                   type="button"
                   onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl overflow-hidden border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/80 shadow-xs hover:scale-[1.03] active:scale-[0.97] transition-all cursor-pointer dark:border-emerald-800/60 focus:outline-none"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl overflow-hidden border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] shadow-xs hover:scale-[1.03] active:scale-[0.97] transition-all cursor-pointer dark:border-emerald-800/60 focus:outline-none"
                   aria-label="Menu profil user"
                 >
                   <PersonAvatar
@@ -2016,7 +2018,7 @@ export default function DashboardLayout() {
                             <h4 className="text-sm sm:text-base font-black text-white tracking-tight leading-snug line-clamp-2">{namaTampil}</h4>
                             <p className="text-[11px] font-semibold text-emerald-100/90 truncate mt-0.5">{user?.email || ''}</p>
                             <span className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full bg-white/20 border border-white/25 text-[10px] font-extrabold uppercase tracking-wider text-white backdrop-blur-xs">
-                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-200 animate-pulse" />
+                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse" />
                               {(() => {
                                 const firstRole = Array.isArray(user?.roles) ? user.roles[0] : null
                                 return (typeof firstRole === 'string' ? firstRole : firstRole?.display_name || firstRole?.name) || 'Akun Aktif'
@@ -2040,7 +2042,7 @@ export default function DashboardLayout() {
                           className="group/item w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-emerald-50/90 dark:hover:bg-emerald-950/40 hover:text-emerald-800 dark:hover:text-emerald-200 transition-all cursor-pointer"
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <span className="flex size-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shrink-0 transition-transform group-hover/item:scale-105">
+                            <span className="flex size-8 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 shrink-0 transition-transform group-hover/item:scale-105">
                               <Settings className="h-4 w-4 stroke-[2.1]" />
                             </span>
                             <span className="truncate">Pengaturan Akun</span>
@@ -2056,7 +2058,7 @@ export default function DashboardLayout() {
                           className="group/item w-full sm:hidden flex items-center justify-between gap-3 px-2.5 py-2 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-emerald-50/90 dark:hover:bg-emerald-950/40 hover:text-emerald-800 dark:hover:text-emerald-200 transition-all cursor-pointer"
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <span className={`flex size-8 items-center justify-center rounded-xl border shrink-0 transition-transform group-hover/item:scale-105 ${isDarkMode ? 'bg-amber-100 text-amber-700 border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/60' : 'bg-indigo-100 text-indigo-700 border-indigo-200/80 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/60'}`}>
+                            <span className={`flex size-8 items-center justify-center rounded-xl border shrink-0 transition-transform group-hover/item:scale-105 ${isDarkMode ? 'bg-amber-500 text-white border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/60' : 'bg-indigo-600 text-white border-indigo-200/80 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/60'}`}>
                               {isDarkMode ? <Sun className="h-4 w-4 stroke-[2.1]" /> : <Moon className="h-4 w-4 stroke-[2.1]" />}
                             </span>
                             <span className="truncate">Mode {isDarkMode ? 'Terang' : 'Gelap'}</span>
@@ -2073,10 +2075,10 @@ export default function DashboardLayout() {
                           className="group/item w-full sm:hidden flex items-center justify-between gap-3 px-2.5 py-2 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-emerald-50/90 dark:hover:bg-emerald-950/40 hover:text-emerald-800 dark:hover:text-emerald-200 transition-all cursor-pointer"
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <span className="flex size-8 items-center justify-center rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 shrink-0 transition-transform group-hover/item:scale-105">
+                            <span className="flex size-8 items-center justify-center rounded-xl bg-amber-500 text-white dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 shrink-0 transition-transform group-hover/item:scale-105">
                               <RefreshCw className="h-4 w-4 stroke-[2.1]" />
                             </span>
-                            <span className="truncate">Atur Ulang Cache</span>
+                            <span className="truncate">Segarkan Tampilan</span>
                           </div>
                           <ChevronRight className="h-3.5 w-3.5 text-slate-400 group-hover/item:text-emerald-600 group-hover/item:translate-x-0.5 transition-all shrink-0" />
                         </button>
@@ -2091,7 +2093,7 @@ export default function DashboardLayout() {
                             className="group/item w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-emerald-50/90 dark:hover:bg-emerald-950/40 hover:text-emerald-800 dark:hover:text-emerald-200 transition-all cursor-pointer"
                           >
                             <div className="flex items-center gap-3 min-w-0">
-                              <span className="flex size-8 items-center justify-center rounded-xl bg-sky-100 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 shrink-0 transition-transform group-hover/item:scale-105">
+                              <span className="flex size-8 items-center justify-center rounded-xl bg-sky-600 text-white dark:bg-sky-950/70 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 shrink-0 transition-transform group-hover/item:scale-105">
                                 <Building2 className="h-4 w-4 stroke-[2.1]" />
                               </span>
                               <span className="truncate">Unit Pendidikan</span>
@@ -2109,12 +2111,12 @@ export default function DashboardLayout() {
                           className="group/item w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-emerald-50/90 dark:hover:bg-emerald-950/40 hover:text-emerald-800 dark:hover:text-emerald-200 transition-all cursor-pointer"
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <span className="flex size-8 items-center justify-center rounded-xl bg-teal-100 text-teal-700 dark:bg-teal-950/70 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 shrink-0 transition-transform group-hover/item:scale-105">
+                            <span className="flex size-8 items-center justify-center rounded-xl bg-teal-600 text-white dark:bg-teal-950/70 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 shrink-0 transition-transform group-hover/item:scale-105">
                               <Download className="h-4 w-4 stroke-[2.1]" />
                             </span>
                             <span className="truncate">Pasang Aplikasi (PWA)</span>
                           </div>
-                          <span className="px-1.5 py-0.5 rounded-md bg-teal-100 text-teal-800 dark:bg-teal-900/70 dark:text-teal-300 text-[10px] font-black uppercase shrink-0">
+                          <span className="px-1.5 py-0.5 rounded-md bg-teal-600 text-white dark:bg-teal-900/70 dark:text-teal-300 text-[10px] font-black uppercase shrink-0">
                             App
                           </span>
                         </button>
@@ -2128,7 +2130,7 @@ export default function DashboardLayout() {
                           className="group/item w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-emerald-50/90 dark:hover:bg-emerald-950/40 hover:text-emerald-800 dark:hover:text-emerald-200 transition-all cursor-pointer"
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <span className="flex size-8 items-center justify-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-950/70 dark:text-violet-300 border border-violet-200/80 dark:border-violet-800/60 shrink-0 transition-transform group-hover/item:scale-105">
+                            <span className="flex size-8 items-center justify-center rounded-xl bg-violet-600 text-white dark:bg-violet-950/70 dark:text-violet-300 border border-violet-200/80 dark:border-violet-800/60 shrink-0 transition-transform group-hover/item:scale-105">
                               <HelpCircle className="h-4 w-4 stroke-[2.1]" />
                             </span>
                             <span className="truncate">Bantuan {'&'} Panduan</span>
@@ -2145,7 +2147,7 @@ export default function DashboardLayout() {
                             setProfileDropdownOpen(false)
                             logout()
                           }}
-                          className="w-full flex items-center justify-center gap-2 h-9.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white dark:bg-rose-950/40 dark:hover:bg-rose-600 dark:text-rose-300 dark:hover:text-white border-2 border-rose-200 hover:border-rose-600 dark:border-rose-800/60 text-xs font-black transition-all active:scale-95 cursor-pointer shadow-2xs"
+                          className="w-full flex items-center justify-center gap-2 h-9.5 rounded-xl bg-[#F2FBF7] hover:bg-rose-600 text-rose-700 hover:text-white dark:bg-rose-950/40 dark:hover:bg-rose-600 dark:text-rose-300 dark:hover:text-white border-2 border-rose-200 hover:border-rose-600 dark:border-rose-800/60 text-xs font-black transition-all active:scale-95 cursor-pointer shadow-2xs"
                         >
                           <LogOut className="h-4 w-4 stroke-[2.2]" />
                           <span>Keluar dari Sistem</span>
@@ -2161,7 +2163,7 @@ export default function DashboardLayout() {
           {/* Main Page Workspace Container (SIMSIT Canvas bg-[#F2FBF7]) */}
           <main className="min-w-0 flex-1 overflow-x-hidden bg-[#F2FBF7] dark:bg-[#0F172A] px-3 py-3.5 sm:px-5 sm:py-5 lg:p-6 space-y-4 sm:space-y-6 max-w-none lg:max-w-7xl w-full mx-auto pb-28 lg:pb-24">
             {impersonating && !hasFullMenuAccess && (
-              <div className="auth-impersonating-banner flex flex-col gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 px-4 py-3 text-amber-950 shadow-sm sm:flex-row sm:items-center sm:justify-between dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-100">
+              <div className="auth-impersonating-banner flex flex-col gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-4 py-3 text-amber-950 shadow-sm sm:flex-row sm:items-center sm:justify-between dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-100">
                 <div>
                   <p className="text-xs font-extrabold">Mode akses role aktif: {roleTampil}</p>
                   <p className="mt-0.5 text-[11px] opacity-75">Anda sedang melihat sistem sebagai {namaTampil}.</p>

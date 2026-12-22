@@ -279,7 +279,7 @@ export default function SuperAdminDashboardPage() {
         link.click()
         document.body.removeChild(link)
         URL.revokeObjectURL(url)
-        globalToast.success('Export CSV Berhasil', `${filteredUnits.length} data unit pendidikan berhasil diunduh.`)
+        globalToast.success('Ekspor CSV Berhasil', `${filteredUnits.length} data unit pendidikan berhasil diunduh.`)
     }
 
     const handleCopyIp = (ip) => {
@@ -624,8 +624,8 @@ export default function SuperAdminDashboardPage() {
                         status={kpis.users_without_role?.total > 0 ? 'warning' : 'info'}
                         className={
                             kpis.users_without_role?.total > 0
-                                ? 'border-amber-300/80 bg-amber-50/70 dark:border-amber-700/50 dark:bg-amber-950/30'
-                                : 'border-emerald-300/80 bg-emerald-50/70 dark:border-emerald-700/50 dark:bg-emerald-950/30'
+                                ? 'border-amber-300/80 bg-[#F2FBF7] dark:border-amber-700/50 dark:bg-amber-950/30'
+                                : 'border-emerald-300/80 bg-[#F2FBF7] dark:border-emerald-700/50 dark:bg-emerald-950/30'
                         }
                     >
                         <AlertIndicator />
@@ -1010,7 +1010,7 @@ export default function SuperAdminDashboardPage() {
 
                             {/* Dynamic Metric Pills */}
                             <div className="w-full grid grid-cols-2 gap-2.5 px-4 pb-3">
-                                <div className="flex items-center justify-between gap-1.5 p-2 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 min-w-0">
+                                <div className="flex items-center justify-between gap-1.5 p-2 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 min-w-0">
                                     <div className="flex items-center gap-1.5 min-w-0 truncate">
                                         <span className="size-2.5 rounded-full shrink-0 bg-emerald-500 shadow-xs" />
                                         <span className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">Total Siswa Aktif</span>
@@ -1019,7 +1019,7 @@ export default function SuperAdminDashboardPage() {
                                         {formatAngka(studentStats.totalStudents)} ({studentStats.countUnits} Unit)
                                     </span>
                                 </div>
-                                <div className="flex items-center justify-between gap-1.5 p-2 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 min-w-0">
+                                <div className="flex items-center justify-between gap-1.5 p-2 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 min-w-0">
                                     <div className="flex items-center gap-1.5 min-w-0 truncate">
                                         <span
                                             className="size-2.5 rounded-full shrink-0 shadow-xs"
@@ -1115,7 +1115,7 @@ export default function SuperAdminDashboardPage() {
 
                                 {/* Legend Pills */}
                                 <div className="w-full grid grid-cols-2 gap-2.5 px-1">
-                                    <div className="flex items-center justify-between gap-1.5 p-2 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 min-w-0">
+                                    <div className="flex items-center justify-between gap-1.5 p-2 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 min-w-0">
                                         <div className="flex items-center gap-1.5 min-w-0 truncate">
                                             <span className="size-2.5 rounded-full shrink-0 bg-[#0ea5e9] shadow-xs" />
                                             <span className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">Guru</span>
@@ -1124,7 +1124,7 @@ export default function SuperAdminDashboardPage() {
                                             {formatAngka(staffStats.guru)} ({staffStats.guruPct}%)
                                         </span>
                                     </div>
-                                    <div className="flex items-center justify-between gap-1.5 p-2 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 min-w-0">
+                                    <div className="flex items-center justify-between gap-1.5 p-2 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 min-w-0">
                                         <div className="flex items-center gap-1.5 min-w-0 truncate">
                                             <span className="size-2.5 rounded-full shrink-0 bg-[#f43f5e] shadow-xs" />
                                             <span className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">Tendik</span>
@@ -1255,7 +1255,7 @@ export default function SuperAdminDashboardPage() {
                                             onClick={() => setSelectedStatus(st.id)}
                                             className={cn(
                                                 'rounded-xl px-3 py-1 text-xs font-bold transition-all cursor-pointer h-7',
-                                                selectedStatus !== st.id && 'border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300'
+                                                selectedStatus !== st.id && 'border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300'
                                             )}
                                         >
                                             {st.label}

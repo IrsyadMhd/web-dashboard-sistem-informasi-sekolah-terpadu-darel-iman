@@ -182,7 +182,7 @@ const ChatMessageBubble = React.memo(function ChatMessageBubble({
  className={`group relative rounded-xl p-3 text-xs shadow-2xs transition-all ${
  isOwn
  ? 'bg-emerald-600 dark:bg-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 text-white rounded-tr-xs shadow-xs'
- : 'bg-blue-50/95 dark:bg-blue-950/70 border border-emerald-200/80 dark:border-emerald-800/60 text-slate-900 dark:text-blue-50 rounded-tl-xs shadow-2xs'
+ : 'bg-[#F2FBF7] dark:bg-blue-950/70 border border-emerald-200/80 dark:border-emerald-800/60 text-slate-900 dark:text-blue-50 rounded-tl-xs shadow-2xs'
  }`}
  >
  {/* Header Label Nama pada Isi Chat */}
@@ -202,7 +202,7 @@ const ChatMessageBubble = React.memo(function ChatMessageBubble({
  className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${
  isOwn
  ? 'bg-emerald-700/80 text-emerald-100 border border-emerald-200/80 dark:border-emerald-800/60'
- : 'bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60'
+ : 'bg-blue-600 dark:bg-blue-900/60 text-white dark:text-blue-300 border border-emerald-200/80 dark:border-emerald-800/60'
  }`}
  >
  {isOwn ? 'Balasan' : 'Pesan Masuk'}
@@ -253,7 +253,7 @@ const ChatMessageBubble = React.memo(function ChatMessageBubble({
  <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
  isOwn
  ? 'bg-emerald-800/80 text-emerald-200'
- : 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300'
+ : 'bg-blue-600 dark:bg-blue-950 text-white dark:text-blue-300'
  }`}>
  <FileText className="h-5 w-5" />
  </div>
@@ -385,7 +385,7 @@ const ChatMessageComposer = React.memo(function ChatMessageComposer({ onSend, se
  <div className="border-t border-emerald-200/80 bg-white p-3 dark:border-emerald-800/60 dark:bg-slate-900 space-y-2 shrink-0">
  {/* Staged Attachment Preview Bar */}
  {stagedAttachment && (
- <div className="flex items-center gap-3 p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="flex items-center gap-3 p-2 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/60">
  {stagedAttachment.isImage ? (
  <img
  src={stagedAttachment.previewUrl}
@@ -404,7 +404,7 @@ const ChatMessageComposer = React.memo(function ChatMessageComposer({ onSend, se
  <button
  type="button"
  onClick={removeAttachment}
- className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 hover:bg-rose-100 hover:text-rose-600 transition cursor-pointer"
+ className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F2FBF7] dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 hover:bg-rose-100 hover:text-rose-600 transition cursor-pointer"
  title="Hapus Lampiran"
  >
  <X className="h-4 w-4" />
@@ -1244,8 +1244,8 @@ export default function ChatGuruWorkspace({
  setSelectedStatus('all')
  setSearch('')
  }}
- className="flex h-10 items-center gap-1 rounded-xl border border-emerald-200/80 bg-amber-50 px-2.5 text-xs font-bold text-amber-700 hover:bg-amber-100 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 shadow-2xs transition cursor-pointer shrink-0"
- title="Reset Filter"
+ className="flex h-10 items-center gap-1 rounded-xl border border-emerald-200/80 bg-[#F2FBF7] px-2.5 text-xs font-bold text-amber-700 hover:bg-amber-100 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 shadow-2xs transition cursor-pointer shrink-0"
+ title="Atur Ulang Filter"
  >
  <Filter className="h-3.5 w-3.5" />
  <span className="text-xs">Atur Ulang</span>
@@ -1417,7 +1417,7 @@ export default function ChatGuruWorkspace({
  {loading ? (
  <div className="space-y-2.5 p-1">
  {[1, 2, 3, 4].map((i) => (
- <div key={i} className="h-16 animate-pulse rounded-xl bg-emerald-50 dark:bg-emerald-950/40" />
+ <div key={i} className="h-16 animate-pulse rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40" />
  ))}
  </div>
  ) : error ? (
@@ -1498,8 +1498,8 @@ export default function ChatGuruWorkspace({
  }}
  className={`group relative flex w-full items-center justify-between gap-3 rounded-xl p-2.5 transition-all duration-200 cursor-pointer ${
  isSelected
- ? 'border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/40 dark:border-emerald-800/60 shadow-xs'
- : 'bg-blue-50/60 hover:bg-blue-50 dark:bg-blue-950/20 border border-emerald-200/80 dark:border-emerald-800/60'
+ ? 'border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] dark:bg-emerald-950/40 dark:border-emerald-800/60 shadow-xs'
+ : 'bg-[#F2FBF7] hover:bg-blue-50 dark:bg-blue-950/20 border border-emerald-200/80 dark:border-emerald-800/60'
  }`}
  >
  <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -1576,7 +1576,7 @@ export default function ChatGuruWorkspace({
  }}
  className={`group relative flex w-full items-center justify-between gap-3 rounded-xl p-2.5 transition-all duration-200 cursor-pointer ${
  isSelected
- ? 'border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/40 dark:border-emerald-800/60 shadow-2xs'
+ ? 'border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] dark:bg-emerald-950/40 dark:border-emerald-800/60 shadow-2xs'
  : 'border border-transparent bg-white hover:bg-emerald-50/40 dark:bg-slate-900 dark:hover:bg-emerald-950/30'
  }`}
  >
@@ -1638,7 +1638,7 @@ export default function ChatGuruWorkspace({
  <button
  type="button"
  onClick={() => setShowNewChatModal(true)}
- className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-50/80 px-4 py-2.5 text-xs font-extrabold text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-emerald-100/90 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60 transition shadow-2xs cursor-pointer"
+ className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#F2FBF7] px-4 py-2.5 text-xs font-extrabold text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-emerald-100/90 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60 transition shadow-2xs cursor-pointer"
  >
  <Plus className="h-4 w-4" /> Percakapan Baru
  </button>
@@ -1716,7 +1716,7 @@ export default function ChatGuruWorkspace({
 
  {/* PINNED ANNOUNCEMENT BANNER (Matching Reference UI) */}
  {showAnnouncement && selectedContact.announcement && (
- <div className="mx-4 mt-3 bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl p-2.5 px-3.5 flex items-center justify-between gap-3 text-xs text-emerald-950 dark:text-emerald-200 font-medium shadow-2xs select-none shrink-0">
+ <div className="mx-4 mt-3 bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl p-2.5 px-3.5 flex items-center justify-between gap-3 text-xs text-emerald-950 dark:text-emerald-200 font-medium shadow-2xs select-none shrink-0">
  <div className="flex items-center gap-2 min-w-0">
  <Pin className="h-4 w-4 text-emerald-600 shrink-0" />
  <span className="truncate text-slate-700 dark:text-slate-300 font-medium">
@@ -1726,7 +1726,7 @@ export default function ChatGuruWorkspace({
  <button
  type="button"
  onClick={() => setShowAnnouncement(false)}
- className="ml-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200 px-3 py-1 text-xs font-bold shrink-0 transition cursor-pointer"
+ className="ml-2 rounded-xl bg-emerald-600 hover:bg-emerald-200 text-white dark:bg-emerald-900/60 dark:text-emerald-200 px-3 py-1 text-xs font-bold shrink-0 transition cursor-pointer"
  >
  Tutup
  </button>
@@ -1748,7 +1748,7 @@ export default function ChatGuruWorkspace({
  </div>
  ) : messages.length === 0 ? (
  <div className="my-12 text-center">
- <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
  <Sparkles className="h-6 w-6" />
  </div>
  <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200">
@@ -1886,7 +1886,7 @@ export default function ChatGuruWorkspace({
  }
  }}
  className={`flex items-center justify-between p-2 rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 ${
- isChecked ? 'bg-emerald-50 dark:bg-emerald-950/40' : ''
+ isChecked ? 'bg-[#F2FBF7] dark:bg-emerald-950/40' : ''
  }`}
  >
  <div className="min-w-0">

@@ -46,18 +46,18 @@ const getCategoryTheme = (rawCategory = '') => {
  if (c.includes('tahfizh') || c.includes('quran')) {
  return {
  label: 'Tahfizh',
- badge: 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60',
+ badge: 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60',
  dot: 'bg-emerald-500',
  borderLeft: 'border-l-4 border-l-emerald-500',
  topBar: 'bg-white dark:bg-[#1B2433]',
- iconBg: 'bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300',
+ iconBg: 'bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300',
  heroChipColor: 'success',
  }
  }
  if (c.includes('akademik') || c.includes('belajar') || c.includes('pelajaran')) {
  return {
  label: 'Akademik',
- badge: 'bg-blue-100 text-blue-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950 dark:text-blue-300 dark:border-emerald-800/60',
+ badge: 'bg-blue-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950 dark:text-blue-300 dark:border-emerald-800/60',
  dot: 'bg-blue-500',
  borderLeft: 'border-l-4 border-l-blue-500',
  topBar: 'bg-white dark:bg-[#1B2433]',
@@ -68,7 +68,7 @@ const getCategoryTheme = (rawCategory = '') => {
  if (c.includes('ibadah') || c.includes('sholat') || c.includes('adab')) {
  return {
  label: 'Ibadah',
- badge: 'bg-amber-100 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60',
+ badge: 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60',
  dot: 'bg-amber-500',
  borderLeft: 'border-l-4 border-l-amber-500',
  topBar: 'bg-white dark:bg-[#1B2433]',
@@ -79,7 +79,7 @@ const getCategoryTheme = (rawCategory = '') => {
  if (c.includes('kedisiplinan') || c.includes('tata tertib') || c.includes('kehadiran')) {
  return {
  label: 'Kedisiplinan',
- badge: 'bg-sky-100 text-sky-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 dark:border-emerald-800/60',
+ badge: 'bg-sky-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300 dark:border-emerald-800/60',
  dot: 'bg-sky-500',
  borderLeft: 'border-l-4 border-l-sky-500',
  topBar: 'bg-white dark:bg-[#1B2433]',
@@ -90,7 +90,7 @@ const getCategoryTheme = (rawCategory = '') => {
  if (c.includes('konseling') || c.includes('bk') || c.includes('bimbingan')) {
  return {
  label: 'Konseling',
- badge: 'bg-violet-100 text-violet-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950 dark:text-violet-300 dark:border-emerald-800/60',
+ badge: 'bg-violet-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-violet-950 dark:text-violet-300 dark:border-emerald-800/60',
  dot: 'bg-violet-500',
  borderLeft: 'border-l-4 border-l-violet-500',
  topBar: 'bg-white dark:bg-[#1B2433]',
@@ -101,7 +101,7 @@ const getCategoryTheme = (rawCategory = '') => {
  if (c.includes('perilaku') || c.includes('karakter') || c.includes('akhlak')) {
  return {
  label: 'Perilaku',
- badge: 'bg-purple-100 text-purple-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950 dark:text-purple-300 dark:border-emerald-800/60',
+ badge: 'bg-purple-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950 dark:text-purple-300 dark:border-emerald-800/60',
  dot: 'bg-purple-500',
  borderLeft: 'border-l-4 border-l-purple-500',
  topBar: 'bg-white dark:bg-[#1B2433]',
@@ -112,7 +112,7 @@ const getCategoryTheme = (rawCategory = '') => {
  if (c.includes('prestasi') || c.includes('lomba') || c.includes('juara')) {
  return {
  label: 'Prestasi',
- badge: 'bg-rose-100 text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60',
+ badge: 'bg-rose-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60',
  dot: 'bg-rose-500',
  borderLeft: 'border-l-4 border-l-rose-500',
  topBar: 'bg-white dark:bg-[#1B2433]',
@@ -123,7 +123,7 @@ const getCategoryTheme = (rawCategory = '') => {
  if (c.includes('kesehatan') || c.includes('uks')) {
  return {
  label: 'Kesehatan',
- badge: 'bg-indigo-100 text-indigo-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950 dark:text-indigo-300 dark:border-emerald-800/60',
+ badge: 'bg-indigo-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950 dark:text-indigo-300 dark:border-emerald-800/60',
  dot: 'bg-indigo-500',
  borderLeft: 'border-l-4 border-l-indigo-500',
  topBar: 'bg-white dark:bg-[#1B2433]',
@@ -133,7 +133,7 @@ const getCategoryTheme = (rawCategory = '') => {
  }
  return {
  label: rawCategory || '-',
- badge: 'bg-teal-100 text-teal-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950 dark:text-teal-300 dark:border-emerald-800/60',
+ badge: 'bg-teal-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950 dark:text-teal-300 dark:border-emerald-800/60',
  dot: 'bg-teal-500',
  borderLeft: 'border-l-4 border-l-teal-500',
  topBar: 'bg-white dark:bg-[#1B2433]',
@@ -364,7 +364,7 @@ export default function TeacherCommentsWorkspace({
  return (
  <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-12 text-center shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
  <div className="flex flex-col items-center justify-center p-0">
- <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300">
+ <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300">
  <Loader2 className="h-7 w-7 animate-spin" />
  </div>
  <h3 className="mt-4 text-base font-black text-slate-800 dark:text-white">Memuat Buku Penghubung...</h3>
@@ -392,24 +392,24 @@ export default function TeacherCommentsWorkspace({
  </h2>
  {student?.unit_name && (
  <span
- className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs inline-flex items-center gap-1 bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300"
+ className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs inline-flex items-center gap-1 bg-emerald-600 border border-emerald-200/80 dark:border-emerald-800/60 text-white dark:text-emerald-300"
  >
- <School className="h-3 w-3 text-emerald-600 dark:text-emerald-400 mr-1 inline" />
+ <School className="h-3 w-3 text-white dark:text-emerald-400 mr-1 inline" />
  {student.unit_name}
  </span>
  )}
  {(student?.kelas?.nama_kelas || student?.kelas?.name) && (
  <span
- className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs inline-flex items-center gap-1 bg-teal-500/15 border border-emerald-200/80 dark:border-emerald-800/60 text-teal-800 dark:text-teal-300"
+ className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs inline-flex items-center gap-1 bg-teal-600 border border-emerald-200/80 dark:border-emerald-800/60 text-white dark:text-teal-300"
  >
- <Layers className="h-3 w-3 text-teal-600 mr-1 inline" />
+ <Layers className="h-3 w-3 text-white mr-1 inline" />
  {student?.kelas?.nama_kelas || student?.kelas?.name}
  </span>
  )}
  <span
- className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-[10px] inline-flex items-center gap-1 bg-blue-500/15 border border-emerald-200/80 dark:border-emerald-800/60 text-blue-800 dark:text-blue-300"
+ className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-[10px] inline-flex items-center gap-1 bg-blue-600 border border-emerald-200/80 dark:border-emerald-800/60 text-white dark:text-blue-300"
  >
- <Sparkles className="h-3 w-3 text-blue-600 mr-1 inline" />
+ <Sparkles className="h-3 w-3 text-white mr-1 inline" />
  {isParent ? 'Portal Wali Murid' : 'Portal Siswa'}
  </span>
  </div>
@@ -424,7 +424,7 @@ export default function TeacherCommentsWorkspace({
  <span
  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs bg-white/85 dark:bg-slate-800/85 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs"
  >
- <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-emerald-100 text-emerald-700 font-black text-xs mr-1.5 dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-emerald-600 text-white font-black text-xs mr-1.5 dark:bg-emerald-950 dark:text-emerald-300">
  {stats.total}
  </span>
  <span className="text-slate-700 dark:text-slate-200">Total Catatan</span>
@@ -432,16 +432,16 @@ export default function TeacherCommentsWorkspace({
  <span
  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs bg-white/85 dark:bg-slate-800/85 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs"
  >
- <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-teal-100 text-teal-700 font-black text-xs mr-1.5 dark:bg-teal-950 dark:text-teal-300">
+ <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-teal-600 text-white font-black text-xs mr-1.5 dark:bg-teal-950 dark:text-teal-300">
  {stats.signedCount}
  </span>
  <span className="text-slate-700 dark:text-slate-200">Ditandatangani</span>
  </span>
  {stats.unsignedCount > 0 && (
  <span
- className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs bg-amber-50/90 dark:bg-amber-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs text-amber-800 dark:text-amber-300"
+ className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold text-xs bg-amber-500 dark:bg-amber-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs text-white dark:text-amber-300"
  >
- <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-amber-100 text-amber-800 font-black text-xs mr-1.5 dark:bg-amber-900/60 dark:text-amber-300">
+ <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-amber-500 text-white font-black text-xs mr-1.5 dark:bg-amber-900/60 dark:text-amber-300">
  {stats.unsignedCount}
  </span>
  Perlu Respon
@@ -562,7 +562,7 @@ export default function TeacherCommentsWorkspace({
  {selectedStatus === 'clinic' ? (
  <div className="space-y-3">
  {filteredClinicLogs.length === 0 ? (
- <div className="py-12 text-center rounded-[22px] border-2 border-dashed border-rose-300 dark:border-rose-800/60 bg-rose-50/30 dark:bg-slate-900/40 p-8">
+ <div className="py-12 text-center rounded-[22px] border-2 border-dashed border-rose-300 dark:border-rose-800/60 bg-[#F2FBF7] dark:bg-slate-900/40 p-8">
  <HeartPulse className="h-10 w-10 mx-auto text-rose-500 mb-2" />
  <h4 className="text-sm font-black text-slate-800 dark:text-white">Belum Ada Log Kesehatan & Klinik</h4>
  <p className="text-xs text-slate-500 mt-1">Catatan santri sakit, obat yang diberikan, dan istirahat UKS akan tampil di sini.</p>
@@ -574,7 +574,7 @@ export default function TeacherCommentsWorkspace({
  className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 border-l-4 border-l-rose-500 bg-white dark:bg-[#1B2433] p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"
  >
  <div className="flex items-start gap-3">
- <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-950/80 dark:text-rose-300">
+ <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-rose-600 text-white dark:bg-rose-950/80 dark:text-rose-300">
  <HeartPulse className="w-5 h-5" />
  </div>
  <div className="space-y-1 text-xs">
@@ -582,7 +582,7 @@ export default function TeacherCommentsWorkspace({
  <span className="font-extrabold text-slate-900 dark:text-white text-sm">
  Keluhan: {log.symptoms || '-'}
  </span>
- <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+ <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300">
  {log.status_label || log.status}
  </span>
  </div>
@@ -601,7 +601,7 @@ export default function TeacherCommentsWorkspace({
  ) : selectedStatus === 'deposit' ? (
  <div className="space-y-3">
  {filteredDormitoryDeposits.length === 0 ? (
- <div className="py-12 text-center rounded-[22px] border-2 border-dashed border-sky-300 dark:border-sky-800/60 bg-sky-50/30 dark:bg-slate-900/40 p-8">
+ <div className="py-12 text-center rounded-[22px] border-2 border-dashed border-sky-300 dark:border-sky-800/60 bg-[#F2FBF7] dark:bg-slate-900/40 p-8">
  <Smartphone className="h-10 w-10 mx-auto text-sky-500 mb-2" />
  <h4 className="text-sm font-black text-slate-800 dark:text-white">Belum Ada Data Penitipan Barang</h4>
  <p className="text-xs text-slate-500 mt-1">Riwayat penitipan HP, laptop, atau barang lainnya di asrama akan tampil di sini.</p>
@@ -613,7 +613,7 @@ export default function TeacherCommentsWorkspace({
  className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 border-l-4 border-l-sky-500 bg-white dark:bg-[#1B2433] p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"
  >
  <div className="flex items-start gap-3">
- <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-600 dark:bg-sky-950/80 dark:text-sky-300">
+ <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sky-600 text-white dark:bg-sky-950/80 dark:text-sky-300">
  <Smartphone className="w-5 h-5" />
  </div>
  <div className="space-y-1 text-xs">
@@ -621,14 +621,14 @@ export default function TeacherCommentsWorkspace({
  <span className="font-extrabold text-slate-900 dark:text-white text-sm">
  {dep.item_name}
  </span>
- <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">
+ <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-600 text-white dark:bg-sky-950 dark:text-sky-300">
  {dep.item_type_label}
  </span>
  <span className={cn(
  'px-2 py-0.5 rounded-full text-[10px] font-black',
  dep.status === 'retrieved'
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
- : 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300'
+ ? 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
+ : 'bg-indigo-600 text-white dark:bg-indigo-950 dark:text-indigo-300'
  )}>
  {dep.status_label}
  </span>
@@ -649,7 +649,7 @@ export default function TeacherCommentsWorkspace({
  ) : selectedStatus === 'permit' ? (
  <div className="space-y-3">
  {filteredDormitoryPermits.length === 0 ? (
- <div className="py-12 text-center rounded-[22px] border-2 border-dashed border-indigo-300 dark:border-indigo-800/60 bg-indigo-50/30 dark:bg-slate-900/40 p-8">
+ <div className="py-12 text-center rounded-[22px] border-2 border-dashed border-indigo-300 dark:border-indigo-800/60 bg-[#F2FBF7] dark:bg-slate-900/40 p-8">
  <Calendar className="h-10 w-10 mx-auto text-indigo-500 mb-2" />
  <h4 className="text-sm font-black text-slate-800 dark:text-white">Belum Ada Surat Izin Santri</h4>
  <p className="text-xs text-slate-500 mt-1">Riwayat perizinan keluar/pulang atau kegiatan luar asrama akan tampil di sini.</p>
@@ -661,7 +661,7 @@ export default function TeacherCommentsWorkspace({
  className="rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 border-l-4 border-l-indigo-500 bg-white dark:bg-[#1B2433] p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"
  >
  <div className="flex items-start gap-3">
- <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-950/80 dark:text-indigo-300">
+ <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300">
  <Calendar className="w-5 h-5" />
  </div>
  <div className="space-y-1 text-xs">
@@ -676,7 +676,7 @@ export default function TeacherCommentsWorkspace({
  'px-2 py-0.5 rounded-full text-[10px] font-black',
  p.is_emergency
  ? 'bg-rose-600 text-white'
- : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ : 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
  )}>
  {p.is_emergency ? 'DARURAT • ' : ''}{p.presence_label} ({p.status_label})
  </span>
@@ -733,25 +733,24 @@ export default function TeacherCommentsWorkspace({
 
  <div className="flex flex-wrap items-center gap-2">
  <span
-  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-extrabold bg-emerald-100/90 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80">
+  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-extrabold bg-emerald-600 text-white border border-emerald-300/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/80">
  <span className={cn('h-1.5 w-1.5 rounded-full inline-block mr-1', theme.dot)} />
  {item.category || item.kategori || '-'}
  </span>
 
  <span
- color={isSigned ? 'success' : isStale ? 'warning' : 'danger'}
  className={cn(
- 'font-black text-[10px] inline-flex items-center gap-1 border',
+ 'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-black text-[10px] border',
  isSigned
- ? 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
  : isStale
- ? 'bg-amber-100 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
- : 'bg-rose-100 text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60'
+ ? 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
+ : 'bg-rose-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60'
  )}
  >
  {isSigned ? (
  <>
- <CheckCircle2 className="h-3 w-3 text-emerald-600 inline mr-1" />
+ <CheckCircle2 className="h-3 w-3 text-white inline mr-1" />
  Disetujui
  </>
  ) : isStale ? (
@@ -845,9 +844,9 @@ export default function TeacherCommentsWorkspace({
 
  {/* Empty State when no notes found */}
  {!filteredComments.length && (
- <div className="py-16 text-center rounded-[22px] border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/30 p-8 dark:bg-slate-900/40">
+ <div className="py-16 text-center rounded-[22px] border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] p-8 dark:bg-slate-900/40">
  <div className="flex flex-col items-center justify-center p-0">
- <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
  <MessageSquare className="h-7 w-7" />
  </div>
  <h4 className="mt-3 text-sm font-black text-slate-800 dark:text-white">Tidak Ada Catatan Buku Penghubung</h4>
@@ -886,7 +885,7 @@ export default function TeacherCommentsWorkspace({
  footer={
  <div className="flex w-full items-center justify-between gap-2.5">
  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
- Dareliman Edu {student?.unit_name ? `· ${student.unit_name}` : ''}
+ {student?.unit_name || 'Portal Akademik'}
  </span>
  <button
  type="button"
@@ -902,7 +901,7 @@ export default function TeacherCommentsWorkspace({
  <div className="space-y-4 text-slate-700 dark:text-slate-200">
  {/* Error Banner if any */}
  {submitError && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 p-3 text-xs font-bold text-rose-700 dark:border-emerald-800/60 dark:bg-rose-950/50 dark:text-rose-300">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 text-xs font-bold text-rose-700 dark:border-emerald-800/60 dark:bg-rose-950/50 dark:text-rose-300">
  {submitError}
  </div>
  )}
@@ -919,7 +918,7 @@ export default function TeacherCommentsWorkspace({
 
  {/* Section Tanggapan / Tindak Lanjut */}
  {isModalSigned ? (
- <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-4.5 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+ <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-4.5 dark:border-emerald-800/60 dark:bg-emerald-950/20">
  <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-bold text-xs mb-1.5">
  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
  <span>Tanggapan & Tanda Tangan Telah Diberikan:</span>
@@ -932,7 +931,7 @@ export default function TeacherCommentsWorkspace({
  </p>
  </div>
  ) : isParent ? (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-emerald-50/20 p-4.5 dark:border-emerald-800/60 dark:bg-slate-900/40 space-y-3">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/80 bg-[#F2FBF7] p-4.5 dark:border-emerald-800/60 dark:bg-slate-900/40 space-y-3">
  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
  Tindak Lanjut & Tanggapan Orang Tua (Opsional):
  </label>
@@ -989,7 +988,7 @@ export default function TeacherCommentsWorkspace({
  </div>
  </div>
  ) : (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 p-3 text-xs font-medium text-amber-800 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3 text-xs font-medium text-amber-800 dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300">
  Catatan ini menunggu tanggapan dan persetujuan dari akun orang tua/wali murid ananda.
  </div>
  )}

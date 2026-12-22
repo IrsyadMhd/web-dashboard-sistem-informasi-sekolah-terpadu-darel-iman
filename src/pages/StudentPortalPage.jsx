@@ -88,22 +88,22 @@ import {
 import { IconInput, IconTextarea } from '@/components/ui/IconField'
 
 const tabs = [
- { id: 'ringkasan', label: 'Ringkasan', icon: LayoutDashboard, pastelColor: 'bg-emerald-100/90 text-emerald-700 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 hover:shadow-md hover:shadow-sm' },
- { id: 'profile', label: 'Profil & Biodata', icon: UserRound, pastelColor: 'bg-sky-100/90 text-sky-700 hover:bg-sky-500 hover:text-white dark:bg-sky-950/60 dark:text-sky-300 dark:hover:bg-sky-500 hover:shadow-md hover:shadow-sky-500/20' },
- { id: 'announcements', label: 'Informasi Sekolah', icon: Megaphone, pastelColor: 'bg-blue-100/90 text-blue-700 hover:bg-blue-600 hover:text-white dark:bg-blue-950/60 dark:text-blue-300 dark:hover:bg-blue-600 hover:shadow-md hover:shadow-sm' },
- { id: 'schedules', label: 'Jadwal', icon: CalendarDays, pastelColor: 'bg-purple-100/90 text-purple-700 hover:bg-purple-600 hover:text-white dark:bg-purple-950/60 dark:text-purple-300 dark:hover:bg-purple-600 hover:shadow-md hover:shadow-sm' },
- { id: 'materials', label: 'Materi', icon: BookOpen, pastelColor: 'bg-amber-100/90 text-amber-700 hover:bg-amber-500 hover:text-white dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-500 hover:shadow-md hover:shadow-sm' },
- { id: 'assignments', label: 'Tugas', icon: ClipboardList, pastelColor: 'bg-rose-100/90 text-rose-700 hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-600 hover:shadow-md hover:shadow-sm' },
- { id: 'tahfizh', label: 'Tahfizh', icon: BookOpenCheck, pastelColor: 'bg-emerald-100/90 text-emerald-700 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 hover:shadow-md hover:shadow-sm' },
- { id: 'grades', label: 'Nilai', icon: Award, pastelColor: 'bg-cyan-100/90 text-cyan-700 hover:bg-cyan-600 hover:text-white dark:bg-cyan-950/60 dark:text-cyan-300 dark:hover:bg-cyan-600 hover:shadow-md hover:shadow-cyan-500/20' },
- { id: 'student-notes', label: 'Buku Penghubung', icon: MessageCircle, pastelColor: 'bg-indigo-100/90 text-indigo-700 hover:bg-indigo-600 hover:text-white dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-600 hover:shadow-md hover:shadow-sm' },
- { id: 'discipline', label: 'Tata Tertib & Poin', icon: ShieldAlert, pastelColor: 'bg-rose-100/90 text-rose-700 hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-600 hover:shadow-md hover:shadow-sm' },
- { id: 'mutabaah', label: 'Mutabaah', icon: HeartHandshake, pastelColor: 'bg-amber-100/90 text-amber-700 hover:bg-amber-500 hover:text-white dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-500 hover:shadow-md hover:shadow-sm' },
- { id: 'attendance', label: 'Absensi', icon: CalendarCheck, pastelColor: 'bg-teal-100/90 text-teal-700 hover:bg-teal-600 hover:text-white dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-600 hover:shadow-md hover:shadow-sm' },
- { id: 'kisi', label: 'Kisi-kisi', icon: BookOpenCheck, pastelColor: 'bg-violet-100/90 text-violet-700 hover:bg-violet-600 hover:text-white dark:bg-violet-950/60 dark:text-violet-300 dark:hover:bg-violet-600 hover:shadow-md hover:shadow-violet-500/20' },
- { id: 'ujian', label: 'Ujian CBT', icon: FileCheck2, pastelColor: 'bg-rose-100/90 text-rose-700 hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-600 hover:shadow-md hover:shadow-sm' },
- { id: 'hasil', label: 'Hasil', icon: Award, pastelColor: 'bg-cyan-100/90 text-cyan-700 hover:bg-cyan-600 hover:text-white dark:bg-cyan-950/60 dark:text-cyan-300 dark:hover:bg-cyan-600 hover:shadow-md hover:shadow-cyan-500/20' },
- { id: 'bills', label: 'Tagihan & SPP', icon: CreditCard, pastelColor: 'bg-emerald-100/90 text-emerald-700 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 hover:shadow-md hover:shadow-sm' },
+ { id: 'ringkasan', label: 'Ringkasan', icon: LayoutDashboard, pastelColor: 'bg-emerald-600 text-white hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 hover:shadow-md hover:shadow-sm' },
+ { id: 'profile', label: 'Profil & Biodata', icon: UserRound, pastelColor: 'bg-sky-600 text-white hover:bg-sky-500 hover:text-white dark:bg-sky-950/60 dark:text-sky-300 dark:hover:bg-sky-500 hover:shadow-md hover:shadow-sky-500/20' },
+ { id: 'announcements', label: 'Informasi Sekolah', icon: Megaphone, pastelColor: 'bg-sky-600 text-white hover:bg-blue-600 hover:text-white dark:bg-blue-950/60 dark:text-blue-300 dark:hover:bg-blue-600 hover:shadow-md hover:shadow-sm' },
+ { id: 'schedules', label: 'Jadwal', icon: CalendarDays, pastelColor: 'bg-violet-600 text-white hover:bg-purple-600 hover:text-white dark:bg-purple-950/60 dark:text-purple-300 dark:hover:bg-purple-600 hover:shadow-md hover:shadow-sm' },
+ { id: 'materials', label: 'Materi', icon: BookOpen, pastelColor: 'bg-amber-500 text-white hover:bg-amber-500 hover:text-white dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-500 hover:shadow-md hover:shadow-sm' },
+ { id: 'assignments', label: 'Tugas', icon: ClipboardList, pastelColor: 'bg-rose-600 text-white hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-600 hover:shadow-md hover:shadow-sm' },
+ { id: 'tahfizh', label: 'Tahfizh', icon: BookOpenCheck, pastelColor: 'bg-emerald-600 text-white hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 hover:shadow-md hover:shadow-sm' },
+ { id: 'grades', label: 'Nilai', icon: Award, pastelColor: 'bg-cyan-600 text-white hover:bg-cyan-600 hover:text-white dark:bg-cyan-950/60 dark:text-cyan-300 dark:hover:bg-cyan-600 hover:shadow-md hover:shadow-cyan-500/20' },
+ { id: 'student-notes', label: 'Buku Penghubung', icon: MessageCircle, pastelColor: 'bg-indigo-600 text-white hover:bg-indigo-600 hover:text-white dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-600 hover:shadow-md hover:shadow-sm' },
+ { id: 'discipline', label: 'Tata Tertib & Poin', icon: ShieldAlert, pastelColor: 'bg-rose-600 text-white hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-600 hover:shadow-md hover:shadow-sm' },
+ { id: 'mutabaah', label: 'Mutabaah', icon: HeartHandshake, pastelColor: 'bg-amber-500 text-white hover:bg-amber-500 hover:text-white dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-500 hover:shadow-md hover:shadow-sm' },
+ { id: 'attendance', label: 'Absensi', icon: CalendarCheck, pastelColor: 'bg-teal-600 text-white hover:bg-teal-600 hover:text-white dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-600 hover:shadow-md hover:shadow-sm' },
+ { id: 'kisi', label: 'Kisi-kisi', icon: BookOpenCheck, pastelColor: 'bg-violet-600 text-white hover:bg-violet-600 hover:text-white dark:bg-violet-950/60 dark:text-violet-300 dark:hover:bg-violet-600 hover:shadow-md hover:shadow-violet-500/20' },
+ { id: 'ujian', label: 'Ujian CBT', icon: FileCheck2, pastelColor: 'bg-rose-600 text-white hover:bg-rose-600 hover:text-white dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-600 hover:shadow-md hover:shadow-sm' },
+ { id: 'hasil', label: 'Hasil', icon: Award, pastelColor: 'bg-cyan-600 text-white hover:bg-cyan-600 hover:text-white dark:bg-cyan-950/60 dark:text-cyan-300 dark:hover:bg-cyan-600 hover:shadow-md hover:shadow-cyan-500/20' },
+ { id: 'bills', label: 'Tagihan & SPP', icon: CreditCard, pastelColor: 'bg-emerald-600 text-white hover:bg-emerald-600 hover:text-white dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-600 hover:shadow-md hover:shadow-sm' },
 ]
 
 const studentPortalPaths = {
@@ -134,7 +134,7 @@ const answerPayload = (answers) => Object.entries(answers).map(([soalId, answer]
 function Notice({ type = 'error', children, action }) {
  const Icon = type === 'success' ? CheckCircle2 : AlertCircle
  return (
- <div className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${type === 'success' ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200' : 'border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-200'}`}>
+ <div className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${type === 'success' ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200' : 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-rose-800 dark:border-emerald-800/60 dark:bg-rose-950/30 dark:text-rose-200'}`}>
  <Icon className="mt-0.5 h-5 w-5 shrink-0" />
  <div className="flex-1">{children}</div>{action}
  </div>
@@ -261,7 +261,7 @@ function ExamWorkspace({ session, onClose, onFinished }) {
  <div className={`flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 font-mono text-sm font-black ${remaining < 300 ? 'bg-rose-500' : 'bg-white/15'}`}><Clock3 className="h-4 w-4" />{formatTimer(remaining)}</div>
  </header>
  {error && <div className="px-4 pt-3 sm:px-6"><Notice>{error}</Notice></div>}
- <main className="grid min-h-0 flex-1 gap-4 overflow-hidden p-4 lg:grid-cols-[250px_1fr] lg:p-6">
+ <div className="grid min-h-0 flex-1 gap-4 overflow-hidden p-4 lg:grid-cols-[250px_1fr] lg:p-6">
  <aside className="hidden overflow-y-auto rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-4 shadow-md shadow-emerald-500/10 dark:border-emerald-800/60 dark:bg-slate-900 lg:block">
  <div className="mb-3 flex items-center justify-between text-xs"><b>Navigasi soal</b><span>{answered}/{session.soal.length}</span></div>
  <div className="grid grid-cols-5 gap-2">
@@ -276,9 +276,9 @@ function ExamWorkspace({ session, onClose, onFinished }) {
  ? 'bg-amber-500 text-white ring-2 ring-amber-300'
  : 'bg-[#059669] text-white ring-2 ring-emerald-200'
  } else if (isDoubt) {
- colorClasses = 'bg-amber-100 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/80 dark:text-amber-200 dark:border-emerald-800/60 font-black'
+ colorClasses = 'bg-amber-500 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/80 dark:text-amber-200 dark:border-emerald-800/60 font-black'
  } else if (isDone) {
- colorClasses = 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+ colorClasses = 'bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300'
  }
 
  return (
@@ -325,14 +325,14 @@ function ExamWorkspace({ session, onClose, onFinished }) {
  </div>
  {question ? <div className="mx-auto max-w-3xl py-6">
  <p className="whitespace-pre-wrap text-sm font-semibold leading-7 sm:text-base">{question.pertanyaan}</p>
- {question.tipe_soal === 'pg' && <div className="mt-6 space-y-3">{question.opsi.filter((option) => option.text).map((option) => <button key={option.key} onClick={() => selectAnswer(option.key)} className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left text-sm transition ${answers[question.id]?.value === option.key ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 ring-2 ring-emerald-100 dark:bg-emerald-950/40' : 'border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:border-emerald-700/80'}`}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 font-bold dark:bg-emerald-950/40">{option.key}</span><span className="pt-1">{option.text}</span></button>)}</div>}
- {question.tipe_soal === 'benar_salah' && <div className="mt-6 grid gap-3 sm:grid-cols-2">{['Benar', 'Salah'].map((value) => <button key={value} onClick={() => selectAnswer(value.toLowerCase())} className={`h-14 rounded-xl border font-bold ${answers[question.id]?.value === value.toLowerCase() ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50 text-emerald-700 dark:bg-emerald-950' : 'border-emerald-200/80 dark:border-emerald-700/80'}`}>{value}</button>)}</div>}
+ {question.tipe_soal === 'pg' && <div className="mt-6 space-y-3">{question.opsi.filter((option) => option.text).map((option) => <button key={option.key} onClick={() => selectAnswer(option.key)} className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left text-sm transition ${answers[question.id]?.value === option.key ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] ring-2 ring-emerald-100 dark:bg-emerald-950/40' : 'border-emerald-200/80 hover:border-emerald-300 dark:hover:border-emerald-700/80 dark:border-emerald-700/80'}`}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F2FBF7] font-bold dark:bg-emerald-950/40">{option.key}</span><span className="pt-1">{option.text}</span></button>)}</div>}
+ {question.tipe_soal === 'benar_salah' && <div className="mt-6 grid gap-3 sm:grid-cols-2">{['Benar', 'Salah'].map((value) => <button key={value} onClick={() => selectAnswer(value.toLowerCase())} className={`h-14 rounded-xl border font-bold ${answers[question.id]?.value === value.toLowerCase() ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-emerald-700 dark:bg-emerald-950' : 'border-emerald-200/80 dark:border-emerald-700/80'}`}>{value}</button>)}</div>}
  {question.tipe_soal === 'esai' && <IconTextarea rows={8} value={answers[question.id]?.value || ''} onChange={(event) => selectAnswer(event.target.value)} placeholder="Tuliskan jawaban Anda dengan jelas..." className="mt-6 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50 p-4 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-emerald-700/80 dark:bg-slate-800" />}
  {question.tipe_soal === 'isian' && <IconInput value={answers[question.id]?.value || ''} onChange={(event) => selectAnswer(event.target.value)} placeholder="Tuliskan jawaban singkat..." className="mt-6 h-9 w-full rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800/60 bg-slate-50 px-4 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-emerald-700/80 dark:bg-slate-800" />}
  {question.tipe_soal === 'menjodohkan' && <MatchingAnswer items={question.pasangan_menjodohkan} value={answers[question.id]?.value || ''} onChange={selectAnswer} />}
  </div> : <Notice>Soal tidak tersedia. Hubungi pengawas ujian.</Notice>}
  </section>
- </main>
+ </div>
  <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-emerald-200/80 bg-white px-4 py-3 dark:border-emerald-800/60 dark:bg-slate-900 sm:px-6">
  <div className="flex items-center gap-2 text-xs text-slate-500">{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4 text-emerald-600" />}{saving ? 'Menyimpan...' : savedAt ? `Tersimpan ${new Date(savedAt).toLocaleTimeString('id-ID')}` : 'Penyimpanan otomatis aktif'}</div>
  <div className="flex gap-2">
@@ -378,7 +378,7 @@ function ExamWorkspace({ session, onClose, onFinished }) {
  Apakah Anda yakin ingin mengumpulkan ujian sekarang? Jawaban tidak dapat diubah lagi setelah dikumpulkan.
  </p>
  {doubtfulCount > 0 && (
- <div className="flex items-center gap-2 rounded-xl border border-amber-200/80 bg-amber-50 p-3 text-xs font-semibold text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-300">
+ <div className="flex items-center gap-2 rounded-xl border border-amber-200/80 bg-[#F2FBF7] p-3 text-xs font-semibold text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-300">
  <AlertCircle className="h-4 w-4 shrink-0 text-amber-600" />
  <span>Perhatian: Masih ada <strong>{doubtfulCount}</strong> soal yang Anda tandai ragu-ragu.</span>
  </div>
@@ -443,6 +443,7 @@ export default function StudentPortalPage({ section = 'ringkasan' }) {
  const [panelLoading, setPanelLoading] = useState(false)
  const [dashboardModules, setDashboardModules] = useState({})
  const [studentGate, setStudentGate] = useState(null)
+ const [gateChecked, setGateChecked] = useState(false)
  const isPrivilegedBypass = Boolean(
  user?.is_superadmin ||
  roles.some((r) => {
@@ -461,17 +462,32 @@ export default function StudentPortalPage({ section = 'ringkasan' }) {
  const load = useCallback(async () => {
  setLoading(true); setError('')
  try {
- const [dashboardResponse, lmsResponse, gateResponse] = await Promise.all([
+ const [dashboardResponse, gateResponse] = await Promise.all([
  api.get('/portal/dashboard'),
- studentLmsService.overview(),
  api.get('/portal/access-status').catch(() => ({ data: { data: null } })),
  ])
- setDashboard(dashboardResponse.data.data); setLms(lmsResponse.data)
- if (gateResponse?.data?.data) setStudentGate(gateResponse.data.data)
+ const gateData = gateResponse?.data?.data || null
+ setDashboard(dashboardResponse.data.data)
+ if (gateData) setStudentGate(gateData)
+ setGateChecked(true)
+
+ const canLoadExams =
+ isPrivilegedBypass ||
+ !gateData ||
+ gateData.allowed !== false ||
+ (Array.isArray(gateData.unlocked_menus) &&
+ (gateData.unlocked_menus.includes('exams') || gateData.unlocked_menus.includes('cbt')))
+
+ if (canLoadExams) {
+ const lmsResponse = await studentLmsService.overview().catch(() => ({ data: null }))
+ setLms(lmsResponse?.data ?? null)
+ } else {
+ setLms(null)
+ }
  } catch (err) {
  setError(err.response?.data?.message || 'Portal LMS belum berhasil dimuat.')
  } finally { setLoading(false) }
- }, [])
+ }, [isPrivilegedBypass])
 
  useEffect(() => { load() }, [load])
 
@@ -537,9 +553,20 @@ export default function StudentPortalPage({ section = 'ringkasan' }) {
  }, [activeTab])
 
  useEffect(() => {
- if (activeTab !== 'ringkasan') return
+ if (activeTab !== 'ringkasan' || !gateChecked) return
  let cancelled = false
- const resources = ['materials', 'student-notes', 'tahfizh', 'grades', 'attendance']
+ const allResources = ['materials', 'student-notes', 'tahfizh', 'grades', 'attendance']
+ const isGateBlocked = effectiveStudentGate && effectiveStudentGate.allowed === false
+ const unlockedMenus = Array.isArray(effectiveStudentGate?.unlocked_menus) ? effectiveStudentGate.unlocked_menus : []
+ const resources = isGateBlocked
+ ? allResources.filter((r) => unlockedMenus.includes(r))
+ : allResources
+
+ if (resources.length === 0) {
+ setDashboardModules({})
+ return
+ }
+
  const unwrapList = (res) => {
  if (Array.isArray(res?.data?.data?.data)) return res.data.data.data
  if (Array.isArray(res?.data?.data)) return res.data.data
@@ -547,17 +574,17 @@ export default function StudentPortalPage({ section = 'ringkasan' }) {
  if (Array.isArray(res)) return res
  return []
  }
- Promise.all(resources.map((resource) => api.get(`/portal/${resource}`)))
+ Promise.all(resources.map((resource) => api.get(`/portal/${resource}`).catch(() => null)))
  .then((responses) => {
  if (cancelled) return
  setDashboardModules(Object.fromEntries(resources.map((resource, index) => [
  resource,
- unwrapList(responses[index]),
+ responses[index] ? unwrapList(responses[index]) : [],
  ])))
  })
  .catch(() => { if (!cancelled) setDashboardModules({}) })
  return () => { cancelled = true }
- }, [activeTab])
+ }, [activeTab, gateChecked, effectiveStudentGate])
 
  const handleAssignmentSubmit = async (assignmentId, payload) => {
  const formData = new FormData()
@@ -624,7 +651,7 @@ export default function StudentPortalPage({ section = 'ringkasan' }) {
 
 const KpiCardPastelStyles = {
   emerald: {
-    card: '!bg-emerald-100/90 hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-emerald-200/70 dark:!bg-emerald-950/50 dark:hover:!bg-emerald-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     iconBg: '!bg-emerald-600 !text-white shadow-sm dark:!bg-emerald-600 dark:!text-white',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-emerald-800 dark:text-emerald-200',
@@ -632,7 +659,7 @@ const KpiCardPastelStyles = {
     btn: 'text-emerald-700 hover:text-emerald-800 dark:text-emerald-400',
   },
   blue: {
-    card: '!bg-sky-100/90 hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-sky-200/70 dark:!bg-sky-950/50 dark:hover:!bg-sky-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     iconBg: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-sky-800 dark:text-sky-200',
@@ -640,7 +667,7 @@ const KpiCardPastelStyles = {
     btn: 'text-sky-700 hover:text-sky-800 dark:text-sky-400',
   },
   amber: {
-    card: '!bg-amber-100/90 hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-amber-200/70 dark:!bg-amber-950/50 dark:hover:!bg-amber-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     iconBg: '!bg-amber-600 !text-white shadow-sm dark:!bg-amber-600 dark:!text-white',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-amber-800 dark:text-amber-200',
@@ -648,7 +675,7 @@ const KpiCardPastelStyles = {
     btn: 'text-amber-700 hover:text-amber-800 dark:text-amber-400',
   },
   violet: {
-    card: '!bg-purple-100/90 hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-purple-200/70 dark:!bg-purple-950/50 dark:hover:!bg-purple-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     iconBg: '!bg-purple-600 !text-white shadow-sm dark:!bg-purple-600 dark:!text-white',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-purple-800 dark:text-purple-200',
@@ -656,7 +683,7 @@ const KpiCardPastelStyles = {
     btn: 'text-purple-700 hover:text-purple-800 dark:text-purple-400',
   },
   rose: {
-    card: '!bg-rose-100/90 hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
+    card: 'bg-white hover:!bg-rose-200/70 dark:!bg-rose-950/50 dark:hover:!bg-rose-950/70 border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-300 dark:hover:border-emerald-700/80',
     iconBg: '!bg-rose-600 !text-white shadow-sm dark:!bg-rose-600 dark:!text-white',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-rose-800 dark:text-rose-200',
@@ -718,7 +745,7 @@ const KpiCardPastelStyles = {
  <section className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-5 transition-all">
  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-emerald-200/80 dark:border-emerald-800/60 pb-4">
  <div className="flex items-center gap-2.5">
- <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 shrink-0">
+ <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300 shrink-0">
  <LayoutDashboard className="h-5 w-5" />
  </div>
  <div>
@@ -735,23 +762,23 @@ const KpiCardPastelStyles = {
  </Badge>
  </div>
 
- {/* SOFT PASTEL SQUIRCLE ICON BUTTONS (IDENTIK PORTAL ORANG TUA) */}
- <div className="mt-4 flex flex-wrap items-center gap-3" role="tablist" aria-label="Navigasi Modul Portal Siswa">
+ {/* TOMBOL NAVIGASI MODUL SISWA WARNA-WARNI CERAH NON-PASTEL + LABEL JELAS */}
+ <div className="mt-4 flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Navigasi Modul Portal Siswa">
  {visibleTabs.map(({ id, label, icon: Icon }, idx) => {
  const isActive = activeTab === id
  const tabLocked = !isPortalTabAllowed(id, effectiveStudentGate)
- const pastelPalette = [
- 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70',
- 'bg-sky-50 text-sky-700 border-sky-200/80 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/70',
- 'bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/70',
- 'bg-purple-50 text-purple-700 border-purple-200/80 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800/70',
- 'bg-teal-50 text-teal-700 border-teal-200/80 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800/70',
- 'bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70',
- 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/70',
- 'bg-cyan-50 text-cyan-700 border-cyan-200/80 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-800/70',
- 'bg-blue-50 text-blue-700 border-blue-200/80 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/70',
+ const vividPalette = [
+ { active: 'bg-emerald-600 text-white border-emerald-700', iconBg: 'bg-emerald-600 text-white', border: 'border-emerald-300/90 hover:border-emerald-500' },
+ { active: 'bg-sky-600 text-white border-sky-700', iconBg: 'bg-sky-600 text-white', border: 'border-sky-300/90 hover:border-sky-500' },
+ { active: 'bg-indigo-600 text-white border-indigo-700', iconBg: 'bg-indigo-600 text-white', border: 'border-indigo-300/90 hover:border-indigo-500' },
+ { active: 'bg-violet-600 text-white border-violet-700', iconBg: 'bg-violet-600 text-white', border: 'border-violet-300/90 hover:border-violet-500' },
+ { active: 'bg-amber-500 text-white border-amber-600', iconBg: 'bg-amber-500 text-white', border: 'border-amber-300/90 hover:border-amber-500' },
+ { active: 'bg-rose-600 text-white border-rose-700', iconBg: 'bg-rose-600 text-white', border: 'border-rose-300/90 hover:border-rose-500' },
+ { active: 'bg-teal-600 text-white border-teal-700', iconBg: 'bg-teal-600 text-white', border: 'border-teal-300/90 hover:border-teal-500' },
+ { active: 'bg-cyan-600 text-white border-cyan-700', iconBg: 'bg-cyan-600 text-white', border: 'border-cyan-300/90 hover:border-cyan-500' },
+ { active: 'bg-orange-500 text-white border-orange-600', iconBg: 'bg-orange-500 text-white', border: 'border-orange-300/90 hover:border-orange-500' },
  ]
- const colorClass = pastelPalette[idx % pastelPalette.length]
+ const tone = vividPalette[idx % vividPalette.length]
  return (
  <button
  key={id}
@@ -759,24 +786,25 @@ const KpiCardPastelStyles = {
  role="tab"
  aria-selected={isActive}
  onClick={() => selectTab(id)}
- className={`group relative flex h-11 w-11 items-center justify-center rounded-xl border shadow-xs transition-all duration-200 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
+ className={`group relative inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border-2 text-xs font-bold shadow-2xs transition-all duration-200 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
  isActive
- ? 'ring-2 ring-emerald-500 scale-105 shadow-md ' + colorClass
- : colorClass + ' hover:scale-105 hover:shadow-md'
- } ${tabLocked ? 'opacity-65' : ''}`}
+ ? `${tone.active} shadow-sm`
+ : `bg-white text-slate-700 ${tone.border} hover:bg-[#F2FBF7] dark:bg-slate-900 dark:text-slate-200 dark:border-emerald-800/60 dark:hover:bg-emerald-950/40`
+ } ${tabLocked ? 'opacity-70' : ''}`}
  title={tabLocked ? `${label} (Terkunci)` : label}
  aria-label={tabLocked ? `${label} (Terkunci)` : label}
  >
- {Icon && <Icon className="h-5 w-5 transition-transform duration-200 group-hover:rotate-6" />}
+ {Icon && (
+ <span className={`inline-flex size-6 items-center justify-center rounded-lg shrink-0 ${isActive ? 'bg-white/20 text-white' : tone.iconBg}`}>
+ <Icon className="h-3.5 w-3.5" />
+ </span>
+ )}
+ <span className="whitespace-nowrap">{label}</span>
  {tabLocked && (
- <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-white shadow-xs">
+ <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-white shadow-xs shrink-0">
  <Lock className="h-2.5 w-2.5" />
  </span>
  )}
- {/* Floating Hover Tooltip */}
- <span className="absolute bottom-full mb-2 hidden group-hover:flex items-center rounded-lg bg-slate-900 px-2.5 py-1 text-[10px] font-bold text-white shadow-lg whitespace-nowrap z-30 pointer-events-none">
- {tabLocked ? `${label} (Terkunci)` : label}
- </span>
  </button>
  )
  })}
@@ -784,7 +812,7 @@ const KpiCardPastelStyles = {
  </section>
 
  {error && (
- <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 p-4 text-xs font-bold text-rose-700 dark:border-emerald-800/60 dark:bg-rose-950/30">
+ <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 text-xs font-bold text-rose-700 dark:border-emerald-800/60 dark:bg-rose-950/30">
  <AlertCircle className="h-5 w-5" />
  <span className="flex-1">{error}</span>
  <Button
@@ -803,11 +831,11 @@ const KpiCardPastelStyles = {
 
  {panelLoading && activeTab === 'profile' && (
  <div className="animate-pulse space-y-5">
- <div className="h-56 rounded-xl bg-emerald-50 dark:bg-emerald-950/40" />
+ <div className="h-56 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40" />
  <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
- {[1,2,3,4].map((item) => <div key={item} className="h-32 rounded-xl bg-emerald-50 dark:bg-emerald-950/40" />)}
+ {[1,2,3,4].map((item) => <div key={item} className="h-32 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40" />)}
  </div>
- <div className="h-96 rounded-xl bg-emerald-50 dark:bg-emerald-950/40" />
+ <div className="h-96 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40" />
  </div>
  )}
 

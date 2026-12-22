@@ -42,8 +42,8 @@ export default function ResetPasswordCard({ onNavigate }) {
  {/* Stepper */}
  <div className="flex items-center justify-center max-w-md mx-auto mb-10">
  <div className="flex items-center text-xs font-semibold text-emerald-800">
- <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-center font-bold">
- <FiCheck className="w-4 h-4 text-emerald-700" />
+ <div className="w-8 h-8 rounded-full bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-center font-bold">
+ <FiCheck className="w-4 h-4 text-white" />
  </div>
  <span className="ml-2 font-medium">Verifikasi</span>
  </div>
@@ -60,7 +60,7 @@ export default function ResetPasswordCard({ onNavigate }) {
  <div className="w-16 h-0.5 bg-slate-200 mx-3"></div>
 
  <div className="flex items-center text-xs font-medium text-slate-400">
- <div className="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-center">
+ <div className="w-8 h-8 rounded-full bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-center">
  3
  </div>
  <span className="ml-2">Selesai</span>
@@ -79,7 +79,7 @@ export default function ResetPasswordCard({ onNavigate }) {
  </div>
 
  {success ? (
- <div className="bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl p-4 text-emerald-800 text-sm flex items-center gap-3">
+ <div className="bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl p-4 text-emerald-800 text-sm flex items-center gap-3">
  <FiCheck className="w-5 h-5 text-emerald-600 shrink-0" />
  <span>
  Password berhasil diperbarui! Mengalihkan ke halaman login...
@@ -185,7 +185,7 @@ export default function ResetPasswordCard({ onNavigate }) {
 
  {/* Illustration */}
  <div className="lg:col-span-5 flex justify-center">
- <div className="w-56 h-56 bg-emerald-50/70 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 flex flex-col items-center justify-center relative shadow-inner p-4">
+ <div className="w-56 h-56 bg-[#F2FBF7] rounded-full border border-emerald-200/80 dark:border-emerald-800/60 flex flex-col items-center justify-center relative shadow-inner p-4">
  <div className="w-24 h-28 bg-emerald-800 rounded-xl shadow-xl text-white flex flex-col items-center justify-center relative border border-emerald-200/80 dark:border-emerald-800/60">
  <FiShield className="w-12 h-12 text-amber-400" />
  <FiLock className="w-5 h-5 absolute bottom-4 text-emerald-200" />

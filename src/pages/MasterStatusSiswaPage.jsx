@@ -94,32 +94,32 @@ import {
 const BADGE_COLOR_MAP = {
  emerald: {
  label: 'Hijau Zamrud (Emerald)',
- badge: 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
+ badge: 'bg-[#F2FBF7] text-emerald-700 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
  dot: 'bg-emerald-500',
  },
  blue: {
  label: 'Biru (Blue)',
- badge: 'bg-blue-50 text-blue-700 border-blue-300 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300',
+ badge: 'bg-[#F2FBF7] text-blue-700 border-blue-300 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300',
  dot: 'bg-blue-500',
  },
  amber: {
  label: 'Kuning Jingga (Amber)',
- badge: 'bg-amber-50 text-amber-700 border-amber-300 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
+ badge: 'bg-[#F2FBF7] text-amber-700 border-amber-300 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
  dot: 'bg-amber-500',
  },
  rose: {
  label: 'Merah (Rose)',
- badge: 'bg-rose-50 text-rose-700 border-rose-300 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300',
+ badge: 'bg-[#F2FBF7] text-rose-700 border-rose-300 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300',
  dot: 'bg-rose-500',
  },
  purple: {
  label: 'Ungu (Purple)',
- badge: 'bg-purple-50 text-purple-700 border-purple-300 dark:border-purple-800 dark:bg-purple-950/60 dark:text-purple-300',
+ badge: 'bg-[#F2FBF7] text-purple-700 border-purple-300 dark:border-purple-800 dark:bg-purple-950/60 dark:text-purple-300',
  dot: 'bg-purple-500',
  },
  cyan: {
  label: 'Sian (Cyan)',
- badge: 'bg-cyan-50 text-cyan-700 border-cyan-300 dark:border-cyan-800 dark:bg-cyan-950/60 dark:text-cyan-300',
+ badge: 'bg-[#F2FBF7] text-cyan-700 border-cyan-300 dark:border-cyan-800 dark:bg-cyan-950/60 dark:text-cyan-300',
  dot: 'bg-cyan-500',
  },
  slate: {
@@ -274,7 +274,7 @@ export default function MasterStatusSiswaPage() {
  : `${berhasilCount} berhasil, ${duplikatCount} data dilewati karena sudah ada.`
  notify(titleMsg, detailMsg, overwriteExisting ? 'info' : 'warning')
  } else {
- notify('Import Data Berhasil', res?.message || `${berhasilCount} data status siswa berhasil diimpor.`, 'success')
+ notify('Impor Data Berhasil', res?.message || `${berhasilCount} data status siswa berhasil diimpor.`, 'success')
  }
 
  if (Array.isArray(resData.duplicates) && resData.duplicates.length > 0) {
@@ -384,7 +384,7 @@ export default function MasterStatusSiswaPage() {
       className: 'w-[34%]',
       render: (item) => (
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emerald-100 font-mono text-xs font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+          <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#F2FBF7] font-mono text-xs font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
             {item.order ?? 0}
           </span>
           <div>
@@ -450,7 +450,7 @@ export default function MasterStatusSiswaPage() {
       <div className="p-4 bg-white dark:bg-[#1B2433] rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 shadow-xs space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 font-mono text-xs font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#F2FBF7] font-mono text-xs font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
               {item.order ?? 0}
             </span>
             <span className="font-extrabold text-sm text-slate-900 dark:text-white">
@@ -485,7 +485,7 @@ export default function MasterStatusSiswaPage() {
               <button
                 type="button"
                 onClick={() => handleOpenEdit(item)}
-                className="rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 p-1.5 text-amber-700 hover:bg-amber-100 transition-colors dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 cursor-pointer"
+                className="rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-1.5 text-amber-700 hover:bg-amber-100 transition-colors dark:border-emerald-800/60 dark:bg-amber-950/40 dark:text-amber-300 cursor-pointer"
                 title="Ubah Status"
               >
                 <Pencil className="h-3.5 w-3.5" />
@@ -493,7 +493,7 @@ export default function MasterStatusSiswaPage() {
               <button
                 type="button"
                 onClick={() => setDeleteTarget(item)}
-                className="rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 p-1.5 text-rose-700 hover:bg-rose-100 transition-colors dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 cursor-pointer"
+                className="rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-1.5 text-rose-700 hover:bg-rose-100 transition-colors dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 cursor-pointer"
                 title="Hapus Status"
               >
                 <Trash2 className="h-3.5 w-3.5" />
@@ -537,7 +537,7 @@ export default function MasterStatusSiswaPage() {
           icon={Layers}
           title="Total Status"
           value={stats.total}
-          description="Opsi status terdaftar di database"
+          description="Daftar status siswa yang tersimpan"
           badge="Total"
           tone="emerald"
           onClick={() => setFilterActive('all')}
@@ -570,7 +570,7 @@ export default function MasterStatusSiswaPage() {
           id="tabel-status-siswa"
           title="Daftar Status Siswa Terdaftar"
           countLabel={`${filteredList.length} Status`}
-          description="Menampilkan seluruh status siswa aktif & arsip dari database"
+          description="Menampilkan seluruh status siswa aktif dan arsip"
           icon={<Tag className="size-4.5 text-white" strokeWidth={2.2} />}
           className="mt-6 scroll-mt-6 rounded-2xl border-2 border-emerald-500/25 dark:border-emerald-600/35 shadow-md shadow-emerald-500/10"
           fullBleed={true}
@@ -578,7 +578,7 @@ export default function MasterStatusSiswaPage() {
             canManage ? (
               <PageToolbarActions
                 onImport={() => setIsImportModalOpen(true)}
-                importLabel="Import Data Status Siswa"
+                importLabel="Impor Data Status Siswa"
                 onRefresh={() => refetch()}
                 primaryAction={{
                   label: 'Tambah Status Siswa',
@@ -593,7 +593,7 @@ export default function MasterStatusSiswaPage() {
           onSearchChange={setSearchInput}
           searchPlaceholder="Cari kode, nama status, atau keterangan..."
           filters={
-            <div className="flex flex-wrap items-center gap-2.5 w-full bg-emerald-50/50 dark:bg-emerald-950/20 p-2.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80">
+            <div className="flex flex-wrap items-center gap-2.5 w-full bg-[#F2FBF7] dark:bg-emerald-950/20 p-2.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80">
               <span className="text-xs font-bold text-emerald-950 dark:text-emerald-300 mr-1">Status Sistem:</span>
               <div className="flex items-center rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-white p-0.5 shadow-2xs dark:bg-slate-900">
                 <button
@@ -640,7 +640,7 @@ export default function MasterStatusSiswaPage() {
                     setSearchInput('')
                     setFilterActive('all')
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-emerald-800/60 dark:bg-rose-950/40 dark:text-rose-300 transition cursor-pointer"
                 >Atur Ulang Filter</button>
               )}
             </div>
@@ -699,7 +699,7 @@ export default function MasterStatusSiswaPage() {
         >
           <form id="status-siswa-form" onSubmit={handleSubmit} className="space-y-4">
                       {formErrors.submit && (
-                        <div className="rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/80 p-3 text-xs text-rose-800 dark:bg-rose-950/40 dark:text-rose-300 font-medium">
+                        <div className="rounded-xl border border-rose-200 dark:border-rose-900/60 bg-[#F2FBF7] p-3 text-xs text-rose-800 dark:bg-rose-950/40 dark:text-rose-300 font-medium">
                           {formErrors.submit}
                         </div>
                       )}
@@ -771,7 +771,7 @@ export default function MasterStatusSiswaPage() {
                                 className={cn(
                                   'flex items-center gap-2 rounded-xl border p-2.5 text-left text-xs font-semibold transition-all cursor-pointer',
                                   isSelected
-                                    ? 'border-emerald-500 bg-emerald-50 text-emerald-800 ring-2 ring-emerald-500/20 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200'
+                                    ? 'border-emerald-500 bg-[#F2FBF7] text-emerald-800 ring-2 ring-emerald-500/20 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-200'
                                     : 'border-emerald-200/80 bg-white text-slate-700 hover:bg-slate-50 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
                                 )}
                               >
@@ -841,7 +841,7 @@ export default function MasterStatusSiswaPage() {
                           <FieldLabel className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                             Status Sistem
                           </FieldLabel>
-                          <label className="mt-2 flex items-center gap-2 cursor-pointer p-2 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/20 dark:bg-emerald-950/20">
+                          <label className="mt-2 flex items-center gap-2 cursor-pointer p-2 rounded-xl border-2 border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-emerald-950/20">
                             <input
                               type="checkbox"
                               checked={formData.is_active}
@@ -911,13 +911,13 @@ export default function MasterStatusSiswaPage() {
         >
           {deleteTarget && (
             <>
-                    <div className="rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 p-4 text-xs text-rose-900 dark:bg-rose-950/40 dark:text-rose-200 leading-relaxed">
+                    <div className="rounded-xl border border-rose-200 dark:border-rose-900/60 bg-[#F2FBF7] p-4 text-xs text-rose-900 dark:bg-rose-950/40 dark:text-rose-200 leading-relaxed">
                       <div className="flex items-start gap-2.5">
                         <AlertTriangle className="size-4.5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                         <div>
                           <p className="font-bold">Peringatan Penghapusan Data:</p>
                           <p className="mt-1 text-slate-600 dark:text-slate-300">
-                            Opsi status <strong className="text-rose-700 dark:text-rose-300">&ldquo;{deleteTarget.name}&rdquo;</strong> (kode: <code className="bg-rose-100 dark:bg-rose-900/50 px-1.5 py-0.5 rounded font-mono text-[11px] font-bold">{deleteTarget.code}</code>) akan dihapus secara permanen dari daftar pilihan sistem.
+                            Opsi status <strong className="text-white dark:text-rose-300">&ldquo;{deleteTarget.name}&rdquo;</strong> (kode: <code className="bg-rose-600 dark:bg-rose-900/50 px-1.5 py-0.5 rounded font-mono text-[11px] font-bold">{deleteTarget.code}</code>) akan dihapus secara permanen dari daftar pilihan sistem.
                           </p>
                         </div>
                       </div>
@@ -960,7 +960,7 @@ export default function MasterStatusSiswaPage() {
         >
           <form id="status-siswa-import-form" onSubmit={handleImportSubmit} className="space-y-4">
  {/* Download Template Banner */}
- <div className="flex items-center justify-between p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+ <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
  <div className="flex items-center gap-2.5">
  <FileSpreadsheet className="size-5 text-emerald-700 dark:text-emerald-400" />
  <div>
@@ -979,7 +979,7 @@ export default function MasterStatusSiswaPage() {
  </div>
 
  {/* Dropzone */}
- <div className="rounded-xl border-2 border-dashed border-emerald-300 dark:border-emerald-700 bg-emerald-50/30 p-6 text-center dark:bg-emerald-950/20">
+ <div className="rounded-xl border-2 border-dashed border-emerald-300 dark:border-emerald-700 bg-[#F2FBF7] p-6 text-center dark:bg-emerald-950/20">
  <FileSpreadsheet className="mx-auto mb-2 size-10 text-sky-600 dark:text-sky-400" />
  <p className="text-xs font-bold text-slate-800 dark:text-slate-100">
  {importFile ? importFile.name : 'Pilih berkas Excel (.xlsx, .xls) atau CSV'}
@@ -1016,7 +1016,7 @@ export default function MasterStatusSiswaPage() {
  Timpa Data Jika Kode / Nama Status Sudah Ada
  </span>
  {overwriteExisting ? (
- <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300">
+ <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300">
  <RefreshCcw className="size-2.5" />
  Opsi Timpa Aktif
  </span>
@@ -1065,19 +1065,19 @@ export default function MasterStatusSiswaPage() {
             <>
  {/* KPI Cards */}
  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
- <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-3 text-center dark:bg-emerald-950/30">
+ <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3 text-center dark:bg-emerald-950/30">
  <p className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">Baru</p>
  <p className="text-lg font-black text-emerald-700 dark:text-emerald-300 mt-0.5">{duplicateModalData.berhasil || 0}</p>
  </div>
- <div className="rounded-xl border-2 border-amber-300 dark:border-amber-800 bg-amber-50/50 p-3 text-center dark:bg-amber-950/30">
+ <div className="rounded-xl border-2 border-amber-300 dark:border-amber-800 bg-[#F2FBF7] p-3 text-center dark:bg-amber-950/30">
  <p className="text-[10px] font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider">Ditimpa</p>
  <p className="text-lg font-black text-amber-700 dark:text-amber-300 mt-0.5">{duplicateModalData.diperbarui || 0}</p>
  </div>
- <div className="rounded-xl border-2 border-sky-300 dark:border-sky-800 bg-sky-50/50 p-3 text-center dark:bg-sky-950/30">
+ <div className="rounded-xl border-2 border-sky-300 dark:border-sky-800 bg-[#F2FBF7] p-3 text-center dark:bg-sky-950/30">
  <p className="text-[10px] font-bold text-sky-800 dark:text-sky-300 uppercase tracking-wider">Dilewati</p>
  <p className="text-lg font-black text-sky-700 dark:text-sky-300 mt-0.5">{duplicateModalData.duplikat || 0}</p>
  </div>
- <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/50 p-3 text-center dark:bg-rose-950/30">
+ <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-[#F2FBF7] p-3 text-center dark:bg-rose-950/30">
  <p className="text-[10px] font-bold text-rose-800 dark:text-rose-300 uppercase tracking-wider">Gagal</p>
  <p className="text-lg font-black text-rose-700 dark:text-rose-300 mt-0.5">{duplicateModalData.gagal || 0}</p>
  </div>
@@ -1113,8 +1113,8 @@ export default function MasterStatusSiswaPage() {
  <span className={cn(
  "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold",
  dup.status === 'Ditimpa'
- ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
- : "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300"
+ ? "bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300"
+ : "bg-sky-600 text-white dark:bg-sky-950 dark:text-sky-300"
  )}>
  {dup.status}
  </span>

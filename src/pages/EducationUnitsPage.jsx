@@ -326,9 +326,9 @@ function makePayload(form) {
 function InlineAlert({ type = 'error', message, onClose }) {
   if (!message) return null
   const map = {
-    error: { bg: 'bg-rose-50 border-rose-300 dark:border-rose-800 text-rose-700', Icon: XCircle },
-    warning: { bg: 'bg-amber-50 border-amber-300 dark:border-amber-800 text-amber-700', Icon: AlertTriangle },
-    success: { bg: 'bg-emerald-50 border-emerald-300 dark:border-emerald-800 text-emerald-700', Icon: CheckCircle2 },
+    error: { bg: 'bg-[#F2FBF7] border-rose-300 dark:border-rose-800 text-rose-700', Icon: XCircle },
+    warning: { bg: 'bg-[#F2FBF7] border-amber-300 dark:border-amber-800 text-amber-700', Icon: AlertTriangle },
+    success: { bg: 'bg-[#F2FBF7] border-emerald-300 dark:border-emerald-800 text-emerald-700', Icon: CheckCircle2 },
   }
   const { bg, Icon } = map[type] || map.error
   return (
@@ -353,8 +353,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-emerald-400/20 group-hover:bg-emerald-400/30',
     iconBox: '!bg-emerald-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-emerald-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#D1FAE5] text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-emerald-600 text-white border border-emerald-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-emerald-800 dark:text-emerald-300',
     title: 'text-emerald-800 dark:text-emerald-300',
     val: 'text-slate-900 dark:text-white',
@@ -369,8 +369,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -385,8 +385,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-sky-400/20 group-hover:bg-sky-400/30',
     iconBox: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
     iconGradient: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-600/20 rounded-2xl',
-    tag: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0F2FE] text-sky-900 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-sky-600 text-white border border-sky-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-sky-800 dark:text-sky-300',
     title: 'text-sky-800 dark:text-sky-300',
     val: 'text-slate-900 dark:text-white',
@@ -401,8 +401,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -417,8 +417,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-indigo-400/20 group-hover:bg-indigo-400/30',
     iconBox: '!bg-indigo-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-indigo-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#E0E7FF] text-indigo-900 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-indigo-600 text-white dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-indigo-800 dark:text-indigo-300',
     title: 'text-indigo-800 dark:text-indigo-300',
     val: 'text-slate-900 dark:text-white',
@@ -433,8 +433,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-rose-400/20 group-hover:bg-rose-400/30',
     iconBox: '!bg-rose-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-rose-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FFE4E6] text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-rose-600 text-white border border-rose-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-rose-800 dark:text-rose-300',
     title: 'text-rose-800 dark:text-rose-300',
     val: 'text-slate-900 dark:text-white',
@@ -449,8 +449,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-amber-400/20 group-hover:bg-amber-400/30',
     iconBox: '!bg-amber-500 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-amber-500 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#FEF3C7] text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-amber-500 text-white border border-amber-600 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-amber-800 dark:text-amber-300',
     title: 'text-amber-800 dark:text-amber-300',
     val: 'text-slate-900 dark:text-white',
@@ -465,8 +465,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -481,8 +481,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-purple-400/20 group-hover:bg-purple-400/30',
     iconBox: '!bg-purple-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-purple-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#F3E8FF] text-purple-900 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-violet-600 text-white border border-violet-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-purple-800 dark:text-purple-300',
     title: 'text-purple-800 dark:text-purple-300',
     val: 'text-slate-900 dark:text-white',
@@ -497,8 +497,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-teal-400/20 group-hover:bg-teal-400/30',
     iconBox: '!bg-teal-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-teal-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-[#CCFBF1] text-teal-900 dark:bg-teal-950/80 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-teal-600 text-white border border-teal-700 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-teal-800 dark:text-teal-300',
     title: 'text-teal-800 dark:text-teal-300',
     val: 'text-slate-900 dark:text-white',
@@ -513,8 +513,8 @@ const MODERN_CARD_TONES = {
     glow: 'bg-slate-400/20 group-hover:bg-slate-400/30',
     iconBox: '!bg-slate-600 !text-white shadow-xs rounded-full',
     iconGradient: '!bg-slate-600 !text-white shadow-xs rounded-full',
-    tag: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
-    badgeBg: 'bg-emerald-50 text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    tag: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
+    badgeBg: 'bg-[#F2FBF7] text-slate-800 dark:bg-emerald-950/40 dark:text-slate-200 border border-emerald-200/80 dark:border-emerald-800/60 rounded-full px-2.5 py-0.5 text-xs font-bold shadow-2xs',
     tagHeader: 'text-slate-800 dark:text-slate-300',
     title: 'text-slate-800 dark:text-slate-300',
     val: 'text-slate-900 dark:text-white',
@@ -535,7 +535,7 @@ function HeroStatusBadge({ active, activeLabel = 'Aktif', inactiveLabel = 'Nonak
       className={cn(
         "font-bold text-xs inline-flex items-center gap-1.5",
         active
-          ? "bg-emerald-50 text-emerald-800 border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60"
+          ? "bg-[#F2FBF7] text-emerald-800 border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60"
           : "bg-slate-100 text-slate-600 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/60 dark:text-sky-300 dark:border-emerald-800/60"
       )}
     >
@@ -1219,7 +1219,7 @@ export default function EducationUnitsPage() {
       const totalBerhasil = (resData.berhasil || 0) + (resData.diperbarui || 0)
       const msg = `Impor selesai. ${totalBerhasil} berhasil (${resData.berhasil || 0} baru, ${resData.diperbarui || 0} ditimpa), ${resData.duplikat || 0} duplikat dilewati, ${resData.gagal || 0} gagal.`
       pushToast(
-        resData.gagal > 0 && totalBerhasil === 0 ? 'Import Gagal' : 'Import Berhasil',
+        resData.gagal > 0 && totalBerhasil === 0 ? 'Impor Gagal' : 'Impor Berhasil',
         msg,
         resData.gagal > 0 && totalBerhasil === 0 ? 'error' : 'success'
       )
@@ -1230,7 +1230,7 @@ export default function EducationUnitsPage() {
     } catch (err) {
       setIsImporting(false)
       const msg = err?.response?.data?.message || err.message || 'Gagal memproses impor unit pendidikan.'
-      pushToast('Import Gagal', msg, 'error')
+      pushToast('Impor Gagal', msg, 'error')
     }
   }
 
@@ -1239,7 +1239,7 @@ export default function EducationUnitsPage() {
     if (exportFormat === 'pdf') {
       setShowExportModal(false)
       handleDownloadPdfTable(printScopeMode)
-      pushToast('Export Berhasil', 'Dokumen PDF unit pendidikan siap dicetak atau diunduh.', 'success')
+      pushToast('Ekspor Berhasil', 'Dokumen PDF unit pendidikan siap dicetak atau diunduh.', 'success')
       return
     }
     setShowExportModal(false)
@@ -1255,7 +1255,7 @@ export default function EducationUnitsPage() {
       exportFormat,
       'Data_Unit_Pendidikan'
     )
-    pushToast('Export Berhasil', `Data unit pendidikan berhasil diexport ke format .${exportFormat.toUpperCase()}.`, 'success')
+    pushToast('Ekspor Berhasil', `Data unit pendidikan berhasil diexport ke format .${exportFormat.toUpperCase()}.`, 'success')
   }
 
   // ── AppDataTable Column Definition ────────────────────────────────────
@@ -1448,7 +1448,7 @@ export default function EducationUnitsPage() {
           title="Master Data Unit Pendidikan"
           tag={{ text: 'Manajemen Unit', icon: ShieldCheck }}
           description="Pengelolaan terpadu master data unit pendidikan (TK, SD, SMP, SMA, Ponpes, Ma'had), statistik kesiswaan, dan struktur pendidik."
-          badge={{ text: 'Master Unit SIT', icon: Sparkles }}
+          badge={{ text: 'Master Unit Pendidikan', icon: Sparkles }}
         />
 
         {/* ── KPI Summary Cards (ModernKpiCard with MODERN_CARD_TONES) ── */}
@@ -1558,7 +1558,7 @@ export default function EducationUnitsPage() {
                 {/* Legend Keterangan Warna Unit */}
                 <div className="w-full grid grid-cols-2 gap-2 px-1">
                   {studentChartData.map((item, idx) => (
-                    <div key={`${item.name}-${idx}`} className="flex items-center justify-between gap-1.5 p-2 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 min-w-0">
+                    <div key={`${item.name}-${idx}`} className="flex items-center justify-between gap-1.5 p-2 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 min-w-0">
                       <div className="flex items-center gap-1.5 min-w-0 truncate">
                         <span className="size-2.5 rounded-full shrink-0 shadow-xs" style={{ backgroundColor: item.color }} />
                         <span className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">
@@ -1642,7 +1642,7 @@ export default function EducationUnitsPage() {
                 {/* Legend Pills Standardized */}
                 <div className="w-full grid grid-cols-2 gap-2.5 px-1">
                   {teacherChartData.map((item) => (
-                    <div key={item.name} className="flex items-center justify-between gap-1.5 p-2 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 min-w-0">
+                    <div key={item.name} className="flex items-center justify-between gap-1.5 p-2 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 min-w-0">
                       <div className="flex items-center gap-1.5 min-w-0 truncate">
                         <span className="size-2.5 rounded-full shrink-0 shadow-xs" style={{ backgroundColor: item.color }} />
                         <span className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">{item.name}</span>
@@ -1667,7 +1667,7 @@ export default function EducationUnitsPage() {
           <AppDataTable
             title="Daftar Master Data Unit Pendidikan"
             icon={Building2}
-            description="Tabel direktori unit pendidikan, jenjang, status akreditasi, dan manajemen operasional sekolah SIT."
+            description="Daftar unit pendidikan, jenjang, status akreditasi, dan pengelolaan operasional sekolah."
             countLabel={`${Number(statistics.total_unit ?? items.length).toLocaleString("id-ID")} unit`}
             actions={
               <PageToolbarActions
@@ -1790,7 +1790,7 @@ export default function EducationUnitsPage() {
         zIndex={50}
         bodyClassName="p-6 text-sm space-y-5"
         subHeader={
-          <div className="flex items-center gap-1.5 px-6 py-2.5 bg-emerald-50/90 dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-700/80 shrink-0 overflow-x-auto shadow-md shadow-emerald-500/10">
+          <div className="flex items-center gap-1.5 px-6 py-2.5 bg-[#F2FBF7] dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-700/80 shrink-0 overflow-x-auto shadow-md shadow-emerald-500/10">
             {['Informasi', 'Statistik', 'Guru', 'Siswa', 'Kelas'].map(tab => (
               <button
                 key={tab}
@@ -1833,7 +1833,7 @@ export default function EducationUnitsPage() {
         {detailUnit && (
           <>
                   {/* Hero Card */}
-                  <div className="flex items-center gap-4 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/30 dark:bg-slate-900/40 p-4 shadow-2xs">
+                  <div className="flex items-center gap-4 rounded-2xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-slate-900/40 p-4 shadow-2xs">
                     <UnitLogoAvatar
                       src={detailUnit.logo_url}
                       unitType={detailUnit.unit_type}
@@ -1877,7 +1877,7 @@ export default function EducationUnitsPage() {
                       </div>
 
                       {/* Model Program & Jadwal Kegiatan Card */}
-                      <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/50 p-3.5 dark:bg-emerald-950/30 space-y-2">
+                      <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-3.5 dark:bg-emerald-950/30 space-y-2">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
                             <School className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -1909,7 +1909,7 @@ export default function EducationUnitsPage() {
 
                       {/* Titik Peta & Geofencing Card */}
                       {(detailUnit.latitude || detailUnit.longitude) && (
-                        <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/70 p-3.5 dark:bg-emerald-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] p-3.5 dark:bg-emerald-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div className="space-y-0.5">
                             <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white">
                               <MapPin className="size-4 text-emerald-700 dark:text-emerald-300 shrink-0" />
@@ -1961,7 +1961,7 @@ export default function EducationUnitsPage() {
                               </span>
                             </div>
                             <div className="grid grid-cols-2 gap-3">
-                              <div className="rounded-xl border-2 border-sky-300 dark:border-sky-800 bg-sky-50/70 p-3 dark:bg-sky-950/30">
+                              <div className="rounded-xl border-2 border-sky-300 dark:border-sky-800 bg-[#F2FBF7] p-3 dark:bg-sky-950/30">
                                 <p className="text-[10px] font-bold uppercase tracking-wide text-sky-700 dark:text-sky-300">Siswa Laki-laki (Santriwan)</p>
                                 <p className="mt-1 text-xl font-black text-sky-900 dark:text-sky-100 tabular-nums">
                                   {sL.toLocaleString('id-ID')}{' '}
@@ -1970,7 +1970,7 @@ export default function EducationUnitsPage() {
                                   </span>
                                 </p>
                               </div>
-                              <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/70 p-3 dark:bg-rose-950/30">
+                              <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-[#F2FBF7] p-3 dark:bg-rose-950/30">
                                 <p className="text-[10px] font-bold uppercase tracking-wide text-rose-700 dark:text-rose-300">Siswa Perempuan (Santriwati)</p>
                                 <p className="mt-1 text-xl font-black text-rose-900 dark:text-rose-100 tabular-nums">
                                   {sP.toLocaleString('id-ID')}{' '}
@@ -2228,7 +2228,7 @@ export default function EducationUnitsPage() {
         footer={
           <div className="flex items-center justify-between w-full">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              Menampilkan rincian agregat unit pendidikan Dareliman Edu
+              Menampilkan rincian agregat unit pendidikan {sitePengaturan?.application_name || sitePengaturan?.school_name || 'Yayasan'}
             </span>
             <button
               type="button"
@@ -2362,7 +2362,7 @@ export default function EducationUnitsPage() {
         zIndex={50}
         bodyClassName="p-6 pb-8 space-y-4"
         subHeader={
-          <div className="border-b border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/90 dark:bg-emerald-950/40 px-6 py-2.5 shrink-0 shadow-2xs">
+          <div className="border-b border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-emerald-950/40 px-6 py-2.5 shrink-0 shadow-2xs">
             <div className="grid grid-cols-4 gap-2">
               {[
                 { step: 1, label: '1. Info Unit', icon: Building2 },
@@ -2382,7 +2382,7 @@ export default function EducationUnitsPage() {
                       isActive
                         ? "bg-emerald-600 text-white shadow-xs"
                         : isDone
-                          ? "bg-emerald-100/90 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700/80"
+                          ? "bg-emerald-600 text-white dark:bg-emerald-900/60 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700/80"
                           : "text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/60 dark:text-slate-300 dark:hover:bg-slate-800"
                     )}
                   >
@@ -2466,7 +2466,7 @@ export default function EducationUnitsPage() {
                       <div className="space-y-1.5">
                         <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">Foto / Logo Unit</label>
                         {formData.logo_url ? (
-                          <div className="flex items-center gap-4 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800 bg-emerald-50/70 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30">
+                          <div className="flex items-center gap-4 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30">
                             <UnitLogoAvatar
                               src={formData.logo_url}
                               unitType={formData.unit_type}
@@ -2480,7 +2480,7 @@ export default function EducationUnitsPage() {
                             </div>
                           </div>
                         ) : (
-                          <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 p-6 text-center transition-all hover:border-emerald-300 dark:hover:border-emerald-200/80 hover:bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:hover:border-emerald-200/80">
+                          <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-6 text-center transition-all hover:border-emerald-300 dark:hover:border-emerald-200/80 hover:bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:hover:border-emerald-200/80">
                             <UnitLogoAvatar
                               src=""
                               unitType={formData.unit_type}
@@ -2527,10 +2527,7 @@ export default function EducationUnitsPage() {
                             onChange={val => setFormData(p => ({ ...p, unit_type: val }))}
                             options={[
                               { value: '', label: '-- Pilih Jenis Unit --' },
-                              ...(typeOptions.length > 0
-                                ? typeOptions
-                                : ['TKIT', 'TAUD', 'SDIT', 'MIT', 'SMPIT', 'SMAIT', 'PONPES', 'Mahad']
-                              ).map(t => ({ value: t, label: t }))
+                              ...typeOptions.map(t => ({ value: t, label: t }))
                             ]}
                             placeholder="-- Pilih Jenis --"
                             icon={School}
@@ -2629,13 +2626,13 @@ export default function EducationUnitsPage() {
                       </div>
 
                       {/* Model Program & Jam Kegiatan Unit */}
-                      <div className="space-y-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800 bg-emerald-50/40 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
+                      <div className="space-y-3 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/20">
                         <div className="flex items-center justify-between">
                           <label className="block text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                             <School className="size-4 text-emerald-600 dark:text-emerald-400" />
                             Model Sistem Pembelajaran <span className="text-rose-500">*</span>
                           </label>
-                          <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/60 px-2.5 py-0.5 rounded-full border-2 border-emerald-300 dark:border-emerald-800">
+                          <span className="text-[10px] font-bold text-white dark:text-emerald-300 bg-emerald-600 dark:bg-emerald-900/60 px-2.5 py-0.5 rounded-full border-2 border-emerald-300 dark:border-emerald-800">
                             Fullday vs Boarding
                           </span>
                         </div>
@@ -2653,7 +2650,7 @@ export default function EducationUnitsPage() {
                               }))
                             }}
                             className={`relative flex items-start gap-3.5 rounded-xl border-2 p-3.5 transition-all duration-200 cursor-pointer ${formData.program_type === 'fullday'
-                              ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/40 shadow-xs ring-2 ring-emerald-500/20'
+                              ? 'border-emerald-500 bg-[#F2FBF7] dark:bg-emerald-950/40 shadow-xs ring-2 ring-emerald-500/20'
                               : 'border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 hover:border-emerald-400'
                               }`}
                           >
@@ -2665,7 +2662,7 @@ export default function EducationUnitsPage() {
                             </div>
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center justify-between">
-                                <p className="text-xs font-black text-slate-900 dark:text-white">Fullday School</p>
+                                <p className="text-xs font-black text-slate-900 dark:text-white">Program Reguler</p>
                                 {formData.program_type === 'fullday' ? (
                                   <span className="size-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-100 dark:ring-emerald-900/50" />
                                 ) : (
@@ -2690,7 +2687,7 @@ export default function EducationUnitsPage() {
                               }))
                             }}
                             className={`relative flex items-start gap-3.5 rounded-xl border-2 p-3.5 transition-all duration-200 cursor-pointer ${formData.program_type === 'boarding'
-                              ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/40 shadow-xs ring-2 ring-emerald-500/20'
+                              ? 'border-emerald-500 bg-[#F2FBF7] dark:bg-emerald-950/40 shadow-xs ring-2 ring-emerald-500/20'
                               : 'border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 hover:border-emerald-400'
                               }`}
                           >
@@ -2810,8 +2807,8 @@ export default function EducationUnitsPage() {
                                 Status Operasional Unit
                               </p>
                               {formData.is_active && (
-                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100/90 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800 border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60">
-                                  <Sparkles className="size-2.5 text-emerald-600 dark:text-emerald-400" />
+                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold text-white border-2 border-emerald-300 dark:border-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60">
+                                  <Sparkles className="size-2.5 text-white dark:text-emerald-400" />
                                   Aktif
                                 </span>
                               )}
@@ -2879,7 +2876,7 @@ export default function EducationUnitsPage() {
                           <button
                             type="button"
                             onClick={() => setMapSearchTriggerKey(Date.now())}
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 dark:text-emerald-300 px-2.5 py-1 text-xs font-bold border-2 border-emerald-300 dark:border-emerald-800 transition-all cursor-pointer shadow-2xs"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#F2FBF7] hover:bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 dark:text-emerald-300 px-2.5 py-1 text-xs font-bold border-2 border-emerald-300 dark:border-emerald-800 transition-all cursor-pointer shadow-2xs"
                             title="Langsung arahkan pin peta ke alamat yang Anda ketik ini"
                           >
                             <Compass className="size-3 text-emerald-600 dark:text-emerald-400" />
@@ -3014,7 +3011,7 @@ export default function EducationUnitsPage() {
                             Kode Pos
                           </label>
                           {formData.postal_code && (
-                            <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full border-2 border-emerald-300 dark:border-emerald-800/80">
+                            <span className="text-[10px] font-semibold text-white dark:text-emerald-400 bg-emerald-600 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full border-2 border-emerald-300 dark:border-emerald-800/80">
                               Terisi Otomatis
                             </span>
                           )}
@@ -3089,7 +3086,7 @@ export default function EducationUnitsPage() {
                         <button
                           type="button"
                           onClick={() => setIsAddEmployeeModalOpen(true)}
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 px-3 py-1.5 text-xs font-bold text-[#059669] dark:text-[#10B981] hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition border-2 border-[#b6f6d9] dark:border-emerald-800/80 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/60 px-3 py-1.5 text-xs font-bold text-[#059669] dark:text-[#10B981] hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition border-2 border-[#b6f6d9] dark:border-emerald-800/80 cursor-pointer"
                         >
                           <Plus className="h-3.5 w-3.5" /> Tambah Pegawai Baru
                         </button>
@@ -3102,7 +3099,7 @@ export default function EducationUnitsPage() {
                             Pilih dari Data Pegawai
                           </label>
                           {selectedEmployeeId && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full border-2 border-emerald-300 dark:border-emerald-800/80">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-white dark:text-emerald-300 bg-emerald-600 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full border-2 border-emerald-300 dark:border-emerald-800/80">
                               <Sparkles className="size-2.5 text-emerald-600 dark:text-emerald-400" />
                               Terisi Otomatis
                             </span>
@@ -3264,14 +3261,14 @@ export default function EducationUnitsPage() {
                           ['Akreditasi', formData.accreditation || 'A'],
                           ['Status Operasional', formData.is_active ? 'Aktif' : 'Nonaktif'],
                         ].map(([label, value]) => (
-                          <div key={label} className="p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-slate-800/40 flex items-center justify-between text-xs">
+                          <div key={label} className="p-3 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] dark:bg-slate-800/40 flex items-center justify-between text-xs">
                             <span className="font-semibold text-slate-500 dark:text-slate-400">{label}</span>
                             <span className="font-extrabold text-slate-900 dark:text-white">{value}</span>
                           </div>
                         ))}
                       </div>
 
-                      <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800 bg-emerald-50/70 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-start gap-3">
+                      <div className="rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-800 bg-[#F2FBF7] p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-start gap-3">
                         <ShieldCheck className="size-5 text-[#059669] dark:text-emerald-400 shrink-0 mt-0.5" />
                         <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
                           Pastikan seluruh data unit yang dimasukkan telah sesuai dengan dokumen resmi yayasan sebelum menekan tombol simpan.
@@ -3387,8 +3384,8 @@ export default function EducationUnitsPage() {
           className={cn(
             "rounded-xl border p-3.5 text-xs font-medium leading-relaxed flex items-start gap-2.5 sm:gap-3",
             isEditMode
-              ? "border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50/70 text-amber-950 dark:bg-amber-950/30 dark:text-amber-200"
-              : "border-emerald-300 dark:border-emerald-800/60 bg-emerald-50/70 text-emerald-950 dark:bg-emerald-950/30 dark:text-emerald-200"
+              ? "border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-amber-950 dark:bg-amber-950/30 dark:text-amber-200"
+              : "border-emerald-300 dark:border-emerald-800/60 bg-[#F2FBF7] text-emerald-950 dark:bg-emerald-950/30 dark:text-emerald-200"
           )}
         >
           <div className="flex size-6 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-card-dark mt-0.5 shadow-sm">
@@ -3450,7 +3447,7 @@ export default function EducationUnitsPage() {
         {deleteTarget && (
           <>
             {/* Target Info Summary Card */}
-            <HeroCard className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/40 p-3.5 sm:p-4 dark:bg-rose-950/20 space-y-2.5 shadow-none">
+            <HeroCard className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-[#F2FBF7] p-3.5 sm:p-4 dark:bg-rose-950/20 space-y-2.5 shadow-none">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2">
                 <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">Unit Pendidikan</span>
                 <span className="text-xs font-extrabold text-slate-900 dark:text-white sm:text-right break-words min-w-0">
@@ -3476,7 +3473,7 @@ export default function EducationUnitsPage() {
             </HeroCard>
 
             {/* Danger Notice Box */}
-            <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/70 p-3.5 text-xs font-medium text-rose-900 dark:bg-rose-950/30 dark:text-rose-300 leading-relaxed flex items-start gap-2.5 sm:gap-3">
+            <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-[#F2FBF7] p-3.5 text-xs font-medium text-rose-900 dark:bg-rose-950/30 dark:text-rose-300 leading-relaxed flex items-start gap-2.5 sm:gap-3">
               <div className="flex size-6 shrink-0 items-center justify-center rounded-xl border border-rose-200 bg-white dark:border-rose-800/60 dark:bg-slate-800 mt-0.5 shadow-xs">
                 <AlertTriangle className="size-3.5 text-rose-600" />
               </div>
@@ -3497,7 +3494,7 @@ export default function EducationUnitsPage() {
       <AppModal
         isOpen={showExportModal}
         onClose={() => setShowExportModal(false)}
-        title="Export Data Unit"
+        title="Ekspor Data Unit"
         badge="Unduh"
         description="Pilih format berkas untuk mengekspor data master unit"
         icon={Download}
@@ -3536,7 +3533,7 @@ export default function EducationUnitsPage() {
             className={cn(
               "flex cursor-pointer items-center gap-3.5 rounded-xl border-2 p-3.5 transition-all",
               exportFormat === opt.value
-                ? "border-emerald-500 bg-emerald-50/50 shadow-xs ring-2 ring-emerald-500/20 dark:border-emerald-500 dark:bg-emerald-950/40"
+                ? "border-emerald-500 bg-[#F2FBF7] shadow-xs ring-2 ring-emerald-500/20 dark:border-emerald-500 dark:bg-emerald-950/40"
                 : "border-[#b6f6d9] dark:border-emerald-700/80 bg-white dark:bg-slate-900 hover:border-emerald-400"
             )}
           >
@@ -3562,8 +3559,8 @@ export default function EducationUnitsPage() {
       <AppModal
         isOpen={showImportModal}
         onClose={() => setShowImportModal(false)}
-        title="Import Data Unit Pendidikan"
-        badge="Batch Import"
+        title="Impor Data Unit Pendidikan"
+        badge="Impor Massal"
         description="Unggah berkas spreadsheet (.xlsx, .xls, atau .csv) untuk impor data massal"
         icon={Upload}
         maxWidth="max-w-2xl sm:max-w-3xl"
@@ -3610,7 +3607,7 @@ export default function EducationUnitsPage() {
                       <button
                         type="button"
                         onClick={() => handleDownloadTemplate('xlsx')}
-                        className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 hover:bg-emerald-100/70 text-[#059669] px-3 py-1.5 text-xs font-black transition-all dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 cursor-pointer hover:scale-[1.02] active:scale-95"
+                        className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] hover:bg-emerald-100/70 text-[#059669] px-3 py-1.5 text-xs font-black transition-all dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 cursor-pointer hover:scale-[1.02] active:scale-95"
                       >
                         <Download className="size-3 text-emerald-600" strokeWidth={2.5} />
                         <span>Excel (.xlsx)</span>
@@ -3627,8 +3624,8 @@ export default function EducationUnitsPage() {
                   </div>
 
                   {/* Dropzone Upload */}
-                  <label className="group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/20 dark:bg-slate-900/40 p-6 text-center transition-all duration-200 hover:border-emerald-400 hover:bg-emerald-50/40">
-                    <div className="mb-2.5 flex size-12 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-[#059669] transition-transform duration-200 group-hover:scale-110">
+                  <label className="group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] dark:bg-slate-900/40 p-6 text-center transition-all duration-200 hover:border-emerald-400 hover:bg-emerald-50/40">
+                    <div className="mb-2.5 flex size-12 items-center justify-center rounded-xl bg-[#F2FBF7] dark:bg-emerald-900/50 text-[#059669] transition-transform duration-200 group-hover:scale-110">
                       <FileSpreadsheet className="size-6 text-emerald-600 dark:text-emerald-400" strokeWidth={2.2} />
                     </div>
                     <p className="text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100">
@@ -3638,7 +3635,7 @@ export default function EducationUnitsPage() {
                       Mendukung format Microsoft Excel (.xlsx, .xls) & CSV
                     </p>
                     {importFile && (
-                      <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-black text-[#059669] border border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-300">
+                      <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#F2FBF7] px-3 py-1 text-xs font-black text-[#059669] border border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-300">
                         <CheckCircle2 className="size-3.5" />
                         <span>{(importFile.size / 1024).toFixed(1)} KB · Berkas Siap Diunggah</span>
                       </div>
@@ -3676,8 +3673,8 @@ export default function EducationUnitsPage() {
                                   <span className={cn(
                                     "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold",
                                     r.status === 'Valid' || r.status === 'Siap Impor'
-                                      ? "bg-emerald-50 text-[#059669] border border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-400"
-                                      : "bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/60 dark:text-rose-400"
+                                      ? "bg-[#F2FBF7] text-[#059669] border border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-400"
+                                      : "bg-[#F2FBF7] text-rose-700 border border-rose-200 dark:bg-rose-950/60 dark:text-rose-400"
                                   )}>
                                     {r.status}
                                   </span>
@@ -3694,7 +3691,7 @@ export default function EducationUnitsPage() {
                   <div className={cn(
                     "rounded-xl border-2 p-4 transition-all duration-200",
                     overwriteExisting
-                      ? "border-emerald-500 bg-amber-50/70 dark:border-emerald-500 dark:bg-amber-950/25"
+                      ? "border-emerald-500 bg-[#F2FBF7] dark:border-emerald-500 dark:bg-amber-950/25"
                       : "border-[#b6f6d9] bg-white dark:border-emerald-700/80 dark:bg-slate-900"
                   )}>
                     <label className="flex items-start gap-3 cursor-pointer select-none">
@@ -3708,7 +3705,7 @@ export default function EducationUnitsPage() {
                         <span className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                           <span>Timpa data jika kode atau nama unit sudah terdaftar</span>
                           {overwriteExisting ? (
-                            <span className="rounded-full bg-amber-200/80 px-2 py-0.5 text-[10px] font-extrabold text-amber-900 dark:bg-amber-900/80 dark:text-amber-200">
+                            <span className="rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold text-white dark:bg-amber-900/80 dark:text-amber-200">
                               Mode Timpa Aktif
                             </span>
                           ) : (
@@ -3733,7 +3730,7 @@ export default function EducationUnitsPage() {
                   )}
 
                   {/* Guidance Banner */}
-                  <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-start gap-2.5">
+                  <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30 flex items-start gap-2.5">
                     <ShieldCheck className="size-4.5 text-[#059669] dark:text-emerald-400 shrink-0 mt-0.5" />
                     <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
                       Sistem akan otomatis memvalidasi keunikan kode unit dan menyinkronkan data master unit tanpa merusak integritas relasi yang sudah ada.
@@ -3766,19 +3763,19 @@ export default function EducationUnitsPage() {
           <div className="space-y-4">
                   {/* KPI Summary Cards */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    <div className="p-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/30 text-center">
+                    <div className="p-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] dark:bg-emerald-950/30 text-center">
                       <p className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase">Baru Ditambah</p>
                       <p className="text-xl font-black text-emerald-700 dark:text-emerald-400 mt-0.5">{duplicateModalData.berhasil || 0}</p>
                     </div>
-                    <div className="p-3 rounded-xl border-2 border-amber-300 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/30 text-center">
+                    <div className="p-3 rounded-xl border-2 border-amber-300 dark:border-amber-800 bg-[#F2FBF7] dark:bg-amber-950/30 text-center">
                       <p className="text-[10px] font-bold text-amber-800 dark:text-amber-300 uppercase">Ditimpa / Diupdate</p>
                       <p className="text-xl font-black text-amber-700 dark:text-amber-400 mt-0.5">{duplicateModalData.diperbarui || 0}</p>
                     </div>
-                    <div className="p-3 rounded-xl border-2 border-sky-300 dark:border-sky-800 bg-sky-50/50 dark:bg-sky-950/30 text-center">
+                    <div className="p-3 rounded-xl border-2 border-sky-300 dark:border-sky-800 bg-[#F2FBF7] dark:bg-sky-950/30 text-center">
                       <p className="text-[10px] font-bold text-sky-800 dark:text-sky-300 uppercase">Duplikat Dilewati</p>
                       <p className="text-xl font-black text-sky-700 dark:text-sky-400 mt-0.5">{duplicateModalData.duplikat || 0}</p>
                     </div>
-                    <div className="p-3 rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/50 dark:bg-rose-950/30 text-center">
+                    <div className="p-3 rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-[#F2FBF7] dark:bg-rose-950/30 text-center">
                       <p className="text-[10px] font-bold text-rose-800 dark:text-rose-300 uppercase">Gagal Diproses</p>
                       <p className="text-xl font-black text-rose-700 dark:text-rose-400 mt-0.5">{duplicateModalData.gagal || 0}</p>
                     </div>
@@ -3791,7 +3788,7 @@ export default function EducationUnitsPage() {
                         <p className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                           <AlertTriangle className="size-3.5 text-amber-600 dark:text-amber-400" />
                           <span>Daftar Data yang Sama (Kode / Nama Unit Terdaftar)</span>
-                          <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                          <span className="inline-flex items-center rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-amber-950 dark:text-amber-300">
                             {duplicateModalData.duplicates.length} baris
                           </span>
                         </p>
@@ -3817,8 +3814,8 @@ export default function EducationUnitsPage() {
                                   <span className={cn(
                                     "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold",
                                     item.status === 'Ditimpa'
-                                      ? "bg-amber-100 text-amber-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300"
-                                      : "bg-sky-100 text-sky-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300"
+                                      ? "bg-amber-500 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300"
+                                      : "bg-sky-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950 dark:text-sky-300"
                                   )}>
                                     {item.status}
                                   </span>
@@ -3834,7 +3831,7 @@ export default function EducationUnitsPage() {
 
                   {/* Error List if exists */}
                   {duplicateModalData.errors && duplicateModalData.errors.length > 0 && (
-                    <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/70 p-3.5 dark:border-emerald-800/60 dark:bg-rose-950/30 text-xs">
+                    <div className="rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-rose-950/30 text-xs">
                       <p className="font-bold text-rose-800 dark:text-rose-300 flex items-center gap-1.5 mb-1.5">
                         <XCircle className="size-3.5" />
                         <span>Catatan Kesalahan Baris Data:</span>
@@ -4052,7 +4049,7 @@ export default function EducationUnitsPage() {
                     <div
                       onClick={() => setPrintScopeMode('all')}
                       className={`flex items-start gap-3.5 p-4 rounded-xl border-2 cursor-pointer transition-all duration-200 ${printScopeMode === 'all'
-                        ? 'border-emerald-500 bg-emerald-50/70 dark:border-emerald-700/80 dark:bg-emerald-950/40 shadow-xs ring-2 ring-emerald-500/20'
+                        ? 'border-emerald-500 bg-[#F2FBF7] dark:border-emerald-700/80 dark:bg-emerald-950/40 shadow-xs ring-2 ring-emerald-500/20'
                         : 'border-[#b6f6d9] bg-white hover:bg-slate-50/80 dark:border-emerald-700/80 dark:bg-slate-900/40'
                         }`}
                     >
@@ -4077,7 +4074,7 @@ export default function EducationUnitsPage() {
                     <div
                       onClick={() => setPrintScopeMode('pegawai')}
                       className={`flex items-start gap-3.5 p-4 rounded-xl border-2 cursor-pointer transition-all duration-200 ${printScopeMode === 'pegawai'
-                        ? 'border-emerald-500 bg-emerald-50/70 dark:border-emerald-700/80 dark:bg-emerald-950/40 shadow-xs ring-2 ring-emerald-500/20'
+                        ? 'border-emerald-500 bg-[#F2FBF7] dark:border-emerald-700/80 dark:bg-emerald-950/40 shadow-xs ring-2 ring-emerald-500/20'
                         : 'border-[#b6f6d9] bg-white hover:bg-slate-50/80 dark:border-emerald-700/80 dark:bg-slate-900/40'
                         }`}
                     >
@@ -4102,7 +4099,7 @@ export default function EducationUnitsPage() {
                     <div
                       onClick={() => setPrintScopeMode('siswa')}
                       className={`flex items-start gap-3.5 p-4 rounded-xl border-2 cursor-pointer transition-all duration-200 ${printScopeMode === 'siswa'
-                        ? 'border-emerald-500 bg-emerald-50/70 dark:border-emerald-700/80 dark:bg-emerald-950/40 shadow-xs ring-2 ring-emerald-500/20'
+                        ? 'border-emerald-500 bg-[#F2FBF7] dark:border-emerald-700/80 dark:bg-emerald-950/40 shadow-xs ring-2 ring-emerald-500/20'
                         : 'border-[#b6f6d9] bg-white hover:bg-slate-50/80 dark:border-emerald-700/80 dark:bg-slate-900/40'
                         }`}
                     >
@@ -4132,7 +4129,7 @@ export default function EducationUnitsPage() {
                         setPrintOptionModalOpen(false)
                         handlePrintClean(printScopeMode)
                       }}
-                      className="w-full flex items-center justify-between p-3.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-emerald-50/70 hover:bg-emerald-100/70 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 text-left transition-all duration-200 cursor-pointer shadow-2xs hover:shadow-xs group active:scale-98"
+                      className="w-full flex items-center justify-between p-3.5 rounded-xl border-2 border-[#b6f6d9] dark:border-emerald-700/80 bg-[#F2FBF7] hover:bg-emerald-100/70 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 text-left transition-all duration-200 cursor-pointer shadow-2xs hover:shadow-xs group active:scale-98"
                     >
                       <div className="flex items-center gap-3">
                         <div className="size-9 rounded-xl bg-white dark:bg-card-dark flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-700">
@@ -4151,7 +4148,7 @@ export default function EducationUnitsPage() {
                         setPrintOptionModalOpen(false)
                         handleDownloadPdfTable(printScopeMode)
                       }}
-                      className="w-full flex items-center justify-between p-3.5 rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/70 hover:bg-rose-100/70 dark:bg-rose-950/30 dark:hover:bg-rose-900/40 text-left transition-all duration-200 cursor-pointer shadow-2xs hover:shadow-xs group active:scale-98"
+                      className="w-full flex items-center justify-between p-3.5 rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-[#F2FBF7] hover:bg-rose-100/70 dark:bg-rose-950/30 dark:hover:bg-rose-900/40 text-left transition-all duration-200 cursor-pointer shadow-2xs hover:shadow-xs group active:scale-98"
                     >
                       <div className="flex items-center gap-3">
                         <div className="size-9 rounded-xl bg-white dark:bg-card-dark flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform border border-rose-200/80 dark:border-rose-800/60 text-rose-600">

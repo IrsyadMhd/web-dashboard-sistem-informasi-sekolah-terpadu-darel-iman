@@ -169,7 +169,7 @@ export default function DisciplineSupervisionSection() {
 
  if (error && !data) {
  return (
- <div className="p-6 rounded-xl bg-rose-50/50 border border-emerald-200/80 dark:border-emerald-800/60 text-rose-800 dark:bg-rose-950/20 dark:border-emerald-800/60 dark:text-rose-300 text-center">
+ <div className="p-6 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-rose-800 dark:bg-rose-950/20 dark:border-emerald-800/60 dark:text-rose-300 text-center">
  <AlertCircle className="w-8 h-8 mx-auto text-rose-600 mb-2" />
  <p className="font-bold text-sm">{error || 'Data supervisi tidak tersedia.'}</p>
  <HeroButton size="sm" color="danger" variant="flat" className="mt-3 font-bold" onPress={() => fetchOverview()}>
@@ -188,7 +188,7 @@ export default function DisciplineSupervisionSection() {
 
  <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-5">
  <div className="flex items-start gap-4">
- <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
+ <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
  <Building2 className="h-7 w-7 text-slate-600" />
  </div>
  <div>
@@ -196,7 +196,7 @@ export default function DisciplineSupervisionSection() {
  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#059669] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-xs">
  <Sparkles className="h-3 w-3" /> Supervisi Penjaminan Mutu & Adab
  </span>
- <span className="inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-[10px] font-black bg-emerald-50 text-emerald-800 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:border-emerald-800/60 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-[10px] font-black bg-emerald-600 text-white border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:border-emerald-800/60 dark:text-emerald-300">
  {macro_kpi?.total_units || 0} Satuan Pendidikan
  </span>
  </div>
@@ -214,7 +214,7 @@ export default function DisciplineSupervisionSection() {
  size="sm"
  color="primary"
  variant="solid"
- className="inline-flex items-center gap-1.5 font-bold rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-indigo-50 text-indigo-700 hover:bg-indigo-100/90 dark:border-emerald-800/60 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 shadow-xs cursor-pointer"
+ className="inline-flex items-center gap-1.5 font-bold rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] text-indigo-700 hover:bg-indigo-100/90 dark:border-emerald-800/60 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 shadow-xs cursor-pointer"
  onPress={() => setIsReportModalOpen(true)}
  >
  <Printer className="h-4 w-4 shrink-0" />
@@ -263,7 +263,7 @@ export default function DisciplineSupervisionSection() {
         />
         <KpiStatCard
           icon={Scale}
-          title="Audit Pending Sanksi"
+          title="Audit Sanksi Menunggu"
           value={macro_kpi?.unissued_sp_count ?? 0}
           description="Poin ≥100 tanpa surat (Belum Ada SP)"
           badge="Audit SOP"
@@ -347,7 +347,7 @@ export default function DisciplineSupervisionSection() {
  <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
  <div className="flex flex-col sm:flex-row sm:items-center justify-between px-5 py-4 border-b border-emerald-200/80 dark:border-emerald-800/80 bg-slate-50/50 dark:bg-slate-900/50 gap-2">
  <div className="flex items-center gap-2.5">
- <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
  <Scale className="h-4 w-4" />
  </div>
  <div>
@@ -392,7 +392,7 @@ export default function DisciplineSupervisionSection() {
  <tr key={st.id} className="hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition">
  <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white">
  <div className="flex items-center gap-2.5">
- <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-black text-xs">
+ <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-black text-xs">
  {st.full_name?.charAt(0) || 'S'}
  </div>
  <div>
@@ -432,7 +432,7 @@ export default function DisciplineSupervisionSection() {
  }`}>
  {st.total_points} Poin
  </span>
- <div className="w-16 h-1.5 rounded-full bg-emerald-50 dark:bg-slate-700 overflow-hidden mt-1">
+ <div className="w-16 h-1.5 rounded-full bg-[#F2FBF7] dark:bg-slate-700 overflow-hidden mt-1">
  <div
  className={`h-full rounded-full ${
  st.total_points >= 100
@@ -502,7 +502,7 @@ export default function DisciplineSupervisionSection() {
  <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433]">
  <div className="flex items-center justify-between px-5 py-4 border-b border-emerald-200/80 dark:border-emerald-800/80 bg-slate-50/50 dark:bg-slate-900/50">
  <div className="flex items-center gap-2.5">
- <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
  <Award className="h-4 w-4" />
  </div>
  <div>
@@ -536,7 +536,7 @@ export default function DisciplineSupervisionSection() {
  key={u.unit_id}
  className={`transition ${
  u.is_selected
- ? 'bg-emerald-100/40 dark:bg-emerald-950/40 font-bold'
+ ? 'bg-[#F2FBF7] dark:bg-emerald-950/40 font-bold'
  : 'hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20'
  }`}
  >
@@ -566,7 +566,7 @@ export default function DisciplineSupervisionSection() {
  </td>
  <td className="py-3.5 px-4 min-w-[140px]">
  <div className="flex items-center gap-2">
- <div className="w-full h-2 rounded-full bg-emerald-50 dark:bg-emerald-950/40 overflow-hidden">
+ <div className="w-full h-2 rounded-full bg-[#F2FBF7] dark:bg-emerald-950/40 overflow-hidden">
  <div
  className="h-full rounded-full bg-white dark:bg-[#1B2433]"
  style={{ width: `${u.compliance_rate}%` }}
@@ -608,9 +608,9 @@ export default function DisciplineSupervisionSection() {
 
  {/* ── 6. AUDIT KEPATUHAN PENANGANAN (SISWA ≥100 POIN TANPA SP) ── */}
  {compliance_audit?.length > 0 && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-rose-50/20 p-5 shadow-sm dark:border-emerald-800/60 dark:bg-rose-950/20">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-5 shadow-sm dark:border-emerald-800/60 dark:bg-rose-950/20">
  <div className="flex items-center gap-3 mb-3">
- <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">
+ <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-600 text-white dark:bg-rose-950 dark:text-rose-300">
  <AlertCircle className="h-5 w-5" />
  </div>
  <div>
@@ -719,7 +719,7 @@ export default function DisciplineSupervisionSection() {
 
  {/* Unit Rawan Tertinggi */}
  {executive_summary?.highest_risk_unit && (
- <div className="p-4 rounded-xl bg-amber-50/50 border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/20 dark:border-emerald-800/60">
+ <div className="p-4 rounded-xl bg-[#F2FBF7] border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/20 dark:border-emerald-800/60">
  <h5 className="font-black text-amber-900 dark:text-amber-300 flex items-center gap-1.5 mb-1">
  <AlertTriangle className="h-4 w-4 text-amber-600" /> Catatan Khusus Unit Berisiko Tertinggi
  </h5>

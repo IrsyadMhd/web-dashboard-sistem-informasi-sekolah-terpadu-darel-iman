@@ -8,7 +8,7 @@ const STEP_PASTEL_STYLES = [
  {
  // Step 1: Sky Blue (Pilih Jadwal)
  active: 'bg-sky-600 text-white border-sky-600 shadow-md shadow-sky-600/30 scale-[1.02]',
- done: 'bg-sky-100/90 text-sky-800 border-emerald-200/80 hover:bg-sky-200/90 dark:bg-sky-950/80 dark:text-sky-300 dark:border-emerald-800/60',
+ done: 'bg-[#F2FBF7] text-sky-800 border-emerald-200/80 hover:bg-sky-200/90 dark:bg-sky-950/80 dark:text-sky-300 dark:border-emerald-800/60',
  inactive: 'bg-slate-50/80 text-slate-600 border-emerald-200/80 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-900/60 dark:text-slate-400 dark:border-emerald-800/60',
  badgeActive: 'bg-white text-sky-700',
  iconDone: 'text-sky-600 dark:text-sky-400',
@@ -16,7 +16,7 @@ const STEP_PASTEL_STYLES = [
  {
  // Step 2: Emerald Green (Checklist / QR)
  active: 'bg-emerald-600 text-white border-slate-600 shadow-sm scale-[1.02]',
- done: 'bg-emerald-100/90 text-emerald-800 border-emerald-200/80 hover:bg-emerald-200/90 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60',
+ done: 'bg-[#F2FBF7] text-emerald-800 border-emerald-200/80 hover:bg-emerald-200/90 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60',
  inactive: 'bg-slate-50/80 text-slate-600 border-emerald-200/80 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-900/60 dark:text-slate-400 dark:border-emerald-800/60',
  badgeActive: 'bg-white text-emerald-700',
  iconDone: 'text-emerald-600 dark:text-emerald-400',
@@ -24,7 +24,7 @@ const STEP_PASTEL_STYLES = [
  {
  // Step 3: Amber / Orange (Review Roster)
  active: 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 shadow-sm scale-[1.02]',
- done: 'bg-amber-100/90 text-amber-800 border-emerald-200/80 hover:bg-amber-200/90 dark:bg-amber-950/80 dark:text-amber-300 dark:border-emerald-800/60',
+ done: 'bg-[#F2FBF7] text-amber-800 border-emerald-200/80 hover:bg-amber-200/90 dark:bg-amber-950/80 dark:text-amber-300 dark:border-emerald-800/60',
  inactive: 'bg-slate-50/80 text-slate-600 border-emerald-200/80 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-900/60 dark:text-slate-400 dark:border-emerald-800/60',
  badgeActive: 'bg-white text-amber-700',
  iconDone: 'text-amber-600 dark:text-amber-400',
@@ -32,7 +32,7 @@ const STEP_PASTEL_STYLES = [
  {
  // Step 4: Indigo / Violet (Finalisasi)
  active: 'bg-emerald-600 text-white border-emerald-600 shadow-sm scale-[1.02]',
- done: 'bg-emerald-100/90 text-emerald-800 border-emerald-200/80 hover:bg-emerald-200/90 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60',
+ done: 'bg-[#F2FBF7] text-emerald-800 border-emerald-200/80 hover:bg-emerald-200/90 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60',
  inactive: 'bg-slate-50/80 text-slate-600 border-emerald-200/80 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-900/60 dark:text-slate-400 dark:border-emerald-800/60',
  badgeActive: 'bg-white text-emerald-700',
  iconDone: 'text-emerald-600 dark:text-emerald-400',
@@ -56,7 +56,7 @@ export function WorkflowStepBar({ steps, currentStepIndex, onNextStep, moduleNam
  <div className="mb-6 rounded-[22px] border-2 border-emerald-300 bg-white p-5 shadow-xs dark:border-emerald-700/80 dark:bg-[#1B2433]">
  <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
  <div className="flex items-center gap-2">
- <span className="flex h-6 px-2.5 items-center justify-center rounded-full bg-emerald-100/90 text-xs font-black uppercase tracking-wider text-[#059669] border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60">
+ <span className="flex h-6 px-2.5 items-center justify-center rounded-full bg-[#F2FBF7] text-xs font-black uppercase tracking-wider text-[#059669] border border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60">
  Flow
  </span>
  <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">

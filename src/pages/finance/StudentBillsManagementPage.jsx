@@ -1,3 +1,4 @@
+import PersonAvatar from '@/components/ui/PersonAvatar'
 import {
   CloseButton
 } from '../../components/ui/close-button'
@@ -139,11 +140,11 @@ function HarmonizedDeleteBillModal({ isOpen, onClose, onConfirm, bill, isSubmitt
                         Apakah Anda yakin ingin menghapus tagihan <strong className="text-slate-900 dark:text-white">"{bill.title}"</strong> untuk siswa <strong className="text-slate-900 dark:text-white">{bill.student?.nama_lengkap || 'ini'}</strong>?
                     </p>
                     {error && (
-                        <div className="rounded-xl border border-rose-200/80 dark:border-rose-800/60 bg-rose-50/80 p-3 text-xs font-semibold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">
+                        <div className="rounded-xl border border-rose-200/80 dark:border-rose-800/60 bg-[#F2FBF7] p-3 text-xs font-semibold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">
                             {error}
                         </div>
                     )}
-                    <div className="rounded-xl border border-rose-200/80 dark:border-rose-800/60 bg-rose-50/50 p-3 dark:bg-rose-950/20">
+                    <div className="rounded-xl border border-rose-200/80 dark:border-rose-800/60 bg-[#F2FBF7] p-3 dark:bg-rose-950/20">
                         <div className="flex items-start gap-2">
                             <AlertCircle className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                             <p className="text-xs text-rose-800 dark:text-rose-300">
@@ -637,11 +638,13 @@ export default function StudentBillsManagementPage() {
                                         {/* Kolom Siswa */}
                                         <td className="px-4 py-3">
                                             <div className="flex items-center gap-3">
-                                                <Avatar size="sm">
-                                                    <AvatarFallback className="bg-emerald-100 font-bold text-emerald-800">
-                                                        {b.student?.nama_lengkap?.[0] || 'S'}
-                                                    </AvatarFallback>
-                                                </Avatar>
+                                                <PersonAvatar
+                                                    src={b.student?.photo_url || b.student?.avatar_url || b.student?.foto}
+                                                    name={b.student?.nama_lengkap || 'Siswa'}
+                                                    gender={b.student?.jenis_kelamin || b.student?.gender}
+                                                    category="student"
+                                                    size="sm"
+                                                />
                                                 <div>
                                                     <p className="font-bold text-slate-900 dark:text-white">
                                                         {b.student?.nama_lengkap || 'Nama Siswa'}
@@ -697,7 +700,7 @@ export default function StudentBillsManagementPage() {
                                                         <button
                                                             type="button"
                                                             onClick={() => handlePrintReceipt(b, latestPayment)}
-                                                            className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950 dark:text-emerald-300"
+                                                            className="inline-flex items-center gap-1 rounded-md bg-[#F2FBF7] px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950 dark:text-emerald-300"
                                                         >
                                                             <Printer className="h-3 w-3" />
                                                             {latestPayment.invoice_number}
@@ -775,14 +778,14 @@ export default function StudentBillsManagementPage() {
                 }
             >
                 {createError && (
-                    <div className="rounded-xl bg-rose-50 p-3 text-xs font-bold text-rose-600 dark:bg-rose-950/40 dark:text-rose-300">
+                    <div className="rounded-xl bg-[#F2FBF7] p-3 text-xs font-bold text-rose-600 dark:bg-rose-950/40 dark:text-rose-300">
                         {createError}
                     </div>
                 )}
 
                 <form id="create-bill-form" onSubmit={handleSaveCreateBill} className="space-y-4">
                     {/* Mode Switcher */}
-                    <div className="flex rounded-xl bg-emerald-50 p-1 dark:bg-emerald-950/40">
+                    <div className="flex rounded-xl bg-[#F2FBF7] p-1 dark:bg-emerald-950/40">
                         <button
                             type="button"
                             onClick={() => setCreateForm((prev) => ({ ...prev, mode: 'single' }))}
@@ -949,7 +952,7 @@ export default function StudentBillsManagementPage() {
                 {selectedBill && (
                     <>
                         {payError && (
-                            <div className="rounded-xl bg-rose-50 p-3 text-xs font-bold text-rose-600 dark:bg-rose-950/40 dark:text-rose-300">
+                            <div className="rounded-xl bg-[#F2FBF7] p-3 text-xs font-bold text-rose-600 dark:bg-rose-950/40 dark:text-rose-300">
                                 {payError}
                             </div>
                         )}
@@ -1029,7 +1032,7 @@ export default function StudentBillsManagementPage() {
                     <div className="max-w-xl mx-auto border-2 border-emerald-800/60 p-6 rounded-lg text-slate-900">
                         <div className="text-center border-b-2 border-emerald-800/60 pb-4">
                             <h2 className="text-lg font-black uppercase tracking-wider">{foundationName}</h2>
-                            <p className="text-xs">Dareliman Edu — Bukti Pelunasan Resmi (Kuitansi)</p>
+                            <p className="text-xs">Bukti Pelunasan Resmi (Kuitansi)</p>
                         </div>
                         <div className="mt-4 text-xs space-y-1">
                             <div className="flex justify-between">

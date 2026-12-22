@@ -46,7 +46,7 @@ import { IconInput, IconTextarea } from '@/components/ui/IconField'
 const taskTypeThemes = {
  tahfizh: {
  label: "Setoran Tahfizh Al-Qur'an",
- badge: 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60',
+ badge: 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sm',
  topBar: 'bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-600 dark:text-white',
  borderLeft: 'border-l-4 border-l-emerald-500',
@@ -55,7 +55,7 @@ const taskTypeThemes = {
  },
  quiz: {
  label: 'Kuis Online CBT',
- badge: 'bg-purple-100 text-purple-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/80 dark:text-purple-300 dark:border-emerald-800/60',
+ badge: 'bg-purple-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/80 dark:text-purple-300 dark:border-emerald-800/60',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sm',
  topBar: 'bg-white dark:bg-[#1B2433]',
  borderLeft: 'border-l-4 border-l-purple-500',
@@ -64,7 +64,7 @@ const taskTypeThemes = {
  },
  kuis: {
  label: 'Kuis Online CBT',
- badge: 'bg-purple-100 text-purple-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/80 dark:text-purple-300 dark:border-emerald-800/60',
+ badge: 'bg-purple-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/80 dark:text-purple-300 dark:border-emerald-800/60',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sm',
  topBar: 'bg-white dark:bg-[#1B2433]',
  borderLeft: 'border-l-4 border-l-purple-500',
@@ -73,7 +73,7 @@ const taskTypeThemes = {
  },
  esai: {
  label: 'Tugas Esai Mendalam',
- badge: 'bg-blue-100 text-blue-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/80 dark:text-blue-300 dark:border-emerald-800/60',
+ badge: 'bg-blue-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950/80 dark:text-blue-300 dark:border-emerald-800/60',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sm',
  topBar: 'bg-white dark:bg-[#1B2433]',
  borderLeft: 'border-l-4 border-l-blue-500',
@@ -82,7 +82,7 @@ const taskTypeThemes = {
  },
  dokumen: {
  label: 'Unggah Dokumen',
- badge: 'bg-rose-100 text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:text-rose-300 dark:border-emerald-800/60',
+ badge: 'bg-rose-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950/80 dark:text-rose-300 dark:border-emerald-800/60',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sm',
  topBar: 'bg-white dark:bg-[#1B2433]',
  borderLeft: 'border-l-4 border-l-rose-500',
@@ -91,7 +91,7 @@ const taskTypeThemes = {
  },
  praktik: {
  label: 'Tugas Praktik',
- badge: 'bg-amber-100 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/80 dark:text-amber-300 dark:border-emerald-800/60',
+ badge: 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/80 dark:text-amber-300 dark:border-emerald-800/60',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sm',
  topBar: 'bg-white dark:bg-[#1B2433]',
  borderLeft: 'border-l-4 border-l-amber-500',
@@ -100,7 +100,7 @@ const taskTypeThemes = {
  },
  literasi: {
  label: 'Literasi & Resensi',
- badge: 'bg-teal-100 text-teal-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/80 dark:text-teal-300 dark:border-emerald-800/60',
+ badge: 'bg-teal-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/80 dark:text-teal-300 dark:border-emerald-800/60',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sm',
  topBar: 'bg-white dark:bg-[#1B2433]',
  borderLeft: 'border-l-4 border-l-teal-500',
@@ -109,7 +109,7 @@ const taskTypeThemes = {
  },
  proyek: {
  label: 'Proyek Kelompok',
- badge: 'bg-indigo-100 text-indigo-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-emerald-800/60',
+ badge: 'bg-indigo-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-emerald-800/60',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sm',
  topBar: 'bg-white dark:bg-[#1B2433]',
  borderLeft: 'border-l-4 border-l-indigo-500',
@@ -118,7 +118,7 @@ const taskTypeThemes = {
  },
  tertulis: {
  label: 'Tugas Tertulis',
- badge: 'bg-sky-100 text-sky-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/80 dark:text-sky-300 dark:border-emerald-800/60',
+ badge: 'bg-sky-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-sky-950/80 dark:text-sky-300 dark:border-emerald-800/60',
  iconBg: 'bg-white dark:bg-[#1B2433] shadow-sky-500/25',
  topBar: 'bg-white dark:bg-[#1B2433]',
  borderLeft: 'border-l-4 border-l-sky-500',
@@ -146,7 +146,7 @@ const getSubjectColor = (subjectName = '') => {
  ) {
  return {
  text: 'text-emerald-700 dark:text-emerald-300',
- pill: 'bg-emerald-50 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60',
+ pill: 'bg-[#F2FBF7] text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/60',
  dot: 'bg-emerald-500',
  }
  }
@@ -160,7 +160,7 @@ const getSubjectColor = (subjectName = '') => {
  ) {
  return {
  text: 'text-cyan-700 dark:text-cyan-300',
- pill: 'bg-cyan-50 text-cyan-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-cyan-950/70 dark:text-cyan-300 dark:border-emerald-800/60',
+ pill: 'bg-[#F2FBF7] text-cyan-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-cyan-950/70 dark:text-cyan-300 dark:border-emerald-800/60',
  dot: 'bg-cyan-500',
  }
  }
@@ -172,7 +172,7 @@ const getSubjectColor = (subjectName = '') => {
  ) {
  return {
  text: 'text-purple-700 dark:text-purple-300',
- pill: 'bg-purple-50 text-purple-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/70 dark:text-purple-300 dark:border-emerald-800/60',
+ pill: 'bg-[#F2FBF7] text-purple-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-purple-950/70 dark:text-purple-300 dark:border-emerald-800/60',
  dot: 'bg-purple-500',
  }
  }
@@ -185,13 +185,13 @@ const getSubjectColor = (subjectName = '') => {
  ) {
  return {
  text: 'text-amber-700 dark:text-amber-300',
- pill: 'bg-amber-50 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/70 dark:text-amber-300 dark:border-emerald-800/60',
+ pill: 'bg-[#F2FBF7] text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950/70 dark:text-amber-300 dark:border-emerald-800/60',
  dot: 'bg-amber-500',
  }
  }
  return {
  text: 'text-teal-700 dark:text-teal-300',
- pill: 'bg-teal-50 text-teal-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/70 dark:text-teal-300 dark:border-emerald-800/60',
+ pill: 'bg-[#F2FBF7] text-teal-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-teal-950/70 dark:text-teal-300 dark:border-emerald-800/60',
  dot: 'bg-teal-500',
  }
 }
@@ -432,7 +432,7 @@ export default function AssignmentsWorkspace({
  if (loading) {
  return (
  <div className="relative overflow-hidden rounded-[22px] border-2 border-emerald-300 dark:border-emerald-700/80 bg-white shadow-md shadow-emerald-500/10 dark:bg-[#1B2433] p-12 text-center shadow-sm dark:border-emerald-800/60 dark:bg-slate-900">
- <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300">
+ <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-[#F2FBF7] text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300">
  <Loader2 className="h-7 w-7 animate-spin" />
  </div>
  <h3 className="mt-4 text-base font-black text-slate-800 dark:text-white">Memuat Penugasan Pembelajaran...</h3>
@@ -458,20 +458,20 @@ export default function AssignmentsWorkspace({
  Tugas & Penugasan Siswa
  </h2>
  {student?.unit_name && (
- <span className="inline-flex items-center gap-1 rounded-full border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-black text-emerald-800 dark:text-emerald-300">
- <School className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+ <span className="inline-flex items-center gap-1 rounded-full border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-600 px-2.5 py-0.5 text-xs font-black text-white dark:text-emerald-300">
+ <School className="h-3 w-3 text-white dark:text-emerald-400" />
  {student.unit_name}
  </span>
  )}
  {(student?.kelas?.nama_kelas || student?.kelas?.name) && (
- <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-500/15 px-2.5 py-0.5 text-xs font-black text-teal-800 dark:text-teal-300">
- <Layers className="h-3 w-3 text-teal-600" />
+ <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-teal-600 px-2.5 py-0.5 text-xs font-black text-white dark:text-teal-300">
+ <Layers className="h-3 w-3 text-white" />
  {student?.kelas?.nama_kelas || student?.kelas?.name}
  </span>
  )}
  {isParent && (
- <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-black text-amber-800 dark:text-amber-300">
- <Sparkles className="h-3 w-3 text-amber-600" />
+ <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-500 px-2.5 py-0.5 text-[10px] font-black text-white dark:text-amber-300">
+ <Sparkles className="h-3 w-3 text-white" />
  {canSubmit ? 'Mode Orang Tua (SD — Kirim Jawaban Aktif)' : 'Mode Monitoring Orang Tua (SMP/SMA)'}
  </span>
  )}
@@ -485,13 +485,13 @@ export default function AssignmentsWorkspace({
  {/* Real-time KPI Summary Pill */}
  <div className="flex flex-wrap items-center gap-2 pt-2 sm:pt-0">
  <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white/85 px-3.5 py-1.5 shadow-xs backdrop-blur-xs dark:border-emerald-800/60 dark:bg-slate-800/85">
- <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 font-black text-xs dark:bg-emerald-950 dark:text-emerald-300">
+ <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-600 text-white font-black text-xs dark:bg-emerald-950 dark:text-emerald-300">
  {stats.total}
  </span>
  <span className="text-xs font-black text-slate-700 dark:text-slate-200">Total Tugas</span>
  </div>
  <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-white/85 px-3.5 py-1.5 shadow-xs backdrop-blur-xs dark:border-emerald-800/60 dark:bg-slate-800/85">
- <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-100 text-teal-700 font-black text-xs dark:bg-teal-950 dark:text-teal-300">
+ <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-600 text-white font-black text-xs dark:bg-teal-950 dark:text-teal-300">
  {stats.gradedCount}
  </span>
  <span className="text-xs font-black text-slate-700 dark:text-slate-200">Dinilai</span>
@@ -678,12 +678,12 @@ export default function AssignmentsWorkspace({
  <span
  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black border ${
  submission?.nilai_guru != null
- ? 'bg-emerald-100 text-emerald-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
+ ? 'bg-emerald-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800/60'
  : submission
- ? 'bg-blue-100 text-blue-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950 dark:text-blue-300 dark:border-emerald-800/60'
+ ? 'bg-blue-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-blue-950 dark:text-blue-300 dark:border-emerald-800/60'
  : isLate
- ? 'bg-rose-100 text-rose-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60'
- : 'bg-amber-100 text-amber-800 border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
+ ? 'bg-rose-600 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-rose-950 dark:text-rose-300 dark:border-emerald-800/60'
+ : 'bg-amber-500 text-white border-emerald-200/80 dark:border-emerald-800/60 dark:bg-amber-950 dark:text-amber-300 dark:border-emerald-800/60'
  }`}
  >
  {submission?.nilai_guru != null ? (
@@ -762,7 +762,7 @@ export default function AssignmentsWorkspace({
  title: `Berkas Lembar Soal: ${item.judul}`,
  })
  }
- className="inline-flex items-center gap-1.5 rounded-lg border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 px-2.5 py-1 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300"
+ className="inline-flex items-center gap-1.5 rounded-lg border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] px-2.5 py-1 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300"
  >
  <FileUp className="h-3.5 w-3.5 text-emerald-600" />
  <span>Lembar Berkas Soal Guru</span>
@@ -816,7 +816,7 @@ export default function AssignmentsWorkspace({
  <button
  type="button"
  onClick={() => handleOpenModal(item)}
- className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50 px-4 py-2.5 text-xs font-black text-emerald-800 hover:bg-emerald-100 transition-all shadow-xs dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] px-4 py-2.5 text-xs font-black text-emerald-800 hover:bg-emerald-100 transition-all shadow-xs dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300"
  >
  <FileText className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
  <span>Lihat Rincian Tugas & Jawaban</span>
@@ -847,8 +847,8 @@ export default function AssignmentsWorkspace({
 
  {/* Empty State when no assignments match filter */}
  {!filteredAssignments.length && (
- <div className="col-span-full py-16 text-center rounded-[22px] border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/30 p-8 dark:bg-slate-900/40">
- <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+ <div className="col-span-full py-16 text-center rounded-[22px] border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-[#F2FBF7] p-8 dark:bg-slate-900/40">
+ <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-600 text-white dark:bg-emerald-950 dark:text-emerald-300">
  <ClipboardList className="h-7 w-7" />
  </div>
  <h4 className="mt-3 text-sm font-black text-slate-800 dark:text-white">Tidak Ada Tugas Ditemukan</h4>
@@ -884,7 +884,7 @@ export default function AssignmentsWorkspace({
  icon={ModalIcon}
  maxWidth="max-w-xl"
  subHeader={
- <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-emerald-100/70 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 w-fit">
+ <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#F2FBF7] dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 w-fit">
  <button
  type="button"
  onClick={() => setModalTab('instruksi')}
@@ -947,7 +947,7 @@ export default function AssignmentsWorkspace({
  {/* Modal Content Body */}
  <div className="space-y-4">
  {message && (
- <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50 p-3 text-xs font-bold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300">
+ <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3 text-xs font-bold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950 dark:text-emerald-300">
  {message}
  </div>
  )}
@@ -1002,7 +1002,7 @@ export default function AssignmentsWorkspace({
 
  {/* Question Sheet Attachment */}
  {activeModal.file_lampiran_url && (
- <div className="flex items-center justify-between rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30">
+ <div className="flex items-center justify-between rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30">
  <div className="flex items-center gap-2.5 text-xs font-semibold text-emerald-900 dark:text-emerald-300">
  <FileUp className="h-4 w-4 text-emerald-600" />
  <span>Berkas Lembar Soal Lampiran Guru</span>
@@ -1025,7 +1025,7 @@ export default function AssignmentsWorkspace({
 
  {/* Parent Note when monitoring */}
  {isParent && !canSubmit && !modalSubmission && (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-amber-50 p-3.5 text-xs font-medium text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-300">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-3.5 text-xs font-medium text-amber-900 dark:border-emerald-800/60 dark:bg-amber-950/30 dark:text-amber-300">
  <span className="font-bold">Mode Monitoring Orang Tua:</span> Tugas pada jenjang SMP/SMA dikerjakan langsung oleh siswa melalui portal mandiri ananda. Orang tua dapat memantau lembar instruksi, materi pengantar, dan evaluasi hasil nilai di sini.
  </div>
  )}
@@ -1055,7 +1055,7 @@ export default function AssignmentsWorkspace({
  )}
  </div>
  ) : (
- <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-blue-50/70 p-4 text-xs font-medium text-blue-900 dark:border-emerald-800/60 dark:bg-blue-950/30 dark:text-blue-300">
+ <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-[#F2FBF7] p-4 text-xs font-medium text-blue-900 dark:border-emerald-800/60 dark:bg-blue-950/30 dark:text-blue-300">
  Tugas telah berhasil dikumpulkan dan saat ini sedang dalam proses evaluasi oleh guru pengampu.
  </div>
  )}
@@ -1076,7 +1076,7 @@ export default function AssignmentsWorkspace({
  {(modalSubmission.metadata?.tahfizh_mode || modalSubmission.metadata?.group_members) && (
  <div className="flex flex-wrap gap-2 text-xs">
  {modalSubmission.metadata?.tahfizh_mode && (
- <span className="rounded-lg bg-emerald-100 dark:bg-emerald-900/60 px-2.5 py-1 font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="rounded-lg bg-emerald-600 dark:bg-emerald-900/60 px-2.5 py-1 font-bold text-white dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
  Metode Setoran:{' '}
  {modalSubmission.metadata.tahfizh_mode === 'langsung'
  ? 'Tatap Muka di Kelas'
@@ -1086,7 +1086,7 @@ export default function AssignmentsWorkspace({
  </span>
  )}
  {modalSubmission.metadata?.group_members && (
- <span className="rounded-lg bg-indigo-100 dark:bg-indigo-900/60 px-2.5 py-1 font-bold text-indigo-800 dark:text-indigo-300 border border-emerald-200/80 dark:border-emerald-800/60">
+ <span className="rounded-lg bg-indigo-600 dark:bg-indigo-900/60 px-2.5 py-1 font-bold text-white dark:text-indigo-300 border border-emerald-200/80 dark:border-emerald-800/60">
  Anggota: {modalSubmission.metadata.group_members}
  </span>
  )}
@@ -1111,7 +1111,7 @@ export default function AssignmentsWorkspace({
  title: 'Berkas Lampiran Jawaban Anda',
  })
  }
- className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 px-3.5 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-200 transition"
+ className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 dark:bg-emerald-900/50 px-3.5 py-2 text-xs font-bold text-white dark:text-emerald-300 hover:bg-emerald-200 transition"
  >
  <FileUp className="h-4 w-4" /> Buka Berkas Lampiran (In-App)
  </button>
@@ -1126,7 +1126,7 @@ export default function AssignmentsWorkspace({
  title: 'Tautan Jawaban Anda',
  })
  }
- className="inline-flex items-center gap-1.5 rounded-xl bg-blue-100 dark:bg-blue-900/50 px-3.5 py-2 text-xs font-bold text-blue-800 dark:text-blue-300 hover:bg-blue-200 transition"
+ className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 dark:bg-blue-900/50 px-3.5 py-2 text-xs font-bold text-white dark:text-blue-300 hover:bg-blue-200 transition"
  >
  <LinkIcon className="h-4 w-4" /> Buka Tautan Jawaban (In-App)
  </button>
@@ -1141,7 +1141,7 @@ export default function AssignmentsWorkspace({
  <form onSubmit={handleSubmit} className="space-y-4">
  {/* Dynamic Assignment Helper Banner */}
  <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-slate-50/50 dark:bg-slate-900/50 p-3.5 flex items-start gap-3">
- <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
+ <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F2FBF7] border-2 border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:bg-emerald-950/60 dark:border-emerald-800/60 dark:text-emerald-300 shadow-sm">
  <Sparkles className="h-4 w-4" />
  </div>
  <div>
@@ -1156,7 +1156,7 @@ export default function AssignmentsWorkspace({
 
  {/* Tahfizh Method Selector */}
  {activeModal.jenis_tugas === 'tahfizh' && (
- <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30 space-y-2">
+ <div className="rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-[#F2FBF7] p-3.5 dark:border-emerald-800/60 dark:bg-emerald-950/30 space-y-2">
  <label className="block text-xs font-bold text-emerald-900 dark:text-emerald-300">
  Pilih Metode Setoran Tahfizh:
  </label>
@@ -1211,7 +1211,7 @@ export default function AssignmentsWorkspace({
  {activeModal.jenis_tugas === 'esai' ? 'Lembar Jawaban Esai' : 'Jawaban Teks / Keterangan'}
  </label>
  {activeModal.jenis_tugas === 'esai' && (
- <span className="rounded-full bg-blue-100 dark:bg-blue-950 px-2.5 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-300">
+ <span className="rounded-full bg-blue-600 dark:bg-blue-950 px-2.5 py-0.5 text-[10px] font-bold text-white dark:text-blue-300">
  {textAnswer.trim().split(/\s+/).filter(Boolean).length} Kata
  </span>
  )}
@@ -1237,7 +1237,7 @@ export default function AssignmentsWorkspace({
  <input
  type="file"
  onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
- className="w-full text-xs text-slate-500 file:mr-3 file:rounded-xl file:border-0 file:bg-emerald-50 file:px-3 file:py-2 file:text-xs file:font-bold file:text-emerald-700 hover:file:bg-emerald-100"
+ className="w-full text-xs text-slate-500 file:mr-3 file:rounded-xl file:border-0 file:bg-[#F2FBF7] file:px-3 file:py-2 file:text-xs file:font-bold file:text-white hover:file:bg-emerald-600"
  />
  </div>
 
@@ -1267,7 +1267,7 @@ export default function AssignmentsWorkspace({
  title: 'Pratinjau Tautan Tugas Anda',
  })
  }
- className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-950 px-3 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-emerald-200 transition"
+ className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 dark:bg-emerald-950 px-3 py-2 text-xs font-bold text-white dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-emerald-200 transition"
  >
  <Eye className="h-3.5 w-3.5" /> Uji Pratinjau
  </button>
